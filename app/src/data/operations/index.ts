@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Operations: one function per user action that spans stores, each a single read-write transaction
+// (docs/architecture.md 3.3). The UI reaches them through ui/hooks only.
+export { addStock, addStockInputFromFlow, type AddStockInput, type AddStockResult } from './addStock';
+export {
+  editBatch,
+  expiringAction,
+  moveAllBatches,
+  moveBatch,
+  refill,
+  removeBatch,
+  undo,
+  undoSnooze,
+  useStock,
+  type BatchEdit,
+  type EditResult,
+  type ExpiringAction,
+  type ExpiringActionResult,
+  type RemoveBatchType,
+  type UndoResult,
+} from './stock';
+export { applyImport, deleteAllData, type ImportCounts, type ImportPlan, type ImportWrite } from './admin';
+export { DataError, isStorageFullError } from '../errors';

@@ -21,6 +21,8 @@
     "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
+    "@capacitor/core": "8.6.2",
+    "@capacitor/filesystem": "8.1.5",
     "@ionic/react": "8.8.21",
     "@ionic/react-router": "8.8.21",
     "dexie": "4.4.7",
@@ -32,7 +34,8 @@
     "react-dom": "18.3.1",
     "react-i18next": "18.0.3",
     "react-router": "5.3.4",
-    "react-router-dom": "5.3.4"
+    "react-router-dom": "5.3.4",
+    "uuid": "14.0.3"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
