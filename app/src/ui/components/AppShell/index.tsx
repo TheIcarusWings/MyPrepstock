@@ -28,6 +28,11 @@ const ItemPage = lazy(() =>
 // The add flow is a lazy chunk with its own strings, loaded on first use (docs/architecture.md 18.1).
 const AddPage = lazy(() => withNamespaces(['add'], () => import('../../pages/add/AddPage')));
 
+// The Kit review is a modal over the current tab, so its own chunk (docs/architecture.md 11.5, 18.1).
+const KitReviewPage = lazy(() =>
+  withNamespaces(['kitReview', 'inventory'], () => import('../../pages/kitReview/KitReviewPage')),
+);
+
 interface TabSpec {
   tab: string;
   href: string;
@@ -159,6 +164,15 @@ export function AppShell({ home = ROUTES.home }: { home?: string }) {
         render={gated(() => (
           <Suspense fallback={null}>
             <AddPage />
+          </Suspense>
+        ))}
+      />
+      <Route
+        exact
+        path={ROUTES.kitReview}
+        render={gated(() => (
+          <Suspense fallback={null}>
+            <KitReviewPage />
           </Suspense>
         ))}
       />

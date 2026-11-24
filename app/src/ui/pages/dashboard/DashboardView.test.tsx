@@ -17,7 +17,7 @@ import {
   sampleHousehold,
   sampleLocations,
   samplePets,
-  sampleProducts,
+  sampleProductsForTestPreset,
   sampleSettings,
 } from '../../../../tests/fixtures/sample-household';
 import { testPreset } from '../../../../tests/fixtures/preset-test';
@@ -61,7 +61,7 @@ interface Variant {
 function build(v: Variant = {}): DashboardData {
   const household = v.household ?? sampleHousehold;
   const pets = v.pets ?? samplePets;
-  const products = v.products ?? sampleProducts;
+  const products = v.products ?? sampleProductsForTestPreset;
   const batches = v.batches ?? sampleBatches;
   const settings = { ...sampleSettings, ...v.settings };
   const readiness = computeReadiness({

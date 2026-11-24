@@ -243,9 +243,26 @@ describe('links from the Dashboard', () => {
 
   it('?view=checklist shows the checklist items only', async () => {
     await renderScreen('/tabs/inventory?view=checklist');
-    await waitFor(() => expect(rows()).toHaveLength(6));
+    await waitFor(() => expect(rows()).toHaveLength(3));
     expect(rowNames()).toContain('Kit de primeiros socorros');
     expect(screen.getByTestId('filter-count')).toHaveTextContent('1');
+  });
+});
+
+describe('links from the Kit review', () => {
+  beforeEach(async () => {
+    await loadSample();
+  });
+
+  it('?location= shows one place and counts it as a filter', async () => {
+    await renderScreen('/tabs/inventory?location=loc_bathroom');
+    await waitFor(() => expect(rowNames()).toEqual(['Paracetamol 500 mg']));
+    expect(screen.getByTestId('filter-count')).toHaveTextContent('1');
+  });
+
+  it('?category= shows one category', async () => {
+    await renderScreen('/tabs/inventory?category=cat_light_power');
+    await waitFor(() => expect(rowNames().sort()).toEqual(['Lanterna', 'Pilhas AA']));
   });
 });
 

@@ -38,7 +38,8 @@ export const DEFAULT_FILTERS: Filters = {
 /**
  * Filters asked for by a link into the tab (the Dashboard gap rows, docs/architecture.md 19 T8):
  * `?filter=notCounted` shows "To complete only", the closest filter to "not counted in the cover";
- * `?view=checklist` shows the products on the essentials checklist (placeholders included). `null`
+ * `?view=checklist` shows the products on the essentials checklist (placeholders included);
+ * `?location=<id>` and `?category=<id>` (the Kit review checks) show one place or one category. `null`
  * when the query asks for nothing, so the filters the user chose stay as they are.
  */
 export function filtersFromQuery(search: string, current: Filters): Filters | null {
@@ -46,6 +47,10 @@ export function filtersFromQuery(search: string, current: Filters): Filters | nu
   const base = { ...DEFAULT_FILTERS, sort: current.sort };
   if (params.get('filter') === 'notCounted') return { ...base, toComplete: true };
   if (params.get('view') === 'checklist') return { ...base, checklist: true };
+  // Kit review (T13): one location's batches, or one category.
+  const locationId = params.get('location');
+  const categoryId = params.get('category');
+  if (locationId || categoryId) return { ...base, locationId: locationId || null, categoryId: categoryId || null };
   return null;
 }
 
