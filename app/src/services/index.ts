@@ -20,7 +20,12 @@ async function createPlatformService(
   platform: Platform,
   fake: ReadonlySet<string>,
 ): Promise<PlatformService> {
-  if (fake.has('platform')) return createFakePlatform({ platform });
+  if (fake.has('platform')) {
+    // The fake reports the capabilities of its target (tests and screenshots of the Android layout).
+    if (platform === 'web') return createFakePlatform({ platform });
+    const { NATIVE_CAPABILITIES } = await import('./platform/platform.native');
+    return createFakePlatform({ platform, capabilities: NATIVE_CAPABILITIES[platform] });
+  }
   if (platform === 'web') return createWebPlatform();
   const { createNativePlatform } = await import('./platform/platform.native');
   return createNativePlatform(platform);

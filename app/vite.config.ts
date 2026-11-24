@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+import { thirdPartyLicenses } from './scripts/licenses.mjs';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf-8')) as {
   version: string;
@@ -33,6 +34,8 @@ export default defineConfig({
   plugins: [
     react(),
     devCsp(),
+    // Settings > About lists the third-party licences, read from node_modules at build time.
+    thirdPartyLicenses(),
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: false,

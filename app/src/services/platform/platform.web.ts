@@ -8,7 +8,8 @@ export const WEB_CAPABILITIES: PlatformCapabilities = {
   systemNotifications: false,
   snapshotFiles: false,
   tips: false,
-  donationLink: true,
+  // §10.7 rule 6: the PWA has no donation or support row at all.
+  donationLink: false,
   openAppSettings: false,
   haptics: false,
   shareFiles: false,

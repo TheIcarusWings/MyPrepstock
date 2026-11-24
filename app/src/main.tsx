@@ -35,7 +35,7 @@ async function bootstrap(): Promise<void> {
   //    settings.language once the database is open (boot.ts).
   await initI18n();
 
-  const platform = detectPlatform();
+  const platform = flags.platform ?? detectPlatform();
   const services = await createServices(platform, { fake: flags.fake });
   services.platform.setStatusBarStyle(getResolvedTheme());
   subscribeTheme(() => services.platform.setStatusBarStyle(getResolvedTheme()));

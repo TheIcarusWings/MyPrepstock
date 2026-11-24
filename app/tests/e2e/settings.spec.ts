@@ -1,0 +1,127 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Settings in a real browser on the test-flag build (docs/architecture.md 19 T12): Appearance to Dark
+// and Language to Português, the Support row per platform, About with the generated licence list,
+// and Delete all data back to Welcome, with no request to any host but localhost.
+import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+
+const FLAGS = 'http://localhost:4174';
+// `?seed=sample` reloads the sample household at every start, so each test loads the app once and
+// then moves around inside it.
+const START = `${FLAGS}/?seed=sample&fake=off`;
+
+function recordHosts(context: BrowserContext) {
+  const hosts = new Set<string>();
+  context.on('request', (request) => {
+    const url = new URL(request.url());
+    if (['http:', 'https:', 'ws:', 'wss:'].includes(url.protocol)) hosts.add(url.host);
+  });
+  return hosts;
+}
+
+async function openSettings(page: Page, query: string) {
+  await page.goto(`${START}&${query}`);
+  await expect(page.getByTestId('page-dashboard')).toBeVisible();
+  await page.getByTestId('tab-settings').click();
+  await expect(page.getByTestId('page-settings')).toBeVisible();
+}
+
+test('settings (iOS): Dark, Português, then Delete all data returns to Welcome', async ({
+  page,
+  context,
+}) => {
+  const hosts = recordHosts(context);
+  const problems: string[] = [];
+  page.on('pageerror', (error) => problems.push(error.message));
+  await openSettings(page, 'mode=ios&fake=off,backup');
+
+  // Appearance applies at once.
+  const html = page.locator('html');
+  await page.getByTestId('appearance').getByRole('button', { name: 'Dark' }).click();
+  await expect(html).toHaveClass(/theme-dark/);
+  expect(await page.evaluate(() => localStorage.getItem('mp.appearance'))).toBe('dark');
+  const dark = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  expect(dark).not.toBe('rgb(238, 241, 239)');
+
+  // Language applies at once.
+  await page.getByTestId('row-language').click();
+  await page.getByRole('radio', { name: 'Português (Portugal)' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Definições' })).toBeVisible();
+  await expect(html).toHaveAttribute('lang', 'pt-PT');
+  await expect(page.getByRole('heading', { name: 'Região e visualização' })).toBeVisible();
+
+  // Delete all data: two confirmations, then Welcome with the defaults back.
+  await page.getByTestId('delete-all').click();
+  await page.getByTestId('delete-confirm').click();
+  await page.getByTestId('delete-yes').click();
+  await expect(page.getByTestId('page-welcome')).toBeVisible();
+  await expect(html).not.toHaveClass(/theme-dark/);
+  await expect(page.getByRole('button', { name: 'Get started' })).toBeVisible();
+
+  expect([...hosts].filter((h) => h !== 'localhost:4174')).toEqual([]);
+  expect(problems).toEqual([]);
+});
+
+test('settings (Material): Appearance chips, Android rows and the donation link', async ({
+  page,
+  context,
+}) => {
+  const hosts = recordHosts(context);
+  await openSettings(page, 'mode=md&fake=off,platform&platform=android');
+  await page.getByTestId('appearance').getByRole('button', { name: 'Dark' }).click();
+  await expect(page.locator('html')).toHaveClass(/theme-dark/);
+  // The test-flag build sets VITE_DONATION_URL (playwright.config.ts).
+  const support = page.getByTestId('row-support');
+  await expect(support).toHaveAttribute('href', 'https://example.org/donate');
+  await expect(support).toContainText('Opens the donation page in your browser');
+  await expect(page.getByTestId('row-battery')).toContainText('Reminders arriving late?');
+  expect([...hosts].filter((h) => h !== 'localhost:4174')).toEqual([]);
+});
+
+test('settings: the PWA has no support row', async ({ page }) => {
+  await openSettings(page, 'mode=md');
+  await expect(page.getByTestId('row-support')).toHaveCount(0);
+  await expect(page.getByTestId('row-battery')).toHaveCount(0);
+});
+
+test('settings (iOS platform): the support row opens the tip destination', async ({ page }) => {
+  await openSettings(page, 'mode=ios&fake=off,platform&platform=ios');
+  await page.getByTestId('row-support').click();
+  await expect(page.getByTestId('page-support')).toBeVisible();
+});
+
+test('settings: About shows the licence, Open Food Facts and the generated licence list', async ({
+  page,
+  context,
+}) => {
+  const hosts = recordHosts(context);
+  await openSettings(page, 'mode=ios');
+  await page.getByTestId('row-licence').click();
+  await expect(page.getByTestId('page-about')).toBeVisible();
+  await expect(page.getByTestId('licence-text')).toContainText('GPL-3.0-only');
+  await expect(page.getByTestId('exception-text')).toContainText('App-store permission');
+  await expect(page.getByTestId('about-source')).toHaveAttribute(
+    'href',
+    'https://github.com/TheIcarusWings/MyPrepstock',
+  );
+  await expect(page.getByTestId('off-odbl')).toContainText('ODbL');
+  await expect(page.getByTestId('off-ccbysa')).toContainText('CC BY-SA');
+  await expect(page.getByTestId('licence-row').first()).toBeVisible();
+  expect(await page.getByTestId('licence-row').count()).toBeGreaterThan(20);
+  expect([...hosts].filter((h) => h !== 'localhost:4174')).toEqual([]);
+});
+
+test('settings: a custom location can be added, and one with batches moves them first (E7)', async ({
+  page,
+}) => {
+  await openSettings(page, 'mode=ios');
+  await page.getByTestId('row-locations').click();
+  await expect(page.getByTestId('page-settings-locations')).toBeVisible();
+  await page.getByTestId('add-item').click();
+  await page.getByTestId('name-input').fill('Shed');
+  await page.getByTestId('name-save').click();
+  await expect(page.getByText('Shed', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Delete Pantry' }).click();
+  await expect(page.getByRole('dialog', { name: /^Move its \d+ batch(es)? to…$/ })).toBeVisible();
+  await page.getByRole('radio', { name: 'Shed' }).click();
+  await expect(page.getByText('Pantry', { exact: true })).toHaveCount(0);
+});

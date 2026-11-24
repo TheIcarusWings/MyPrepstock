@@ -24,6 +24,8 @@ describe('web PlatformService', () => {
       systemNotifications: false,
       snapshotFiles: false,
       tips: false,
+      // §10.7 rule 6: the PWA shows no support row at all.
+      donationLink: false,
     });
   });
 
