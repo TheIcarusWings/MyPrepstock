@@ -1,0 +1,185 @@
+{
+  "nav": {
+    "back": "Voltar",
+    "startOver": "Recomeçar"
+  },
+  "chips": {
+    "a11y": "As suas respostas até agora. Toque numa para a alterar",
+    "noExpiry": "Sem validade",
+    "filled": "Enchida {date}",
+    "container": "{count} × {size} L"
+  },
+  "resolving": "A procurar este código de barras…",
+  "found": {
+    "recognised": "Reconhecido neste telemóvel · funciona sem ligação",
+    "fromOff": "Encontrado no Open Food Facts",
+    "barcode": "Código de barras {barcode}",
+    "have": "Tem {batches, plural, one {# lote} other {# lotes}} · {quantity}",
+    "haveNone": "Ainda não tem nenhum",
+    "kept": "Guardado como {category}, em {unit}, normalmente em {location}. Só perguntamos a validade e quantos.",
+    "keptNoPlace": "Guardado como {category}, em {unit}. Perguntamos a validade, quantos e onde.",
+    "newBody": "O nome vem do Open Food Facts e fica guardado neste telemóvel. Pode alterá-lo mais tarde.",
+    "addMore": "Sim, juntar mais",
+    "addIt": "Sim, adicionar",
+    "notThis": "Não é este?"
+  },
+  "nf": {
+    "title": "Ainda não conhecemos este produto",
+    "offline": {
+      "title": "Código novo, guardado",
+      "body": "Este produto ainda não foi lido neste telemóvel e o nome não pode ser procurado sem internet. Dê-lhe um nome e continue. Os detalhes são sugeridos da próxima vez que a aplicação estiver aberta e com ligação, e nunca substituem o que escreveu."
+    },
+    "slow": {
+      "title": "A procura está a demorar",
+      "body": "Não foi possível procurar o nome a tempo. Dê-lhe um nome e continue. Os detalhes são sugeridos da próxima vez que a aplicação estiver aberta e com ligação, e nunca substituem o que escreveu."
+    },
+    "online": {
+      "body": "O Open Food Facts não tem este código de barras. Dê-lhe um nome e este telemóvel lembra-se dele, para que a próxima leitura seja preenchida sozinha."
+    },
+    "lookupOff": {
+      "body": "A procura em linha está desligada. Dê-lhe um nome e este telemóvel lembra-se dele."
+    },
+    "nameIt": "Dar um nome",
+    "scanAgain": "Ler outra vez",
+    "addToOff": "Adicionar ao Open Food Facts mais tarde (opcional)"
+  },
+  "name": {
+    "title": "O que é?",
+    "hint": "O nome que usaria em casa. Pode alterá-lo mais tarde.",
+    "placeholder": "Por exemplo: Velas",
+    "continue": "Continuar",
+    "size": "Tamanho de cada recipiente",
+    "sizes": "Tamanho do recipiente",
+    "other": "Outro",
+    "otherLabel": "Litros num recipiente",
+    "barcode": "Código de barras {barcode}"
+  },
+  "water": {
+    "defaultName": "Jerricã {size} L"
+  },
+  "cat": {
+    "title": "Que categoria?",
+    "hint": "Um toque. Isto decide para o que conta."
+  },
+  "exp": {
+    "title": "Quando termina a validade?",
+    "hint": "Toque num mês. O dia fica no fim desse mês.",
+    "hintExact": "A data exata está ligada: escolha o mês e depois o dia.",
+    "plus6": "+6 meses",
+    "plus12": "+1 ano",
+    "plus24": "+2 anos",
+    "yearPrev": "Ano anterior",
+    "yearNext": "Ano seguinte",
+    "none": "Sem validade",
+    "exact": "Data exata"
+  },
+  "day": {
+    "title": "Que dia?",
+    "hint": "{month} · toque no dia impresso na embalagem."
+  },
+  "fill": {
+    "title": "Quando a encheu?",
+    "hint": "A água que enche em casa é renovada {months, plural, one {# mês} other {# meses}} depois da data de enchimento.",
+    "today": "Hoje",
+    "yesterday": "Ontem",
+    "weekAgo": "Há uma semana",
+    "row": "{label} · {date}",
+    "refillBy": "renovar até {date}",
+    "another": "Outra data",
+    "anotherLabel": "Data de enchimento"
+  },
+  "qty": {
+    "title": "Quantos?",
+    "titleWater": "Quantos recipientes?",
+    "hint": "Conte o que está a guardar agora.",
+    "fewer": "Menos",
+    "more": "Mais",
+    "value": "Quantidade",
+    "packs": "Quantidades rápidas",
+    "done": "Concluído",
+    "helper": {
+      "water": "{count} × {size} L = {total} L, cerca de {days} dias de água. Cada recipiente mantém a sua data de enchimento.",
+      "volume": "{quantity} = {total}, cerca de {days} dias de água para o seu agregado.",
+      "default": "Pode mudar a unidade em Adicionar detalhes."
+    }
+  },
+  "loc": {
+    "title": "Onde vai guardar?",
+    "hint": "Um toque. Da próxima vez este produto vai para aqui sem perguntar.",
+    "lastUsed": "Último usado",
+    "usual": "Sítio habitual",
+    "new": "Novo sítio",
+    "newLabel": "Nome do novo sítio",
+    "newAdd": "Adicionar"
+  },
+  "saved": {
+    "title": "Adicionado",
+    "saving": "A guardar…",
+    "failed": "Não foi possível guardar. Liberte espaço e tente outra vez.",
+    "retry": "Tentar outra vez",
+    "line": {
+      "dated": "{quantity} · {location} · {when}",
+      "water": "{count} × {size} L jerricã · {when}"
+    },
+    "when": {
+      "expires": "Termina a {date}",
+      "none": "Sem validade",
+      "filled": "enchida a {date} · renovar até {refill}"
+    },
+    "batch": {
+      "merged": "Juntado ao seu lote de {location} ({date}): {before} → {after} {unit}",
+      "new": "Lote novo · {location} · {date}",
+      "newProduct": "Produto novo · primeiro lote",
+      "filledDate": "enchida a {date}"
+    },
+    "sub": {
+      "merged": "Mesma validade e mesmo sítio, por isso junta-se ao lote existente",
+      "mergedFilled": "Mesma data de enchimento e mesmo sítio, por isso junta-se ao lote existente",
+      "newBatch": "Validade ou sítio diferentes dos seus lotes existentes",
+      "foundNew": "Nome e tamanho do Open Food Facts, guardados neste dispositivo",
+      "offline": "Código guardado. Os detalhes são sugeridos quando tiver ligação",
+      "online": "Código memorizado neste telemóvel",
+      "manual": "Sem código de barras. Memorizado pelo nome",
+      "water": "{location} · cada recipiente mantém a sua data de enchimento para a renovação"
+    },
+    "cover": {
+      "water": "Autonomia de água: {before} → {after} dias",
+      "food": "Autonomia de comida: {before} → {after} dias",
+      "ofTarget": "{stock} de {target}",
+      "met": "{amounts}. A sua meta de {days} dias de {resource} está cumprida",
+      "short": "{amounts}. Faltam {short}",
+      "resource": "{resource, select, water {água} other {comida}}",
+      "notCountedWater": "Ainda não conta para a autonomia de água",
+      "notCountedWaterSub": "Junte o volume em detalhes e passa a contar",
+      "notCountedFood": "Ainda não conta para a autonomia de comida",
+      "notCountedFoodSub": "Junte as kcal em detalhes e passa a contar. A comida mantém-se em {days} dias",
+      "unchanged": "Autonomia de água e comida inalterada",
+      "unchangedSub": "Esta categoria conta para a lista de essenciais"
+    },
+    "usual": {
+      "question": "Tornar {location} o sítio habitual de {name}?",
+      "yes": "Sim",
+      "notNow": "Agora não",
+      "changed": "{location} é agora o sítio habitual deste produto.",
+      "kept": "{location} continua a ser o sítio habitual."
+    },
+    "scanNext": "Ler o seguinte",
+    "done": "Concluído"
+  },
+  "details": {
+    "title": "Adicionar detalhes",
+    "hint": "Opcional: uma nota, kcal, unidade",
+    "note": "Nota",
+    "unit": "Unidade",
+    "volume": "Volume de uma unidade",
+    "volumeHint": "Por exemplo 1,5 L ou 500 ml",
+    "mass": "Peso de uma unidade",
+    "massHint": "Por exemplo 500 g ou 1 kg",
+    "kcal": "Energia de uma unidade (kcal)",
+    "exactDay": "Dia exato da validade",
+    "save": "Guardar detalhes",
+    "savedMessage": "Detalhes guardados. Passam a contar a partir de agora.",
+    "invalid": "Verifique os campos assinalados.",
+    "failed": "Não foi possível guardar. Liberte espaço e tente outra vez."
+  }
+}

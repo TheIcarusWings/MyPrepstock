@@ -8,8 +8,9 @@ import {
   useIonViewDidEnter,
   useIonViewWillLeave,
 } from '@ionic/react';
-import { useState } from 'react';
-import { ROUTES } from '../../../routes';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import { addBarcodePath, addKindPath, ROUTES } from '../../../routes';
 import { getAppMode } from '../../theme/mode';
 import { ScanScreen, type ScanCallbacks } from './ScanScreen';
 import './ScanPage.css';
@@ -20,9 +21,20 @@ export function ScanPage(props: ScanCallbacks) {
   const mode = getAppMode();
   const router = useIonRouter();
   // Mounted means on screen; Ionic keeps tab pages mounted, so its view events refine that.
-  const [active, setActive] = useState(true);
-  useIonViewDidEnter(() => setActive(true));
-  useIonViewWillLeave(() => setActive(false));
+  const [viewActive, setViewActive] = useState(true);
+  useIonViewDidEnter(() => setViewActive(true));
+  useIonViewWillLeave(() => setViewActive(false));
+  // The add flow opens over this page (it is not a tab): the camera is released while it is open,
+  // and scanning resumes when the route comes back (docs/architecture.md 10.1 rule 10, 9.1).
+  const { pathname } = useLocation();
+  const onScanRoute = pathname === ROUTES.scanTab || pathname === ROUTES.scanFull;
+  const active = viewActive && onScanRoute;
+  const resumeScan = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    if (!onScanRoute) return;
+    resumeScan.current?.();
+    resumeScan.current = null;
+  }, [onScanRoute]);
 
   const close = () => {
     if (router.canGoBack()) router.goBack();
@@ -36,13 +48,20 @@ export function ScanPage(props: ScanCallbacks) {
           active={active}
           mode={mode}
           onClose={props.onClose ?? close}
-          {...withoutClose(props)}
+          // Scan detect and "Add without barcode" open the add flow (T16).
+          onDetected={
+            props.onDetected ??
+            ((detection, resume) => {
+              resumeScan.current = resume;
+              router.push(addBarcodePath(detection.barcode));
+            })
+          }
+          onAddWithoutBarcode={
+            props.onAddWithoutBarcode ??
+            ((kind) => router.push(addKindPath(kind === 'waterContainer' ? 'water' : 'item')))
+          }
         />
       </IonContent>
     </IonPage>
   );
-}
-
-function withoutClose({ onDetected, onAddWithoutBarcode }: ScanCallbacks): ScanCallbacks {
-  return { onDetected, onAddWithoutBarcode };
 }
