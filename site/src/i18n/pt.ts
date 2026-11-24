@@ -15,7 +15,7 @@ const pt: typeof en = {
   meta: {
     title: 'MyPrepstock: saiba quanto tempo duram as suas reservas',
     description:
-      'Um inventário gratuito e de código aberto para reservas de emergência: despensa de longa duração, água armazenada, combustível, medicamentos e mochilas. Lembretes de rotação e dias de cobertura. Totalmente sem ligação, sem conta, nada sai do dispositivo.',
+      'Um inventário gratuito e de código aberto para reservas de emergência: despensa de longa duração, água armazenada, combustível, medicamentos e mochilas. Lembretes de rotação e dias de cobertura. Totalmente sem ligação, sem conta, e o inventário nunca sai do dispositivo.',
     ogAlt: 'MyPrepstock. Coberto para 5 dias: a água acaba primeiro.',
   },
 
@@ -44,7 +44,7 @@ const pt: typeof en = {
     eyebrow: 'Inventário para quem se prepara',
     title: 'Saiba quanto tempo duram as suas reservas.',
     lead:
-      'O MyPrepstock é um inventário para quem leva a preparação a sério: despensa de longa duração, água armazenada, combustível, medicamentos, pilhas e mochilas de emergência. Regista o que tem, onde está e quando deve rodar, e calcula os seus dias de cobertura. Totalmente sem ligação. Sem conta. Nada sai do seu dispositivo.',
+      'O MyPrepstock é um inventário para quem leva a preparação a sério: despensa de longa duração, água armazenada, combustível, medicamentos, pilhas e mochilas de emergência. Regista o que tem, onde está e quando deve rodar, e calcula os seus dias de cobertura. Totalmente sem ligação. Sem conta. O seu inventário nunca sai do dispositivo.',
     cta: 'Seguir no GitHub',
     cta2: 'Ver como funciona',
     soon: 'Em breve na App Store e na Zapstore.',

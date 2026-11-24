@@ -13,7 +13,7 @@ export default {
   meta: {
     title: 'MyPrepstock: know how long your stores will last',
     description:
-      'A free, open-source inventory for emergency supplies: deep pantry, stored water, fuel, meds and go-bags. Rotation reminders and days of cover. Fully offline, no account, nothing leaves your device.',
+      'A free, open-source inventory for emergency supplies: deep pantry, stored water, fuel, meds and go-bags. Rotation reminders and days of cover. Fully offline, no account, and your inventory never leaves your device.',
     ogAlt: 'MyPrepstock. Covered for 5 days: water runs out first.',
   },
 
@@ -42,7 +42,7 @@ export default {
     eyebrow: 'Inventory for preparedness',
     title: 'Know how long your stores will last.',
     lead:
-      'MyPrepstock is an inventory for people who take preparedness seriously: deep pantry, stored water, fuel, meds, batteries and go-bags. It tracks what you have, where it is and when to rotate it, and works out your days of cover. Fully offline. No account. Nothing leaves your device.',
+      'MyPrepstock is an inventory for people who take preparedness seriously: deep pantry, stored water, fuel, meds, batteries and go-bags. It tracks what you have, where it is and when to rotate it, and works out your days of cover. Fully offline. No account. Your inventory never leaves your device.',
     cta: 'Follow on GitHub',
     cta2: 'See how it works',
     soon: 'Coming soon to the App Store and Zapstore.',
