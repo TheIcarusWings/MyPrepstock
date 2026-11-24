@@ -23,9 +23,13 @@ for the product and `CONTRIBUTING.md` for contributor rules; both apply here.
 - **i18n:** every user-facing string lives in translation files; add `en`
   and `pt-PT` together. No hard-coded household data: everything is
   configurable in onboarding/settings.
-- **Barcode scanning:** native Capacitor plugin on iOS/Android; bundled
-  ZXing (WebAssembly) fallback for the PWA. Do not rely on the browser
-  `BarcodeDetector` API.
+- **Barcode scanning:** `barcode-detector/ponyfill` (zxing-wasm) in the
+  WebView on every platform, with the `.wasm` bundled locally (never from a
+  CDN). Do not use ML Kit-based Capacitor scanner plugins (they link Google
+  ML Kit on Android) and do not rely on the browser `BarcodeDetector` API.
+  See `docs/adr/0003-wasm-barcode-scanner.md`.
+- **Architecture:** `docs/architecture.md` is the binding spec; each task
+  implements its contract in §19.
 - **Open Food Facts:** send a descriptive User-Agent with a generic contact
   (never the owner's personal email), respect rate limits, cache every
   result locally, show ODbL attribution.
