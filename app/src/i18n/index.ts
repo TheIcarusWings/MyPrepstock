@@ -75,6 +75,10 @@ const LAZY = {
     en: () => import('./locales/en/scan.json'),
     'pt-PT': () => import('./locales/pt-PT/scan.json'),
   },
+  kitReview: {
+    en: () => import('./locales/en/kitReview.json'),
+    'pt-PT': () => import('./locales/pt-PT/kitReview.json'),
+  },
 } satisfies Record<string, Record<Language, () => Promise<Bundle>>>;
 
 export type LazyNamespace = keyof typeof LAZY;
@@ -88,6 +92,7 @@ type AllResources = (typeof resources)['en'] & {
   inventory: typeof import('./locales/en/inventory.json');
   item: typeof import('./locales/en/item.json');
   scan: typeof import('./locales/en/scan.json');
+  kitReview: typeof import('./locales/en/kitReview.json');
 };
 declare module 'i18next' {
   interface CustomTypeOptions {

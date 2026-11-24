@@ -1,0 +1,65 @@
+{
+  "title": "Kit review",
+  "close": "Close",
+  "saved": "Saved as you go",
+  "subtitle": "{months, plural, =1 {Monthly check} =6 {Six-monthly check} =12 {Yearly check} other {Check every # months}} · started {date}",
+  "progress": {
+    "done": "{done} of {total} checks done",
+    "minutesLeft": "About {minutes} minutes left"
+  },
+  "sections": {
+    "places": "Confirm quantities, shelf by shelf",
+    "dates": "Check dates",
+    "supplies": "Water, light and power",
+    "note": "Note for next time"
+  },
+  "check": {
+    "checked": "{title} checked",
+    "notChecked": "{title} not checked yet",
+    "loc": {
+      "confirmed": "{count, plural, one {# batch} other {# batches}} confirmed",
+      "toCheck": "{count, plural, one {# batch} other {# batches}} to check",
+      "empty": "Nothing stored here",
+      "removed": "Place removed"
+    },
+    "dates": {
+      "title": "Use or replace what is due",
+      "expired": "{count} expired",
+      "within": "{count} within {days} days",
+      "none": "Nothing is due in the next {days} days",
+      "open": "Open the Expiring list"
+    },
+    "waterRefill": {
+      "title": "Refill self-filled water",
+      "detail": "{count, plural, one {# container} other {# containers}}, filled {filled} · due {due}",
+      "detailCount": "{count, plural, one {# container} other {# containers}}"
+    },
+    "lightPower": {
+      "title": "Test torch and spare batteries",
+      "detail": "{items}. Switch on for 10 seconds",
+      "hint": "Switch on for 10 seconds"
+    },
+    "essentials": {
+      "title": "Review the essentials checklist",
+      "detail": "{met} of {total}",
+      "missing": "{met} of {total} · missing: {items}",
+      "more": "{items} and {count} more"
+    }
+  },
+  "note": {
+    "label": "Note for next time",
+    "placeholder": "Optional, for example what to buy"
+  },
+  "footer": {
+    "next": "Next review after this one: {date}",
+    "markDone": "Mark review done"
+  },
+  "error": {
+    "save": "Could not save. Try again."
+  },
+  "done": {
+    "title": "Review done",
+    "completed": "Completed {date}",
+    "next": "Next review: {date}"
+  }
+}

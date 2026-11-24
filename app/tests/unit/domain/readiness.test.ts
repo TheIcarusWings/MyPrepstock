@@ -23,6 +23,7 @@ import {
   sampleHousehold,
   samplePets,
   sampleProducts,
+  sampleProductsForTestPreset,
   sampleSettings,
 } from '../../fixtures/sample-household';
 
@@ -267,7 +268,7 @@ describe('§8.3 overall cover, limiting, not counted', () => {
 });
 
 describe('§8.11 essentials checklist (test preset)', () => {
-  const statuses = essentialsStatus(testPreset.essentials, sampleHousehold, sampleProducts, sampleBatches, sample);
+  const statuses = essentialsStatus(testPreset.essentials, sampleHousehold, sampleProductsForTestPreset, sampleBatches, sample);
   it('radio and whistle are 0 of 1, six of eight met', () => {
     const missing = statuses.filter((s) => !s.met);
     expect(missing.map((s) => [s.item.id, s.have, s.needed])).toEqual([
@@ -278,7 +279,7 @@ describe('§8.11 essentials checklist (test preset)', () => {
   });
   it('batteries needed 4, have 8; needed scales with people', () => {
     expect(statuses.find((s) => s.item.id === 'batteries')).toMatchObject({ needed: 4, have: 8, met: true });
-    const scaled = essentialsStatus([{ ...testPreset.essentials[0]!, base: 1, perPerson: 2 }], sampleHousehold, sampleProducts, sampleBatches, sample);
+    const scaled = essentialsStatus([{ ...testPreset.essentials[0]!, base: 1, perPerson: 2 }], sampleHousehold, sampleProductsForTestPreset, sampleBatches, sample);
     expect(scaled[0]?.needed).toBe(7);
     expect(scaled[0]?.met).toBe(false);
   });
@@ -286,7 +287,7 @@ describe('§8.11 essentials checklist (test preset)', () => {
     expect(statuses.find((s) => s.item.id === 'painkiller')).toMatchObject({ have: 20, met: true });
   });
   it('tombstoned products and batches do not count', () => {
-    const prods = sampleProducts.map((p) => (p.id === 'p_kit' ? { ...p, deletedAt: 'x' } : p));
+    const prods = sampleProductsForTestPreset.map((p) => (p.id === 'p_kit' ? { ...p, deletedAt: 'x' } : p));
     const bs = sampleBatches.map((b) => (b.id === 'b_gas' ? { ...b, deletedAt: 'x' } : b));
     const s = essentialsStatus(testPreset.essentials, sampleHousehold, prods, bs, sample);
     expect(s.find((x) => x.item.id === 'firstAid')?.have).toBe(0);
@@ -305,7 +306,7 @@ describe('§8.11 essentials checklist (test preset)', () => {
 });
 
 describe('§8.12 gap list', () => {
-  const gaps = gapList({ readiness: sample, essentials: essentialsStatus(testPreset.essentials, sampleHousehold, sampleProducts, sampleBatches, sample), categories: sampleCategories, products: sampleProducts, batches: sampleBatches, today: SAMPLE_TODAY });
+  const gaps = gapList({ readiness: sample, essentials: essentialsStatus(testPreset.essentials, sampleHousehold, sampleProductsForTestPreset, sampleBatches, sample), categories: sampleCategories, products: sampleProductsForTestPreset, batches: sampleBatches, today: SAMPLE_TODAY });
   it('has 4 gaps in order: water, food, essentials, not counted', () => {
     expect(gaps.map((g) => g.kind)).toEqual(['water', 'food', 'essentials', 'notCounted']);
   });
@@ -330,8 +331,8 @@ describe('§8.12 gap list', () => {
       { ...testPreset.essentials[0]!, id: 'food', rule: { kind: 'foodTarget' as const } },
       ...testPreset.essentials,
     ];
-    const statuses = essentialsStatus(withTargets, sampleHousehold, sampleProducts, sampleBatches, sample);
-    const rows = gapList({ readiness: sample, essentials: statuses, categories: sampleCategories, products: sampleProducts, batches: sampleBatches, today: SAMPLE_TODAY });
+    const statuses = essentialsStatus(withTargets, sampleHousehold, sampleProductsForTestPreset, sampleBatches, sample);
+    const rows = gapList({ readiness: sample, essentials: statuses, categories: sampleCategories, products: sampleProductsForTestPreset, batches: sampleBatches, today: SAMPLE_TODAY });
     expect(rows.map((g) => g.kind)).toEqual(['water', 'food', 'essentials', 'notCounted']);
     const row = rows.find((g) => g.kind === 'essentials');
     expect(row?.kind === 'essentials' && row.missing.map((m) => m.item.id)).toEqual(['radio', 'whistle']);
@@ -345,11 +346,11 @@ describe('§8.12 gap list', () => {
     ];
     const statuses = essentialsStatus(items, sampleHousehold, [], [], sample);
     expect(statuses.every((s) => !s.met)).toBe(true);
-    const rows = gapList({ readiness: sample, essentials: statuses, categories: sampleCategories, products: sampleProducts, batches: sampleBatches, today: SAMPLE_TODAY });
+    const rows = gapList({ readiness: sample, essentials: statuses, categories: sampleCategories, products: sampleProductsForTestPreset, batches: sampleBatches, today: SAMPLE_TODAY });
     expect(rows.some((g) => g.kind === 'essentials')).toBe(false);
   });
   it('pet food row appears when dog food is short; no gaps when everything is met', () => {
-    const low = sampleProducts.map((p) => (p.id === 'p_racao' ? { ...p, massG: 750 } : p));
+    const low = sampleProductsForTestPreset.map((p) => (p.id === 'p_racao' ? { ...p, massG: 750 } : p));
     const r = computeReadiness(input({ products: low }));
     const rows = gapList({ readiness: r, essentials: [], categories: sampleCategories, products: low, batches: sampleBatches, today: SAMPLE_TODAY });
     expect(rows.find((g) => g.kind === 'petFood')).toEqual({ kind: 'petFood', petType: 'dog', short: 1000 });
@@ -357,7 +358,7 @@ describe('§8.12 gap list', () => {
     expect(gapList({ readiness: full, essentials: [], categories: sampleCategories, products: [], batches: [], today: SAMPLE_TODAY })).toEqual([]);
   });
   it('water example is omitted when there is no standard water product', () => {
-    const rows = gapList({ readiness: sample, essentials: [], categories: sampleCategories, products: [sampleProducts[0]!], batches: sampleBatches, today: SAMPLE_TODAY });
+    const rows = gapList({ readiness: sample, essentials: [], categories: sampleCategories, products: [sampleProductsForTestPreset[0]!], batches: sampleBatches, today: SAMPLE_TODAY });
     expect(rows[0]).toEqual({ kind: 'water', short: 17500, example: null });
   });
   it('food extra days is at least 1 and rounds', () => {
@@ -369,9 +370,9 @@ describe('§8.12 gap list', () => {
   });
   it('water example skips tombstoned products, non-water categories and empty stock', () => {
     const products = [
-      { ...sampleProducts[1]!, deletedAt: 'x' },
-      { ...sampleProducts[2]!, categoryId: 'cat_food' },
-      sampleProducts[3]!,
+      { ...sampleProductsForTestPreset[1]!, deletedAt: 'x' },
+      { ...sampleProductsForTestPreset[2]!, categoryId: 'cat_food' },
+      sampleProductsForTestPreset[3]!,
     ];
     const batches = sampleBatches.filter((b) => b.productId !== 'p_agua5');
     const rows = gapList({ readiness: sample, essentials: [], categories: sampleCategories, products, batches, today: SAMPLE_TODAY });

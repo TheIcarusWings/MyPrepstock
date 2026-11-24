@@ -118,6 +118,11 @@ const day = (productId: string, id: string, locationId: string, quantity: number
 const none = (productId: string, id: string, locationId: string, quantity: number): Batch =>
   makeBatch(id, { productId, locationId, quantity });
 
+// Checklist links use the ids of the real Portugal preset (presets/pt.ts): firstAidKit, medication
+// (paracetamol) and torch. Radio, whistle and powerBank have no product (AA batteries are not a power
+// bank). The preset has no line for stove gas, matches or AA batteries, so those stay unlinked.
+// `sampleProductsForTestPreset` restores the ids of tests/fixtures/preset-test.ts for the unit tests
+// that deliberately use that preset.
 export const sampleProducts: Product[] = [
   makeProduct('p_jerrican', { name: 'Jerrican 10 L', categoryId: 'cat_water', kind: 'waterContainer', unit: 'container', volumeMl: 10000, usualLocationId: 'loc_garage' }),
   makeProduct('p_agua15', { name: 'Água mineral 1.5 L', categoryId: 'cat_water', barcode: '5601045300150', source: 'off', unit: 'bottle', volumeMl: 1500, usualLocationId: 'loc_garage' }),
@@ -132,14 +137,27 @@ export const sampleProducts: Product[] = [
   makeProduct('p_grao', { name: 'Grão-de-bico cozido 540 g', categoryId: 'cat_food', unit: 'jar', massG: 540, kcalPerUnit: 465 }),
   makeProduct('p_atum', { name: 'Atum em azeite 120 g', categoryId: 'cat_food', unit: 'can', massG: 120, kcalPerUnit: 230 }),
   makeProduct('p_mel', { name: 'Mel 500 g', categoryId: 'cat_food', unit: 'jar', massG: 500, needsDetails: 1 }),
-  makeProduct('p_paracetamol', { name: 'Paracetamol 500 mg', categoryId: 'cat_medicine', unit: 'tablet', essentialId: 'painkiller' }),
-  makeProduct('p_kit', { name: 'Kit de primeiros socorros', categoryId: 'cat_medicine', unit: 'kit', essentialId: 'firstAid' }),
+  makeProduct('p_paracetamol', { name: 'Paracetamol 500 mg', categoryId: 'cat_medicine', unit: 'tablet', essentialId: 'medication' }),
+  makeProduct('p_kit', { name: 'Kit de primeiros socorros', categoryId: 'cat_medicine', unit: 'kit', essentialId: 'firstAidKit' }),
   makeProduct('p_racao', { name: 'Ração para cão 3 kg', categoryId: 'cat_pets', unit: 'bag', massG: 3000, petType: 'dog' }),
-  makeProduct('p_gas', { name: 'Gás para fogareiro 230 g', categoryId: 'cat_fuel_cooking', unit: 'cartridge', essentialId: 'stoveGas' }),
-  makeProduct('p_pilhas', { name: 'Pilhas AA', categoryId: 'cat_light_power', unit: 'battery', essentialId: 'batteries' }),
+  makeProduct('p_gas', { name: 'Gás para fogareiro 230 g', categoryId: 'cat_fuel_cooking', unit: 'cartridge' }),
+  makeProduct('p_pilhas', { name: 'Pilhas AA', categoryId: 'cat_light_power', unit: 'battery' }),
   makeProduct('p_lanterna', { name: 'Lanterna', categoryId: 'cat_light_power', unit: 'custom', unitLabel: 'torch', essentialId: 'torch' }),
-  makeProduct('p_fosforos', { name: 'Fósforos', categoryId: 'cat_fuel_cooking', unit: 'box', essentialId: 'matches' }),
+  makeProduct('p_fosforos', { name: 'Fósforos', categoryId: 'cat_fuel_cooking', unit: 'box' }),
 ];
+
+const TEST_PRESET_LINKS: Record<string, string> = {
+  p_paracetamol: 'painkiller',
+  p_kit: 'firstAid',
+  p_gas: 'stoveGas',
+  p_pilhas: 'batteries',
+  p_fosforos: 'matches',
+};
+
+/** The sample products linked to the lines of the test preset (preset-test.ts), not the Portugal one. */
+export const sampleProductsForTestPreset: Product[] = sampleProducts.map((p) =>
+  p.id in TEST_PRESET_LINKS ? { ...p, essentialId: TEST_PRESET_LINKS[p.id] as string } : p,
+);
 
 export const sampleBatches: Batch[] = [
   makeBatch('b_jerrican', { productId: 'p_jerrican', locationId: 'loc_garage', quantity: 2, filledOn: '2026-06-12' }),

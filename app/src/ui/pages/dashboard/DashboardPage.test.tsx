@@ -84,10 +84,12 @@ describe('Dashboard page, sample household', () => {
   it('essentials row follows the Portugal preset (14 lines) and never lists water or food', async () => {
     await renderDashboard('ios', { seed: 'sample' });
     const row = await screen.findByTestId('gap-essentials');
-    // Of the fixture's checklist links only the torch is a Portugal preset id; water and food are
-    // unmet lines of the checklist but have their own rows, so 11 are listed and 1 of 14 is met.
-    expect(text(row)).toMatch(/^11 essentials missing\s?First-aid kit: 0 of 1 · /);
-    expect(text(row)).toMatch(/Fire extinguisher: 0 of 1\s?1 of 14$/);
+    // The fixture links the first-aid kit, paracetamol (usual medication) and the torch to Portugal
+    // preset lines: 3 of 14 are met. Water and food are unmet lines of the checklist but have their
+    // own rows, so 9 are listed (radio, whistle and the phone power bank among them).
+    expect(text(row)).toMatch(/^9 essentials missing\s?Personal hygiene products: 0 of 1 · /);
+    expect(text(row)).toMatch(/Radio: 0 of 1 · Whistle: 0 of 1 · Phone power bank: 0 of 1 · /);
+    expect(text(row)).toMatch(/Fire extinguisher: 0 of 1\s?3 of 14$/);
     expect(text(row)).not.toMatch(/water|food/i);
     expect(text(screen.getByTestId('gap-count'))).toBe('4 gaps');
     const rows = within(screen.getByTestId('gaps')).getAllByRole('link');
@@ -113,7 +115,7 @@ describe('Dashboard page, sample household', () => {
     fireEvent.click(await screen.findByTestId('gap-essentials'));
     await screen.findByTestId('page-inventory');
     await waitFor(() => expect(screen.getByTestId('filter-count')).toHaveTextContent('1'));
-    await waitFor(() => expect(screen.getAllByTestId('inventory-row')).toHaveLength(6));
+    await waitFor(() => expect(screen.getAllByTestId('inventory-row')).toHaveLength(3));
   });
 
   it('"See all 8" opens the Expiring tab', async () => {

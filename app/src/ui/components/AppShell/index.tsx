@@ -25,6 +25,11 @@ const ItemPage = lazy(() =>
   withNamespaces(['item', 'inventory'], () => import('../../pages/item/ItemPage')),
 );
 
+// The Kit review is a modal over the current tab, so its own chunk (docs/architecture.md 11.5, 18.1).
+const KitReviewPage = lazy(() =>
+  withNamespaces(['kitReview', 'inventory'], () => import('../../pages/kitReview/KitReviewPage')),
+);
+
 interface TabSpec {
   tab: string;
   href: string;
@@ -155,6 +160,15 @@ export function AppShell({ home = ROUTES.home }: { home?: string }) {
         exact
         path={ROUTES.add}
         render={gated(() => (mode === 'md' ? <ScanPage /> : <Redirect to={ROUTES.scanTab} />))}
+      />
+      <Route
+        exact
+        path={ROUTES.kitReview}
+        render={gated(() => (
+          <Suspense fallback={null}>
+            <KitReviewPage />
+          </Suspense>
+        ))}
       />
       <Route exact path="/" render={() => <Redirect to={home} />} />
     </IonRouterOutlet>
