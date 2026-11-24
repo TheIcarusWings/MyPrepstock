@@ -1016,7 +1016,7 @@ export interface OffAttribution {
 }
 ```
 
-1. **Request.** `GET {BASE}/api/v3.6/product/{barcode}.json?fields=code,product_name,brands,quantity,product_quantity,product_quantity_unit,nutriments,categories_tags,lang&lc={en|pt}`
+1. **Request.** `GET {BASE}/api/v3.6/product/{barcode}.json?fields=code,product_name,brands,quantity,product_quantity,product_quantity_unit,nutrition,nutriments,categories_tags,lang&lc={en|pt}`
    - `BASE` = `https://world.openfoodfacts.org` in production builds; `https://world.openfoodfacts.net` (staging, basic auth `off:off`) in development and tests, selected by `VITE_OFF_BASE`. A unit test asserts that a production build contains no `.net` host.
    - Headers on native: `User-Agent: MyPrepstock/<appVersion> (hello@myprepstock.com)`, `Accept: application/json`. The call uses `CapacitorHttp.get` directly; the global `fetch` patch stays disabled (`CapacitorHttp: { enabled: false }`).
    - On the PWA the browser sets its own User-Agent; the client adds `&app_name=MyPrepstock&app_version=<appVersion>` to identify itself. **[Owner decision, 24 Nov 2026]** whether Open Food Facts accepts this as identification is unconfirmed (Q16).
@@ -1030,7 +1030,7 @@ export interface OffAttribution {
 | `brand` | `brands` | first comma-separated value |
 | `quantityText` | `quantity` | as is |
 | `volumeMl` / `massG` | `product_quantity` + `product_quantity_unit` | `ml`, `cl`, `l` → ml; `g`, `kg` → g; anything else → null |
-| `kcalPer100`, `kcalBasis` | `nutriments['energy-kcal_100g']` | basis `'ml'` when a volume was parsed, else `'g'` |
+| `kcalPer100`, `kcalBasis` | `nutrition.aggregated_set` energy-kcal per 100 (API v3.5+), falling back to the legacy `nutriments['energy-kcal_100g']` (verified against staging during T15) | basis `'ml'` when a volume was parsed, else `'g'` |
 | `categoryHint` | `categories_tags` | contains `en:waters` → `cat_water`; contains `en:pet-foods` (or a child tag) → `cat_pets`; any other non-empty list → `cat_food`; empty → null |
 | `lang` | `lang` | as is |
 
