@@ -8,6 +8,7 @@
     "inventory": "Inventory",
     "scan": "Scan",
     "expiring": "Expiring",
+    "expiringBadge": "{count} to act on",
     "settings": "Settings"
   },
   "empty": {
