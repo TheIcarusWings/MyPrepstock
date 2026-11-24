@@ -49,7 +49,8 @@ export default defineConfig({
       command:
         'npx vite build --outDir dist-testflags --emptyOutDir --logLevel warn && ' +
         'npx vite preview --outDir dist-testflags --port 4174 --strictPort --host localhost',
-      env: { VITE_TEST_FLAGS: '1' },
+      // VITE_DONATION_URL: the Android support row of tests/e2e/settings.spec.ts.
+      env: { VITE_TEST_FLAGS: '1', VITE_DONATION_URL: 'https://example.org/donate' },
       url: 'http://localhost:4174',
       reuseExistingServer: false,
       timeout: 180_000,

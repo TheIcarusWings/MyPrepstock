@@ -5,7 +5,7 @@
 //   md mode:  four-destination navigation bar (no Scan) plus an extended "Scan" FAB on Dashboard and
 //             Inventory; Scan opens as a full-screen page at /scan.
 import { IonLabel, IonRouterOutlet, IonTabBar, IonTabButton, IonTabs } from '@ionic/react';
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Redirect, Route, useHistory, useLocation } from 'react-router-dom';
 import { withNamespaces } from '../../../i18n';
@@ -14,7 +14,6 @@ import { DashboardPage } from '../../pages/dashboard/DashboardPage';
 import { ExpiringPage } from '../../pages/expiring/ExpiringPage';
 import { InventoryPage } from '../../pages/inventory/InventoryPage';
 import { ScanPage } from '../../pages/scan/ScanPage';
-import { SettingsPage } from '../../pages/settings/SettingsPage';
 import { useSettings } from '../../hooks/useInventory';
 import { getAppMode } from '../../theme/mode';
 import { Icon, type IconName } from '../Icon';
@@ -24,6 +23,24 @@ import './AppShell.css';
 const ItemPage = lazy(() =>
   withNamespaces(['item', 'inventory'], () => import('../../pages/item/ItemPage')),
 );
+
+// Settings is a lazy chunk too (it brings the onboarding editors with it): `onboarding` strings load with it.
+const loadSettings = () =>
+  withNamespaces(['settings', 'onboarding'], () => import('../../pages/settings'));
+const SettingsPage = lazy(() => loadSettings().then((m) => ({ default: m.SettingsPage })));
+const HouseholdSettingsPage = lazy(() =>
+  loadSettings().then((m) => ({ default: m.HouseholdSettingsPage })),
+);
+const TargetsSettingsPage = lazy(() =>
+  loadSettings().then((m) => ({ default: m.TargetsSettingsPage })),
+);
+const CategoriesPage = lazy(() => loadSettings().then((m) => ({ default: m.CategoriesPage })));
+const LocationsPage = lazy(() => loadSettings().then((m) => ({ default: m.LocationsPage })));
+const RemindersPage = lazy(() => loadSettings().then((m) => ({ default: m.RemindersPage })));
+const AboutPage = lazy(() => loadSettings().then((m) => ({ default: m.AboutPage })));
+const PendingPage = lazy(() => loadSettings().then((m) => ({ default: m.PendingPage })));
+
+const lazyRoute = (page: JSX.Element) => () => <Suspense fallback={null}>{page}</Suspense>;
 
 interface TabSpec {
   tab: string;
@@ -87,7 +104,34 @@ function TabsLayout({ mode }: { mode: 'ios' | 'md' }) {
           />
           <Route exact path={ROUTES.scanTab} component={ScanPage} />
           <Route exact path={ROUTES.expiring} component={ExpiringPage} />
-          <Route exact path={ROUTES.settings} component={SettingsPage} />
+          <Route exact path={ROUTES.settings} render={lazyRoute(<SettingsPage />)} />
+          <Route
+            exact
+            path={ROUTES.settingsHousehold}
+            render={lazyRoute(<HouseholdSettingsPage />)}
+          />
+          <Route exact path={ROUTES.settingsTargets} render={lazyRoute(<TargetsSettingsPage />)} />
+          <Route exact path={ROUTES.settingsCategories} render={lazyRoute(<CategoriesPage />)} />
+          <Route exact path={ROUTES.settingsLocations} render={lazyRoute(<LocationsPage />)} />
+          <Route exact path={ROUTES.settingsReminders} render={lazyRoute(<RemindersPage />)} />
+          <Route exact path={ROUTES.settingsAbout} render={lazyRoute(<AboutPage />)} />
+          {/* Screens of later tasks (Export and import T18, Print T19, tip jar T21): the row leads
+              to a page frame until they land. */}
+          <Route
+            exact
+            path={ROUTES.settingsData}
+            render={lazyRoute(<PendingPage testId="page-data" titleKey="data.export" />)}
+          />
+          <Route
+            exact
+            path={ROUTES.settingsPrint}
+            render={lazyRoute(<PendingPage testId="page-print" titleKey="data.print" />)}
+          />
+          <Route
+            exact
+            path={ROUTES.settingsSupport}
+            render={lazyRoute(<PendingPage testId="page-support" titleKey="about.support" />)}
+          />
           <Redirect exact from={ROUTES.tabs} to={ROUTES.home} />
         </IonRouterOutlet>
         <IonTabBar
@@ -123,10 +167,20 @@ export function AppShell({ home = ROUTES.home }: { home?: string }) {
   // Set by Finish before the live settings query has delivered the completed row.
   const [finished, setFinished] = useState(false);
   const bootCompleted = home !== ROUTES.welcome;
-  const completed =
-    finished || (settings ? settings.onboardingCompletedAt !== null : bootCompleted);
+  // The stored row once it has loaded, else what the start-up gate decided.
+  const storedCompleted = settings ? settings.onboardingCompletedAt !== null : bootCompleted;
+  const completed = finished || storedCompleted;
+  // "Delete all data" empties the settings row again: Finish no longer counts, and Welcome opens.
+  const wasStored = useRef(false);
+  useEffect(() => {
+    if (storedCompleted) wasStored.current = true;
+    else if (settings && wasStored.current) {
+      wasStored.current = false;
+      setFinished(false);
+    }
+  }, [storedCompleted, settings]);
   const onboarding = (page: JSX.Element) => () =>
-    bootCompleted ? <Redirect to={ROUTES.home} /> : <Suspense fallback={null}>{page}</Suspense>;
+    storedCompleted ? <Redirect to={ROUTES.home} /> : <Suspense fallback={null}>{page}</Suspense>;
   const gated = (page: () => JSX.Element) => () =>
     completed ? page() : <Redirect to={ROUTES.welcome} />;
   return (

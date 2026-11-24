@@ -22,7 +22,13 @@ export const ROUTES = {
   settingsHousehold: '/tabs/settings/household',
   settingsTargets: '/tabs/settings/targets',
   settingsReminders: '/tabs/settings/reminders',
+  settingsCategories: '/tabs/settings/categories',
+  settingsLocations: '/tabs/settings/locations',
   settingsData: '/tabs/settings/data',
+  /** Entry point of "Print inventory sheet" (T19 builds the screen). */
+  settingsPrint: '/tabs/settings/print',
+  /** iOS "Support MyPrepstock": the tip-jar sheet is built by T21. */
+  settingsSupport: '/tabs/settings/support',
   settingsAbout: '/tabs/settings/about',
 
   /** Modal over the current tab. */

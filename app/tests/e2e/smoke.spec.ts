@@ -48,7 +48,7 @@ test('the PWA shell loads offline and never talks to another host', async ({ pag
   await expect(page.getByRole('tab', { name: 'Inventory' })).toBeVisible();
   await page.getByRole('tab', { name: 'Settings' }).click();
   await expect(page.getByTestId('page-settings')).toBeVisible();
-  await expect(page.getByText('Nothing here yet.').last()).toBeVisible();
+  await expect(page.getByTestId('row-household')).toBeVisible();
 
   expect([...hosts].filter((host) => !ALLOWED_HOSTS.has(host))).toEqual([]);
   expect(problems).toEqual([]);

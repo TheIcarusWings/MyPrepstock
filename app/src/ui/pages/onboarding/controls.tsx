@@ -54,6 +54,8 @@ export function NumberStepper({
 export interface SegmentOption<T extends string | number> {
   value: T;
   label: string;
+  /** Spoken name when it differs from the visible label (it must contain the label). */
+  ariaLabel?: string;
 }
 
 export function Segmented<T extends string | number>({
@@ -87,6 +89,7 @@ export function Segmented<T extends string | number>({
           type="button"
           className={o.value === selected ? 'on' : undefined}
           aria-pressed={o.value === selected}
+          aria-label={o.ariaLabel}
           onClick={() => onSelect(o.value)}
         >
           {o.label}

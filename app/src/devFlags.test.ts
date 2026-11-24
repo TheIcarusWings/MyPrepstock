@@ -18,10 +18,16 @@ describe('dev flags', () => {
     expect(parseDevFlags('?seed=other', true).seed).toBeUndefined();
   });
 
+  it('reads ?platform only as ios, android or web', () => {
+    expect(parseDevFlags('?platform=android', true).platform).toBe('android');
+    expect(parseDevFlags('?platform=linux', true).platform).toBeUndefined();
+  });
+
   it('ignores everything in a production build', () => {
     const flags = parseDevFlags('?mode=ios&fake=platform&seed=sample', false);
     expect(flags.mode).toBeUndefined();
     expect(flags.fake.size).toBe(0);
     expect(flags.seed).toBeUndefined();
+    expect(flags.platform).toBeUndefined();
   });
 });
