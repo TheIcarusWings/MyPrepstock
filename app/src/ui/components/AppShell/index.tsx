@@ -5,6 +5,7 @@
 //   md mode:  four-destination navigation bar (no Scan) plus an extended "Scan" FAB on Dashboard and
 //             Inventory; Scan opens as a full-screen page at /scan.
 import { IonLabel, IonRouterOutlet, IonTabBar, IonTabButton, IonTabs } from '@ionic/react';
+import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Redirect, Route, useHistory, useLocation } from 'react-router-dom';
 import { ROUTES } from '../../../routes';
@@ -17,6 +18,9 @@ import { SettingsPage } from '../../pages/settings/SettingsPage';
 import { getAppMode } from '../../theme/mode';
 import { Icon, type IconName } from '../Icon';
 import './AppShell.css';
+
+// Item detail is a lazy chunk (docs/architecture.md 18.1: initial JS budget).
+const ItemPage = lazy(() => import('../../pages/item/ItemPage'));
 
 interface TabSpec {
   tab: string;
@@ -63,6 +67,15 @@ function TabsLayout({ mode }: { mode: 'ios' | 'md' }) {
         <IonRouterOutlet>
           <Route exact path={ROUTES.dashboard} component={DashboardPage} />
           <Route exact path={ROUTES.inventory} component={InventoryPage} />
+          <Route
+            exact
+            path={ROUTES.inventoryItem}
+            render={() => (
+              <Suspense fallback={null}>
+                <ItemPage />
+              </Suspense>
+            )}
+          />
           <Route exact path={ROUTES.scanTab} component={ScanPage} />
           <Route exact path={ROUTES.expiring} component={ExpiringPage} />
           <Route exact path={ROUTES.settings} component={SettingsPage} />
