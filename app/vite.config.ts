@@ -1,0 +1,64 @@
+// SPDX-License-Identifier: GPL-3.0-only
+import { readFileSync } from 'node:fs';
+import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
+import type { Plugin } from 'vite';
+import { defineConfig } from 'vitest/config';
+
+const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf-8')) as {
+  version: string;
+};
+
+/**
+ * The CSP in index.html (architecture §15.2) is the production policy. The dev server injects an
+ * inline React-refresh script and talks to its own websocket, so only in `vite serve` the policy
+ * is relaxed for those two things. A production build never contains the relaxed policy.
+ */
+function devCsp(): Plugin {
+  return {
+    name: 'mp-dev-csp',
+    apply: 'serve',
+    transformIndexHtml(html) {
+      return html
+        .replace("script-src 'self'", "script-src 'self' 'unsafe-inline'")
+        .replace("connect-src 'self'", "connect-src 'self' ws://localhost:* ws://127.0.0.1:*");
+    },
+  };
+}
+
+export default defineConfig({
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+  },
+  plugins: [
+    react(),
+    devCsp(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      injectRegister: false,
+      // The manifest is a static file in public/ (architecture §2).
+      manifest: false,
+      workbox: {
+        // App shell, fonts, theme-init script and (later) the scanner .wasm are precached.
+        globPatterns: ['**/*.{js,css,html,woff2,svg,png,webmanifest,wasm,json}'],
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        navigateFallback: 'index.html',
+        cleanupOutdatedCaches: true,
+        // The first visit must already be controlled so a reload straight after works offline.
+        skipWaiting: true,
+        clientsClaim: true,
+      },
+    }),
+  ],
+  build: {
+    target: 'es2022',
+    sourcemap: false,
+  },
+  server: { host: 'localhost' },
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['src/test/setup.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
+    css: false,
+  },
+});

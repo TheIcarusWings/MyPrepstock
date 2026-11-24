@@ -1,0 +1,43 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// PlatformService contract: docs/architecture.md section 10.8.
+
+export type Platform = 'ios' | 'android' | 'web';
+
+export interface PlatformCapabilities {
+  systemNotifications: boolean;
+  snapshotFiles: boolean;
+  tips: boolean;
+  donationLink: boolean;
+  openAppSettings: boolean;
+  haptics: boolean;
+  shareFiles: boolean;
+}
+
+export type ShareResult = 'shared' | 'saved' | 'cancelled' | 'failed';
+export type HapticKind = 'selection' | 'success' | 'warning';
+
+export interface PlatformService {
+  readonly platform: Platform;
+  /** "1.0.0" */
+  readonly appVersion: string;
+  /** "1" */
+  readonly buildNumber: string;
+  readonly capabilities: PlatformCapabilities;
+  // connectivity
+  isOnline(): boolean;
+  onOnlineChange(cb: (online: boolean) => void): () => void;
+  // lifecycle
+  onResume(cb: () => void): () => void;
+  onPause(cb: () => void): () => void;
+  /** Android; return true from the callback when the press was handled. */
+  onBackButton(cb: () => boolean): () => void;
+  // feedback
+  haptic(kind: HapticKind): void;
+  // leaving the app
+  shareFile(fileName: string, data: string | Blob, mimeType: string): Promise<ShareResult>;
+  openExternal(url: string): Promise<void>;
+  openAppSettings(): Promise<void>;
+  // chrome
+  setStatusBarStyle(style: 'light' | 'dark'): void;
+  hideSplash(): void;
+}

@@ -1,0 +1,31 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* App-wide base rules built on the --mp- tokens (docs/architecture.md 12.1 rule 3, 18.2). */
+
+html,
+body {
+  /* Explicit background so the first paint already uses the theme (no flash). */
+  background: var(--mp-bg);
+  color: var(--mp-ink);
+}
+
+/* Tabular numerals on every quantity. */
+.mp-num,
+ion-badge,
+ion-tab-button {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visible keyboard focus (PWA). */
+:focus-visible {
+  outline: 2px solid var(--mp-pine);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

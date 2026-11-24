@@ -1,0 +1,17 @@
+{
+  "unit": "{count, plural, one {unidade} other {unidades}}",
+  "bottle": "{count, plural, one {garrafa} other {garrafas}}",
+  "can": "{count, plural, one {lata} other {latas}}",
+  "carton": "{count, plural, one {pacote} other {pacotes}}",
+  "pack": "{count, plural, one {embalagem} other {embalagens}}",
+  "jar": "{count, plural, one {frasco} other {frascos}}",
+  "bar": "{count, plural, one {barra} other {barras}}",
+  "bag": "{count, plural, one {saco} other {sacos}}",
+  "box": "{count, plural, one {caixa} other {caixas}}",
+  "tablet": "{count, plural, one {comprimido} other {comprimidos}}",
+  "kit": "{count, plural, one {kit} other {kits}}",
+  "cartridge": "{count, plural, one {cartucho} other {cartuchos}}",
+  "battery": "{count, plural, one {pilha} other {pilhas}}",
+  "roll": "{count, plural, one {rolo} other {rolos}}",
+  "container": "{count, plural, one {recipiente} other {recipientes}}"
+}

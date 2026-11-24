@@ -1,0 +1,103 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// AppShell: the one place that decides the platform navigation structure (docs/architecture.md 11.5
+// and 12.3).
+//   iOS mode: tab bar, Dashboard / Inventory / Scan (centre) / Expiring / Settings.
+//   md mode:  four-destination navigation bar (no Scan) plus an extended "Scan" FAB on Dashboard and
+//             Inventory; Scan opens as a full-screen page at /scan.
+import { IonLabel, IonRouterOutlet, IonTabBar, IonTabButton, IonTabs } from '@ionic/react';
+import { useTranslation } from 'react-i18next';
+import { Redirect, Route, useHistory, useLocation } from 'react-router-dom';
+import { ROUTES } from '../../../routes';
+import { DashboardPage } from '../../pages/dashboard/DashboardPage';
+import { ExpiringPage } from '../../pages/expiring/ExpiringPage';
+import { InventoryPage } from '../../pages/inventory/InventoryPage';
+import { ScanPage } from '../../pages/scan/ScanPage';
+import { SettingsPage } from '../../pages/settings/SettingsPage';
+import { getAppMode } from '../../theme/mode';
+import { Icon, type IconName } from '../Icon';
+import './AppShell.css';
+
+interface TabSpec {
+  tab: string;
+  href: string;
+  icon: IconName;
+  labelKey: 'nav.dashboard' | 'nav.inventory' | 'nav.scan' | 'nav.expiring' | 'nav.settings';
+}
+
+const TABS: readonly TabSpec[] = [
+  { tab: 'dashboard', href: ROUTES.dashboard, icon: 'dashboard', labelKey: 'nav.dashboard' },
+  { tab: 'inventory', href: ROUTES.inventory, icon: 'inventory', labelKey: 'nav.inventory' },
+  { tab: 'scan', href: ROUTES.scanTab, icon: 'scan', labelKey: 'nav.scan' },
+  { tab: 'expiring', href: ROUTES.expiring, icon: 'expiring', labelKey: 'nav.expiring' },
+  { tab: 'settings', href: ROUTES.settings, icon: 'settings', labelKey: 'nav.settings' },
+];
+
+/** The extended Scan button of the Android layout: only on the Dashboard and Inventory roots. */
+function ScanFab() {
+  const { t } = useTranslation();
+  const location = useLocation();
+  const history = useHistory();
+  const visible = location.pathname === ROUTES.dashboard || location.pathname === ROUTES.inventory;
+  if (!visible) return null;
+  return (
+    <button
+      type="button"
+      className="mp-fab"
+      data-testid="scan-fab"
+      onClick={() => history.push(ROUTES.scanFull)}
+    >
+      <Icon name="scan" />
+      <span>{t('nav.scan')}</span>
+    </button>
+  );
+}
+
+function TabsLayout({ mode }: { mode: 'ios' | 'md' }) {
+  const { t } = useTranslation();
+  // md has no Scan destination: it is the FAB.
+  const tabs = mode === 'ios' ? TABS : TABS.filter((tab) => tab.tab !== 'scan');
+  return (
+    <>
+      <IonTabs>
+        <IonRouterOutlet>
+          <Route exact path={ROUTES.dashboard} component={DashboardPage} />
+          <Route exact path={ROUTES.inventory} component={InventoryPage} />
+          <Route exact path={ROUTES.scanTab} component={ScanPage} />
+          <Route exact path={ROUTES.expiring} component={ExpiringPage} />
+          <Route exact path={ROUTES.settings} component={SettingsPage} />
+          <Redirect exact from={ROUTES.tabs} to={ROUTES.home} />
+        </IonRouterOutlet>
+        <IonTabBar
+          slot="bottom"
+          aria-label={t('nav.main.a11y')}
+          data-testid={mode === 'ios' ? 'tab-bar' : 'nav-bar'}
+        >
+          {tabs.map(({ tab, href, icon, labelKey }) => (
+            <IonTabButton key={tab} tab={tab} href={href} data-testid={`tab-${tab}`}>
+              <span className={`mp-tab-icon${tab === 'scan' ? ' mp-tab-icon--scan' : ''}`}>
+                <Icon name={icon} />
+              </span>
+              <IonLabel>{t(labelKey)}</IonLabel>
+            </IonTabButton>
+          ))}
+        </IonTabBar>
+      </IonTabs>
+      {mode === 'md' && <ScanFab />}
+    </>
+  );
+}
+
+export function AppShell() {
+  const mode = getAppMode();
+  return (
+    <IonRouterOutlet>
+      <Route path={ROUTES.tabs} render={() => <TabsLayout mode={mode} />} />
+      <Route
+        exact
+        path={ROUTES.scanFull}
+        render={() => (mode === 'md' ? <ScanPage /> : <Redirect to={ROUTES.scanTab} />)}
+      />
+      <Route exact path="/" render={() => <Redirect to={ROUTES.home} />} />
+    </IonRouterOutlet>
+  );
+}

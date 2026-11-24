@@ -1,0 +1,38 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Route path constants: docs/architecture.md section 11.5. Only the tab routes and the Android
+// full-screen scan route exist in T2; the other paths are reserved for the screen tasks.
+export const ROUTES = {
+  /** Where `/` goes once the start-up gate has finished (onboarding is added by T7). */
+  home: '/tabs/dashboard',
+
+  welcome: '/welcome',
+  onboardingHousehold: '/onboarding/household',
+  onboardingPreferences: '/onboarding/preferences',
+
+  tabs: '/tabs',
+  dashboard: '/tabs/dashboard',
+  inventory: '/tabs/inventory',
+  inventoryItem: '/tabs/inventory/:productId',
+  /** Scan as a tab: iOS and the PWA. */
+  scanTab: '/tabs/scan',
+  /** Scan as a full-screen page opened from the Android FAB. */
+  scanFull: '/scan',
+  expiring: '/tabs/expiring',
+  settings: '/tabs/settings',
+  settingsHousehold: '/tabs/settings/household',
+  settingsTargets: '/tabs/settings/targets',
+  settingsReminders: '/tabs/settings/reminders',
+  settingsData: '/tabs/settings/data',
+  settingsAbout: '/tabs/settings/about',
+
+  /** Modal over the current tab. */
+  add: '/add',
+  /** Modal. */
+  kitReview: '/kit-review',
+  /** Start-up gate only. */
+  restore: '/restore',
+} as const;
+
+export function inventoryItemPath(productId: string): string {
+  return `${ROUTES.inventory}/${encodeURIComponent(productId)}`;
+}
