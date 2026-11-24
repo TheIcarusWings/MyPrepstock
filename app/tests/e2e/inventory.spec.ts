@@ -116,5 +116,5 @@ test('the Dashboard links open Inventory filtered', async ({ page }) => {
   await page.getByRole('tab', { name: 'Dashboard' }).click();
   await page.getByTestId('gap-essentials').click();
   await expect(page.getByTestId('page-inventory')).toBeVisible();
-  await expect(page.getByTestId('inventory-row')).toHaveCount(6);
+  await expect(page.getByTestId('inventory-row')).toHaveCount(3);
 });

@@ -1,0 +1,65 @@
+{
+  "title": "Revisão do kit",
+  "close": "Fechar",
+  "saved": "Guardado automaticamente",
+  "subtitle": "{months, plural, =1 {Revisão mensal} =6 {Revisão semestral} =12 {Revisão anual} other {Revisão a cada # meses}} · iniciada a {date}",
+  "progress": {
+    "done": "{done} de {total} verificações feitas",
+    "minutesLeft": "Faltam cerca de {minutes} minutos"
+  },
+  "sections": {
+    "places": "Confirme as quantidades, prateleira a prateleira",
+    "dates": "Verifique as validades",
+    "supplies": "Água, luz e energia",
+    "note": "Nota para a próxima vez"
+  },
+  "check": {
+    "checked": "{title} verificado",
+    "notChecked": "{title} ainda por verificar",
+    "loc": {
+      "confirmed": "{count, plural, one {# lote confirmado} other {# lotes confirmados}}",
+      "toCheck": "{count, plural, one {# lote por verificar} other {# lotes por verificar}}",
+      "empty": "Nada guardado aqui",
+      "removed": "Local removido"
+    },
+    "dates": {
+      "title": "Use ou substitua o que está a terminar",
+      "expired": "{count} fora de prazo",
+      "within": "{count} nos próximos {days} dias",
+      "none": "Nada termina nos próximos {days} dias",
+      "open": "Abrir a lista de validades"
+    },
+    "waterRefill": {
+      "title": "Renove a água que enche em casa",
+      "detail": "{count, plural, one {# recipiente} other {# recipientes}}, enchidos a {filled} · até {due}",
+      "detailCount": "{count, plural, one {# recipiente} other {# recipientes}}"
+    },
+    "lightPower": {
+      "title": "Teste a lanterna e as pilhas sobresselentes",
+      "detail": "{items}. Ligue durante 10 segundos",
+      "hint": "Ligue durante 10 segundos"
+    },
+    "essentials": {
+      "title": "Reveja a lista de essenciais",
+      "detail": "{met} de {total}",
+      "missing": "{met} de {total} · em falta: {items}",
+      "more": "{items} e mais {count}"
+    }
+  },
+  "note": {
+    "label": "Nota para a próxima vez",
+    "placeholder": "Opcional, por exemplo o que comprar"
+  },
+  "footer": {
+    "next": "Próxima revisão depois desta: {date}",
+    "markDone": "Marcar revisão como feita"
+  },
+  "error": {
+    "save": "Não foi possível guardar. Tente novamente."
+  },
+  "done": {
+    "title": "Revisão feita",
+    "completed": "Concluída a {date}",
+    "next": "Próxima revisão: {date}"
+  }
+}

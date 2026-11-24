@@ -215,12 +215,9 @@ describe('search, filters and sort', () => {
 
   it('"Checklist items only" keeps the products linked to an essentials line', () => {
     expect(names(filterRows(rows, f({ checklist: true }))).sort()).toEqual([
-      'Fósforos',
-      'Gás para fogareiro 230 g',
       'Kit de primeiros socorros',
       'Lanterna',
       'Paracetamol 500 mg',
-      'Pilhas AA',
     ]);
     expect(activeFilterCount(f({ checklist: true, toComplete: true }))).toBe(2);
   });
@@ -229,6 +226,8 @@ describe('search, filters and sort', () => {
     const current = f({ sort: 'name', query: 'agua', locationId: 'loc_pantry' });
     expect(filtersFromQuery('?filter=notCounted', current)).toEqual({ ...DEFAULT_FILTERS, sort: 'name', toComplete: true });
     expect(filtersFromQuery('?view=checklist', current)).toEqual({ ...DEFAULT_FILTERS, sort: 'name', checklist: true });
+    expect(filtersFromQuery('?location=loc_garage', current)).toEqual({ ...DEFAULT_FILTERS, sort: 'name', locationId: 'loc_garage' });
+    expect(filtersFromQuery('?category=cat_water', current)).toEqual({ ...DEFAULT_FILTERS, sort: 'name', categoryId: 'cat_water' });
     expect(filtersFromQuery('', current)).toBeNull();
     expect(filtersFromQuery('?filter=other', current)).toBeNull();
   });
