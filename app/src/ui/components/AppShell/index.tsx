@@ -25,6 +25,9 @@ const ItemPage = lazy(() =>
   withNamespaces(['item', 'inventory'], () => import('../../pages/item/ItemPage')),
 );
 
+// The add flow is a lazy chunk with its own strings, loaded on first use (docs/architecture.md 18.1).
+const AddPage = lazy(() => withNamespaces(['add'], () => import('../../pages/add/AddPage')));
+
 interface TabSpec {
   tab: string;
   href: string;
@@ -149,12 +152,15 @@ export function AppShell({ home = ROUTES.home }: { home?: string }) {
         path={ROUTES.scanFull}
         render={gated(() => (mode === 'md' ? <ScanPage /> : <Redirect to={ROUTES.scanTab} />))}
       />
-      {/* The add flow (T16) is not built yet: until then `/add` (also `?productId=`) is the Scan
-          screen, full screen on Material and the Scan tab on iOS. */}
+      {/* The add flow: a page over the current tab (docs/architecture.md 11.5). */}
       <Route
         exact
         path={ROUTES.add}
-        render={gated(() => (mode === 'md' ? <ScanPage /> : <Redirect to={ROUTES.scanTab} />))}
+        render={gated(() => (
+          <Suspense fallback={null}>
+            <AddPage />
+          </Suspense>
+        ))}
       />
       <Route exact path="/" render={() => <Redirect to={home} />} />
     </IonRouterOutlet>

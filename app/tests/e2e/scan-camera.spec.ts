@@ -4,7 +4,6 @@
 import { existsSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { FAKE_CAMERA_BARCODE, FAKE_CAMERA_Y4M } from './fake-camera';
-import { completeOnboarding } from './onboarding-helper';
 
 test('a barcode in front of the (fake) camera is read', async ({ page, context }) => {
   test.skip(!existsSync(FAKE_CAMERA_Y4M), 'ffmpeg is not installed: no fake camera video');
@@ -14,22 +13,18 @@ test('a barcode in front of the (fake) camera is read', async ({ page, context }
     if (url.protocol.startsWith('http')) hosts.add(url.host);
   });
 
-  await completeOnboarding(page);
+  // The test-flag build with the fake Open Food Facts transport: a decoded code opens the add flow,
+  // which looks it up, and nothing may leave localhost.
+  await page.goto('http://localhost:4174/?seed=sample&fake=off&mode=md');
+  await expect(page.getByTestId('page-dashboard')).toBeVisible();
   const started = Date.now();
-  await page.goto('/scan');
+  await page.getByTestId('scan-fab').click();
   await expect(page.locator('.mp-scan')).toHaveAttribute('data-camera', 'scanning', {
     timeout: 15_000,
   });
-  await expect(page.getByTestId('scan-result')).toContainText(
-    `Barcode read: ${FAKE_CAMERA_BARCODE}`,
-    { timeout: 15_000 },
-  );
+  await expect(page.getByTestId('page-add')).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByTestId('add-sheet')).toContainText(FAKE_CAMERA_BARCODE);
   console.log(`time from navigation to decode: ${Date.now() - started} ms`);
 
-  // Scan again: decoding resumes (the same code is suppressed for 3 s, then read again).
-  await page.getByRole('button', { name: 'Scan again' }).click();
-  await expect(page.getByTestId('scan-result')).toContainText(FAKE_CAMERA_BARCODE, {
-    timeout: 10_000,
-  });
-  expect([...hosts].filter((h) => h !== 'localhost:4173')).toEqual([]);
+  expect([...hosts].filter((h) => h !== 'localhost:4174')).toEqual([]);
 });
