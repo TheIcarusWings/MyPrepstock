@@ -1,0 +1,27 @@
+{
+  "pt": {
+    "name": "Portugal",
+    "basedOn": "Com base nas orientações da ANEPC.",
+    "disclaimer": "A MyPrepstock não tem qualquer ligação à ANEPC.",
+    "sourceTitle": "Sismos – Prepare-se e proteja-se (folheto da ANEPC)"
+  },
+  "custom": {
+    "name": "Outro / personalizado"
+  },
+  "essentials": {
+    "water": { "label": "Água" },
+    "food": { "label": "Comida não perecível" },
+    "firstAidKit": { "label": "Estojo de primeiros socorros" },
+    "medication": { "label": "Medicação habitual" },
+    "hygiene": { "label": "Produtos de higiene pessoal" },
+    "clothes": { "label": "Muda de roupa" },
+    "radio": { "label": "Rádio" },
+    "torch": { "label": "Lanterna" },
+    "whistle": { "label": "Apito" },
+    "powerBank": { "label": "Powerbank para telemóvel" },
+    "contacts": { "label": "Contacto de familiares e amigos" },
+    "documents": { "label": "Cópia de documentos importantes" },
+    "cash": { "label": "Dinheiro" },
+    "extinguisher": { "label": "Extintor" }
+  }
+}
