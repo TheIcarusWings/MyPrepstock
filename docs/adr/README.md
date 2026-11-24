@@ -1,0 +1,14 @@
+# Architecture decision records
+
+Short records of the decisions behind [`docs/architecture.md`](../architecture.md). Each has context, decision and consequences. A decision is changed by adding a new record that supersedes the old one, not by editing history.
+
+| # | Decision | Status |
+|---|---|---|
+| [0001](0001-repository-layout.md) | Repository layout: `app/` and `site/` side by side | Accepted |
+| [0002](0002-dexie-with-snapshot-file.md) | Dexie (IndexedDB) with an automatic snapshot file, not SQLite | Accepted |
+| [0003](0003-wasm-barcode-scanner.md) | One WASM barcode scanner on every platform, not ML Kit plugins | Accepted; owner to confirm the `CLAUDE.md` wording |
+| [0004](0004-ionic-react.md) | Ionic 8 with React | Accepted |
+| [0005](0005-state-management.md) | The database is the store: Dexie live queries, no state library | Accepted |
+| [0006](0006-notification-scheduling.md) | Plan everything, schedule the soonest 60, reconcile often | Accepted |
+| [0007](0007-export-format.md) | One versioned JSON format for export, snapshot and restore; CSV for spreadsheets | Accepted |
+| [0008](0008-stack-refinements.md) | Refinements to the confirmed stack (no deviations) | Accepted |

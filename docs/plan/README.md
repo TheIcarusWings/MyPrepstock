@@ -2,6 +2,7 @@
 
 Status: **proposal, waiting for the owner's confirmation** (24 Nov 2026).
 The sourced facts behind this plan are in [`research-2026-11.md`](research-2026-11.md).
+The architecture and data-model spec (task T1) is in [`../architecture.md`](../architecture.md).
 
 ---
 
