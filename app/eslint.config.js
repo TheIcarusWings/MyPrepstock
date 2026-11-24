@@ -124,6 +124,8 @@ export default [
     // domain/: pure. Only other domain/ files; no I/O, no clock, no randomness.
     files: ['src/domain/**/*.{ts,tsx}'],
     rules: {
+      // domain/ has no React; names like useOrder (architecture §8.5) are plain functions.
+      'react-hooks/rules-of-hooks': 'off',
       'no-restricted-imports': restrictImports(
         {
           regex: '^[^.]',
