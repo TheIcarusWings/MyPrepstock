@@ -1,0 +1,657 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Welcome and the two setup steps (artboards Main, Onboarding-Household, Onboarding-Preferences).
+   Values are the kit's (kit.css) on the --mp- tokens; the `:root.md` blocks are the Material layer of
+   android.css (16 px card radius, 48 dp targets, sentence-case section titles, pill buttons). */
+
+.mp-onb-page {
+  --background: var(--mp-bg);
+}
+
+.mp-onb-content {
+  --background: var(--mp-bg);
+  --color: var(--mp-ink);
+}
+
+.mp-onb {
+  color: var(--mp-ink);
+  font-family: var(--ion-font-family);
+  font-size: 17px;
+  line-height: 22px;
+  padding-bottom: 28px;
+}
+
+.mp-onb :is(h1, h2, p, ul),
+.mp-onb-sheet :is(h1, h2, p) {
+  margin: 0;
+}
+
+.mp-onb svg,
+.mp-onb-bar svg,
+.mp-onb-sheet svg,
+.mp-onb-toolbar svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.mp-onb button,
+.mp-onb input,
+.mp-onb-bar button,
+.mp-onb-sheet button,
+.mp-onb-toolbar button {
+  font: inherit;
+  color: inherit;
+}
+
+.mp-onb a {
+  color: var(--mp-pine);
+}
+
+.mp-onb-num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------ bar and titles */
+.mp-onb-toolbar {
+  --background: var(--mp-bg);
+  --color: var(--mp-ink);
+  --min-height: 44px;
+  --border-width: 0;
+}
+
+.mp-onb-toolbar .mp-onb-nb {
+  min-width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--mp-pine);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 17px;
+  padding: 0 8px;
+  cursor: pointer;
+}
+
+.mp-onb-step {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mp-ink2);
+  padding-right: 16px;
+}
+
+.mp-onb-head {
+  padding: 4px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mp-onb-title {
+  font-size: 34px;
+  line-height: 41px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.mp-onb-intro {
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--mp-ink2);
+  text-wrap: pretty;
+}
+
+.mp-onb-sec {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--mp-ink2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 22px 32px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.mp-onb-sec__aside {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+.mp-onb-foot {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-ink2);
+  padding: 8px 32px 0;
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------------ grouped lists */
+.mp-onb-grp {
+  background: var(--mp-card);
+  border-radius: var(--mp-radius-card);
+  margin: 0 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mp-onb-grp--gap {
+  margin-top: 10px;
+}
+
+.mp-onb-sec + .mp-onb-grp--gap {
+  margin-top: 0;
+}
+
+.mp-onb-row {
+  min-height: 52px;
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--mp-line);
+  border-radius: 0;
+  text-align: left;
+  width: 100%;
+  color: var(--mp-ink);
+  cursor: pointer;
+}
+
+.mp-onb-row:first-child {
+  border-top: 0;
+}
+
+.mp-onb-row--static {
+  cursor: default;
+}
+
+.mp-onb-row--stepper {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.mp-onb-row--seg {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+.mp-onb .mp-onb-row--accent {
+  color: var(--mp-pine);
+}
+
+.mp-onb .mp-onb-row--danger {
+  color: var(--mp-danger);
+}
+
+.mp-onb-g {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mp-onb-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.mp-onb-t {
+  font-size: 17px;
+  line-height: 22px;
+}
+
+.mp-onb-d {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-ink2);
+}
+
+.mp-onb-v {
+  font-size: 17px;
+  color: var(--mp-ink2);
+  white-space: nowrap;
+  flex: none;
+}
+
+.mp-onb-ch {
+  color: var(--mp-chev);
+  display: flex;
+  flex: none;
+}
+
+.mp-onb-check {
+  color: var(--mp-pine);
+  display: flex;
+  flex: none;
+}
+
+.mp-onb-lab {
+  font-size: 17px;
+  flex: none;
+}
+
+.mp-onb-in {
+  border: 0;
+  background: none;
+  font-size: 17px;
+  text-align: right;
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 0;
+}
+
+.mp-onb-petype {
+  padding: 10px 16px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ------------------------------------------------------------------ controls */
+.mp-onb-stp {
+  display: inline-flex;
+  align-items: center;
+  background: var(--mp-fill);
+  border-radius: var(--mp-radius-control);
+  flex: none;
+}
+
+.mp-onb-stp button {
+  width: var(--mp-target);
+  height: var(--mp-target);
+  border: 0;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mp-onb-stp button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.mp-onb-stp__out {
+  min-width: 34px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-onb-stp__out--wide {
+  min-width: 40px;
+}
+
+.mp-onb-seg {
+  display: flex;
+  background: var(--mp-fill);
+  border-radius: var(--mp-radius-control);
+  padding: 2px;
+  gap: 2px;
+  flex: none;
+}
+
+.mp-onb-seg--inset {
+  margin: 0 16px;
+}
+
+.mp-onb-seg--units {
+  width: 196px;
+}
+
+.mp-onb-seg button {
+  flex: 1;
+  min-width: 0;
+  height: var(--mp-target);
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mp-onb-seg button.on {
+  background: var(--mp-segon);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(20, 32, 28, 0.18);
+}
+
+/* ------------------------------------------------------------------ target card */
+.mp-onb-grp--card {
+  margin-top: 18px;
+  padding: 14px 16px;
+  gap: 10px;
+}
+
+.mp-onb-card__title {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--mp-ink2);
+}
+
+.mp-onb-card__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  min-height: 48px;
+}
+
+.mp-onb-card__col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mp-onb-card__num {
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------ pinned action */
+.mp-onb-footer {
+  --background: transparent;
+}
+
+.mp-onb-bar {
+  padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--mp-tabbg);
+  border-top: 1px solid var(--mp-line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mp-onb-bar--welcome {
+  padding: 0 24px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--mp-bg);
+  border-top: 0;
+  gap: 12px;
+}
+
+.mp-onb-btn {
+  display: flex;
+  width: 100%;
+  height: 50px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  flex: none;
+}
+
+.mp-onb-btn > span {
+  flex: 1;
+  border-radius: 12px;
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+  font-size: 17px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 18px;
+}
+
+.mp-onb-btn--tonal > span {
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+}
+
+.mp-onb-caption {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-ink2);
+  text-align: center;
+}
+
+/* ------------------------------------------------------------------ welcome */
+.mp-onb-welcome {
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+}
+
+.mp-onb-brand {
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mp-onb-brand__mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mp-onb-brand__name {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+.mp-onb-hero {
+  padding: 20px 24px 0;
+}
+
+.mp-onb-pitch {
+  padding: 24px 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mp-onb-pitch h1 {
+  font-size: 30px;
+  line-height: 36px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-wrap: balance;
+}
+
+.mp-onb-pitch p {
+  font-size: 17px;
+  line-height: 24px;
+  color: var(--mp-ink2);
+  text-wrap: pretty;
+}
+
+.mp-onb-promises {
+  list-style: none;
+  padding: 26px 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mp-onb-promise {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.mp-onb-promise svg {
+  color: var(--mp-pine);
+  margin-top: 1px;
+}
+
+.mp-onb-promise p {
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.mp-onb-promise strong {
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ choice sheet */
+.mp-onb-sheetwrap {
+  position: fixed;
+  inset: 0;
+  z-index: 30000;
+  color: var(--mp-ink);
+  font-family: var(--ion-font-family);
+}
+
+.mp-onb-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 18, 16, 0.45);
+}
+
+.mp-onb-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--mp-sheet);
+  border-radius: 20px 20px 0 0;
+  padding: 8px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mp-onb-sheet h2 {
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.mp-onb-sheet .mp-onb-grp {
+  margin: 0;
+}
+
+.mp-onb-sheet .mp-onb-row {
+  min-height: 52px;
+  font-size: 17px;
+}
+
+.mp-onb-grab {
+  width: 36px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--mp-chev);
+  align-self: center;
+  margin-bottom: 4px;
+  flex: none;
+}
+
+/* ------------------------------------------------------------------ Material mode */
+:root.md .mp-onb-toolbar {
+  --min-height: 56px;
+}
+
+:root.md .mp-onb-nb {
+  min-width: var(--mp-target);
+  height: var(--mp-target);
+  border-radius: 24px;
+  color: var(--mp-ink3);
+}
+
+:root.md .mp-onb-nb__text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+:root.md .mp-onb-step {
+  font-size: 14px;
+  font-weight: 500;
+  padding-right: 16px;
+}
+
+:root.md .mp-onb-title {
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+:root.md .mp-onb-sec {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.1px;
+  color: var(--mp-pined);
+  padding: 20px 32px 8px;
+}
+
+:root.md .mp-onb-foot {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+:root.md .mp-onb-row {
+  min-height: 56px;
+  padding: 8px 16px;
+  gap: 16px;
+}
+
+:root.md .mp-onb-t {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+:root.md .mp-onb-d {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+:root.md .mp-onb-v {
+  font-size: 14px;
+}
+
+:root.md .mp-onb-bar {
+  background: var(--mp-nbar);
+  border-top: 0;
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+}
+
+:root.md .mp-onb-bar--welcome {
+  background: var(--mp-bg);
+}
+
+:root.md .mp-onb-btn {
+  height: 48px;
+}
+
+:root.md .mp-onb-btn > span {
+  height: 40px;
+  align-self: center;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  padding: 0 24px;
+}
+
+:root.md .mp-onb-sheet {
+  border-radius: 28px 28px 0 0;
+}
