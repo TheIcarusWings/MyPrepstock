@@ -1,0 +1,66 @@
+{
+  "title": "Inventory",
+  "header": "{products, plural, one {# product} other {# products}} · {batches, plural, one {# batch} other {# batches}} · {locations, plural, one {# location} other {# locations}}",
+  "add": {
+    "a11y": "Add item manually"
+  },
+  "search": {
+    "placeholder": "Search name or barcode",
+    "a11y": "Search inventory",
+    "clear": "Clear search"
+  },
+  "filter": {
+    "button": "Filter",
+    "a11y": "{count, plural, =0 {Filter and sort: location, sort order, to complete} one {Filter and sort, # filter active} other {Filter and sort, # filters active}}",
+    "title": "Filter and sort",
+    "location": "Location",
+    "allLocations": "All locations",
+    "sort": "Sort",
+    "toComplete": "To complete only"
+  },
+  "sort": {
+    "name": "Name",
+    "expiry": "Earliest expiry",
+    "added": "Recently added"
+  },
+  "chips": {
+    "a11y": "Filter by category",
+    "all": "All"
+  },
+  "group": {
+    "summary": "{count, plural, one {# product} other {# products}}",
+    "summaryWater": "{count, plural, one {# product} other {# products}} · {volume}",
+    "summaryKcal": "{count, plural, one {# product} other {# products}} · {kcal} kcal"
+  },
+  "row": {
+    "selfFilled": "{name} (self-filled)",
+    "batches": "{count, plural, one {# batch} other {# batches}}",
+    "noKcal": "no kcal",
+    "toComplete": "To complete"
+  },
+  "badge": {
+    "expired": "Expired",
+    "days": "{count, plural, =0 {Today} one {# day} other {# days}}",
+    "noExpiry": "No expiry",
+    "refillOverdue": "Refill overdue",
+    "refillIn": "Refill {count, plural, =0 {today} one {in # day} other {in # days}}",
+    "refillOn": "Refill {month}",
+    "a11y": {
+      "expiresIn": "Expires {count, plural, =0 {today} one {in # day} other {in # days}}",
+      "expiresOn": "Expires {month}"
+    }
+  },
+  "empty": {
+    "title": "No items yet",
+    "body": "Scan a barcode and the name fills in for you. Things without a barcode, like a torch or a first-aid kit, are typed in once and remembered.",
+    "scan": "Scan barcode",
+    "add": "Add manually"
+  },
+  "noResults": {
+    "titleQuery": "No items match \"{query}\"",
+    "titleFilters": "No items match these filters",
+    "filtered": "Filtered to {filters}.",
+    "essentialMissing": "It is on your essentials checklist as missing.",
+    "clear": "Clear search and filters"
+  }
+}

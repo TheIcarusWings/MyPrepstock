@@ -8,6 +8,7 @@ import type { Language } from '../domain/types';
 import enCategories from './locales/en/categories.json';
 import enCommon from './locales/en/common.json';
 import enIllustrations from './locales/en/illustrations.json';
+import enInventory from './locales/en/inventory.json';
 import enLocations from './locales/en/locations.json';
 import enScan from './locales/en/scan.json';
 import enStartup from './locales/en/startup.json';
@@ -15,6 +16,7 @@ import enUnits from './locales/en/units.json';
 import ptCategories from './locales/pt-PT/categories.json';
 import ptCommon from './locales/pt-PT/common.json';
 import ptIllustrations from './locales/pt-PT/illustrations.json';
+import ptInventory from './locales/pt-PT/inventory.json';
 import ptLocations from './locales/pt-PT/locations.json';
 import ptScan from './locales/pt-PT/scan.json';
 import ptStartup from './locales/pt-PT/startup.json';
@@ -33,6 +35,7 @@ export const resources = {
     categories: enCategories,
     locations: enLocations,
     illustrations: enIllustrations,
+    inventory: enInventory,
     scan: enScan,
     startup: enStartup,
   },
@@ -42,6 +45,7 @@ export const resources = {
     categories: ptCategories,
     locations: ptLocations,
     illustrations: ptIllustrations,
+    inventory: ptInventory,
     scan: ptScan,
     startup: ptStartup,
   },
