@@ -1,0 +1,564 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Dashboard (artboards Dashboard, Dashboard-Empty, Dashboard-PT, Dashboard-Android). Values are
+   those of docs/design/canvas/kit.css and android.css, on the --mp- tokens. iOS is the base;
+   Material overrides sit under the `.md` class that Ionic puts on <html>. */
+
+/* ---------------------------------------------------------------- header */
+/* Material: a flat app bar (android.css `.tb`), without Ionic's bottom shadow. */
+.md ion-header.mp-dash-header::after {
+  display: none;
+}
+
+.mp-dash-toolbar {
+  --background: var(--mp-bg);
+  --border-width: 0;
+}
+
+.md .mp-dash-toolbar {
+  --min-height: 64px;
+}
+
+.md .mp-dash-toolbar ion-title {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 400;
+  padding-inline: 16px;
+}
+
+.mp-dash-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mp-dash-iconbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: var(--mp-target);
+  height: var(--mp-target);
+  padding: 0 8px;
+  border: 0;
+  border-radius: 24px;
+  background: none;
+  color: var(--mp-pine);
+  cursor: pointer;
+}
+
+.md .mp-dash-iconbtn {
+  width: 48px;
+  color: var(--mp-ink3);
+}
+
+.mp-dash-largetitle ion-title {
+  font-size: 34px;
+  line-height: 41px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+/* ---------------------------------------------------------------- body */
+.mp-dash {
+  padding-bottom: 24px;
+  font-size: 17px;
+  line-height: 22px;
+  color: var(--mp-ink);
+}
+
+.mp-dash p,
+.mp-dash h2 {
+  margin: 0;
+}
+
+.mp-dash svg {
+  flex: none;
+}
+
+.mp-dash a {
+  text-decoration: none;
+}
+
+.mp-dash__sub {
+  padding: 4px 16px 14px;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--mp-ink2);
+}
+
+.md .mp-dash__sub {
+  padding: 0 16px 12px;
+  font-size: 14px;
+}
+
+.mp-dash__fab-room {
+  height: 72px;
+}
+
+/* Grouped list (kit.css `.grp`, `.row`). */
+.mp-dash .mp-grp {
+  display: flex;
+  flex-direction: column;
+  margin: 0 16px;
+  border-radius: var(--mp-radius-card);
+  background: var(--mp-card);
+  overflow: hidden;
+}
+
+.mp-dash .mp-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 52px;
+  padding: 9px 16px;
+  border: 0;
+  border-top: 1px solid var(--mp-line);
+  background: none;
+  color: var(--mp-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mp-dash .mp-row:first-child {
+  border-top: 0;
+}
+
+.mp-dash .mp-row--static {
+  cursor: default;
+}
+
+.mp-dash .mp-row--link {
+  color: var(--mp-pine);
+}
+
+.mp-dash .mp-row__grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.md .mp-dash .mp-row {
+  min-height: 56px;
+  padding: 8px 16px;
+  gap: 16px;
+}
+
+.mp-dash .mp-g {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mp-dash .mp-t {
+  font-size: 17px;
+  line-height: 22px;
+}
+
+.mp-dash .mp-t--strong {
+  font-weight: 600;
+}
+
+.mp-dash .mp-d,
+.mp-dash__d {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-ink2);
+}
+
+.mp-dash .mp-d--body {
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.mp-dash .mp-v {
+  flex: none;
+  font-size: 17px;
+  color: var(--mp-ink2);
+  white-space: nowrap;
+}
+
+.mp-dash .mp-v--small {
+  font-size: 15px;
+}
+
+.mp-dash .mp-ch {
+  display: flex;
+  flex: none;
+  color: var(--mp-chev);
+}
+
+.mp-dash .mp-ic {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+}
+
+.md .mp-dash .mp-t {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.md .mp-dash .mp-d,
+.md .mp-dash__d {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.md .mp-dash .mp-v {
+  font-size: 14px;
+}
+
+.md .mp-dash .mp-v--small {
+  font-size: 14px;
+}
+
+.md .mp-dash .mp-t--strong {
+  font-weight: 400;
+}
+
+/* Section headings (kit.css `.sec`; Material: sentence case in the dark pine). */
+.mp-dash .mp-sec {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px 32px 8px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mp-ink2);
+}
+
+.mp-dash .mp-sec__count {
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.md .mp-dash .mp-sec {
+  padding: 20px 32px 8px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  text-transform: none;
+  color: var(--mp-pined);
+}
+
+/* ---------------------------------------------------------------- readiness card */
+.mp-dash__ready {
+  gap: 14px;
+  padding: 18px 16px;
+}
+
+.md .mp-dash__ready {
+  padding: 20px 16px;
+}
+
+.mp-dash__hl {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mp-dash__eyebrow {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--mp-ink2);
+}
+
+.mp-dash__headline {
+  font-size: 34px;
+  line-height: 41px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-dash__of {
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--mp-ink3);
+}
+
+.mp-dash__limiting {
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--mp-ink3);
+  text-wrap: pretty;
+}
+
+.md .mp-dash__eyebrow {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.md .mp-dash__headline {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.md .mp-dash__of,
+.md .mp-dash__limiting {
+  font-size: 14px;
+}
+
+.mp-days {
+  display: grid;
+  gap: 4px;
+}
+
+.mp-days > i {
+  height: 12px;
+  border-radius: 4px;
+  background: var(--mp-track);
+}
+
+.mp-days > i.mp-days__on {
+  background: var(--mp-pine);
+}
+
+/* ---------------------------------------------------------------- buttons */
+.mp-dash__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 16px 0;
+}
+
+.mp-dash__start {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 16px 0;
+}
+
+.mp-dash .mp-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 8px;
+  box-sizing: border-box;
+  min-height: 50px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+  font: inherit;
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+}
+
+.mp-dash .mp-btn--tonal {
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+}
+
+.mp-dash .mp-btn--text {
+  min-height: 44px;
+  background: none;
+  color: var(--mp-pine);
+}
+
+.mp-dash .mp-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.md .mp-dash .mp-btn {
+  min-height: 48px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+
+.mp-dash__error {
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--mp-danger);
+}
+
+/* ---------------------------------------------------------------- coverage */
+.mp-dash .mp-cov {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-top: 1px solid var(--mp-line);
+}
+
+.mp-dash .mp-cov:first-child {
+  border-top: 0;
+}
+
+.md .mp-dash .mp-cov {
+  padding: 16px;
+}
+
+.mp-cov__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.md .mp-cov__head {
+  gap: 12px;
+}
+
+.mp-cov__name {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.mp-cov__days {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.md .mp-cov__name,
+.md .mp-cov__days {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.mp-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.mp-cap__main {
+  font-weight: 600;
+}
+
+.mp-cap__rest {
+  color: var(--mp-ink2);
+}
+
+.md .mp-cap {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.md .mp-cap__main {
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------------- badges */
+.mp-dash .mp-badge {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 4px;
+  box-sizing: border-box;
+  height: 24px;
+  padding: 0 8px 0 6px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mp-badge--x {
+  background: var(--mp-bxb);
+  color: var(--mp-bxt);
+}
+
+.mp-badge--7 {
+  background: var(--mp-b7b);
+  border-color: var(--mp-b7l);
+  color: var(--mp-b7t);
+}
+
+.mp-badge--30 {
+  background: var(--mp-b30b);
+  border-color: var(--mp-b30l);
+  color: var(--mp-b30t);
+}
+
+.mp-badge--90 {
+  background: var(--mp-b90b);
+  border-color: var(--mp-b90l);
+  color: var(--mp-b90t);
+}
+
+.mp-dash .mp-badge--ok {
+  padding-left: 0;
+  color: var(--mp-pined);
+}
+
+.mp-dash .mp-badge--plain {
+  padding: 0 8px;
+  background: var(--mp-btob);
+  color: var(--mp-btot);
+}
+
+/* ---------------------------------------------------------------- expiring rows */
+.mp-dash .mp-row--exp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'n b'
+    'd b';
+  column-gap: 12px;
+  row-gap: 2px;
+  align-items: center;
+  min-height: 60px;
+}
+
+.mp-dash .mp-row--exp > .mp-badge {
+  grid-area: b;
+}
+
+.mp-exp__name {
+  grid-area: n;
+  font-size: 17px;
+  line-height: 22px;
+}
+
+.mp-dash .mp-row--exp > .mp-exp__detail {
+  grid-area: d;
+}
+
+.md .mp-dash .mp-row--exp {
+  column-gap: 16px;
+  row-gap: 0;
+  min-height: 64px;
+}
+
+.md .mp-exp__name {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.md .mp-dash .mp-row--link .mp-t {
+  font-size: 14px;
+  font-weight: 500;
+}

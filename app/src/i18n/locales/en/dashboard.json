@@ -1,0 +1,116 @@
+{
+  "addManually": {
+    "a11y": "Add item manually"
+  },
+  "offline": {
+    "a11y": "Offline. Everything works. Only new barcode lookups wait for a connection."
+  },
+  "household": {
+    "adults": "{count, plural, one {# adult} other {# adults}}",
+    "children": "{count, plural, one {# child} other {# children}}",
+    "summary": "{household} · {days}-day target"
+  },
+  "pets": {
+    "dog": "{count, plural, one {# dog} other {# dogs}}",
+    "cat": "{count, plural, one {# cat} other {# cats}}",
+    "other": "{count, plural, one {# pet} other {# pets}}"
+  },
+  "readiness": {
+    "label": "Overall readiness",
+    "headline": "Covered for {days, plural, one {# day} other {# days}}",
+    "ofTarget": "of your {days}-day target",
+    "daysA11y": "{covered} of {target} days covered",
+    "limiting": {
+      "first": "{names} {count, plural, one {runs out first} other {run out first}}.",
+      "alsoLasts": "{name} would last {days, plural, one {# day} other {# days}}."
+    }
+  },
+  "resource": {
+    "water": "water",
+    "food": "food",
+    "petFood": "{type, select, dog {dog food} cat {cat food} other {pet food}}",
+    "and": "and"
+  },
+  "actions": {
+    "scan": "Scan item",
+    "addManually": "Add manually"
+  },
+  "coverage": {
+    "heading": "Coverage",
+    "water": "Water",
+    "food": "Food",
+    "days": "{value} days",
+    "of": "{stock} of {target}",
+    "ofKcal": "{stock} of {target} kcal",
+    "short": "{amount} short",
+    "met": "Target met",
+    "waterA11y": "{stock} of {target} litres",
+    "foodA11y": "{stock} of {target} kilocalories",
+    "petFoodA11y": "{stock} of {target}"
+  },
+  "arith": {
+    "people": "{count, plural, one {# person} other {# people}}",
+    "term": "{item} × {amount}",
+    "waterTotal": "{terms} = {total} a day",
+    "foodTotal": "{terms} = {total} kcal a day"
+  },
+  "petFood": {
+    "name": "{type, select, dog {Dog food} cat {Cat food} other {Pet food}}",
+    "detail": "{stock} at {perDay} a day",
+    "stockOnly": "{stock}"
+  },
+  "gap": {
+    "heading": "{days, plural, one {To reach # day} other {To reach # days}}",
+    "count": "{count, plural, one {# gap} other {# gaps}}",
+    "allMet": "Your {days}-day target is met",
+    "water": {
+      "title": "Add {amount} of water",
+      "example": "For example {quantity} of {volume}"
+    },
+    "food": {
+      "title": "Add {amount} kcal of food",
+      "extra": "About {days, plural, one {one more day} other {# more days}} for your household"
+    },
+    "petFood": {
+      "title": "{type, select, dog {Add {amount} of dog food} cat {Add {amount} of cat food} other {Add {amount} of pet food}}"
+    },
+    "essentials": {
+      "title": "{count, plural, one {# essential missing} other {# essentials missing}}",
+      "item": "{label}: {have} of {needed}",
+      "progress": "{met} of {total}"
+    },
+    "notCounted": {
+      "title": "{kind, select, food {{count, plural, one {# food item not counted} other {# food items not counted}}} water {{count, plural, one {# water item not counted} other {# water items not counted}}} petFood {{count, plural, one {# pet food item not counted} other {# pet food items not counted}}} other {{count, plural, one {# item not counted} other {# items not counted}}}}",
+      "line": "{reason}: {names}",
+      "reason": {
+        "noVolume": "Not counted in water cover yet",
+        "noKcal": "No kcal yet",
+        "noMass": "No weight yet",
+        "expired": "Expired"
+      }
+    }
+  },
+  "expiring": {
+    "heading": "Expiring soon",
+    "seeAll": "See all {count}",
+    "empty": "Nothing expires in the next {days} days",
+    "expired": "Expired",
+    "today": "Today",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "refillDue": "Refill due",
+    "refillIn": "Refill {days}",
+    "ago": "{count, plural, one {# day ago} other {# days ago}}"
+  },
+  "reminders": {
+    "a11y": "Reminders"
+  },
+  "empty": {
+    "headline": "Nothing added yet",
+    "covered": "0 of {days} days covered",
+    "body": "Add what you already have at home. Most households are further along than they think.",
+    "scan": "Scan your first item",
+    "checklist": "Start from the recommended checklist",
+    "byHand": "Or add an item by hand",
+    "saveFailed": "Could not save. Free some space and try again."
+  }
+}

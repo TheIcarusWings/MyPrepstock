@@ -1,7 +1,129 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Placeholder until the dashboard screen task replaces it (docs/architecture.md section 19).
-import { PlaceholderPage } from '../../components/PlaceholderPage';
+// The Dashboard tab (docs/architecture.md 19 T8): reads the live read models, hands them to
+// DashboardView, and owns the navigation and the one write of this screen ("Start from the
+// recommended checklist"). Everything works with no network: the only connectivity-aware part is
+// the quiet Offline indicator (O1).
+import { IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar, useIonRouter } from '@ionic/react';
+import { useCallback, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { getPreset } from '../../../presets';
+import { OfflineIndicator } from '../../components/OfflineIndicator';
+import { useCounts, useInventory } from '../../hooks/useInventory';
+import { useRepositories } from '../../hooks/useOperations';
+import { useDueList, useGapList, useReadiness } from '../../hooks/useReadiness';
+import { getAppMode } from '../../theme/mode';
+import { startFromChecklist } from './checklist';
+import { DashboardIcon } from './DashboardIcons';
+import { ADD_ROUTE, CHECKLIST_ROUTE } from './destinations';
+import { DashboardView, type DashboardData } from './DashboardView';
+import './dashboard.css';
 
 export function DashboardPage() {
-  return <PlaceholderPage titleKey="nav.dashboard" testId="page-dashboard" />;
+  const { t } = useTranslation();
+  const { t: td } = useTranslation('dashboard');
+  const { t: tp } = useTranslation('presets');
+  const mode = getAppMode();
+  const router = useIonRouter();
+  const repositories = useRepositories();
+
+  const inventory = useInventory();
+  const readiness = useReadiness();
+  const gaps = useGapList();
+  const due = useDueList();
+  const counts = useCounts();
+  const [checklist, setChecklist] = useState<'idle' | 'working' | 'failed'>('idle');
+
+  const data: DashboardData | undefined = useMemo(
+    () =>
+      inventory && readiness && gaps && due && counts
+        ? {
+            household: inventory.household,
+            pets: inventory.pets,
+            settings: inventory.settings,
+            readiness,
+            gaps,
+            due,
+            products: inventory.products,
+            hasStock: counts.productsWithStock > 0,
+          }
+        : undefined,
+    [inventory, readiness, gaps, due, counts],
+  );
+
+  const essentialLabel = useCallback(
+    (labelKey: string) => tp(labelKey as 'essentials.water.label'),
+    [tp],
+  );
+  const onNavigate = useCallback((path: string) => router.push(path), [router]);
+
+  const onStartChecklist = useCallback(async () => {
+    if (!inventory) return;
+    setChecklist('working');
+    try {
+      await startFromChecklist(
+        repositories.products,
+        getPreset(inventory.settings.countryPresetId).essentials,
+        inventory.products,
+        (item) => essentialLabel(item.labelKey),
+      );
+      setChecklist('idle');
+      router.push(CHECKLIST_ROUTE);
+    } catch {
+      setChecklist('failed');
+    }
+  }, [inventory, repositories, essentialLabel, router]);
+
+  const title = t('nav.dashboard');
+  const addButton = (
+    <button
+      type="button"
+      className="mp-dash-iconbtn"
+      aria-label={td('addManually.a11y')}
+      data-testid="nav-add"
+      onClick={() => router.push(ADD_ROUTE)}
+    >
+      <DashboardIcon name="plus" size={24} />
+    </button>
+  );
+  const offline = (
+    <OfflineIndicator label={td('offline.a11y')} iconSize={mode === 'md' ? 18 : 15} />
+  );
+
+  return (
+    <IonPage data-testid="page-dashboard">
+      <IonHeader translucent className="mp-dash-header ion-no-border">
+        <IonToolbar className="mp-dash-toolbar">
+          {mode === 'ios' && (
+            <IonButtons slot="start">
+              <span className="mp-dash-bar">{offline}</span>
+            </IonButtons>
+          )}
+          <IonTitle>{title}</IonTitle>
+          <IonButtons slot="end">
+            {mode === 'md' && <span className="mp-dash-bar">{offline}</span>}
+            {addButton}
+          </IonButtons>
+        </IonToolbar>
+      </IonHeader>
+      <IonContent fullscreen={mode === 'ios'}>
+        {mode === 'ios' && (
+          <IonHeader collapse="condense">
+            <IonToolbar className="mp-dash-toolbar mp-dash-largetitle">
+              <IonTitle size="large">{title}</IonTitle>
+            </IonToolbar>
+          </IonHeader>
+        )}
+        {data && (
+          <DashboardView
+            data={data}
+            mode={mode}
+            essentialLabel={essentialLabel}
+            onNavigate={onNavigate}
+            onStartChecklist={() => void onStartChecklist()}
+            checklist={checklist}
+          />
+        )}
+      </IonContent>
+    </IonPage>
+  );
 }

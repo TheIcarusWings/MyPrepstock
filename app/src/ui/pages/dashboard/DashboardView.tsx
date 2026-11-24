@@ -1,0 +1,702 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// The Dashboard body (docs/architecture.md 19 T8; artboards Dashboard, Dashboard-Empty,
+// Dashboard-PT, Dashboard-Android). Everything it prints is computed by the caller from the domain
+// read models and passed in; it keeps no state and reads no data, so the same view renders the
+// populated screen, the empty state (S1), "target met" (S2) and "nothing expires" (S3).
+import { useTranslation } from 'react-i18next';
+import type { GapRow } from '../../../domain/readiness';
+import { meterFill } from '../../../domain/readiness';
+import type {
+  Household,
+  Location,
+  Pet,
+  PetType,
+  Product,
+  Readiness,
+  ResourceCover,
+  Settings,
+} from '../../../domain/types';
+import { formatDays, formatNumber, formatQuantity, formatVolume } from '../../../i18n/format';
+import { Icon, type IconName } from '../../components/Icon';
+import { Meter } from '../../components/Meter';
+import type { DueEntry, DueList } from '../../hooks/useReadiness';
+import type { AppMode } from '../../theme/mode';
+import { ImageSlot } from '../../illustrations/ImageSlot';
+import { DashboardIcon } from './DashboardIcons';
+import {
+  ADD_ROUTE,
+  CHECKLIST_ROUTE,
+  EXPIRING_ROUTE,
+  INVENTORY_ROUTE,
+  NOT_COUNTED_ROUTE,
+  scanRoute,
+} from './destinations';
+import { formatDaysPlain, formatMass } from './format';
+import {
+  dayCells,
+  expiringRows,
+  foodTerms,
+  limitingView,
+  notCountedGroups,
+  notCountedKind,
+  petCounts,
+  waterTerms,
+  type ArithTerm,
+  type ResourceRef,
+} from './model';
+import './dashboard.css';
+
+export interface DashboardData {
+  household: Household;
+  pets: readonly Pet[];
+  settings: Settings;
+  readiness: Readiness;
+  gaps: readonly GapRow[];
+  due: DueList;
+  /** Live products: names for the not-counted list, the unit of the water example. */
+  products: readonly Product[];
+  /** False while no product has stock: the empty state (S1). */
+  hasStock: boolean;
+}
+
+export interface DashboardViewProps {
+  data: DashboardData;
+  mode: AppMode;
+  /** Translated label of a checklist line (`presets` namespace). */
+  essentialLabel: (labelKey: string) => string;
+  onNavigate: (path: string) => void;
+  onStartChecklist: () => void;
+  checklist: 'idle' | 'working' | 'failed';
+}
+
+export function DashboardView(props: DashboardViewProps) {
+  const { data, mode } = props;
+  const { t } = useTranslation('dashboard');
+  const { household, pets, settings } = data;
+  const days = settings.targetDays;
+  const md = mode === 'md';
+
+  const petLine = petCounts(pets).map((p) => t(`pets.${p.type}`, { count: p.count }));
+  const people = [
+    household.adults > 0 ? t('household.adults', { count: household.adults }) : null,
+    household.children > 0 ? t('household.children', { count: household.children }) : null,
+    ...petLine,
+  ].filter((part): part is string => part !== null);
+
+  return (
+    <div className="mp-dash" data-testid="dashboard" data-mode={mode}>
+      <p className="mp-dash__sub" data-testid="dashboard-household">
+        {t('household.summary', { household: people.join(', '), days })}
+      </p>
+      {data.hasStock ? <Populated {...props} /> : <Empty {...props} />}
+      {md && <div className="mp-dash__fab-room" aria-hidden="true" />}
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Populated                                                           */
+/* ------------------------------------------------------------------ */
+
+function Populated(props: DashboardViewProps) {
+  const { data, mode, onNavigate } = props;
+  const { t } = useTranslation('dashboard');
+  const { readiness, settings } = data;
+  const cells = dayCells(readiness.coverDays, settings.targetDays);
+  const headline = readiness.coverDays === null ? 0 : Math.floor(readiness.coverDays);
+  const limiting = limitingView(readiness);
+
+  return (
+    <>
+      <section className="mp-grp mp-dash__ready" aria-label={t('readiness.label')}>
+        <div className="mp-dash__hl">
+          <span className="mp-dash__eyebrow">{t('readiness.label')}</span>
+          <span className="mp-dash__headline" data-testid="headline">
+            {t('readiness.headline', { days: headline })}
+          </span>
+          <span className="mp-dash__of">{t('readiness.ofTarget', { days: settings.targetDays })}</span>
+        </div>
+        <DayCells
+          total={cells.total}
+          filled={cells.filled}
+          label={t('readiness.daysA11y', { covered: headline, target: settings.targetDays })}
+        />
+        {limiting && <LimitingLine view={limiting} />}
+      </section>
+
+      {mode === 'ios' && (
+        <div className="mp-dash__actions">
+          <a
+            className="mp-btn"
+            href={scanRoute(mode)}
+            data-testid="action-scan"
+            onClick={link(onNavigate, scanRoute(mode))}
+          >
+            <Icon name="scan" size={20} />
+            {t('actions.scan')}
+          </a>
+          <a
+            className="mp-btn mp-btn--tonal"
+            href={ADD_ROUTE}
+            data-testid="action-add"
+            onClick={link(onNavigate, ADD_ROUTE)}
+          >
+            <DashboardIcon name="plus" size={20} />
+            {t('actions.addManually')}
+          </a>
+        </div>
+      )}
+
+      <RemindersArea />
+
+      <h2 className="mp-sec">{t('coverage.heading')}</h2>
+      <CoverageCard {...props} />
+
+      <GapCard {...props} />
+
+      <ExpiringCard {...props} />
+    </>
+  );
+}
+
+function LimitingLine({ view }: { view: NonNullable<ReturnType<typeof limitingView>> }) {
+  const { t } = useTranslation('dashboard');
+  const names = view.first.map((r) => resourceName(t, r));
+  const joined =
+    names.length <= 1
+      ? (names[0] ?? '')
+      : `${names.slice(0, -1).join(', ')} ${t('resource.and')} ${names[names.length - 1]}`;
+  return (
+    <p className="mp-dash__limiting" data-testid="limiting">
+      {t('readiness.limiting.first', { names: capitalise(joined), count: names.length })}
+      {view.alsoLasts && (
+        <>
+          {' '}
+          {t('readiness.limiting.alsoLasts', {
+            name: capitalise(resourceName(t, { kind: view.alsoLasts.resource })),
+            days: view.alsoLasts.days,
+          })}
+        </>
+      )}
+    </p>
+  );
+}
+
+type T = ReturnType<typeof useTranslation<'dashboard'>>['t'];
+
+function resourceName(t: T, r: ResourceRef): string {
+  if (r.kind === 'petFood') return t('resource.petFood', { type: r.petType });
+  return t(`resource.${r.kind}`);
+}
+
+function capitalise(text: string): string {
+  return text.charAt(0).toLocaleUpperCase() + text.slice(1);
+}
+
+function DayCells({ total, filled, label }: { total: number; filled: number; label: string }) {
+  return (
+    <div
+      className="mp-days"
+      role="img"
+      aria-label={label}
+      style={{ gridTemplateColumns: `repeat(${Math.max(1, total)}, minmax(0, 1fr))` }}
+      data-testid="day-cells"
+      data-filled={filled}
+    >
+      {Array.from({ length: total }, (_, i) => (
+        <i key={i} className={i < filled ? 'mp-days__on' : undefined} />
+      ))}
+    </div>
+  );
+}
+
+/** An internal link: a real `href` for the platform, routed in-app on a plain click. */
+function link(onNavigate: (path: string) => void, path: string) {
+  return (event: React.MouseEvent) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    event.preventDefault();
+    onNavigate(path);
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Reminders (§10.3.7)                                                 */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The in-app reminder area, above "Expiring soon" (§10.3.7). The reminder service (T17) is not
+ * merged yet, so there is nothing to list: the area is rendered empty and takes no space. T17 fills
+ * it with the rows of `notifications.dueInApp()`.
+ */
+function RemindersArea() {
+  const { t } = useTranslation('dashboard');
+  return <section data-testid="dashboard-reminders" aria-label={t('reminders.a11y')} hidden />;
+}
+
+/* ------------------------------------------------------------------ */
+/* Coverage (§8.2)                                                     */
+/* ------------------------------------------------------------------ */
+
+function CoverageCard(props: DashboardViewProps) {
+  const { data, onNavigate } = props;
+  const { t } = useTranslation('dashboard');
+  const { readiness, household, pets, settings } = data;
+  const water = readiness.water;
+  const food = readiness.food;
+
+  const waterArith = t('arith.waterTotal', {
+    terms: waterTerms(household, pets, settings)
+      .map((term) => arithTerm(t, term, (ml) => formatVolume(ml)))
+      .join(' + '),
+    total: formatVolume(water.perDay),
+  });
+  const foodArith = t('arith.foodTotal', {
+    terms: foodTerms(household, settings)
+      .map((term) => arithTerm(t, term, (kcal) => formatNumber(kcal)))
+      .join(' + '),
+    total: formatNumber(food.perDay),
+  });
+
+  return (
+    <div className="mp-grp" data-testid="coverage">
+      <div className="mp-cov" data-testid="cover-water">
+        <CoverHead icon="water" name={t('coverage.water')} cover={water} />
+        <Meter
+          value={meterFill(water)}
+          label={t('coverage.waterA11y', {
+            stock: formatNumber(water.stock / 1000, { maximumFractionDigits: 1 }),
+            target: formatNumber(water.target / 1000, { maximumFractionDigits: 1 }),
+          })}
+        />
+        <div className="mp-cap">
+          <span className="mp-num mp-cap__main">
+            {t('coverage.of', { stock: formatVolume(water.stock), target: formatVolume(water.target) })}
+          </span>
+          <span className="mp-num mp-cap__rest">
+            {water.met ? t('coverage.met') : t('coverage.short', { amount: formatVolume(water.short) })}
+          </span>
+        </div>
+        <p className="mp-dash__d mp-num" data-testid="arith-water">
+          {waterArith}
+        </p>
+      </div>
+
+      <div className="mp-cov" data-testid="cover-food">
+        <CoverHead icon="tank" name={t('coverage.food')} cover={food} />
+        <Meter
+          value={meterFill(food)}
+          label={t('coverage.foodA11y', {
+            stock: formatNumber(food.stock),
+            target: formatNumber(food.target),
+          })}
+        />
+        <div className="mp-cap">
+          <span className="mp-num mp-cap__main">
+            {t('coverage.ofKcal', { stock: formatNumber(food.stock), target: formatNumber(food.target) })}
+          </span>
+          <span className="mp-num mp-cap__rest">
+            {food.met ? t('coverage.met') : t('coverage.short', { amount: `${formatNumber(food.short)} kcal` })}
+          </span>
+        </div>
+        <p className="mp-dash__d mp-num" data-testid="arith-food">
+          {foodArith}
+        </p>
+      </div>
+
+      {readiness.petFood.map(({ petType, cover }) => (
+        <PetFoodRow
+          key={petType}
+          petType={petType}
+          cover={cover}
+          onOpen={() => onNavigate(INVENTORY_ROUTE)}
+        />
+      ))}
+    </div>
+  );
+}
+
+function arithTerm(t: T, term: ArithTerm, amount: (value: number) => string): string {
+  let item: string;
+  if (term.kind === 'pet') item = t(`pets.${term.petType}`, { count: term.count });
+  else if (term.kind === 'people') item = t('arith.people', { count: term.count });
+  else if (term.kind === 'adults') item = t('household.adults', { count: term.count });
+  else item = t('household.children', { count: term.count });
+  return t('arith.term', { item, amount: amount(term.amount) });
+}
+
+function CoverHead({ icon, name, cover }: { icon: IconName; name: string; cover: ResourceCover }) {
+  const { t } = useTranslation('dashboard');
+  return (
+    <div className="mp-cov__head">
+      <span className="mp-ic">
+        <Icon name={icon} size={18} />
+      </span>
+      <span className="mp-cov__name">{name}</span>
+      <span className="mp-num mp-cov__days">
+        {cover.days === null ? '–' : t('coverage.days', { value: formatDays(cover.days) })}
+      </span>
+    </div>
+  );
+}
+
+function PetFoodRow({
+  petType,
+  cover,
+  onOpen,
+}: {
+  petType: PetType;
+  cover: ResourceCover;
+  onOpen: () => void;
+}) {
+  const { t } = useTranslation('dashboard');
+  const detail =
+    cover.perDay > 0
+      ? t('petFood.detail', { stock: formatMass(cover.stock), perDay: formatMass(cover.perDay) })
+      : t('petFood.stockOnly', { stock: formatMass(cover.stock) });
+  return (
+    <a
+      className="mp-row"
+      href={INVENTORY_ROUTE}
+      data-testid={`cover-petfood-${petType}`}
+      onClick={link(onOpen, INVENTORY_ROUTE)}
+    >
+      <span className="mp-ic">
+        <Icon name="paw" size={18} />
+      </span>
+      <span className="mp-g">
+        <span className="mp-t mp-t--strong">{t('petFood.name', { type: petType })}</span>
+        <span className="mp-d mp-num">{detail}</span>
+      </span>
+      {cover.days !== null && (
+        <span className={`mp-badge ${cover.met ? 'mp-badge--ok' : 'mp-badge--plain'} mp-num`}>
+          {cover.met && <DashboardIcon name="check" size={14} />}
+          {t('coverage.days', { value: formatDaysPlain(cover.days) })}
+        </span>
+      )}
+    </a>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Gap list (§8.12)                                                    */
+/* ------------------------------------------------------------------ */
+
+function GapCard(props: DashboardViewProps) {
+  const { data, mode } = props;
+  const { t } = useTranslation('dashboard');
+  const days = data.settings.targetDays;
+  const md = mode === 'md';
+
+  if (data.gaps.length === 0) {
+    // S2: all targets met and nothing missing.
+    return (
+      <div className="mp-grp mp-gap-met" data-testid="gap-met">
+        <div className="mp-row mp-row--static">
+          <span className="mp-ic">
+            <DashboardIcon name="check" />
+          </span>
+          <span className="mp-t">{t('gap.allMet', { days })}</span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <h2 className="mp-sec">
+        <span>{t('gap.heading', { days })}</span>
+        {!md && (
+          <span className="mp-sec__count" data-testid="gap-count">
+            {t('gap.count', { count: data.gaps.length })}
+          </span>
+        )}
+      </h2>
+      <div className="mp-grp" data-testid="gaps">
+        {data.gaps.map((gap) => (
+          <GapItem key={gapKey(gap)} gap={gap} {...props} />
+        ))}
+      </div>
+    </>
+  );
+}
+
+function gapKey(gap: GapRow): string {
+  return gap.kind === 'petFood' ? `petFood:${gap.petType}` : gap.kind;
+}
+
+function GapItem({ gap, data, mode, onNavigate, essentialLabel }: { gap: GapRow } & DashboardViewProps) {
+  const { t } = useTranslation('dashboard');
+  const productName = new Map(data.products.map((p) => [p.id, p.name]));
+  const productById = new Map(data.products.map((p) => [p.id, p]));
+
+  let icon: IconName | 'info';
+  let title: string;
+  let detail: string | null = null;
+  let value: string | null = null;
+  let to: string = ADD_ROUTE;
+
+  switch (gap.kind) {
+    case 'water': {
+      icon = 'water';
+      title = t('gap.water.title', { amount: formatVolume(gap.short) });
+      const product = gap.example ? productById.get(gap.example.productId) : undefined;
+      if (gap.example && product) {
+        detail = t('gap.water.example', {
+          quantity: formatQuantity(gap.example.count, product.unit, product.unitLabel),
+          volume: formatVolume(gap.example.volumeMl),
+        });
+      }
+      break;
+    }
+    case 'food':
+      icon = 'tank';
+      title = t('gap.food.title', { amount: formatNumber(gap.short) });
+      detail = t('gap.food.extra', { days: gap.extraDays });
+      break;
+    case 'petFood':
+      icon = 'paw';
+      title = t('gap.petFood.title', { type: gap.petType, amount: formatMass(gap.short) });
+      break;
+    case 'essentials':
+      icon = 'radio';
+      title = t('gap.essentials.title', { count: gap.missing.length });
+      detail = gap.missing
+        .map((m) =>
+          t('gap.essentials.item', {
+            label: essentialLabel(m.item.labelKey),
+            have: formatNumber(m.have),
+            needed: formatNumber(m.needed),
+          }),
+        )
+        .join(' · ');
+      value = t('gap.essentials.progress', {
+        met: formatNumber(gap.met),
+        total: formatNumber(gap.total),
+      });
+      to = CHECKLIST_ROUTE;
+      break;
+    case 'notCounted':
+      icon = 'info';
+      title = t('gap.notCounted.title', { kind: notCountedKind(gap.items), count: gap.items.length });
+      detail = notCountedGroups(gap.items)
+        .map((g) =>
+          t('gap.notCounted.line', {
+            reason: t(`gap.notCounted.reason.${g.reason}`),
+            names: g.productIds.map((id) => productName.get(id) ?? '').join(', '),
+          }),
+        )
+        .join(' · ');
+      to = NOT_COUNTED_ROUTE;
+      break;
+  }
+
+  return (
+    <a
+      className="mp-row"
+      href={to}
+      data-testid={`gap-${gapKey(gap)}`}
+      onClick={link(onNavigate, to)}
+    >
+      <span className="mp-ic">
+        {icon === 'info' ? <DashboardIcon name="info" /> : <Icon name={icon} size={18} />}
+      </span>
+      <span className="mp-g">
+        <span className="mp-t">{title}</span>
+        {detail && <span className="mp-d">{detail}</span>}
+      </span>
+      {value && <span className="mp-v mp-num mp-v--small">{value}</span>}
+      {mode === 'ios' && (
+        <span className="mp-ch">
+          <DashboardIcon name="chevron" />
+        </span>
+      )}
+    </a>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Expiring soon (§8.4)                                                */
+/* ------------------------------------------------------------------ */
+
+function ExpiringCard({ data, mode, onNavigate }: DashboardViewProps) {
+  const { t } = useTranslation('dashboard');
+  const { t: tLoc } = useTranslation('locations');
+  const rows = expiringRows(data.due);
+  const locationName = (location: Location | undefined): string => {
+    if (!location) return '';
+    return location.name ?? (location.nameKey ? tLoc(location.nameKey as 'pantry') : '');
+  };
+
+  return (
+    <>
+      <h2 className="mp-sec">{t('expiring.heading')}</h2>
+      <div className="mp-grp" data-testid="expiring">
+        {rows.length === 0 && (
+          <div className="mp-row mp-row--static" data-testid="expiring-empty">
+            <span className="mp-d mp-d--body">
+              {t('expiring.empty', { days: data.settings.alertThresholds[0].days })}
+            </span>
+          </div>
+        )}
+        {rows.map((entry) => (
+          <ExpiringRow key={entry.batch.id} entry={entry} location={locationName(entry.location)} onNavigate={onNavigate} />
+        ))}
+        {data.due.summary.toAct > 0 && (
+          <a
+            className="mp-row mp-row--link"
+            href={EXPIRING_ROUTE}
+            data-testid="expiring-see-all"
+            onClick={link(onNavigate, EXPIRING_ROUTE)}
+          >
+            <span className="mp-t mp-row__grow">{t('expiring.seeAll', { count: data.due.summary.toAct })}</span>
+            {mode === 'ios' && (
+              <span className="mp-ch">
+                <DashboardIcon name="chevron" />
+              </span>
+            )}
+          </a>
+        )}
+      </div>
+    </>
+  );
+}
+
+const BUCKET_BADGE = { expired: 'x', d7: '7', d30: '30', d90: '90' } as const;
+
+function ExpiringRow({
+  entry,
+  location,
+  onNavigate,
+}: {
+  entry: DueEntry;
+  location: string;
+  onNavigate: (path: string) => void;
+}) {
+  const { t } = useTranslation('dashboard');
+  const { info, batch, product } = entry;
+  const bucket = info.bucket === 'expired' || info.bucket === 'd7' || info.bucket === 'd30' ? info.bucket : 'd90';
+  const daysLeft = info.daysLeft ?? 0;
+  const overdue = daysLeft < 0;
+
+  let badgeText: string;
+  if (info.kind === 'refill') {
+    badgeText = overdue || daysLeft === 0
+      ? t('expiring.refillDue')
+      : t('expiring.refillIn', { days: t('expiring.days', { count: daysLeft }) });
+  } else if (overdue) {
+    badgeText = t('expiring.expired');
+  } else if (daysLeft === 0) {
+    badgeText = t('expiring.today');
+  } else {
+    badgeText = t('expiring.days', { count: daysLeft });
+  }
+
+  const quantity = overdue
+    ? t('expiring.ago', { count: -daysLeft })
+    : formatQuantity(batch.quantity, product.unit, product.unitLabel);
+  const detail = [quantity, location].filter((part) => part !== '').join(' · ');
+  const icon = bucket === 'expired' ? 'xCircle' : bucket === 'd7' ? 'warning' : null;
+
+  return (
+    <a
+      className="mp-row mp-row--exp"
+      href={EXPIRING_ROUTE}
+      data-testid="expiring-row"
+      onClick={link(onNavigate, EXPIRING_ROUTE)}
+    >
+      <span className={`mp-badge mp-badge--${BUCKET_BADGE[bucket]}`}>
+        {icon ? <DashboardIcon name={icon} size={14} /> : <Icon name="expiring" size={14} />}
+        {badgeText}
+      </span>
+      <span className="mp-exp__name">{product.name}</span>
+      <span className="mp-d mp-exp__detail">{detail}</span>
+    </a>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Empty state (S1)                                                    */
+/* ------------------------------------------------------------------ */
+
+function Empty({ data, mode, onNavigate, onStartChecklist, checklist }: DashboardViewProps) {
+  const { t } = useTranslation('dashboard');
+  const { readiness, settings } = data;
+  const days = settings.targetDays;
+
+  return (
+    <>
+      <section className="mp-grp mp-dash__ready" aria-label={t('readiness.label')} data-testid="empty-readiness">
+        <ImageSlot id="clipboard" size="empty" />
+        <div className="mp-dash__hl">
+          <span className="mp-dash__eyebrow">{t('readiness.label')}</span>
+          <span className="mp-dash__headline" data-testid="headline">
+            {t('empty.headline')}
+          </span>
+          <span className="mp-dash__of">{t('empty.covered', { days })}</span>
+        </div>
+        <DayCells
+          total={dayCells(null, days).total}
+          filled={0}
+          label={t('readiness.daysA11y', { covered: 0, target: days })}
+        />
+        <p className="mp-dash__limiting">{t('empty.body')}</p>
+      </section>
+
+      <div className="mp-grp mp-dash__targets" data-testid="empty-targets">
+        <div className="mp-row mp-row--static">
+          <span className="mp-ic">
+            <Icon name="water" size={18} />
+          </span>
+          <span className="mp-t mp-t--strong mp-row__grow">{t('coverage.water')}</span>
+          <span className="mp-v mp-num">
+            {t('coverage.of', { stock: formatNumber(0), target: formatVolume(readiness.water.target) })}
+          </span>
+        </div>
+        <div className="mp-row mp-row--static">
+          <span className="mp-ic">
+            <Icon name="tank" size={18} />
+          </span>
+          <span className="mp-t mp-t--strong mp-row__grow">{t('coverage.food')}</span>
+          <span className="mp-v mp-num">
+            {t('coverage.ofKcal', { stock: formatNumber(0), target: formatNumber(readiness.food.target) })}
+          </span>
+        </div>
+      </div>
+
+      <div className="mp-dash__start">
+        <a
+          className="mp-btn"
+          href={scanRoute(mode)}
+          data-testid="empty-scan"
+          onClick={link(onNavigate, scanRoute(mode))}
+        >
+          <Icon name="scan" size={20} />
+          {t('empty.scan')}
+        </a>
+        <button
+          type="button"
+          className="mp-btn mp-btn--tonal"
+          data-testid="empty-checklist"
+          disabled={checklist === 'working'}
+          onClick={onStartChecklist}
+        >
+          <DashboardIcon name="checklist" size={20} />
+          {t('empty.checklist')}
+        </button>
+        <a
+          className="mp-btn mp-btn--text"
+          href={ADD_ROUTE}
+          data-testid="empty-add"
+          onClick={link(onNavigate, ADD_ROUTE)}
+        >
+          {t('empty.byHand')}
+        </a>
+        {checklist === 'failed' && (
+          <p className="mp-dash__error" role="alert" data-testid="empty-error">
+            {t('empty.saveFailed')}
+          </p>
+        )}
+      </div>
+    </>
+  );
+}

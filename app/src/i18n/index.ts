@@ -7,15 +7,19 @@ import { initReactI18next } from 'react-i18next';
 import type { Language } from '../domain/types';
 import enCategories from './locales/en/categories.json';
 import enCommon from './locales/en/common.json';
+import enDashboard from './locales/en/dashboard.json';
 import enIllustrations from './locales/en/illustrations.json';
 import enLocations from './locales/en/locations.json';
+import enPresets from './locales/en/presets.json';
 import enScan from './locales/en/scan.json';
 import enStartup from './locales/en/startup.json';
 import enUnits from './locales/en/units.json';
 import ptCategories from './locales/pt-PT/categories.json';
 import ptCommon from './locales/pt-PT/common.json';
+import ptDashboard from './locales/pt-PT/dashboard.json';
 import ptIllustrations from './locales/pt-PT/illustrations.json';
 import ptLocations from './locales/pt-PT/locations.json';
+import ptPresets from './locales/pt-PT/presets.json';
 import ptScan from './locales/pt-PT/scan.json';
 import ptStartup from './locales/pt-PT/startup.json';
 import ptUnits from './locales/pt-PT/units.json';
@@ -35,6 +39,8 @@ export const resources = {
     illustrations: enIllustrations,
     scan: enScan,
     startup: enStartup,
+    dashboard: enDashboard,
+    presets: enPresets,
   },
   'pt-PT': {
     common: ptCommon,
@@ -44,6 +50,8 @@ export const resources = {
     illustrations: ptIllustrations,
     scan: ptScan,
     startup: ptStartup,
+    dashboard: ptDashboard,
+    presets: ptPresets,
   },
 } as const;
 
