@@ -1,0 +1,67 @@
+{
+  "title": "Scan",
+  "titleMd": "Scan barcode",
+  "close": {
+    "a11y": "Close scanner"
+  },
+  "offline": {
+    "chip": "Offline",
+    "a11y": "Offline. Scanning works. Known products fill in from this phone.",
+    "card": "Scanning works offline. Products you have scanned before fill in from this phone. A new one can be named by hand and completed later.",
+    "cardMd": "You are offline. Scanning still works: products you have scanned before fill in from this phone. A new one can be named by hand and completed later."
+  },
+  "viewfinder": {
+    "a11y": "Camera viewfinder. Hold the barcode inside the frame."
+  },
+  "hint": {
+    "title": "Point at the barcode on the pack",
+    "body": "It is read automatically. No need to tap."
+  },
+  "torch": {
+    "on": {
+      "a11y": "Turn torch on"
+    },
+    "off": {
+      "a11y": "Turn torch off"
+    }
+  },
+  "manual": {
+    "button": "Enter barcode manually",
+    "buttonMd": "Enter manually",
+    "title": "Enter barcode manually",
+    "label": "Barcode number",
+    "help": "Type the digits under the bars: 8 to 14 numbers.",
+    "submit": "Continue",
+    "error": "That does not look like a barcode. Check the number under the bars.",
+    "useAnyway": "Use it anyway"
+  },
+  "noBarcode": {
+    "button": "Add without barcode",
+    "sheetTitle": "Add without barcode",
+    "item": "An item",
+    "water": "A water container you fill yourself"
+  },
+  "denied": {
+    "title": "Camera access is off",
+    "why": "MyPrepstock uses the camera only to read barcodes. No photos are taken and nothing is uploaded.",
+    "howSettings": "You can turn it on in Settings, or type the number under the barcode instead.",
+    "howBrowser": "You can turn it on in your browser's site settings for this page, or type the number under the barcode instead.",
+    "openSettings": "Open Settings"
+  },
+  "noCamera": {
+    "title": "No camera available",
+    "body": "MyPrepstock could not find a camera it can use. Type the number under the barcode instead."
+  },
+  "cameraInUse": {
+    "title": "The camera is busy",
+    "body": "Another app is using the camera. Close it and come back, or type the number under the barcode instead."
+  },
+  "engineFailed": {
+    "title": "The barcode reader could not start",
+    "body": "Type the number under the barcode instead. Restarting the app may fix the reader."
+  },
+  "result": {
+    "read": "Barcode read: {barcode}",
+    "scanAgain": "Scan again"
+  }
+}

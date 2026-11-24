@@ -39,7 +39,9 @@ export default defineConfig({
       // The manifest is a static file in public/ (architecture §2).
       manifest: false,
       workbox: {
-        // App shell, fonts, theme-init script and (later) the scanner .wasm are precached.
+        // App shell, fonts, theme-init script and the scanner engine are precached. The zxing
+        // reader .wasm (about 0.95 MB, emitted by the `?url` import in services/scanner/zxing.ts)
+        // must be in the precache so the scanner initialises offline (architecture 10.1 rule 2).
         globPatterns: ['**/*.{js,css,html,woff2,svg,png,webmanifest,wasm,json}'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: 'index.html',
@@ -52,6 +54,8 @@ export default defineConfig({
   ],
   build: {
     target: 'es2022',
+    // The scanner .wasm is always a separate, hashed file of the app (never inlined, never a CDN).
+    assetsInlineLimit: (file) => (file.endsWith('.wasm') ? false : undefined),
     sourcemap: false,
   },
   server: { host: 'localhost' },

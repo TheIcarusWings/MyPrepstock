@@ -9,11 +9,13 @@ import enCategories from './locales/en/categories.json';
 import enCommon from './locales/en/common.json';
 import enIllustrations from './locales/en/illustrations.json';
 import enLocations from './locales/en/locations.json';
+import enScan from './locales/en/scan.json';
 import enUnits from './locales/en/units.json';
 import ptCategories from './locales/pt-PT/categories.json';
 import ptCommon from './locales/pt-PT/common.json';
 import ptIllustrations from './locales/pt-PT/illustrations.json';
 import ptLocations from './locales/pt-PT/locations.json';
+import ptScan from './locales/pt-PT/scan.json';
 import ptUnits from './locales/pt-PT/units.json';
 
 export const LANGUAGES: readonly Language[] = ['en', 'pt-PT'];
@@ -29,6 +31,7 @@ export const resources = {
     categories: enCategories,
     locations: enLocations,
     illustrations: enIllustrations,
+    scan: enScan,
   },
   'pt-PT': {
     common: ptCommon,
@@ -36,6 +39,7 @@ export const resources = {
     categories: ptCategories,
     locations: ptLocations,
     illustrations: ptIllustrations,
+    scan: ptScan,
   },
 } as const;
 
