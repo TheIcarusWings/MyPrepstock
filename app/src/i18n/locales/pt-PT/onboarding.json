@@ -1,0 +1,86 @@
+{
+  "welcome": {
+    "title": "Saiba o que tem e para quantos dias chega.",
+    "body": "Registe as reservas de emergência da sua casa, veja o que deve usar antes de expirar e compare a sua autonomia com o seu objetivo.",
+    "noAccount": { "lead": "Não precisa de conta.", "rest": "Abra e comece." },
+    "offline": { "lead": "Funciona sem ligação.", "rest": "Tudo, todos os dias." },
+    "private": { "lead": "O seu inventário fica neste dispositivo.", "rest": "Só as pesquisas de códigos de barras usam a internet." },
+    "start": "Começar",
+    "footer": "Gratuita e de código aberto. Sem publicidade, sem estatísticas de utilização."
+  },
+  "step": "Passo {step} de {total}",
+  "household": {
+    "title": "A sua casa",
+    "intro": "Serve para calcular a água e a comida de que precisa. Pode alterar isto quando quiser.",
+    "continue": "Continuar"
+  },
+  "people": {
+    "title": "Pessoas",
+    "adults": {
+      "label": "Adultos",
+      "detail": "{water} de água e {kcal} por dia, cada um",
+      "less": "Menos um adulto",
+      "more": "Mais um adulto"
+    },
+    "children": {
+      "label": "Crianças",
+      "detail": "{water} de água e {kcal} por dia, cada uma",
+      "less": "Menos uma criança",
+      "more": "Mais uma criança"
+    }
+  },
+  "pets": {
+    "title": "Animais",
+    "count": "{count, plural, =0 {Sem animais} one {# animal} other {# animais}}",
+    "type": "Animal {n}: tipo",
+    "dog": "Cão",
+    "cat": "Gato",
+    "other": "Outro",
+    "water": "Água por dia",
+    "food": "Comida por dia",
+    "add": "Adicionar um animal",
+    "addAnother": "Adicionar outro animal",
+    "remove": "Remover animal",
+    "removeA11y": "Remover o animal {n}",
+    "footDog": "Quantidades habituais para um cão de porte médio. Altere-as para as do seu.",
+    "footCat": "Quantidades habituais para um gato. Altere-as para as do seu.",
+    "footOther": "Indique as quantidades do seu animal.",
+    "footMixed": "As quantidades vêm preenchidas por tipo. Altere-as para as dos seus animais."
+  },
+  "target": {
+    "title": "Dias a cobrir",
+    "a11y": "Dias do objetivo",
+    "days": "{count, plural, one {# dia} other {# dias}}",
+    "custom": "Outro",
+    "customLabel": "Número de dias",
+    "foot": "Três dias (72 horas) é o mínimo habitual. Uma semana dá uma margem confortável.",
+    "anepc": "A ANEPC recomenda uma reserva para, pelo menos, 2 a 3 dias; muitas famílias preferem 7 ou mais.",
+    "viewSource": "Ver fonte",
+    "card": "O seu objetivo para {count, plural, one {# dia} other {# dias}}",
+    "water": "de água, a {perDay} por dia",
+    "food": "de comida, a {perDay} por dia"
+  },
+  "preferences": {
+    "title": "Preferências",
+    "intro": "O país define valores iniciais sensatos. Todos continuam editáveis.",
+    "countrySection": "Valores do país",
+    "country": "País",
+    "countrySheet": "País",
+    "water": "Água por pessoa, por dia",
+    "waterA11y": "Água por pessoa por dia",
+    "waterLess": "Menos meio litro",
+    "waterMore": "Mais meio litro",
+    "essentials": "Lista de essenciais",
+    "essentialsCount": "{count, plural, one {# item} other {# itens}}",
+    "languageSection": "Idioma e unidades",
+    "language": "Idioma",
+    "languageSheet": "Idioma",
+    "units": "Unidades",
+    "metric": "Métrico",
+    "imperial": "Imperial",
+    "remindersNote": "Os lembretes são oferecidos mais tarde, quando guardar o primeiro artigo com data de validade.",
+    "finish": "Concluir configuração",
+    "english": "English",
+    "portuguese": "Português (Portugal)"
+  }
+}

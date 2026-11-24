@@ -4,6 +4,7 @@
 import { existsSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { FAKE_CAMERA_BARCODE, FAKE_CAMERA_Y4M } from './fake-camera';
+import { completeOnboarding } from './onboarding-helper';
 
 test('a barcode in front of the (fake) camera is read', async ({ page, context }) => {
   test.skip(!existsSync(FAKE_CAMERA_Y4M), 'ffmpeg is not installed: no fake camera video');
@@ -13,6 +14,7 @@ test('a barcode in front of the (fake) camera is read', async ({ page, context }
     if (url.protocol.startsWith('http')) hosts.add(url.host);
   });
 
+  await completeOnboarding(page);
   const started = Date.now();
   await page.goto('/scan');
   await expect(page.locator('.mp-scan')).toHaveAttribute('data-camera', 'scanning', {
