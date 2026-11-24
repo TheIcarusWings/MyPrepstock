@@ -1,0 +1,28 @@
+{
+  "code": "3017620422003",
+  "errors": [],
+  "product": {
+    "brands": "Nutella",
+    "categories_tags": [
+      "en:breakfasts",
+      "en:spreads",
+      "en:sweet-spreads",
+      "fr:pates-a-tartiner",
+      "en:hazelnut-spreads",
+      "en:chocolate-spreads",
+      "en:cocoa-and-hazelnuts-spreads",
+      "en:Pâtes à tartiner"
+    ],
+    "code": "3017620422003",
+    "lang": "fr",
+    "product_name": "Nutella",
+    "quantity": ""
+  },
+  "result": {
+    "id": "product_found",
+    "lc_name": "Product found",
+    "name": "Product found"
+  },
+  "status": "success",
+  "warnings": []
+}
