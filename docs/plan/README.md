@@ -118,6 +118,7 @@ for this.
 | T22 | pt-PT language pass over every string (natural European Portuguese) | Sonnet | T7–T19 |
 | T23 | App icon, splash art, App Store and Zapstore screenshots (EN + PT) | Fable | T7–T16 |
 | T24 | Optional spike: Apple Vision scanner on iOS vs WASM (go/no-go) | Opus | T14 |
+| T30 | **In-app illustration system:** a library of prepper-gear illustrations (go-bag, water tanks/jerricans, bottled water, cans, rice buckets, first-aid kit, batteries, headlamp, radio, stove/gas, water filter, clipboard inventory), mostly SVG, in light and dark, bundled offline, ≤ 300 KB total, art direction matched to the landing page. Placed on the canvas (Welcome hero, empty states, Kit review, Saved confirmation, category/item placeholders) for owner review, then delivered into the image slots that T7–T13 and T16 render. No 3D or photos in the app. | Fable | landing page PR (art direction) |
 
 ### Phase 7: Release engineering and QA
 | # | Task | Model | Depends on |
@@ -133,7 +134,7 @@ for this.
 2. Then T4, T14, T15, T25 and T26 in parallel.
 3. Screens T7–T13 run in parallel once T4 and T5 are merged.
 4. T16 and T17 follow, then T18, T19 and T21.
-5. T20, T22 and T23 next, then T27, T28 and T29.
+5. T20, T22, T23 and T30 next (T30 can start as soon as the landing page sets the art direction; screens ship with fallback icons until it lands), then T27, T28 and T29.
 6. TestFlight and a Zapstore pre-release happen after T26/T27, before T29 closes.
 
 ## 4. Open items for the owner
