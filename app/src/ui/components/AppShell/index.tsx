@@ -16,6 +16,7 @@ import { InventoryPage } from '../../pages/inventory/InventoryPage';
 import { ScanPage } from '../../pages/scan/ScanPage';
 import { SettingsPage } from '../../pages/settings/SettingsPage';
 import { useSettings } from '../../hooks/useInventory';
+import { useDueList } from '../../hooks/useReadiness';
 import { getAppMode } from '../../theme/mode';
 import { Icon, type IconName } from '../Icon';
 import './AppShell.css';
@@ -68,6 +69,8 @@ function ScanFab() {
 
 function TabsLayout({ mode }: { mode: 'ios' | 'md' }) {
   const { t } = useTranslation();
+  // Tab badge of Expiring: expired + within the smallest threshold, unsnoozed; hidden at 0 (§8.4).
+  const badge = useDueList()?.summary.badge ?? 0;
   // md has no Scan destination: it is the FAB.
   const tabs = mode === 'ios' ? TABS : TABS.filter((tab) => tab.tab !== 'scan');
   return (
@@ -99,6 +102,12 @@ function TabsLayout({ mode }: { mode: 'ios' | 'md' }) {
             <IonTabButton key={tab} tab={tab} href={href} data-testid={`tab-${tab}`}>
               <span className={`mp-tab-icon${tab === 'scan' ? ' mp-tab-icon--scan' : ''}`}>
                 <Icon name={icon} />
+                {tab === 'expiring' && badge > 0 && (
+                  <em className="mp-tab-badge" data-testid="expiring-badge">
+                    {badge}
+                    <span className="mp-sr-only">{t('nav.expiringBadge', { count: badge })}</span>
+                  </em>
+                )}
               </span>
               <IonLabel>{t(labelKey)}</IonLabel>
             </IonTabButton>
