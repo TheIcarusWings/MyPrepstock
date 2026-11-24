@@ -23,11 +23,11 @@ const n = (s: string) => (pt ? s.replace('.', ',') : s);
   <div class="grp" style="padding:18px 16px;gap:14px">
     <div style="display:flex;flex-direction:column;gap:2px">
       <span style="font-size:13px;line-height:18px;font-weight:600;color:var(--ink2)">{a.overall}</span>
-      <span style="font-size:34px;line-height:41px;font-weight:700;letter-spacing:-.4px">{a.coveredFor} <span class="num" data-d="days">{live ? '0' : '5'}</span> <span data-d="unit">{a.days}</span></span>
+      <span style="font-size:34px;line-height:41px;font-weight:700;letter-spacing:-.4px">{a.coveredFor} <span class="num" data-d="days">5</span> <span data-d="unit">{a.days}</span></span>
       <span style="font-size:15px;line-height:20px;color:var(--ink3)">{a.ofTarget}</span>
     </div>
-    <div class="days" data-d="bar">{[0,1,2,3,4,5,6].map((i) => <i class={!live && i < 5 ? 'f' : undefined}></i>)}</div>
-    <p style="font-size:15px;line-height:20px;color:var(--ink3);min-height:40px" data-d="note">{live ? a.nothing : a.waterFirst.replace('{n}', '6')}</p>
+    <div class="days" data-d="bar">{[0,1,2,3,4,5,6].map((i) => <i class={i < 5 ? 'f' : undefined}></i>)}</div>
+    <p style="font-size:15px;line-height:20px;color:var(--ink3);min-height:40px" data-d="note">{a.waterFirst.replace('{n}', '6')}</p>
   </div>
   <p class="sec">{a.coverage}</p>
   <div class="grp">
@@ -35,31 +35,30 @@ const n = (s: string) => (pt ? s.replace('.', ',') : s);
       <div style="display:flex;align-items:center;gap:10px">
         <span class="ic"><Icon name="water" size={18} /></span>
         <span style="flex:1;font-size:17px;font-weight:600">{a.water}</span>
-        <span class="num" style="font-size:17px;font-weight:600" data-d="wd">{live ? n('0.0') : n('5.2')} {a.days}</span>
+        <span class="num" style="font-size:17px;font-weight:600" data-d="wd">{n('5.2')} {a.days}</span>
       </div>
-      <div class="mt"><i style={`width:${live ? 0 : 75}%`} data-d="wm"></i></div>
-      <div class="cap"><span class="num" style="font-weight:600" data-d="wv">{live ? '0' : n('52.5')} L {a.of} 70 L</span><span class="num" style="color:var(--ink2)" data-d="ws">{live ? '70' : n('17.5')} L {a.short}</span></div>
+      <div class="mt"><i style={`width:75%`} data-d="wm"></i></div>
+      <div class="cap"><span class="num" style="font-weight:600" data-d="wv">{n('52.5')} L {a.of} 70 L</span><span class="num" style="color:var(--ink2)" data-d="ws">{n('17.5')} L {a.short}</span></div>
     </div>
     <div class="cov">
       <div style="display:flex;align-items:center;gap:10px">
         <span class="ic"><Icon name="food" size={18} /></span>
         <span style="flex:1;font-size:17px;font-weight:600">{a.food}</span>
-        <span class="num" style="font-size:17px;font-weight:600" data-d="fd">{live ? n('0.0') : n('6.0')} {a.days}</span>
+        <span class="num" style="font-size:17px;font-weight:600" data-d="fd">{n('6.0')} {a.days}</span>
       </div>
-      <div class="mt"><i style={`width:${live ? 0 : 86}%`} data-d="fm"></i></div>
-      <div class="cap"><span class="num" style="font-weight:600" data-d="fv">{live ? '0' : pt ? '32 480' : '32,480'} {a.of} {pt ? '37 800' : '37,800'} kcal</span><span class="num" style="color:var(--ink2)" data-d="fs">{live ? (pt ? '37 800' : '37,800') : pt ? '5 320' : '5,320'} kcal {a.short}</span></div>
+      <div class="mt"><i style={`width:86%`} data-d="fm"></i></div>
+      <div class="cap"><span class="num" style="font-weight:600" data-d="fv">{pt ? '32 480' : '32,480'} {a.of} {pt ? '37 800' : '37,800'} kcal</span><span class="num" style="color:var(--ink2)" data-d="fs">{pt ? '5 320' : '5,320'} kcal {a.short}</span></div>
     </div>
     <div class="row">
       <span class="ic"><Icon name="paw" size={18} /></span>
       <span class="g"><span class="t" style="font-weight:600">{a.dogFood}</span><span class="d num">{a.dogDetail}</span></span>
-      <span class="bd bok" data-d="dog" hidden={live}><Icon name="check" size={14} />12 {a.days}</span>
-      {live && <span class="d" data-d="dog0">{a.notYet}</span>}
+      <span class="bd bok"><Icon name="check" size={14} /><span data-d="dog">12</span> {a.days}</span>
     </div>
     {live && (
     <div class="row">
       <span class="ic"><Icon name="radio" size={18} /></span>
       <span class="g"><span class="t" style="font-weight:600">{a.essentials}</span><span class="d">{a.essentialsDetail}</span></span>
-      <span class="v num" style="font-size:15px" data-d="ess">0 {a.of} 4</span>
+      <span class="v num" style="font-size:15px" data-d="ess">6 {a.of} 8</span>
     </div>
     )}
   </div>

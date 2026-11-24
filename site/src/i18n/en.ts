@@ -13,7 +13,7 @@ export default {
   meta: {
     title: 'MyPrepstock: know how long your stores will last',
     description:
-      'A free, open-source inventory for emergency supplies: deep pantry, stored water, fuel, meds and go-bags. Rotation reminders and days of cover. Fully offline, no account, and your inventory never leaves your device.',
+      'A free, open-source inventory for emergency supplies: deep pantry, stored water, fuel, meds and go-bags. Rotation reminders and days of cover. Fully offline, no account, and your inventory is never sent to us.',
     ogAlt: 'MyPrepstock. Covered for 5 days: water runs out first.',
   },
 
@@ -42,12 +42,12 @@ export default {
     eyebrow: 'Inventory for preparedness',
     title: 'Know how long your stores will last.',
     lead:
-      'MyPrepstock is an inventory for people who take preparedness seriously: deep pantry, stored water, fuel, meds, batteries and go-bags. It tracks what you have, where it is and when to rotate it, and works out your days of cover. Fully offline. No account. Your inventory never leaves your device.',
+      'MyPrepstock is an inventory for people who take preparedness seriously: deep pantry, stored water, fuel, meds, batteries and go-bags. It tracks what you have, where it is and when to rotate it, and works out your days of cover. Fully offline. No account. Your inventory is never sent to us or to any server of ours.',
     cta: 'Follow on GitHub',
     cta2: 'See how it works',
     soon: 'Coming soon to the App Store and Zapstore.',
     free: 'Free · open source · offline',
-    strip: ['Works offline', 'No account, no cloud', 'Data stays on device', 'GPL-3.0, auditable', 'De-Googled Android'],
+    strip: ['Works offline', 'No account, no server', 'Data stays on device', 'GPL-3.0, auditable', 'De-Googled Android'],
     demoTitle: 'Try it: log the rack',
     demoHint: 'Tap a piece of gear on the rack, or pick one here. Each one shows how the app tracks it.',
     reset: 'Start again',
@@ -55,7 +55,7 @@ export default {
     sceneLabel: 'Interactive storage rack. Each item can also be logged with the buttons below.',
     scanned: 'Logged',
     announceAdded: 'Added: {name}, {qty}. Covered for {days} days.',
-    announceReset: 'Rack reset. Nothing counted yet.',
+    announceReset: 'Rack reset to the starting stock.',
     tagEmpty: 'Tap an item to see its record',
     tagLabels: ['Qty', 'Place', 'Date', 'Counts as'],
   },
@@ -72,14 +72,15 @@ export default {
     ofTarget: 'of your 7-day target',
     waterFirst: 'Water runs out first. Food would last {n} days.',
     foodFirst: 'Food runs out first. Water would last {n} days.',
-    nothing: 'Nothing counted yet. Scan something to begin.',
     coverage: 'Coverage',
     water: 'Water',
     food: 'Food',
     dogFood: 'Dog food',
     dogDetail: '3 kg at 250 g a day',
     essentials: 'Essentials',
-    essentialsDetail: 'First aid, radio, stove, go-bag',
+    essentialsDetail: 'Checklist of 8 items',
+    targetMet: 'Your 7-day target is met.',
+    metShort: 'target met',
     of: 'of',
     short: 'short',
     notYet: 'Not added',
@@ -138,10 +139,10 @@ export default {
     jerrican: { name: 'Jerrican 10 L, self-filled', qty: '3 containers', short: 'Jerricans', place: 'Garage', date: 'Refill by 12 Dec 2026', counts: '+30 L water' },
     cans: { name: 'Tinned food', qty: '20 tins', short: 'Tins', place: 'Pantry', date: 'Oldest: Jan 2027', counts: '+14,000 kcal' },
     buckets: { name: 'Rice and beans, sealed buckets', qty: '5 kg', short: 'Food buckets', place: 'Cellar', date: 'Best before Jun 2030', counts: '+18,480 kcal' },
-    aid: { name: 'First aid kit', qty: '1 kit', short: 'First aid kit', place: 'Hall cupboard', date: 'Check by Feb 2027', counts: 'Essential' },
-    radio: { name: 'Crank radio and headlamp', qty: '1 radio, 1 headlamp, 8 AA', short: 'Radio and light', place: 'Go-bag', date: 'Batteries: Aug 2029', counts: 'Essential' },
-    stove: { name: 'Camping stove and gas', qty: '1 stove, 4 canisters', short: 'Stove and gas', place: 'Garage', date: 'No expiry', counts: 'Essential' },
-    bag: { name: 'Go-bag', qty: '1 bag, 23 items', short: 'Go-bag', place: 'Hallway', date: 'Review every 6 months', counts: 'Essential' },
+    aid: { name: 'First aid kit', qty: '1 kit', short: 'First aid kit', place: 'Hall cupboard', date: 'Check by Feb 2027', counts: 'Essential, already counted' },
+    radio: { name: 'Crank radio and headlamp', qty: '1 radio, 1 headlamp, 8 AA', short: 'Radio and light', place: 'Go-bag', date: 'Batteries: Aug 2029', counts: 'Essential: battery radio' },
+    stove: { name: 'Camping stove and gas', qty: '1 stove, 4 canisters', short: 'Stove and gas', place: 'Garage', date: 'No expiry', counts: 'Essential, already counted' },
+    bag: { name: 'Go-bag', qty: '1 bag, 23 items', short: 'Go-bag', place: 'Hallway', date: 'Review every 6 months', counts: 'Essential: holds the whistle' },
     dog: { name: 'Dog food 3 kg', qty: '1 bag', short: 'Dog food', place: 'Garage', date: 'Best before Feb 2027', counts: '12 days for the dog' },
   },
 
@@ -280,7 +281,7 @@ export default {
     lead: 'An inventory of your supplies is not something to hand to a cloud service. MyPrepstock has no account and no server: the whole list lives on your device and works with no connection at all.',
     cards: [
       { title: 'Works with the grid down', body: 'Inventory, dashboard, barcode scanning, the expiring list and reminders all run on the device. No signal needed, on the day or any other.' },
-      { title: 'No account, no cloud', body: 'No sign-up, no email address, no password, no sync server. There is nothing to breach, leak or hand over.' },
+      { title: 'No account, no server', body: 'No sign-up, no email address, no password, no sync server. We hold nothing of yours, so there is nothing for us to breach, leak or hand over.' },
       { title: 'No tracking', body: 'No analytics, no advertising SDKs, no crash reporters phoning home. The same goes for this website.' },
     ],
     ledgerTitle: 'What leaves your device',
@@ -290,7 +291,8 @@ export default {
       ['Your inventory and quantities', 'Stays on the device'],
       ['Storage locations', 'Stays on the device'],
       ['Household size and targets', 'Stays on the device'],
-      ['Export files and the printed sheet', 'Created by you, kept where you put them'],
+      ['Export files and the printed sheet', 'Created by you, sent only where you send them'],
+      ['Automatic safety copy', 'In the app’s private storage. On iPhone it is part of your own device backup, if you use one'],
     ],
     lookupRow: 'Barcode number',
     lookupOn: 'Sent to Open Food Facts to find the product name',
@@ -358,11 +360,11 @@ export default {
       },
       {
         q: 'What data leaves my phone?',
-        a: 'Only the barcode number of a product you scan, which is sent to Open Food Facts to look up its name. You can turn that off in settings. Your inventory, quantities and locations are never sent anywhere.',
+        a: 'Only the barcode number of a product you scan, which is sent to Open Food Facts to look up its name. You can turn that off in settings. The app never sends your inventory, quantities or locations anywhere.',
       },
       {
         q: 'Is there cloud sync or backup?',
-        a: 'No. Version 1 has no sync and no server. To back up or move to another device, export a file, carry it however you like and import it. A printable paper inventory is there as a last resort.',
+        a: 'There is no sync and no server of ours. The app keeps an automatic safety copy in its own private storage. On iPhone that copy is included in your own device backup (iCloud or a computer) if you have one switched on; on Android it moves only by direct device-to-device transfer to a new phone, never to Google Drive or any cloud backup. For a portable backup you control, export a file. A printable paper inventory is there as a last resort.',
       },
       {
         q: 'Can I set a 30-day or 90-day target?',
@@ -443,13 +445,14 @@ export default {
           '<strong>No analytics.</strong> The app contains no analytics, advertising or tracking code and no third-party SDKs that send data off the device.',
           '<strong>Notifications are local.</strong> Expiry and kit-review reminders are scheduled by the app on your device. They do not pass through a push server.',
           '<strong>Camera.</strong> The camera is used only to read barcodes. Images are processed on the device and are not stored or sent.',
-          '<strong>Export files.</strong> When you export your inventory or print the inventory sheet, the file is created on your device. Where it goes next is up to you.',
+          '<strong>Safety copy and device backups.</strong> The app keeps an automatic safety copy of your inventory in its private storage. On iPhone, that copy is included in your own iPhone backup (iCloud or a computer) if you have one enabled; that backup belongs to you and is handled by Apple under your Apple account, not by us. On Android, the copy is carried only by a direct device-to-device transfer to a new phone. It is never sent to Google Drive or any other cloud backup.',
+          '<strong>Export files.</strong> When you export your inventory or print the inventory sheet, the file is created on your device and goes only where you send it with the share sheet.',
         ],
       },
       {
         h: 'Barcode lookup (optional)',
         p: [
-          `When you scan a barcode the app has not seen before, it asks <a href="${OFF}" rel="noopener">Open Food Facts</a> for the product’s name. That request contains the barcode number and, as with any internet request, your IP address and a generic app identifier reach their servers. It contains nothing about you, your household or your inventory.`,
+          `This is the only network request the app makes. When you scan a barcode the app has not seen before, it asks <a href="${OFF}" rel="noopener">Open Food Facts</a> for the product’s name. That request contains the barcode number and, as with any internet request, your IP address and a generic app identifier reach their servers. It contains nothing about you, your household or your inventory.`,
           'Results are saved on your device, so the same product is not looked up twice.',
           'You can turn product lookup off in the app’s settings. Scanning still works, and you name new products by hand.',
           'Open Food Facts is an independent non-profit project. Its handling of requests is described in its <a href="https://world.openfoodfacts.org/privacy" rel="noopener">privacy policy</a>.',
@@ -458,7 +461,7 @@ export default {
       {
         h: 'App stores',
         p: [
-          'If you install the app from the Apple App Store or Zapstore, the store processes your download under its own privacy policy.',
+          'If you install the app from the Apple App Store or Zapstore, the store processes your download under its own privacy policy. Optional tips on iOS are processed by Apple’s In-App Purchase; Apple handles the payment and we receive no payment details.',
         ],
       },
       {
@@ -518,11 +521,11 @@ export default {
       },
       {
         q: 'How do I move to a new phone?',
-        a: 'Use Settings → Export to save a file, move it to the new phone, then use Import. There is no account or cloud copy, so keep an export somewhere safe.',
+        a: 'Use Settings → Export to save a file, move it to the new phone, then use Import. There is no account and no server copy, so keep an export somewhere safe.',
       },
       {
         q: 'I lost my phone. Can you restore my inventory?',
-        a: 'No. We never have your data, so we cannot restore it. An export file is your backup.',
+        a: 'No. We never have your data, so we cannot restore it. If you had an iPhone backup, restoring it to a new iPhone brings the app’s data back. Otherwise, an export file is your backup.',
       },
       {
         q: 'How can I help?',

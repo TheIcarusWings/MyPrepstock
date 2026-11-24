@@ -15,7 +15,7 @@ const pt: typeof en = {
   meta: {
     title: 'MyPrepstock: saiba quanto tempo duram as suas reservas',
     description:
-      'Um inventário gratuito e de código aberto para reservas de emergência: despensa de longa duração, água armazenada, combustível, medicamentos e mochilas. Lembretes de rotação e dias de cobertura. Totalmente sem ligação, sem conta, e o inventário nunca sai do dispositivo.',
+      'Um inventário gratuito e de código aberto para reservas de emergência: despensa de longa duração, água armazenada, combustível, medicamentos e mochilas. Lembretes de rotação e dias de cobertura. Totalmente sem ligação, sem conta, e o inventário nunca nos é enviado.',
     ogAlt: 'MyPrepstock. Coberto para 5 dias: a água acaba primeiro.',
   },
 
@@ -44,12 +44,12 @@ const pt: typeof en = {
     eyebrow: 'Inventário para quem se prepara',
     title: 'Saiba quanto tempo duram as suas reservas.',
     lead:
-      'O MyPrepstock é um inventário para quem leva a preparação a sério: despensa de longa duração, água armazenada, combustível, medicamentos, pilhas e mochilas de emergência. Regista o que tem, onde está e quando deve rodar, e calcula os seus dias de cobertura. Totalmente sem ligação. Sem conta. O seu inventário nunca sai do dispositivo.',
+      'O MyPrepstock é um inventário para quem leva a preparação a sério: despensa de longa duração, água armazenada, combustível, medicamentos, pilhas e mochilas de emergência. Regista o que tem, onde está e quando deve rodar, e calcula os seus dias de cobertura. Totalmente sem ligação. Sem conta. O seu inventário nunca nos é enviado, nem a nenhum servidor nosso.',
     cta: 'Seguir no GitHub',
     cta2: 'Ver como funciona',
     soon: 'Em breve na App Store e na Zapstore.',
     free: 'Gratuito · código aberto · sem ligação',
-    strip: ['Funciona sem ligação', 'Sem conta, sem nuvem', 'Dados só no dispositivo', 'GPL-3.0, auditável', 'Android sem Google'],
+    strip: ['Funciona sem ligação', 'Sem conta, sem servidor', 'Dados só no dispositivo', 'GPL-3.0, auditável', 'Android sem Google'],
     demoTitle: 'Experimente: registe a estante',
     demoHint: 'Toque num equipamento da estante, ou escolha um aqui. Cada um mostra como a aplicação o regista.',
     reset: 'Recomeçar',
@@ -57,7 +57,7 @@ const pt: typeof en = {
     sceneLabel: 'Estante interativa. Cada artigo também pode ser registado com os botões abaixo.',
     scanned: 'Registado',
     announceAdded: 'Adicionado: {name}, {qty}. Coberto para {days} dias.',
-    announceReset: 'Estante reposta. Ainda nada contado.',
+    announceReset: 'Estante reposta ao stock inicial.',
     tagEmpty: 'Toque num artigo para ver o registo',
     tagLabels: ['Qtd.', 'Local', 'Data', 'Conta como'],
   },
@@ -72,14 +72,15 @@ const pt: typeof en = {
     ofTarget: 'do seu objetivo de 7 dias',
     waterFirst: 'A água acaba primeiro. A comida daria para {n} dias.',
     foodFirst: 'A comida acaba primeiro. A água daria para {n} dias.',
-    nothing: 'Ainda nada contado. Leia um artigo para começar.',
     coverage: 'Cobertura',
     water: 'Água',
     food: 'Comida',
     dogFood: 'Ração para cão',
     dogDetail: '3 kg a 250 g por dia',
     essentials: 'Essenciais',
-    essentialsDetail: 'Socorros, rádio, fogão, mochila',
+    essentialsDetail: 'Lista de 8 artigos',
+    targetMet: 'O seu objetivo de 7 dias está cumprido.',
+    metShort: 'objetivo cumprido',
     of: 'de',
     short: 'em falta',
     notYet: 'Por adicionar',
@@ -138,10 +139,10 @@ const pt: typeof en = {
     jerrican: { name: 'Jerrican 10 L, enchido em casa', qty: '3 recipientes', short: 'Jerricans', place: 'Garagem', date: 'Reencher até 12 dez 2026', counts: '+30 L de água' },
     cans: { name: 'Conservas', qty: '20 latas', short: 'Conservas', place: 'Despensa', date: 'Mais antiga: jan 2027', counts: '+14 000 kcal' },
     buckets: { name: 'Arroz e feijão, baldes selados', qty: '5 kg', short: 'Baldes de comida', place: 'Cave', date: 'Consumir até jun 2030', counts: '+18 480 kcal' },
-    aid: { name: 'Estojo de primeiros socorros', qty: '1 estojo', short: 'Primeiros socorros', place: 'Armário da entrada', date: 'Verificar até fev 2027', counts: 'Essencial' },
-    radio: { name: 'Rádio de manivela e lanterna frontal', qty: '1 rádio, 1 lanterna, 8 pilhas AA', short: 'Rádio e luz', place: 'Mochila', date: 'Pilhas: ago 2029', counts: 'Essencial' },
-    stove: { name: 'Fogão de campismo e gás', qty: '1 fogão, 4 cartuchos', short: 'Fogão e gás', place: 'Garagem', date: 'Sem validade', counts: 'Essencial' },
-    bag: { name: 'Mochila de emergência', qty: '1 mochila, 23 artigos', short: 'Mochila', place: 'Entrada', date: 'Rever de 6 em 6 meses', counts: 'Essencial' },
+    aid: { name: 'Estojo de primeiros socorros', qty: '1 estojo', short: 'Primeiros socorros', place: 'Armário da entrada', date: 'Verificar até fev 2027', counts: 'Essencial, já contado' },
+    radio: { name: 'Rádio de manivela e lanterna frontal', qty: '1 rádio, 1 lanterna, 8 pilhas AA', short: 'Rádio e luz', place: 'Mochila', date: 'Pilhas: ago 2029', counts: 'Essencial: rádio a pilhas' },
+    stove: { name: 'Fogão de campismo e gás', qty: '1 fogão, 4 cartuchos', short: 'Fogão e gás', place: 'Garagem', date: 'Sem validade', counts: 'Essencial, já contado' },
+    bag: { name: 'Mochila de emergência', qty: '1 mochila, 23 artigos', short: 'Mochila', place: 'Entrada', date: 'Rever de 6 em 6 meses', counts: 'Essencial: leva o apito' },
     dog: { name: 'Ração para cão 3 kg', qty: '1 saco', short: 'Ração para cão', place: 'Garagem', date: 'Consumir até fev 2027', counts: '12 dias para o cão' },
   },
 
@@ -280,7 +281,7 @@ const pt: typeof en = {
     lead: 'Um inventário das suas reservas não é coisa que se entregue a um serviço na nuvem. O MyPrepstock não tem conta nem servidor: a lista inteira vive no seu dispositivo e funciona sem qualquer ligação.',
     cards: [
       { title: 'Funciona com a rede em baixo', body: 'Inventário, painel, leitura de códigos de barras, lista de validades e lembretes correm no dispositivo. Não é preciso sinal, nesse dia ou noutro qualquer.' },
-      { title: 'Sem conta, sem nuvem', body: 'Sem registo, sem endereço de email, sem palavra-passe, sem servidor de sincronização. Não há nada para violar, divulgar ou entregar.' },
+      { title: 'Sem conta, sem servidor', body: 'Sem registo, sem endereço de email, sem palavra-passe, sem servidor de sincronização. Não guardamos nada seu, por isso não há nada que nos possam roubar, divulgar ou exigir.' },
       { title: 'Sem rastreio', body: 'Sem estatísticas de utilização, sem SDK de publicidade, sem relatórios enviados às escondidas. O mesmo vale para este site.' },
     ],
     ledgerTitle: 'O que sai do seu dispositivo',
@@ -290,7 +291,8 @@ const pt: typeof en = {
       ['O seu inventário e as quantidades', 'Fica no dispositivo'],
       ['Locais de armazenamento', 'Fica no dispositivo'],
       ['Tamanho do agregado e objetivos', 'Fica no dispositivo'],
-      ['Ficheiros de exportação e folha impressa', 'Criados por si, guardados onde quiser'],
+      ['Ficheiros de exportação e folha impressa', 'Criados por si, enviados só para onde os enviar'],
+      ['Cópia de segurança automática', 'No armazenamento privado da aplicação. No iPhone, faz parte da sua cópia de segurança do dispositivo, se a usar'],
     ],
     lookupRow: 'Número do código de barras',
     lookupOn: 'Enviado ao Open Food Facts para obter o nome do produto',
@@ -358,11 +360,11 @@ const pt: typeof en = {
       },
       {
         q: 'Que dados saem do meu telemóvel?',
-        a: 'Apenas o número do código de barras de um produto que leia, enviado ao Open Food Facts para obter o nome. Pode desligar essa pesquisa nas definições. O inventário, as quantidades e os locais nunca são enviados para lado nenhum.',
+        a: 'Apenas o número do código de barras de um produto que leia, enviado ao Open Food Facts para obter o nome. Pode desligar essa pesquisa nas definições. A aplicação nunca envia o inventário, as quantidades ou os locais para lado nenhum.',
       },
       {
         q: 'Há sincronização ou cópia na nuvem?',
-        a: 'Não. A versão 1 não tem sincronização nem servidor. Para fazer uma cópia de segurança ou mudar de dispositivo, exporte um ficheiro, leve-o como preferir e importe-o. O inventário em papel fica como último recurso.',
+        a: 'Não há sincronização nem servidor nosso. A aplicação guarda uma cópia de segurança automática no seu armazenamento privado. No iPhone, essa cópia é incluída na sua cópia de segurança do dispositivo (iCloud ou computador), se a tiver ativa; no Android, passa apenas por transferência direta de dispositivo para dispositivo para um telemóvel novo, nunca para o Google Drive nem para qualquer cópia na nuvem. Para uma cópia portátil que controla, exporte um ficheiro. O inventário em papel fica como último recurso.',
       },
       {
         q: 'Posso definir um objetivo de 30 ou 90 dias?',
@@ -443,13 +445,14 @@ const pt: typeof en = {
           '<strong>Sem estatísticas.</strong> A aplicação não contém código de análise, publicidade ou rastreio, nem SDK de terceiros que enviem dados para fora do dispositivo.',
           '<strong>As notificações são locais.</strong> Os lembretes de validade e de revisão do kit são agendados pela aplicação no seu dispositivo. Não passam por nenhum servidor de notificações.',
           '<strong>Câmara.</strong> A câmara é usada apenas para ler códigos de barras. As imagens são processadas no dispositivo e não são guardadas nem enviadas.',
-          '<strong>Ficheiros de exportação.</strong> Quando exporta o inventário ou imprime a folha de inventário, o ficheiro é criado no seu dispositivo. O destino que lhe dá depende de si.',
+          '<strong>Cópia de segurança automática e cópias do dispositivo.</strong> A aplicação guarda uma cópia de segurança automática do inventário no seu armazenamento privado. No iPhone, essa cópia é incluída na sua cópia de segurança do iPhone (iCloud ou computador), se a tiver ativa; essa cópia pertence-lhe e é gerida pela Apple na sua conta Apple, não por nós. No Android, a cópia passa apenas por transferência direta de dispositivo para dispositivo para um telemóvel novo. Nunca é enviada para o Google Drive nem para qualquer outra cópia de segurança na nuvem.',
+          '<strong>Ficheiros de exportação.</strong> Quando exporta o inventário ou imprime a folha de inventário, o ficheiro é criado no seu dispositivo e vai apenas para onde o enviar através do menu de partilha.',
         ],
       },
       {
         h: 'Pesquisa de códigos de barras (opcional)',
         p: [
-          `Quando lê um código de barras que a aplicação ainda não conhece, esta pede o nome do produto ao <a href="${OFF}" rel="noopener">Open Food Facts</a>. O pedido contém o número do código de barras e, como em qualquer pedido pela internet, o seu endereço IP e um identificador genérico da aplicação chegam aos servidores deles. Não contém nada sobre si, o seu agregado ou o seu inventário.`,
+          `Este é o único pedido de rede que a aplicação faz. Quando lê um código de barras que a aplicação ainda não conhece, esta pede o nome do produto ao <a href="${OFF}" rel="noopener">Open Food Facts</a>. O pedido contém o número do código de barras e, como em qualquer pedido pela internet, o seu endereço IP e um identificador genérico da aplicação chegam aos servidores deles. Não contém nada sobre si, o seu agregado ou o seu inventário.`,
           'Os resultados ficam guardados no dispositivo, para que o mesmo produto não seja pesquisado duas vezes.',
           'Pode desligar a pesquisa de produtos nas definições da aplicação. A leitura continua a funcionar e os produtos novos são nomeados à mão.',
           'O Open Food Facts é um projeto independente sem fins lucrativos. O tratamento que dá aos pedidos está descrito na sua <a href="https://world.openfoodfacts.org/privacy" rel="noopener">política de privacidade</a>.',
@@ -458,7 +461,7 @@ const pt: typeof en = {
       {
         h: 'Lojas de aplicações',
         p: [
-          'Se instalar a aplicação a partir da App Store da Apple ou da Zapstore, a loja trata o seu descarregamento ao abrigo da respetiva política de privacidade.',
+          'Se instalar a aplicação a partir da App Store da Apple ou da Zapstore, a loja trata o seu descarregamento ao abrigo da respetiva política de privacidade. As gorjetas opcionais no iOS são processadas pelas compras na aplicação da Apple; a Apple trata do pagamento e não recebemos quaisquer dados de pagamento.',
         ],
       },
       {
@@ -518,11 +521,11 @@ const pt: typeof en = {
       },
       {
         q: 'Como mudo para um telemóvel novo?',
-        a: 'Use Definições → Exportar para guardar um ficheiro, passe-o para o telemóvel novo e use Importar. Não há conta nem cópia na nuvem, por isso guarde uma exportação em lugar seguro.',
+        a: 'Use Definições → Exportar para guardar um ficheiro, passe-o para o telemóvel novo e use Importar. Não há conta nem cópia em servidor, por isso guarde uma exportação em lugar seguro.',
       },
       {
         q: 'Perdi o telemóvel. Conseguem recuperar o meu inventário?',
-        a: 'Não. Nunca temos os seus dados, por isso não os podemos recuperar. O ficheiro de exportação é a sua cópia de segurança.',
+        a: 'Não. Nunca temos os seus dados, por isso não os podemos recuperar. Se tinha uma cópia de segurança do iPhone, restaurá-la num iPhone novo traz de volta os dados da aplicação. Caso contrário, o ficheiro de exportação é a sua cópia de segurança.',
       },
       {
         q: 'Como posso ajudar?',

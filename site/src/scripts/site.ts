@@ -169,9 +169,11 @@ if (ledger && cfg) {
 const hero = $('[data-hero]');
 if (hero && cfg) {
   const DATA: Record<string, { l?: number; kcal?: number; dog?: boolean; ess?: boolean }> = {
-    water: { l: 22.5 }, jerrican: { l: 30 }, cans: { kcal: 14000 }, buckets: { kcal: 18480 }, aid: { ess: true }, radio: { ess: true }, stove: { ess: true }, bag: { ess: true }, dog: { dog: true },
+    water: { l: 22.5 }, jerrican: { l: 30 }, cans: { kcal: 14000 }, buckets: { kcal: 18480 }, aid: {}, radio: { ess: true }, stove: {}, bag: { ess: true }, dog: { dog: true },
   };
-  const NEED_L = 70, NEED_KCAL = 37800, PER_L = 10, PER_KCAL = 5400;
+  const NEED_L = 70, NEED_KCAL = 37800, PER_L = 10, PER_KCAL = 5400, TARGET = 7;
+  // The demo starts from the approved dashboard: 52.5 L, 32,480 kcal, 6 of 8 essentials, 12 days of dog food.
+  const BASE = { l: 52.5, kcal: 32480, ess: 6, dog: 12 };
   const scanned = new Set<string>();
   const pending = new Set<string>();
   const dash = $('[data-dash]', hero)!;
@@ -184,8 +186,8 @@ if (hero && cfg) {
   let toastTimer = 0;
 
   const totals = () => {
-    let l = 0, kcal = 0, ess = 0, dog = false;
-    scanned.forEach((id) => { const it = DATA[id]; l += it.l || 0; kcal += it.kcal || 0; ess += it.ess ? 1 : 0; dog = dog || !!it.dog; });
+    let { l, kcal, ess, dog } = BASE;
+    scanned.forEach((id) => { const it = DATA[id]; l += it.l || 0; kcal += it.kcal || 0; ess += it.ess ? 1 : 0; dog += it.dog ? 12 : 0; });
     return { l, kcal, ess, dog, wd: l / PER_L, fd: kcal / PER_KCAL };
   };
   const render = () => {
@@ -194,7 +196,7 @@ if (hero && cfg) {
     d('days').textContent = String(days);
     d('unit').textContent = days === 1 ? a.day : a.days;
     $$('i', d('bar')).forEach((el, i) => el.classList.toggle('f', i < days));
-    d('note').textContent = !scanned.size ? a.nothing
+    d('note').textContent = Math.min(t.wd, t.fd) >= TARGET ? a.targetMet
       : t.wd <= t.fd ? a.waterFirst.replace('{n}', fl(Math.floor(t.fd * 10 + 1e-9) / 10))
       : a.foodFirst.replace('{n}', fl(Math.floor(t.wd * 10 + 1e-9) / 10));
     d('wd').textContent = `${f1(t.wd)} ${a.days}`;
@@ -202,12 +204,11 @@ if (hero && cfg) {
     (d('wm') as HTMLElement).style.width = Math.min(100, (t.l / NEED_L) * 100) + '%';
     (d('fm') as HTMLElement).style.width = Math.min(100, (t.kcal / NEED_KCAL) * 100) + '%';
     d('wv').textContent = `${fl(t.l)} L ${a.of} ${NEED_L} L`;
-    d('ws').textContent = `${fl(NEED_L - t.l)} L ${a.short}`;
+    d('ws').textContent = t.l >= NEED_L ? a.metShort : `${fl(NEED_L - t.l)} L ${a.short}`;
     d('fv').textContent = `${fi(t.kcal)} ${a.of} ${fi(NEED_KCAL)} kcal`;
-    d('fs').textContent = `${fi(NEED_KCAL - t.kcal)} kcal ${a.short}`;
-    d('dog').hidden = !t.dog;
-    d('dog0').hidden = t.dog;
-    d('ess').textContent = `${t.ess} ${a.of} 4`;
+    d('fs').textContent = t.kcal >= NEED_KCAL ? a.metShort : `${fi(NEED_KCAL - t.kcal)} kcal ${a.short}`;
+    d('dog').textContent = String(t.dog);
+    d('ess').textContent = `${t.ess} ${a.of} 8`;
     chips.forEach((c) => c.setAttribute('aria-pressed', String(scanned.has(c.dataset.item!) || pending.has(c.dataset.item!))));
     resetBtn.hidden = !scanned.size;
     return days;
