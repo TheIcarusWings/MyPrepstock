@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reminder ask after the first dated item</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./kit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.sc{display:flex;align-items:center;gap:10px;font-size:15px;line-height:20px;color:var(--ink3)}
+.sc svg{color:var(--pine)}
+</style>
+</helmet>
+<main class="s {{tc}}" style="width: 390px; height: 844px; position: relative">
+<div class="safe"></div>
+<div class="nav" style="justify-content: flex-end"><span class="nb" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span></div>
+<div style="padding: 4px 16px 10px; display: flex; flex-direction: column; gap: 2px">
+<h1 class="lt">Inventory</h1>
+<p class="num" style="font-size: 15px; line-height: 20px; color: var(--ink2)">1 product · 1 batch</p>
+</div>
+<h2 class="sec">Water</h2>
+<div class="grp">
+<div class="row" style="cursor: default; min-height: 60px">
+<span class="g"><span class="t">Água mineral 1.5 L</span><span class="d num">8 bottles · 12 L · Pantry</span></span>
+<span class="bd bok"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Mar 2027</span>
+</div>
+</div>
+
+<div class="dim"></div>
+<section class="sheet" aria-labelledby="ask">
+<span class="grab"></span>
+<h2 id="ask" style="font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: -0.3px; text-wrap: balance">Want a reminder before this expires?</h2>
+<p style="margin-top: 8px; font-size: 15px; line-height: 21px; color: var(--ink3); text-wrap: pretty">You just saved your first item with a date. MyPrepstock can tell you when it is time to use or replace it.</p>
+
+<div class="grp" style="margin: 16px 0 0; padding: 12px 14px; flex-direction: row; gap: 12px; align-items: flex-start" role="img" aria-label="Example notification: Use soon, Água mineral 1.5 L. 8 bottles in Pantry expire in 30 days.">
+<span style="width: 36px; height: 36px; border-radius: 9px; background: var(--pine); color: var(--onpine); display: flex; align-items: center; justify-content: center; flex: none"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg></span>
+<span class="g"><span style="display: flex; justify-content: space-between; font-size: 13px; line-height: 18px; color: var(--ink2)"><span>MyPrepstock</span><span>Example</span></span><span style="font-size: 15px; line-height: 20px; font-weight: 600">Use soon: Água mineral 1.5 L</span><span style="font-size: 15px; line-height: 20px; color: var(--ink3)">8 bottles in Pantry expire in 30 days.</span></span>
+</div>
+
+<div style="margin-top: 16px; display: flex; flex-direction: column; gap: 8px">
+<span class="sc"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>90, 30 and 7 days before an item expires</span>
+<span class="sc"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Every 6 months, to review your kit</span>
+<span class="sc"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Nothing else. Created on this phone, no server</span>
+</div>
+
+<div style="margin-top: 20px; display: flex; flex-direction: column; gap: 4px">
+<button type="button" class="btn">Allow reminders</button>
+<button type="button" class="btn b3">Not now</button>
+</div>
+<p style="font-size: 13px; line-height: 18px; color: var(--ink2); text-align: center; margin-top: 4px">iOS asks you to confirm next. You can change this in Settings.</p>
+</section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return { tc: (this.props.theme ?? 'dark') === 'light' ? 'light' : '' };
+}
+}
+</script>
+</body>
+</html>

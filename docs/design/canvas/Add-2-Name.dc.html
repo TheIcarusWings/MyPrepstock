@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add: what is it?</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./kit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<main class="s {{tc}}" style="width: 390px; height: 844px">
+<div class="safe"></div>
+<div class="nav">
+<a class="nb" href="Add-1-Product-NotFound-Offline.dc.html" aria-label="Back"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></a>
+<span class="d" style="font-weight: 600">Add item</span>
+<a class="nb" href="Scan.dc.html" aria-label="Cancel adding this item"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+</div>
+<div class="sum" aria-label="Known so far">
+<span class="sm"><span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><path d="M4 6v12M7.5 6v12M10 6v12M13.5 6v12M16 6v12M20 6v12"/></svg><span class="num">5601009920143</span></span></span>
+</div>
+<h1 class="q"><label for="nm">What is it?</label></h1>
+<p class="qh">The name you would use at home. You can change it later.</p>
+<div style="margin: 0 16px; height: 60px; border-radius: 12px; background: var(--card); border: 1.5px solid var(--pine); display: flex; align-items: center; padding: 0 16px">
+<input id="nm" type="text" value="Barras de cereais" autocomplete="off" style="border: 0; background: none; flex: 1; min-width: 0; height: 56px; font-size: 22px; font-weight: 600; padding: 0">
+</div>
+<div style="padding: 14px 16px 0; display: flex; flex-direction: column">
+<a class="btn" href="Add-3-Category.dc.html">Continue</a>
+</div>
+<p class="foot" style="text-align: center">The keyboard is open on this step; Return also continues.</p>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return { tc: (this.props.theme ?? 'dark') === 'light' ? 'light' : '' };
+}
+}
+</script>
+</body>
+</html>

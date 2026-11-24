@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add: quantity</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./kit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.bs{width:72px;height:72px;border-radius:36px;border:0;background:var(--fill);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+</style>
+</helmet>
+<main class="s {{tc}}" style="width: 390px; height: 844px">
+<div class="safe"></div>
+<div class="nav">
+<a class="nb" href="Add-4-Expiry.dc.html" aria-label="Back"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></a>
+<span class="d" style="font-weight: 600">Add item</span>
+<a class="nb" href="Scan.dc.html" aria-label="Cancel adding this item"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+</div>
+<div class="sum" aria-label="Your answers so far. Tap one to change it">
+<a class="sm" href="Add-1-Product-Found.dc.html" aria-label="Product: Água mineral 1.5 L. Change"><span>Água mineral 1.5 L</span></a>
+<a class="sm" href="Add-4-Expiry.dc.html" aria-label="Expiry: November 2027. Change"><span class="num">Nov 2027</span></a>
+</div>
+<h1 class="q">How many?</h1>
+<p class="qh">Count what you are putting away now.</p>
+
+<div style="padding: 20px 16px 0; display: flex; align-items: center; justify-content: center; gap: 28px" role="group" aria-label="Quantity">
+<button type="button" class="bs" aria-label="One fewer"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<div style="display: flex; flex-direction: column; align-items: center; min-width: 96px">
+<output class="num" style="font-size: 72px; line-height: 76px; font-weight: 700; letter-spacing: -2px">12</output>
+<span style="font-size: 17px; line-height: 22px; color: var(--ink3)">bottles</span>
+</div>
+<button type="button" class="bs" aria-label="One more"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+<a href="Add-5-Quantity.dc.html" style="align-self: center; min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 500; text-decoration: none">Change unit</a>
+
+<div style="display: flex; justify-content: center; gap: 8px; padding: 4px 16px 0" role="group" aria-label="Pack sizes">
+<button type="button" class="chip" aria-pressed="false"><span class="num">6</span></button>
+<button type="button" class="chip on" aria-pressed="true"><span class="num">12</span></button>
+<button type="button" class="chip" aria-pressed="false"><span class="num">24</span></button>
+</div>
+<p class="num" style="padding: 14px 32px 0; text-align: center; font-size: 15px; line-height: 20px; color: var(--ink3)">12 bottles = 18 L, about 1.8 days of water for your household.</p>
+
+<div style="padding: 22px 16px 0; display: flex; flex-direction: column">
+<a class="btn" href="Add-7-Saved.dc.html">Done</a>
+</div>
+<p class="foot" style="text-align: center">Goes to the Garage, the usual place for this product.</p>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return { tc: (this.props.theme ?? 'dark') === 'light' ? 'light' : '' };
+}
+}
+</script>
+</body>
+</html>

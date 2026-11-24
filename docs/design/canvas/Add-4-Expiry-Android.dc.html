@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add: expiry, Android</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./kit.css">
+<link rel="stylesheet" href="./android.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+.s.m .qk{height:64px;border-radius:16px;background:var(--pinet);color:var(--pined);display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;font-size:16px;font-weight:500}
+.qk small{font-size:12px;line-height:16px;font-weight:400}
+.s.m .mo{height:52px;border-radius:12px;font-size:14px}
+.s.m .q{font-size:28px;line-height:36px;font-weight:400;letter-spacing:0}
+</style>
+</helmet>
+<main class="s m {{tc}}" style="width: 412px; height: 892px">
+<div class="sb"></div>
+<header class="tb" style="padding: 0 4px">
+<a class="ib" href="Scan-Android.dc.html" aria-label="Back"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+<h1>Add item</h1>
+<a class="ib" href="Dashboard-Android.dc.html" aria-label="Cancel adding this item"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+</header>
+<div style="display: flex; flex-wrap: wrap; gap: 0 8px; padding: 0 16px" aria-label="Your answers so far. Tap one to change it">
+<a class="ac" href="Scan-Android.dc.html" aria-label="Product: Água mineral 1.5 L. Change" style="text-decoration: none"><span>Água mineral 1.5 L</span></a>
+</div>
+<h2 class="q">When does it expire?</h2>
+<p class="qh" style="font-size: 14px">Tap a month. The day is set to the end of that month.</p>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 16px" role="group" aria-label="Quick answers">
+<a class="qk" href="Add-7-Saved-Android.dc.html">+6 mo<small class="num">May 2027</small></a>
+<a class="qk" href="Add-7-Saved-Android.dc.html">+1 yr<small class="num">Nov 2027</small></a>
+<a class="qk" href="Add-7-Saved-Android.dc.html">+2 yr<small class="num">Nov 2028</small></a>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 16px 0">
+<button type="button" class="ib" aria-label="Previous year"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+<span class="num" style="font-size: 16px; font-weight: 500">2027</span>
+<button type="button" class="ib" aria-label="Next year"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 0 16px" role="group" aria-label="Month in 2027">
+<a class="mo" href="Add-7-Saved-Android.dc.html">Jan</a>
+<a class="mo" href="Add-7-Saved-Android.dc.html">Feb</a>
+<a class="mo" href="Add-7-Saved-Android.dc.html">Mar</a>
+<a class="mo" href="Add-7-Saved-Android.dc.html">Apr</a>
+<a class="mo" href="Add-7-Saved-Android.dc.html">May</a>
+<a class="mo" href="Add-7-Saved-Android.dc.html">Jun</a>
+<a class="mo" href="Add-7-Saved-Android.dc.html">Jul</a>
+<a class="mo" href="Add-7-Saved-Android.dc.html">Aug</a>
+<a class="mo" href="Add-7-Saved-Android.dc.html">Sep</a>
+<a class="mo" href="Add-7-Saved-Android.dc.html">Oct</a>
+<a class="mo" href="Add-7-Saved-Android.dc.html">Nov</a>
+<a class="mo" href="Add-7-Saved-Android.dc.html">Dec</a>
+</div>
+<div style="padding: 12px 16px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<a class="bf tx" href="Add-7-Saved-Android.dc.html"><span>No expiry</span></a>
+<button type="button" class="bf tn" aria-haspopup="dialog"><span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg>Exact date</span></button>
+</div>
+<p class="foot" style="text-align: center">Exact date opens the Material date picker.</p>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":412,"height":892}}'>
+class Component extends DCLogic {
+renderVals() {
+return { tc: (this.props.theme ?? 'dark') === 'light' ? 'light' : '' };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dashboard, Android</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./kit.css">
+<link rel="stylesheet" href="./android.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:var(--pine)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.days i{height:12px;border-radius:4px;background:var(--track)}
+.days i.f{background:var(--pine)}
+.cov{padding:16px;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line)}
+.cov:first-child{border-top:0}
+.cap{display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:20px}
+.s .xc{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n b" "d b";column-gap:16px;row-gap:0;align-items:center;min-height:64px}
+.s .xc>.bd{grid-area:b}
+.s .xc>.xn{grid-area:n;font-size:16px;line-height:24px}
+.s .xc>.d{grid-area:d}
+</style>
+</helmet>
+<main class="s m {{tc}}" style="width: 412px; height: 1480px">
+<div class="sb"></div>
+<header class="tb">
+<h1>Dashboard</h1>
+<button type="button" class="ac q" aria-label="Offline. Everything works. Only new barcode lookups wait for a connection."><span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-7.95A6 6 0 0 1 9 6.8M12.5 6A6 6 0 0 1 18 10a4 4 0 0 1 2.5 6.5M17 18H7M3 3l18 18"/></svg>Offline</span></button>
+<button type="button" class="ib" aria-label="Add item manually"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+</header>
+<p style="padding: 0 16px 12px; font-size: 14px; line-height: 20px; color: var(--ink2)">2 adults, 1 child, 1 dog · 7-day target</p>
+
+<section class="grp" style="padding: 20px 16px; gap: 14px" aria-label="Overall readiness">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.5px; color: var(--ink2)">Overall readiness</span>
+<span style="font-size: 32px; line-height: 40px; font-weight: 400">Covered for <span class="num">5</span> days</span>
+<span style="font-size: 14px; line-height: 20px; color: var(--ink3)">of your 7-day target</span>
+</div>
+<div class="days" role="img" aria-label="5 of 7 days covered"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></div>
+<p style="font-size: 14px; line-height: 20px; color: var(--ink3)">Water runs out first. Food would last 6 days.</p>
+</section>
+
+<h2 class="sec">Coverage</h2>
+<div class="grp">
+<div class="cov">
+<div style="display: flex; align-items: center; gap: 12px">
+<span class="ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3s6 6.2 6 11a6 6 0 0 1-12 0c0-4.8 6-11 6-11z"/></svg></span>
+<span style="flex: 1; font-size: 16px; font-weight: 500">Water</span>
+<span class="num" style="font-size: 16px; font-weight: 500">5.2 days</span>
+</div>
+<div class="mt" role="img" aria-label="52.5 of 70 litres"><i style="width: 75%"></i></div>
+<div class="cap"><span class="num" style="font-weight: 500">52.5 L of 70 L</span><span class="num" style="color: var(--ink2)">17.5 L short</span></div>
+<p class="d num">3 people × 3 L + 1 dog × 1 L = 10 L a day</p>
+</div>
+<div class="cov">
+<div style="display: flex; align-items: center; gap: 12px">
+<span class="ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>
+<span style="flex: 1; font-size: 16px; font-weight: 500">Food</span>
+<span class="num" style="font-size: 16px; font-weight: 500">6.0 days</span>
+</div>
+<div class="mt" role="img" aria-label="32,480 of 37,800 kilocalories"><i style="width: 86%"></i></div>
+<div class="cap"><span class="num" style="font-weight: 500">32,480 of 37,800 kcal</span><span class="num" style="color: var(--ink2)">5,320 kcal short</span></div>
+<p class="d num">2 adults × 2,000 + 1 child × 1,400 = 5,400 kcal a day</p>
+</div>
+<a class="row" href="Inventory.dc.html">
+<span class="ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="6.5" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M12 12c-2.8 0-5 2.4-5 4.6 0 1.5 1.2 2.4 2.6 2.4.9 0 1.5-.5 2.4-.5s1.5.5 2.4.5c1.4 0 2.6-.9 2.6-2.4 0-2.2-2.2-4.6-5-4.6z"/></svg></span>
+<span class="g"><span class="t">Dog food</span><span class="d num">3 kg at 250 g a day</span></span>
+<span class="bd bok"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>12 days</span>
+</a>
+</div>
+
+<h2 class="sec">To reach 7 days</h2>
+<div class="grp">
+<a class="row" href="Inventory.dc.html">
+<span class="ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M12 3s6 6.2 6 11a6 6 0 0 1-12 0c0-4.8 6-11 6-11z"/></svg></span>
+<span class="g"><span class="t">Add 17.5 L of water</span><span class="d">For example 12 bottles of 1.5 L</span></span>
+</a>
+<a class="row" href="Inventory.dc.html">
+<span class="ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></span>
+<span class="g"><span class="t">Add 5,320 kcal of food</span><span class="d">About one more day for your household</span></span>
+</a>
+<a class="row" href="Inventory.dc.html">
+<span class="ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M7 9 17 4M14 13h4M14 16h4"/><circle cx="8.5" cy="14.5" r="2.5"/></svg></span>
+<span class="g"><span class="t">2 essentials missing</span><span class="d">Battery radio: 0 of 1 · Whistle: 0 of 1</span></span>
+<span class="v num">6 of 8</span>
+</a>
+<a class="row" href="Inventory.dc.html">
+<span class="ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.1"/></svg></span>
+<span class="g"><span class="t">2 food items not counted</span><span class="d">No kcal yet: Mel 500 g, Barras de cereais</span></span>
+</a>
+</div>
+
+<h2 class="sec">Expiring soon</h2>
+<div class="grp">
+<a class="row xc" href="Expiring.dc.html">
+<span class="bd bx"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>Expired</span>
+<span class="xn">Paracetamol 500 mg</span>
+<span class="d">24 days ago · Bathroom</span>
+</a>
+<a class="row xc" href="Expiring.dc.html">
+<span class="bd b7"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17.2v.1"/></svg>4 days</span>
+<span class="xn">Leite UHT meio-gordo 1 L</span>
+<span class="d">2 cartons · Pantry</span>
+</a>
+<a class="row xc" href="Expiring.dc.html">
+<span class="bd b7"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17.2v.1"/></svg>6 days</span>
+<span class="xn">Bolachas Maria 200 g</span>
+<span class="d">1 pack · Pantry</span>
+</a>
+<a class="row" href="Expiring.dc.html" style="color: var(--pine); font-weight: 500"><span style="flex: 1; font-size: 14px">See all 8</span></a>
+</div>
+
+<a class="fab" href="Scan-Android.dc.html"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8v8M11 8v8M14 8v8M16.5 8v8"/></svg>Scan</a>
+
+<nav class="nbar" aria-label="Main">
+<a class="nd on" aria-current="page" href="Dashboard-Android.dc.html"><b><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></b>Dashboard</a>
+<a class="nd" href="Inventory.dc.html"><b><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg></b>Inventory</a>
+<a class="nd" href="Expiring.dc.html"><b><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><em>3</em></b>Expiring</a>
+<a class="nd" href="Settings-Android.dc.html"><b><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.8"/><circle cx="12" cy="12" r="2.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></b>Settings</a>
+</nav>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":412,"height":1480}}'>
+class Component extends DCLogic {
+renderVals() {
+return { tc: (this.props.theme ?? 'dark') === 'light' ? 'light' : '' };
+}
+}
+</script>
+</body>
+</html>

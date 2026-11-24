@@ -8,7 +8,7 @@ water, medicine, batteries, fuel, first aid, pet supplies and more. It tracks
 quantities, storage locations and expiry dates, tells you what to rotate and
 when, and shows how many days your household is covered for.
 
-> **Status:** early development. The design is under review; there is no
+> **Status:** early development. The v1 design is approved; there is no
 > release yet.
 
 ## Principles
@@ -52,8 +52,8 @@ planned through the Apple App Store and
 
 ## Design
 
-The screen designs are on a design canvas currently under review. They will
-be added to `docs/design/` once approved.
+The approved v1 design, its decisions and the reference research are in
+[`docs/design/`](docs/design/README.md).
 
 ## Product data
 

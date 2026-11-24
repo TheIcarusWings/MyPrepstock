@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kit review</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./kit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.s .row{min-height:60px;padding-left:6px;gap:6px}
+.ck{width:44px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ck>span{width:26px;height:26px;border-radius:13px;border:2px solid var(--chev);display:flex;align-items:center;justify-content:center;color:transparent}
+.ck.on>span{background:var(--pine);border-color:var(--pine);color:var(--onpine)}
+</style>
+</helmet>
+<main class="s {{tc}}" style="width: 390px; height: 1240px">
+<div class="safe"></div>
+<div class="nav">
+<a class="nb" href="Reminders.dc.html" style="padding: 0 12px">Close</a>
+<span style="font-size: 13px; font-weight: 600; color: var(--ink2); padding-right: 16px">Saved as you go</span>
+</div>
+<div style="padding: 4px 16px 12px; display: flex; flex-direction: column; gap: 2px">
+<h1 class="lt">Kit review</h1>
+<p class="num" style="font-size: 15px; line-height: 20px; color: var(--ink2)">Six-monthly check · started 24 Nov 2026</p>
+</div>
+<div class="grp" style="padding: 14px 16px; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span class="num" style="font-size: 17px; font-weight: 600">3 of 8 checks done</span><span class="d">About 10 minutes left</span></div>
+<div class="mt" role="img" aria-label="3 of 8 checks done"><i style="width: 37.5%"></i></div>
+</div>
+
+<h2 class="sec">Confirm quantities, shelf by shelf</h2>
+<div class="grp">
+<div class="row"><button type="button" class="ck on" aria-pressed="true" aria-label="Pantry checked"><span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button><span class="g"><span class="t">Pantry</span><span class="d num">15 batches confirmed</span></span><span class="ch"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></div>
+<div class="row"><button type="button" class="ck on" aria-pressed="true" aria-label="Garage checked"><span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button><span class="g"><span class="t">Garage</span><span class="d num">4 batches confirmed</span></span><span class="ch"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></div>
+<div class="row"><button type="button" class="ck on" aria-pressed="true" aria-label="Go-bag checked"><span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span></button><span class="g"><span class="t">Go-bag</span><span class="d num">5 batches confirmed</span></span><span class="ch"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></div>
+<div class="row"><button type="button" class="ck" aria-pressed="false" aria-label="Bathroom not checked yet"><span></span></button><span class="g"><span class="t">Bathroom</span><span class="d num">1 batch to check</span></span><span class="ch"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></div>
+</div>
+
+<h2 class="sec">Check dates</h2>
+<div class="grp">
+<div class="row"><button type="button" class="ck" aria-pressed="false" aria-label="Dates not checked yet"><span></span></button><span class="g"><span class="t">Use or replace what is due</span><span class="d num">1 expired · 2 within 7 days · 2 within 30 days</span></span><a class="ch" href="Expiring.dc.html" aria-label="Open the Expiring list" style="width: 44px; height: 44px; align-items: center; justify-content: flex-end"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></a></div>
+</div>
+
+<h2 class="sec">Water, light and power</h2>
+<div class="grp">
+<div class="row"><button type="button" class="ck" aria-pressed="false" aria-label="Water containers not refilled yet"><span></span></button><span class="g"><span class="t">Refill self-filled water</span><span class="d num">2 jerricans, filled 12 Jun 2026 · due 12 Dec</span></span><span class="ch"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></div>
+<div class="row"><button type="button" class="ck" aria-pressed="false" aria-label="Torch and batteries not tested yet"><span></span></button><span class="g"><span class="t">Test torch and spare batteries</span><span class="d">Lanterna, Pilhas AA (8). Switch on for 10 seconds</span></span></div>
+<div class="row"><button type="button" class="ck" aria-pressed="false" aria-label="Essentials not reviewed yet"><span></span></button><span class="g"><span class="t">Review the essentials checklist</span><span class="d num">6 of 8 · missing: battery radio, whistle</span></span><span class="ch"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></div>
+</div>
+
+<h2 class="sec">Note for next time</h2>
+<div class="grp" style="padding: 4px 16px">
+<label for="rn" style="position: absolute; width: 1px; height: 1px; overflow: hidden">Note for next time</label>
+<input id="rn" class="in" type="text" placeholder="Optional, for example what to buy" style="text-align: left; height: 44px">
+</div>
+
+<div class="bar">
+<p class="num" style="font-size: 13px; line-height: 18px; color: var(--ink2); text-align: center">Next review after this one: 24 May 2027</p>
+<button type="button" class="btn">Mark review done</button>
+</div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":1240}}'>
+class Component extends DCLogic {
+renderVals() {
+return { tc: (this.props.theme ?? 'dark') === 'light' ? 'light' : '' };
+}
+}
+</script>
+</body>
+</html>

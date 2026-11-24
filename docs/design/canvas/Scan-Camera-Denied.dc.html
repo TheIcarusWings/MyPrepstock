@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scan: camera access off</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./kit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.dk .tab{background:#141B18;border-top-color:#2B3531}
+.s.dk .ti{color:#C5CEC9}
+.s.dk .ti.sc{color:#fff}
+.dk .ti.sc>b{background:#fff;color:#0A4338}
+.s.dk .btn.ol{background:none;border:1.5px solid #8A9590;color:#fff}
+</style>
+</helmet>
+<main class="s dk" style="width: 390px; height: 844px; background: #0C1210; color: #fff">
+<div class="safe"></div>
+<div class="nav" style="padding: 0 16px">
+<h1 style="font-size: 22px; line-height: 28px; font-weight: 700">Scan</h1>
+</div>
+
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 0 32px; text-align: center">
+<span style="width: 72px; height: 72px; border-radius: 36px; background: #1B2420; color: #C5CEC9; display: flex; align-items: center; justify-content: center; margin-bottom: 8px"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><path d="M9.5 6.5 10.5 5h4l1.5 2h3a1.5 1.5 0 0 1 1.500 1.500v8M18 19H5a1.5 1.5 0 0 1-1.500-1.500v-9A1.500 1.500 0 0 1 5 7h1M3 3l18 18"/><path d="M9.800 10.800a3.200 3.200 0 0 0 4.400 4.400"/></svg></span>
+<h2 style="font-size: 22px; line-height: 28px; font-weight: 700">Camera access is off</h2>
+<p style="font-size: 16px; line-height: 23px; color: #C5CEC9; text-wrap: pretty">MyPrepstock uses the camera only to read barcodes. No photos are taken and nothing is uploaded.</p>
+<p style="font-size: 16px; line-height: 23px; color: #C5CEC9; text-wrap: pretty">You can turn it on in Settings, or type the number under the barcode instead.</p>
+</div>
+
+<div style="padding: 16px 16px 18px; display: flex; flex-direction: column; gap: 10px">
+<button type="button" class="btn bw">Open Settings</button>
+<a class="btn ol" href="Add-2-Name.dc.html"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.1M9.5 10h.1M13 10h.1M16.5 10h.1M7 14h10"/></svg>Enter barcode manually</a>
+</div>
+
+<nav class="tab" aria-label="Main">
+<a class="ti" href="Dashboard.dc.html"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Dashboard</span></a>
+<a class="ti" href="Inventory.dc.html"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg><span>Inventory</span></a>
+<a class="ti sc on" aria-current="page" href="Scan.dc.html"><b><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8v8M11 8v8M14 8v8M16.5 8v8"/></svg></b><span>Scan</span></a>
+<a class="ti" href="Expiring.dc.html"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Expiring</span><em>3</em></a>
+<a class="ti" href="Settings.dc.html"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.8"/><circle cx="12" cy="12" r="2.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span>Settings</span></a>
+</nav>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
