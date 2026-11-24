@@ -2,10 +2,12 @@
 // Settings > Reminders (artboard Reminders): the LAYOUT only. Every control is wired to its settings
 // field (§4.3); nothing is scheduled here. The scheduler, the permission flow and the denied state
 // are task T17, which owns `ui/pages/reminders/*` and takes this page over.
+import { useIonRouter } from '@ionic/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Settings } from '../../../domain/types';
 import { formatDate, formatTime } from '../../../i18n/format';
+import { ROUTES } from '../../../routes';
 import { useSettings } from '../../hooks/useInventory';
 import { useLastCompletedKitReview } from '../../hooks/useKitReview';
 import { useRepositories } from '../../hooks/useOperations';
@@ -40,6 +42,7 @@ export function RemindersPage() {
   const lastReview = useLastCompletedKitReview();
   const repos = useRepositories();
   const { platform } = useServices();
+  const router = useIonRouter();
   const [picker, setPicker] = useState<Picker>(null);
 
   if (!settings || lastReview === undefined) {
@@ -62,6 +65,8 @@ export function RemindersPage() {
     { title: t('settings:reminders.second'), detail: t('settings:reminders.secondDetail') },
     { title: t('settings:reminders.last'), detail: t('settings:reminders.lastDetail') },
   ] as const;
+  // §4.11: the anchor is the last completed review (else onboarding); a review in progress does not
+  // move it. The row opens the Kit review, which resumes that review or starts one.
   const reviewDate = nextKitReviewDate(
     { ...settings, kitReviewEnabled: true },
     lastReview?.completedOn ?? null,
@@ -188,6 +193,7 @@ export function RemindersPage() {
             value={reviewDate ? formatDate(reviewDate) : undefined}
             valueRight
             testId="row-kit-next"
+            onClick={() => router.push(ROUTES.kitReview, 'forward')}
           />
         </Group>
       </Section>

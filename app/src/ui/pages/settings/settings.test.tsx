@@ -618,6 +618,13 @@ describe('Reminders (layout, wired to settings)', () => {
     );
   });
 
+  it('"Next review" opens the Kit review (docs/architecture.md 11.5)', async () => {
+    await openReminders({ platform: native });
+    fireEvent.click(screen.getByTestId('row-kit-next'));
+    expect(await screen.findByTestId('page-kit-review')).toBeInTheDocument();
+    expect(window.location.pathname).toBe(ROUTES.kitReview);
+  });
+
   it('in the browser the Allow switch is replaced by the in-app note', async () => {
     await openReminders();
     expect(screen.queryByRole('switch', { name: 'Allow reminders' })).not.toBeInTheDocument();
