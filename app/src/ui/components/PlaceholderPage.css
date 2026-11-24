@@ -1,0 +1,9 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+.mp-empty {
+  margin: 0;
+  padding: 24px var(--mp-gutter);
+  color: var(--mp-ink2);
+  font-size: 15px;
+  line-height: 20px;
+  text-align: center;
+}

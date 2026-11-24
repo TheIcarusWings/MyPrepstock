@@ -1,0 +1,81 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Navigation structure styling from the design kit (kit.css .tab/.ti, android.css .nbar/.nd/.fab). */
+
+ion-tab-bar {
+  border-top: 1px solid var(--mp-line);
+  --border: 0;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+ion-tab-button {
+  --color: var(--mp-ink2);
+  --color-selected: var(--mp-pine);
+  font-weight: 500;
+  min-height: var(--mp-target);
+}
+
+.mp-tab-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* iOS: the centre Scan tab is a filled pill. */
+.ios ion-tab-button .mp-tab-icon--scan {
+  width: 56px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+}
+
+.ios ion-tab-button[tab='scan'] {
+  --color: var(--mp-pined);
+}
+
+/* md: navigation bar with an indicator pill behind the selected icon. */
+.md ion-tab-bar {
+  border-top: 0;
+  min-height: 80px;
+}
+
+.md ion-tab-button {
+  --color: var(--mp-ink3);
+  --color-selected: var(--mp-ink);
+  font-size: 12px;
+  gap: 4px;
+}
+
+.md .mp-tab-icon {
+  width: 64px;
+  height: 32px;
+  border-radius: 16px;
+}
+
+.md ion-tab-button.tab-selected .mp-tab-icon {
+  background: var(--mp-fabb);
+  color: var(--mp-fabt);
+}
+
+/* md: extended Scan FAB above the navigation bar. */
+.mp-fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(80px + env(safe-area-inset-bottom) + 16px);
+  /* Above Ionic page views, which carry z-index 101. */
+  z-index: 1000;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px 0 16px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--mp-fabb);
+  color: var(--mp-fabt);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(12, 18, 16, 0.25);
+}
