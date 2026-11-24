@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- FileProvider paths. Only the share cache is exposed (PlatformService.shareFile writes
+     Directory.Cache/share/, docs/architecture.md 10.8 rule 4). Nothing else leaves the app. -->
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path name="share" path="share/" />
+</paths>

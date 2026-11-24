@@ -60,8 +60,8 @@ async function shareOrDownload(
 }
 
 /**
- * The web implementation. Native stubs reuse it with another `platform` and capability set until
- * T3 replaces them with Capacitor plugins.
+ * The web implementation. `platform` and `capabilities` are parameters so tests and tools can
+ * build a web-backed service that reports another target.
  */
 export function createWebPlatform(
   platform: Platform = 'web',

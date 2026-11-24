@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// NEGATIVE TEST ONLY. Gradle init script used by CI to prove that scripts/check-android-deps.mjs
+// rejects a build that pulls in Google Play Services. Never applied to a real build.
+//   node scripts/check-android-deps.mjs --init-script scripts/fixtures/inject-play-services.gradle --expect-failure
+allprojects {
+    afterEvaluate { project ->
+        if (project.path == ':app') {
+            project.dependencies.add('implementation', 'com.google.android.gms:play-services-base:18.5.0')
+        }
+    }
+}

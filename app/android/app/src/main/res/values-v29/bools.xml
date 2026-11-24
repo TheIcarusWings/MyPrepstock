@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <!-- See values/bools.xml. API 29+: backup on, restricted by backup_rules / data_extraction_rules. -->
+    <bool name="allow_backup">true</bool>
+</resources>

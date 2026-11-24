@@ -117,7 +117,7 @@ describe('createServices', () => {
     expect(services.platform.platform).toBe('web');
   });
 
-  it('loads the native stubs through a dynamic import on iOS and Android', async () => {
+  it('loads the native implementation through a dynamic import on iOS and Android', async () => {
     const ios = await createServices('ios');
     expect(ios.platform.platform).toBe('ios');
     expect(ios.platform.capabilities).toMatchObject({ tips: true, donationLink: false });
