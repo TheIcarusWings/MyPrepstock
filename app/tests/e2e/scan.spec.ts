@@ -3,6 +3,7 @@
 // initialises from the app's own .wasm, never from a CDN, also with the PWA offline; manual entry
 // (E1) works in a real browser. This browser has no camera, so the screen shows R3 (or R2).
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { completeOnboarding } from './onboarding-helper';
 
 const ORIGIN_HOST = 'localhost:4173';
 
@@ -39,6 +40,7 @@ test('the production build loads Scan and the engine from localhost only', async
   const net = recordNetwork(context);
   const problems = recordProblems(page);
 
+  await completeOnboarding(page);
   await page.goto('/scan');
   await expect(page.getByTestId('page-scan')).toBeVisible();
   await engineReady(page);
@@ -55,8 +57,8 @@ test('the production build loads Scan and the engine from localhost only', async
 });
 
 test('the engine is not part of the initial page load', async ({ page }) => {
-  // `/` goes to Welcome on an empty database (start-up gate); the tabs are reached directly.
-  await page.goto('/tabs/dashboard');
+  // `/` goes to Welcome on an empty database (start-up gate): finish the setup to reach the tabs.
+  await completeOnboarding(page);
   await expect(page.getByTestId('page-dashboard')).toBeVisible();
   await page.waitForLoadState('networkidle');
   // The service worker precaches it in the background; the page itself never loads it.
@@ -74,8 +76,8 @@ test('with the PWA offline after one visit, the scanner still initialises', asyn
   context,
 }) => {
   const net = recordNetwork(context);
-  // `/` goes to Welcome on an empty database (start-up gate); the tabs are reached directly.
-  await page.goto('/tabs/dashboard');
+  // `/` goes to Welcome on an empty database (start-up gate): finish the setup to reach the tabs.
+  await completeOnboarding(page);
   await expect(page.getByTestId('page-dashboard')).toBeVisible();
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;
@@ -99,6 +101,7 @@ test('with the PWA offline after one visit, the scanner still initialises', asyn
 test('E1: a bad check digit can be used anyway; a valid code goes straight through', async ({
   page,
 }) => {
+  await completeOnboarding(page);
   await page.goto('/scan');
   await expect(page.getByTestId('page-scan')).toBeVisible();
 
@@ -121,6 +124,7 @@ test('E1: a bad check digit can be used anyway; a valid code goes straight throu
 });
 
 test('"Add without barcode" offers an item or a self-filled water container', async ({ page }) => {
+  await completeOnboarding(page);
   await page.goto('/scan');
   await page.getByTestId('scan-no-barcode').click();
   await expect(page.getByRole('button', { name: 'An item' })).toBeVisible();

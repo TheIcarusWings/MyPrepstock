@@ -3,6 +3,7 @@
 // the PWA loads, goes offline, reloads and still renders the shell, and during the whole test no
 // request leaves localhost.
 import { expect, test } from '@playwright/test';
+import { completeOnboarding } from './onboarding-helper';
 
 const ALLOWED_HOSTS = new Set(['localhost:4173']);
 
@@ -28,8 +29,8 @@ test('the PWA shell loads offline and never talks to another host', async ({ pag
   });
   page.on('pageerror', (error) => problems.push(error.message));
 
-  // `/` goes to Welcome on an empty database (start-up gate); the tabs are reached directly.
-  await page.goto('/tabs/dashboard');
+  // `/` goes to Welcome on an empty database (start-up gate): finish the setup to reach the tabs.
+  await completeOnboarding(page);
   await expect(page.getByTestId('page-dashboard')).toBeVisible();
 
   // Wait until the service worker is active (the install step precached the shell and fonts).
