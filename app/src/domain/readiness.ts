@@ -213,9 +213,12 @@ export function gapList(input: GapInput): GapRow[] {
   for (const p of readiness.petFood) {
     if (!p.cover.met) rows.push({ kind: 'petFood', petType: p.petType, short: p.cover.short });
   }
-  const missing = essentials.filter((e) => !e.met);
+  // Water and food checklist lines have their own coverage rows above, so they are never listed as
+  // missing essentials; the "6 of 8" progress still counts the whole checklist (§8.11).
+  const missing = essentials.filter((e) => !e.met && e.item.rule.kind === 'linkedProducts');
   if (missing.length > 0) {
-    rows.push({ kind: 'essentials', missing, met: essentials.length - missing.length, total: essentials.length });
+    const met = essentials.filter((e) => e.met).length;
+    rows.push({ kind: 'essentials', missing, met, total: essentials.length });
   }
   if (readiness.notCounted.length > 0) rows.push({ kind: 'notCounted', items: readiness.notCounted });
   return rows;

@@ -50,10 +50,10 @@ describe('iOS mode: tab bar with a centre Scan tab', () => {
     expect(bar.textContent).toContain('Expiring');
   });
 
-  it('shows the placeholder title and empty message', async () => {
+  it('shows the Dashboard title and, on an empty database, its empty state', async () => {
     await renderApp('ios');
     expect(screen.getAllByText('Dashboard').length).toBeGreaterThan(0);
-    expect(screen.getByText('Nothing here yet.')).toBeInTheDocument();
+    expect(await screen.findByText('Nothing added yet')).toBeInTheDocument();
   });
 
   it('sends /scan to the Scan tab (Scan is a tab on iOS)', async () => {

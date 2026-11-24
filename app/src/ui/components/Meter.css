@@ -1,0 +1,19 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* kit.css `.mt`: 10 px track, pine fill, 5 px radius. */
+.mp-meter {
+  position: relative;
+  flex: none;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--mp-track);
+  overflow: hidden;
+}
+
+.mp-meter > i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 5px;
+  background: var(--mp-pine);
+}

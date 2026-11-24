@@ -1,0 +1,609 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Item detail (artboards Item-Detail and Item-Detail-Undo): the kit's grouped lists, tiles, badge and
+   buttons on the --mp- tokens, with the Material layer's sizes under `.md`. */
+
+.mp-item__content {
+  --background: var(--mp-bg);
+}
+
+.mp-item__header ion-toolbar {
+  --background: var(--mp-bg);
+  --border-width: 0;
+  --color: var(--mp-pine);
+}
+
+.mp-item__header ion-button {
+  --color: var(--mp-pine);
+  --padding-start: 8px;
+  --padding-end: 8px;
+  font-size: 17px;
+  min-height: 44px;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.mp-item__header ion-button span {
+  margin-left: 2px;
+}
+
+.md .mp-item__header ion-button {
+  font-size: 14px;
+  font-weight: 500;
+  min-height: 48px;
+}
+
+.mp-item {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 24px;
+  font-size: 17px;
+  line-height: 22px;
+  color: var(--mp-ink);
+}
+
+.md .mp-item {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.mp-item p,
+.mp-item h1,
+.mp-item h2 {
+  margin: 0;
+}
+
+.mp-item__icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.mp-item__num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------- title and tiles */
+.mp-item__titles {
+  padding: 6px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mp-item__title {
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  text-wrap: balance;
+}
+
+.mp-item__subtitle {
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--mp-ink2);
+}
+
+.mp-item__tiles {
+  padding: 14px 16px 0;
+  display: grid;
+  /* The date tile is a little wider: "Sept 2029" stays on one line at 390 px. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 8px;
+}
+
+.mp-item__tiles[data-count='2'] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mp-item__tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  background: var(--mp-card);
+  border-radius: var(--mp-radius-card);
+  min-width: 0;
+}
+
+.mp-item__tile b {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.mp-item__tile span {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-ink2);
+  text-wrap: pretty;
+}
+
+/* ---------------------------------------------------------------- grouped lists */
+.mp-item__grp {
+  background: var(--mp-card);
+  border-radius: var(--mp-radius-card);
+  margin: 0 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+}
+
+.mp-item__sec {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--mp-ink2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 22px 32px 8px;
+  flex: none;
+}
+
+.md .mp-item__sec {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.1px;
+  color: var(--mp-pined);
+  padding: 20px 32px 8px;
+}
+
+.mp-item__foot {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-ink2);
+  padding: 8px 32px 0;
+  text-wrap: pretty;
+}
+
+.md .mp-item__foot {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.mp-item__row {
+  min-height: 52px;
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--mp-line);
+  text-align: left;
+  width: 100%;
+  color: var(--mp-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.md .mp-item__row {
+  min-height: 56px;
+  padding: 8px 16px;
+  gap: 16px;
+}
+
+.mp-item__row:first-child {
+  border-top: 0;
+}
+
+.mp-item__row--static {
+  cursor: default;
+}
+
+.mp-item__row--batch {
+  align-items: flex-start;
+  padding: 12px 16px;
+}
+
+.mp-item__row--action {
+  color: var(--mp-pine);
+}
+
+.mp-item__g {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mp-item__g--batch {
+  gap: 5px;
+}
+
+.mp-item__grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.mp-item__t {
+  font-size: 17px;
+  line-height: 22px;
+}
+
+.md .mp-item__t {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.mp-item__d {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-ink2);
+  text-wrap: pretty;
+}
+
+.md .mp-item__d {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.mp-item__v {
+  font-size: 17px;
+  color: var(--mp-ink2);
+  text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.md .mp-item__v {
+  font-size: 14px;
+}
+
+.mp-item__when {
+  flex: none;
+}
+
+.mp-item__ch {
+  color: var(--mp-chev);
+  display: flex;
+  flex: none;
+  margin-top: 2px;
+}
+
+.mp-item__batch-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mp-item__batch-qty {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.mp-item__bl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--mp-ink3);
+}
+
+.mp-item__bl svg {
+  color: var(--mp-ink2);
+}
+
+.mp-item__badge {
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  flex: none;
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+}
+
+.mp-item__notes {
+  padding: 12px 16px;
+}
+
+.mp-item__notes p {
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--mp-ink3);
+  text-wrap: pretty;
+  white-space: pre-wrap;
+}
+
+.mp-item__link {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  color: var(--mp-pine);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.mp-item__link--block {
+  display: block;
+  min-height: 44px;
+  text-align: left;
+}
+
+/* ---------------------------------------------------------------- use card */
+.mp-item__use {
+  margin-top: 14px;
+  padding: 16px;
+  gap: 10px;
+}
+
+.mp-item__use-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.mp-item__help {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-ink2);
+  text-wrap: pretty;
+}
+
+.md .mp-item__help {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ---------------------------------------------------------------- buttons */
+.mp-item__btn {
+  height: 50px;
+  border-radius: var(--mp-radius-card);
+  border: 0;
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 0 18px;
+  flex: 1;
+}
+
+.mp-item__use-row .mp-item__btn {
+  flex: 1;
+}
+
+.mp-item__btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.md .mp-item__btn {
+  height: 48px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+
+.mp-item__btn--tonal {
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+}
+
+.mp-item__btn--danger {
+  background: var(--mp-bxb);
+  color: var(--mp-bxt);
+}
+
+.mp-item__btn--text {
+  background: none;
+  color: var(--mp-pine);
+}
+
+.mp-item__btn--danger-text {
+  color: var(--mp-danger);
+}
+
+/* ---------------------------------------------------------------- suggestion card */
+.mp-item__suggestion {
+  margin-top: 14px;
+  padding: 16px;
+  gap: 10px;
+}
+
+.mp-item__suggestion-title {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.mp-item__suggestion-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mp-item__check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  cursor: pointer;
+}
+
+.mp-item__check input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--mp-pine);
+  flex: none;
+}
+
+.mp-item__suggestion-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ---------------------------------------------------------------- not found */
+.mp-item__missing {
+  padding: 48px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  text-align: center;
+}
+
+.mp-item__missing h1 {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.mp-item__missing p {
+  margin: 0;
+  color: var(--mp-ink2);
+}
+
+/* ---------------------------------------------------------------- sheets and forms */
+.mp-item-sheet {
+  --background: var(--mp-sheet);
+}
+
+.mp-item-sheet ion-toolbar {
+  --background: var(--mp-sheet);
+  --color: var(--mp-ink);
+}
+
+.mp-item-sheet ion-content {
+  --background: var(--mp-sheet);
+}
+
+.mp-item__form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 16px 32px;
+  color: var(--mp-ink);
+}
+
+.mp-item__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mp-item__label {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--mp-ink2);
+}
+
+.mp-item__input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--mp-outline);
+  border-radius: var(--mp-radius-control);
+  background: var(--mp-card);
+  color: var(--mp-ink);
+  font: inherit;
+  font-size: 17px;
+}
+
+.md .mp-item__input {
+  min-height: 56px;
+  border-radius: 4px;
+  border-color: var(--mp-mout);
+  font-size: 16px;
+}
+
+.mp-item__input[aria-invalid='true'] {
+  border-color: var(--mp-danger);
+}
+
+.mp-item__textarea {
+  padding: 10px 12px;
+  resize: vertical;
+}
+
+.mp-item__static {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--mp-ink);
+}
+
+.mp-item__error {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-danger);
+}
+
+.mp-item__error--box {
+  padding: 10px 12px;
+  border-radius: var(--mp-radius-control);
+  background: var(--mp-card);
+  border: 1px solid var(--mp-danger);
+}
+
+.mp-item__inline {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.mp-item__seg {
+  display: flex;
+  background: var(--mp-fill);
+  border-radius: var(--mp-radius-control);
+  padding: 2px;
+  gap: 2px;
+}
+
+.mp-item__seg button {
+  flex: 1;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--mp-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mp-item__seg button.on {
+  background: var(--mp-segon);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(20, 32, 28, 0.18);
+}
+
+.mp-item__confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--mp-radius-card);
+  background: var(--mp-card);
+}

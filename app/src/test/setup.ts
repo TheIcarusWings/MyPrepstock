@@ -3,7 +3,12 @@
 import '@testing-library/jest-dom/vitest';
 import 'fake-indexeddb/auto';
 import { cleanup } from '@testing-library/react';
-import { afterEach, vi } from 'vitest';
+import { afterEach, beforeAll, vi } from 'vitest';
+import { LAZY_NAMESPACES, loadNamespaces } from '../i18n';
+
+// Screen namespaces are lazy chunks in the app (i18n/index.ts); components rendered on their own in
+// tests get every namespace up front, as the page chunks would.
+beforeAll(() => loadNamespaces(LAZY_NAMESPACES));
 
 afterEach(() => {
   cleanup();

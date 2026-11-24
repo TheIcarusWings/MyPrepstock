@@ -1,0 +1,51 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Stepper (kit.css `.stp`). */
+
+.mp-stepper {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  background: var(--mp-fill);
+  border-radius: var(--mp-radius-control);
+}
+
+.mp-stepper__btn {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: var(--mp-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.mp-stepper__btn svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.mp-stepper__btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.mp-stepper__value {
+  min-width: 34px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--mp-ink);
+}
+
+.md .mp-stepper__btn {
+  width: 48px;
+  height: 48px;
+}

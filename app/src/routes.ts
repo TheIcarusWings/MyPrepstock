@@ -36,3 +36,11 @@ export const ROUTES = {
 export function inventoryItemPath(productId: string): string {
   return `${ROUTES.inventory}/${encodeURIComponent(productId)}`;
 }
+
+/**
+ * "Add batch" on item detail: the add flow opened as `known` for this product (docs/architecture.md
+ * 8.7, 9). The `/add` screen itself is built by T16; this is the one place that spells the URL.
+ */
+export function addBatchPath(productId: string): string {
+  return `${ROUTES.add}?productId=${encodeURIComponent(productId)}`;
+}

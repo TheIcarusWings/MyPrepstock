@@ -1,0 +1,575 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// UI tests of item detail (docs/architecture.md 19 T10) on the canvas sample household (Appendix A,
+// 24 Nov 2026): the Atum use and undo numbers, oldest first, the 6 s toast, edit validation and E4,
+// merge on collision, hidden rows, the suggestion card, History, S7, E5 and E6.
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import type { ReactNode } from 'react';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { scanCacheRepository } from '../../../data/repositories';
+import * as dataOps from '../../../data/operations';
+import { makeProduct } from '../../../../tests/fixtures/sample-household';
+import type { ScanCacheEntry } from '../../../domain/types';
+import { initI18n, setLanguage } from '../../../i18n';
+import { addBatchPath } from '../../../routes';
+import { createFakeServices, type FakeServices } from '../../../services/services.fake';
+import { loadSample, setupData, type Harness } from '../../../test/dataHarness';
+import { ServicesProvider } from '../../hooks/useServices';
+import { setAppMode } from '../../theme/mode';
+import { ItemDetail } from './ItemDetail';
+
+// jsdom cannot run Ionic's sheet animations and teleports (the real sheet is covered by the
+// Playwright test and the screenshots), so the sheet is a plain container here.
+vi.mock('@ionic/react', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('@ionic/react')>();
+  return {
+    ...actual,
+    IonModal: ({
+      isOpen,
+      children,
+      ...rest
+    }: {
+      isOpen: boolean;
+      children: ReactNode;
+      'data-testid'?: string;
+    }) => (isOpen ? <div data-testid={rest['data-testid']}>{children}</div> : null),
+  };
+});
+
+let h: Harness;
+let services: FakeServices;
+const onBack = vi.fn();
+const onAddBatch = vi.fn();
+const onOpenProduct = vi.fn();
+
+beforeAll(async () => {
+  await initI18n('en');
+  setAppMode('ios');
+});
+
+beforeEach(async () => {
+  h = await setupData();
+  await loadSample();
+  services = createFakeServices(h.clock);
+  // An English device: dates read "24 Nov 2026" (docs/architecture.md 14.4).
+  vi.spyOn(navigator, 'languages', 'get').mockReturnValue(['en-GB']);
+  onBack.mockReset();
+  onAddBatch.mockReset();
+  onOpenProduct.mockReset();
+});
+
+afterEach(async () => {
+  vi.restoreAllMocks();
+  cleanup();
+  await setLanguage('en');
+});
+
+function open(productId: string, wrap: (children: ReactNode) => ReactNode = (c) => c) {
+  return render(
+    <ServicesProvider services={services}>
+      {wrap(
+        <ItemDetail
+          productId={productId}
+          onBack={onBack}
+          onAddBatch={onAddBatch}
+          onOpenProduct={onOpenProduct}
+        />,
+      )}
+    </ServicesProvider>,
+  );
+}
+
+const tile = (name: 'quantity' | 'counted' | 'expiry') => within(screen.getByTestId(`tile-${name}`));
+const liveBatches = async (productId: string) =>
+  (await services.repositories.batches.list()).filter((b) => b.productId === productId);
+
+describe('tiles (§8.2)', () => {
+  it('Água mineral: 18 bottles, 27 L and 2.7 days of water, Mar 2027', async () => {
+    open('p_agua15');
+    await screen.findByRole('heading', { name: 'Água mineral 1.5 L' });
+    expect(screen.getByText('Water · sealed bottle')).toBeInTheDocument();
+    expect(tile('quantity').getByText('18')).toBeInTheDocument();
+    expect(tile('quantity').getByText('bottles')).toBeInTheDocument();
+    expect(tile('counted').getByText('27 L')).toBeInTheDocument();
+    expect(tile('counted').getByText('2.7 days of water')).toBeInTheDocument();
+    expect(tile('expiry').getByText('Mar 2027')).toBeInTheDocument();
+    expect(tile('expiry').getByText('earliest expiry')).toBeInTheDocument();
+  });
+
+  it('Atum: 10 cans, 2,300 kcal, Sep 2029; subtitle with kcal each', async () => {
+    open('p_atum');
+    await screen.findByRole('heading', { name: 'Atum em azeite 120 g' });
+    expect(screen.getByText('Food · can · 230 kcal each')).toBeInTheDocument();
+    expect(tile('quantity').getByText('10')).toBeInTheDocument();
+    expect(tile('counted').getByText('2,300')).toBeInTheDocument();
+    // Three-letter months as on the artboard (formatMonth trims en-GB's "Sept").
+    expect(tile('expiry').getByText('Sep 2029')).toBeInTheDocument();
+  });
+
+  it('an expired batch is not counted (§8.2) and a product without kcal says so', async () => {
+    open('p_mel');
+    await screen.findByRole('heading', { name: 'Mel 500 g' });
+    expect(tile('counted').getByText('Not counted')).toBeInTheDocument();
+    expect(tile('counted').getByText('add the kcal in Edit')).toBeInTheDocument();
+  });
+
+  it('a product that counts toward nothing has two tiles', async () => {
+    open('p_paracetamol');
+    await screen.findByRole('heading', { name: 'Paracetamol 500 mg' });
+    expect(screen.getByTestId('item-tiles')).toHaveAttribute('data-count', '2');
+    expect(screen.queryByTestId('tile-counted')).not.toBeInTheDocument();
+  });
+});
+
+describe('Use (§8.5, §11.3) and Undo (§4.8)', () => {
+  it('Atum: Use 1 takes 10 to 9 and 2,300 to 2,070 kcal; Undo restores both', async () => {
+    open('p_atum');
+    fireEvent.click(await screen.findByRole('button', { name: 'Use 1 can' }));
+
+    const toast = await screen.findByTestId('undo-toast');
+    expect(toast).toHaveTextContent('Used 1 × Atum em azeite 120 g');
+    await waitFor(() => expect(tile('quantity').getByText('9')).toBeInTheDocument());
+    expect(tile('quantity').getByText('cans, was 10')).toBeInTheDocument();
+    expect(tile('counted').getByText('2,070')).toBeInTheDocument();
+    expect(tile('counted').getByText('kcal, was 2,300')).toBeInTheDocument();
+    expect((await liveBatches('p_atum'))[0]?.quantity).toBe(9);
+    expect(services.platform.calls.haptics).toContain('success');
+
+    fireEvent.click(within(toast).getByRole('button', { name: 'Undo' }));
+    await waitFor(() => expect(tile('quantity').getByText('10')).toBeInTheDocument());
+    expect(tile('counted').getByText('2,300')).toBeInTheDocument();
+    expect(screen.queryByTestId('undo-toast')).not.toBeInTheDocument();
+    expect((await liveBatches('p_atum'))[0]?.quantity).toBe(10);
+  });
+
+  it('oldest first: the helper names the Pantry batch, "Use first" is on it, and 8 span two batches', async () => {
+    open('p_agua15');
+    const helper = await screen.findByTestId('use-helper');
+    expect(helper).toHaveTextContent('Taken from the oldest batch first: Pantry, expires 31 Mar 2027.');
+
+    const rows = screen.getAllByTestId('batch-row');
+    expect(rows).toHaveLength(2);
+    expect(within(rows[0] as HTMLElement).getByText('6 bottles · 9 L')).toBeInTheDocument();
+    expect(within(rows[0] as HTMLElement).getByText('Use first')).toBeInTheDocument();
+    expect(within(rows[0] as HTMLElement).getByText('Expires 31 Mar 2027 · in 127 days')).toBeInTheDocument();
+    expect(within(rows[1] as HTMLElement).getByText('12 bottles · 18 L')).toBeInTheDocument();
+    expect(within(rows[1] as HTMLElement).queryByText('Use first')).not.toBeInTheDocument();
+    expect(within(rows[1] as HTMLElement).getByText('Expires 30 Nov 2027 · in 371 days')).toBeInTheDocument();
+
+    const more = screen.getByRole('button', { name: 'One more' });
+    for (let i = 0; i < 7; i += 1) fireEvent.click(more);
+    expect(screen.getByRole('button', { name: 'Use 8 bottles' })).toBeInTheDocument();
+    expect(screen.getByTestId('use-helper')).toHaveTextContent(
+      'Taken from the oldest batches first: 6 from Pantry, 2 from Garage.',
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Use 8 bottles' }));
+    await screen.findByTestId('undo-toast');
+    await waitFor(async () => expect(await liveBatches('p_agua15')).toHaveLength(1));
+    const left = await liveBatches('p_agua15');
+    expect(left[0]?.locationId).toBe('loc_garage');
+    expect(left[0]?.quantity).toBe(10);
+  });
+
+  it('E5: the stepper stops at the total', async () => {
+    open('p_jerrican');
+    const more = await screen.findByRole('button', { name: 'One more' });
+    fireEvent.click(more);
+    fireEvent.click(more);
+    fireEvent.click(more);
+    expect(screen.getByRole('group', { name: 'Amount to use' })).toHaveTextContent('2');
+    expect(more).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Use 2 containers' })).toBeInTheDocument();
+    expect(screen.getByTestId('use-helper')).toHaveTextContent(
+      'Taken from the oldest batch first: Garage, refill by 12 Dec 2026.',
+    );
+  });
+
+  it('E6: Undo after the batch changed says so and changes nothing', async () => {
+    open('p_atum');
+    fireEvent.click(await screen.findByRole('button', { name: 'Use 1 can' }));
+    const toast = await screen.findByTestId('undo-toast');
+    await waitFor(() => expect(tile('quantity').getByText('9')).toBeInTheDocument());
+    // Another screen changed the batch after the Use.
+    const [batch] = await liveBatches('p_atum');
+    h.clock.advance(1000);
+    await act(async () => {
+      await dataOps.editBatch((batch as { id: string }).id, { quantity: 7 });
+    });
+    fireEvent.click(within(toast).getByRole('button', { name: 'Undo' }));
+    await waitFor(() =>
+      expect(screen.getByTestId('undo-toast')).toHaveTextContent('Could not undo. The item changed.'),
+    );
+    expect((await liveBatches('p_atum'))[0]?.quantity).toBe(7);
+  });
+});
+
+describe('the Undo toast lasts 6 s', () => {
+  it('goes away after 6000 ms, not before', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    try {
+      open('p_atum');
+      const use = await vi.waitFor(() => screen.getByRole('button', { name: 'Use 1 can' }));
+      fireEvent.click(use);
+      await vi.waitFor(() => expect(screen.getByTestId('undo-toast')).toBeInTheDocument());
+      act(() => {
+        vi.advanceTimersByTime(5900);
+      });
+      expect(screen.getByTestId('undo-toast')).toBeInTheDocument();
+      act(() => {
+        vi.advanceTimersByTime(200);
+      });
+      expect(screen.queryByTestId('undo-toast')).not.toBeInTheDocument();
+      // The tiles stop saying "was" with the toast.
+      expect(tile('quantity').getByText('cans')).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe('Edit (§4.6, E4)', () => {
+  async function openEdit(productId = 'p_atum') {
+    open(productId);
+    fireEvent.click(await screen.findByTestId('item-edit'));
+    return screen.findByTestId('edit-form');
+  }
+
+  it('saves a new name and notes through the repository', async () => {
+    const form = await openEdit();
+    fireEvent.change(within(form).getByLabelText('Name'), { target: { value: 'Atum ao natural 120 g' } });
+    fireEvent.change(within(form).getByLabelText('Notes'), { target: { value: 'Two for the go bag.' } });
+    fireEvent.click(screen.getByTestId('edit-save'));
+    await screen.findByRole('heading', { name: 'Atum ao natural 120 g' });
+    const product = await services.repositories.products.get('p_atum');
+    expect(product?.name).toBe('Atum ao natural 120 g');
+    expect(product?.notes).toBe('Two for the go bag.');
+    expect(await screen.findByTestId('notes')).toHaveTextContent('Two for the go bag.');
+  });
+
+  it('validates: empty name, short barcode, bad size, kcal basis', async () => {
+    const form = await openEdit();
+    fireEvent.change(within(form).getByLabelText('Name'), { target: { value: '   ' } });
+    fireEvent.change(within(form).getByLabelText('Barcode'), { target: { value: '123' } });
+    fireEvent.change(within(form).getByLabelText('Volume of one'), { target: { value: 'lots' } });
+    fireEvent.change(within(form).getByLabelText('Energy per 100 g or 100 ml (kcal)'), { target: { value: '230' } });
+    fireEvent.click(screen.getByTestId('edit-save'));
+    expect(await within(form).findByText('Enter a name of up to 120 characters.')).toBeInTheDocument();
+    expect(within(form).getByText('Use 8 to 14 digits.')).toBeInTheDocument();
+    expect(within(form).getByText('Enter a size from 1 ml to 1,000 L, like 1.5 L.')).toBeInTheDocument();
+    expect(within(form).getByText('Choose per 100 g or per 100 ml.')).toBeInTheDocument();
+    // Nothing was written.
+    expect((await services.repositories.products.get('p_atum'))?.name).toBe('Atum em azeite 120 g');
+  });
+
+  it('E4: a barcode that belongs to another product names it and links to it', async () => {
+    const form = await openEdit();
+    fireEvent.change(within(form).getByLabelText('Barcode'), { target: { value: '5601045300150' } });
+    fireEvent.click(screen.getByTestId('edit-save'));
+    expect(
+      await within(form).findByText('This barcode belongs to Água mineral 1.5 L'),
+    ).toBeInTheDocument();
+    fireEvent.click(within(form).getByRole('button', { name: 'Open Água mineral 1.5 L' }));
+    expect(onOpenProduct).toHaveBeenCalledWith('p_agua15');
+    expect((await services.repositories.products.get('p_atum'))?.barcode).toBeNull();
+  });
+
+  it('covers unit, size, energy, usual place and the checklist item', async () => {
+    const form = await openEdit('p_lanterna');
+    fireEvent.change(within(form).getByLabelText('Usual place'), { target: { value: 'loc_garage' } });
+    fireEvent.change(within(form).getByLabelText('Checklist item'), { target: { value: 'torch' } });
+    fireEvent.change(within(form).getByLabelText('Weight of one'), { target: { value: '0.25 kg' } });
+    fireEvent.change(within(form).getByLabelText('Energy of one (kcal)'), { target: { value: '12' } });
+    fireEvent.change(within(form).getByLabelText('Unit name'), { target: { value: 'lamp' } });
+    fireEvent.click(screen.getByTestId('edit-save'));
+    await waitFor(async () => expect((await services.repositories.products.get('p_lanterna'))?.massG).toBe(250));
+    const saved = await services.repositories.products.get('p_lanterna');
+    expect(saved).toMatchObject({
+      usualLocationId: 'loc_garage',
+      essentialId: 'torch',
+      kcalPerUnit: 12,
+      unit: 'custom',
+      unitLabel: 'lamp',
+    });
+  });
+
+  it('a renamed Open Food Facts product is no longer attributed to it', async () => {
+    const form = await openEdit('p_agua15');
+    fireEvent.change(within(form).getByLabelText('Name'), { target: { value: 'Água da serra 1.5 L' } });
+    fireEvent.click(screen.getByTestId('edit-save'));
+    await screen.findByRole('heading', { name: 'Água da serra 1.5 L' });
+    expect((await services.repositories.products.get('p_agua15'))?.source).toBe('manual');
+    await waitFor(() => expect(screen.queryByTestId('off-attribution')).not.toBeInTheDocument());
+  });
+});
+
+describe('batch edit merges on collision (§8.6 rule 7)', () => {
+  it('moving the Pantry batch to the Garage with the same month merges 6 + 12 = 18, and Undo splits it again', async () => {
+    open('p_agua15');
+    const rows = await screen.findAllByTestId('batch-row');
+    fireEvent.click(rows[0] as HTMLElement);
+    const sheet = await screen.findByTestId('batch-save');
+    const form = sheet.closest('form') as HTMLElement;
+    fireEvent.change(within(form).getByLabelText('Month'), { target: { value: '2027-11' } });
+    fireEvent.change(within(form).getByLabelText('Location'), { target: { value: 'loc_garage' } });
+    fireEvent.click(within(form).getByTestId('batch-save'));
+
+    const toast = await screen.findByTestId('undo-toast');
+    expect(toast).toHaveTextContent('Merged into your Garage batch');
+    await waitFor(async () => expect(await liveBatches('p_agua15')).toHaveLength(1));
+    expect((await liveBatches('p_agua15'))[0]?.quantity).toBe(18);
+    await waitFor(() => expect(screen.getAllByTestId('batch-row')).toHaveLength(1));
+
+    fireEvent.click(within(toast).getByRole('button', { name: 'Undo' }));
+    await waitFor(async () => expect(await liveBatches('p_agua15')).toHaveLength(2));
+    const quantities = (await liveBatches('p_agua15')).map((b) => b.quantity).sort((a, b) => a - b);
+    expect(quantities).toEqual([6, 12]);
+  });
+
+  it('a different date or place makes no merge: only the place changes', async () => {
+    open('p_agua15');
+    const rows = await screen.findAllByTestId('batch-row');
+    fireEvent.click(rows[1] as HTMLElement);
+    const form = (await screen.findByTestId('batch-save')).closest('form') as HTMLElement;
+    fireEvent.change(within(form).getByLabelText('Location'), { target: { value: 'loc_go_bag' } });
+    fireEvent.click(within(form).getByTestId('batch-save'));
+    expect(await screen.findByTestId('undo-toast')).toHaveTextContent('Moved to Go bag');
+    expect(await liveBatches('p_agua15')).toHaveLength(2);
+  });
+
+  it('validates the quantity', async () => {
+    open('p_agua15');
+    const rows = await screen.findAllByTestId('batch-row');
+    fireEvent.click(rows[0] as HTMLElement);
+    const form = (await screen.findByTestId('batch-save')).closest('form') as HTMLElement;
+    fireEvent.change(within(form).getByLabelText('Quantity'), { target: { value: '0' } });
+    fireEvent.click(within(form).getByTestId('batch-save'));
+    expect(await within(form).findByText('Enter a whole number, 1 or more.')).toBeInTheDocument();
+  });
+
+  it('Remove batch asks first, then removes with an Undo', async () => {
+    open('p_agua15');
+    const rows = await screen.findAllByTestId('batch-row');
+    fireEvent.click(rows[0] as HTMLElement);
+    fireEvent.click(await screen.findByTestId('batch-remove'));
+    fireEvent.click(await screen.findByTestId('batch-remove-yes'));
+    const toast = await screen.findByTestId('undo-toast');
+    expect(toast).toHaveTextContent('Removed the Pantry batch');
+    await waitFor(async () => expect(await liveBatches('p_agua15')).toHaveLength(1));
+    fireEvent.click(within(toast).getByRole('button', { name: 'Undo' }));
+    await waitFor(async () => expect(await liveBatches('p_agua15')).toHaveLength(2));
+  });
+
+  it('self-filled water: "Refilled today" gives the containers today as their fill date', async () => {
+    open('p_jerrican');
+    const rows = await screen.findAllByTestId('batch-row');
+    expect(within(rows[0] as HTMLElement).getByText('Refill by 12 Dec 2026 · in 18 days')).toBeInTheDocument();
+    expect(within(rows[0] as HTMLElement).getByText('Filled 12 Jun 2026')).toBeInTheDocument();
+    fireEvent.click(rows[0] as HTMLElement);
+    fireEvent.click(await screen.findByTestId('batch-refill'));
+    expect(await screen.findByTestId('undo-toast')).toHaveTextContent('Marked as refilled today');
+    await waitFor(async () => expect((await liveBatches('p_jerrican'))[0]?.filledOn).toBe('2026-11-24'));
+  });
+});
+
+describe('rows that do not apply are hidden', () => {
+  it('water has no energy and no kcal anywhere; food shows its kcal', async () => {
+    const view = open('p_agua15');
+    await screen.findByRole('heading', { name: 'Água mineral 1.5 L' });
+    expect(screen.getByTestId('details')).toHaveTextContent('Counts toward');
+    expect(screen.getByTestId('details')).toHaveTextContent('Water · 1.5 L each');
+    expect(screen.getByTestId('details')).toHaveTextContent('Sealed water uses the date on the label');
+    expect(screen.getByTestId('details')).toHaveTextContent('5601045300150');
+    expect(screen.queryByTestId('energy-row')).not.toBeInTheDocument();
+    expect(view.container.textContent).not.toContain('kcal');
+  });
+
+  it('water with kcal on its label still shows no energy row', async () => {
+    await services.repositories.products.update('p_agua15', { kcalPer100: 0, kcalBasis: 'ml' });
+    open('p_agua15');
+    await screen.findByRole('heading', { name: 'Água mineral 1.5 L' });
+    expect(screen.queryByTestId('energy-row')).not.toBeInTheDocument();
+  });
+
+  it('food with kcal per 100 g shows the energy row; no barcode row without a barcode', async () => {
+    await services.repositories.products.update('p_atum', { kcalPer100: 192, kcalBasis: 'g' });
+    open('p_atum');
+    await screen.findByRole('heading', { name: 'Atum em azeite 120 g' });
+    expect(screen.getByTestId('energy-row')).toHaveTextContent('192 kcal per 100 g');
+    expect(screen.getByTestId('details')).toHaveTextContent('Food · 230 kcal each');
+    expect(screen.getByTestId('details')).not.toHaveTextContent('Barcode');
+    expect(screen.queryByTestId('notes')).not.toBeInTheDocument();
+  });
+
+  it('shows the Checklist item of a product that satisfies a line', async () => {
+    await services.repositories.settings.update({ countryPresetId: 'pt' });
+    await services.repositories.products.update('p_lanterna', { essentialId: 'torch' });
+    open('p_lanterna');
+    await screen.findByRole('heading', { name: 'Lanterna' });
+    expect(screen.getByTestId('checklist-row')).toHaveTextContent('Checklist item');
+    expect(screen.getByTestId('checklist-row')).toHaveTextContent('Torch');
+    expect(screen.getByTestId('details')).toHaveTextContent('Essentials checklist');
+  });
+});
+
+describe('Open Food Facts line', () => {
+  it('shows the attribution when source is off, with a link to Open Food Facts', async () => {
+    open('p_agua15');
+    const line = await screen.findByTestId('off-attribution');
+    expect(line).toHaveTextContent('Product name from Open Food Facts, saved on this device.');
+    fireEvent.click(within(line).getByRole('button', { name: 'Open Food Facts' }));
+    expect(services.platform.calls.opened).toContain('https://world.openfoodfacts.org');
+  });
+
+  it('is absent for a hand-named product', async () => {
+    open('p_atum');
+    await screen.findByRole('heading', { name: 'Atum em azeite 120 g' });
+    expect(screen.queryByTestId('off-attribution')).not.toBeInTheDocument();
+  });
+});
+
+describe('suggestion card (§10.2.5)', () => {
+  const entry: ScanCacheEntry = {
+    barcode: '5601234567890',
+    status: 'found',
+    fetchedAt: '2026-11-20T10:00:00.000Z',
+    name: 'Atum Bom em azeite 120 g',
+    brand: 'Bom Peixe',
+    quantityText: '120 g',
+    volumeMl: null,
+    massG: 120,
+    kcalPer100: 192,
+    kcalBasis: 'g',
+    categoryHint: 'cat_food',
+    lang: 'pt',
+  };
+
+  beforeEach(async () => {
+    await scanCacheRepository.put(entry);
+    await services.repositories.products.update('p_atum', {
+      barcode: entry.barcode,
+      massG: 100,
+      suggestionState: 'available',
+    });
+  });
+
+  it('shows what was found, the name unticked; Use these fills only what is ticked', async () => {
+    open('p_atum');
+    const card = await screen.findByTestId('suggestion-card');
+    expect(card).toHaveTextContent('Details found for this barcode');
+    const boxes = within(card).getAllByRole('checkbox') as HTMLInputElement[];
+    expect(boxes).toHaveLength(4);
+    const byLabel = (label: string) =>
+      within(card).getByText(label).closest('label')?.querySelector('input') as HTMLInputElement;
+    expect(byLabel('Name').checked).toBe(false);
+    expect(byLabel('Brand').checked).toBe(true);
+    expect(byLabel('Size').checked).toBe(true);
+    expect(byLabel('Energy').checked).toBe(true);
+
+    fireEvent.click(byLabel('Energy'));
+    fireEvent.click(within(card).getByRole('button', { name: 'Use these' }));
+    await waitFor(() => expect(screen.queryByTestId('suggestion-card')).not.toBeInTheDocument());
+    const saved = await services.repositories.products.get('p_atum');
+    expect(saved).toMatchObject({
+      name: 'Atum em azeite 120 g',
+      brand: 'Bom Peixe',
+      massG: 120,
+      kcalPer100: null,
+      suggestionState: 'applied',
+    });
+  });
+
+  it('Dismiss keeps the product as it is', async () => {
+    open('p_atum');
+    const card = await screen.findByTestId('suggestion-card');
+    fireEvent.click(within(card).getByRole('button', { name: 'Dismiss' }));
+    await waitFor(() => expect(screen.queryByTestId('suggestion-card')).not.toBeInTheDocument());
+    expect(await services.repositories.products.get('p_atum')).toMatchObject({
+      name: 'Atum em azeite 120 g',
+      massG: 100,
+      brand: null,
+      suggestionState: 'dismissed',
+    });
+  });
+
+  it('is not shown without a suggestion', async () => {
+    await services.repositories.products.update('p_atum', { suggestionState: 'none' });
+    open('p_atum');
+    await screen.findByRole('heading', { name: 'Atum em azeite 120 g' });
+    expect(screen.queryByTestId('suggestion-card')).not.toBeInTheDocument();
+  });
+});
+
+describe('History (§4.8) and S8', () => {
+  it('S8: no history, no History group', async () => {
+    open('p_atum');
+    await screen.findByRole('heading', { name: 'Atum em azeite 120 g' });
+    expect(screen.queryByTestId('history')).not.toBeInTheDocument();
+    expect(screen.queryByText('History')).not.toBeInTheDocument();
+  });
+
+  it('lists what happened newest first: used, then moved', async () => {
+    open('p_agua15');
+    fireEvent.click(await screen.findByRole('button', { name: 'Use 1 bottle' }));
+    await screen.findByTestId('undo-toast');
+    const rows = await screen.findAllByTestId('history-row');
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toHaveTextContent('Used 1 bottle');
+    expect(rows[0]).toHaveTextContent('From the Pantry batch');
+    expect(rows[0]).toHaveTextContent('24 Nov 2026');
+
+    h.clock.advance(60_000);
+    await act(async () => {
+      const [garage] = (await liveBatches('p_agua15')).filter((b) => b.locationId === 'loc_garage');
+      await dataOps.moveBatch((garage as { id: string }).id, 'loc_go_bag');
+    });
+    const historyRows = screen.getAllByTestId('history-row');
+    expect(historyRows[0]).toHaveTextContent('Used 1 bottle');
+  });
+});
+
+describe('S7 and missing items', () => {
+  it('S7: a product with no batch shows 0, no Use card and the Add batch row', async () => {
+    await services.repositories.products.put(
+      makeProduct('p_placeholder', { name: 'Rádio a pilhas', categoryId: 'cat_light_power', unit: 'unit' }),
+    );
+    open('p_placeholder');
+    await screen.findByRole('heading', { name: 'Rádio a pilhas' });
+    expect(tile('quantity').getByText('0')).toBeInTheDocument();
+    expect(tile('expiry').getByText('—')).toBeInTheDocument();
+    expect(screen.queryByTestId('use-button')).not.toBeInTheDocument();
+    expect(screen.getByText('Batches · 0')).toBeInTheDocument();
+    expect(screen.queryByTestId('history')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByTestId('add-batch'));
+    expect(onAddBatch).toHaveBeenCalledWith('p_placeholder');
+  });
+
+  it('Add batch opens the add flow as known: /add?productId=…', async () => {
+    expect(addBatchPath('p_atum')).toBe('/add?productId=p_atum');
+    open('p_atum');
+    fireEvent.click(await screen.findByTestId('add-batch'));
+    expect(onAddBatch).toHaveBeenCalledWith('p_atum');
+  });
+
+  it('a product that does not exist says so, and Back works', async () => {
+    open('nope');
+    await screen.findByText('This item is not here any more');
+    fireEvent.click(screen.getByRole('button', { name: 'Back to Inventory' }));
+    expect(onBack).toHaveBeenCalled();
+  });
+});
+
+describe('Portuguese (pt-PT)', () => {
+  it('uses pt-PT strings and number formats', async () => {
+    await setLanguage('pt-PT');
+    open('p_agua15');
+    await screen.findByRole('heading', { name: 'Água mineral 1.5 L' });
+    expect(screen.getByText('Água · garrafa selada')).toBeInTheDocument();
+    expect(tile('counted').getByText('2,7 dias de água')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Usar 1 garrafa' })).toBeInTheDocument();
+    expect(screen.getByText('Lotes · 2')).toBeInTheDocument();
+    expect(screen.getByText('Usar primeiro')).toBeInTheDocument();
+    expect(screen.getByTestId('use-helper')).toHaveTextContent(
+      'Tirado primeiro do lote mais antigo: Despensa, validade 31 mar. 2027.',
+    );
+  });
+});

@@ -1,0 +1,67 @@
+{
+  "title": "Inventário",
+  "header": "{products, plural, one {# produto} other {# produtos}} · {batches, plural, one {# lote} other {# lotes}} · {locations, plural, one {# local} other {# locais}}",
+  "add": {
+    "a11y": "Adicionar artigo manualmente"
+  },
+  "search": {
+    "placeholder": "Pesquisar nome ou código de barras",
+    "a11y": "Pesquisar no inventário",
+    "clear": "Limpar pesquisa"
+  },
+  "filter": {
+    "button": "Filtrar",
+    "a11y": "{count, plural, =0 {Filtrar e ordenar: local, ordem, por completar, itens da lista} one {Filtrar e ordenar, # filtro ativo} other {Filtrar e ordenar, # filtros ativos}}",
+    "title": "Filtrar e ordenar",
+    "location": "Local",
+    "allLocations": "Todos os locais",
+    "sort": "Ordenar",
+    "toComplete": "Só por completar",
+    "checklist": "Só itens da lista de essenciais"
+  },
+  "sort": {
+    "name": "Nome",
+    "expiry": "Validade mais próxima",
+    "added": "Adicionados recentemente"
+  },
+  "chips": {
+    "a11y": "Filtrar por categoria",
+    "all": "Todos"
+  },
+  "group": {
+    "summary": "{count, plural, one {# produto} other {# produtos}}",
+    "summaryWater": "{count, plural, one {# produto} other {# produtos}} · {volume}",
+    "summaryKcal": "{count, plural, one {# produto} other {# produtos}} · {kcal} kcal"
+  },
+  "row": {
+    "selfFilled": "{name} (enchido em casa)",
+    "batches": "{count, plural, one {# lote} other {# lotes}}",
+    "noKcal": "sem kcal",
+    "toComplete": "Por completar"
+  },
+  "badge": {
+    "expired": "Expirado",
+    "days": "{count, plural, =0 {Hoje} one {# dia} other {# dias}}",
+    "noExpiry": "Sem validade",
+    "refillOverdue": "Reenchimento em atraso",
+    "refillIn": "Reencher {count, plural, =0 {hoje} one {em # dia} other {em # dias}}",
+    "refillOn": "Reencher {month}",
+    "a11y": {
+      "expiresIn": "Expira {count, plural, =0 {hoje} one {em # dia} other {em # dias}}",
+      "expiresOn": "Expira em {month}"
+    }
+  },
+  "empty": {
+    "title": "Ainda sem artigos",
+    "body": "Leia um código de barras e o nome é preenchido por si. O que não tem código de barras, como uma lanterna ou um kit de primeiros socorros, escreve-se uma vez e fica guardado.",
+    "scan": "Ler código de barras",
+    "add": "Adicionar manualmente"
+  },
+  "noResults": {
+    "titleQuery": "Nenhum artigo corresponde a \"{query}\"",
+    "titleFilters": "Nenhum artigo corresponde a estes filtros",
+    "filtered": "Filtrado por {filters}.",
+    "essentialMissing": "Consta da sua lista de essenciais como em falta.",
+    "clear": "Limpar pesquisa e filtros"
+  }
+}

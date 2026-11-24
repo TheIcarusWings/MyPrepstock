@@ -1,0 +1,116 @@
+{
+  "addManually": {
+    "a11y": "Adicionar artigo manualmente"
+  },
+  "offline": {
+    "a11y": "Sem ligação. Tudo funciona. Só a pesquisa de códigos novos espera pela ligação."
+  },
+  "household": {
+    "adults": "{count, plural, one {# adulto} other {# adultos}}",
+    "children": "{count, plural, one {# criança} other {# crianças}}",
+    "summary": "{household} · {days, plural, one {objetivo de # dia} other {objetivo de # dias}}"
+  },
+  "pets": {
+    "dog": "{count, plural, one {# cão} other {# cães}}",
+    "cat": "{count, plural, one {# gato} other {# gatos}}",
+    "other": "{count, plural, one {# animal} other {# animais}}"
+  },
+  "readiness": {
+    "label": "Prontidão geral",
+    "headline": "Coberto para {days, plural, one {# dia} other {# dias}}",
+    "ofTarget": "{days, plural, one {do seu objetivo de # dia} other {do seu objetivo de # dias}}",
+    "daysA11y": "{covered} de {target} dias cobertos",
+    "limiting": {
+      "first": "{names} {count, plural, one {acaba primeiro} other {acabam primeiro}}.",
+      "alsoLasts": "{name} {days, plural, one {daria para # dia} other {daria para # dias}}."
+    }
+  },
+  "resource": {
+    "water": "a água",
+    "food": "a comida",
+    "petFood": "{type, select, dog {a comida do cão} cat {a comida do gato} other {a comida do animal}}",
+    "and": "e"
+  },
+  "actions": {
+    "scan": "Ler código",
+    "addManually": "Adicionar"
+  },
+  "coverage": {
+    "heading": "Cobertura",
+    "water": "Água",
+    "food": "Comida",
+    "days": "{value} dias",
+    "of": "{stock} de {target}",
+    "ofKcal": "{stock} de {target} kcal",
+    "short": "faltam {amount}",
+    "met": "Objetivo atingido",
+    "waterA11y": "{stock} de {target} litros",
+    "foodA11y": "{stock} de {target} quilocalorias",
+    "petFoodA11y": "{stock} de {target}"
+  },
+  "arith": {
+    "people": "{count, plural, one {# pessoa} other {# pessoas}}",
+    "term": "{item} × {amount}",
+    "waterTotal": "{terms} = {total} por dia",
+    "foodTotal": "{terms} = {total} kcal por dia"
+  },
+  "petFood": {
+    "name": "{type, select, dog {Ração para cão} cat {Ração para gato} other {Ração para animal}}",
+    "detail": "{stock} a {perDay} por dia",
+    "stockOnly": "{stock}"
+  },
+  "gap": {
+    "heading": "{days, plural, one {Para chegar a # dia} other {Para chegar aos # dias}}",
+    "count": "{count, plural, one {# em falta} other {# em falta}}",
+    "allMet": "{days, plural, one {O seu objetivo de # dia foi atingido} other {O seu objetivo de # dias foi atingido}}",
+    "water": {
+      "title": "Juntar {amount} de água",
+      "example": "Por exemplo, {quantity} de {volume}"
+    },
+    "food": {
+      "title": "Juntar {amount} kcal de comida",
+      "extra": "Cerca de {days, plural, one {mais um dia} other {mais # dias}} para o seu agregado"
+    },
+    "petFood": {
+      "title": "{type, select, dog {Juntar {amount} de ração para cão} cat {Juntar {amount} de ração para gato} other {Juntar {amount} de ração para animal}}"
+    },
+    "essentials": {
+      "title": "{count, plural, one {Falta # essencial} other {Faltam # essenciais}}",
+      "item": "{label}: {have} de {needed}",
+      "progress": "{met} de {total}"
+    },
+    "notCounted": {
+      "title": "{kind, select, food {{count, plural, one {# alimento não contado} other {# alimentos não contados}}} water {{count, plural, one {# artigo de água não contado} other {# artigos de água não contados}}} petFood {{count, plural, one {# artigo de ração não contado} other {# artigos de ração não contados}}} other {{count, plural, one {# artigo não contado} other {# artigos não contados}}}}",
+      "line": "{reason}: {names}",
+      "reason": {
+        "noVolume": "Ainda não conta para a água",
+        "noKcal": "Sem kcal",
+        "noMass": "Sem peso",
+        "expired": "Expirado"
+      }
+    }
+  },
+  "expiring": {
+    "heading": "A expirar em breve",
+    "seeAll": "Ver os {count}",
+    "empty": "Nada expira nos próximos {days} dias",
+    "expired": "Expirado",
+    "today": "Hoje",
+    "days": "{count, plural, one {# dia} other {# dias}}",
+    "refillDue": "Reencher já",
+    "refillIn": "Reencher {days}",
+    "ago": "{count, plural, one {há # dia} other {há # dias}}"
+  },
+  "reminders": {
+    "a11y": "Lembretes"
+  },
+  "empty": {
+    "headline": "Ainda não adicionou nada",
+    "covered": "0 de {days} dias cobertos",
+    "body": "Adicione o que já tem em casa. A maioria dos agregados está mais preparada do que pensa.",
+    "scan": "Ler o seu primeiro artigo",
+    "checklist": "Começar pela lista recomendada",
+    "byHand": "Ou adicionar um artigo manualmente",
+    "saveFailed": "Não foi possível guardar. Liberte espaço e tente novamente."
+  }
+}
