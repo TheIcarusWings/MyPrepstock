@@ -4,10 +4,7 @@
 import { ROUTES } from '../../../routes';
 import type { AppMode } from '../../theme/mode';
 
-/**
- * The add flow (`ROUTES.add`, T16). Until that task lands, AppShell routes `/add` to the Scan
- * screen, which already offers manual entry and "Add without barcode".
- */
+/** The add flow (`ROUTES.add`, T16): an item added by hand. */
 export const ADD_ROUTE: string = ROUTES.add;
 
 /** The Scan screen itself: a tab on iOS, a full-screen page on Material. */

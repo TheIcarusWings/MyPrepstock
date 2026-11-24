@@ -76,9 +76,10 @@ describe('Dashboard page, sample household', () => {
   it('a gap row opens the add flow entry', async () => {
     await renderDashboard('ios', { seed: 'sample' });
     fireEvent.click(await screen.findByTestId('gap-water'));
-    // /scan is the add entry until the add flow exists; on iOS it lands on the Scan tab.
-    await screen.findByTestId('page-scan');
-    await waitFor(() => expect(window.location.pathname).toBe('/tabs/scan'));
+    // The add flow (T16) opens on its first question: an item named by hand.
+    await screen.findByTestId('page-add');
+    await waitFor(() => expect(window.location.pathname).toBe('/add'));
+    expect(await screen.findByRole('heading', { name: 'What is it?' })).toBeInTheDocument();
   });
 
   it('essentials row follows the Portugal preset (14 lines) and never lists water or food', async () => {

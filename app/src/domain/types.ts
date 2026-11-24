@@ -517,6 +517,10 @@ export interface AddFlowState {
   productId: Id | null;
   name: string;
   categoryId: Id | null;
+  /** The category Open Food Facts suggested (`foundNew`); `null` means the `cat` step is asked. */
+  categoryHint: Id | null;
+  /** True once the user typed in the name field (a `water` default name then stops following the size). */
+  nameTouched: boolean;
   /** Container size for `water`, in ml. Default 10000. */
   containerMl: number;
   expiry: ExpiryAnswer | null;
@@ -547,16 +551,27 @@ export interface AddResult {
 }
 
 export type AddEvent =
-  | { type: 'start'; kind: AddKind; barcode?: Barcode; product?: Product; cache?: ScanCacheEntry }
+  | {
+      type: 'start';
+      kind: AddKind;
+      barcode?: Barcode;
+      product?: Product;
+      cache?: ScanCacheEntry;
+      /** `known`: quantity of the product's latest `add` event (§9.3); default 1. */
+      lastQuantity?: number;
+      /** `water`: the translated default name ("Jerrican 10 L"), shown until the user types. */
+      defaultName?: string;
+    }
   | { type: 'next' }
   | { type: 'back' }
   | { type: 'restart' }
   | { type: 'jump'; to: AddStep }
   | { type: 'setName'; name: string }
-  | { type: 'setContainerMl'; ml: number }
+  | { type: 'setContainerMl'; ml: number; defaultName?: string }
   | { type: 'pickCategory'; categoryId: Id }
   | { type: 'toggleExact' }
-  | { type: 'pickMonth'; month: YearMonth }
+  /** `quick`: one of the quick rows (+6 mo, +1 yr, +2 yr), which never opens the day step. */
+  | { type: 'pickMonth'; month: YearMonth; quick?: boolean }
   | { type: 'pickDay'; day: number }
   | { type: 'pickNoExpiry' }
   | { type: 'pickFillDate'; date: LocalDate }
