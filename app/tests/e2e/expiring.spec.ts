@@ -4,8 +4,7 @@
 // press-and-hold on a row, Used from the menu, Undo, and no request to any host but localhost.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { completeOnboarding } from './onboarding-helper';
-
-const FLAGS = 'http://localhost:4174';
+import { FLAGS, FLAGS_HOST } from './ports';
 
 function recordHosts(context: BrowserContext) {
   const hosts = new Set<string>();
@@ -68,7 +67,7 @@ for (const mode of ['ios', 'md'] as const) {
     );
     await expect(page.getByTestId('expiring-badge')).toHaveText(/^3/);
 
-    expect([...hosts].filter((h) => h !== 'localhost:4174')).toEqual([]);
+    expect([...hosts].filter((h) => h !== FLAGS_HOST)).toEqual([]);
     expect(problems).toEqual([]);
   });
 }

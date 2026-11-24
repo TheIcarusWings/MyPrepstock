@@ -3,8 +3,8 @@
 // and Language to Português, the Support row per platform, About with the generated licence list,
 // and Delete all data back to Welcome, with no request to any host but localhost.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { FLAGS, FLAGS_HOST } from './ports';
 
-const FLAGS = 'http://localhost:4174';
 // `?seed=sample` reloads the sample household at every start, so each test loads the app once and
 // then moves around inside it.
 const START = `${FLAGS}/?seed=sample&fake=off`;
@@ -57,7 +57,7 @@ test('settings (iOS): Dark, Português, then Delete all data returns to Welcome'
   await expect(html).not.toHaveClass(/theme-dark/);
   await expect(page.getByRole('button', { name: 'Get started' })).toBeVisible();
 
-  expect([...hosts].filter((h) => h !== 'localhost:4174')).toEqual([]);
+  expect([...hosts].filter((h) => h !== FLAGS_HOST)).toEqual([]);
   expect(problems).toEqual([]);
 });
 
@@ -74,7 +74,7 @@ test('settings (Material): Appearance chips, Android rows and the donation link'
   await expect(support).toHaveAttribute('href', 'https://example.org/donate');
   await expect(support).toContainText('Opens the donation page in your browser');
   await expect(page.getByTestId('row-battery')).toContainText('Reminders arriving late?');
-  expect([...hosts].filter((h) => h !== 'localhost:4174')).toEqual([]);
+  expect([...hosts].filter((h) => h !== FLAGS_HOST)).toEqual([]);
 });
 
 test('settings: the PWA has no support row', async ({ page }) => {
@@ -107,7 +107,7 @@ test('settings: About shows the licence, Open Food Facts and the generated licen
   await expect(page.getByTestId('off-ccbysa')).toContainText('CC BY-SA');
   await expect(page.getByTestId('licence-row').first()).toBeVisible();
   expect(await page.getByTestId('licence-row').count()).toBeGreaterThan(20);
-  expect([...hosts].filter((h) => h !== 'localhost:4174')).toEqual([]);
+  expect([...hosts].filter((h) => h !== FLAGS_HOST)).toEqual([]);
 });
 
 test('settings: a custom location can be added, and one with batches moves them first (E7)', async ({

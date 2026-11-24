@@ -3,8 +3,7 @@
 // Welcome, Household, Preferences, Finish, Dashboard tab; a relaunch goes straight to the tabs; the
 // whole flow works offline; before onboarding is completed a deep link to a tab goes to Welcome.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
-
-const PROD = 'http://localhost:4173';
+import { PROD, PROD_HOST } from './ports';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
@@ -21,7 +20,7 @@ function recordExternal(context: BrowserContext): string[] {
   const external: string[] = [];
   context.on('request', (request) => {
     const url = new URL(request.url());
-    if (['http:', 'https:'].includes(url.protocol) && url.host !== 'localhost:4173') {
+    if (['http:', 'https:'].includes(url.protocol) && url.host !== PROD_HOST) {
       external.push(request.url());
     }
   });

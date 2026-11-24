@@ -6,10 +6,7 @@
 //     `?seed=sample` and reaches the tabs, also offline;
 //   - no request ever leaves localhost.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
-
-const PROD = 'http://localhost:4173';
-const FLAGS = 'http://localhost:4174';
-const LOCAL_HOSTS = new Set(['localhost:4173', 'localhost:4174']);
+import { FLAGS, LOCAL_HOSTS, PROD } from './ports';
 
 function recordHosts(context: BrowserContext) {
   const hosts = new Set<string>();

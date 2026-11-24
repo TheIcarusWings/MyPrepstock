@@ -4,8 +4,9 @@
 // (E1) works in a real browser. This browser has no camera, so the screen shows R3 (or R2).
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { completeOnboarding } from './onboarding-helper';
+import { FLAGS, PROD_HOST } from './ports';
 
-const ORIGIN_HOST = 'localhost:4173';
+const ORIGIN_HOST = PROD_HOST;
 
 /** Every http(s)/ws host the context talks to, and every .wasm URL requested. */
 function recordNetwork(context: BrowserContext) {
@@ -103,7 +104,7 @@ test('E1: a bad check digit can be used anyway; a valid code goes straight to th
 }) => {
   // The test-flag build with the fake Open Food Facts transport: a code that reaches the add flow
   // is looked up, and nothing may leave localhost.
-  await page.goto('http://localhost:4174/?seed=sample&fake=off&mode=ios');
+  await page.goto(`${FLAGS}/?seed=sample&fake=off&mode=ios`);
   await expect(page.getByTestId('page-dashboard')).toBeVisible();
   await page.getByTestId('tab-scan').click();
   await expect(page.getByTestId('page-scan')).toBeVisible();

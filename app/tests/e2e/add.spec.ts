@@ -5,8 +5,8 @@
 // "Add without barcode" entries. Open Food Facts answers from the fake transport (`fake=off`), so no
 // request leaves localhost.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { FLAGS, FLAGS_HOST } from './ports';
 
-const FLAGS = 'http://localhost:4174';
 const AGUA = '5601045300150';
 
 function recordHosts(context: BrowserContext) {
@@ -88,7 +88,7 @@ test('known product: Scan, manual barcode, +1 yr, 12 bottles, merged into the Ga
   await expect(page.getByTestId('page-scan')).toBeVisible();
   await expect(page.getByTestId('scan-manual')).toBeVisible();
 
-  expect([...hosts].filter((h) => h !== 'localhost:4174')).toEqual([]);
+  expect([...hosts].filter((h) => h !== FLAGS_HOST)).toEqual([]);
   expect(problems).toEqual([]);
 });
 
@@ -121,7 +121,7 @@ test('offline not found: "New barcode, saved", then a name, category, expiry, qu
   );
   await expect(page.getByTestId('saved-line')).toHaveText('1 unit · Pantry · No expiry');
 
-  expect([...hosts].filter((h) => h !== 'localhost:4174')).toEqual([]);
+  expect([...hosts].filter((h) => h !== FLAGS_HOST)).toEqual([]);
 });
 
 test('"Add without barcode" opens the item or the water entry of the add flow', async ({ page }) => {

@@ -3,8 +3,7 @@
 // canvas sample household loaded by `?seed=sample`: start a review (8 checks), tick 3, leave and come
 // back (state kept), open a check's list, mark it done. No request leaves localhost.
 import { expect, test, type BrowserContext } from '@playwright/test';
-
-const FLAGS = 'http://localhost:4174';
+import { FLAGS, FLAGS_HOST } from './ports';
 
 // The design prints dates as "24 May 2027" (en-GB); the device locale decides the order.
 test.use({ locale: 'en-GB' });
@@ -63,7 +62,7 @@ for (const mode of ['ios', 'md'] as const) {
     await expect(page.getByTestId('kit-review-complete')).toBeVisible();
     await expect(page.getByTestId('kit-review-next-date')).toHaveText('Next review: 24 May 2027');
 
-    expect([...hosts].filter((h) => h !== 'localhost:4174')).toEqual([]);
+    expect([...hosts].filter((h) => h !== FLAGS_HOST)).toEqual([]);
     expect(problems).toEqual([]);
   });
 }

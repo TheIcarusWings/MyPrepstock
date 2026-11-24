@@ -4,9 +4,7 @@
 // accent-insensitive search, the Filter sheet, and no request to any host but localhost, also
 // offline. Time is fixed to the sample's day, 24 Nov 2026.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
-
-const FLAGS = 'http://localhost:4174';
-const LOCAL_HOSTS = new Set(['localhost:4173', 'localhost:4174']);
+import { FLAGS, LOCAL_HOSTS } from './ports';
 
 function recordHosts(context: BrowserContext) {
   const hosts = new Set<string>();
