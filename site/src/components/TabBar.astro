@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import type { Dict } from '../i18n';
+interface Props { t: Dict; active: number }
+const { t, active } = Astro.props;
+const names = ['home', 'box', 'scan', 'clock', 'gear'];
+---
+<div class="tab">
+  {t.app.tabs.map((label, i) => (
+    <span class:list={['ti', { on: i === active && i !== 2, sc: i === 2 }]}>
+      {i === 2 ? <b><Icon name="scan" size={22} /></b> : <Icon name={names[i]} size={25} />}
+      <span>{label}</span>
+      {i === 3 && <em>3</em>}
+    </span>
+  ))}
+</div>

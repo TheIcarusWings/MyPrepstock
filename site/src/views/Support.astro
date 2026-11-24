@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { dicts, path, ISSUES, EMAIL, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dicts[lang];
+const s = t.supportPage;
+---
+<Base lang={lang} page="support" title={s.metaTitle} description={s.metaDescription}>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="kicker">MyPrepstock</p>
+      <h1 class="display">{s.title}</h1>
+      <p class="lead">{s.intro}</p>
+    </header>
+    <div class="prose" style="max-width:60em">
+      <section aria-labelledby="contact-h">
+        <h2 id="contact-h">{s.contactTitle}</h2>
+        <div class="contact-cards">
+          <div class="card">
+            <span class="cicon"><Icon name="bug" size={22} /></span>
+            <h3>{s.issuesTitle}</h3>
+            <p>{s.issuesBody}</p>
+            <a class="btn-p" href={ISSUES} rel="noopener">{s.issuesCta}<Icon name="arrow" size={18} /></a>
+          </div>
+          <div class="card">
+            <span class="cicon"><Icon name="mail" size={22} /></span>
+            <h3>{s.emailTitle}</h3>
+            <p>{s.emailBody}</p>
+            <a class="btn-s" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="sfaq-h">
+        <h2 id="sfaq-h">{s.faqTitle}</h2>
+        <div class="faq">
+          {s.faq.map((f) => (
+            <details>
+              <summary>{f.q}<span class="pm" aria-hidden="true"><Icon name="plus" size={18} /></span></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+      <a class="back" href={path(lang)}><Icon name="back" size={18} />{t.legal.back}</a>
+    </div>
+  </div>
+</Base>
