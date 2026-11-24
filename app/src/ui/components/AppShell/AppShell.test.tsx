@@ -4,8 +4,10 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import App from '../../../App';
 import { initI18n, setLanguage } from '../../../i18n';
+import type { Language } from '../../../domain/types';
 import { createFakePlatform } from '../../../services/platform/platform.fake';
 import { createFakeScanner } from '../../../services/scanner/scanner.fake';
+import { testBoot } from '../../../test/boot';
 import { setAppMode, type AppMode } from '../../theme/mode';
 
 beforeAll(async () => {
@@ -17,11 +19,12 @@ afterEach(async () => {
   await setLanguage('en');
 });
 
-async function renderApp(mode: AppMode, path = '/') {
+async function renderApp(mode: AppMode, path = '/', language?: Language) {
   setAppMode(mode);
   window.history.pushState({}, '', path);
   const platform = createFakePlatform();
-  render(<App services={{ platform, scanner: createFakeScanner() }} />);
+  const { boot } = testBoot({ onboarded: true, language });
+  render(<App services={{ platform, scanner: createFakeScanner() }} boot={boot} />);
   await screen.findByTestId('page-dashboard');
   return platform;
 }
@@ -56,7 +59,12 @@ describe('iOS mode: tab bar with a centre Scan tab', () => {
   it('sends /scan to the Scan tab (Scan is a tab on iOS)', async () => {
     setAppMode('ios');
     window.history.pushState({}, '', '/scan');
-    render(<App services={{ platform: createFakePlatform(), scanner: createFakeScanner() }} />);
+    render(
+      <App
+        services={{ platform: createFakePlatform(), scanner: createFakeScanner() }}
+        boot={testBoot({ onboarded: true }).boot}
+      />,
+    );
     await screen.findByTestId('page-scan');
     await waitFor(() => expect(window.location.pathname).toBe('/tabs/scan'));
   });
@@ -83,8 +91,8 @@ describe('md mode: navigation bar plus a Scan FAB', () => {
   });
 
   it('translates the labels to pt-PT', async () => {
-    await setLanguage('pt-PT');
-    await renderApp('md');
+    // The gate applies settings.language (start-up step 4).
+    await renderApp('md', '/', 'pt-PT');
     expect(screen.getByTestId('nav-bar').textContent).toContain('Validades');
     expect(screen.getByTestId('scan-fab')).toHaveTextContent('Ler código');
   });
@@ -94,5 +102,27 @@ describe('start-up gate', () => {
   it('hides the splash once ready', async () => {
     const platform = await renderApp('md');
     await waitFor(() => expect(platform.calls.splashHidden).toBe(1));
+  });
+
+  it('routes / to Welcome while onboarding is not completed', async () => {
+    setAppMode('ios');
+    window.history.pushState({}, '', '/');
+    const platform = createFakePlatform();
+    render(<App services={{ platform, scanner: createFakeScanner() }} boot={testBoot().boot} />);
+    await screen.findByTestId('page-welcome');
+    await waitFor(() => expect(window.location.pathname).toBe('/welcome'));
+    expect(platform.calls.splashHidden).toBe(1);
+  });
+
+  it('with the sample household (dev seed) goes to the tabs', async () => {
+    setAppMode('ios');
+    window.history.pushState({}, '', '/');
+    render(
+      <App
+        services={{ platform: createFakePlatform(), scanner: createFakeScanner() }}
+        boot={testBoot({ seed: 'sample' }).boot}
+      />,
+    );
+    await screen.findByTestId('page-dashboard');
   });
 });

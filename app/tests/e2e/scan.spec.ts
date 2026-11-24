@@ -55,7 +55,8 @@ test('the production build loads Scan and the engine from localhost only', async
 });
 
 test('the engine is not part of the initial page load', async ({ page }) => {
-  await page.goto('/');
+  // `/` goes to Welcome on an empty database (start-up gate); the tabs are reached directly.
+  await page.goto('/tabs/dashboard');
   await expect(page.getByTestId('page-dashboard')).toBeVisible();
   await page.waitForLoadState('networkidle');
   // The service worker precaches it in the background; the page itself never loads it.
@@ -73,7 +74,8 @@ test('with the PWA offline after one visit, the scanner still initialises', asyn
   context,
 }) => {
   const net = recordNetwork(context);
-  await page.goto('/');
+  // `/` goes to Welcome on an empty database (start-up gate); the tabs are reached directly.
+  await page.goto('/tabs/dashboard');
   await expect(page.getByTestId('page-dashboard')).toBeVisible();
   await page.evaluate(async () => {
     await navigator.serviceWorker.ready;

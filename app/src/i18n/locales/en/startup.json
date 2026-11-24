@@ -1,0 +1,25 @@
+{
+  "upgradeFailed": {
+    "title": "Could not update your data",
+    "body": "MyPrepstock could not finish updating the data saved on this phone. Nothing was deleted.",
+    "retry": "Retry",
+    "export": "Export what can be read",
+    "exportFailed": "Could not share the file"
+  },
+  "newerVersion": {
+    "title": "This data was saved by a newer version",
+    "body": "Update MyPrepstock to open it."
+  },
+  "unavailable": {
+    "title": "Your browser is not letting MyPrepstock store data",
+    "body": "This happens in some private browsing windows. Open MyPrepstock in a normal window, or allow this site to store data."
+  },
+  "restore": {
+    "title": "We found a safety copy",
+    "summary": "From {date} · {products, plural, one {# product} other {# products}}, {batches, plural, one {# batch} other {# batches}}",
+    "body": "Your items were not found on this phone, but an automatic safety copy was.",
+    "restore": "Restore",
+    "startFresh": "Start fresh",
+    "failed": "Could not restore the safety copy. Try again, or start fresh."
+  }
+}

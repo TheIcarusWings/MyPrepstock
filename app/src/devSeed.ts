@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Development and test builds only: `?seed=sample` replaces the database with the canvas sample
+// household (docs/architecture.md Appendix A) so screen tasks and Playwright render real data.
+// boot.ts imports this module dynamically behind the build-time test-flag constants:
+// a production build contains neither this file nor the fixture (tests/e2e/startup.spec.ts and
+// src/devSeed.build.test.ts check it).
+import { replaceAll, type ExportData } from './data/dump';
+import {
+  sampleBatches,
+  sampleCategories,
+  sampleHousehold,
+  sampleLocations,
+  samplePets,
+  sampleProducts,
+  sampleSettings,
+} from '../tests/fixtures/sample-household';
+
+/** The fixture as export data, onboarding completed (12 Sep 2026). */
+export function sampleData(): ExportData {
+  return structuredClone({
+    household: [sampleHousehold],
+    pets: samplePets,
+    settings: [{ ...sampleSettings, onboardingCompletedAt: '2026-09-12T10:00:00.000Z' }],
+    categories: sampleCategories,
+    locations: sampleLocations,
+    products: sampleProducts,
+    batches: sampleBatches,
+    stockEvents: [],
+    kitReviews: [],
+  });
+}
+
+/** Replaces every synced store with the sample household (the device id and meta are kept). */
+export async function loadSampleHousehold(): Promise<void> {
+  await replaceAll(sampleData());
+}

@@ -8,7 +8,8 @@ import type { Platform, PlatformService } from './platform/types';
 import { createFakeScanner, type FakeScannerOptions } from './scanner/scanner.fake';
 import { createWebScanner } from './scanner/scanner.web';
 import type { ScannerService } from './scanner/types';
-import type { Services } from './types';
+import type { StartServicesOptions, StartServicesResult } from './runtime';
+import type { BaseServices } from './types';
 
 export interface CreateServicesOptions {
   /** Names from the `?fake=` dev flag. */
@@ -25,10 +26,11 @@ async function createPlatformService(
   return createNativePlatform(platform);
 }
 
+/** Start-up phase 1 (main.tsx): the services that need no database. */
 export async function createServices(
   platform: Platform,
   options: CreateServicesOptions = {},
-): Promise<Services> {
+): Promise<BaseServices> {
   const fake = options.fake ?? new Set<string>();
   const platformService = await createPlatformService(platform, fake);
   return {
@@ -57,4 +59,18 @@ function createScannerService(
   return createWebScanner({ haptic: (kind) => platform.haptic(kind) });
 }
 
-export type { Services } from './types';
+/**
+ * Start-up phase 2 (the start-up gate, docs/architecture.md 11.4 step 2): opens the database and
+ * builds the data-dependent services (repositories, backup, Open Food Facts client and queue). The
+ * data layer is a lazy chunk: static imports pushed the initial JS over its 350 KB budget (§18.1).
+ */
+export async function startServices(
+  base: BaseServices,
+  options: StartServicesOptions = {},
+): Promise<StartServicesResult> {
+  const runtime = await import('./runtime');
+  return runtime.startServices(base, options);
+}
+
+export type { StartServicesOptions, StartServicesResult } from './runtime';
+export type { BaseServices, Services } from './types';

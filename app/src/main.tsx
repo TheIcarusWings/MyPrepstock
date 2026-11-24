@@ -14,6 +14,7 @@ import { isPlatform, setupIonicReact } from '@ionic/react';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import { bootApp } from './boot';
 import { flagsEnabled, parseDevFlags } from './devFlags';
 import { initI18n } from './i18n';
 import { createServices } from './services';
@@ -30,7 +31,8 @@ async function bootstrap(): Promise<void> {
   setupIonicReact({ mode });
   setAppMode(mode);
 
-  // 4. i18n (stored or device language until the settings row can be read, T4).
+  // 4. i18n: the stored or device language for the first paint; the start-up gate switches to
+  //    settings.language once the database is open (boot.ts).
   await initI18n();
 
   const platform = detectPlatform();
@@ -42,7 +44,10 @@ async function bootstrap(): Promise<void> {
   if (!root) throw new Error('#root is missing from index.html');
   createRoot(root).render(
     <StrictMode>
-      <App services={services} />
+      <App
+        services={services}
+        boot={(base) => bootApp(base, { fake: flags.fake, seed: flags.seed })}
+      />
     </StrictMode>,
   );
 

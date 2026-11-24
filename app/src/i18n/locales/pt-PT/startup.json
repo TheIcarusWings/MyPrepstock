@@ -1,0 +1,25 @@
+{
+  "upgradeFailed": {
+    "title": "Não foi possível atualizar os seus dados",
+    "body": "O MyPrepstock não conseguiu terminar a atualização dos dados guardados neste telemóvel. Nada foi apagado.",
+    "retry": "Tentar de novo",
+    "export": "Exportar o que for possível ler",
+    "exportFailed": "Não foi possível partilhar o ficheiro"
+  },
+  "newerVersion": {
+    "title": "Estes dados foram guardados por uma versão mais recente",
+    "body": "Atualize o MyPrepstock para os abrir."
+  },
+  "unavailable": {
+    "title": "O seu navegador não deixa o MyPrepstock guardar dados",
+    "body": "Isto acontece em algumas janelas de navegação privada. Abra o MyPrepstock numa janela normal ou permita que este site guarde dados."
+  },
+  "restore": {
+    "title": "Encontrámos uma cópia de segurança",
+    "summary": "De {date} · {products, plural, one {# produto} other {# produtos}}, {batches, plural, one {# lote} other {# lotes}}",
+    "body": "Os seus artigos não estão neste telemóvel, mas foi encontrada uma cópia de segurança automática.",
+    "restore": "Restaurar",
+    "startFresh": "Começar do zero",
+    "failed": "Não foi possível restaurar a cópia de segurança. Tente de novo ou comece do zero."
+  }
+}

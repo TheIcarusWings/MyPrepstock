@@ -1,62 +1,122 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// App root: IonApp, router, providers and the start-up gate (docs/architecture.md 11.4).
+// App root: IonApp, router, providers and the start-up gate (docs/architecture.md 11.4, 16.4).
+// The steps themselves are in boot.ts. The tab shell and every screen are a lazy chunk, loaded in
+// parallel with the database: they import ui/hooks, which import the data layer and Dexie, and the
+// initial JS must stay within its budget (§18.1).
 import { IonApp } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
-import { useEffect, useState, type ReactNode } from 'react';
-import type { Services } from './services/types';
-import { AppShell } from './ui/components/AppShell';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { bootApp, finishBoot, type BootState } from './boot';
+import type { BaseServices } from './services/types';
 import { ServicesProvider } from './ui/hooks/useServices';
+import { RestoreScreen, StartupErrorScreen } from './ui/pages/startup/StartupScreens';
 
-/**
- * One step of the start-up sequence of section 11.4. Steps run in order before the first screen.
- *   1. apply appearance from the localStorage mirror   done in main.tsx, before first paint
- *   2. open db, seed if new                            T4
- *   3. restore check (section 10.4.6)                  T18
- *   4. i18n init with settings.language                done in main.tsx (stored/device language until T4)
- *   5. hide splash                                     below, once the steps have finished
- *   6. route: onboarding if not completed, else tabs   T7 (until then ROUTES.home)
- *   7. after first paint: backup.start(), notifications.reconcile('start'), lookupQueue.drain(),
- *      scanner.preload() when idle                     the owning tasks
- */
-export interface StartupStep {
-  id: string;
-  run(services: Services): Promise<void>;
-}
+const loadShell = () => import('./ui/components/AppShell');
+const AppShell = lazy(() => loadShell().then((m) => ({ default: m.AppShell })));
 
-/** Empty in T2: the database and restore steps arrive with T4 and T18. */
-export const STARTUP_STEPS: readonly StartupStep[] = [];
+export type Boot = (base: BaseServices) => Promise<BootState>;
 
-function StartupGate({ services, children }: { services: Services; children: ReactNode }) {
-  const [ready, setReady] = useState(false);
+type GateState = { kind: 'loading' } | BootState;
+
+function StartupGate({ services, boot }: { services: BaseServices; boot: Boot }) {
+  const [attempt, setAttempt] = useState(0);
+  const [state, setState] = useState<GateState>({ kind: 'loading' });
+  // One boot per attempt, also when StrictMode runs the effect twice.
+  const booting = useRef<{ attempt: number; promise: Promise<BootState> } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    void (async () => {
-      for (const step of STARTUP_STEPS) await step.run(services);
-      if (!cancelled) setReady(true);
-    })();
+    if (booting.current?.attempt !== attempt) {
+      void loadShell().catch(() => undefined);
+      booting.current = { attempt, promise: boot(services) };
+    }
+    booting.current.promise.then(
+      (next) => {
+        if (!cancelled) setState(next);
+      },
+      () => {
+        if (!cancelled) setState({ kind: 'error', error: 'unavailable' });
+      },
+    );
     return () => {
       cancelled = true;
     };
-  }, [services]);
+  }, [services, boot, attempt]);
 
+  // Step 5: the splash stays until a screen (app, restore or error) is decided.
+  const decided = state.kind !== 'loading';
   useEffect(() => {
-    if (ready) services.platform.hideSplash();
-  }, [ready, services]);
+    if (decided) services.platform.hideSplash();
+  }, [decided, services]);
 
-  return ready ? <>{children}</> : null;
+  // Step 7, after the first paint of the app.
+  const ready = state.kind === 'ready' ? state : null;
+  useEffect(() => (ready ? ready.begin() : undefined), [ready]);
+
+  switch (state.kind) {
+    case 'loading':
+      return null;
+    case 'error':
+      return (
+        <StartupErrorScreen
+          kind={state.error}
+          onRetry={() => {
+            setState({ kind: 'loading' });
+            setAttempt((n) => n + 1);
+          }}
+          onExport={
+            state.error === 'upgradeFailed'
+              ? async () => (await state.exportReadable()) !== 'failed'
+              : undefined
+          }
+        />
+      );
+    case 'restore': {
+      const { started, snapshot } = state;
+      return (
+        <RestoreScreen
+          exportedAt={snapshot.exportedAt}
+          products={snapshot.counts.products}
+          batches={snapshot.counts.batches}
+          onRestore={async () => {
+            try {
+              await started.services.backup.restore(snapshot.file);
+              setState(await finishBoot(started));
+              return true;
+            } catch {
+              return false;
+            }
+          }}
+          onStartFresh={() => {
+            void finishBoot(started).then(setState);
+          }}
+        />
+      );
+    }
+    case 'ready':
+      return (
+        <ServicesProvider services={state.services}>
+          <IonReactRouter>
+            <Suspense fallback={null}>
+              <AppShell home={state.home} />
+            </Suspense>
+          </IonReactRouter>
+        </ServicesProvider>
+      );
+  }
 }
 
-export default function App({ services }: { services: Services }) {
+export default function App({
+  services,
+  boot = bootApp,
+}: {
+  services: BaseServices;
+  /** main.tsx passes the dev flags; tests replace the data phase. */
+  boot?: Boot;
+}) {
   return (
-    <ServicesProvider services={services}>
-      <IonApp>
-        <StartupGate services={services}>
-          <IonReactRouter>
-            <AppShell />
-          </IonReactRouter>
-        </StartupGate>
-      </IonApp>
-    </ServicesProvider>
+    <IonApp>
+      <StartupGate services={services} boot={boot} />
+    </IonApp>
   );
 }

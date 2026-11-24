@@ -8,17 +8,20 @@ export interface DevFlags {
   mode: AppMode | undefined;
   /** `?fake=platform,scanner,off` selects fake service implementations. */
   fake: ReadonlySet<string>;
+  /** `?seed=sample` loads the canvas sample household (Appendix A) at start-up (src/devSeed.ts). */
+  seed: 'sample' | undefined;
 }
 
 export function parseDevFlags(search: string, enabled: boolean): DevFlags {
-  if (!enabled) return { mode: undefined, fake: new Set() };
+  if (!enabled) return { mode: undefined, fake: new Set(), seed: undefined };
   const params = new URLSearchParams(search);
   const mode = params.get('mode');
   const fake = (params.get('fake') ?? '')
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean);
-  return { mode: isAppMode(mode) ? mode : undefined, fake: new Set(fake) };
+  const seed = params.get('seed') === 'sample' ? 'sample' : undefined;
+  return { mode: isAppMode(mode) ? mode : undefined, fake: new Set(fake), seed };
 }
 
 export function flagsEnabled(): boolean {

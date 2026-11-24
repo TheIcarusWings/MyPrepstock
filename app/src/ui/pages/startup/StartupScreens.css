@@ -1,0 +1,49 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Start-up gate screens (E12, E13, E15, Restore): the empty-state layout, centred, one column. */
+.mp-startup {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + 48px) var(--mp-gutter)
+    calc(env(safe-area-inset-bottom) + 32px);
+  box-sizing: border-box;
+  text-align: center;
+  color: var(--mp-ink);
+}
+
+.mp-startup__title {
+  margin: 0 0 12px;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.mp-startup__summary {
+  margin: 0 0 8px;
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.mp-startup__body {
+  margin: 0 0 24px;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--mp-ink2);
+}
+
+.mp-startup__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mp-startup__note {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-danger);
+}

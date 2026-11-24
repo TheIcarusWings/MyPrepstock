@@ -7,7 +7,7 @@ import { getAppMode } from '../theme/mode';
 import './PlaceholderPage.css';
 
 export type PlaceholderTitleKey =
-  'nav.dashboard' | 'nav.inventory' | 'nav.scan' | 'nav.expiring' | 'nav.settings';
+  'appName' | 'nav.dashboard' | 'nav.inventory' | 'nav.scan' | 'nav.expiring' | 'nav.settings';
 
 export function PlaceholderPage({
   titleKey,

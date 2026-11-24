@@ -11,6 +11,7 @@ import { ROUTES } from '../../../routes';
 import { DashboardPage } from '../../pages/dashboard/DashboardPage';
 import { ExpiringPage } from '../../pages/expiring/ExpiringPage';
 import { InventoryPage } from '../../pages/inventory/InventoryPage';
+import { WelcomePage } from '../../pages/onboarding/WelcomePage';
 import { ScanPage } from '../../pages/scan/ScanPage';
 import { SettingsPage } from '../../pages/settings/SettingsPage';
 import { getAppMode } from '../../theme/mode';
@@ -87,17 +88,22 @@ function TabsLayout({ mode }: { mode: 'ios' | 'md' }) {
   );
 }
 
-export function AppShell() {
+/**
+ * `home` is where `/` goes, decided by the start-up gate (docs/architecture.md 11.4 step 6):
+ * Welcome while onboarding is not completed, else the Dashboard.
+ */
+export function AppShell({ home = ROUTES.home }: { home?: string }) {
   const mode = getAppMode();
   return (
     <IonRouterOutlet>
       <Route path={ROUTES.tabs} render={() => <TabsLayout mode={mode} />} />
+      <Route exact path={ROUTES.welcome} component={WelcomePage} />
       <Route
         exact
         path={ROUTES.scanFull}
         render={() => (mode === 'md' ? <ScanPage /> : <Redirect to={ROUTES.scanTab} />)}
       />
-      <Route exact path="/" render={() => <Redirect to={ROUTES.home} />} />
+      <Route exact path="/" render={() => <Redirect to={home} />} />
     </IonRouterOutlet>
   );
 }
