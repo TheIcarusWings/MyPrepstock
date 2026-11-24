@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { dicts } from '../i18n';
+const en = dicts.en.notFound;
+const pt = dicts.pt.notFound;
+---
+<Base lang="en" title="Page not found · MyPrepstock" description={en.body} noindex>
+  <div class="wrap">
+    <header class="page-head" style="min-height:56vh;align-content:center">
+      <p class="kicker">404</p>
+      <h1 class="display">{en.title}</h1>
+      <p class="lead">{en.body}</p>
+      <p><a class="btn-p" href="/">{en.cta}</a></p>
+      <p class="lead" lang="pt-PT" style="margin-top:24px">{pt.title}. {pt.body} <a href="/pt">{pt.cta}</a></p>
+    </header>
+  </div>
+</Base>

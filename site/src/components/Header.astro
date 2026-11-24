@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { githubPath } from './icons';
+import { dicts, path, GITHUB, type Lang } from '../i18n';
+interface Props { lang: Lang; page: string; home: boolean }
+const { lang, page, home } = Astro.props;
+const t = dicts[lang];
+const other: Lang = lang === 'en' ? 'pt' : 'en';
+const base = home ? '' : path(lang);
+const links = [
+  ['#how', t.nav.how],
+  ['#readiness', t.nav.readiness],
+  ['#privacy', t.nav.privacy],
+  ['#open', t.nav.open],
+  ['#faq', t.nav.faq],
+];
+---
+<header class="site-header" data-header>
+  <div class="wrap">
+    <a class="brand" href={path(lang)} aria-label={t.a11y.home}><Logo /><span>MyPrepstock</span></a>
+    <nav class="site-nav" aria-label={t.a11y.mainNav}>
+      <ul>{links.map(([href, label]) => <li><a href={base + href}>{label}</a></li>)}</ul>
+    </nav>
+    <div class="tools">
+      <a class="tool lang" href={path(other, page)} hreflang={dicts[other].htmlLang}>
+        <span class="cur" aria-hidden="true">{t.thisShort}</span><span class="sep" aria-hidden="true">/</span><span>{t.otherShort}</span><span class="vh" lang={dicts[other].htmlLang}>: {t.otherLabel}</span>
+      </a>
+      <button class="tool" type="button" data-theme-toggle data-to-light={t.a11y.themeToLight} data-to-dark={t.a11y.themeToDark} aria-label={t.a11y.themeToDark}>
+        <Icon name="moon" size={20} class="sun" /><Icon name="sun" size={20} class="moon" />
+      </button>
+      <a class="btn-p hdr-cta" href={GITHUB} rel="noopener">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d={githubPath} /></svg>{t.nav.follow}
+      </a>
+    </div>
+  </div>
+</header>
