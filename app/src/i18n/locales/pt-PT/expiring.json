@@ -1,0 +1,56 @@
+{
+  "title": "Validades",
+  "header": "{count, plural, one {# lote para tratar} other {# lotes para tratar}} nos próximos {days} dias",
+  "reminders": {
+    "a11y": "Definições de lembretes"
+  },
+  "order": {
+    "a11y": "Ordem da lista",
+    "urgency": "Por urgência",
+    "oldest": "Usar o mais antigo"
+  },
+  "section": {
+    "expired": "Expirados",
+    "within": "Em {days, plural, one {# dia} other {# dias}}",
+    "later": "A seguir",
+    "oldest": "Todos os lotes, do mais antigo"
+  },
+  "hint": "Deslize uma linha para a esquerda, ou prima sem soltar: Usado, Substituído e, em Mais, Doar ou Lembrar daqui a 7 dias.",
+  "foot": "A água engarrafada selada segue a data do rótulo. Os recipientes enchidos por si seguem o seu intervalo de renovação.",
+  "row": {
+    "selfFilled": "{name} (enchido por si)",
+    "ofTotal": "{quantity} de {total}",
+    "filled": "Enchido em {date} · renovar a cada {months, plural, one {# mês} other {# meses}}"
+  },
+  "badge": {
+    "daysAgo": "{count, plural, one {há # dia} other {há # dias}}",
+    "days": "{count, plural, =0 {Hoje} one {# dia} other {# dias}}",
+    "refill": "Reencher {count, plural, =0 {hoje} one {# dia} other {# dias}}"
+  },
+  "actions": {
+    "used": "Usado",
+    "replaced": "Substituído",
+    "refilled": "Reenchido",
+    "more": "Mais",
+    "donate": "Doar",
+    "snooze": "Lembrar daqui a 7 dias",
+    "cancel": "Cancelar",
+    "group": "Ações rápidas para {name}",
+    "moreA11y": "Mais: Doar, Lembrar daqui a 7 dias",
+    "moreA11ySnooze": "Mais: Lembrar daqui a 7 dias",
+    "menu": "Ações para {name}"
+  },
+  "toast": {
+    "used": "Usou {quantity} × {name}",
+    "replaced": "Substituiu {quantity} × {name}",
+    "donated": "Doou {quantity} × {name}",
+    "refilled": "Voltou a encher {name}",
+    "snoozed": "Lembrete de {name} daqui a 7 dias",
+    "failed": "Não foi possível guardar. Liberte espaço e tente de novo.",
+    "undoFailed": "Não foi possível anular. O artigo mudou."
+  },
+  "empty": {
+    "title": "Nada para tratar",
+    "next": "Próxima data: {date}"
+  }
+}

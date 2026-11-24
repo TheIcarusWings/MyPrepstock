@@ -20,7 +20,11 @@ const ICONS: Record<ExpiryBucket, string> = {
   none: 'M6 12h12',
 };
 
-export function ExpiryBadge({ info }: { info: ExpiryBadgeInfo }) {
+/**
+ * `label` replaces the visible text only (the Expiring list says "24 days ago" and "Refill 18 days");
+ * the icon, the ladder step and the accessible description stay those of the bucket.
+ */
+export function ExpiryBadge({ info, label: labelOverride }: { info: ExpiryBadgeInfo; label?: string }) {
   const { t } = useTranslation('inventory');
   const { bucket, kind, daysLeft, dueDate } = info;
   const count = daysLeft ?? 0;
@@ -57,7 +61,7 @@ export function ExpiryBadge({ info }: { info: ExpiryBadgeInfo }) {
       <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" focusable="false">
         <path d={ICONS[bucket]} />
       </svg>
-      {label}
+      {labelOverride ?? label}
     </span>
   );
 }
