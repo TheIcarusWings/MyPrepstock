@@ -22,9 +22,9 @@ for (const theme of ['light', 'dark']) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: theme, deviceScaleFactor: 2 });
   await page.goto(base + '/?poster', { waitUntil: 'networkidle' });
   await page.addStyleTag({ content: `html,body{background:transparent!important}
-    .hero-visual{width:560px!important;height:437.5px!important;max-width:none!important}
+    .hero-visual{width:560px!important;height:509px!important;max-width:none!important}
     .shelf-zone{inset:0!important;width:100%!important;height:100%!important}
-    .hero-glow,.hero-phone,.shelf-zone img,.hint-tag,.site-header,.hero-copy,.demo{visibility:hidden!important}` });
+    .hero-grid::before{display:none!important}.hero-visual::before,.hero-visual::after{display:none!important}.hero-glow,.hero-phone,.shelf-zone img,.hint-tag,.site-header,.hero-copy,.demo{visibility:hidden!important}` });
   await page.waitForFunction(() => window.__sceneReady, null, { timeout: 30000 });
   await page.waitForTimeout(1200);
   const png = await page.locator('[data-hero]').screenshot({ omitBackground: true });
@@ -46,15 +46,15 @@ for (const lang of ['en', 'pt']) {
     phone.querySelector('.s').classList.add('force-light');
     const logo = document.querySelector('.brand').cloneNode(true);
     const copy = lang === 'en'
-      ? ['Know how long your household is covered.', 'Emergency supplies, tracked. Offline, private, open source.']
-      : ['Saiba para quantos dias a sua casa está preparada.', 'Reservas de emergência em ordem. Sem ligação, privado, código aberto.'];
+      ? ['Know how long your stores will last.', 'Inventory, rotation and days of cover. Offline, no account, open source.']
+      : ['Saiba quanto tempo duram as suas reservas.', 'Inventário, rotação e dias de cobertura. Sem ligação, sem conta, código aberto.'];
     document.documentElement.dataset.theme = 'light';
     document.body.innerHTML = `<div id="og" style="width:1200px;height:630px;position:relative;overflow:hidden;background:#EEF1EF">
       <div style="position:absolute;right:-180px;top:-260px;width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,#CFE3DB,transparent 70%)"></div>
       <div style="position:absolute;left:72px;top:64px" id="og-logo"></div>
-      <h1 class="display" style="position:absolute;left:72px;top:${lang === 'en' ? 170 : 150}px;width:600px;font-size:${lang === 'en' ? 74 : 64}px;line-height:1.04">${copy[0]}</h1>
+      <h1 class="display" style="position:absolute;left:72px;top:${lang === 'en' ? 180 : 170}px;width:520px;font-size:${lang === 'en' ? 72 : 66}px;line-height:1.04">${copy[0]}</h1>
       <p style="position:absolute;left:72px;bottom:66px;width:560px;font-size:26px;line-height:1.35;color:#46534E;font-weight:500">${copy[1]}</p>
-      <img src="/img/shelf-light.webp" style="position:absolute;left:600px;top:40px;width:430px">
+      <img src="/img/shelf-light.webp" style="position:absolute;left:560px;top:60px;width:470px">
       <div id="og-phone" style="position:absolute;right:56px;top:150px"></div></div>`;
     document.body.style.margin = '0';
     document.getElementById('og-logo').append(logo);

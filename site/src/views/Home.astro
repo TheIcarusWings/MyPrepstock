@@ -14,7 +14,7 @@ import { dicts, path, GITHUB, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = dicts[lang];
-const itemIds = ['water', 'jerrican', 'cans', 'pasta', 'aid', 'light', 'dog'] as const;
+const itemIds = ['jerrican', 'water', 'cans', 'buckets', 'stove', 'bag', 'aid', 'radio', 'dog'] as const;
 const cfg = {
   lang,
   app: {
@@ -26,14 +26,15 @@ const cfg = {
   announceReset: t.hero.announceReset,
   ready: {
     days: t.ready.days, day: t.ready.day, waterFirst: t.ready.waterFirst, foodFirst: t.ready.foodFirst,
-    both: t.ready.both, met: t.ready.met, perDay: t.ready.perDay,
+    both: t.ready.both, met: t.ready.met, perDay: t.ready.perDay, target: t.ready.target,
+    shortBy: t.ready.shortBy, surplus: t.ready.surplus, tankLabel: t.ready.tankLabel,
   },
   privacy: { on: t.privacy.ledgerOn, off: t.privacy.ledgerOff, lookupOn: t.privacy.lookupOn, lookupOff: t.privacy.lookupOff },
 };
 const stepScreens = [ScanScreen, ExpiryScreen, QtyScreen];
 const privIcons = ['plane', 'user', 'eyeoff'];
-const rotIcons = ['water', 'list', 'bell'];
-const extraIcons = ['pin', 'swap', 'print', 'paw'];
+const rotIcons = ['swap', 'water', 'list', 'bell'];
+const extraIcons = ['print', 'box', 'pin', 'torch', 'paw', 'scan'];
 const platIcons = ['phone', 'phone', 'globe'];
 const gapIcons = ['water', 'food', 'radio'];
 ---
@@ -55,13 +56,16 @@ const gapIcons = ['water', 'food', 'radio'];
           <a class="btn-s" href="#how">{t.hero.cta2}<Icon name="down" size={18} /></a>
         </div>
         <p class="soon"><Icon name="clock" size={18} />{t.hero.soon}</p>
+        <ul class="strip" aria-label={t.hero.free}>
+          {t.hero.strip.map((x) => <li><Icon name="check" size={14} sw={2.6} />{x}</li>)}
+        </ul>
       </div>
 
       <div>
         <div class="hero-visual" data-hero>
           <div class="shelf-zone" data-shelf-zone>
-            <img class="p-light" src="/img/shelf-light.webp" width="1120" height="875" alt={t.hero.shelfAlt} fetchpriority="high" decoding="async" />
-            <img class="p-dark" src="/img/shelf-dark.webp" width="1120" height="875" alt={t.hero.shelfAlt} decoding="async" />
+            <img class="p-light" src="/img/shelf-light.webp" width="1120" height="1018" alt={t.hero.shelfAlt} fetchpriority="high" decoding="async" />
+            <img class="p-dark" src="/img/shelf-dark.webp" width="1120" height="1018" alt={t.hero.shelfAlt} decoding="async" />
           </div>
           <span class="hint-tag" aria-hidden="true"><Icon name="scan" size={16} />{t.hero.demoTitle}</span>
           <div class="hero-phone" data-hero-phone>
@@ -72,6 +76,12 @@ const gapIcons = ['water', 'food', 'radio'];
           <div class="demo-head">
             <h2 id="demo-title">{t.hero.demoTitle}</h2>
             <p class="muted small">{t.hero.demoHint}</p>
+          </div>
+          <div class="tagcard" data-tag>
+            <p class="tag-name" data-t="name">{t.hero.tagEmpty}</p>
+            <dl>
+              {t.hero.tagLabels.map((l, i) => <div><dt>{l}</dt><dd data-t={['qty', 'place', 'date', 'counts'][i]}>—</dd></div>)}
+            </dl>
           </div>
           <div class="demo-chips" role="group" aria-labelledby="demo-title">
             {itemIds.map((id) => (
@@ -151,21 +161,42 @@ const gapIcons = ['water', 'food', 'radio'];
         <p class="lead">{t.ready.lead}</p>
       </div>
       <div class="ready-grid">
-        <div class="counter" data-counter>
-          <p class="counter-label">{t.ready.coveredFor}</p>
-          <p class="counter-num"><output data-c="num" aria-live="off">5</output><span data-c="unit">{t.ready.days}</span></p>
-          <div class="daybar" data-c="bar" aria-hidden="true">{[0,1,2,3,4,5,6].map((i) => <i style={i < 5 ? '--f:1' : ''}></i>)}</div>
-          <p class="counter-note" data-c="note">{t.ready.waterFirst}</p>
-          <p class="counter-target">{t.ready.target}</p>
+        <div class="ready-main">
+          <div class="counter" data-counter>
+            <p class="counter-label">{t.ready.coveredFor}</p>
+            <p class="counter-num"><output data-c="num" aria-live="off">24</output><span data-c="unit">{t.ready.days}</span></p>
+            <div class="progress" aria-hidden="true"><i data-c="bar"></i></div>
+            <p class="counter-target" data-c="target">{t.ready.target.replace('{n}', '30')}</p>
+            <p class="counter-note" data-c="note" aria-live="polite">{t.ready.waterFirst}</p>
+          </div>
+          <div class="tank" data-c="tank" role="img" aria-label={t.ready.tankLabel.replace('{pct}', '80')}>
+            <svg viewBox="0 0 200 250" aria-hidden="true">
+              <defs><clipPath id="tank-clip"><rect x="22" y="40" width="156" height="186" rx="16" /></clipPath></defs>
+              <rect class="tank-cap" x="78" y="20" width="44" height="22" rx="5" />
+              <rect class="tank-body" x="22" y="40" width="156" height="186" rx="16" />
+              <g clip-path="url(#tank-clip)"><rect class="tank-water" data-c="water" x="22" y="40" width="156" height="186" /></g>
+              <g class="tank-ribs"><path d="M22 86h156M22 133h156M22 180h156" /></g>
+              <g class="tank-marks"><path d="M178 86h10M178 133h10M178 180h10M178 44h10" /></g>
+              <rect class="tank-tap" x="88" y="226" width="24" height="10" rx="3" />
+              <rect class="tank-outline" x="22" y="40" width="156" height="186" rx="16" />
+            </svg>
+            <p class="tank-read"><b data-c="tankv">240 L</b><span data-c="tankt">/ 300 L</span></p>
+          </div>
         </div>
         <div class="calc" data-calc>
           <div>
             <h3 id="calc-title">{t.ready.calcTitle}</h3>
             <p class="calc-hint">{t.ready.calcHint}</p>
           </div>
+          <fieldset class="targets">
+            <legend>{t.ready.targetLabel}</legend>
+            {t.ready.targets.map(([v, label]) => (
+              <label><input type="radio" name="target" value={v} checked={v === '30'} /><span>{label}</span></label>
+            ))}
+          </fieldset>
           <div class="steppers" role="group" aria-labelledby="calc-title">
             {([['adults', t.ready.adults, 2, 1], ['children', t.ready.children, 1, 0], ['dogs', t.ready.dogs, 1, 0]] as const).map(([key, label, val, min]) => (
-              <div class="stepper" data-stepper={key} data-min={min} data-max="6">
+              <div class="stepper" data-stepper={key} data-min={min} data-max="8">
                 <span class="lab" id={`st-${key}`}>{label}</span>
                 <span class="ctl">
                   <button type="button" data-dec aria-label={t.ready.fewer.replace('{label}', label)}><Icon name="minus" size={20} /></button>
@@ -174,6 +205,10 @@ const gapIcons = ['water', 'food', 'radio'];
                 </span>
               </div>
             ))}
+          </div>
+          <div class="sliders">
+            <label class="slider"><span><span>{t.ready.waterStored}</span><b data-m="wv"></b></span><input type="range" min="0" max="1500" step="10" value="240" data-range="water" /></label>
+            <label class="slider"><span><span>{t.ready.foodStored}</span><b data-m="fv"></b></span><input type="range" min="0" max="800000" step="5000" value="260000" data-range="food" /></label>
           </div>
           <div class="meters" aria-live="polite">
             <div class="meter">

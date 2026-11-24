@@ -13,9 +13,9 @@ const pt: typeof en = {
   thisShort: 'PT',
 
   meta: {
-    title: 'MyPrepstock: saiba para quantos dias a sua casa está preparada',
+    title: 'MyPrepstock: saiba quanto tempo duram as suas reservas',
     description:
-      'Uma aplicação gratuita e de código aberto para as reservas de emergência de casa. Registe comida, água e medicamentos, receba avisos de validade e veja para quantos dias está coberto. Sem ligação, privada, sem conta.',
+      'Um inventário gratuito e de código aberto para reservas de emergência: despensa de longa duração, água armazenada, combustível, medicamentos e mochilas. Lembretes de rotação e dias de cobertura. Totalmente sem ligação, sem conta, nada sai do dispositivo.',
     ogAlt: 'MyPrepstock. Coberto para 5 dias: a água acaba primeiro.',
   },
 
@@ -41,24 +41,26 @@ const pt: typeof en = {
   },
 
   hero: {
-    eyebrow: 'Reservas de emergência de casa',
-    title: 'Saiba para quantos dias a sua casa está preparada.',
+    eyebrow: 'Inventário para quem se prepara',
+    title: 'Saiba quanto tempo duram as suas reservas.',
     lead:
-      'O MyPrepstock regista a comida, a água, os medicamentos e as pilhas que guarda para emergências: o que tem, onde está e quando expira. Funciona sem ligação e sem conta.',
+      'O MyPrepstock é um inventário para quem leva a preparação a sério: despensa de longa duração, água armazenada, combustível, medicamentos, pilhas e mochilas de emergência. Regista o que tem, onde está e quando deve rodar, e calcula os seus dias de cobertura. Totalmente sem ligação. Sem conta. Nada sai do seu dispositivo.',
     cta: 'Seguir no GitHub',
     cta2: 'Ver como funciona',
     soon: 'Em breve na App Store e na Zapstore.',
-    free: 'Gratuito e de código aberto',
-    demoTitle: 'Experimente: leia a prateleira',
-    demoHint: 'Toque num artigo da prateleira, ou escolha um aqui, e veja os dias a somar.',
+    free: 'Gratuito · código aberto · sem ligação',
+    strip: ['Funciona sem ligação', 'Sem conta, sem nuvem', 'Dados só no dispositivo', 'GPL-3.0, auditável', 'Android sem Google'],
+    demoTitle: 'Experimente: registe a estante',
+    demoHint: 'Toque num equipamento da estante, ou escolha um aqui. Cada um mostra como a aplicação o regista.',
     reset: 'Recomeçar',
-    shelfAlt: 'Uma prateleira arrumada com água engarrafada, jerricans, latas, massa, um estojo de primeiros socorros, uma lanterna e um saco de ração para cão.',
-    sceneLabel: 'Prateleira interativa. Cada artigo também pode ser lido com os botões abaixo.',
-    scanned: 'Lido',
+    shelfAlt: 'Uma estante metálica bem arrumada: uma mochila de emergência, um estojo de primeiros socorros, um rádio e uma lanterna frontal; latas, baldes de comida selados e um fogão de campismo; jerricans de água, um pack de água engarrafada e um saco de ração para cão. Um inventário em papel está pendurado numa prancheta.',
+    sceneLabel: 'Estante interativa. Cada artigo também pode ser registado com os botões abaixo.',
+    scanned: 'Registado',
     announceAdded: 'Adicionado: {name}, {qty}. Coberto para {days} dias.',
-    announceReset: 'Prateleira reposta. Ainda nada contado.',
+    announceReset: 'Estante reposta. Ainda nada contado.',
+    tagEmpty: 'Toque num artigo para ver o registo',
+    tagLabels: ['Qtd.', 'Local', 'Data', 'Conta como'],
   },
-
   app: {
     dashboard: 'Painel',
     offline: 'Sem ligação',
@@ -77,7 +79,7 @@ const pt: typeof en = {
     dogFood: 'Ração para cão',
     dogDetail: '3 kg a 250 g por dia',
     essentials: 'Essenciais',
-    essentialsDetail: 'Primeiros socorros, lanterna',
+    essentialsDetail: 'Socorros, rádio, fogão, mochila',
     of: 'de',
     short: 'em falta',
     notYet: 'Por adicionar',
@@ -132,47 +134,49 @@ const pt: typeof en = {
   },
 
   items: {
-    water: { name: 'Água mineral 1,5 L', qty: '15 garrafas', short: 'Água engarrafada' },
-    jerrican: { name: 'Jerrican 10 L, enchido em casa', qty: '3 recipientes', short: 'Jerricans' },
-    cans: { name: 'Conservas', qty: '20 latas', short: 'Conservas' },
-    pasta: { name: 'Massa e arroz', qty: '5 kg', short: 'Massa e arroz' },
-    aid: { name: 'Estojo de primeiros socorros', qty: '1 estojo', short: 'Primeiros socorros' },
-    light: { name: 'Lanterna e pilhas', qty: '1 lanterna, 8 pilhas', short: 'Lanterna' },
-    dog: { name: 'Ração para cão 3 kg', qty: '1 saco', short: 'Ração para cão' },
+    water: { name: 'Água engarrafada 1,5 L', qty: '15 garrafas', short: 'Água engarrafada', place: 'Despensa', date: 'Consumir até mar 2027', counts: '+22,5 L de água' },
+    jerrican: { name: 'Jerrican 10 L, enchido em casa', qty: '3 recipientes', short: 'Jerricans', place: 'Garagem', date: 'Reencher até 12 dez 2026', counts: '+30 L de água' },
+    cans: { name: 'Conservas', qty: '20 latas', short: 'Conservas', place: 'Despensa', date: 'Mais antiga: jan 2027', counts: '+14 000 kcal' },
+    buckets: { name: 'Arroz e feijão, baldes selados', qty: '5 kg', short: 'Baldes de comida', place: 'Cave', date: 'Consumir até jun 2030', counts: '+18 480 kcal' },
+    aid: { name: 'Estojo de primeiros socorros', qty: '1 estojo', short: 'Primeiros socorros', place: 'Armário da entrada', date: 'Verificar até fev 2027', counts: 'Essencial' },
+    radio: { name: 'Rádio de manivela e lanterna frontal', qty: '1 rádio, 1 lanterna, 8 pilhas AA', short: 'Rádio e luz', place: 'Mochila', date: 'Pilhas: ago 2029', counts: 'Essencial' },
+    stove: { name: 'Fogão de campismo e gás', qty: '1 fogão, 4 cartuchos', short: 'Fogão e gás', place: 'Garagem', date: 'Sem validade', counts: 'Essencial' },
+    bag: { name: 'Mochila de emergência', qty: '1 mochila, 23 artigos', short: 'Mochila', place: 'Entrada', date: 'Rever de 6 em 6 meses', counts: 'Essencial' },
+    dog: { name: 'Ração para cão 3 kg', qty: '1 saco', short: 'Ração para cão', place: 'Garagem', date: 'Consumir até fev 2027', counts: '12 dias para o cão' },
   },
 
   problem: {
     kicker: 'O problema',
-    title: 'A maioria dos kits de emergência é um armário e um palpite.',
-    lead: 'Comprou a água e as latas. Depois a vida continuou e ninguém voltou a olhar para a prateleira.',
+    title: 'Reservas que não se conseguem contar são um palpite.',
+    lead: 'Comprar os mantimentos é a parte fácil. Mantê-los rodados, datados e contados, ano após ano, é onde a maioria das reservas se desfaz sem ninguém dar por isso.',
     points: [
       {
-        title: 'As coisas expiram sem aviso',
-        body: 'A lata lá do fundo passou da validade na primavera passada. Ninguém reparou, porque ninguém olha até ao dia em que precisa.',
+        title: 'A rotação falha',
+        body: 'O primeiro a entrar é o primeiro a sair, até ao dia em que uma caixa nova fica à frente de uma antiga. As latas do fundo passam da validade e só se descobre quando já não adianta.',
       },
       {
-        title: 'É difícil saber o que é «suficiente»',
-        body: 'Aquela água chega para quatro pessoas e um cão? Para três dias, ou para sete? A prateleira não diz.',
+        title: 'Os dias de cobertura são uma estimativa por alto',
+        body: 'Aquilo são 30 dias de água para quatro pessoas e um cão, ou onze? Prateleiras cheias de recipientes dão confiança. Só as contas dizem quanto tempo duram.',
       },
       {
-        title: 'As listas ficam desatualizadas',
-        body: 'Uma folha de cálculo está certa no dia em que é escrita. Deixa de estar da primeira vez que alguém tira um pacote de massa.',
+        title: 'As folhas de cálculo desatualizam-se, a nuvem fala',
+        body: 'Uma folha de cálculo está certa no dia em que é escrita. Uma aplicação na nuvem é pior: põe a lista do que guarda, e onde, no servidor de outra pessoa.',
       },
     ],
-    ledgerTitle: 'No fundo do armário',
+    ledgerTitle: 'No fundo da prateleira',
     ledger: [
       ['Pêssego em calda', 'Expirou há 7 meses'],
-      ['Paracetamol', 'Expirou há 24 dias'],
-      ['Água, 6 garrafas', 'Dias de cobertura: não se sabe'],
+      ['Jerrican, 20 L', 'Enchido… quando?'],
+      ['Cartuchos de gás', 'Quantidade desconhecida'],
       ['Pilhas AA', 'Compradas em… 2021?'],
     ],
-    resolve: 'O MyPrepstock transforma o armário numa resposta curta e honesta.',
+    resolve: 'O MyPrepstock transforma as prateleiras em números com que pode trabalhar.',
   },
 
   how: {
     kicker: 'Como funciona',
-    title: 'Uma pergunta de cada vez.',
-    lead: 'Adicionar um artigo demora alguns toques, enquanto arruma as compras. Sem formulários para preencher.',
+    title: 'Registar uma caixa demora segundos.',
+    lead: 'Uma pergunta de cada vez, enquanto arruma o stock. Sem formulários para preencher e sem precisar de rede.',
     steps: [
       {
         n: '1',
@@ -197,41 +201,48 @@ const pt: typeof en = {
   },
 
   ready: {
-    kicker: 'O painel de prontidão',
-    title: 'Um número para a casa toda.',
-    lead: 'Diga ao MyPrepstock quem vive consigo. Ele calcula a água e a comida necessárias por dia e mostra quanto tempo as suas reservas durariam e o que acaba primeiro.',
+    kicker: 'Dias de cobertura',
+    title: 'Um número, para o horizonte que escolher.',
+    lead: 'Defina o agregado e o objetivo: 72 horas, duas semanas, 30 dias, 90 dias. O MyPrepstock calcula a água e a comida necessárias por dia, quanto tempo as reservas durariam e o que acaba primeiro.',
     coveredFor: 'Coberto para',
     days: 'dias',
     day: 'dia',
-    target: 'de um objetivo de 7 dias',
-    calcTitle: 'Experimente outro agregado',
-    calcHint: 'As mesmas reservas na prateleira: 52,5 L de água e 32 480 kcal de comida.',
+    target: 'de um objetivo de {n} dias',
+    calcTitle: 'Faça as suas contas',
+    calcHint: 'Nada do que introduzir aqui é guardado ou enviado para lado nenhum.',
     adults: 'Adultos',
     children: 'Crianças',
     dogs: 'Cães',
     fewer: 'Menos um: {label}',
     more: 'Mais um: {label}',
+    targetLabel: 'Objetivo',
+    targets: [['3', '72 h'], ['14', '14 dias'], ['30', '30 dias'], ['90', '90 dias']],
+    waterStored: 'Água armazenada',
+    foodStored: 'Comida armazenada',
     water: 'Água',
     food: 'Comida',
     perDay: 'por dia',
+    shortBy: 'faltam',
+    surplus: 'objetivo cumprido',
     waterFirst: 'A água acaba primeiro.',
     foodFirst: 'A comida acaba primeiro.',
     both: 'A água e a comida acabam ao mesmo tempo.',
-    met: 'O objetivo de 7 dias está cumprido.',
-    gapsTitle: 'Também mostra o que falta',
+    met: 'Objetivo cumprido.',
+    tankLabel: 'Depósito de água: cheio a {pct} % do objetivo',
+    gapsTitle: 'Também lista o que falta',
     gaps: [
       ['Juntar 17,5 L de água', 'Por exemplo, 12 garrafas de 1,5 L'],
       ['Juntar 5 320 kcal de comida', 'Cerca de mais um dia para o seu agregado'],
       ['Faltam 2 essenciais', 'Rádio a pilhas · Apito'],
     ],
     defaults:
-      'Valores predefinidos: 3 L de água por pessoa e 1 L por cão por dia, 2 000 kcal por adulto e 1 400 por criança. Pode alterar todos.',
+      'Valores predefinidos: 3 L de água por pessoa e 1 L por cão por dia, 2 000 kcal por adulto e 1 400 por criança. Pode alterar todos. Os artigos sem volume ou valor energético aparecem como «não contados», nunca são estimados.',
   },
 
   rotate: {
     kicker: 'Rotação e lembretes',
-    title: 'Use antes de expirar. Reponha antes de precisar.',
-    lead: 'Cada lote tem a sua data. O MyPrepstock avisa com tempo, para que as coisas sejam consumidas e não deitadas fora.',
+    title: 'O primeiro a entrar é o primeiro a sair. Sem prancheta.',
+    lead: 'Cada lote tem a sua data e o seu lugar. O MyPrepstock diz o que usar a seguir e o que repor, com tempo, para que as reservas sejam consumidas e não deitadas fora.',
     ladderTitle: 'Três lembretes e depois um aviso claro',
     ladder: [
       { badge: '90 dias', title: 'Altura de planear a reposição', cls: 'b90' },
@@ -241,16 +252,20 @@ const pt: typeof en = {
     ],
     cards: [
       {
+        title: 'Usar os mais antigos primeiro',
+        body: 'Vários lotes do mesmo produto, cada um com a sua data. Um toque ordena a lista para que o stock mais antigo seja sempre o próximo a sair.',
+      },
+      {
         title: 'A água tem dois relógios',
-        body: 'As garrafas seladas seguem a data do rótulo. Os recipientes que encheu em casa contam a partir da data de enchimento e voltam para reencher de 6 em 6 meses.',
+        body: 'As garrafas seladas seguem a data do rótulo. Os jerricans e depósitos que encheu em casa contam a partir da data de enchimento e voltam para reencher de 6 em 6 meses.',
       },
       {
-        title: 'Uma revisão do kit duas vezes por ano',
-        body: 'De seis em seis meses, uma lista curta: quantidades, datas, água e pilhas. Dez minutos, e fica tratado até à próxima.',
+        title: 'Revisão do kit, duas vezes por ano',
+        body: 'De seis em seis meses, uma lista curta para todo o kit e para a mochila: quantidades, datas, água, pilhas, medicamentos.',
       },
       {
-        title: 'Lembretes que ficam no telemóvel',
-        body: 'As notificações são agendadas no seu dispositivo. Nenhum servidor as envia, por isso chegam com ou sem ligação.',
+        title: 'Lembretes que não precisam de rede',
+        body: 'As notificações são agendadas no próprio dispositivo. Nenhum servidor as envia, por isso chegam mesmo quando a eletricidade ou a rede falham.',
       },
     ],
     notifApp: 'MyPrepstock',
@@ -260,12 +275,12 @@ const pt: typeof en = {
   },
 
   privacy: {
-    kicker: 'Sem ligação e privado de raiz',
-    title: 'O seu inventário só a si diz respeito.',
-    lead: 'Não há conta nem servidor com a sua lista. Fica tudo guardado no seu telemóvel e funciona sem ligação.',
+    kicker: 'Sem ligação, privado, seu',
+    title: 'Ninguém sabe o que tem guardado, nem onde.',
+    lead: 'Um inventário das suas reservas não é coisa que se entregue a um serviço na nuvem. O MyPrepstock não tem conta nem servidor: a lista inteira vive no seu dispositivo e funciona sem qualquer ligação.',
     cards: [
-      { title: 'Funciona sem ligação', body: 'Inventário, painel, leitura de códigos, lista de validades e lembretes funcionam sem internet. Dá jeito no dia em que a rede falha.' },
-      { title: 'Sem conta', body: 'Sem registo, sem endereço de email, sem palavra-passe. Abra a aplicação e comece a ler códigos.' },
+      { title: 'Funciona com a rede em baixo', body: 'Inventário, painel, leitura de códigos de barras, lista de validades e lembretes correm no dispositivo. Não é preciso sinal, nesse dia ou noutro qualquer.' },
+      { title: 'Sem conta, sem nuvem', body: 'Sem registo, sem endereço de email, sem palavra-passe, sem servidor de sincronização. Não há nada para violar, divulgar ou entregar.' },
       { title: 'Sem rastreio', body: 'Sem estatísticas de utilização, sem SDK de publicidade, sem relatórios enviados às escondidas. O mesmo vale para este site.' },
     ],
     ledgerTitle: 'O que sai do seu dispositivo',
@@ -273,9 +288,9 @@ const pt: typeof en = {
     ledgerOff: 'Absolutamente nada.',
     rows: [
       ['O seu inventário e as quantidades', 'Fica no dispositivo'],
+      ['Locais de armazenamento', 'Fica no dispositivo'],
       ['Tamanho do agregado e objetivos', 'Fica no dispositivo'],
-      ['Datas de validade e lembretes', 'Fica no dispositivo'],
-      ['Ficheiros de exportação', 'Criados por si, guardados onde quiser'],
+      ['Ficheiros de exportação e folha impressa', 'Criados por si, guardados onde quiser'],
     ],
     lookupRow: 'Número do código de barras',
     lookupOn: 'Enviado ao Open Food Facts para obter o nome do produto',
@@ -287,13 +302,13 @@ const pt: typeof en = {
 
   open: {
     kicker: 'Código aberto',
-    title: 'Gratuito, de código aberto e amigo dos telemóveis sem Google.',
-    lead: 'O MyPrepstock é publicado sob a licença GPL-3.0. Qualquer pessoa pode ler o código, verificar o que faz e ajudar a melhorá-lo. É pago por donativos voluntários, nunca com os seus dados.',
+    title: 'Código auditável. Sem precisar da Google.',
+    lead: 'Uma promessa de privacidade não devia depender de confiança. O MyPrepstock é publicado sob a licença GPL-3.0, por isso qualquer pessoa pode ler o código, compilá-lo e verificar o que faz.',
     points: [
       { title: 'GPL-3.0', body: 'O código continua livre. Uma permissão adicional autoriza a distribuição em lojas de aplicações.' },
-      { title: 'Sem serviços Google', body: 'A versão Android não precisa de Play Services, Firebase nem notificações push da Google.' },
+      { title: 'Android sem Google', body: 'A versão Android não precisa de Play Services, Firebase nem notificações push da Google. Foi feita para correr em sistemas como GrapheneOS, CalyxOS e LineageOS.' },
       { title: 'Zapstore', body: 'As versões Android são assinadas e distribuídas via Nostr através da Zapstore.' },
-      { title: 'Donativos, não anúncios', body: 'Sem publicidade e sem subscrições. As gorjetas são opcionais.' },
+      { title: 'Gratuito, sem condições', body: 'Sem publicidade, sem subscrição, sem conta. A aplicação inteira é gratuita.' },
     ],
     platformsTitle: 'Onde vai funcionar',
     platforms: [
@@ -305,13 +320,15 @@ const pt: typeof en = {
   },
 
   extras: {
-    kicker: 'Também na versão 1',
-    title: 'Os pormenores de que um armário a sério precisa.',
+    kicker: 'Feito para uma despensa a sério',
+    title: 'Mais do que comida e água.',
     items: [
-      { title: 'Locais e lotes', body: 'Despensa, garagem, mochila de emergência. O mesmo produto pode estar em vários sítios, com datas diferentes.' },
-      { title: 'Exportar e importar', body: 'Guarde tudo num ficheiro que é seu e recupere-o noutro telemóvel.' },
-      { title: 'Folha de inventário para imprimir', body: 'Um PDF limpo para a porta do armário, para quando o telemóvel estiver sem bateria.' },
+      { title: 'Um inventário em papel', body: 'Imprima o inventário completo numa folha PDF limpa para a porta da despensa ou para a mochila. Funciona quando nenhum dispositivo funciona.' },
+      { title: 'Exportar para os seus ficheiros', body: 'Guarde tudo num ficheiro que controla: pen USB, disco cifrado, onde confiar. Importe-o noutro dispositivo.' },
+      { title: 'Mochilas e locais', body: 'Despensa, cave, garagem, carro, mochila de emergência. O mesmo produto pode estar em vários sítios, cada lote com a sua data.' },
+      { title: 'Combustível, pilhas, medicamentos, primeiros socorros', body: 'Cada artigo tem categoria, quantidade, local, notas e uma data de validade opcional, com uma lista de essenciais para o que não é comida.' },
       { title: 'Os animais também contam', body: 'Cães e gatos têm os seus próprios objetivos de água e comida.' },
+      { title: 'Ler ou escrever', body: 'A leitura de códigos de barras é rápida, e o que não tem código adiciona-se à mão com os mesmos poucos toques.' },
     ],
   },
 
@@ -333,44 +350,48 @@ const pt: typeof en = {
       },
       {
         q: 'Quanto vai custar?',
-        a: 'Nada. A aplicação é gratuita, sem publicidade e sem subscrição. Se lhe for útil, poderá deixar uma gorjeta opcional.',
+        a: 'Nada. A aplicação é gratuita e de código aberto, sem publicidade, sem subscrição e sem conta.',
       },
       {
-        q: 'Preciso de criar conta?',
-        a: 'Não. Não há qualquer registo. O inventário fica guardado no seu dispositivo.',
-      },
-      {
-        q: 'Funciona sem internet?',
+        q: 'Funciona mesmo sem internet nenhuma?',
         a: 'Sim. Ver e editar o inventário, ler códigos de barras, o painel, a lista de validades e os lembretes funcionam sem ligação. Só a pesquisa do nome de um código nunca lido precisa de rede, e pode sempre escrever o nome.',
       },
       {
         q: 'Que dados saem do meu telemóvel?',
-        a: 'Apenas o número do código de barras de um produto que leia, enviado ao Open Food Facts para obter o nome. Pode desligar essa pesquisa nas definições. Mais nada é enviado para lado nenhum.',
+        a: 'Apenas o número do código de barras de um produto que leia, enviado ao Open Food Facts para obter o nome. Pode desligar essa pesquisa nas definições. O inventário, as quantidades e os locais nunca são enviados para lado nenhum.',
       },
       {
-        q: 'Como são calculados os «dias cobertos»?',
+        q: 'Há sincronização ou cópia na nuvem?',
+        a: 'Não. A versão 1 não tem sincronização nem servidor. Para fazer uma cópia de segurança ou mudar de dispositivo, exporte um ficheiro, leve-o como preferir e importe-o. O inventário em papel fica como último recurso.',
+      },
+      {
+        q: 'Posso definir um objetivo de 30 ou 90 dias?',
+        a: 'Sim. O objetivo é um número de dias à sua escolha, e o painel mostra a cobertura face a esse objetivo, com a lista do que falta.',
+      },
+      {
+        q: 'Como são calculados os «dias de cobertura»?',
         a: 'A partir do seu agregado. A água necessária por dia é pessoas × litros por pessoa, mais os animais. A comida conta-se em quilocalorias por adulto e por criança. A cobertura é o menor dos dois valores, e a aplicação diz qual acaba primeiro. Os artigos sem volume ou valor energético aparecem como «não contados», em vez de serem estimados.',
       },
       {
-        q: 'Posso passar os dados para outro telemóvel?',
-        a: 'Sim, com exportar e importar: a aplicação cria um ficheiro, passa-o como preferir e importa-o no outro dispositivo. A versão 1 não tem sincronização na nuvem.',
+        q: 'Dá para registar coisas que não são comida?',
+        a: 'Sim: combustível, pilhas, medicamentos, primeiros socorros, artigos para animais e tudo o mais que guardar, cada um com quantidade, local, notas e uma data opcional. Só a água e a comida contam para os dias de cobertura; o resto alimenta a lista de essenciais e os lembretes.',
       },
       {
-        q: 'É uma aplicação para «preppers»?',
-        a: 'É para famílias comuns. Muitas autoridades de proteção civil recomendam ter em casa água, comida e bens essenciais para alguns dias. O MyPrepstock ajuda a fazê-lo com calma e a mantê-lo em dia.',
+        q: 'Corre em GrapheneOS ou noutros telemóveis sem Google?',
+        a: 'É um requisito do projeto. A versão Android não usa os Google Play Services, e os lembretes são notificações locais, não notificações push da Google.',
       },
     ],
   },
 
   final: {
-    title: 'Reservas para alguns dias, sempre em ordem.',
+    title: 'As suas reservas, contadas e dentro da validade.',
     lead: 'Em breve na App Store e na Zapstore. Siga o projeto para saber quando estiver pronto.',
     cta: 'Seguir no GitHub',
     cta2: 'Dúvidas? Veja o apoio',
   },
 
   footer: {
-    tagline: 'Reservas de emergência de casa, prontas quando forem precisas.',
+    tagline: 'As suas reservas de emergência, contadas, rodadas e prontas. Sem ligação.',
     project: 'Projeto',
     help: 'Ajuda',
     legal: 'Legal',
@@ -381,7 +402,7 @@ const pt: typeof en = {
     privacy: 'Política de privacidade',
     licence: 'Licença (GPL-3.0)',
     off: `Os nomes dos produtos vêm do <a href="${OFF}" rel="noopener">Open Food Facts</a>, disponível sob a <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">Open Database License</a>.`,
-    donate: 'O MyPrepstock é gratuito e sustentado por donativos voluntários. Não há publicidade nem rastreio, na aplicação ou neste site.',
+    free: 'O MyPrepstock é gratuito e de código aberto. Não há publicidade nem rastreio, na aplicação ou neste site.',
     marks: 'App Store é uma marca de serviço da Apple Inc. O MyPrepstock é um projeto independente.',
     copyright: 'Contribuidores do MyPrepstock. Código sob GPL-3.0.',
   },
@@ -437,7 +458,7 @@ const pt: typeof en = {
       {
         h: 'Lojas de aplicações',
         p: [
-          'Se instalar a aplicação a partir da App Store da Apple ou da Zapstore, a loja trata o seu descarregamento ao abrigo da respetiva política de privacidade. As gorjetas opcionais no iOS são processadas pelas compras na aplicação da Apple; não recebemos os seus dados de pagamento.',
+          'Se instalar a aplicação a partir da App Store da Apple ou da Zapstore, a loja trata o seu descarregamento ao abrigo da respetiva política de privacidade.',
         ],
       },
       {
@@ -504,8 +525,8 @@ const pt: typeof en = {
         a: 'Não. Nunca temos os seus dados, por isso não os podemos recuperar. O ficheiro de exportação é a sua cópia de segurança.',
       },
       {
-        q: 'Como posso apoiar o projeto?',
-        a: 'Comunique problemas, sugira melhorias, ajude a traduzir ou contribua com código no GitHub. Quando a aplicação for lançada, haverá uma forma de deixar uma gorjeta opcional.',
+        q: 'Como posso ajudar?',
+        a: 'Comunique problemas, sugira melhorias, ajude a traduzir ou contribua com código no GitHub.',
       },
     ],
   },

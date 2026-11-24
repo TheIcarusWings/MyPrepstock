@@ -77,47 +77,64 @@ if (steps.length) {
   update();
 }
 
-// ---- readiness: scroll-driven counter + household calculator
+// ---- days of cover: scroll-driven counter, household calculator, water tank
 const counter = $('[data-counter]');
 const calc = $('[data-calc]');
 if (counter && calc && cfg) {
-  const STOCK_L = 52.5, STOCK_KCAL = 32480, TARGET = 7;
-  const state: Record<string, number> = { adults: 2, children: 1, dogs: 1 };
+  const state: Record<string, number> = { adults: 2, children: 1, dogs: 1, target: 30, water: 240, food: 260000 };
   const numEl = $('[data-c="num"]', counter)!, unitEl = $('[data-c="unit"]', counter)!, noteEl = $('[data-c="note"]', counter)!;
-  const bar = $$('[data-c="bar"] i', counter);
+  const bar = $('[data-c="bar"]', counter)!, targetEl = $('[data-c="target"]', counter)!;
+  const tank = $('[data-c="tank"]')!, waterRect = $<SVGRectElement>('[data-c="water"]')!;
   const m = (k: string) => $(`[data-m="${k}"]`, calc)!;
-  let days = 5, progress = reduce.matches ? 1 : 0;
+  const r = cfg.ready;
+  let days = 24, cover = 0.8, tankFill = 0.8, progress = reduce.matches ? 1 : 0;
 
   const paint = () => {
     const shown = Math.round(days * progress);
     numEl.textContent = String(shown);
-    unitEl.textContent = shown === 1 ? cfg.ready.day : cfg.ready.days;
-    const fill = Math.min(days, TARGET) * progress;
-    bar.forEach((b, i) => b.style.setProperty('--f', String(Math.max(0, Math.min(1, fill - i)))));
+    numEl.dataset.len = String(String(days).length);
+    unitEl.textContent = shown === 1 ? r.day : r.days;
+    bar.style.setProperty('--w', cover * progress * 100 + '%');
+    waterRect.style.transform = `scaleY(${tankFill * progress})`;
   };
   const compute = () => {
     const litres = (state.adults + state.children) * 3 + state.dogs;
     const kcal = state.adults * 2000 + state.children * 1400;
-    const wd = Math.floor((STOCK_L / litres) * 10 + 1e-9) / 10;
-    const fd = Math.floor((STOCK_KCAL / kcal) * 10 + 1e-9) / 10;
-    days = Math.floor(Math.min(wd, fd));
-    const r = cfg.ready;
-    noteEl.textContent = Math.min(wd, fd) >= TARGET ? r.met : wd < fd ? r.waterFirst : fd < wd ? r.foodFirst : r.both;
+    const wd = state.water / litres, fd = state.food / kcal;
+    const low = Math.min(wd, fd);
+    days = Math.floor(low + 1e-9);
+    cover = Math.min(1, low / state.target);
+    tankFill = Math.min(1, wd / state.target);
+    targetEl.textContent = r.target.replace('{n}', String(state.target));
+    noteEl.textContent = low >= state.target ? r.met : Math.abs(wd - fd) < 0.05 ? r.both : wd < fd ? r.waterFirst : r.foodFirst;
+    const needL = litres * state.target, needK = kcal * state.target;
+    m('wv').textContent = `${fi(state.water)} L`;
+    m('fv').textContent = `${fi(state.food)} kcal`;
     m('wd').textContent = `${f1(wd)} ${r.days}`;
     m('fd').textContent = `${f1(fd)} ${r.days}`;
-    m('wb').style.setProperty('--w', Math.min(100, (wd / TARGET) * 100) + '%');
-    m('fb').style.setProperty('--w', Math.min(100, (fd / TARGET) * 100) + '%');
-    m('ws').textContent = `${fl(litres)} L ${r.perDay}`;
-    m('fs').textContent = `${fi(kcal)} kcal ${r.perDay}`;
+    m('wb').style.setProperty('--w', Math.min(100, (wd / state.target) * 100) + '%');
+    m('fb').style.setProperty('--w', Math.min(100, (fd / state.target) * 100) + '%');
+    m('ws').textContent = `${fl(litres)} L ${r.perDay} · ` + (state.water >= needL ? r.surplus : `${r.shortBy} ${fi(needL - state.water)} L`);
+    m('fs').textContent = `${fi(kcal)} kcal ${r.perDay} · ` + (state.food >= needK ? r.surplus : `${r.shortBy} ${fi(needK - state.food)} kcal`);
+    $('[data-c="tankv"]')!.textContent = `${fi(state.water)} L`;
+    $('[data-c="tankt"]')!.textContent = `/ ${fi(needL)} L`;
+    tank.setAttribute('aria-label', r.tankLabel.replace('{pct}', String(Math.round(tankFill * 100))));
     paint();
   };
+  const touched = () => { progress = 1; compute(); };
   $$('[data-stepper]', calc).forEach((st) => {
     const key = st.dataset.stepper!, min = +st.dataset.min!, max = +st.dataset.max!;
     const out = $('output', st)!, dec = $<HTMLButtonElement>('[data-dec]', st)!, inc = $<HTMLButtonElement>('[data-inc]', st)!;
     const sync = () => { out.textContent = String(state[key]); dec.disabled = state[key] <= min; inc.disabled = state[key] >= max; };
-    dec.addEventListener('click', () => { state[key] = Math.max(min, state[key] - 1); sync(); progress = 1; compute(); });
-    inc.addEventListener('click', () => { state[key] = Math.min(max, state[key] + 1); sync(); progress = 1; compute(); });
+    dec.addEventListener('click', () => { state[key] = Math.max(min, state[key] - 1); sync(); touched(); });
+    inc.addEventListener('click', () => { state[key] = Math.min(max, state[key] + 1); sync(); touched(); });
     sync();
+  });
+  $$<HTMLInputElement>('input[name="target"]', calc).forEach((el) => el.addEventListener('change', () => { if (el.checked) { state.target = +el.value; touched(); } }));
+  $$<HTMLInputElement>('[data-range]', calc).forEach((el) => {
+    const set = () => { state[el.dataset.range!] = +el.value; el.style.setProperty('--p', (+el.value / +el.max) * 100 + '%'); };
+    el.addEventListener('input', () => { set(); touched(); });
+    set();
   });
   compute();
   if (!reduce.matches) {
@@ -125,8 +142,8 @@ if (counter && calc && cfg) {
     const onScroll = () => {
       tick = false;
       if (locked) return;
-      const r = counter.getBoundingClientRect();
-      const p = Math.max(0, Math.min(1, (innerHeight * 0.92 - r.top) / (innerHeight * 0.5)));
+      const rect = counter.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (innerHeight * 0.92 - rect.top) / (innerHeight * 0.5)));
       if (p !== progress) { progress = p; paint(); }
       if (p >= 1) locked = true; // once counted up, it stays
     };
@@ -152,7 +169,7 @@ if (ledger && cfg) {
 const hero = $('[data-hero]');
 if (hero && cfg) {
   const DATA: Record<string, { l?: number; kcal?: number; dog?: boolean; ess?: boolean }> = {
-    water: { l: 22.5 }, jerrican: { l: 30 }, cans: { kcal: 14000 }, pasta: { kcal: 18480 }, aid: { ess: true }, light: { ess: true }, dog: { dog: true },
+    water: { l: 22.5 }, jerrican: { l: 30 }, cans: { kcal: 14000 }, buckets: { kcal: 18480 }, aid: { ess: true }, radio: { ess: true }, stove: { ess: true }, bag: { ess: true }, dog: { dog: true },
   };
   const NEED_L = 70, NEED_KCAL = 37800, PER_L = 10, PER_KCAL = 5400;
   const scanned = new Set<string>();
@@ -190,10 +207,17 @@ if (hero && cfg) {
     d('fs').textContent = `${fi(NEED_KCAL - t.kcal)} kcal ${a.short}`;
     d('dog').hidden = !t.dog;
     d('dog0').hidden = t.dog;
-    d('ess').textContent = `${t.ess} ${a.of} 2`;
+    d('ess').textContent = `${t.ess} ${a.of} 4`;
     chips.forEach((c) => c.setAttribute('aria-pressed', String(scanned.has(c.dataset.item!) || pending.has(c.dataset.item!))));
     resetBtn.hidden = !scanned.size;
     return days;
+  };
+  const tagEl = $('[data-tag]');
+  const showTag = (id: string) => {
+    const it = cfg.items[id];
+    if (!tagEl || !it) return;
+    tagEl.classList.add('on');
+    for (const k of ['name', 'qty', 'place', 'date', 'counts']) $(`[data-t="${k}"]`, tagEl)!.textContent = it[k];
   };
   const arrive = (id: string) => {
     pending.delete(id);
@@ -215,11 +239,16 @@ if (hero && cfg) {
     if (scanned.has(id) || pending.has(id) || !DATA[id]) return;
     hero.classList.remove('hinting');
     pending.add(id);
+    showTag(id);
     render();
     if (sceneApi) sceneApi.scan(id, () => arrive(id));
     else arrive(id);
   };
-  chips.forEach((c) => c.addEventListener('click', () => { scan(c.dataset.item!); ensureScene(); }));
+  chips.forEach((c) => {
+    c.addEventListener('click', () => { scan(c.dataset.item!); showTag(c.dataset.item!); ensureScene(); });
+    c.addEventListener('pointerenter', () => showTag(c.dataset.item!));
+    c.addEventListener('focus', () => showTag(c.dataset.item!));
+  });
   resetBtn.addEventListener('click', () => {
     scanned.clear(); pending.clear();
     sceneApi?.reset();
@@ -247,7 +276,7 @@ if (hero && cfg) {
         theme: currentTheme(),
         label: (hero!.querySelector('img') as HTMLImageElement).alt,
         still: poster,
-        onPick: scan,
+        onPick: (id) => { showTag(id); scan(id); },
       });
       if (!sceneApi) return;
       requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -256,7 +285,7 @@ if (hero && cfg) {
         hero!.classList.add('hinting');
         setTimeout(() => hero!.classList.remove('hinting'), 6000);
         // show once how it works, if the visitor has not tried yet
-        setTimeout(() => { if (!scanned.size && !pending.size && hero!.getBoundingClientRect().bottom > 200) scan('water'); }, 1400);
+        setTimeout(() => { if (!scanned.size && !pending.size && hero!.getBoundingClientRect().bottom > 200) scan('jerrican'); }, 1400);
       }));
     }).catch(() => {});
   }

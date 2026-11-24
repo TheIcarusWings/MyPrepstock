@@ -65,7 +65,7 @@ for (const [name, url, size, theme] of [['privacy-en-desktop-light', '/privacy',
     running: document.getAnimations().filter((a) => a.playState === 'running').length,
   }));
   await page.click('[data-item="water"]');
-  await page.click('[data-item="pasta"]');
+  await page.click('[data-item="buckets"]');
   r.daysAfterTwoScans = await page.textContent('[data-d="days"]');
   console.log('reduced motion:', JSON.stringify(r));
   if (r.canvas || r.sceneChunk || r.hidden || r.running) problems.push('reduced-motion check failed: ' + JSON.stringify(r));

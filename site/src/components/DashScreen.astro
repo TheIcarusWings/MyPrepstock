@@ -55,11 +55,13 @@ const n = (s: string) => (pt ? s.replace('.', ',') : s);
       <span class="bd bok" data-d="dog" hidden={live}><Icon name="check" size={14} />12 {a.days}</span>
       {live && <span class="d" data-d="dog0">{a.notYet}</span>}
     </div>
+    {live && (
     <div class="row">
       <span class="ic"><Icon name="radio" size={18} /></span>
       <span class="g"><span class="t" style="font-weight:600">{a.essentials}</span><span class="d">{a.essentialsDetail}</span></span>
-      <span class="v num" style="font-size:15px" data-d="ess">{live ? '0' : '2'} {a.of} 2</span>
+      <span class="v num" style="font-size:15px" data-d="ess">0 {a.of} 4</span>
     </div>
+    )}
   </div>
   {live && <div class="toast" data-d="toast" style="position:absolute;left:0;right:0;bottom:88px;opacity:0;transform:translateY(12px);transition:opacity .35s,transform .35s"><Icon name="check" size={18} /><span data-d="toastt"></span></div>}
   <TabBar t={t} active={0} />

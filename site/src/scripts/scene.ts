@@ -1,4 +1,4 @@
-// The hero shelf: a small procedural three.js scene (no external models or textures).
+// The hero storage rack: a small procedural three.js scene (no external models or textures).
 // Loaded lazily by site.ts, never under prefers-reduced-motion. Everything here is built from primitives.
 import {
   ACESFilmicToneMapping, Box3, Color, CylinderGeometry, DirectionalLight, Group,
@@ -82,21 +82,42 @@ export function createScene(o: SceneOptions): SceneApi | null {
   const lamp = new PointLight(0xffc27a, 0, 9, 1.5);
   scene.add(hemi, sun);
 
-  // ---- shelf unit
+  // ---- storage rack (steel uprights, three shelves, no back panel)
   const unit = new Group();
   const pivot = new Group(); // placed and scaled by layout(); unit rotates inside it
   pivot.add(unit);
   scene.add(pivot);
-  const W = 4.7, H = 3.5, D = 1.15, T = 0.1;
-  const woodMat = std(0xf9fbfa, { roughness: 0.85 });
-  const backMat = std(0xdfe7e2, { roughness: 0.95 });
-  unit.add(mesh(rbox(W, H, 0.08, 0.03), backMat, 0, 0, -D / 2, false));
-  for (const x of [-(W / 2 - T / 2), W / 2 - T / 2]) unit.add(mesh(rbox(T, H, D, 0.03), woodMat, x, 0, 0));
-  const yBottom = -H / 2 + T / 2, yMid = 0.02, yTop = H / 2 - T / 2;
-  for (const y of [yBottom, yMid, yTop]) unit.add(mesh(rbox(W, T, D, 0.03), woodMat, 0, y, 0));
-  const floorLow = yBottom + T / 2, floorHigh = yMid + T / 2;
+  const W = 5.0, H = 4.7, D = 1.25, T = 0.07;
+  const woodMat = std(0xd5ddd8, { roughness: 0.8 }); // shelf boards
+  const backMat = std(0x33403b, { roughness: 0.45, metalness: 0.35 }); // steel frame
+  for (const x of [-W / 2, W / 2]) for (const z of [-D / 2, D / 2]) unit.add(mesh(rbox(0.1, H, 0.1, 0.02), backMat, x, 0, z));
+  const shelfY = [-2.1, -0.52, 0.98];
+  for (const y of shelfY) {
+    unit.add(mesh(rbox(W - 0.06, T, D - 0.04, 0.02), woodMat, 0, y - T / 2, 0));
+    unit.add(mesh(rbox(W + 0.1, 0.12, 0.035, 0.012), backMat, 0, y - 0.05, D / 2 + 0.03));
+    unit.add(mesh(rbox(W + 0.1, 0.12, 0.035, 0.012), backMat, 0, y - 0.05, -D / 2 - 0.03, false));
+  }
+  for (const x of [-W / 2, W / 2]) unit.add(mesh(rbox(0.035, 0.1, D, 0.012), backMat, x, H / 2 - 0.12, 0, false));
+  const [floorLow, floorMid, floorTop] = shelfY;
 
-  // ---- items
+  // paper inventory on a clipboard, hung on the front-right upright
+  {
+    const clip = new Group();
+    clip.add(mesh(rbox(0.66, 0.9, 0.03, 0.02), std(0x8a6a45, { roughness: 0.8 }), 0, 0, 0));
+    clip.add(mesh(rbox(0.56, 0.74, 0.012, 0.004), std(0xfbfbf7, { roughness: 0.9 }), 0, -0.04, 0.022, false));
+    clip.add(mesh(rbox(0.26, 0.07, 0.04, 0.012), backMat, 0, 0.4, 0.03, false));
+    const ink = std(0x4d5a55, { roughness: 0.9 });
+    const tick = std(0x0f5c4d, { roughness: 0.9 });
+    for (let i = 0; i < 7; i++) {
+      clip.add(mesh(new PlaneGeometry(0.3 - (i % 3) * 0.04, 0.022), ink, 0.04 - (i % 3) * 0.02, 0.22 - i * 0.085, 0.03, false));
+      clip.add(mesh(new PlaneGeometry(0.04, 0.04), i < 5 ? tick : ink, -0.2, 0.22 - i * 0.085, 0.03, false));
+    }
+    clip.position.set(W / 2 + 0.44, 1.35, D / 2 + 0.03);
+    clip.rotation.z = -0.04;
+    unit.add(clip);
+  }
+
+  // ---- gear
   const items: Record<string, Group> = {};
   const addItem = (id: string, x: number, floor: number, build: (grp: Group) => void) => {
     const grp = new Group();
@@ -108,52 +129,53 @@ export function createScene(o: SceneOptions): SceneApi | null {
     grp.userData.box = new Box3().setFromObject(grp); // unit is still unrotated here, so this is unit-local
     items[id] = grp;
   };
+  const pine = std(0x0f5c4d, { roughness: 0.5 });
+  const pineLight = std(0x2f9480, { roughness: 0.55 });
+  const pineDark = std(0x1f6f5f, { roughness: 0.6 });
+  const amber = std(0xf4d29c, { roughness: 0.5 });
+  const white = std(0xffffff, { roughness: 0.6 });
+  const dark = std(0x33403b, { roughness: 0.5, metalness: 0.2 });
+  const grey = std(0xc9d1cc, { roughness: 0.5 });
 
-  const waterMat = std(0x9fd6d2, { roughness: 0.12, opacity: 0.86 });
-  const capMat = std(0x0f5c4d, { roughness: 0.5 });
-  const labelMat = std(0xffffff, { roughness: 0.8 });
-  const bottle = (x: number, z: number) => {
-    const b = new Group();
-    b.add(mesh(cyl(0.165, 0.6), waterMat, 0, 0.3, 0));
-    b.add(mesh(cyl(0.165, 0.16, 0.07), waterMat, 0, 0.68, 0));
-    b.add(mesh(cyl(0.07, 0.06), waterMat, 0, 0.79, 0));
-    b.add(mesh(cyl(0.08, 0.07), capMat, 0, 0.855, 0));
-    b.add(mesh(cyl(0.169, 0.2), labelMat, 0, 0.36, 0, false));
-    b.position.set(x, 0, z);
-    return b;
-  };
-  addItem('water', -1.6, floorLow, (grp) => {
-    grp.add(bottle(-0.36, -0.18), bottle(0.02, -0.2), bottle(-0.2, 0.2), bottle(0.2, 0.18));
-  });
-
-  const jerryMat = std(0x2f9480, { roughness: 0.55 });
-  const jerryCap = std(0xf4d29c, { roughness: 0.5 });
-  const jerryDark = std(0x1f6f5f, { roughness: 0.6 });
-  addItem('jerrican', -0.02, floorLow, (grp) => {
-    for (const x of [-0.52, 0, 0.52]) {
+  // bottom shelf: jerricans, a shrink-wrapped pack of bottled water, dog food
+  addItem('jerrican', -1.5, floorLow, (grp) => {
+    for (const x of [-0.5, 0, 0.5]) {
       const j = new Group();
-      j.add(mesh(rbox(0.44, 0.74, 0.58, 0.09), jerryMat, 0, 0.37, 0));
-      j.add(mesh(rbox(0.3, 0.07, 0.16, 0.03), jerryDark, -0.02, 0.77, 0.04));
-      j.add(mesh(cyl(0.065, 0.1), jerryCap, 0.12, 0.79, -0.16));
-      j.add(mesh(rbox(0.3, 0.3, 0.02, 0.01), jerryDark, 0, 0.36, 0.29, false));
+      j.add(mesh(rbox(0.44, 0.86, 0.66, 0.1), pineLight, 0, 0.43, 0));
+      j.add(mesh(rbox(0.3, 0.07, 0.18, 0.03), pineDark, -0.02, 0.89, 0.06));
+      j.add(mesh(cyl(0.07, 0.1), amber, 0.1, 0.91, -0.2));
+      j.add(mesh(rbox(0.3, 0.34, 0.02, 0.01), pineDark, 0, 0.42, 0.33, false));
+      j.add(mesh(rbox(0.36, 0.03, 0.02, 0.008), pineDark, 0, 0.72, 0.33, false));
       j.position.x = x;
       grp.add(j);
     }
   });
-
-  addItem('dog', 1.6, floorLow, (grp) => {
-    const bag = std(0xdcc9a6, { roughness: 0.95 });
-    grp.add(mesh(rbox(0.86, 1.12, 0.44, 0.12), bag, 0, 0.56, 0));
+  const waterMat = std(0x9fd6d2, { roughness: 0.12, opacity: 0.86 });
+  addItem('water', 0.36, floorLow, (grp) => {
+    for (const x of [-0.36, 0, 0.36]) for (const z of [-0.19, 0.19]) {
+      const b = new Group();
+      b.add(mesh(cyl(0.16, 0.6), waterMat, 0, 0.3, 0));
+      b.add(mesh(cyl(0.16, 0.16, 0.07), waterMat, 0, 0.68, 0));
+      b.add(mesh(cyl(0.075, 0.1), pine, 0, 0.81, 0));
+      b.position.set(x, 0, z);
+      grp.add(b);
+    }
+    grp.add(mesh(rbox(1.12, 0.3, 0.78, 0.06), std(0xffffff, { roughness: 0.25, opacity: 0.5 }), 0, 0.33, 0, false));
+    grp.add(mesh(rbox(0.5, 0.16, 0.02, 0.008), white, 0, 0.33, 0.4, false));
+  });
+  addItem('dog', 1.78, floorLow, (grp) => {
+    grp.add(mesh(rbox(0.86, 1.12, 0.44, 0.12), std(0xdcc9a6, { roughness: 0.95 }), 0, 0.56, 0));
     grp.add(mesh(rbox(0.8, 0.1, 0.06, 0.025), std(0xc4ae86, { roughness: 0.95 }), 0, 1.13, 0));
-    const badge = mesh(cyl(0.24, 0.02, 0.24, 36), capMat, 0, 0.62, 0.225, false);
+    const badge = mesh(cyl(0.24, 0.02, 0.24, 36), pine, 0, 0.62, 0.225, false);
     badge.rotation.x = Math.PI / 2;
     grp.add(badge);
     const paw = std(0xf4eed3, { roughness: 0.8 });
     const pad = (x: number, y: number, r: number) => { const p = mesh(new SphereGeometry(r, 14, 10), paw, x, y, 0.235, false); p.scale.z = 0.3; return p; };
     grp.add(pad(0, 0.58, 0.09), pad(-0.11, 0.7, 0.045), pad(0, 0.75, 0.045), pad(0.11, 0.7, 0.045));
-    grp.rotation.y = -0.16;
+    grp.rotation.y = -0.14;
   });
 
+  // middle shelf: tins, sealed food buckets, stove and gas
   const tin = std(0xc9d1cc, { roughness: 0.32, metalness: 0.65 });
   const can = (x: number, y: number, z: number, label: number) => {
     const c = new Group();
@@ -162,48 +184,97 @@ export function createScene(o: SceneOptions): SceneApi | null {
     c.position.set(x, y, z);
     return c;
   };
-  addItem('cans', -1.62, floorHigh, (grp) => {
-    grp.add(can(-0.24, 0, 0.05, 0xf4d29c), can(0.2, 0, 0.02, 0x8fcfbe), can(-0.02, 0.36, 0.03, 0xf4eed3), can(0.42, 0, -0.34, 0xe7a98f));
+  addItem('cans', -1.82, floorMid, (grp) => {
+    grp.add(can(-0.22, 0, 0.12, 0xf4d29c), can(0.22, 0, 0.1, 0x8fcfbe), can(0, 0.36, 0.11, 0xf4eed3), can(-0.22, 0, -0.32, 0xe7a98f), can(0.22, 0, -0.32, 0xf4eed3), can(0, 0.36, -0.32, 0x8fcfbe));
+  });
+  addItem('buckets', -0.42, floorMid, (grp) => {
+    const body = std(0xf3f5f1, { roughness: 0.55 });
+    for (const [x, y, z] of [[-0.36, 0, 0], [0.36, 0, 0]] as const) {
+      const b = new Group();
+      b.add(mesh(cyl(0.29, 0.66, 0.33), body, 0, 0.33, 0));
+      b.add(mesh(cyl(0.345, 0.07), pine, 0, 0.695, 0));
+      b.add(mesh(cyl(0.336, 0.03), body, 0, 0.6, 0, false));
+      const handle = mesh(new TorusGeometry(0.34, 0.012, 6, 28, Math.PI), grey, 0, 0.56, 0, false);
+      handle.rotation.x = Math.PI * 0.62;
+      b.add(handle);
+      b.add(mesh(rbox(0.3, 0.2, 0.02, 0.008), amber, 0, 0.3, 0.305, false));
+      b.position.set(x, y, z);
+      grp.add(b);
+    }
+  });
+  addItem('stove', 1.34, floorMid, (grp) => {
+    grp.add(mesh(rbox(0.9, 0.16, 0.62, 0.04), dark, -0.22, 0.08, 0));
+    grp.add(mesh(cyl(0.2, 0.03, 0.2, 32), grey, -0.34, 0.175, 0));
+    grp.add(mesh(cyl(0.11, 0.05, 0.11, 24), std(0x1c2622, { roughness: 0.4, metalness: 0.5 }), -0.34, 0.2, 0));
+    for (let i = 0; i < 4; i++) {
+      const arm = mesh(rbox(0.3, 0.025, 0.035, 0.008), grey, -0.34, 0.235, 0, false);
+      arm.rotation.y = (i * Math.PI) / 4;
+      grp.add(arm);
+    }
+    grp.add(mesh(cyl(0.035, 0.05, 0.035, 16), amber, 0.12, 0.185, 0.2));
+    for (const [x, z] of [[0.52, 0.12], [0.86, -0.1]] as const) {
+      grp.add(mesh(cyl(0.17, 0.3), amber, x, 0.15, z));
+      grp.add(mesh(cyl(0.17, 0.05, 0.1), amber, x, 0.325, z));
+      grp.add(mesh(cyl(0.05, 0.05), dark, x, 0.375, z));
+      grp.add(mesh(cyl(0.173, 0.12), pine, x, 0.14, z, false));
+    }
   });
 
-  addItem('pasta', -0.5, floorHigh, (grp) => {
-    grp.add(mesh(rbox(0.42, 0.86, 0.24, 0.03), std(0xf4d29c, { roughness: 0.85 }), -0.28, 0.43, -0.05));
-    grp.add(mesh(rbox(0.26, 0.34, 0.02, 0.01), std(0xfff8e8, { roughness: 0.6 }), -0.28, 0.42, 0.075, false));
-    grp.add(mesh(rbox(0.42, 0.12, 0.245, 0.02), capMat, -0.28, 0.8, -0.05, false));
-    grp.add(mesh(cyl(0.2, 0.5), std(0xe9efe9, { roughness: 0.1, opacity: 0.55 }), 0.24, 0.25, 0.08));
-    grp.add(mesh(cyl(0.185, 0.36), std(0xf7f1dc, { roughness: 0.95 }), 0.24, 0.19, 0.08, false));
-    grp.add(mesh(cyl(0.21, 0.07), std(0x0a4338, { roughness: 0.5 }), 0.24, 0.535, 0.08));
+  // top shelf: go-bag, first aid kit, crank radio and headlamp
+  addItem('bag', -1.55, floorTop, (grp) => {
+    const body = std(0x2b5a4d, { roughness: 0.9 });
+    const pocket = std(0x1f463c, { roughness: 0.9 });
+    const strap = std(0x16302a, { roughness: 0.85 });
+    grp.add(mesh(rbox(1.0, 1.18, 0.56, 0.2), body, 0, 0.59, -0.04));
+    grp.add(mesh(rbox(0.74, 0.5, 0.2, 0.09), pocket, 0, 0.36, 0.26));
+    grp.add(mesh(rbox(0.82, 0.05, 0.03, 0.012), strap, 0, 0.78, 0.25, false));
+    grp.add(mesh(rbox(0.1, 0.07, 0.04, 0.012), amber, 0, 0.78, 0.27, false));
+    for (const x of [-0.3, 0.3]) grp.add(mesh(rbox(0.06, 0.62, 0.03, 0.012), strap, x, 0.84, 0.25, false));
+    const handle = mesh(new TorusGeometry(0.13, 0.025, 8, 20, Math.PI), strap, 0, 1.17, -0.04, false);
+    grp.add(handle);
+    grp.add(mesh(cyl(0.085, 0.36), std(0x9fd6d2, { roughness: 0.2, opacity: 0.9 }), 0.56, 0.3, 0.0));
+    grp.add(mesh(cyl(0.06, 0.06), pine, 0.56, 0.51, 0.0));
+    grp.rotation.y = 0.1;
   });
-
-  addItem('aid', 0.72, floorHigh, (grp) => {
+  addItem('aid', 0.0, floorTop, (grp) => {
     const cross = std(0x13896f, { roughness: 0.6 });
-    grp.add(mesh(rbox(0.92, 0.6, 0.42, 0.08), std(0xffffff, { roughness: 0.6 }), 0, 0.3, 0));
-    grp.add(mesh(rbox(0.3, 0.09, 0.03, 0.012), cross, 0, 0.31, 0.21, false));
-    grp.add(mesh(rbox(0.09, 0.3, 0.03, 0.012), cross, 0, 0.31, 0.21, false));
-    grp.add(mesh(rbox(0.3, 0.06, 0.1, 0.025), std(0xc9d1cc, { roughness: 0.5 }), 0, 0.63, 0));
+    grp.add(mesh(rbox(0.96, 0.62, 0.44, 0.08), white, 0, 0.31, 0));
+    grp.add(mesh(rbox(0.3, 0.09, 0.03, 0.012), cross, 0, 0.32, 0.22, false));
+    grp.add(mesh(rbox(0.09, 0.3, 0.03, 0.012), cross, 0, 0.32, 0.22, false));
+    grp.add(mesh(rbox(0.3, 0.06, 0.1, 0.025), grey, 0, 0.65, 0));
+    for (const x of [-0.3, 0.3]) grp.add(mesh(rbox(0.1, 0.07, 0.03, 0.01), grey, x, 0.56, 0.22, false));
   });
-
   const glassMat = std(0xfff1d6, { roughness: 0.3, emissive: 0xffc878 });
   glassMat.emissiveIntensity = 0.12;
-  addItem('light', 1.72, floorHigh, (grp) => {
-    const dark = std(0x33403b, { roughness: 0.5, metalness: 0.2 });
-    grp.add(mesh(cyl(0.21, 0.2, 0.19), dark, 0, 0.1, 0));
-    grp.add(mesh(cyl(0.15, 0.4), glassMat, 0, 0.4, 0, false));
-    grp.add(mesh(cyl(0.2, 0.09, 0.14), dark, 0, 0.645, 0));
-    const handle = mesh(new TorusGeometry(0.17, 0.014, 8, 28, Math.PI), dark, 0, 0.69, 0, false);
-    grp.add(handle);
-    const cell = std(0x3b4a44, { roughness: 0.45, metalness: 0.3 });
-    const tip = std(0xf4d29c, { roughness: 0.4, metalness: 0.4 });
-    for (const [x, z] of [[-0.44, 0.22], [-0.33, 0.3]] as const) {
-      grp.add(mesh(cyl(0.05, 0.24, 0.05, 16), cell, x, 0.12, z));
-      grp.add(mesh(cyl(0.05, 0.06, 0.05, 16), tip, x, 0.27, z, false));
-    }
-    lamp.position.set(0, 0.42, 0.1);
+  addItem('radio', 1.52, floorTop, (grp) => {
+    grp.add(mesh(rbox(0.78, 0.46, 0.26, 0.07), pineDark, -0.2, 0.23, 0));
+    const grille = mesh(cyl(0.15, 0.02, 0.15, 28), dark, -0.38, 0.24, 0.13, false);
+    grille.rotation.x = Math.PI / 2;
+    const dial = mesh(cyl(0.07, 0.03, 0.07, 20), amber, 0.0, 0.3, 0.135, false);
+    dial.rotation.x = Math.PI / 2;
+    grp.add(grille, dial);
+    grp.add(mesh(rbox(0.22, 0.03, 0.02, 0.006), amber, 0.0, 0.15, 0.135, false));
+    const ant = mesh(cyl(0.012, 0.62, 0.008, 8), grey, -0.52, 0.72, -0.05, false);
+    ant.rotation.z = 0.25;
+    grp.add(ant);
+    grp.add(mesh(rbox(0.05, 0.05, 0.16, 0.012), grey, 0.2, 0.26, 0.0));
+    grp.add(mesh(cyl(0.035, 0.07, 0.035, 12), dark, 0.2, 0.33, 0.07));
+    // headlamp
+    const band = mesh(new TorusGeometry(0.2, 0.035, 8, 28), std(0x16302a, { roughness: 0.9 }), 0.62, 0.05, 0.02, false);
+    band.rotation.x = Math.PI / 2;
+    band.scale.set(1, 1.15, 1);
+    grp.add(band);
+    grp.add(mesh(rbox(0.2, 0.15, 0.12, 0.03), dark, 0.62, 0.11, 0.27));
+    const lens = mesh(cyl(0.055, 0.03, 0.055, 20), glassMat, 0.62, 0.11, 0.335, false);
+    lens.rotation.x = Math.PI / 2;
+    grp.add(lens);
+    lamp.position.set(0.62, 0.2, 0.75);
     grp.add(lamp);
   });
 
   unit.rotation.set(0.1, -0.36, 0);
-  const BW = 5.5, BH = 4.25; // on-screen bounds of the rotated unit, world units at scale 1
+  unit.position.x = -0.32; // the clipboard overhangs on the right
+  const BW = 6.45, BH = 5.3; // on-screen bounds of the rotated unit, world units at scale 1
 
   // ---- scan markers and ghosts
   const accent = new Color(o.theme === 'dark' ? 0x6fcdb5 : 0x0f5c4d);
@@ -301,8 +372,8 @@ export function createScene(o: SceneOptions): SceneApi | null {
 
   // ---- theme
   const themes = {
-    light: { hemiSky: 0xffffff, hemiGround: 0xd5ddd8, hemi: 1.7, sun: 0xfff1dc, sunI: 3.1, lamp: 0, glass: 0.12, wood: 0xffffff, back: 0xcfe3db, accent: 0x0f5c4d },
-    dark: { hemiSky: 0x9fc4ba, hemiGround: 0x0e1412, hemi: 0.5, sun: 0xa9d9cd, sunI: 0.55, lamp: 14, glass: 2.4, wood: 0x33413c, back: 0x1c2622, accent: 0x6fcdb5 },
+    light: { hemiSky: 0xffffff, hemiGround: 0xd5ddd8, hemi: 1.7, sun: 0xfff1dc, sunI: 3.1, lamp: 0, glass: 0.12, wood: 0xdfe6e1, back: 0x33403b, accent: 0x0f5c4d },
+    dark: { hemiSky: 0x9fc4ba, hemiGround: 0x0e1412, hemi: 0.5, sun: 0xa9d9cd, sunI: 0.55, lamp: 16, glass: 3, wood: 0x2f3b36, back: 0x55625c, accent: 0x6fcdb5 },
   };
   let cur = { ...themes[o.theme] };
   const cA = new Color(), cB = new Color();

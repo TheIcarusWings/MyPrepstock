@@ -11,9 +11,9 @@ export default {
   thisShort: 'EN',
 
   meta: {
-    title: 'MyPrepstock: know how long your household is covered',
+    title: 'MyPrepstock: know how long your stores will last',
     description:
-      'A free, open-source app for household emergency supplies. Track food, water and medicine, get expiry reminders and see how many days you are covered for. Offline, private, no account.',
+      'A free, open-source inventory for emergency supplies: deep pantry, stored water, fuel, meds and go-bags. Rotation reminders and days of cover. Fully offline, no account, nothing leaves your device.',
     ogAlt: 'MyPrepstock. Covered for 5 days: water runs out first.',
   },
 
@@ -39,22 +39,25 @@ export default {
   },
 
   hero: {
-    eyebrow: 'Household emergency supplies',
-    title: 'Know how long your household is covered.',
+    eyebrow: 'Inventory for preparedness',
+    title: 'Know how long your stores will last.',
     lead:
-      'MyPrepstock keeps track of the food, water, medicine and batteries you keep for emergencies: what you have, where it is and when it expires. It works offline, with no account.',
+      'MyPrepstock is an inventory for people who take preparedness seriously: deep pantry, stored water, fuel, meds, batteries and go-bags. It tracks what you have, where it is and when to rotate it, and works out your days of cover. Fully offline. No account. Nothing leaves your device.',
     cta: 'Follow on GitHub',
     cta2: 'See how it works',
     soon: 'Coming soon to the App Store and Zapstore.',
-    free: 'Free and open source',
-    demoTitle: 'Try it: scan the shelf',
-    demoHint: 'Tap an item on the shelf, or pick one here, and watch the days add up.',
+    free: 'Free · open source · offline',
+    strip: ['Works offline', 'No account, no cloud', 'Data stays on device', 'GPL-3.0, auditable', 'De-Googled Android'],
+    demoTitle: 'Try it: log the rack',
+    demoHint: 'Tap a piece of gear on the rack, or pick one here. Each one shows how the app tracks it.',
     reset: 'Start again',
-    shelfAlt: 'A tidy shelf with bottled water, jerricans, tins, pasta, a first aid kit, a lantern and a bag of dog food.',
-    sceneLabel: 'Interactive shelf. Each item can also be scanned with the buttons below.',
-    scanned: 'Scanned',
+    shelfAlt: 'A steel storage rack, neatly stocked: a go-bag, first aid kit, radio and headlamp; tins, sealed food buckets and a camping stove; water jerricans, a pack of bottled water and a bag of dog food. A paper inventory hangs on a clipboard.',
+    sceneLabel: 'Interactive storage rack. Each item can also be logged with the buttons below.',
+    scanned: 'Logged',
     announceAdded: 'Added: {name}, {qty}. Covered for {days} days.',
-    announceReset: 'Shelf reset. Nothing counted yet.',
+    announceReset: 'Rack reset. Nothing counted yet.',
+    tagEmpty: 'Tap an item to see its record',
+    tagLabels: ['Qty', 'Place', 'Date', 'Counts as'],
   },
 
   // Strings shown inside the app mockups. They follow the approved app copy.
@@ -76,7 +79,7 @@ export default {
     dogFood: 'Dog food',
     dogDetail: '3 kg at 250 g a day',
     essentials: 'Essentials',
-    essentialsDetail: 'First aid kit, lantern',
+    essentialsDetail: 'First aid, radio, stove, go-bag',
     of: 'of',
     short: 'short',
     notYet: 'Not added',
@@ -129,50 +132,51 @@ export default {
       peach: ['Pêssego em calda 820 g', '1 of 3 cans · Pantry', '68 days', '31 Jan 2027'],
     },
   },
-
-  // Items on the hero shelf. Quantities add up to the approved dashboard: 52.5 L and 32,480 kcal.
+  // Items on the hero rack. Water and food add up to the approved dashboard: 52.5 L and 32,480 kcal.
   items: {
-    water: { name: 'Mineral water 1.5 L', qty: '15 bottles', short: 'Bottled water' },
-    jerrican: { name: 'Jerrican 10 L, self-filled', qty: '3 containers', short: 'Jerricans' },
-    cans: { name: 'Tinned food', qty: '20 tins', short: 'Tins' },
-    pasta: { name: 'Pasta and rice', qty: '5 kg', short: 'Pasta and rice' },
-    aid: { name: 'First aid kit', qty: '1 kit', short: 'First aid kit' },
-    light: { name: 'Lantern and batteries', qty: '1 lantern, 8 batteries', short: 'Lantern' },
-    dog: { name: 'Dog food 3 kg', qty: '1 bag', short: 'Dog food' },
+    water: { name: 'Bottled water 1.5 L', qty: '15 bottles', short: 'Bottled water', place: 'Pantry', date: 'Best before Mar 2027', counts: '+22.5 L water' },
+    jerrican: { name: 'Jerrican 10 L, self-filled', qty: '3 containers', short: 'Jerricans', place: 'Garage', date: 'Refill by 12 Dec 2026', counts: '+30 L water' },
+    cans: { name: 'Tinned food', qty: '20 tins', short: 'Tins', place: 'Pantry', date: 'Oldest: Jan 2027', counts: '+14,000 kcal' },
+    buckets: { name: 'Rice and beans, sealed buckets', qty: '5 kg', short: 'Food buckets', place: 'Cellar', date: 'Best before Jun 2030', counts: '+18,480 kcal' },
+    aid: { name: 'First aid kit', qty: '1 kit', short: 'First aid kit', place: 'Hall cupboard', date: 'Check by Feb 2027', counts: 'Essential' },
+    radio: { name: 'Crank radio and headlamp', qty: '1 radio, 1 headlamp, 8 AA', short: 'Radio and light', place: 'Go-bag', date: 'Batteries: Aug 2029', counts: 'Essential' },
+    stove: { name: 'Camping stove and gas', qty: '1 stove, 4 canisters', short: 'Stove and gas', place: 'Garage', date: 'No expiry', counts: 'Essential' },
+    bag: { name: 'Go-bag', qty: '1 bag, 23 items', short: 'Go-bag', place: 'Hallway', date: 'Review every 6 months', counts: 'Essential' },
+    dog: { name: 'Dog food 3 kg', qty: '1 bag', short: 'Dog food', place: 'Garage', date: 'Best before Feb 2027', counts: '12 days for the dog' },
   },
 
   problem: {
     kicker: 'The problem',
-    title: 'Most emergency kits are a cupboard and a guess.',
-    lead: 'You bought the water and the tins. Then life carried on, and the shelf stopped being looked at.',
+    title: 'A stockpile you cannot count is a guess.',
+    lead: 'Buying the supplies is the easy part. Keeping them rotated, dated and counted, year after year, is where most stores quietly fall apart.',
     points: [
       {
-        title: 'Things expire quietly',
-        body: 'The tin at the back went out of date last spring. Nobody noticed, because nobody looks until the day they need it.',
+        title: 'Rotation slips',
+        body: 'First in, first out works until a new case gets pushed in front of an old one. The tins at the back age out, and you find them when it no longer helps.',
       },
       {
-        title: '“Enough” is hard to judge',
-        body: 'Is that enough water for four people and a dog? For three days, or for seven? A shelf does not say.',
+        title: 'Days of cover are a rough guess',
+        body: 'Is that 30 days of water for four people and a dog, or eleven? Shelves full of containers look reassuring. Only arithmetic says how long they last.',
       },
       {
-        title: 'Lists go stale',
-        body: 'A spreadsheet is right on the day you write it. It drifts the first time someone borrows a pack of pasta.',
+        title: 'Spreadsheets drift, cloud apps talk',
+        body: 'A spreadsheet is right on the day you write it. A cloud inventory app is worse: it puts a list of what you store, and where, on someone else’s server.',
       },
     ],
-    ledgerTitle: 'Back of the cupboard',
+    ledgerTitle: 'Back of the shelf',
     ledger: [
       ['Tinned peaches', 'Expired 7 months ago'],
-      ['Paracetamol', 'Expired 24 days ago'],
-      ['Water, 6 bottles', 'Days of cover: unknown'],
+      ['Jerrican, 20 L', 'Filled… when?'],
+      ['Gas canisters', 'Count unknown'],
       ['AA batteries', 'Bought in… 2021?'],
     ],
-    resolve: 'MyPrepstock turns the cupboard into a short, honest answer.',
+    resolve: 'MyPrepstock turns the shelves into numbers you can act on.',
   },
 
   how: {
     kicker: 'How it works',
-    title: 'One question at a time.',
-    lead: 'Adding something takes a few taps while you are putting the shopping away. No forms to fill in.',
+    title: 'Logging a case takes seconds.',
+    lead: 'One question at a time, while you are putting stock away. No forms to fill in, and no signal needed.',
     steps: [
       {
         n: '1',
@@ -197,41 +201,48 @@ export default {
   },
 
   ready: {
-    kicker: 'The readiness dashboard',
-    title: 'One number for the whole household.',
-    lead: 'Tell MyPrepstock who lives with you. It works out the water and food you would need each day, then shows how long your stock would last and what runs out first.',
+    kicker: 'Days of cover',
+    title: 'One number, for the horizon you choose.',
+    lead: 'Set your household and your target: 72 hours, two weeks, 30 days, 90 days. MyPrepstock works out the water and food you need per day, how long your stores would last and which runs out first.',
     coveredFor: 'Covered for',
     days: 'days',
     day: 'day',
-    target: 'of a 7-day target',
-    calcTitle: 'Try a different household',
-    calcHint: 'Same stock on the shelf: 52.5 L of water and 32,480 kcal of food.',
+    target: 'of a {n}-day target',
+    calcTitle: 'Run your own numbers',
+    calcHint: 'Nothing you enter here is stored or sent anywhere.',
     adults: 'Adults',
     children: 'Children',
     dogs: 'Dogs',
     fewer: 'One fewer: {label}',
     more: 'One more: {label}',
+    targetLabel: 'Target',
+    targets: [['3', '72 h'], ['14', '14 days'], ['30', '30 days'], ['90', '90 days']],
+    waterStored: 'Water stored',
+    foodStored: 'Food stored',
     water: 'Water',
     food: 'Food',
     perDay: 'a day',
+    shortBy: 'short by',
+    surplus: 'target met',
     waterFirst: 'Water runs out first.',
     foodFirst: 'Food runs out first.',
     both: 'Water and food run out together.',
-    met: 'The 7-day target is met.',
-    gapsTitle: 'It also shows the gaps',
+    met: 'Target met.',
+    tankLabel: 'Water tank: filled to {pct} % of the target',
+    gapsTitle: 'It lists the gaps, too',
     gaps: [
       ['Add 17.5 L of water', 'For example 12 bottles of 1.5 L'],
       ['Add 5,320 kcal of food', 'About one more day for your household'],
       ['2 essentials missing', 'Battery radio · Whistle'],
     ],
     defaults:
-      'Defaults: 3 L of water per person and 1 L per dog each day, 2,000 kcal per adult and 1,400 per child. You can change every one of them.',
+      'Defaults: 3 L of water per person and 1 L per dog each day, 2,000 kcal per adult and 1,400 per child. Every figure is yours to change. Items with no volume or energy value are listed as “not counted”, never guessed.',
   },
 
   rotate: {
     kicker: 'Rotation and reminders',
-    title: 'Use it before it expires. Replace it before you need it.',
-    lead: 'Every batch has its own date. MyPrepstock tells you in good time, so things get eaten rather than thrown away.',
+    title: 'First in, first out. Without the clipboard.',
+    lead: 'Every batch carries its own date and place. MyPrepstock tells you what to use next and what to replace, in good time, so stock gets eaten rather than binned.',
     ladderTitle: 'Three reminders, then a clear flag',
     ladder: [
       { badge: '90 days', title: 'Time to plan a replacement', cls: 'b90' },
@@ -241,16 +252,20 @@ export default {
     ],
     cards: [
       {
+        title: 'Use oldest first',
+        body: 'Several batches of the same product, each with its own date. One tap sorts the list so the oldest stock is always the next out.',
+      },
+      {
         title: 'Water has two clocks',
-        body: 'Sealed bottles follow the date on the label. Containers you filled yourself are counted from the fill date and come round for a refill every 6 months.',
+        body: 'Sealed bottles follow the date on the label. Jerricans and tanks you filled yourself are counted from the fill date and come round for a refill every 6 months.',
       },
       {
-        title: 'A kit review twice a year',
-        body: 'Every six months, a short checklist: quantities, dates, water and batteries. Ten minutes, then it is done until next time.',
+        title: 'Kit review, twice a year',
+        body: 'Every six months, a short checklist for the whole kit and the go-bag: quantities, dates, water, batteries, meds.',
       },
       {
-        title: 'Reminders that stay on the phone',
-        body: 'Notifications are scheduled on your device. No server sends them, so they arrive with or without a connection.',
+        title: 'Reminders that need no network',
+        body: 'Notifications are scheduled on the device itself. No server sends them, so they still arrive when the grid or the network does not.',
       },
     ],
     notifApp: 'MyPrepstock',
@@ -260,22 +275,22 @@ export default {
   },
 
   privacy: {
-    kicker: 'Offline and private by design',
-    title: 'Your inventory is nobody else’s business.',
-    lead: 'There is no account and no server holding your list. Everything is stored on your phone and works without a connection.',
+    kicker: 'Offline, private, yours',
+    title: 'Nobody knows what you have stored, or where.',
+    lead: 'An inventory of your supplies is not something to hand to a cloud service. MyPrepstock has no account and no server: the whole list lives on your device and works with no connection at all.',
     cards: [
-      { title: 'Works offline', body: 'Inventory, dashboard, scanning, the expiring list and reminders all work with no internet. Useful on the day the network is down.' },
-      { title: 'No account', body: 'No sign-up, no email address, no password. Open the app and start scanning.' },
-      { title: 'No tracking', body: 'No analytics, no advertising SDKs, no crash reporters phoning home. The same is true of this website.' },
+      { title: 'Works with the grid down', body: 'Inventory, dashboard, barcode scanning, the expiring list and reminders all run on the device. No signal needed, on the day or any other.' },
+      { title: 'No account, no cloud', body: 'No sign-up, no email address, no password, no sync server. There is nothing to breach, leak or hand over.' },
+      { title: 'No tracking', body: 'No analytics, no advertising SDKs, no crash reporters phoning home. The same goes for this website.' },
     ],
     ledgerTitle: 'What leaves your device',
     ledgerOn: 'One thing, and only when you scan a new barcode.',
     ledgerOff: 'Nothing at all.',
     rows: [
       ['Your inventory and quantities', 'Stays on the device'],
+      ['Storage locations', 'Stays on the device'],
       ['Household size and targets', 'Stays on the device'],
-      ['Expiry dates and reminders', 'Stays on the device'],
-      ['Export files', 'Created by you, kept where you put them'],
+      ['Export files and the printed sheet', 'Created by you, kept where you put them'],
     ],
     lookupRow: 'Barcode number',
     lookupOn: 'Sent to Open Food Facts to find the product name',
@@ -287,13 +302,13 @@ export default {
 
   open: {
     kicker: 'Open source',
-    title: 'Free, open source and friendly to de-Googled phones.',
-    lead: 'MyPrepstock is published under the GPL-3.0 licence. Anyone can read the code, check what it does and help improve it. It is paid for by voluntary donations, never by your data.',
+    title: 'Auditable code. No Google required.',
+    lead: 'You should not have to take a privacy claim on trust. MyPrepstock is published under the GPL-3.0 licence, so anyone can read the code, build it and check what it does.',
     points: [
       { title: 'GPL-3.0', body: 'The source stays free. An extra permission allows app-store distribution.' },
-      { title: 'No Google services', body: 'The Android build needs no Play Services, no Firebase and no Google push.' },
+      { title: 'De-Googled Android', body: 'The Android build needs no Play Services, no Firebase and no Google push. It is built to run on systems such as GrapheneOS, CalyxOS and LineageOS.' },
       { title: 'Zapstore', body: 'Android releases are signed and distributed over Nostr through Zapstore.' },
-      { title: 'Donations, not ads', body: 'No adverts, no subscriptions. Tips are optional.' },
+      { title: 'Free, no strings', body: 'No adverts, no subscription, no account. The whole app is free.' },
     ],
     platformsTitle: 'Where it will run',
     platforms: [
@@ -305,13 +320,15 @@ export default {
   },
 
   extras: {
-    kicker: 'Also in version 1',
-    title: 'The small things a real cupboard needs.',
+    kicker: 'Built for a real store room',
+    title: 'More than food and water.',
     items: [
-      { title: 'Places and batches', body: 'Pantry, garage, go-bag. The same product can sit in several places with different dates.' },
-      { title: 'Export and import', body: 'Save everything to a file you control and bring it back on another phone.' },
-      { title: 'Printable inventory sheet', body: 'A clean PDF for the inside of the cupboard door, for when the phone is flat.' },
+      { title: 'A paper inventory', body: 'Print the whole inventory as a clean PDF sheet for the store-room door or the go-bag. It works when no device does.' },
+      { title: 'Export to your own files', body: 'Save everything to a file you control: USB stick, encrypted drive, wherever you trust. Import it on another device.' },
+      { title: 'Go-bags and locations', body: 'Pantry, cellar, garage, vehicle, go-bag. The same product can sit in several places, each batch with its own date.' },
+      { title: 'Fuel, batteries, meds, first aid', body: 'Every item has a category, quantity, place, notes and an optional expiry date, with an essentials checklist for the things that are not food.' },
       { title: 'Pets count too', body: 'Dogs and cats get their own water and food targets.' },
+      { title: 'Scan or type', body: 'Barcode scanning is quick, and anything without a barcode is added by hand in the same few taps.' },
     ],
   },
 
@@ -333,44 +350,48 @@ export default {
       },
       {
         q: 'What will it cost?',
-        a: 'Nothing. The app is free, with no adverts and no subscription. If it is useful to you, you will be able to leave an optional tip.',
+        a: 'Nothing. The app is free and open source, with no adverts, no subscription and no account.',
       },
       {
-        q: 'Do I need an account?',
-        a: 'No. There is no sign-up of any kind. Your inventory is stored on your device.',
-      },
-      {
-        q: 'Does it work without internet?',
+        q: 'Does it work with no internet at all?',
         a: 'Yes. Viewing and editing your inventory, scanning barcodes, the dashboard, the expiring list and reminders all work offline. Only the name lookup for a barcode you have never scanned needs a connection, and you can type the name instead.',
       },
       {
         q: 'What data leaves my phone?',
-        a: 'Only the barcode number of a product you scan, which is sent to Open Food Facts to look up its name. You can turn that off in settings. Nothing else is sent anywhere.',
+        a: 'Only the barcode number of a product you scan, which is sent to Open Food Facts to look up its name. You can turn that off in settings. Your inventory, quantities and locations are never sent anywhere.',
       },
       {
-        q: 'How is “days covered” worked out?',
+        q: 'Is there cloud sync or backup?',
+        a: 'No. Version 1 has no sync and no server. To back up or move to another device, export a file, carry it however you like and import it. A printable paper inventory is there as a last resort.',
+      },
+      {
+        q: 'Can I set a 30-day or 90-day target?',
+        a: 'Yes. The target is a number of days you choose, and the dashboard shows your cover against it, with the gaps listed.',
+      },
+      {
+        q: 'How is “days of cover” worked out?',
         a: 'From your household. Water needed per day is people × litres per person, plus pets. Food is counted in kilocalories per adult and per child. Your cover is the lower of the two, and the app names which one runs out first. Items with no volume or energy value are listed as “not counted” rather than guessed.',
       },
       {
-        q: 'Can I move my data to another phone?',
-        a: 'Yes, with export and import: the app writes a file, you move it however you like, and import it on the other device. There is no cloud sync in version 1.',
+        q: 'Can it track things that are not food?',
+        a: 'Yes: fuel, batteries, medicine, first aid, pet supplies and anything else you keep, each with a quantity, a place, notes and an optional date. Only water and food count towards days of cover; the rest feeds the essentials checklist and the reminders.',
       },
       {
-        q: 'Is this an app for “preppers”?',
-        a: 'It is for ordinary households. Many civil protection authorities suggest keeping a few days of water, food and essentials at home. MyPrepstock helps you do that calmly and keep it up to date.',
+        q: 'Does it run on GrapheneOS or other de-Googled phones?',
+        a: 'That is a design requirement. The Android build uses no Google Play Services, and reminders are local notifications rather than Google push.',
       },
     ],
   },
 
   final: {
-    title: 'A few days of supplies, kept in order.',
+    title: 'Your stores, counted and in date.',
     lead: 'Coming soon to the App Store and Zapstore. Follow the project to know when it is ready.',
     cta: 'Follow on GitHub',
     cta2: 'Questions? See support',
   },
 
   footer: {
-    tagline: 'Household emergency supplies, ready when you need them.',
+    tagline: 'Your emergency supplies, counted, rotated and ready. Offline.',
     project: 'Project',
     help: 'Help',
     legal: 'Legal',
@@ -381,7 +402,7 @@ export default {
     privacy: 'Privacy policy',
     licence: 'Licence (GPL-3.0)',
     off: `Product names come from <a href="${OFF}" rel="noopener">Open Food Facts</a>, available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">Open Database License</a>.`,
-    donate: 'MyPrepstock is free and supported by voluntary donations. There are no adverts and no tracking, in the app or on this site.',
+    free: 'MyPrepstock is free and open source. There are no adverts and no tracking, in the app or on this site.',
     marks: 'App Store is a service mark of Apple Inc. MyPrepstock is an independent project.',
     copyright: 'MyPrepstock contributors. Code under GPL-3.0.',
   },
@@ -437,7 +458,7 @@ export default {
       {
         h: 'App stores',
         p: [
-          'If you install the app from the Apple App Store or Zapstore, the store processes your download under its own privacy policy. Optional tips on iOS are handled by Apple’s In-App Purchase; we do not receive your payment details.',
+          'If you install the app from the Apple App Store or Zapstore, the store processes your download under its own privacy policy.',
         ],
       },
       {
@@ -504,8 +525,8 @@ export default {
         a: 'No. We never have your data, so we cannot restore it. An export file is your backup.',
       },
       {
-        q: 'How can I support the project?',
-        a: 'Report problems, suggest improvements, help translate or contribute code on GitHub. A way to leave an optional tip will be available when the app is released.',
+        q: 'How can I help?',
+        a: 'Report problems, suggest improvements, help translate or contribute code on GitHub.',
       },
     ],
   },
