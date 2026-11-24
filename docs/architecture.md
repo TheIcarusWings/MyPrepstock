@@ -2,7 +2,7 @@
 
 Status: T1 deliverable, 24 Nov 2026. Every implementation brief (T2–T30) is written from this document.
 
-**How to read it.** Sections are numbered and rules inside them are numbered, so a brief can say "implement §8.5". Type names refer to [`app/src/domain/types.ts`](../app/src/domain/types.ts) and the store list to [`app/src/data/schema.ts`](../app/src/data/schema.ts); those two files and this document must stay consistent. Decisions are recorded in [`docs/adr/`](adr/). Items marked **[DECISION — owner to confirm]** are collected in §20.
+**How to read it.** Sections are numbered and rules inside them are numbered, so a brief can say "implement §8.5". Type names refer to [`app/src/domain/types.ts`](../app/src/domain/types.ts) and the store list to [`app/src/data/schema.ts`](../app/src/data/schema.ts); those two files and this document must stay consistent. Decisions are recorded in [`docs/adr/`](adr/). Owner decisions are marked **[Owner decision, 24 Nov 2026]** and collected in §20.
 
 **Reference date.** All worked examples use the canvas sample household on **24 Nov 2026**: 2 adults, 1 child, 1 dog, a 7-day target, and the inventory in Appendix A.
 
@@ -192,7 +192,7 @@ General rules:
 | `foodGPerDay` | int, g | `PET_DEFAULTS[type]` | 0–10000 |
 | `sortOrder` | int | next | — |
 
-`PET_DEFAULTS`: dog 1000 ml and 250 g (canvas: "typical amounts for a medium dog"); cat 250 ml and 70 g; other 0 and 0. Changing the type of a card whose values still equal the old type's defaults replaces them with the new defaults. **[DECISION — owner to confirm]** the cat figures (Q7).
+`PET_DEFAULTS`: dog 1000 ml and 250 g (canvas: "typical amounts for a medium dog"); cat 250 ml and 70 g; other 0 and 0. Changing the type of a card whose values still equal the old type's defaults replaces them with the new defaults. **[Owner decision, 24 Nov 2026]** the cat figures (Q7).
 
 ### 4.3 Settings (store `settings`, one row, id `settings`, sync)
 
@@ -236,7 +236,7 @@ Custom categories: UUIDv7 id, `builtIn: false`, `name` required (1–40 chars, u
 
 ### 4.5 Location (store `locations`, sync)
 
-Seeded at first run with fixed ids so two devices agree: `loc_pantry`, `loc_garage`, `loc_go_bag`, `loc_bathroom` (`nameKey` `pantry`, `garage`, `goBag`, `bathroom`). User locations have UUIDv7 ids and a `name` (1–40 chars, unique among live locations ignoring case). A location with live batches cannot be deleted; the UI offers "move its batches to…" first. Deleting a location clears `usualLocationId` on products that pointed to it. **[DECISION — owner to confirm]** seeding these four (Q8).
+Seeded at first run with fixed ids so two devices agree: `loc_pantry`, `loc_garage`, `loc_go_bag`, `loc_bathroom` (`nameKey` `pantry`, `garage`, `goBag`, `bathroom`). User locations have UUIDv7 ids and a `name` (1–40 chars, unique among live locations ignoring case). A location with live batches cannot be deleted; the UI offers "move its batches to…" first. Deleting a location clears `usualLocationId` on products that pointed to it. **[Owner decision, 24 Nov 2026]** seeding these four (Q8).
 
 ### 4.6 Product (store `products`, sync)
 
@@ -354,7 +354,7 @@ Shape in `types.ts`. T6 supplies the Portugal values (`waterMlPerPersonPerDay`, 
 | Energy | `32,480 kcal` | same |
 
 4. Display values are **rounded half-up for stock and targets** and never feed back into calculations. "Days" figures are computed from canonical integers (§8.2) and are identical in both systems.
-5. **[DECISION — owner to confirm]** "Imperial" means US customary units (Q6).
+5. **[Owner decision, 24 Nov 2026]** "Imperial" means US customary units (Q6).
 6. Counting units (`UnitId`) are translated with plurals: `units.bottle` → "bottle" / "bottles" / "garrafa" / "garrafas". `custom` shows `unitLabel` unchanged.
 
 ### 5.2 Dates and time zones
@@ -499,7 +499,7 @@ The dashboard prints the arithmetic: "3 people × 3 L + 1 dog × 1 L = 10 L a da
 
 ### 8.2 Stock and "covered for X days"
 
-A batch is **countable** when it is live, `quantity ≥ 1`, and not expired (`expiryDate === null || expiryDate >= today`). Self-filled water is always countable, also past its refill-by date (overdue water is still water; the Expiring list handles the nudge). **[DECISION — owner to confirm]** expired stock is excluded from cover (Q3).
+A batch is **countable** when it is live, `quantity ≥ 1`, and not expired (`expiryDate === null || expiryDate >= today`). Self-filled water is always countable, also past its refill-by date (overdue water is still water; the Expiring list handles the nudge). **[Owner decision, 24 Nov 2026]** expired stock is excluded from cover (Q3).
 
 ```
 waterStockMl = Σ over countable batches of products with category.role = 'water' and volumeMl ≠ null:
@@ -541,17 +541,16 @@ The per-unit kcal values in the food row are fixture values chosen so the canvas
 ### 8.3 Overall cover, limiting factor, "not counted"
 
 ```
-coverDays = min(water.days, food.days)                  // null if either is null
-limiting  = 'water' if water.days < food.days
-          = 'food'  if food.days  < water.days
-          = 'both'  if equal
+candidates = [water.days, food.days] ++ [p.cover.days for p in petFood if p.cover.days ≠ null]
+coverDays  = null if water.days = null or food.days = null else min(candidates)
+limiting   = every resource in candidates whose days = coverDays   // 'water' | 'food' | { petFood: petType }
 headlineDays = floor(coverDays)                         // the big number: whole days, rounded down
 filledDayCells = min(targetDays, headlineDays)          // the row of day cells
 ```
 
-Example: `min(5.2, 6.0) = 5.2`, limiting `water`. Headline "Covered for **5** days of your 7-day target"; sub-line "Water runs out first. Food would last 6 days." (`floor(6.0) = 6`). The Coverage rows show the one-decimal values "5.2 days" and "6.0 days" (always one decimal; pt-PT "5,2 dias").
+Example: `min(5.2, 6.0, 12.0) = 5.2`, limiting `[water]`. Headline "Covered for **5** days of your 7-day target"; sub-line "Water runs out first. Food would last 6 days." (`floor(6.0) = 6`). The Coverage rows show the one-decimal values "5.2 days" and "6.0 days" (always one decimal; pt-PT "5,2 dias"). If dog food were the lowest, the sub-line would read "Dog food runs out first." (pt-PT "A comida do cão acaba primeiro."). When several resources tie, the sub-line names them in the order water, food, pet food ("Water and food run out first."). A pet type with `days = null` (no daily food set) is not a candidate.
 
-**[DECISION — owner to confirm]** the design README says the overall figure is rounded down to one decimal, while the dashboard headline shows a whole number. This spec keeps `coverDays` at one decimal and floors it again for the headline only (Q1). **[DECISION — owner to confirm]** pet food has its own row and its own gap line but does not lower the headline (Q2).
+Owner decisions (24 Nov 2026): the headline shows whole days while `coverDays` stays at one decimal (Q1); **pet food is part of the household and can limit the headline** (Q2).
 
 **Not counted.** `notCounted` lists each product that has at least one live batch and cannot be counted:
 
@@ -749,7 +748,7 @@ The count beside the heading ("4 gaps") is the number of rows. With all targets 
 
 ### 8.13 Actions on the Expiring list
 
-Swipe left on a row, or press and hold. All act on **the whole batch** and show the Undo toast. **[DECISION — owner to confirm]** "direct" is read as "the whole batch, no amount prompt" (Q5).
+Swipe left on a row, or press and hold. All act on **the whole batch** and show the Undo toast. **[Owner decision, 24 Nov 2026]** "direct" is read as "the whole batch, no amount prompt" (Q5).
 
 | Action | Effect |
 |---|---|
@@ -797,7 +796,7 @@ Other entries: "Add without barcode" → `manual` or `water` (see 9.6); "Add bat
 
 `day` is a sub-step of `exp` and is not in the order. `scan` is the state before `start`.
 
-**[DECISION — owner to confirm]** `foundNew` (found in Open Food Facts or the cache but not yet in the inventory) is described in the canvas overview note but not drawn in the prototype; the order above follows the note (Q9).
+**[Owner decision, 24 Nov 2026]** `foundNew` (found in Open Food Facts or the cache but not yet in the inventory) is described in the canvas overview note but not drawn in the prototype; the order above follows the note (Q9).
 
 ### 9.3 Initial state on `start`
 
@@ -851,7 +850,7 @@ Details:
 
 1. **Quick rows** are computed from `today`: `+6 mo` = month of `addMonths(today, 6)`, `+1 yr` = 12, `+2 yr` = 24. On 24 Nov 2026: **May 2027, Nov 2027, Nov 2028**.
 2. **Year pager:** starts at `today`'s year + 1; cannot go below `today`'s year. Months before the current month in the current year are allowed (an item can already be expired).
-3. **Fill-date rows** (water): Today, Yesterday, A week ago, each with "refill by" (§8.8), plus "Another date" opening the date picker (past dates only). **[DECISION — owner to confirm]** the fourth row is not in the prototype (Q10).
+3. **Fill-date rows** (water): Today, Yesterday, A week ago, each with "refill by" (§8.8), plus "Another date" opening the date picker (past dates only). **[Owner decision, 24 Nov 2026]** the fourth row is not in the prototype (Q10).
 4. **Pack chips:** 6 / 12 / 24; for water 1 / 2 / 4.
 5. **Quantity hint:** water with a volume → "12 bottles = 18 L, about 1.8 days of water for your household."; `water` kind → "2 × 10 L = 20 L, about 2.0 days of water. Each container keeps its fill date."; otherwise "You can change the unit under Add details."
 6. **Location step:** live locations in `sortOrder`; highlighted = `locationId ?? settings.lastUsedLocationId`, tagged "Last used"; for `known` the usual place is tagged "Usual place"; last row "New location" opens a name prompt, creates the location and picks it.
@@ -883,8 +882,8 @@ For `known` the Location chip is present from the first step (the usual place), 
 | No barcode | Name step | — | "No barcode. Remembered by name" |
 | Self-filled water | Name step with size chips; "When did you fill it?"; "How many containers?" | "Self-filled water is rotated 6 months after the fill date." (the configured interval) | "Garage · each container keeps its fill date for rotation" |
 
-- **Entry to self-filled water:** "Add without barcode" opens an action sheet with "An item" and "A water container you fill yourself". **[DECISION — owner to confirm]** the Scan artboard shows only two secondary actions while the prototype lists water as its own entry (Q11).
-- **"Add it to Open Food Facts later":** opens `https://world.openfoodfacts.org/product/<barcode>` in the system browser. The app uploads nothing. **[DECISION — owner to confirm]** (Q12).
+- **Entry to self-filled water:** "Add without barcode" opens an action sheet with "An item" and "A water container you fill yourself". **[Owner decision, 24 Nov 2026]** the Scan artboard shows only two secondary actions while the prototype lists water as its own entry (Q11).
+- **"Add it to Open Food Facts later":** opens `https://world.openfoodfacts.org/product/<barcode>` in the system browser. The app uploads nothing. **[Owner decision, 24 Nov 2026]** (Q12).
 - **Manual barcode entry** ("Enter barcode manually"): a numeric field; on submit it goes through §9.1 exactly like a scan.
 
 ### 9.7 Saving
@@ -1020,7 +1019,7 @@ export interface OffAttribution {
 1. **Request.** `GET {BASE}/api/v3.6/product/{barcode}.json?fields=code,product_name,brands,quantity,product_quantity,product_quantity_unit,nutriments,categories_tags,lang&lc={en|pt}`
    - `BASE` = `https://world.openfoodfacts.org` in production builds; `https://world.openfoodfacts.net` (staging, basic auth `off:off`) in development and tests, selected by `VITE_OFF_BASE`. A unit test asserts that a production build contains no `.net` host.
    - Headers on native: `User-Agent: MyPrepstock/<appVersion> (hello@myprepstock.com)`, `Accept: application/json`. The call uses `CapacitorHttp.get` directly; the global `fetch` patch stays disabled (`CapacitorHttp: { enabled: false }`).
-   - On the PWA the browser sets its own User-Agent; the client adds `&app_name=MyPrepstock&app_version=<appVersion>` to identify itself. **[DECISION — owner to confirm]** whether Open Food Facts accepts this as identification is unconfirmed (Q16).
+   - On the PWA the browser sets its own User-Agent; the client adds `&app_name=MyPrepstock&app_version=<appVersion>` to identify itself. **[Owner decision, 24 Nov 2026]** whether Open Food Facts accepts this as identification is unconfirmed (Q16).
    - Nothing else is sent: no cookies (`credentials: 'omit'`), no device or user id, no other query parameters.
    - Timeout 10 s. The add flow stops waiting after 4 s (§9.1) while the request continues; a late result is stored in the cache and attached as a suggestion.
 2. **Response handling** (`mapProduct.ts`): HTTP 200 with a `product` object → found. HTTP 404, or a body whose result says the product was not found → not found. HTTP 429 or 503 → rate-limited. Anything else → `error`. T15 confirms the exact v3.6 body shape against staging and records it in `tests/fixtures/off/`.
@@ -1096,7 +1095,7 @@ All reminders fire at `settings.notificationTime` local time on their fire date.
 | Kind | One reminder per | Key | Fire date | Condition |
 |---|---|---|---|---|
 | `expiry` | (expiry date, threshold) | `exp:<dueDate>:<days>` | `dueDate − days` | threshold `enabled`; at least one live, unsnoozed batch of a `standard` product with that expiry date |
-| `refill` | (refill-by date, threshold) | `refill:<dueDate>:<days>` | `dueDate − days` | same, for `waterContainer` batches, using §8.8. **[DECISION — owner to confirm]** refill reminders reuse the three thresholds (Q14) |
+| `refill` | (refill-by date, threshold) | `refill:<dueDate>:<days>` | `dueDate − days` | same, for `waterContainer` batches, using §8.8. **[Owner decision, 24 Nov 2026]** refill reminders reuse the three thresholds (Q14) |
 | `kitReview` | next review date | `kit:<date>` | the review date | `kitReviewEnabled` |
 | `snooze` | (batch, date) | `snooze:<batchId>:<date>` | `snoozedUntil` | batch still live |
 
@@ -1219,7 +1218,8 @@ export interface BackupService {
 1. **Format:** exactly the export file (§10.5.1) with `kind: 'snapshot'`, minified. One format means one validator and one restore path.
 2. **Location:** `Directory.Data`, folder `snapshots/`.
    - iOS: the app's Documents directory, included in iCloud and computer backups. `UIFileSharingEnabled` stays off, so the folder is not shown in the Files app.
-   - Android: the app's internal files directory, private to the app and included in the system's device backup or transfer where the user has one (Seedvault on de-Googled systems). `android:allowBackup="true"`, with backup rules that include `files/snapshots/` and exclude the WebView's data. **[DECISION — owner to confirm]** (Q15).
+   - Android: the app's internal files directory, private to the app. `android:allowBackup="true"` with `android:dataExtractionRules` (API 31+) and `android:fullBackupContent` (API ≤ 30): **device-to-device transfer** includes `files/snapshots/` and excludes the WebView's data; **cloud backup excludes everything** (so nothing goes to Google Drive). Consequence: OS cloud-backup transports (Google Drive, and Seedvault, which uses the same channel) carry no inventory; users back up with the export file. **Owner decision (24 Nov 2026, Q15).**
+   - iOS: the normal iCloud/device backup includes the snapshot folder (Apple-controlled, user-controlled). The privacy policy states both platform behaviours.
    - PWA: `supported = false`. The PWA calls `navigator.storage.persist()` once after onboarding and shows the "Last backup … ago" nudge on Export & import; Export is its backup path.
 3. **Files and retention:**
    - `latest.json`: rewritten on every snapshot.
@@ -1324,7 +1324,7 @@ Numbers use `.` and no thousands separators in every language. A text cell that 
 
 **I1. Pre-checks.** Size ≤ 20 MB; parses; `format` and versions accepted; every row valid (§10.5.4). Otherwise an `ImportError` and nothing else happens.
 
-**I2. Restore mode.** If this device is "empty" (no products and onboarding not completed), a JSON import replaces everything (`replaceAll`), including household and settings; the preview says so (`restoresSettings: true`). Otherwise household, pets and settings in the file are **ignored**, and the preview footer says "Household and settings on this phone are kept." **[DECISION — owner to confirm]** (Q13).
+**I2. Restore mode.** If this device is "empty" (no products and onboarding not completed), a JSON import replaces everything (`replaceAll`), including household and settings; the preview says so (`restoresSettings: true`). Otherwise household, pets and settings in the file are **ignored**, and the preview footer says "Household and settings on this phone are kept." **[Owner decision, 24 Nov 2026]** (Q13).
 
 **I3. Matching** (non-empty device). Locations and categories match by id, else by name ignoring case, else they are created. Each imported **live** product matches a local live product by, in order: same `id`; same non-null `barcode`; same name ignoring case and accents **and** same category. Imported batches of a matched product match local live batches by `id`, else by merge key (§8.6, after mapping ids).
 
@@ -1732,7 +1732,7 @@ frame-ancestors 'none'
 3. The one exception: when a barcode new to the device is scanned, its number is sent to Open Food Facts (a third party, with its own terms and privacy policy) to fetch the product name, size and nutrition values. Open Food Facts receives the barcode, the app's name and version, and the device's IP address. This can be switched off in Settings; nothing is sent while the device is offline or the switch is off.
 4. Camera: used only to read barcodes, on the device; no image is stored or sent.
 5. Notifications are created on the device; no push service is involved.
-6. Backups: export files go only where the user sends them through the share sheet. On iPhone and Android the app keeps an automatic safety copy in its private storage, which is included in the user's own device backup (for example iCloud) if they have one enabled.
+6. Backups: export files go only where the user sends them through the share sheet. On iPhone and Android the app keeps an automatic safety copy in its private storage, which is included in the user's own iPhone backup (iCloud or computer) if they have one enabled. On Android it is carried only by a direct transfer to a new phone; it is never sent to Google Drive or any other cloud backup.
 7. Tips on iOS are processed by Apple; the project receives no personal data from them. The Android donation link opens an external site.
 8. Web app: the hosting provider (Vercel) receives the usual request data (IP address, user agent) when the app's files are loaded.
 9. Deleting the app, or "Delete all data", removes everything.
@@ -1846,7 +1846,7 @@ frame-ancestors 'none'
 | Camera permission: allow, deny, re-enable from Settings | ✔ | ✔ |
 | Notifications: pre-permission, system prompt, delivery at the chosen time, tap opens the right screen, grouping | ✔ | ✔ (also: delivery after reboot, in Doze, with battery optimisation on and off) |
 | Notification cap: 80 dated batches → 60 pending, top-up after opening | ✔ | ✔ |
-| Snapshot file written; delete app data / reinstall from device backup → Restore screen | ✔ (iCloud or Finder backup) | ✔ (Seedvault where available) |
+| Snapshot file written; delete app data / reinstall from device backup → Restore screen | ✔ (iCloud or Finder backup) | ✔ via device-to-device transfer to a new phone (cloud backup is excluded by design) |
 | Export through the share sheet to Files / a file manager; import back | ✔ | ✔ |
 | PDF share and print | ✔ (AirPrint) | ✔ |
 | Tip jar with a sandbox account | ✔ | n/a (donation link opens the browser) |
@@ -2067,30 +2067,30 @@ Shared across all screen tasks (T7–T13, T16): pages go under `ui/pages/<area>/
 
 ---
 
-## 20. Open questions (owner to confirm)
+## 20. Owner decisions (resolved 24 Nov 2026)
 
-Each item is marked **[DECISION — owner to confirm]** where it appears. The spec is complete without an answer: the stated choice is what gets built unless the owner changes it.
+The owner approved all items on 24 Nov 2026. The "Choice made here" column is what gets built, except where the **Resolution** column says otherwise.
 
-| # | Question | Choice made here | Where |
-|---|---|---|---|
-| Q1 | The design README says overall cover is rounded down to one decimal; the dashboard headline shows a whole number ("Covered for 5 days"). | Keep `coverDays` at one decimal (5.2); the headline alone shows it floored to a whole day (5). | §8.3 |
-| Q2 | Does pet food limit the headline? | No. Pet food has its own row and gap line; the headline is the lower of water and food only. Pet water is part of the water target. | §8.3 |
-| Q3 | Does expired stock count toward cover? | No. Expired food, water and pet food are excluded and listed as "not counted (expired)". Self-filled water past its refill date still counts. | §8.2 |
-| Q4 | **Scanner conflict.** `CLAUDE.md` and the Scan canvas notes say "native scanner plugin on iOS and Android, ZXing-wasm only as the PWA fallback". The confirmed plan says zxing-wasm on all platforms because every ready-made Capacitor scanner plugin links Google ML Kit on Android. | Follow the plan: one WASM scanner everywhere (ADR-0003), with T24 as an optional iOS-only native spike. `CLAUDE.md` should be updated by the owner to match. | §10.1 |
-| Q5 | Do "Used", "Replaced" and "Donate" on the Expiring list act on the whole batch? | Yes, the whole batch, with Undo. Partial use is done from item detail. | §8.13 |
-| Q6 | What does "Imperial" mean? | US customary units (US gallons, fl oz, lb, oz), display only. | §5.1 |
-| Q7 | Default daily amounts for a cat (the canvas only gives a dog: 1 L, 250 g). | Cat 250 ml and 70 g; other 0 and 0. App defaults, editable, not official guidance. | §4.2 |
-| Q8 | Are Pantry, Garage, Go-bag and Bathroom seeded as starting locations? | Yes, seeded with fixed ids, renamable and deletable. | §4.5 |
-| Q9 | Add-flow path for a product found in Open Food Facts but not yet in the inventory (described in the canvas overview note, not drawn in the prototype). | Found sheet → category (only if no confident hint) → expiry → quantity → location → saved. | §9.2 |
-| Q10 | Self-filled water: the prototype offers Today / Yesterday / A week ago only. | Add a fourth row, "Another date". | §9.4 |
-| Q11 | Where is the entry to "self-filled water container"? The Scan artboard has two secondary actions; the prototype lists water as a separate entry. | "Add without barcode" opens an action sheet: "An item" / "A water container you fill yourself". | §9.6 |
-| Q12 | What does "Add it to Open Food Facts later (optional)" do? | Opens the product's Open Food Facts page in the system browser. The app uploads nothing. | §9.6 |
-| Q13 | Import into a phone that already has data: should household and settings from the file be applied? | No. They are applied only when the phone is empty (restore). | §10.5.3 |
-| Q14 | Refill reminders for self-filled water. | They use the same three thresholds and the same time of day as expiry reminders, with refill wording. | §10.3.1 |
-| Q15 | Android device backup. | `allowBackup` on, limited to the snapshot folder, so a phone transfer or Seedvault backup carries the inventory. The privacy policy says so (§15.3 item 6). | §10.4 |
-| Q16 | PWA identification to Open Food Facts (a browser cannot set the User-Agent). | Send `app_name` and `app_version` query parameters. Whether Open Food Facts treats these as identification on reads is unconfirmed (research note); T15 checks. | §10.2 |
-| Q17 | Inputs still owed by the owner, carried from the design README. | Android donation URL (the row is hidden until set), tip prices (set in App Store Connect), `hello@myprepstock.com` forwarding (used in the User-Agent). | §10.7, §10.2 |
-| Q18 | Portugal preset values (3 L, the 8-item list, the source link). | Treated as inputs from T6; nothing in this spec asserts them as official. If the official source differs from the canvas, T6 reports it. | §4.15 |
+| # | Question | Choice made here | Where | Resolution |
+|---|---|---|---|---|
+| Q1 | The design README says overall cover is rounded down to one decimal; the dashboard headline shows a whole number ("Covered for 5 days"). | Keep `coverDays` at one decimal (5.2); the headline alone shows it floored to a whole day (5). | §8.3 | Approved. |
+| Q2 | Does pet food limit the headline? | No. Pet food has its own row and gap line; the headline is the lower of water and food only. Pet water is part of the water target. | §8.3 | **Changed:** pet food CAN limit the headline (§8.3 updated, `Readiness.limiting` is now an array). |
+| Q3 | Does expired stock count toward cover? | No. Expired food, water and pet food are excluded and listed as "not counted (expired)". Self-filled water past its refill date still counts. | §8.2 | Approved. |
+| Q4 | **Scanner conflict.** `CLAUDE.md` and the Scan canvas notes say "native scanner plugin on iOS and Android, ZXing-wasm only as the PWA fallback". The confirmed plan says zxing-wasm on all platforms because every ready-made Capacitor scanner plugin links Google ML Kit on Android. | Follow the plan: one WASM scanner everywhere (ADR-0003), with T24 as an optional iOS-only native spike. `CLAUDE.md` should be updated by the owner to match. | §10.1 | Done: `CLAUDE.md` updated to WASM everywhere. |
+| Q5 | Do "Used", "Replaced" and "Donate" on the Expiring list act on the whole batch? | Yes, the whole batch, with Undo. Partial use is done from item detail. | §8.13 | Approved. |
+| Q6 | What does "Imperial" mean? | US customary units (US gallons, fl oz, lb, oz), display only. | §5.1 | Approved. |
+| Q7 | Default daily amounts for a cat (the canvas only gives a dog: 1 L, 250 g). | Cat 250 ml and 70 g; other 0 and 0. App defaults, editable, not official guidance. | §4.2 | Approved. |
+| Q8 | Are Pantry, Garage, Go-bag and Bathroom seeded as starting locations? | Yes, seeded with fixed ids, renamable and deletable. | §4.5 | Approved. |
+| Q9 | Add-flow path for a product found in Open Food Facts but not yet in the inventory (described in the canvas overview note, not drawn in the prototype). | Found sheet → category (only if no confident hint) → expiry → quantity → location → saved. | §9.2 | Approved; the category from Open Food Facts stays editable via its summary chip. |
+| Q10 | Self-filled water: the prototype offers Today / Yesterday / A week ago only. | Add a fourth row, "Another date". | §9.4 | Approved. |
+| Q11 | Where is the entry to "self-filled water container"? The Scan artboard has two secondary actions; the prototype lists water as a separate entry. | "Add without barcode" opens an action sheet: "An item" / "A water container you fill yourself". | §9.6 | Approved. |
+| Q12 | What does "Add it to Open Food Facts later (optional)" do? | Opens the product's Open Food Facts page in the system browser. The app uploads nothing. | §9.6 | Approved. |
+| Q13 | Import into a phone that already has data: should household and settings from the file be applied? | No. They are applied only when the phone is empty (restore). | §10.5.3 | Approved. |
+| Q14 | Refill reminders for self-filled water. | They use the same three thresholds and the same time of day as expiry reminders, with refill wording. | §10.3.1 | Approved. |
+| Q15 | Android device backup. | `allowBackup` on, limited to the snapshot folder, so a phone transfer or Seedvault backup carries the inventory. The privacy policy says so (§15.3 item 6). | §10.4 | **Changed:** device-to-device transfer only; cloud backup excluded (no Google Drive). iOS uses the normal device backup. §10.4 updated. |
+| Q16 | PWA identification to Open Food Facts (a browser cannot set the User-Agent). | Send `app_name` and `app_version` query parameters. Whether Open Food Facts treats these as identification on reads is unconfirmed (research note); T15 checks. | §10.2 | Approved; T15 verifies. |
+| Q17 | Inputs still owed by the owner, carried from the design README. | Android donation URL (the row is hidden until set), tip prices (set in App Store Connect), `hello@myprepstock.com` forwarding (used in the User-Agent). | §10.7, §10.2 | Still owed by the owner. |
+| Q18 | Portugal preset values (3 L, the 8-item list, the source link). | Treated as inputs from T6; nothing in this spec asserts them as official. If the official source differs from the canvas, T6 reports it. | §4.15 | T6 verifies. |
 
 Settled by the owner during T1 and therefore not open: no product photos and no 3D in the app; illustrations arrive through T30 into the slots of §13.
 

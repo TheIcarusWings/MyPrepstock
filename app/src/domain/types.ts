@@ -469,9 +469,13 @@ export interface Readiness {
   food: ResourceCover;
   /** One entry per pet type present in the household. */
   petFood: Array<{ petType: PetType; cover: ResourceCover }>;
-  /** `min(water.days, food.days)`, one decimal. */
+  /**
+   * `min(water.days, food.days, each petFood[].cover.days that is not null)`,
+   * one decimal (owner decision Q2: pet food can limit the headline).
+   */
   coverDays: number | null;
-  limiting: 'water' | 'food' | 'both' | null;
+  /** Every resource whose days equal `coverDays`; empty when `coverDays` is null. */
+  limiting: Array<'water' | 'food' | { petFood: PetType }>;
   notCounted: Array<{ productId: Id; role: CategoryRole; reason: NotCountedReason }>;
 }
 
