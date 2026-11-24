@@ -1,0 +1,525 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Scan screen (artboards Scan, Scan-Android, Scan-Camera-Denied). A camera view, so it is dark in
+   both themes: these colours are the artboards' fixed dark values, not theme tokens. */
+
+.mp-scan-content {
+  --background: #0c1210;
+  --color: #fff;
+}
+
+.mp-scan {
+  --scan-bg: #0c1210;
+  --scan-card: #1b2420;
+  --scan-raised: #2b3531;
+  --scan-ink: #fff;
+  --scan-ink2: #e6ece9;
+  --scan-ink3: #c5cec9;
+  --scan-label: #9faca6;
+  --scan-line: #7fd1bc;
+  --scan-outline: #8a9590;
+  --scan-pine: #0f5c4d;
+  --scan-tonal-bg: #1f3d35;
+  --scan-tonal-ink: #bfebdd;
+
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--scan-bg);
+  color: var(--scan-ink);
+  padding-top: env(safe-area-inset-top);
+  overflow: hidden;
+}
+
+.mp-scan p,
+.mp-scan h1,
+.mp-scan h2 {
+  margin: 0;
+}
+
+/* Icons keep their size in flex rows (kit.css `.s svg { flex: none }`). */
+.mp-scan svg {
+  flex: none;
+}
+
+.mp-scan button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.mp-scan button:focus-visible {
+  outline: 2px solid var(--scan-line);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- header */
+.mp-scan__bar {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mp-scan--ios .mp-scan__bar {
+  height: 44px;
+  margin-top: 10px;
+  padding: 0 16px;
+  justify-content: space-between;
+}
+
+.mp-scan--ios .mp-scan__title {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.mp-scan--md .mp-scan__bar {
+  height: 64px;
+  padding: 0 4px;
+  gap: 4px;
+}
+
+.mp-scan--md .mp-scan__title {
+  flex: 1;
+  min-width: 0;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 400;
+  padding-left: 4px;
+}
+
+.mp-scan--md .mp-scan__title:first-child {
+  padding-left: 12px;
+}
+
+.mp-scan__icon-btn {
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 24px;
+  background: none;
+  color: var(--scan-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.mp-scan__icon-btn[aria-pressed='true'] {
+  background: var(--scan-raised);
+}
+
+.mp-scan__chip {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mp-scan__chip > span {
+  height: 28px;
+  padding: 0 11px 0 8px;
+  border-radius: 14px;
+  background: var(--scan-raised);
+  color: var(--scan-ink2);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- live camera */
+.mp-scan__live {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 0 24px;
+}
+
+.mp-scan__live[hidden] {
+  display: none;
+}
+
+.mp-scan__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--scan-bg);
+}
+
+/* Darken the edges so the frame and the text stay readable over a bright scene. */
+.mp-scan__live::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 45% at 50% 45%, transparent 55%, rgba(12, 18, 16, 0.55));
+}
+
+.mp-scan__frame {
+  position: relative;
+  z-index: 1;
+  width: min(310px, 100%);
+  aspect-ratio: 310 / 190;
+  color: var(--scan-ink);
+}
+
+.mp-scan--md .mp-scan__frame {
+  width: min(320px, 100%);
+}
+
+.mp-scan__corners {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mp-scan__line {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 50%;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--scan-line);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mp-scan__line {
+    animation: mp-scan-pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes mp-scan-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.mp-scan__hint {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+.mp-scan__hint-title {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.mp-scan__hint-body {
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--scan-ink3);
+}
+
+.mp-scan--md .mp-scan__hint-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.mp-scan--md .mp-scan__hint-body {
+  font-size: 14px;
+}
+
+/* ---------------------------------------------------------------- R2 / R3 */
+.mp-scan__blocked {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 32px;
+  text-align: center;
+}
+
+.mp-scan__blocked-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 36px;
+  background: var(--scan-card);
+  color: var(--scan-ink3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.mp-scan__blocked h2 {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.mp-scan__blocked p {
+  font-size: 16px;
+  line-height: 23px;
+  color: var(--scan-ink3);
+  text-wrap: pretty;
+}
+
+/* ---------------------------------------------------------------- O2 offline card */
+.mp-scan__offline {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  margin: 0 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--scan-card);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: var(--scan-ink3);
+}
+
+.mp-scan__offline svg {
+  margin-top: 1px;
+}
+
+.mp-scan__offline p {
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--scan-ink2);
+  text-wrap: pretty;
+}
+
+/* ---------------------------------------------------------------- result (until T16 wires the add flow) */
+.mp-scan__result {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  margin: 12px 16px 0;
+  padding: 10px 10px 10px 16px;
+  border-radius: 12px;
+  background: var(--scan-ink2);
+  color: #14201c;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.mp-scan__result p {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mp-scan__result-btn {
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 14px;
+  background: var(--scan-pine);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ---------------------------------------------------------------- actions */
+.mp-scan__actions {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 16px 16px 4px;
+}
+
+.mp-scan__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mp-scan__torch {
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  border: 0;
+  background: var(--scan-raised);
+  color: var(--scan-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.mp-scan__torch[aria-pressed='true'] {
+  background: var(--scan-ink);
+  color: var(--scan-pine);
+}
+
+.mp-scan__action {
+  flex: 1;
+  min-height: 50px;
+  border-radius: 12px;
+  border: 0;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.mp-scan__action--light {
+  background: #fff;
+  color: var(--scan-pine);
+}
+
+.mp-scan--ios .mp-scan__row .mp-scan__action {
+  height: 56px;
+  border-radius: 28px;
+  font-size: 16px;
+}
+
+.mp-scan__action--outline {
+  background: none;
+  border: 1.5px solid var(--scan-outline);
+  color: var(--scan-ink);
+}
+
+.mp-scan__action--tonal {
+  min-height: 40px;
+  height: 40px;
+  margin: 4px 0;
+  border-radius: 20px;
+  background: var(--scan-tonal-bg);
+  color: var(--scan-tonal-ink);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+}
+
+.mp-scan--md .mp-scan__action--light,
+.mp-scan--md .mp-scan__action--outline {
+  min-height: 40px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.mp-scan__link {
+  align-self: center;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  padding: 0 12px;
+  color: var(--scan-ink2);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.mp-scan--ios .mp-scan__actions {
+  padding-bottom: 0;
+}
+
+.mp-scan--md .mp-scan__actions {
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+.mp-scan--md .mp-scan__link {
+  min-height: 48px;
+  font-size: 14px;
+}
+
+/* ---------------------------------------------------------------- manual entry sheet (themed) */
+.mp-manual-modal__body {
+  padding: 16px;
+  background: var(--mp-bg);
+  color: var(--mp-ink);
+}
+
+.mp-manual {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mp-manual__label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mp-manual__input {
+  height: 52px;
+  border-radius: var(--mp-radius-control);
+  border: 1.5px solid var(--mp-outline);
+  background: var(--mp-card);
+  color: var(--mp-ink);
+  padding: 0 14px;
+  font: inherit;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-manual__input:focus {
+  outline: 2px solid var(--mp-pine);
+  outline-offset: 1px;
+}
+
+.mp-manual__input[aria-invalid='true'] {
+  border-color: var(--mp-danger);
+}
+
+.mp-manual__help {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mp-ink2);
+}
+
+.mp-manual__error {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--mp-danger);
+}
+
+.mp-btn {
+  min-height: 50px;
+  border: 0;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mp-btn--primary {
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+}
+
+.mp-btn--primary:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.mp-btn--plain {
+  background: none;
+  color: var(--mp-pine);
+}

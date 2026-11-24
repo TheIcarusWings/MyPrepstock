@@ -5,6 +5,7 @@ import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import App from '../../../App';
 import { initI18n, setLanguage } from '../../../i18n';
 import { createFakePlatform } from '../../../services/platform/platform.fake';
+import { createFakeScanner } from '../../../services/scanner/scanner.fake';
 import { setAppMode, type AppMode } from '../../theme/mode';
 
 beforeAll(async () => {
@@ -20,7 +21,7 @@ async function renderApp(mode: AppMode, path = '/') {
   setAppMode(mode);
   window.history.pushState({}, '', path);
   const platform = createFakePlatform();
-  render(<App services={{ platform }} />);
+  render(<App services={{ platform, scanner: createFakeScanner() }} />);
   await screen.findByTestId('page-dashboard');
   return platform;
 }
@@ -55,7 +56,7 @@ describe('iOS mode: tab bar with a centre Scan tab', () => {
   it('sends /scan to the Scan tab (Scan is a tab on iOS)', async () => {
     setAppMode('ios');
     window.history.pushState({}, '', '/scan');
-    render(<App services={{ platform: createFakePlatform() }} />);
+    render(<App services={{ platform: createFakePlatform(), scanner: createFakeScanner() }} />);
     await screen.findByTestId('page-scan');
     await waitFor(() => expect(window.location.pathname).toBe('/tabs/scan'));
   });
