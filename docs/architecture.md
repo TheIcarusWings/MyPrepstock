@@ -1630,7 +1630,7 @@ All illustration assets together ≤ **300 KB** uncompressed on disk (both theme
 
 ### 14.1 Setup
 
-`i18next` + `react-i18next` + `i18next-icu` (ICU MessageFormat for plurals and selects). All locale files are imported statically and bundled; nothing is fetched. `fallbackLng: 'en'`. Language comes from `settings.language`; changing it calls `i18n.changeLanguage`, updates `<html lang>`, and triggers a notification reconcile.
+`i18next` + `react-i18next` + `i18next-icu` (ICU MessageFormat for plurals and selects). Every locale file is bundled; nothing is fetched. Only the shell's namespaces (`common`, `units`, `categories`, `locations`, `illustrations`, `presets`, `startup`) are imported statically in `i18n/index.ts`. Each screen namespace (`onboarding`, `dashboard`, `inventory`, `item`, `scan`, `add`, `kitReview`, `settings`, `expiring`, …) is its own lazy chunk, listed in `LAZY` in `i18n/index.ts`: `withNamespaces` loads it in both languages together with the page chunk that uses it (AppShell), so a page never paints raw keys and the initial JS stays within §18.1. Keys stay typed from the `en` files through type-only imports. `fallbackLng: 'en'`. Language comes from `settings.language`; changing it calls `i18n.changeLanguage`, updates `<html lang>`, and triggers a notification reconcile.
 
 ### 14.2 File layout
 
