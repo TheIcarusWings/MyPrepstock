@@ -1,0 +1,27 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+.mp-slot {
+  display: block;
+  flex: none;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.mp-slot--hero,
+.mp-slot--empty {
+  margin-inline: auto;
+  max-width: 320px;
+}
+
+/* Fallback: rounded tile, --mp-pinet background, --mp-pined icon (section 13.2 rule 2). */
+.mp-slot--fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+  border-radius: var(--mp-radius-card);
+}
+
+.mp-slot--row {
+  border-radius: 8px;
+}

@@ -1,0 +1,25 @@
+{
+  "appName": "MyPrepstock",
+  "nav": {
+    "main": {
+      "a11y": "Navegação principal"
+    },
+    "dashboard": "Painel",
+    "inventory": "Inventário",
+    "scan": "Ler código",
+    "expiring": "Validades",
+    "settings": "Definições"
+  },
+  "empty": {
+    "nothingYet": "Ainda não há nada aqui."
+  },
+  "actions": {
+    "back": "Voltar",
+    "cancel": "Cancelar",
+    "done": "Concluído",
+    "undo": "Anular"
+  },
+  "status": {
+    "offline": "Sem ligação"
+  }
+}

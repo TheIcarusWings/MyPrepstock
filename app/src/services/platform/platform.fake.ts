@@ -1,0 +1,106 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Deterministic in-memory PlatformService for tests and for `?fake=platform` (section 3.2 rule 4).
+import { WEB_CAPABILITIES } from './platform.web';
+import type {
+  HapticKind,
+  Platform,
+  PlatformCapabilities,
+  PlatformService,
+  ShareResult,
+} from './types';
+
+export interface FakePlatformOptions {
+  platform?: Platform;
+  online?: boolean;
+  capabilities?: Partial<PlatformCapabilities>;
+  shareResult?: ShareResult;
+}
+
+export interface FakePlatform extends PlatformService {
+  setOnline(online: boolean): void;
+  emitResume(): void;
+  emitPause(): void;
+  /** Simulates the Android back button; true when a handler consumed it. */
+  pressBack(): boolean;
+  readonly calls: {
+    haptics: HapticKind[];
+    shared: { fileName: string; mimeType: string }[];
+    opened: string[];
+    statusBar: ('light' | 'dark')[];
+    splashHidden: number;
+    appSettingsOpened: number;
+  };
+}
+
+export function createFakePlatform(options: FakePlatformOptions = {}): FakePlatform {
+  let online = options.online ?? true;
+  const onlineCbs = new Set<(online: boolean) => void>();
+  const resumeCbs = new Set<() => void>();
+  const pauseCbs = new Set<() => void>();
+  const backCbs: (() => boolean)[] = [];
+  const calls: FakePlatform['calls'] = {
+    haptics: [],
+    shared: [],
+    opened: [],
+    statusBar: [],
+    splashHidden: 0,
+    appSettingsOpened: 0,
+  };
+  const subscribe = <T>(set: Set<T>, cb: T) => {
+    set.add(cb);
+    return () => {
+      set.delete(cb);
+    };
+  };
+
+  return {
+    platform: options.platform ?? 'web',
+    appVersion: '1.0.0',
+    buildNumber: '1',
+    capabilities: { ...WEB_CAPABILITIES, ...options.capabilities },
+    isOnline: () => online,
+    onOnlineChange: (cb) => subscribe(onlineCbs, cb),
+    onResume: (cb) => subscribe(resumeCbs, cb),
+    onPause: (cb) => subscribe(pauseCbs, cb),
+    onBackButton(cb) {
+      backCbs.push(cb);
+      return () => {
+        const i = backCbs.indexOf(cb);
+        if (i >= 0) backCbs.splice(i, 1);
+      };
+    },
+    haptic: (kind) => {
+      calls.haptics.push(kind);
+    },
+    async shareFile(fileName, _data, mimeType) {
+      calls.shared.push({ fileName, mimeType });
+      return options.shareResult ?? 'shared';
+    },
+    async openExternal(url) {
+      calls.opened.push(url);
+    },
+    async openAppSettings() {
+      calls.appSettingsOpened += 1;
+    },
+    setStatusBarStyle: (style) => {
+      calls.statusBar.push(style);
+    },
+    hideSplash: () => {
+      calls.splashHidden += 1;
+    },
+    setOnline(next) {
+      online = next;
+      onlineCbs.forEach((cb) => cb(next));
+    },
+    emitResume: () => resumeCbs.forEach((cb) => cb()),
+    emitPause: () => pauseCbs.forEach((cb) => cb()),
+    pressBack() {
+      // The most recently registered handler gets the press first.
+      for (let i = backCbs.length - 1; i >= 0; i--) {
+        if (backCbs[i]?.()) return true;
+      }
+      return false;
+    },
+    calls,
+  };
+}
