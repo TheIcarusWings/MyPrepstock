@@ -9,6 +9,7 @@ import { createBackupService } from './backup/snapshot';
 import { createLazyOff } from './off';
 import { createFakeHttp, type FakeHttp } from './off/off.fake';
 import { createOffDataPorts } from './offPorts';
+import { createPdfService } from './pdf/service';
 import {
   createFakePlatform,
   type FakePlatform,
@@ -46,6 +47,7 @@ export function createFakeServices(
     backup: createBackupService({ files, clock, appVersion: platform.appVersion, storage: null }),
     off,
     lookupQueue,
+    pdf: createPdfService({ clock }),
     files,
     http,
   };
