@@ -3,8 +3,7 @@
 // azeite from the sample household, Use 1 (10 to 9 cans, 2,300 to 2,070 kcal), then Undo, in iOS and
 // Material mode, with no request to any host but localhost.
 import { expect, test, type BrowserContext } from '@playwright/test';
-
-const FLAGS = 'http://localhost:4174';
+import { FLAGS, FLAGS_HOST } from './ports';
 
 function recordHosts(context: BrowserContext) {
   const hosts = new Set<string>();
@@ -51,7 +50,7 @@ for (const mode of ['ios', 'md'] as const) {
     // The tab bar stays: the item sits inside the Inventory tab.
     await expect(page.getByRole('tab', { name: 'Inventory' })).toBeVisible();
 
-    expect([...hosts].filter((h) => h !== 'localhost:4174')).toEqual([]);
+    expect([...hosts].filter((h) => h !== FLAGS_HOST)).toEqual([]);
     expect(problems).toEqual([]);
   });
 }

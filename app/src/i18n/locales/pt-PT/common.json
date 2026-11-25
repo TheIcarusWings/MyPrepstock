@@ -8,6 +8,7 @@
     "inventory": "Inventário",
     "scan": "Ler código",
     "expiring": "Validades",
+    "expiringBadge": "{count} para tratar",
     "settings": "Definições"
   },
   "empty": {

@@ -4,8 +4,9 @@
 // request leaves localhost.
 import { expect, test } from '@playwright/test';
 import { completeOnboarding } from './onboarding-helper';
+import { PROD_HOST } from './ports';
 
-const ALLOWED_HOSTS = new Set(['localhost:4173']);
+const ALLOWED_HOSTS = new Set([PROD_HOST]);
 
 test('the PWA shell loads offline and never talks to another host', async ({ page, context }) => {
   const hosts = new Set<string>();
@@ -48,7 +49,7 @@ test('the PWA shell loads offline and never talks to another host', async ({ pag
   await expect(page.getByRole('tab', { name: 'Inventory' })).toBeVisible();
   await page.getByRole('tab', { name: 'Settings' }).click();
   await expect(page.getByTestId('page-settings')).toBeVisible();
-  await expect(page.getByText('Nothing here yet.').last()).toBeVisible();
+  await expect(page.getByTestId('row-household')).toBeVisible();
 
   expect([...hosts].filter((host) => !ALLOWED_HOSTS.has(host))).toEqual([]);
   expect(problems).toEqual([]);

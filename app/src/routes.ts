@@ -22,7 +22,13 @@ export const ROUTES = {
   settingsHousehold: '/tabs/settings/household',
   settingsTargets: '/tabs/settings/targets',
   settingsReminders: '/tabs/settings/reminders',
+  settingsCategories: '/tabs/settings/categories',
+  settingsLocations: '/tabs/settings/locations',
   settingsData: '/tabs/settings/data',
+  /** Entry point of "Print inventory sheet" (T19 builds the screen). */
+  settingsPrint: '/tabs/settings/print',
+  /** iOS "Support MyPrepstock": the tip-jar sheet is built by T21. */
+  settingsSupport: '/tabs/settings/support',
   settingsAbout: '/tabs/settings/about',
 
   /** Modal over the current tab. */
@@ -39,8 +45,18 @@ export function inventoryItemPath(productId: string): string {
 
 /**
  * "Add batch" on item detail: the add flow opened as `known` for this product (docs/architecture.md
- * 8.7, 9). The `/add` screen itself is built by T16; this is the one place that spells the URL.
+ * 8.7, 9). The add flow (T16) reads `productId`; this is the one place that spells the URL.
  */
 export function addBatchPath(productId: string): string {
   return `${ROUTES.add}?productId=${encodeURIComponent(productId)}`;
+}
+
+/** Scan detect: the add flow for a barcode that was read or typed (docs/architecture.md 9.1). */
+export function addBarcodePath(barcode: string): string {
+  return `${ROUTES.add}?barcode=${encodeURIComponent(barcode)}`;
+}
+
+/** "Add without barcode": an item named by hand, or a self-filled water container (9.6). */
+export function addKindPath(kind: 'item' | 'water'): string {
+  return `${ROUTES.add}?kind=${kind}`;
 }

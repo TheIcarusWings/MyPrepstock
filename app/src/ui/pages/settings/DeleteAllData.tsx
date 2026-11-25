@@ -1,0 +1,131 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// "Delete all data" (error catalogue E19, docs/architecture.md 16): a two-step confirmation (a sheet
+// offering "Export a backup first" and "Delete everything", then a destructive alert "Yes, delete"),
+// then the data operation, the removal of the automatic snapshot files, and the way back to Welcome.
+// Notifications are cancelled by the scheduler once T17 lands: it reconciles against the empty plan.
+import { useIonRouter } from '@ionic/react';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { setLanguage } from '../../../i18n';
+import { ROUTES } from '../../../routes';
+import { useOperations, useRepositories } from '../../hooks/useOperations';
+import { useServices } from '../../hooks/useServices';
+import { setAppearance } from '../../theme/appearance';
+import { getAppMode } from '../../theme/mode';
+import { DialogButton, Group, Overlay, Row } from './parts';
+
+type Step = 'closed' | 'sheet' | 'alert';
+
+export function DeleteAllData() {
+  const { t } = useTranslation(['settings', 'common']);
+  const { backup } = useServices();
+  const ops = useOperations();
+  const repos = useRepositories();
+  const router = useIonRouter();
+  const [step, setStep] = useState<Step>('closed');
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+
+  const wipe = async () => {
+    if (busy) return;
+    setBusy(true);
+    setFailed(false);
+    try {
+      // No snapshot may be written while the data goes, or after it: stop the writer, wait for a
+      // write already running, clear the database, remove every snapshot file, then listen again
+      // (the writer never writes an empty database, §10.4 rule 5).
+      backup.stop();
+      try {
+        await backup.whenIdle();
+        await ops.deleteAllData();
+        await backup.removeAll();
+      } finally {
+        backup.start();
+      }
+      // The new first-run settings decide the language and the appearance.
+      const fresh = await repos.settings.get();
+      setAppearance(fresh.appearance);
+      await setLanguage(fresh.language);
+      setStep('closed');
+      router.push(ROUTES.welcome, 'root', 'replace');
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const close = () => {
+    if (!busy) setStep('closed');
+  };
+
+  return (
+    <>
+      {getAppMode() === 'md' ? (
+        <button
+          type="button"
+          className="mp-set-textbtn"
+          data-testid="delete-all"
+          onClick={() => setStep('sheet')}
+        >
+          <span>{t('settings:delete.row')}</span>
+        </button>
+      ) : (
+        <div className="mp-set-delete">
+          <Group>
+            <Row
+              title={t('settings:delete.row')}
+              danger
+              center
+              testId="delete-all"
+              onClick={() => setStep('sheet')}
+            />
+          </Group>
+        </div>
+      )}
+
+      {step === 'sheet' && (
+        <Overlay title={t('settings:delete.sheetTitle')} onClose={close} testId="delete-sheet">
+          <p className="mp-set-body">{t('settings:delete.sheetBody')}</p>
+          <DialogButton
+            variant="tonal"
+            testId="delete-export"
+            onClick={() => {
+              setStep('closed');
+              router.push(ROUTES.settingsData, 'forward');
+            }}
+          >
+            {t('settings:delete.export')}
+          </DialogButton>
+          <DialogButton variant="danger" testId="delete-confirm" onClick={() => setStep('alert')}>
+            {t('settings:delete.confirm')}
+          </DialogButton>
+          <DialogButton variant="tonal" onClick={close}>
+            {t('common:actions.cancel')}
+          </DialogButton>
+        </Overlay>
+      )}
+      {step === 'alert' && (
+        <Overlay
+          kind="alert"
+          title={t('settings:delete.alertTitle')}
+          onClose={close}
+          testId="delete-alert"
+        >
+          <p className="mp-set-body">{t('settings:delete.alertBody')}</p>
+          {failed && (
+            <p className="mp-set-error" role="alert">
+              {t('settings:delete.failed')}
+            </p>
+          )}
+          <DialogButton variant="tonal" onClick={close}>
+            {t('common:actions.cancel')}
+          </DialogButton>
+          <DialogButton variant="danger" testId="delete-yes" onClick={() => void wipe()}>
+            {t('settings:delete.yes')}
+          </DialogButton>
+        </Overlay>
+      )}
+    </>
+  );
+}

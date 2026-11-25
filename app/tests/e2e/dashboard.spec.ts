@@ -5,9 +5,7 @@
 //   - the Offline indicator (O1) only while the browser is offline, and everything still shown;
 //   - no request ever leaves localhost.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
-
-const FLAGS = 'http://localhost:4174';
-const LOCAL_HOSTS = new Set(['localhost:4173', 'localhost:4174']);
+import { FLAGS, LOCAL_HOSTS } from './ports';
 
 function recordHosts(context: BrowserContext) {
   const hosts = new Set<string>();

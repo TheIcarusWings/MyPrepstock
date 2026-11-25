@@ -4,8 +4,9 @@
 // (E1) works in a real browser. This browser has no camera, so the screen shows R3 (or R2).
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { completeOnboarding } from './onboarding-helper';
+import { FLAGS, PROD_HOST } from './ports';
 
-const ORIGIN_HOST = 'localhost:4173';
+const ORIGIN_HOST = PROD_HOST;
 
 /** Every http(s)/ws host the context talks to, and every .wasm URL requested. */
 function recordNetwork(context: BrowserContext) {
@@ -98,11 +99,14 @@ test('with the PWA offline after one visit, the scanner still initialises', asyn
   for (const url of net.wasm) expect(new URL(url).host).toBe(ORIGIN_HOST);
 });
 
-test('E1: a bad check digit can be used anyway; a valid code goes straight through', async ({
+test('E1: a bad check digit can be used anyway; a valid code goes straight to the add flow', async ({
   page,
 }) => {
-  await completeOnboarding(page);
-  await page.goto('/scan');
+  // The test-flag build with the fake Open Food Facts transport: a code that reaches the add flow
+  // is looked up, and nothing may leave localhost.
+  await page.goto(`${FLAGS}/?seed=sample&fake=off&mode=ios`);
+  await expect(page.getByTestId('page-dashboard')).toBeVisible();
+  await page.getByTestId('tab-scan').click();
   await expect(page.getByTestId('page-scan')).toBeVisible();
 
   await page.getByTestId('scan-manual').click();
@@ -114,13 +118,17 @@ test('E1: a bad check digit can be used anyway; a valid code goes straight throu
     'That does not look like a barcode. Check the number under the bars.',
   );
   await page.getByRole('button', { name: 'Use it anyway' }).click();
-  await expect(page.getByTestId('scan-result')).toContainText('Barcode read: 4006381333932');
+  await expect(page.getByTestId('page-add')).toBeVisible();
+  await expect(page.getByTestId('nf-name-it')).toBeVisible();
 
-  await page.getByRole('button', { name: 'Scan again' }).click();
+  // Back to the scanner (Scan again), then a valid code goes through without the alert.
+  await page.getByTestId('nf-scan-again').click();
+  await expect(page.getByTestId('page-scan')).toBeVisible();
   await page.getByTestId('scan-manual').click();
   await page.getByLabel('Barcode number').fill('96385074');
   await page.getByRole('button', { name: 'Continue' }).click();
-  await expect(page.getByTestId('scan-result')).toContainText('Barcode read: 96385074');
+  await expect(page.getByTestId('page-add')).toBeVisible();
+  await expect(page.getByTestId('nf-name-it')).toBeVisible();
 });
 
 test('"Add without barcode" offers an item or a self-filled water container', async ({ page }) => {

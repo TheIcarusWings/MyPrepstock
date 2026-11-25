@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // The Scan screen body (docs/architecture.md 10.1, 16.2 O2, 16.3 R1-R3, 16.4 E1, 9.6; artboards
 // Scan, Scan-Android, Scan-Camera-Denied). Dark in both themes. On a read barcode it calls
-// `onDetected`; wiring into the add flow is T16.
+// `onDetected` (ScanPage opens the add flow with it).
 import {
   IonActionSheet,
   IonButton,

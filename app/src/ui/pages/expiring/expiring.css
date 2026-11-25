@@ -1,0 +1,416 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Expiring screen, from the design kit (kit.css grouped lists, .seg, .sec, .foot) and its Material 3
+   layer under `.md`. Colours come from the --mp- tokens only. */
+
+.mp-exp .mp-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-exp-icon {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mp-exp-count {
+  margin: 0;
+  padding: 4px var(--mp-gutter) 10px;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--mp-ink2);
+}
+
+.md .mp-exp-count {
+  font-size: 14px;
+  padding-top: 0;
+  padding-bottom: 12px;
+}
+
+/* ---- By urgency / Use oldest first ---- */
+.mp-exp-seg {
+  display: flex;
+  margin: 0 var(--mp-gutter);
+  background: var(--mp-fill);
+  border-radius: var(--mp-radius-control);
+  padding: 2px;
+  gap: 2px;
+}
+
+.mp-exp-seg button {
+  flex: 1;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--mp-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mp-exp-seg button.on {
+  background: var(--mp-segon);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(20, 32, 28, 0.18);
+}
+
+.md .mp-exp-seg {
+  background: none;
+  border: 1px solid var(--mp-outline);
+  border-radius: 20px;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+
+.md .mp-exp-seg button {
+  height: 40px;
+  border-radius: 0;
+  font-size: 14px;
+}
+
+.md .mp-exp-seg button.on {
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+  box-shadow: none;
+}
+
+/* ---- sections ---- */
+.mp-exp-sec {
+  margin: 0;
+  padding: 18px 32px 8px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mp-ink2);
+}
+
+.mp-exp-sum {
+  font-weight: 500;
+}
+
+.md .mp-exp-sec {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.1px;
+  color: var(--mp-pined);
+}
+
+.md .mp-exp-sum {
+  font-weight: 400;
+  color: var(--mp-ink2);
+}
+
+.mp-exp-grp {
+  list-style: none;
+  margin: 0 var(--mp-gutter);
+  padding: 0;
+  background: var(--mp-card);
+  border-radius: var(--mp-radius-card);
+  overflow: hidden;
+}
+
+.mp-exp-foot {
+  margin: 0;
+  padding: 8px 32px 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-ink2);
+  text-wrap: pretty;
+}
+
+.mp-exp-end {
+  height: 24px;
+}
+
+.md .mp-exp-end {
+  height: 24px;
+}
+
+/* ---- row with swipe actions ---- */
+.mp-exp-item {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--mp-line);
+}
+
+.mp-exp-item:first-child {
+  border-top: 0;
+}
+
+.mp-exp-actions {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  visibility: hidden;
+  /* Hidden again only once the row has slid back over them. */
+  transition: visibility 0s linear 0.2s;
+}
+
+.mp-exp-actions--shown {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.mp-exp-act {
+  width: 72px;
+  border: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font: inherit;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mp-exp-act--used {
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+}
+
+.mp-exp-act--replaced {
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+}
+
+.mp-exp-act--more {
+  background: var(--mp-fill);
+  color: var(--mp-ink3);
+}
+
+.mp-exp-fg {
+  position: relative;
+  background: var(--mp-card);
+  transition: transform 0.2s ease-out;
+  /* Vertical scrolling stays the browser's; a sideways drag is the swipe. */
+  touch-action: pan-y;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mp-exp-fg--drag {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-exp-fg,
+  .mp-exp-actions {
+    transition: none;
+  }
+}
+
+.mp-exp-row {
+  box-sizing: border-box;
+  min-height: 64px;
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--mp-ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.mp-exp-fg:active {
+  background: var(--mp-fill);
+}
+
+.md .mp-exp-row {
+  gap: 16px;
+}
+
+.mp-exp-ic {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.mp-exp-g {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mp-exp-t {
+  font-size: 17px;
+  line-height: 22px;
+  overflow-wrap: anywhere;
+}
+
+.md .mp-exp-t {
+  font-size: 16px;
+}
+
+.mp-exp-d {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-ink2);
+}
+
+.mp-exp-x {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex: none;
+}
+
+/* ---- press-and-hold menu ---- */
+.mp-exp-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(12, 18, 16, 0.4);
+}
+
+.mp-exp-sheet {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px var(--mp-gutter) calc(12px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--mp-sheet);
+  border-radius: 14px 14px 0 0;
+  animation: mp-exp-rise 0.2s ease-out;
+}
+
+.md .mp-exp-sheet {
+  border-radius: 28px 28px 0 0;
+}
+
+@keyframes mp-exp-rise {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-exp-sheet {
+    animation: none;
+  }
+}
+
+.mp-exp-sheet-title {
+  margin: 0;
+  padding: 8px 16px 0;
+  text-align: center;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--mp-ink2);
+  overflow-wrap: anywhere;
+}
+
+.mp-exp-sheet-list {
+  background: var(--mp-card);
+  border-radius: var(--mp-radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mp-exp-opt {
+  min-height: 52px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-top: 1px solid var(--mp-line);
+  background: none;
+  font: inherit;
+  font-size: 17px;
+  color: var(--mp-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mp-exp-opt:first-child {
+  border-top: 0;
+}
+
+.mp-exp-opt svg {
+  color: var(--mp-pine);
+}
+
+.md .mp-exp-opt {
+  min-height: 56px;
+  font-size: 16px;
+}
+
+.mp-exp-cancel {
+  min-height: 52px;
+  border: 0;
+  border-radius: var(--mp-radius-card);
+  background: var(--mp-card);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--mp-pine);
+  cursor: pointer;
+}
+
+.md .mp-exp-cancel {
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ---- S6 ---- */
+.mp-exp-empty {
+  margin: 10px var(--mp-gutter) 0;
+  padding: 24px 12px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.mp-exp-empty-title {
+  margin: 8px 0 0;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.mp-exp-empty-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--mp-ink2);
+}

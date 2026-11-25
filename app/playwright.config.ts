@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { defineConfig, devices } from '@playwright/test';
 import { FAKE_CAMERA_Y4M } from './tests/e2e/fake-camera';
+import { FLAGS, FLAGS_PORT, PROD, PROD_PORT } from './tests/e2e/ports';
 
 // The tests run against the production build (`npm run build` first) served by `vite preview` on
-// port 4173. A second server builds the same app with the test flags (VITE_TEST_FLAGS=1: `?seed=`,
-// `?fake=`) into dist-testflags/ and serves it on port 4174 (tests/e2e/startup.spec.ts).
+// port E2E_PORT (default 4173). A second server builds the same app with the test flags
+// (VITE_TEST_FLAGS=1: `?seed=`, `?fake=`) into dist-testflags/ and serves it on port
+// E2E_TESTFLAG_PORT (default 4174; tests/e2e/startup.spec.ts). Specs take both from tests/e2e/ports.ts.
 // Locally, point PW_CHROMIUM_PATH at a pre-installed Chromium; CI installs the browser itself.
 const executablePath = process.env.PW_CHROMIUM_PATH || undefined;
 
@@ -15,7 +17,7 @@ export default defineConfig({
   workers: 1,
   reporter: [['list']],
   use: {
-    baseURL: 'http://localhost:4173',
+    baseURL: PROD,
     ...devices['Pixel 7'],
     launchOptions: executablePath ? { executablePath } : {},
   },
@@ -40,17 +42,18 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: 'npm run preview -- --port 4173 --strictPort --host localhost',
-      url: 'http://localhost:4173',
+      command: `npm run preview -- --port ${PROD_PORT} --strictPort --host localhost`,
+      url: PROD,
       reuseExistingServer: false,
       timeout: 60_000,
     },
     {
       command:
         'npx vite build --outDir dist-testflags --emptyOutDir --logLevel warn && ' +
-        'npx vite preview --outDir dist-testflags --port 4174 --strictPort --host localhost',
-      env: { VITE_TEST_FLAGS: '1' },
-      url: 'http://localhost:4174',
+        `npx vite preview --outDir dist-testflags --port ${FLAGS_PORT} --strictPort --host localhost`,
+      // VITE_DONATION_URL: the Android support row of tests/e2e/settings.spec.ts.
+      env: { VITE_TEST_FLAGS: '1', VITE_DONATION_URL: 'https://example.org/donate' },
+      url: FLAGS,
       reuseExistingServer: false,
       timeout: 180_000,
     },

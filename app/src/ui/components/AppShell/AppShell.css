@@ -15,6 +15,7 @@ ion-tab-button {
 }
 
 .mp-tab-icon {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -78,4 +79,32 @@ ion-tab-button {
   font-weight: 500;
   cursor: pointer;
   box-shadow: 0 3px 8px rgba(12, 18, 16, 0.25);
+}
+
+/* Expiring tab badge (kit.css `.ti em`): expired plus within the smallest threshold. */
+.mp-tab-badge {
+  position: absolute;
+  top: -4px;
+  left: calc(50% + 5px);
+  min-width: 17px;
+  height: 17px;
+  box-sizing: border-box;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--mp-bxb);
+  color: var(--mp-bxt);
+  font-size: 11px;
+  line-height: 17px;
+  font-style: normal;
+  font-weight: 700;
+  text-align: center;
+}
+
+.mp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
