@@ -42,6 +42,9 @@ const LOCALES: Array<{ name: string; query: string; mode: 'md' | 'ios' }> = [
   // French (T32): translated, so the real strings are measured; iOS too, for the short tab labels.
   { name: 'fr-md', query: 'lang=fr', mode: 'md' },
   { name: 'fr-ios', query: 'lang=fr', mode: 'ios' },
+  // Russian (T32): Cyrillic, long words and four plural forms; iOS too, for the short tab labels.
+  { name: 'ru-md', query: 'lang=ru', mode: 'md' },
+  { name: 'ru-ios', query: 'lang=ru', mode: 'ios' },
 ];
 
 for (const locale of LOCALES) {
