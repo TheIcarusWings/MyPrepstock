@@ -85,10 +85,47 @@ test('settings: the PWA has no support row', async ({ page }) => {
   await expect(page.getByTestId('row-battery')).toHaveCount(0);
 });
 
-test('settings (iOS platform): the support row opens the tip destination', async ({ page }) => {
-  await openSettings(page, 'mode=ios&fake=off,platform&platform=ios');
+/** The fake iOS platform (one `fake` parameter: only the first is read), which brings the fake store. */
+async function openTipJar(page: Page) {
+  await freezeClock(page);
+  await page.goto(`${FLAGS}/?seed=sample&fake=off,platform&platform=ios&mode=ios`);
+  await expect(page.getByTestId('page-dashboard')).toBeVisible();
+  await page.getByTestId('tab-settings').click();
   await page.getByTestId('row-support').click();
-  await expect(page.getByTestId('page-support')).toBeVisible();
+}
+
+test('settings (iOS platform): the support row opens the tip jar; a tip is thanked', async ({
+  page,
+  context,
+}) => {
+  const hosts = recordHosts(context);
+  await openTipJar(page);
+  const sheet = page.getByRole('dialog', { name: 'Support MyPrepstock' });
+  await expect(sheet).toBeVisible();
+  // Prices come from the (fake) store; nothing is hard-coded in the app.
+  await expect(page.getByTestId('support-price-small')).toHaveText('€0.99');
+  await expect(sheet).toContainText('Nothing unlocks');
+  const storage = await page.evaluate(() => JSON.stringify(localStorage));
+  await page.getByRole('button', { name: 'Medium tip, €2.99' }).click();
+  await expect(page.getByTestId('support-thanks')).toContainText('Thank you!');
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).toBe(storage);
+  await page.getByTestId('support-done').click();
+  await expect(sheet).toHaveCount(0);
+  // StoreKit is Apple's: the app itself makes no request (§15).
+  expect([...hosts].filter((h) => h !== FLAGS_HOST)).toEqual([]);
+});
+
+test('settings (iOS platform): the App Store cannot be reached (O5)', async ({ page }) => {
+  await page.addInitScript(() => {
+    (window as unknown as { __mpFakePurchasesOptions: unknown }).__mpFakePurchasesOptions = {
+      load: 'unavailable',
+    };
+  });
+  await openTipJar(page);
+  await expect(page.getByTestId('support-unavailable')).toHaveText(
+    'The App Store cannot be reached right now',
+  );
+  await expect(page.getByTestId('support-buy-small')).toBeDisabled();
 });
 
 test('settings: About shows the licence, Open Food Facts and the generated licence list', async ({

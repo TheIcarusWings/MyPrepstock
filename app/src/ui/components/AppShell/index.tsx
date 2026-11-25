@@ -52,7 +52,6 @@ const LocationsPage = lazy(() => loadSettings().then((m) => ({ default: m.Locati
 const RemindersPage = lazy(() => loadSettings().then((m) => ({ default: m.RemindersPage })));
 const AboutPage = lazy(() => loadSettings().then((m) => ({ default: m.AboutPage })));
 const PrintPage = lazy(() => loadSettings().then((m) => ({ default: m.PrintPage })));
-const PendingPage = lazy(() => loadSettings().then((m) => ({ default: m.PendingPage })));
 
 // Export and import is its own chunk with its own strings (docs/architecture.md 18.1, 19 T18).
 const ExportImportPage = lazy(() =>
@@ -140,12 +139,6 @@ function TabsLayout({ mode }: { mode: 'ios' | 'md' }) {
           <Route exact path={ROUTES.settingsAbout} render={lazyRoute(<AboutPage />)} />
           <Route exact path={ROUTES.settingsData} render={lazyRoute(<ExportImportPage />)} />
           <Route exact path={ROUTES.settingsPrint} render={lazyRoute(<PrintPage />)} />
-          {/* The tip jar (T21) leads to a page frame until it lands. */}
-          <Route
-            exact
-            path={ROUTES.settingsSupport}
-            render={lazyRoute(<PendingPage testId="page-support" titleKey="about.support" />)}
-          />
           <Redirect exact from={ROUTES.tabs} to={ROUTES.home} />
         </IonRouterOutlet>
         <IonTabBar

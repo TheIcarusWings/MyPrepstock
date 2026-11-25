@@ -1,0 +1,83 @@
+{
+  "identifier" : "6E7D3A52-5C1B-4F0B-9B57-2B7C8D1E4A21",
+  "nonRenewingSubscriptions" : [
+
+  ],
+  "products" : [
+    {
+      "displayPrice" : "0.99",
+      "familyShareable" : false,
+      "internalID" : "6740000001",
+      "localizations" : [
+        {
+          "description" : "A small thank-you. Unlocks nothing.",
+          "displayName" : "Small tip",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Um pequeno obrigado. Não desbloqueia nada.",
+          "displayName" : "Gorjeta pequena",
+          "locale" : "pt_PT"
+        }
+      ],
+      "productID" : "com.myprepstock.app.tip.small",
+      "referenceName" : "Tip small",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "2.99",
+      "familyShareable" : false,
+      "internalID" : "6740000002",
+      "localizations" : [
+        {
+          "description" : "Helps cover a month of developer fees.",
+          "displayName" : "Medium tip",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Ajuda a pagar um mês de taxas.",
+          "displayName" : "Gorjeta média",
+          "locale" : "pt_PT"
+        }
+      ],
+      "productID" : "com.myprepstock.app.tip.medium",
+      "referenceName" : "Tip medium",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "5.99",
+      "familyShareable" : false,
+      "internalID" : "6740000003",
+      "localizations" : [
+        {
+          "description" : "A very generous tip. Thank you!",
+          "displayName" : "Large tip",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "Uma gorjeta muito generosa. Obrigado!",
+          "displayName" : "Gorjeta grande",
+          "locale" : "pt_PT"
+        }
+      ],
+      "productID" : "com.myprepstock.app.tip.large",
+      "referenceName" : "Tip large",
+      "type" : "Consumable"
+    }
+  ],
+  "settings" : {
+    "_failTransactionsEnabled" : false,
+    "_locale" : "en_US",
+    "_storefront" : "USA",
+    "_storeKitErrors" : [
+
+    ]
+  },
+  "subscriptionGroups" : [
+
+  ],
+  "version" : {
+    "major" : 4,
+    "minor" : 0
+  }
+}
