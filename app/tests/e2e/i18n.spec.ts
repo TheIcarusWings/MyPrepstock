@@ -53,13 +53,14 @@ test('picker, placeholder locale, offline cache, Russian PDF and the Japanese pr
     'Español',
     'Français',
     'Deutsch',
-    'Italiano',
     'Polski',
     'Русский',
     '日本語',
     '简体中文',
   ])
     await expect(page.getByRole('radio', { name: `${name} (untranslated)` })).toBeVisible();
+  // Italian is translated (T32): no untranslated mark.
+  await expect(page.getByRole('radio', { name: 'Italiano', exact: true })).toBeVisible();
   await page.getByRole('radio', { name: /^Deutsch/ }).click();
 
   // German placeholder files: English text, never keys; <html lang> follows; switch is immediate.

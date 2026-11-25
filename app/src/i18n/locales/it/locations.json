@@ -1,7 +1,6 @@
 {
-  "_status": "untranslated",
-  "pantry": "Pantry",
+  "pantry": "Dispensa",
   "garage": "Garage",
-  "goBag": "Go bag",
-  "bathroom": "Bathroom"
+  "goBag": "Zaino di emergenza",
+  "bathroom": "Bagno"
 }
