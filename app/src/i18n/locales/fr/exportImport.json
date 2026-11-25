@@ -1,103 +1,102 @@
 {
-  "_status": "untranslated",
-  "title": "Export & import",
+  "title": "Export et import",
   "export": {
     "section": "Export",
     "backup": {
-      "title": "Backup file",
-      "detail": "Everything, ready to restore · JSON",
-      "action": "Export",
-      "a11y": "Export backup file"
+      "title": "Fichier de sauvegarde",
+      "detail": "Tout, prêt à restaurer · JSON",
+      "action": "Exporter",
+      "a11y": "Exporter le fichier de sauvegarde"
     },
     "csv": {
-      "title": "Spreadsheet",
-      "detail": "One row per batch · CSV",
-      "action": "Export",
-      "a11y": "Export spreadsheet"
+      "title": "Tableur",
+      "detail": "Une ligne par lot · CSV",
+      "action": "Exporter",
+      "a11y": "Exporter le tableur"
     },
-    "lastBackup": "Last backup {date}, {ago}. Export opens the share sheet, so you choose where the file goes.",
-    "noBackup": "No backup yet. Export opens the share sheet, so you choose where the file goes.",
-    "ago": "{days, plural, =0 {today} =1 {yesterday} other {# days ago}}",
-    "safetyCopyFailed": "Automatic safety copy failed. Export a backup.",
-    "shareFailed": "Could not share the file",
-    "retry": "Retry"
+    "lastBackup": "Dernière sauvegarde le {date}, {ago}. L’export ouvre la feuille de partage : vous choisissez où va le fichier.",
+    "noBackup": "Aucune sauvegarde pour le moment. L’export ouvre la feuille de partage : vous choisissez où va le fichier.",
+    "ago": "{days, plural, =0 {aujourd’hui} =1 {hier} other {il y a # jours}}",
+    "safetyCopyFailed": "La copie de sécurité automatique a échoué. Exportez une sauvegarde.",
+    "shareFailed": "Impossible de partager le fichier",
+    "retry": "Réessayer"
   },
   "import": {
     "section": "Import",
-    "choose": "Choose a file",
-    "chooseAnother": "Choose another file",
-    "chooseDetail": "A MyPrepstock backup (.json) or a CSV",
-    "reading": "Reading the file…"
+    "choose": "Choisir un fichier",
+    "chooseAnother": "Choisir un autre fichier",
+    "chooseDetail": "Une sauvegarde MyPrepstock (.json) ou un CSV",
+    "reading": "Lecture du fichier…"
   },
   "preview": {
-    "section": "Preview before importing",
-    "createdLine": "Created {date} · {count, plural, one {# product} other {# products}}",
-    "csvLine": "Spreadsheet · {count, plural, one {# product} other {# products}}",
-    "unchanged": "Unchanged",
-    "unchangedDetail": "Same as on this phone; left alone",
-    "new": "New",
-    "conflicts": "Conflicts",
-    "conflictsDetail": "{names}: {reason}",
-    "conflictsCount": "{count, plural, one {# conflict} other {# conflicts}}",
-    "more": "{names} and {count} more",
+    "section": "Aperçu avant l’import",
+    "createdLine": "Créé le {date} · {count, plural, one {# produit} other {# produits}}",
+    "csvLine": "Tableur · {count, plural, one {# produit} other {# produits}}",
+    "unchanged": "Inchangés",
+    "unchangedDetail": "Identiques à ce téléphone ; laissés tels quels",
+    "new": "Nouveaux",
+    "conflicts": "Conflits",
+    "conflictsDetail": "{names} : {reason}",
+    "conflictsCount": "{count, plural, one {# conflit} other {# conflits}}",
+    "more": "{names} et {count} autres",
     "reason": {
-      "quantity": "quantities differ",
-      "details": "details differ",
-      "both": "quantities and details differ",
-      "mixed": "they differ from this phone"
+      "quantity": "les quantités diffèrent",
+      "details": "les détails diffèrent",
+      "both": "les quantités et les détails diffèrent",
+      "mixed": "ils diffèrent de ce téléphone"
     },
     "rule": {
-      "legend": "For the {count, plural, one {# conflict} other {# conflicts}}",
-      "group": "Conflict rule",
-      "keepNewest": "Keep newest",
-      "keepBoth": "Keep both",
-      "help": "Keep newest uses whichever version was edited last. Keep both adds the imported one as a separate batch.",
-      "helpBoth": "This can count the same stock twice."
+      "legend": "Pour {count, plural, one {le # conflit} other {les # conflits}}",
+      "group": "Règle de conflit",
+      "keepNewest": "Garder le plus récent",
+      "keepBoth": "Garder les deux",
+      "help": "« Garder le plus récent » retient la version modifiée en dernier. « Garder les deux » ajoute la version importée comme lot distinct.",
+      "helpBoth": "Le même stock risque d’être compté deux fois."
     },
-    "foot": "Nothing on this phone changes until you tap Import.",
-    "footKept": "Household and settings on this phone are kept.",
-    "footRestore": "This phone has no inventory yet, so household and settings in the file are restored too.",
+    "foot": "Rien ne change sur ce téléphone avant que vous touchiez Importer.",
+    "footKept": "Le foyer et les réglages de ce téléphone sont conservés.",
+    "footRestore": "Ce téléphone n’a pas encore d’inventaire : le foyer et les réglages du fichier sont donc restaurés aussi.",
     "button": {
-      "both": "Import {added} new and {updated} updated",
-      "added": "Import {added} new",
-      "updated": "Import {updated} updated",
-      "nothing": "Nothing to import",
-      "restore": "Restore from this backup",
-      "importing": "Importing…"
+      "both": "Importer {added} nouveaux et {updated} mis à jour",
+      "added": "Importer {added} nouveaux",
+      "updated": "Importer {updated} mis à jour",
+      "nothing": "Rien à importer",
+      "restore": "Restaurer cette sauvegarde",
+      "importing": "Import en cours…"
     }
   },
   "result": {
-    "done": "Imported {added} new and {updated} updated.",
-    "restored": "Backup restored.",
-    "unchanged": "Nothing needed to change."
+    "done": "Importés : {added} nouveaux et {updated} mis à jour.",
+    "restored": "Sauvegarde restaurée.",
+    "unchanged": "Rien n’avait besoin de changer."
   },
   "error": {
-    "notJsonOrCsv": "This is not a MyPrepstock backup (.json) or a CSV file.",
-    "notMyPrepstock": "This file was not made by MyPrepstock.",
-    "newerVersion": "This file was made by a newer version of MyPrepstock. Update the app to import it.",
-    "invalid": "This file is damaged or incomplete.",
-    "invalidRow": "Row {row} of {table} is not valid.",
-    "invalidDate": "Row {row} of {table}: {field} is not a date.",
-    "invalidNumber": "Row {row} of {table}: {field} is not a whole number in the allowed range.",
-    "invalidMissing": "Row {row} of {table}: {field} is missing.",
-    "invalidReference": "Row {row} of {table}: {field} points to something that is not in the file.",
-    "invalidOther": "Row {row} of {table}: {field} is not valid.",
-    "empty": "There is nothing to import in this file.",
-    "tooLarge": "This file is too large to import. The limit is 20 MB.",
-    "nothingChanged": "Nothing on this phone was changed.",
-    "applyFailed": "Nothing was imported.",
-    "retry": "Retry"
+    "notJsonOrCsv": "Ce n’est ni une sauvegarde MyPrepstock (.json) ni un fichier CSV.",
+    "notMyPrepstock": "Ce fichier n’a pas été créé par MyPrepstock.",
+    "newerVersion": "Ce fichier a été créé par une version plus récente de MyPrepstock. Mettez l’appli à jour pour l’importer.",
+    "invalid": "Ce fichier est endommagé ou incomplet.",
+    "invalidRow": "Ligne {row} ({table}) n’est pas valide.",
+    "invalidDate": "Ligne {row} ({table}) : {field} n’est pas une date.",
+    "invalidNumber": "Ligne {row} ({table}) : {field} n’est pas un nombre entier dans la plage autorisée.",
+    "invalidMissing": "Ligne {row} ({table}) : {field} est manquant.",
+    "invalidReference": "Ligne {row} ({table}) : {field} renvoie à un élément absent du fichier.",
+    "invalidOther": "Ligne {row} ({table}) : {field} n’est pas valide.",
+    "empty": "Il n’y a rien à importer dans ce fichier.",
+    "tooLarge": "Ce fichier est trop volumineux pour être importé. La limite est de 20 Mo.",
+    "nothingChanged": "Rien n’a été modifié sur ce téléphone.",
+    "applyFailed": "Rien n’a été importé.",
+    "retry": "Réessayer"
   },
   "table": {
-    "household": "household",
-    "pets": "pets",
-    "settings": "settings",
-    "categories": "categories",
-    "locations": "locations",
-    "products": "products",
-    "batches": "batches",
-    "stockEvents": "history",
-    "kitReviews": "kit reviews",
-    "csv": "the spreadsheet"
+    "household": "foyer",
+    "pets": "animaux",
+    "settings": "réglages",
+    "categories": "catégories",
+    "locations": "lieux",
+    "products": "produits",
+    "batches": "lots",
+    "stockEvents": "historique",
+    "kitReviews": "contrôles du kit",
+    "csv": "le tableur"
   }
 }

@@ -1,29 +1,28 @@
 {
-  "_status": "untranslated",
-  "channel": "Reminders",
+  "channel": "Rappels",
   "expiry": {
-    "title": "{position, select, first {Plan a replacement: {name}} second {Use soon: {name}} other {Use this week: {name}}}",
-    "titleMany": "{position, select, first {Plan a replacement: {count} items} second {Use soon: {count} items} other {Use this week: {count} items}}",
-    "body": "{quantity} in {place} {count, plural, one {expires} other {expire}} in {days, plural, one {# day} other {# days}}.",
-    "bodyMany": "{names} expire in {days, plural, one {# day} other {# days}}."
+    "title": "{position, select, first {Prévoyez un rlieu : {name}} second {À utiliser bientôt : {name}} other {À utiliser cette semaine : {name}}}",
+    "titleMany": "{position, select, first {Prévoyez un rlieu : {count} articles} second {À utiliser bientôt : {count} articles} other {À utiliser cette semaine : {count} articles}}",
+    "body": "{quantity} dans {place} : {count, plural, one {péremption} other {péremptions}} dans {days, plural, one {# jour} other {# jours}}.",
+    "bodyMany": "Péremption dans {days, plural, one {# jour} other {# jours}} : {names}."
   },
   "refill": {
-    "title": "Refill soon: {name}",
-    "titleMany": "Refill soon: {count} items",
-    "body": "{quantity} in {place} {count, plural, one {is} other {are}} due for a refill in {days, plural, one {# day} other {# days}}.",
-    "bodyMany": "{names} are due for a refill in {days, plural, one {# day} other {# days}}."
+    "title": "Renouvellement proche : {name}",
+    "titleMany": "Renouvellement proche : {count} articles",
+    "body": "{quantity} dans {place} : {count, plural, one {renouvellement} other {renouvellements}} à faire dans {days, plural, one {# jour} other {# jours}}.",
+    "bodyMany": "Renouvellement à faire dans {days, plural, one {# jour} other {# jours}} : {names}."
   },
   "snooze": {
-    "title": "Reminder: {name}",
-    "expiry": "{quantity} in {place} {when, select, future {{count, plural, one {expires} other {expire}} in {days, plural, one {# day} other {# days}}} today {{count, plural, one {expires} other {expire}} today} other {expired {days, plural, one {# day} other {# days}} ago}}.",
-    "refill": "{quantity} in {place} {when, select, future {{count, plural, one {is} other {are}} due for a refill in {days, plural, one {# day} other {# days}}} today {{count, plural, one {is} other {are}} due for a refill today} other {{count, plural, one {was} other {were}} due for a refill {days, plural, one {# day} other {# days}} ago}}."
+    "title": "Rappel : {name}",
+    "expiry": "{quantity} dans {place} : {when, select, future {{count, plural, one {péremption} other {péremptions}} dans {days, plural, one {# jour} other {# jours}}} today {{count, plural, one {péremption} other {péremptions}} aujourd’hui} other {{count, plural, one {périmé} other {périmés}} depuis {days, plural, one {# jour} other {# jours}}}}.",
+    "refill": "{quantity} dans {place} : {when, select, future {{count, plural, one {renouvellement} other {renouvellements}} à faire dans {days, plural, one {# jour} other {# jours}}} today {{count, plural, one {renouvellement} other {renouvellements}} à faire aujourd’hui} other {{count, plural, one {renouvellement} other {renouvellements}} dû il y a {days, plural, one {# jour} other {# jours}}}}."
   },
   "kit": {
-    "title": "Time for your kit review",
-    "body": "Check quantities, dates, water and batteries. About 10 minutes."
+    "title": "C’est l’heure du contrôle de votre kit",
+    "body": "Vérifiez les quantités, les dates, l’eau et les piles. Environ 10 minutes."
   },
   "names": {
-    "two": "{first} and {second}",
-    "more": "{first}, {second} and {count} more"
+    "two": "{first} et {second}",
+    "more": "{first}, {second} et {count} autres"
   }
 }

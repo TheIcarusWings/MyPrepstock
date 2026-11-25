@@ -1,62 +1,61 @@
 {
-  "_status": "untranslated",
-  "title": "Emergency supplies inventory",
-  "docTitle": "MyPrepstock inventory sheet",
+  "title": "Inventario delle scorte di emergenza",
+  "docTitle": "Scheda dell’inventario MyPrepstock",
   "header": {
-    "household": "Household: {household} · Target: {days, plural, one {# day} other {# days}} · Printed {date}",
-    "water": "Water {stock} of {target} L",
-    "food": "Food {stock} of {target} kcal",
-    "daysPart": "({value} days)",
-    "counts": "{products, plural, one {# product} other {# products}}, {batches, plural, one {# batch} other {# batches}}"
+    "household": "Famiglia: {household} · Obiettivo: {days, plural, one {# giorno} other {# giorni}} · Stampato il {date}",
+    "water": "Acqua {stock} su {target} L",
+    "food": "Cibo {stock} su {target} kcal",
+    "daysPart": "({value} giorni)",
+    "counts": "{products, plural, one {# prodotto} other {# prodotti}}, {batches, plural, one {# lotto} other {# lotti}}"
   },
   "household": {
-    "adults": "{count, plural, one {# adult} other {# adults}}",
-    "children": "{count, plural, one {# child} other {# children}}",
-    "dog": "{count, plural, one {# dog} other {# dogs}}",
-    "cat": "{count, plural, one {# cat} other {# cats}}",
-    "otherPet": "{count, plural, one {# other pet} other {# other pets}}"
+    "adults": "{count, plural, one {# adulto} other {# adulti}}",
+    "children": "{count, plural, one {# bambino} other {# bambini}}",
+    "dog": "{count, plural, one {# cane} other {# cani}}",
+    "cat": "{count, plural, one {# gatto} other {# gatti}}",
+    "otherPet": "{count, plural, one {# altro animale} other {# altri animali}}"
   },
   "legend": {
-    "expired": "EXPIRED",
-    "soon": "SOON",
-    "expiredText": "past its date.",
-    "soonText": "within {days, plural, one {# day} other {# days}}.",
-    "tick": "Tick the box once you have seen the item and checked the quantity. Correct by hand, then update the app."
+    "expired": "SCADUTO",
+    "soon": "A BREVE",
+    "expiredText": "data di scadenza superata.",
+    "soonText": "entro {days, plural, one {# giorno} other {# giorni}}.",
+    "tick": "Spunta la casella quando hai visto l’articolo e controllato la quantità. Correggi a mano, poi aggiorna l’app."
   },
   "columns": {
-    "item": "Item",
-    "qty": "Qty",
-    "unit": "Unit",
-    "expiry": "Expiry",
-    "status": "Status",
-    "check": "Check"
+    "item": "Articolo",
+    "qty": "Q.tà",
+    "unit": "Unità",
+    "expiry": "Scadenza",
+    "status": "Stato",
+    "check": "Verifica"
   },
   "row": {
-    "selfFilled": "{name} (self-filled {date})",
-    "noExpiry": "No expiry",
-    "refillBy": "Refill by {date}"
+    "selfFilled": "{name} (riempito da te il {date})",
+    "noExpiry": "Senza scadenza",
+    "refillBy": "Ricambio entro {date}"
   },
   "missing": {
-    "title": "Missing from the essentials checklist",
-    "item": "{label} ({have} of {needed})"
+    "title": "Mancano nella lista degli elementi essenziali",
+    "item": "{label} ({have} su {needed})"
   },
   "footer": {
-    "madeWith": "Made with MyPrepstock on this phone.",
-    "off": "Product names from Open Food Facts (ODbL).",
-    "page": "Page {page} of {pages}"
+    "madeWith": "Creato con MyPrepstock su questo telefono.",
+    "off": "Nomi dei prodotti da Open Food Facts (ODbL).",
+    "page": "Pagina {page} di {pages}"
   },
   "page": {
-    "intro": "Creates an A4 PDF of everything you have, grouped by storage location, with a box to tick as you check each item. It is made on this phone and needs no connection.",
-    "create": "Create PDF",
-    "working": "Creating the PDF…",
-    "shared": "The PDF was shared.",
-    "saved": "The PDF was saved to your downloads.",
-    "failed": "Could not create the PDF. Try again.",
-    "introPrint": "Prepares an A4 sheet of everything you have, grouped by storage location, with a box to tick as you check each item. Print it, or save it as a PDF from the print dialog. It is made on this phone and needs no connection.",
-    "print": "Print or save as PDF",
-    "printing": "Preparing the sheet…",
-    "printOpened": "The print dialog opened. Choose “Save as PDF” to keep a file.",
-    "htmlShared": "The sheet was shared as a web page. Open it in a browser to print it or save it as a PDF.",
-    "htmlSaved": "The sheet was saved to your downloads as a web page. Open it to print it or save it as a PDF."
+    "intro": "Crea un PDF in formato A4 con tutto ciò che hai, raggruppato per posizione, con una casella da spuntare mentre controlli ogni articolo. Viene creato su questo telefono e non richiede connessione.",
+    "create": "Crea PDF",
+    "working": "Creazione del PDF…",
+    "shared": "Il PDF è stato condiviso.",
+    "saved": "Il PDF è stato salvato nei download.",
+    "failed": "Impossibile creare il PDF. Riprova.",
+    "introPrint": "Prepara una scheda A4 con tutto ciò che hai, raggruppato per posizione, con una casella da spuntare mentre controlli ogni articolo. Stampala, oppure salvala come PDF dalla finestra di stampa. Viene creata su questo telefono e non richiede connessione.",
+    "print": "Stampa o salva come PDF",
+    "printing": "Preparazione della scheda…",
+    "printOpened": "Si è aperta la finestra di stampa. Scegli “Salva come PDF” per conservare un file.",
+    "htmlShared": "La scheda è stata condivisa come pagina web. Aprila in un browser per stamparla o salvarla come PDF.",
+    "htmlSaved": "La scheda è stata salvata nei download come pagina web. Aprila per stamparla o salvarla come PDF."
   }
 }

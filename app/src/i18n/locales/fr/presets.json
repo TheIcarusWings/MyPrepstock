@@ -1,28 +1,27 @@
 {
-  "_status": "untranslated",
   "pt": {
     "name": "Portugal",
-    "basedOn": "Based on ANEPC guidance.",
-    "disclaimer": "MyPrepstock is not affiliated with ANEPC.",
-    "sourceTitle": "Earthquakes: get prepared and protect yourself (ANEPC leaflet, in Portuguese)"
+    "basedOn": "D’après les recommandations de l’ANEPC.",
+    "disclaimer": "MyPrepstock n’est pas affilié à l’ANEPC.",
+    "sourceTitle": "Séismes : se préparer et se protéger (brochure de l’ANEPC, en portugais)"
   },
   "custom": {
-    "name": "Other / custom"
+    "name": "Autre / personnalisé"
   },
   "essentials": {
-    "water": { "label": "Water" },
-    "food": { "label": "Non-perishable food" },
-    "firstAidKit": { "label": "First-aid kit" },
-    "medication": { "label": "Usual medication" },
-    "hygiene": { "label": "Personal hygiene products" },
-    "clothes": { "label": "Change of clothes" },
+    "water": { "label": "Eau" },
+    "food": { "label": "Aliments non périssables" },
+    "firstAidKit": { "label": "Trousse de premiers secours" },
+    "medication": { "label": "Médicaments habituels" },
+    "hygiene": { "label": "Produits d’hygiène personnelle" },
+    "clothes": { "label": "Vêtements de rechange" },
     "radio": { "label": "Radio" },
-    "torch": { "label": "Torch" },
-    "whistle": { "label": "Whistle" },
-    "powerBank": { "label": "Phone power bank" },
-    "contacts": { "label": "Family and friends' contacts" },
-    "documents": { "label": "Copies of important documents" },
-    "cash": { "label": "Cash" },
-    "extinguisher": { "label": "Fire extinguisher" }
+    "torch": { "label": "Lampe de poche" },
+    "whistle": { "label": "Sifflet" },
+    "powerBank": { "label": "Batterie externe pour téléphone" },
+    "contacts": { "label": "Contacts de la famille et des proches" },
+    "documents": { "label": "Copies des documents importants" },
+    "cash": { "label": "Espèces" },
+    "extinguisher": { "label": "Extincteur" }
   }
 }

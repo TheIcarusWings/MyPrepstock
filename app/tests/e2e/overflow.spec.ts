@@ -3,7 +3,7 @@
 // is rendered at 360×800 in
 //   - the en-XA pseudo-locale (`?pseudo=1`: every string about 40% longer, accented, bracketed),
 //     in both Ionic modes, and
-//   - a placeholder locale (`?lang=de`: the German files, still English copies until T32),
+//   - the translated locales de, es, it and fr (T32), in both Ionic modes,
 // and fails when the page scrolls sideways, an element sticks out of the viewport, or text is cut
 // by its container. Screenshots go to tests/screenshots/t31/.
 import { expect, test, type Page } from '@playwright/test';
@@ -34,6 +34,14 @@ const LOCALES: Array<{ name: string; query: string; mode: 'md' | 'ios' }> = [
   { name: 'pseudo-md', query: 'pseudo=1', mode: 'md' },
   { name: 'pseudo-ios', query: 'pseudo=1', mode: 'ios' },
   { name: 'de-md', query: 'lang=de', mode: 'md' },
+  { name: 'de-ios', query: 'lang=de', mode: 'ios' },
+  { name: 'es-md', query: 'lang=es', mode: 'md' },
+  { name: 'es-ios', query: 'lang=es', mode: 'ios' },
+  { name: 'it-md', query: 'lang=it', mode: 'md' },
+  { name: 'it-ios', query: 'lang=it', mode: 'ios' },
+  // French (T32): translated, so the real strings are measured; iOS too, for the short tab labels.
+  { name: 'fr-md', query: 'lang=fr', mode: 'md' },
+  { name: 'fr-ios', query: 'lang=fr', mode: 'ios' },
 ];
 
 for (const locale of LOCALES) {

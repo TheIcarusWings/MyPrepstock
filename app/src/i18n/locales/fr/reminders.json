@@ -1,32 +1,31 @@
 {
-  "_status": "untranslated",
   "ask": {
-    "title": "Want a reminder before this expires?",
-    "titleRefill": "Want a reminder before this needs a refill?",
-    "body": "You just saved your first item with a date. MyPrepstock can tell you when it is time to use or replace it.",
+    "title": "Un rappel avant la péremption ?",
+    "titleRefill": "Un rappel avant le renouvellement ?",
+    "body": "Vous venez d’enregistrer votre premier article avec une date. MyPrepstock peut vous prévenir quand il est temps de l’utiliser ou de le remplacer.",
     "app": "MyPrepstock",
-    "example": "Example",
-    "exampleA11y": "Example notification: {title} {body}",
-    "thresholds": "{times} days before an item expires",
-    "kitReview": "{count, plural, one {Every month, to review your kit} other {Every # months, to review your kit}}",
-    "nothingElse": "Nothing else. Created on this phone, no server",
-    "allow": "Allow reminders",
-    "notNow": "Not now",
-    "confirmIos": "iOS asks you to confirm next. You can change this in Settings.",
-    "confirmAndroid": "Android asks you to confirm next. You can change this in Settings."
+    "example": "Exemple",
+    "exampleA11y": "Exemple de notification : {title} {body}",
+    "thresholds": "{times} jours avant la péremption d’un article",
+    "kitReview": "{count, plural, one {Chaque mois, pour contrôler votre kit} other {Tous les # mois, pour contrôler votre kit}}",
+    "nothingElse": "Rien d’autre. Créé sur ce téléphone, sans serveur",
+    "allow": "Autoriser les rappels",
+    "notNow": "Plus tard",
+    "confirmIos": "iOS vous demandera ensuite de confirmer. Vous pourrez le modifier dans les Réglages.",
+    "confirmAndroid": "Android vous demandera ensuite de confirmer. Vous pourrez le modifier dans les paramètres."
   },
   "denied": {
-    "a11y": "Notifications are off",
-    "title": "Notifications are off for MyPrepstock",
-    "bodyIos": "Reminders cannot reach you until notifications are allowed in iOS Settings. Your choices below are kept.",
-    "bodyAndroid": "Reminders cannot reach you until notifications are allowed in Android settings. Your choices below are kept.",
-    "openSettings": "Open Settings",
-    "inactiveA11y": "{name}, inactive while notifications are off",
-    "kitDetail": "Every {count, plural, one {# month} other {# months}} · next {date}",
-    "kitDetailNoDate": "Every {count, plural, one {# month} other {# months}}",
-    "foot": "Expiry badges, the Expiring tab and the kit review still work without notifications."
+    "a11y": "Les notifications sont désactivées",
+    "title": "Les notifications sont désactivées pour MyPrepstock",
+    "bodyIos": "Les rappels ne peuvent pas vous parvenir tant que les notifications ne sont pas autorisées dans les Réglages d’iOS. Vos choix ci-dessous sont conservés.",
+    "bodyAndroid": "Les rappels ne peuvent pas vous parvenir tant que les notifications ne sont pas autorisées dans les paramètres d’Android. Vos choix ci-dessous sont conservés.",
+    "openSettings": "Ouvrir les réglages",
+    "inactiveA11y": "{name}, inactif tant que les notifications sont désactivées",
+    "kitDetail": "Tous les {count, plural, one {# mois} other {# mois}} · prochain le {date}",
+    "kitDetailNoDate": "Tous les {count, plural, one {# mois} other {# mois}}",
+    "foot": "Les pastilles de péremption, l’onglet Dates limites et le contrôle du kit fonctionnent aussi sans notifications."
   },
   "enable": {
-    "denied": "Notifications are off for MyPrepstock. You can allow them in the system settings."
+    "denied": "Les notifications sont désactivées pour MyPrepstock. Vous pouvez les autoriser dans les réglages du système."
   }
 }

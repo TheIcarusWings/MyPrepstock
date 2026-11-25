@@ -1,28 +1,27 @@
 {
-  "_status": "untranslated",
-  "title": "Support MyPrepstock",
-  "intro": "MyPrepstock is free and open source, with no ads and no account. If it is useful to your household, a tip helps cover the developer fees and the time to keep it maintained.",
+  "title": "Apoyar MyPrepstock",
+  "intro": "MyPrepstock es gratis y de código abierto, sin anuncios ni cuenta. Si es útil para tu hogar, una propina ayuda a cubrir las tarifas de desarrollador y el tiempo para mantenerla.",
   "tier": {
-    "small": "Small tip",
-    "smallDetail": "Thank you",
-    "medium": "Medium tip",
-    "mediumDetail": "Covers a month of fees",
-    "large": "Large tip",
-    "largeDetail": "Very generous"
+    "small": "Propina pequeña",
+    "smallDetail": "Gracias",
+    "medium": "Propina mediana",
+    "mediumDetail": "Cubre un mes de tarifas",
+    "large": "Propina grande",
+    "largeDetail": "Muy generosa"
   },
   "buy": "{tier}, {price}",
-  "loadingPrice": "{tier}, loading the price from the App Store",
-  "tierUnavailable": "{tier}, not available right now",
-  "notAvailable": "Not available",
-  "honest": "A one-time purchase through the App Store. Nothing unlocks: every feature is already free, and stays free.",
-  "notNow": "Not now",
-  "done": "Done",
-  "unavailable": "The App Store cannot be reached right now",
-  "failed": "The purchase did not go through. You were not charged.",
-  "pending": "Waiting for approval",
+  "loadingPrice": "{tier}, cargando el precio desde la App Store",
+  "tierUnavailable": "{tier}, no disponible ahora mismo",
+  "notAvailable": "No disponible",
+  "honest": "Una compra única a través de la App Store. No se desbloquea nada: todas las funciones ya son gratis y lo seguirán siendo.",
+  "notNow": "Ahora no",
+  "done": "Listo",
+  "unavailable": "No se puede conectar con la App Store ahora mismo",
+  "failed": "La compra no se completó. No se te ha cobrado.",
+  "pending": "Esperando aprobación",
   "thanks": {
-    "title": "Thank you!",
-    "body": "Your tip went through. It helps keep MyPrepstock free and maintained, with no ads, for every household.",
-    "note": "Thank you for your tip."
+    "title": "¡Gracias!",
+    "body": "Tu propina se ha enviado. Ayuda a que MyPrepstock siga siendo gratis y mantenida, sin anuncios, para todos los hogares.",
+    "note": "Gracias por tu propina."
   }
 }
