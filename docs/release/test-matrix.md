@@ -60,7 +60,7 @@ ahead and a threshold that matches the item (for example 3 days for an item date
 | N14 | Battery optimisation on and off: delivery with "Unrestricted" and with "Optimised"; the Settings help row opens the app's system page (R7) | n/a | not yet run | |
 | N15 | No exact-alarm permission is requested or listed in the app's system permissions (`SCHEDULE_EXACT_ALARM`, `USE_EXACT_ALARM` removed) | n/a | not yet run | CI manifest check (T3) |
 | N16 | No Google: reminders work with no Play Services installed | n/a | not yet run | |
-| N17 | Android: the small notification icon renders (not a white square) and the "Reminders" channel appears in the app's notification settings | n/a | not yet run | The plugin's default icon is used until a monochrome icon exists |
+| N17 | Android: the small notification icon renders (not a white square) and the "Reminders" channel appears in the app's notification settings | n/a | not yet run | `ic_stat_myprepstock` (T23), set as `LocalNotifications.smallIcon` in `capacitor.config.ts` |
 
 ## Tip jar and Support (T21)
 

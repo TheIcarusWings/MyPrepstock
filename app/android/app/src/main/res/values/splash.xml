@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<resources>
+    <!-- The app background token (light). values-night/splash.xml holds the dark one. -->
+    <color name="splash_background">#EEF1EF</color>
+</resources>

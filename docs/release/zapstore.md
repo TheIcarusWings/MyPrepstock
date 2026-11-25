@@ -30,6 +30,16 @@ Sources: `zapstore/zsp` v2.0.1 (tagged 2 Nov 2026) README and SKILL.md. Details 
    - checks that versionCode increases;
    - checks that the dependency tree has **no Google/GMS libraries**;
    - creates the GitHub Release with the APK (`myprepstock-X.Y.Z.apk`) and that version's changelog section.
+   Listing assets (task T23), paths from the repository root, ready for `icon` and `images`:
+   - `icon`: `docs/release/screenshots/icon-512.png` (512 × 512, opaque, full bleed). The APK's own
+     adaptive icon has a non-solid foreground (the mark on transparency over a pine background
+     layer); `npm run check:icons` in `app/` verifies it.
+   - `images` (1080 × 2400, in this order), English:
+     `docs/release/screenshots/android/en/01-dashboard.png`, `02-add.png`, `03-expiring.png`,
+     `04-item.png`, `05-kit-review.png`, `06-privacy.png`.
+   - The Portuguese set has the same file names under `docs/release/screenshots/android/pt-PT/`.
+   - Regenerate with `npm run store:screenshots` in `app/` (see `app/resources/README.md`); more
+     languages are added in T34.
 8. **[CLAUDE]** `CHANGELOG.md` in Keep a Changelog format; Zapstore reads the current version's section.
 
 ## C. First publish (by hand, once)
