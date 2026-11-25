@@ -4,6 +4,7 @@
 // accent-insensitive search, the Filter sheet, and no request to any host but localhost, also
 // offline. Time is fixed to the sample's day, 24 Nov 2026.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { freezeClock } from './clock';
 import { FLAGS, LOCAL_HOSTS } from './ports';
 
 function recordHosts(context: BrowserContext) {
@@ -30,8 +31,8 @@ test('search, filter and sort work on the sample household, with no third-party 
 }) => {
   const hosts = recordHosts(context);
   const problems = recordProblems(page);
-  await page.clock.setFixedTime(new Date('2026-11-24T10:00:00Z'));
 
+  await freezeClock(page);
   await page.goto(`${FLAGS}/tabs/inventory?seed=sample&fake=off`);
   await expect(page.getByTestId('page-inventory')).toBeVisible();
   const rows = page.getByTestId('inventory-row');
@@ -73,7 +74,7 @@ test('search, filter and sort work on the sample household, with no third-party 
 });
 
 test('a row opens the item page route', async ({ page }) => {
-  await page.clock.setFixedTime(new Date('2026-11-24T10:00:00Z'));
+  await freezeClock(page);
   await page.goto(`${FLAGS}/tabs/inventory?seed=sample&fake=off`);
   await expect(page.getByTestId('inventory-row')).toHaveCount(20);
   await page.getByTestId('inventory-row').filter({ hasText: 'Barras de cereais' }).click();
@@ -81,8 +82,8 @@ test('a row opens the item page route', async ({ page }) => {
 });
 
 test('a long name wraps to two lines and the rows below make room for it', async ({ page }) => {
-  await page.clock.setFixedTime(new Date('2026-11-24T10:00:00Z'));
   await page.setViewportSize({ width: 360, height: 780 });
+  await freezeClock(page);
   await page.goto(`${FLAGS}/tabs/inventory?seed=sample&fake=off&mode=ios`);
   const jerrican = page.getByTestId('inventory-row').filter({ hasText: 'Jerrican 10 L (self-filled)' });
   await expect(jerrican).toBeVisible();
@@ -104,7 +105,7 @@ test('a long name wraps to two lines and the rows below make room for it', async
 });
 
 test('the Dashboard links open Inventory filtered', async ({ page }) => {
-  await page.clock.setFixedTime(new Date('2026-11-24T10:00:00Z'));
+  await freezeClock(page);
   await page.goto(`${FLAGS}/?seed=sample&fake=off&mode=ios`);
   await page.getByTestId('gap-notCounted').click();
   await expect(page.getByTestId('page-inventory')).toBeVisible();

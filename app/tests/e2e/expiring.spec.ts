@@ -4,6 +4,7 @@
 // press-and-hold on a row, Used from the menu, Undo, and no request to any host but localhost.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { completeOnboarding } from './onboarding-helper';
+import { freezeClock } from './clock';
 import { FLAGS, FLAGS_HOST } from './ports';
 
 function recordHosts(context: BrowserContext) {
@@ -23,6 +24,7 @@ for (const mode of ['ios', 'md'] as const) {
     const problems: string[] = [];
     page.on('pageerror', (error) => problems.push(error.message));
 
+    await freezeClock(page);
     await page.goto(`${FLAGS}/?seed=sample&fake=off&mode=${mode}`);
     await expect(page.getByTestId('page-dashboard')).toBeVisible();
     // The tab badge counts expired + within 7 days.

@@ -6,6 +6,7 @@
 //     `?seed=sample` and reaches the tabs, also offline;
 //   - no request ever leaves localhost.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { freezeClock } from './clock';
 import { FLAGS, LOCAL_HOSTS, PROD } from './ports';
 
 function recordHosts(context: BrowserContext) {
@@ -46,6 +47,7 @@ test('production build: an empty database reaches onboarding, also offline', asy
   const net = recordHosts(context);
   const problems = recordProblems(page);
 
+  await freezeClock(page);
   await page.goto(`${PROD}/`);
   await expect(page.getByTestId('page-welcome')).toBeVisible();
   await expect(page).toHaveURL(`${PROD}/welcome`);
@@ -64,6 +66,7 @@ test('production build: ?seed=sample is ignored and the seed is not shipped', as
   context,
 }) => {
   const net = recordHosts(context);
+  await freezeClock(page);
   await page.goto(`${PROD}/?seed=sample`);
   await expect(page.getByTestId('page-welcome')).toBeVisible();
   await page.waitForLoadState('networkidle');
@@ -93,6 +96,7 @@ test('test-flag build: ?seed=sample loads the sample household and reaches the t
   const net = recordHosts(context);
   const problems = recordProblems(page);
 
+  await freezeClock(page);
   await page.goto(`${FLAGS}/?seed=sample&fake=off`);
   await expect(page.getByTestId('page-dashboard')).toBeVisible();
   await expect(page).toHaveURL(`${FLAGS}/tabs/dashboard`);

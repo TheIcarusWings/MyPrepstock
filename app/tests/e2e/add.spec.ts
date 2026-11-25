@@ -5,6 +5,7 @@
 // "Add without barcode" entries. Open Food Facts answers from the fake transport (`fake=off`), so no
 // request leaves localhost.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { freezeClock } from './clock';
 import { FLAGS, FLAGS_HOST } from './ports';
 
 const AGUA = '5601045300150';
@@ -136,6 +137,7 @@ test('"Add without barcode" opens the item or the water entry of the add flow', 
 });
 
 test('Android layout: the expiry step and Saved render in Material mode', async ({ page }) => {
+  await freezeClock(page);
   await page.goto(`${FLAGS}/?seed=sample&fake=off&mode=md`);
   await expect(page.getByTestId('page-dashboard')).toBeVisible();
   await page.getByTestId('scan-fab').click();

@@ -4,6 +4,7 @@
 // (E1) works in a real browser. This browser has no camera, so the screen shows R3 (or R2).
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import { completeOnboarding } from './onboarding-helper';
+import { freezeClock } from './clock';
 import { FLAGS, PROD_HOST } from './ports';
 
 const ORIGIN_HOST = PROD_HOST;
@@ -42,6 +43,7 @@ test('the production build loads Scan and the engine from localhost only', async
   const problems = recordProblems(page);
 
   await completeOnboarding(page);
+  await freezeClock(page);
   await page.goto('/scan');
   await expect(page.getByTestId('page-scan')).toBeVisible();
   await engineReady(page);
@@ -88,6 +90,7 @@ test('with the PWA offline after one visit, the scanner still initialises', asyn
   });
 
   await context.setOffline(true);
+  await freezeClock(page);
   await page.goto('/scan');
   await expect(page.getByTestId('page-scan')).toBeVisible();
   await engineReady(page);
@@ -104,6 +107,7 @@ test('E1: a bad check digit can be used anyway; a valid code goes straight to th
 }) => {
   // The test-flag build with the fake Open Food Facts transport: a code that reaches the add flow
   // is looked up, and nothing may leave localhost.
+  await freezeClock(page);
   await page.goto(`${FLAGS}/?seed=sample&fake=off&mode=ios`);
   await expect(page.getByTestId('page-dashboard')).toBeVisible();
   await page.getByTestId('tab-scan').click();
@@ -133,6 +137,7 @@ test('E1: a bad check digit can be used anyway; a valid code goes straight to th
 
 test('"Add without barcode" offers an item or a self-filled water container', async ({ page }) => {
   await completeOnboarding(page);
+  await freezeClock(page);
   await page.goto('/scan');
   await page.getByTestId('scan-no-barcode').click();
   await expect(page.getByRole('button', { name: 'An item' })).toBeVisible();
