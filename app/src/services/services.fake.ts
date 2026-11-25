@@ -6,6 +6,7 @@
 import type { Clock } from '../data/clock';
 import { createFakeSnapshotFiles, type FakeSnapshotFiles } from './backup/files.fake';
 import { createBackupService } from './backup/snapshot';
+import { createLazyExportImport } from './exportImport';
 import { createLazyOff } from './off';
 import { createFakeHttp, type FakeHttp } from './off/off.fake';
 import { createOffDataPorts } from './offPorts';
@@ -31,6 +32,7 @@ export function createFakeServices(
   const platform = createFakePlatform(options.platform);
   const files = createFakeSnapshotFiles(() => clock.now());
   const http = createFakeHttp();
+  const backup = createBackupService({ files, clock, appVersion: platform.appVersion, storage: null });
   const { off, lookupQueue } = createLazyOff({
     platform: platform.platform,
     appVersion: platform.appVersion,
@@ -43,7 +45,12 @@ export function createFakeServices(
     scanner: createFakeScanner(options.scanner),
     clock,
     repositories: REPOSITORIES,
-    backup: createBackupService({ files, clock, appVersion: platform.appVersion, storage: null }),
+    backup,
+    exportImport: createLazyExportImport({
+      clock,
+      appVersion: platform.appVersion,
+      suspendBackup: (fn) => backup.suspendWhile(fn),
+    }),
     off,
     lookupQueue,
     files,

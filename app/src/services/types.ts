@@ -20,6 +20,7 @@ import type {
   stockEventsRepository,
 } from '../data/repositories';
 import type { BackupService } from './backup/types';
+import type { ExportImportService } from './exportImport/types';
 import type { LookupQueue, OffClient } from './off/types';
 import type { PlatformService } from './platform/types';
 import type { ScannerService } from './scanner/types';
@@ -47,6 +48,7 @@ export interface Services extends BaseServices {
   clock: Clock;
   repositories: Repositories;
   backup: BackupService;
+  exportImport: ExportImportService;
   off: OffClient;
   lookupQueue: LookupQueue;
 }
@@ -55,4 +57,12 @@ export type { Clock } from '../data/clock';
 export type { Platform, PlatformService } from './platform/types';
 export type { ScannerService, ScanSession } from './scanner/types';
 export type { BackupService, RestorableSnapshot } from './backup/types';
+export type {
+  ExportImportService,
+  ImportError,
+  ImportErrorDetail,
+  ImportOutcome,
+  PickedFile,
+  PreviewResult,
+} from './exportImport/types';
 export type { LookupQueue, OffClient } from './off/types';

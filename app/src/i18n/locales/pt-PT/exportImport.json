@@ -1,0 +1,102 @@
+{
+  "title": "Exportar e importar",
+  "export": {
+    "section": "Exportar",
+    "backup": {
+      "title": "Ficheiro de cópia",
+      "detail": "Tudo, pronto a restaurar · JSON",
+      "action": "Exportar",
+      "a11y": "Exportar ficheiro de cópia"
+    },
+    "csv": {
+      "title": "Folha de cálculo",
+      "detail": "Uma linha por lote · CSV",
+      "action": "Exportar",
+      "a11y": "Exportar folha de cálculo"
+    },
+    "lastBackup": "Última cópia: {date}, {ago}. Exportar abre a janela de partilha, por isso escolhe para onde vai o ficheiro.",
+    "noBackup": "Ainda não há cópia. Exportar abre a janela de partilha, por isso escolhe para onde vai o ficheiro.",
+    "ago": "{days, plural, =0 {hoje} =1 {ontem} other {há # dias}}",
+    "safetyCopyFailed": "A cópia de segurança automática falhou. Exporte uma cópia.",
+    "shareFailed": "Não foi possível partilhar o ficheiro",
+    "retry": "Tentar de novo"
+  },
+  "import": {
+    "section": "Importar",
+    "choose": "Escolher um ficheiro",
+    "chooseAnother": "Escolher outro ficheiro",
+    "chooseDetail": "Uma cópia do MyPrepstock (.json) ou um CSV",
+    "reading": "A ler o ficheiro…"
+  },
+  "preview": {
+    "section": "Pré-visualização antes de importar",
+    "createdLine": "Criado em {date} · {count, plural, one {# produto} other {# produtos}}",
+    "csvLine": "Folha de cálculo · {count, plural, one {# produto} other {# produtos}}",
+    "unchanged": "Sem alterações",
+    "unchangedDetail": "Igual ao que está neste telemóvel; não é tocado",
+    "new": "Novos",
+    "conflicts": "Conflitos",
+    "conflictsDetail": "{names}: {reason}",
+    "conflictsCount": "{count, plural, one {# conflito} other {# conflitos}}",
+    "more": "{names} e mais {count}",
+    "reason": {
+      "quantity": "as quantidades diferem",
+      "details": "os detalhes diferem",
+      "both": "as quantidades e os detalhes diferem",
+      "mixed": "diferem do que está neste telemóvel"
+    },
+    "rule": {
+      "legend": "Para {count, plural, one {# conflito} other {os # conflitos}}",
+      "group": "Regra para conflitos",
+      "keepNewest": "Manter o mais recente",
+      "keepBoth": "Manter ambos",
+      "help": "Manter o mais recente usa a versão editada em último lugar. Manter ambos junta a importada como um lote separado.",
+      "helpBoth": "Isto pode contar o mesmo stock duas vezes."
+    },
+    "foot": "Nada neste telemóvel muda até tocar em Importar.",
+    "footKept": "O agregado e as definições deste telemóvel são mantidos.",
+    "footRestore": "Este telemóvel ainda não tem inventário, por isso o agregado e as definições do ficheiro também são restaurados.",
+    "button": {
+      "both": "Importar {added, plural, one {# novo} other {# novos}} e {updated, plural, one {# atualizado} other {# atualizados}}",
+      "added": "Importar {added, plural, one {# novo} other {# novos}}",
+      "updated": "Importar {updated, plural, one {# atualizado} other {# atualizados}}",
+      "nothing": "Nada para importar",
+      "restore": "Restaurar a partir desta cópia",
+      "importing": "A importar…"
+    }
+  },
+  "result": {
+    "done": "Importados {added, plural, one {# novo} other {# novos}} e {updated, plural, one {# atualizado} other {# atualizados}}.",
+    "restored": "Cópia restaurada.",
+    "unchanged": "Não foi preciso alterar nada."
+  },
+  "error": {
+    "notJsonOrCsv": "Isto não é uma cópia do MyPrepstock (.json) nem um ficheiro CSV.",
+    "notMyPrepstock": "Este ficheiro não foi criado pelo MyPrepstock.",
+    "newerVersion": "Este ficheiro foi criado por uma versão mais recente do MyPrepstock. Atualize a aplicação para o importar.",
+    "invalid": "Este ficheiro está danificado ou incompleto.",
+    "invalidRow": "A linha {row} de {table} não é válida.",
+    "invalidDate": "Linha {row} de {table}: {field} não é uma data.",
+    "invalidNumber": "Linha {row} de {table}: {field} não é um número inteiro dentro do intervalo permitido.",
+    "invalidMissing": "Linha {row} de {table}: falta {field}.",
+    "invalidReference": "Linha {row} de {table}: {field} aponta para algo que não está no ficheiro.",
+    "invalidOther": "Linha {row} de {table}: {field} não é válido.",
+    "empty": "Não há nada para importar neste ficheiro.",
+    "tooLarge": "Este ficheiro é demasiado grande para importar. O limite é 20 MB.",
+    "nothingChanged": "Nada neste telemóvel foi alterado.",
+    "applyFailed": "Não foi importado nada.",
+    "retry": "Tentar de novo"
+  },
+  "table": {
+    "household": "agregado",
+    "pets": "animais",
+    "settings": "definições",
+    "categories": "categorias",
+    "locations": "locais",
+    "products": "produtos",
+    "batches": "lotes",
+    "stockEvents": "histórico",
+    "kitReviews": "revisões do kit",
+    "csv": "a folha de cálculo"
+  }
+}

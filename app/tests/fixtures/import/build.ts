@@ -1,0 +1,155 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Import fixtures (docs/architecture.md 10.5.3, 19 T18). The "fixture device" is the canvas sample
+// household (tests/fixtures/sample-household.ts, 20 products). The fixture file is a backup made on
+// another phone on 18 Oct 2026 with 22 products: 17 equal to the device's, 3 new (Velas, Manta térmica,
+// Sal 1 kg), and 2 that differ in quantity (Leite UHT, Pilhas AA), both edited after the device's rows.
+// The device's Fósforos is not in the file. The committed files in this folder are written from these
+// builders (`UPDATE_FIXTURES=1 npm test -- importFixtures`); a test keeps them identical.
+// Additional permission for app-store distribution: see LICENSE-APPSTORE-EXCEPTION.md.
+import { countsOf } from '../../../src/data/dump';
+import type { ExportFileV1, StockEvent } from '../../../src/domain/types';
+import {
+  makeBatch,
+  makeProduct,
+  sampleBatches,
+  sampleCategories,
+  sampleHousehold,
+  sampleLocations,
+  samplePets,
+  sampleProducts,
+  sampleSettings,
+} from '../sample-household';
+
+export const FIXTURE_EXPORTED_AT = '2026-10-18T09:30:00.000Z';
+export const FIXTURE_NEW_NAMES = ['Velas', 'Manta térmica', 'Sal 1 kg'] as const;
+export const FIXTURE_CONFLICT_IDS = ['p_leite', 'p_pilhas'] as const;
+export const FIXTURE_ABSENT_ID = 'p_fosforos';
+
+const NEWER = {
+  leite: '2026-10-10T08:00:00.000Z',
+  pilhas: '2026-10-12T08:00:00.000Z',
+};
+
+/** The device the fixture file is imported onto: the sample household, onboarding completed. */
+export function fixtureDeviceData(): ExportFileV1['data'] {
+  return structuredClone({
+    household: [sampleHousehold],
+    pets: samplePets,
+    settings: [{ ...sampleSettings, onboardingCompletedAt: '2026-09-12T10:00:00.000Z' }],
+    categories: sampleCategories,
+    locations: sampleLocations,
+    products: sampleProducts,
+    batches: sampleBatches,
+    stockEvents: [],
+    kitReviews: [],
+  });
+}
+
+const event = (id: string, productId: string, batchId: string, locationId: string, delta: number): StockEvent => ({
+  id,
+  createdAt: '2026-10-01T10:00:00.000Z',
+  updatedAt: '2026-10-01T10:00:00.000Z',
+  deletedAt: null,
+  groupId: `${id}-group`,
+  productId,
+  batchId,
+  type: 'add',
+  quantityDelta: delta,
+  quantityBefore: 0,
+  locationId,
+  expiryDate: null,
+  filledOn: null,
+  previousFilledOn: null,
+  previousLocationId: null,
+  occurredAt: '2026-10-01T10:00:00.000Z',
+});
+
+export function fixtureBackup(): ExportFileV1 {
+  const data = fixtureDeviceData();
+  data.products = data.products.filter((p) => p.id !== FIXTURE_ABSENT_ID);
+  data.batches = data.batches.filter((b) => b.productId !== FIXTURE_ABSENT_ID);
+  // The two conflicts: one batch each with another quantity, edited later than the device's row.
+  for (const b of data.batches) {
+    if (b.id === 'b_leite_a') Object.assign(b, { quantity: 3, updatedAt: NEWER.leite });
+    if (b.id === 'b_pilhas') Object.assign(b, { quantity: 12, updatedAt: NEWER.pilhas });
+  }
+  const created = '2026-10-01T10:00:00.000Z';
+  data.products.push(
+    makeProduct('p_velas', { name: 'Velas', categoryId: 'cat_light_power', unit: 'pack', createdAt: created, updatedAt: created }),
+    makeProduct('p_manta', { name: 'Manta térmica', categoryId: 'cat_tools_other', createdAt: created, updatedAt: created }),
+    makeProduct('p_sal', {
+      name: 'Sal 1 kg',
+      categoryId: 'cat_food',
+      unit: 'pack',
+      massG: 1000,
+      kcalPerUnit: 0,
+      createdAt: created,
+      updatedAt: created,
+    }),
+  );
+  data.batches.push(
+    makeBatch('b_velas', { productId: 'p_velas', locationId: 'loc_go_bag', quantity: 2, createdAt: created, updatedAt: created }),
+    makeBatch('b_manta', { productId: 'p_manta', locationId: 'loc_go_bag', quantity: 1, createdAt: created, updatedAt: created }),
+    makeBatch('b_sal', { productId: 'p_sal', locationId: 'loc_pantry', quantity: 2, createdAt: created, updatedAt: created }),
+  );
+  data.stockEvents.push(
+    event('ev_sal_add', 'p_sal', 'b_sal', 'loc_pantry', 2),
+    event('ev_leite_add', 'p_leite', 'b_leite_a', 'loc_pantry', 3),
+  );
+  data.kitReviews.push({
+    id: 'kit_2026_05',
+    createdAt: '2026-05-14T10:00:00.000Z',
+    updatedAt: '2026-05-14T10:30:00.000Z',
+    deletedAt: null,
+    startedOn: '2026-05-14',
+    completedOn: '2026-05-14',
+    checkIds: ['dates', 'waterRefill'],
+    done: { dates: '2026-05-14T10:10:00.000Z', waterRefill: '2026-05-14T10:20:00.000Z' },
+    note: null,
+  });
+  return {
+    format: 'myprepstock-backup',
+    formatVersion: 1,
+    schemaVersion: 1,
+    appVersion: '1.0.0',
+    kind: 'export',
+    exportedAt: FIXTURE_EXPORTED_AT,
+    deviceId: 'fixture-other-phone',
+    counts: countsOf(data),
+    data,
+  };
+}
+
+/** A file that parses but whose 14th batch has a date that does not exist. */
+export function invalidRowBackup(): ExportFileV1 {
+  const file = fixtureBackup();
+  const batch = file.data.batches[13];
+  if (!batch) throw new Error('fixture has fewer than 14 batches');
+  batch.expiryDate = '2026-13-45';
+  return file;
+}
+
+/** A file written by a newer app: refused before its rows are read. */
+export function newerVersionBackup(): Record<string, unknown> {
+  return { ...fixtureBackup(), schemaVersion: 99 };
+}
+
+export const NOT_MYPREPSTOCK = { format: 'something-else', rows: [1, 2, 3] };
+
+export interface FixtureFile {
+  name: string;
+  text: string;
+}
+
+/** Every file of this folder, by name, exactly as committed. */
+export function fixtureFiles(csv: string): FixtureFile[] {
+  const backup = JSON.stringify(fixtureBackup(), null, 2) + '\n';
+  return [
+    { name: 'fixture-backup.json', text: backup },
+    { name: 'fixture-inventory.csv', text: csv },
+    { name: 'invalid-row.json', text: JSON.stringify(invalidRowBackup(), null, 2) + '\n' },
+    { name: 'newer-version.json', text: JSON.stringify(newerVersionBackup(), null, 2) + '\n' },
+    { name: 'corrupt.json', text: backup.slice(0, Math.floor(backup.length / 2)) },
+    { name: 'not-myprepstock.json', text: JSON.stringify(NOT_MYPREPSTOCK, null, 2) + '\n' },
+  ];
+}
