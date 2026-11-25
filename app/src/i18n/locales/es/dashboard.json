@@ -28,8 +28,7 @@
   "resource": {
     "water": "agua",
     "food": "comida",
-    "petFood": "{type, select, dog {comida para perros} cat {comida para gatos} other {comida para mascotas}}",
-    "and": "y"
+    "petFood": "{type, select, dog {comida para perros} cat {comida para gatos} other {comida para mascotas}}"
   },
   "actions": {
     "scan": "Escanear artículo",

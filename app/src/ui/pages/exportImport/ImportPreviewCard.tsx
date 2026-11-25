@@ -4,7 +4,7 @@
 // the parent applies the plan only when Import is tapped.
 import { useTranslation } from 'react-i18next';
 import type { ConflictRule, ImportPreview } from '../../../domain/types';
-import { formatDate } from '../../../i18n/format';
+import { formatDate, joinSentences } from '../../../i18n/format';
 import { Segmented } from '../onboarding/controls';
 import { SettingsIcon } from '../settings/icons';
 import { Foot, Group, Section } from '../settings/parts';
@@ -123,8 +123,10 @@ export function ImportPreviewCard({
         </Group>
       </Section>
       <Foot testId="preview-foot">
-        {t('preview.foot')}{' '}
-        {preview.restoresSettings ? t('preview.footRestore') : t('preview.footKept')}
+        {joinSentences([
+          t('preview.foot'),
+          preview.restoresSettings ? t('preview.footRestore') : t('preview.footKept'),
+        ])}
       </Foot>
 
       {failed && (

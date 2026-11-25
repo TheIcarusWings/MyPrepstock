@@ -5,7 +5,7 @@
 // keeps everything as it is. Cached data never overwrites a product on its own.
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { formatNumber } from '../../../i18n/format';
+import { formatNumber, unitSymbol } from '../../../i18n/format';
 import type { Product, ScanCacheEntry, UnitSystem } from '../../../domain/types';
 import { useRepositories } from '../../hooks/useOperations';
 import { useServices } from '../../hooks/useServices';
@@ -63,7 +63,10 @@ export function SuggestionCard({ product, system }: { product: Product; system: 
   if (!active || entry === null) return null;
 
   const energyText = (kcal: number, basis: 'g' | 'ml') =>
-    t('details.energyValue', { kcal: formatNumber(kcal, { maximumFractionDigits: 1 }), basis });
+    t('details.energyValue', {
+      kcal: formatNumber(kcal, { maximumFractionDigits: 1 }),
+      basis: unitSymbol(basis),
+    });
   const fields = suggestedFields(product, entry, system, energyText);
   const isTicked = (f: Suggested) => ticked[f.key] ?? f.initial;
 

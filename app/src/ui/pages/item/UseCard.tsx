@@ -2,7 +2,7 @@
 // The "Use from stock" card (docs/architecture.md 8.5): a stepper that stops at the stock (E5), the
 // "Use N unit" button and the line that says where the units come from, oldest batch first.
 import { useTranslation } from 'react-i18next';
-import { formatDate } from '../../../i18n/format';
+import { formatDate, formatList } from '../../../i18n/format';
 import type { Location, Settings } from '../../../domain/types';
 import { Stepper } from '../../components/Stepper';
 import { locationName, quantityText } from './format';
@@ -46,11 +46,12 @@ export function UseCard({
           ? t('use.helper.refill', { location, date: formatDate(due.dueDate) })
           : t('use.helper.plain', { location });
   } else if (plan.length > 1) {
-    const list = plan
-      .map((p) =>
+    const list = formatList(
+      plan.map((p) =>
         t('use.helper.part', { quantity: String(p.take), location: place(p.row.batch.locationId) }),
-      )
-      .join(', ');
+      ),
+      'enumeration',
+    );
     helper = t('use.helper.many', { list });
   }
 

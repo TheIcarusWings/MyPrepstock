@@ -56,10 +56,139 @@ export function formatDays(value: number): string {
   return formatNumber(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 }
 
+/* ------------------------------------------------------------------ */
+/* Lists, sentences, counters and unit symbols                         */
+/* ------------------------------------------------------------------ */
+
+/** The app language of an explicit language, else of the current i18next language. */
+function languageOf(language?: string): Language {
+  return appLanguageOf(language ?? (i18n.language || 'en'));
+}
+
+/** Languages written without spaces between sentences or between a number and its counter. */
+function isCjk(language: Language): boolean {
+  return language === 'ja' || language === 'zh-Hans';
+}
+
+/**
+ * How a list reads (Intl.ListFormat, `conjunction` type):
+ * - `and`: with a final conjunction: "Water and food", "Water, food and pet food" (en-GB: no
+ *   serial comma), "Água e comida", "水、食料", "水和食物";
+ * - `enumeration`: no conjunction, every item joined with the list's middle separator: "2 adults,
+ *   1 child" (", " in the alphabetic languages), "大人2人、子ども1人" (ja, zh-Hans: "、"). For runs
+ *   that a message continues ("A, B and 2 more") or that are not a closed set.
+ * CLDR's `unit` lists are not used: ru and zh-Hans write those with spaces or nothing at all.
+ */
+export type ListKind = 'and' | 'enumeration';
+
+const separators = new Map<string, string>();
+
+/** The separator CLDR puts between the first items of a list: ", " or "、". */
+function listSeparator(tag: string): string {
+  let separator = separators.get(tag);
+  if (separator === undefined) {
+    const parts = new Intl.ListFormat(tag, { type: 'conjunction', style: 'long' }).formatToParts([
+      'a',
+      'b',
+      'c',
+    ]);
+    separator = parts.find((part) => part.type === 'literal')?.value ?? ', ';
+    separators.set(tag, separator);
+  }
+  return separator;
+}
+
+/**
+ * Joins translated parts with the list punctuation of the language. The list locale is the
+ * language's own tag (en-GB, not the device's en-US), so English never gains a serial comma.
+ */
+export function formatList(
+  parts: readonly string[],
+  kind: ListKind = 'and',
+  language?: string,
+): string {
+  const items = parts.filter((part) => part !== '');
+  const tag = LANGUAGE_INFO[languageOf(language)].bcp47;
+  if (kind === 'enumeration') return items.join(listSeparator(tag));
+  if (items.length === 0) return '';
+  return new Intl.ListFormat(tag, { type: 'conjunction', style: 'long' }).format(items);
+}
+
+const CJK_STOP = /[。！？．]$/u;
+
+/**
+ * Joins whole sentences (or a sentence and a bracketed aside): one space in alphabetic scripts,
+ * none in ja and zh-Hans or after a CJK full stop ("水が最初になくなります。食料は…").
+ */
+export function joinSentences(parts: readonly string[], language?: string): string {
+  const cjk = isCjk(languageOf(language));
+  return parts
+    .filter((part) => part !== '')
+    .reduce(
+      (text, part) =>
+        text === '' ? part : `${text}${cjk || CJK_STOP.test(text) ? '' : ' '}${part}`,
+      '',
+    );
+}
+
+/** The gap between a sentence and what follows it (a link, say): " ", or "" in ja and zh-Hans. */
+export function sentenceSpace(language?: string): string {
+  return isCjk(languageOf(language)) ? '' : ' ';
+}
+
+const CJK_START =/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u;
+
+/**
+ * A formatted number and a counter word: "12 bottles", "12 garrafas", but "12本", "12瓶" (ja and
+ * zh-Hans write a counter straight after the number; a Latin custom label keeps its space).
+ */
+export function countText(count: number, word: string, language?: string): string {
+  const number = formatNumber(count);
+  if (word === '') return number;
+  const tight = isCjk(languageOf(language)) && CJK_START.test(word);
+  return `${number}${tight ? '' : ' '}${word}`;
+}
+
+/** The unit symbols the app shows (§5.1): metric, US customary and kcal. */
+export type UnitSymbol = 'ml' | 'L' | 'g' | 'kg' | 'kcal' | 'fl oz' | 'gal' | 'oz' | 'lb';
+
+/**
+ * Languages that write the metric symbols in their own script. Every other language (and US
+ * customary everywhere) keeps the international symbols, as its translations do.
+ */
+const LOCAL_SYMBOLS: Partial<Record<Language, Partial<Record<UnitSymbol, string>>>> = {
+  ru: { ml: 'мл', L: 'л', g: 'г', kg: 'кг', kcal: 'ккал' },
+};
+
+/** "L" in most languages, "л" in Russian. */
+export function unitSymbol(symbol: UnitSymbol, language?: string): string {
+  return LOCAL_SYMBOLS[languageOf(language)]?.[symbol] ?? symbol;
+}
+
+/** A number and a unit symbol: "1.5 L", "1,5 л", "500 ml". */
+export function formatMeasure(
+  value: number,
+  symbol: UnitSymbol,
+  options: Intl.NumberFormatOptions = {},
+): string {
+  return `${formatNumber(value, options)} ${unitSymbol(symbol)}`;
+}
+
 /** Metric display of a volume stored in millilitres: "500 ml", "52.5 L", "70 L". */
 export function formatVolume(ml: number): string {
-  if (ml < 1000) return `${formatNumber(ml)} ml`;
-  return `${formatNumber(ml / 1000, { maximumFractionDigits: 1 })} L`;
+  if (ml < 1000) return formatMeasure(ml, 'ml');
+  return formatMeasure(ml / 1000, 'L', { maximumFractionDigits: 1 });
+}
+
+/** Metric display of a mass stored in grams: "250 g", "3 kg", "1.75 kg". */
+export function formatMass(grams: number): string {
+  if (grams < 1000) return formatMeasure(grams, 'g');
+  return formatMeasure(grams / 1000, 'kg', { maximumFractionDigits: 2 });
+}
+
+/** Energy in whole kcal: "32,480 kcal", "32 480 ккал". */
+export function formatKcal(kcal: number): string {
+  return formatMeasure(Math.round(kcal), 'kcal');
 }
 
 /**
@@ -151,12 +280,12 @@ export function formatTime(time: string): string {
   }).format(Date.UTC(1970, 0, 1, h, m));
 }
 
-/** "12 bottles"; `custom` shows the user's label unchanged. */
+/** "12 bottles", "12本"; `custom` shows the user's label unchanged. */
 export function formatQuantity(
   count: number,
   unit: UnitId,
   unitLabel: string | null = null,
 ): string {
-  if (unit === 'custom') return `${formatNumber(count)} ${unitLabel ?? ''}`.trim();
-  return `${formatNumber(count)} ${i18n.t(unit, { ns: 'units', count })}`;
+  if (unit === 'custom') return countText(count, (unitLabel ?? '').trim());
+  return countText(count, i18n.t(unit, { ns: 'units', count }));
 }

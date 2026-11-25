@@ -12,7 +12,13 @@ import type {
   Settings,
 } from '../../../domain/types';
 import { refillBy } from '../../../domain/water';
-import { formatDate, formatDays, formatNumber, formatQuantity, formatVolume } from '../../../i18n/format';
+import {
+  formatDate,
+  formatDays,
+  formatKcal,
+  formatQuantity,
+  formatVolume,
+} from '../../../i18n/format';
 import type { ProductWithBatches } from '../../hooks/useProduct';
 import { ImageSlot } from '../../illustrations/ImageSlot';
 import { productIllustration } from '../../illustrations/registry';
@@ -34,7 +40,7 @@ export interface SavedStepProps {
   onDone: () => void;
 }
 
-const kcalText = (kcal: number) => `${formatNumber(Math.round(kcal))} kcal`;
+const kcalText = formatKcal;
 
 export function SavedStep(props: SavedStepProps) {
   const { state, result, product, locations, category, settings, readiness, today } = props;

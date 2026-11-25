@@ -28,8 +28,7 @@
   "resource": {
     "water": "water",
     "food": "food",
-    "petFood": "{type, select, dog {dog food} cat {cat food} other {pet food}}",
-    "and": "and"
+    "petFood": "{type, select, dog {dog food} cat {cat food} other {pet food}}"
   },
   "actions": {
     "scan": "Scan item",

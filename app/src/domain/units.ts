@@ -69,24 +69,62 @@ export function wholeDays(days: number): number {
   return Math.floor(days);
 }
 
-const INPUT_RE = /^(\d+(?:[.,]\d+)?)\s*([a-zA-Z]*)$/;
+/**
+ * The metric symbols and words users type in the shipped languages, mapped to the canonical Latin
+ * symbol (lower case). Latin `ml`, `l`, `g`, `kg` and `kcal` are valid in every language.
+ */
+const UNIT_ALIASES: Readonly<Record<string, string>> = {
+  // ru
+  мл: 'ml',
+  л: 'l',
+  г: 'g',
+  кг: 'kg',
+  ккал: 'kcal',
+  // ja
+  ミリリットル: 'ml',
+  リットル: 'l',
+  グラム: 'g',
+  キロ: 'kg',
+  キログラム: 'kg',
+  キロカロリー: 'kcal',
+  // zh-Hans
+  毫升: 'ml',
+  升: 'l',
+  克: 'g',
+  千克: 'kg',
+  公斤: 'kg',
+  千卡: 'kcal',
+  大卡: 'kcal',
+};
+
+/**
+ * A typed unit token as its canonical lower-case Latin symbol: "Л" → "l", "グラム" → "g",
+ * "公斤" → "kg". NFKC folds full-width letters and the compatibility signs (ｍｌ, ㍑, ㎏, ℓ).
+ * Unknown tokens come back folded and lower-cased.
+ */
+export function canonicalUnit(token: string): string {
+  const folded = token.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ');
+  return UNIT_ALIASES[folded] ?? folded;
+}
+
+const INPUT_RE = /^(\d+(?:[.,]\d+)?)\s*(\p{L}*)$/u;
 
 function parseWithUnits(text: string, base: string, big: string): number | null {
-  const match = INPUT_RE.exec(text.trim());
+  const match = INPUT_RE.exec(text.normalize('NFKC').trim());
   if (!match) return null;
   const value = Number((match[1] as string).replace(',', '.'));
-  const unit = (match[2] as string).toLowerCase();
+  const unit = canonicalUnit(match[2] as string);
   if (unit === '' || unit === base) return Math.round(value);
   if (unit === big) return Math.round(value * 1000);
   return null;
 }
 
-/** Parses metric volume input (`ml` or `L`; bare numbers are ml) to canonical ml, else `null`. */
+/** Parses metric volume input ("1.5 L", "2,5 л", "2リットル", "500毫升"; bare numbers are ml) to ml, else `null`. */
 export function parseVolumeInput(text: string): number | null {
   return parseWithUnits(text, 'ml', 'l');
 }
 
-/** Parses metric mass input (`g` or `kg`; bare numbers are g) to canonical g, else `null`. */
+/** Parses metric mass input ("3 kg", "500 г", "250グラム", "500克"; bare numbers are g) to g, else `null`. */
 export function parseMassInput(text: string): number | null {
   return parseWithUnits(text, 'g', 'kg');
 }
