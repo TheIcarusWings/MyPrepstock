@@ -54,6 +54,10 @@ test('picker, placeholder locale, offline cache, Russian PDF and the Japanese pr
     await expect(page.getByRole('radio', { name: `${name} (untranslated)` })).toBeVisible();
   // Translated in T32: no "(untranslated)" mark.
   for (const name of ['Español', 'Français', 'Italiano', 'Deutsch', 'Polski'])
+  for (const name of ['Polski', '日本語', '简体中文'])
+    await expect(page.getByRole('radio', { name: `${name} (untranslated)` })).toBeVisible();
+  // Translated in T32: no "(untranslated)" mark.
+  for (const name of ['Español', 'Français', 'Italiano', 'Deutsch', 'Русский'])
     await expect(page.getByRole('radio', { name, exact: true })).toBeVisible();
   await page.getByRole('radio', { name: /^Deutsch/ }).click();
 
@@ -75,7 +79,8 @@ test('picker, placeholder locale, offline cache, Russian PDF and the Japanese pr
     )
     .toBeGreaterThanOrEqual(20);
 
-  // Russian: the Cyrillic Inter face is declared, and the PDF is made with the Cyrillic cut.
+  // Russian (translated in T32): the Cyrillic Inter face is declared, and the PDF is made with the
+  // Cyrillic cut.
   await chooseLanguage(page, /^Русский/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
   expect(
@@ -84,7 +89,7 @@ test('picker, placeholder locale, offline cache, Russian PDF and the Japanese pr
     ),
   ).toBe(true);
   await page.getByTestId('row-print').click();
-  await expect(page.getByTestId('print-create')).toHaveText('Create PDF');
+  await expect(page.getByTestId('print-create')).toHaveText('Создать PDF');
   const download = page.waitForEvent('download');
   await page.getByTestId('print-create').click();
   expect((await download).suggestedFilename()).toMatch(/\.pdf$/);

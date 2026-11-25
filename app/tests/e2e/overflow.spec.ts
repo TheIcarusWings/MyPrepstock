@@ -45,6 +45,9 @@ const LOCALES: Array<{ name: string; query: string; mode: 'md' | 'ios' }> = [
   // Polish (T32): plural-rich, long words; real strings, iOS for the short tab labels.
   { name: 'pl-md', query: 'lang=pl', mode: 'md' },
   { name: 'pl-ios', query: 'lang=pl', mode: 'ios' },
+  // Russian (T32): Cyrillic, long words and four plural forms; iOS too, for the short tab labels.
+  { name: 'ru-md', query: 'lang=ru', mode: 'md' },
+  { name: 'ru-ios', query: 'lang=ru', mode: 'ios' },
 ];
 
 for (const locale of LOCALES) {
