@@ -45,6 +45,10 @@ jobs:
       - name: Unit tests
         run: npm test
 
+      # Android/iOS versionName/versionCode must match package.json (docs/architecture.md 19 T26).
+      - name: Native versions match package.json
+        run: node scripts/version.mjs check
+
       - name: Illustration budget and safety check
         run: npm run check:illustrations
 

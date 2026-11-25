@@ -1,5 +1,17 @@
 apply plugin: 'com.android.application'
 
+// Release signing (docs/architecture.md 19 T26, docs/release/zapstore.md). Only environment
+// variables, never a path or secret in this file. The android-release workflow sets them from the
+// GitHub Actions secrets the owner adds; when any one is missing (a local build, the debug CI job,
+// option B) no release signing config exists and `assembleRelease` makes an unsigned APK.
+def releaseSigningEnv = [
+    storeFile    : System.getenv('ANDROID_KEYSTORE_FILE'),
+    storePassword: System.getenv('ANDROID_KEYSTORE_PASSWORD'),
+    keyAlias     : System.getenv('ANDROID_KEY_ALIAS'),
+    keyPassword  : System.getenv('ANDROID_KEY_PASSWORD'),
+]
+def releaseSigningReady = releaseSigningEnv.values().every { it != null && !it.isEmpty() }
+
 android {
     namespace = "com.myprepstock.app"
     compileSdk = rootProject.ext.compileSdkVersion
@@ -7,8 +19,8 @@ android {
         applicationId "com.myprepstock.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode 100
+        versionName "0.1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -16,8 +28,26 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        if (releaseSigningReady) {
+            release {
+                storeFile file(releaseSigningEnv.storeFile)
+                storePassword releaseSigningEnv.storePassword
+                keyAlias releaseSigningEnv.keyAlias
+                keyPassword releaseSigningEnv.keyPassword
+            }
+        }
+    }
     buildTypes {
         release {
+            if (releaseSigningReady) {
+                signingConfig signingConfigs.release
+            }
+            // R8 stays off: Capacitor finds plugins and bridge methods by reflection
+            // (@CapacitorPlugin / @PluginMethod, the Cordova plugin bridge, @JavascriptInterface),
+            // so minifying needs keep rules for every plugin and fails only at run time, on a phone.
+            // The app's own code is a few classes; the APK is mostly web assets, which R8 does not
+            // shrink. The saving is small and the risk is a broken release.
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
