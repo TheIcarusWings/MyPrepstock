@@ -47,7 +47,7 @@ Sources and dates: [`../plan/research-2026-11.md`](../plan/research-2026-11.md) 
 12. **[YOU]** Answer the **App Privacy** questionnaire with Claude's prepared answers. Expected result: **"Data Not Collected"**. There is no account and no analytics, and the barcode lookup sends only the barcode number for an immediate response; nothing is stored by us.
 13. **[YOU]** Age rating questionnaire. Expected: 4+, no objectionable content.
 14. **[YOU]** Category: **Utilities** (secondary: Lifestyle). Price: Free. Availability: all countries, or your choice.
-15. **[CLAUDE]** (task T23) Screenshots at the required iPhone size (6.9"), EN and PT, from the real app. **[YOU]** upload them.
+15. **[CLAUDE]** (task T23) Screenshots at the required iPhone size (6.9", 1320 × 2868), EN and PT, from the real app: `docs/release/screenshots/ios/en/` and `docs/release/screenshots/ios/pt-PT/`, six each, in file-name order. Regenerate with `npm run store:screenshots` in `app/`. **[YOU]** upload them.
 16. **Account deletion:** not applicable, because v1 has no accounts. If sync accounts arrive in v2, in-app account deletion becomes mandatory.
 
 ## D. Submit

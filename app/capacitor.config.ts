@@ -41,6 +41,12 @@ const config: CapacitorConfig = {
       backgroundColor: '#EEF1EF',
       showSpinner: false,
     },
+    LocalNotifications: {
+      // Android status-bar silhouette (res/drawable-*/ic_stat_myprepstock.png, scripts/gen-icons.mjs),
+      // tinted pine in the notification shade.
+      smallIcon: 'ic_stat_myprepstock',
+      iconColor: '#0F5C4D',
+    },
   },
 };
 

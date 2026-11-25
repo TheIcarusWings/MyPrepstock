@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- The splash as one drawable: the mark centred on the app background. The launch theme uses the
+     splash-screen attributes (values/styles.xml); this drawable is what @capacitor/splash-screen
+     looks up by the name "splash" if the app ever shows the splash again after launch. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/splash_background" />
+    <item
+        android:width="288dp"
+        android:height="288dp"
+        android:drawable="@drawable/splash_icon"
+        android:gravity="center" />
+</layer-list>
