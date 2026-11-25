@@ -3,12 +3,14 @@
 // `live` adds the hooks the hero demo updates; otherwise it shows the approved figures.
 import Icon from './Icon.astro';
 import TabBar from './TabBar.astro';
-import type { Dict } from '../i18n';
+import { localize, type Dict } from '../i18n';
 interface Props { t: Dict; live?: boolean; force?: 'light' | 'dark'; h?: number }
 const { t, live = false, force, h = 860 } = Astro.props;
 const a = t.app;
-const pt = t.code === 'pt';
-const n = (s: string) => (pt ? s.replace('.', ',') : s);
+// Figures are written the English way here and rewritten with the language's separators.
+const n = (s: string) => localize(t.code as any, s);
+const sp = t.sp;
+const short = (amount: string) => a.shortFmt.replace('{amount}', amount);
 ---
 <div class:list={['s', force && `force-${force}`]} style={`--h:${h}px`} data-dash={live ? '' : undefined}>
   <div class="safe"></div>
@@ -23,7 +25,7 @@ const n = (s: string) => (pt ? s.replace('.', ',') : s);
   <div class="grp" style="padding:18px 16px;gap:14px">
     <div style="display:flex;flex-direction:column;gap:2px">
       <span style="font-size:13px;line-height:18px;font-weight:600;color:var(--ink2)">{a.overall}</span>
-      <span style="font-size:34px;line-height:41px;font-weight:700;letter-spacing:-.4px">{a.coveredFor} <span class="num" data-d="days">5</span> <span data-d="unit">{a.days}</span></span>
+      <span style="font-size:34px;line-height:41px;font-weight:700;letter-spacing:-.4px">{a.coveredFor}{sp}<span class="num" data-d="days">5</span>{sp}<span data-d="unit">{a.dayForms.many}</span></span>
       <span style="font-size:15px;line-height:20px;color:var(--ink3)">{a.ofTarget}</span>
     </div>
     <div class="days" data-d="bar">{[0,1,2,3,4,5,6].map((i) => <i class={i < 5 ? 'f' : undefined}></i>)}</div>
@@ -35,24 +37,24 @@ const n = (s: string) => (pt ? s.replace('.', ',') : s);
       <div style="display:flex;align-items:center;gap:10px">
         <span class="ic"><Icon name="water" size={18} /></span>
         <span style="flex:1;font-size:17px;font-weight:600">{a.water}</span>
-        <span class="num" style="font-size:17px;font-weight:600" data-d="wd">{n('5.2')} {a.days}</span>
+        <span class="num" style="font-size:17px;font-weight:600" data-d="wd">{n('5.2')}{sp}{a.days}</span>
       </div>
       <div class="mt"><i style={`width:75%`} data-d="wm"></i></div>
-      <div class="cap"><span class="num" style="font-weight:600" data-d="wv">{n('52.5')} L {a.of} 70 L</span><span class="num" style="color:var(--ink2)" data-d="ws">{n('17.5')} L {a.short}</span></div>
+      <div class="cap"><span class="num" style="font-weight:600" data-d="wv">{n('52.5')} L {a.of} 70 L</span><span class="num" style="color:var(--ink2)" data-d="ws">{short(`${n('17.5')} L`)}</span></div>
     </div>
     <div class="cov">
       <div style="display:flex;align-items:center;gap:10px">
         <span class="ic"><Icon name="food" size={18} /></span>
         <span style="flex:1;font-size:17px;font-weight:600">{a.food}</span>
-        <span class="num" style="font-size:17px;font-weight:600" data-d="fd">{n('6.0')} {a.days}</span>
+        <span class="num" style="font-size:17px;font-weight:600" data-d="fd">{n('6.0')}{sp}{a.days}</span>
       </div>
       <div class="mt"><i style={`width:86%`} data-d="fm"></i></div>
-      <div class="cap"><span class="num" style="font-weight:600" data-d="fv">{pt ? '32 480' : '32,480'} {a.of} {pt ? '37 800' : '37,800'} kcal</span><span class="num" style="color:var(--ink2)" data-d="fs">{pt ? '5 320' : '5,320'} kcal {a.short}</span></div>
+      <div class="cap"><span class="num" style="font-weight:600" data-d="fv">{n('32,480')} {a.of} {n('37,800')} kcal</span><span class="num" style="color:var(--ink2)" data-d="fs">{short(`${n('5,320')} kcal`)}</span></div>
     </div>
     <div class="row">
       <span class="ic"><Icon name="paw" size={18} /></span>
       <span class="g"><span class="t" style="font-weight:600">{a.dogFood}</span><span class="d num">{a.dogDetail}</span></span>
-      <span class="bd bok"><Icon name="check" size={14} /><span data-d="dog">12</span> {a.days}</span>
+      <span class="bd bok"><Icon name="check" size={14} /><span data-d="dog">12</span>{sp}{a.days}</span>
     </div>
     {live && (
     <div class="row">

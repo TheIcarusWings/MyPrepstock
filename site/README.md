@@ -1,14 +1,14 @@
 # MyPrepstock website
 
 The marketing site for [myprepstock.com](https://myprepstock.com): a landing
-page plus `/privacy` and `/support`, in English and Portuguese (pt-PT under `/pt`).
+page plus `/privacy` and `/support`, in ten languages: English at `/`, then `/pt` (pt-PT), `/es`, `/fr`, `/de`, `/it`, `/pl`, `/ru`, `/ja` and `/zh` (Simplified Chinese).
 
 - **Stack:** [Astro](https://astro.build) (static output, no client framework), hand-written CSS,
   one small TypeScript file for behaviour, and a procedural [three.js](https://threejs.org)
   scene for the hero, loaded lazily.
 - **Privacy:** no cookies, no analytics, no third-party requests. Fonts (Inter, Fraunces) are
   bundled and self-hosted. `../vercel.json` sets a Content-Security-Policy that only allows this origin.
-- **Languages:** all copy lives in `src/i18n/en.ts` and `src/i18n/pt.ts`. Add strings to both.
+- **Languages:** all copy lives in `src/i18n/<lang>.ts` (terms follow the app glossaries in `docs/i18n/`). Add strings to every file; `npm run check:i18n` verifies keys, placeholders and markup. Fonts: Inter/Fraunces Latin plus Latin Extended (Polish) and Inter Cyrillic (Russian) are self-hosted and fetched only when a page needs them; Japanese and Chinese use system CJK fonts. `npm run check:languages` (needs Playwright) tests every page, the language menu, hreflang and third-party requests.
 
 ## Commands
 

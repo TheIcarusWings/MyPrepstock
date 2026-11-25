@@ -13,7 +13,9 @@
     "build": "astro build",
     "preview": "node scripts/serve.mjs",
     "assets": "node scripts/make-assets.mjs",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "node scripts/screenshots.mjs",
+    "check:i18n": "node --experimental-strip-types --no-warnings scripts/check-i18n.mjs",
+    "check:languages": "node scripts/check-languages.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fraunces": "5.3.0",
