@@ -11,14 +11,15 @@ import { ValidationError, validateProduct } from '../../../domain/validation';
 import type { Batch, Category, Product, UnitId } from '../../../domain/types';
 import { useOperations, useRepositories } from '../../hooks/useOperations';
 import { unitName } from '../item/format';
+import { unitSymbol } from '../../../i18n/format';
 
 const UNITS: readonly UnitId[] = [
   'unit', 'bottle', 'can', 'carton', 'pack', 'jar', 'bar', 'bag', 'box',
   'tablet', 'kit', 'cartridge', 'battery', 'roll', 'container',
 ];
 
-const volumeInput = (ml: number | null) => (ml === null ? '' : ml >= 1000 && ml % 10 === 0 ? `${ml / 1000} L` : `${ml} ml`);
-const massInput = (g: number | null) => (g === null ? '' : g >= 1000 && g % 10 === 0 ? `${g / 1000} kg` : `${g} g`);
+const volumeInput = (ml: number | null) => (ml === null ? '' : ml >= 1000 && ml % 10 === 0 ? `${ml / 1000} ${unitSymbol('L')}` : `${ml} ${unitSymbol('ml')}`);
+const massInput = (g: number | null) => (g === null ? '' : g >= 1000 && g % 10 === 0 ? `${g / 1000} ${unitSymbol('kg')}` : `${g} ${unitSymbol('g')}`);
 
 export function DetailsPanel({
   product,

@@ -4,6 +4,7 @@
 // Additional permission for app-store distribution: see LICENSE-APPSTORE-EXCEPTION.md.
 import { daysBetween } from '../../../domain/dates';
 import type { ImportPreview, IsoInstant, LocalDate } from '../../../domain/types';
+import { formatList } from '../../../i18n/format';
 import type { ImportError, ImportErrorDetail } from '../../../services/exportImport/types';
 
 /** `t` bound to the exportImport namespace; keys are checked by the parity and screen tests. */
@@ -13,7 +14,7 @@ const LISTED = 3;
 
 /** "Velas, Manta térmica, Sal 1 kg" and "… and 2 more". */
 export function nameList(t: T, names: readonly string[]): string {
-  const shown = names.slice(0, LISTED).join(', ');
+  const shown = formatList(names.slice(0, LISTED), 'enumeration');
   return names.length > LISTED ? t('preview.more', { names: shown, count: names.length - LISTED }) : shown;
 }
 

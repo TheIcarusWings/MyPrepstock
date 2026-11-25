@@ -1,42 +1,41 @@
 {
-  "_status": "untranslated",
   "appName": "MyPrepstock",
   "nav": {
     "main": {
-      "a11y": "Main navigation"
+      "a11y": "主导航"
     },
-    "dashboard": "Dashboard",
-    "inventory": "Inventory",
-    "scan": "Scan",
-    "expiring": "Expiring",
-    "expiringBadge": "{count} to act on",
-    "settings": "Settings",
+    "dashboard": "概览",
+    "inventory": "库存",
+    "scan": "扫描",
+    "expiring": "即将到期",
+    "expiringBadge": "{count}项待处理",
+    "settings": "设置",
     "tabShort": {
-      "dashboard": "Dashboard",
-      "inventory": "Inventory",
-      "scan": "Scan",
-      "expiring": "Expiring",
-      "settings": "Settings"
+      "dashboard": "概览",
+      "inventory": "库存",
+      "scan": "扫描",
+      "expiring": "到期",
+      "settings": "设置"
     }
   },
   "empty": {
-    "nothingYet": "Nothing here yet."
+    "nothingYet": "这里还没有内容。"
   },
   "actions": {
-    "back": "Back",
-    "cancel": "Cancel",
-    "done": "Done",
-    "undo": "Undo"
+    "back": "返回",
+    "cancel": "取消",
+    "done": "完成",
+    "undo": "撤销"
   },
   "status": {
-    "offline": "Offline"
+    "offline": "离线"
   },
   "update": {
-    "title": "Update ready",
-    "body": "A new version of MyPrepstock is ready.",
-    "reload": "Reload"
+    "title": "更新已就绪",
+    "body": "MyPrepstock 有新版本。",
+    "reload": "重新载入"
   },
   "language": {
-    "untranslated": "(untranslated)"
+    "untranslated": "（未翻译）"
   }
 }

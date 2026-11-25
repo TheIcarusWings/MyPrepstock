@@ -1,28 +1,55 @@
 {
-  "_status": "untranslated",
   "pt": {
-    "name": "Portugal",
-    "basedOn": "Based on ANEPC guidance.",
-    "disclaimer": "MyPrepstock is not affiliated with ANEPC.",
-    "sourceTitle": "Earthquakes: get prepared and protect yourself (ANEPC leaflet, in Portuguese)"
+    "name": "ポルトガル",
+    "basedOn": "ANEPCのガイダンスに基づいています。",
+    "disclaimer": "MyPrepstockはANEPCとは関係のないアプリです。",
+    "sourceTitle": "地震：備えと身の守り方（ANEPCのリーフレット、ポルトガル語）"
   },
   "custom": {
-    "name": "Other / custom"
+    "name": "その他・カスタム"
   },
   "essentials": {
-    "water": { "label": "Water" },
-    "food": { "label": "Non-perishable food" },
-    "firstAidKit": { "label": "First-aid kit" },
-    "medication": { "label": "Usual medication" },
-    "hygiene": { "label": "Personal hygiene products" },
-    "clothes": { "label": "Change of clothes" },
-    "radio": { "label": "Radio" },
-    "torch": { "label": "Torch" },
-    "whistle": { "label": "Whistle" },
-    "powerBank": { "label": "Phone power bank" },
-    "contacts": { "label": "Family and friends' contacts" },
-    "documents": { "label": "Copies of important documents" },
-    "cash": { "label": "Cash" },
-    "extinguisher": { "label": "Fire extinguisher" }
+    "water": {
+      "label": "水"
+    },
+    "food": {
+      "label": "非常食（長期保存できる食料）"
+    },
+    "firstAidKit": {
+      "label": "救急セット"
+    },
+    "medication": {
+      "label": "常備薬"
+    },
+    "hygiene": {
+      "label": "衛生用品"
+    },
+    "clothes": {
+      "label": "着替え"
+    },
+    "radio": {
+      "label": "ラジオ"
+    },
+    "torch": {
+      "label": "懐中電灯"
+    },
+    "whistle": {
+      "label": "ホイッスル"
+    },
+    "powerBank": {
+      "label": "モバイルバッテリー"
+    },
+    "contacts": {
+      "label": "家族や友人の連絡先"
+    },
+    "documents": {
+      "label": "重要書類のコピー"
+    },
+    "cash": {
+      "label": "現金"
+    },
+    "extinguisher": {
+      "label": "消火器"
+    }
   }
 }

@@ -1,57 +1,56 @@
 {
-  "_status": "untranslated",
-  "title": "Expiring",
-  "header": "{count, plural, one {# batch to act on} other {# batches to act on}} in the next {days} days",
+  "title": "Dates limites",
+  "header": "{count, plural, one {# lot à traiter} other {# lots à traiter}} d’ici {days} jours",
   "reminders": {
-    "a11y": "Reminder settings"
+    "a11y": "Réglages des rappels"
   },
   "order": {
-    "a11y": "List order",
-    "urgency": "By urgency",
-    "oldest": "Use oldest first"
+    "a11y": "Ordre de la liste",
+    "urgency": "Par urgence",
+    "oldest": "Le plus ancien d’abord"
   },
   "section": {
-    "expired": "Expired",
-    "within": "Within {days, plural, one {# day} other {# days}}",
-    "later": "Next after that",
-    "oldest": "All batches, oldest first"
+    "expired": "Périmés",
+    "within": "Sous {days, plural, one {# jour} other {# jours}}",
+    "later": "Ensuite",
+    "oldest": "Tous les lots, du plus ancien au plus récent"
   },
-  "hint": "Swipe a row left, or press and hold it: Used, Replaced, and under More, Donate or Remind me in 7 days.",
-  "foot": "Sealed bottled water follows the date on the label. Self-filled containers follow your refill interval.",
+  "hint": "Faites glisser une ligne vers la gauche, ou appuyez longuement dessus : Utilisé, Remplacé, et sous Plus, Donner ou Me le rappeler dans 7 jours.",
+  "foot": "L’eau en bouteille scellée suit la date de l’étiquette. Les récipients remplis par vos soins suivent votre intervalle de renouvellement.",
   "row": {
-    "selfFilled": "{name} (self-filled)",
-    "ofTotal": "{quantity} of {total}",
-    "filled": "Filled {date} · refill every {months, plural, one {# month} other {# months}}"
+    "selfFilled": "{name} (maison)",
+    "ofTotal": "{quantity} sur {total}",
+    "filled": "Rempli le {date} · à renouveler tous les {months, plural, one {# mois} other {# mois}}"
   },
   "badge": {
-    "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
-    "days": "{count, plural, =0 {Today} one {# day} other {# days}}",
-    "refill": "Refill {count, plural, =0 {today} one {# day} other {# days}}"
+    "daysAgo": "{count, plural, one {il y a # j} other {il y a # j}}",
+    "days": "{count, plural, =0 {Aujourd’hui} one {# jour} other {# jours}}",
+    "refill": "Renouveler {count, plural, =0 {aujourd’hui} one {dans # j} other {dans # j}}"
   },
   "actions": {
-    "used": "Used",
-    "replaced": "Replaced",
-    "refilled": "Refilled",
-    "more": "More",
-    "donate": "Donate",
-    "snooze": "Remind me in 7 days",
-    "cancel": "Cancel",
-    "group": "Quick actions for {name}",
-    "moreA11y": "More: Donate, Remind me in 7 days",
-    "moreA11ySnooze": "More: Remind me in 7 days",
-    "menu": "Actions for {name}"
+    "used": "Utilisé",
+    "replaced": "Remplacé",
+    "refilled": "Renouvelé",
+    "more": "Plus",
+    "donate": "Donner",
+    "snooze": "Me le rappeler dans 7 jours",
+    "cancel": "Annuler",
+    "group": "Actions rapides pour {name}",
+    "moreA11y": "Plus : Donner, Me le rappeler dans 7 jours",
+    "moreA11ySnooze": "Plus : Me le rappeler dans 7 jours",
+    "menu": "Actions pour {name}"
   },
   "toast": {
-    "used": "Used {quantity} × {name}",
-    "replaced": "Replaced {quantity} × {name}",
-    "donated": "Donated {quantity} × {name}",
-    "refilled": "Refilled {name}",
-    "snoozed": "Reminder for {name} in 7 days",
-    "failed": "Could not save. Free some space and try again.",
-    "undoFailed": "Could not undo. The item changed."
+    "used": "Utilisé : {quantity} × {name}",
+    "replaced": "Remplacé : {quantity} × {name}",
+    "donated": "Donné : {quantity} × {name}",
+    "refilled": "Renouvelé : {name}",
+    "snoozed": "Rappel pour {name} dans 7 jours",
+    "failed": "Enregistrement impossible. Libérez de l’espace et réessayez.",
+    "undoFailed": "Impossible d’annuler. L’article a changé."
   },
   "empty": {
-    "title": "Nothing to act on",
-    "next": "Next due {date}"
+    "title": "Rien à traiter",
+    "next": "Prochaine échéance le {date}"
   }
 }

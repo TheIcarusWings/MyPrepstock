@@ -28,8 +28,7 @@
   "resource": {
     "water": "a água",
     "food": "a comida",
-    "petFood": "{type, select, dog {a comida do cão} cat {a comida do gato} other {a comida do animal}}",
-    "and": "e"
+    "petFood": "{type, select, dog {a comida do cão} cat {a comida do gato} other {a comida do animal}}"
   },
   "actions": {
     "scan": "Ler código",

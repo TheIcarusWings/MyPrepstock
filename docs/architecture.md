@@ -1691,6 +1691,11 @@ Other languages use their own CLDR data through `Intl` with the language's tag (
 - Numbers use `useGrouping: 'always'` so pt-PT four-digit numbers are grouped ("5 320", as on the Dashboard-PT artboard). On engines that ignore the option (iOS < 15.4) "5320" is acceptable.
 - `LocalDate` values are formatted with `timeZone: 'UTC'` on a `Date.UTC` value, so the printed day never shifts.
 - Relative phrases ("24 days ago", "in 127 days") are ICU plural messages fed by `daysLeft`, not `Intl.RelativeTimeFormat`, so wording matches the design.
+- Lists, sentences, counters and unit symbols are never joined by hand in screens or services:
+  - `formatList(parts, 'and' | 'enumeration', language?)` uses `Intl.ListFormat` (`conjunction`) with the language's own tag: "Water, food and pet food" (en-GB, never a serial comma), "水、食料" (ja), "水和食物" (zh); `enumeration` joins with the list's middle separator and no conjunction: "2 adults, 1 child", "大人2人、子ども1人".
+  - `joinSentences(parts, language?)` puts one space between sentences, none in ja and zh-Hans or after a CJK full stop; `sentenceSpace()` is that gap before a link.
+  - `formatQuantity` / `countText` write a counter straight after the number in ja and zh-Hans ("12本", "12瓶"); every other language keeps the space ("12 bottles").
+  - `unitSymbol`, `formatVolume`, `formatMass`, `formatKcal` show the international symbols (L, ml, g, kg, kcal) except in Russian (л, мл, г, кг, ккал). Input parsing (`domain/units.ts`) accepts the Latin symbols and the localised ones of every shipped language (л, мл, г, кг; リットル, ミリリットル, グラム, キロ, キログラム; 升, 毫升, 克, 千克, 公斤), any case, full-width forms and the decimal comma. Storage stays canonical ml and g.
 
 ### 14.5 Adding strings, and adding a language
 

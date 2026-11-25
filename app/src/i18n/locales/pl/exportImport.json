@@ -1,103 +1,102 @@
 {
-  "_status": "untranslated",
-  "title": "Export & import",
+  "title": "Eksport i import",
   "export": {
-    "section": "Export",
+    "section": "Eksport",
     "backup": {
-      "title": "Backup file",
-      "detail": "Everything, ready to restore · JSON",
-      "action": "Export",
-      "a11y": "Export backup file"
+      "title": "Kopia zapasowa",
+      "detail": "Wszystko, gotowe do przywrócenia · JSON",
+      "action": "Eksportuj",
+      "a11y": "Eksportuj kopię zapasową"
     },
     "csv": {
-      "title": "Spreadsheet",
-      "detail": "One row per batch · CSV",
-      "action": "Export",
-      "a11y": "Export spreadsheet"
+      "title": "Arkusz",
+      "detail": "Jeden wiersz na partię · CSV",
+      "action": "Eksportuj",
+      "a11y": "Eksportuj arkusz"
     },
-    "lastBackup": "Last backup {date}, {ago}. Export opens the share sheet, so you choose where the file goes.",
-    "noBackup": "No backup yet. Export opens the share sheet, so you choose where the file goes.",
-    "ago": "{days, plural, =0 {today} =1 {yesterday} other {# days ago}}",
-    "safetyCopyFailed": "Automatic safety copy failed. Export a backup.",
-    "shareFailed": "Could not share the file",
-    "retry": "Retry"
+    "lastBackup": "Ostatnia kopia: {date}, {ago}. Eksport otwiera menu udostępniania, więc sam wybierasz, gdzie trafi plik.",
+    "noBackup": "Brak kopii zapasowej. Eksport otwiera menu udostępniania, więc sam wybierasz, gdzie trafi plik.",
+    "ago": "{days, plural, =0 {dzisiaj} =1 {wczoraj} one {# dzień temu} few {# dni temu} many {# dni temu} other {# dnia temu}}",
+    "safetyCopyFailed": "Automatyczna kopia bezpieczeństwa nie powiodła się. Wyeksportuj kopię zapasową.",
+    "shareFailed": "Nie udało się udostępnić pliku",
+    "retry": "Ponów"
   },
   "import": {
     "section": "Import",
-    "choose": "Choose a file",
-    "chooseAnother": "Choose another file",
-    "chooseDetail": "A MyPrepstock backup (.json) or a CSV",
-    "reading": "Reading the file…"
+    "choose": "Wybierz plik",
+    "chooseAnother": "Wybierz inny plik",
+    "chooseDetail": "Kopia zapasowa MyPrepstock (.json) lub plik CSV",
+    "reading": "Odczytywanie pliku…"
   },
   "preview": {
-    "section": "Preview before importing",
-    "createdLine": "Created {date} · {count, plural, one {# product} other {# products}}",
-    "csvLine": "Spreadsheet · {count, plural, one {# product} other {# products}}",
-    "unchanged": "Unchanged",
-    "unchangedDetail": "Same as on this phone; left alone",
-    "new": "New",
-    "conflicts": "Conflicts",
+    "section": "Podgląd przed importem",
+    "createdLine": "Utworzono {date} · {count, plural, one {# produkt} few {# produkty} many {# produktów} other {# produktu}}",
+    "csvLine": "Arkusz · {count, plural, one {# produkt} few {# produkty} many {# produktów} other {# produktu}}",
+    "unchanged": "Bez zmian",
+    "unchangedDetail": "Takie samo jak na tym telefonie; pozostaje bez zmian",
+    "new": "Nowe",
+    "conflicts": "Konflikty",
     "conflictsDetail": "{names}: {reason}",
-    "conflictsCount": "{count, plural, one {# conflict} other {# conflicts}}",
-    "more": "{names} and {count} more",
+    "conflictsCount": "{count, plural, one {# konflikt} few {# konflikty} many {# konfliktów} other {# konfliktu}}",
+    "more": "{names} i {count} więcej",
     "reason": {
-      "quantity": "quantities differ",
-      "details": "details differ",
-      "both": "quantities and details differ",
-      "mixed": "they differ from this phone"
+      "quantity": "ilości się różnią",
+      "details": "szczegóły się różnią",
+      "both": "ilości i szczegóły się różnią",
+      "mixed": "różnią się od tego, co jest na tym telefonie"
     },
     "rule": {
-      "legend": "For the {count, plural, one {# conflict} other {# conflicts}}",
-      "group": "Conflict rule",
-      "keepNewest": "Keep newest",
-      "keepBoth": "Keep both",
-      "help": "Keep newest uses whichever version was edited last. Keep both adds the imported one as a separate batch.",
-      "helpBoth": "This can count the same stock twice."
+      "legend": "Dla {count, plural, one {# konfliktu} few {# konfliktów} many {# konfliktów} other {# konfliktu}}",
+      "group": "Reguła konfliktów",
+      "keepNewest": "Zachowaj nowsze",
+      "keepBoth": "Zachowaj obie",
+      "help": "Zachowaj nowsze wybiera wersję edytowaną jako ostatnia. Zachowaj obie dodaje importowaną jako osobną partię.",
+      "helpBoth": "To może policzyć ten sam zapas dwa razy."
     },
-    "foot": "Nothing on this phone changes until you tap Import.",
-    "footKept": "Household and settings on this phone are kept.",
-    "footRestore": "This phone has no inventory yet, so household and settings in the file are restored too.",
+    "foot": "Nic na tym telefonie się nie zmieni, dopóki nie dotkniesz Importuj.",
+    "footKept": "Gospodarstwo domowe i ustawienia na tym telefonie zostają bez zmian.",
+    "footRestore": "Ten telefon nie ma jeszcze żadnych zapasów, więc gospodarstwo domowe i ustawienia z pliku również zostaną przywrócone.",
     "button": {
-      "both": "Import {added} new and {updated} updated",
-      "added": "Import {added} new",
-      "updated": "Import {updated} updated",
-      "nothing": "Nothing to import",
-      "restore": "Restore from this backup",
-      "importing": "Importing…"
+      "both": "Importuj · nowe: {added}, zaktualizowane: {updated}",
+      "added": "Importuj · nowe: {added}",
+      "updated": "Importuj · zaktualizowane: {updated}",
+      "nothing": "Nic do zaimportowania",
+      "restore": "Przywróć z tej kopii",
+      "importing": "Importowanie…"
     }
   },
   "result": {
-    "done": "Imported {added} new and {updated} updated.",
-    "restored": "Backup restored.",
-    "unchanged": "Nothing needed to change."
+    "done": "Zaimportowano: nowe {added}, zaktualizowane {updated}.",
+    "restored": "Kopia przywrócona.",
+    "unchanged": "Nic nie wymagało zmiany."
   },
   "error": {
-    "notJsonOrCsv": "This is not a MyPrepstock backup (.json) or a CSV file.",
-    "notMyPrepstock": "This file was not made by MyPrepstock.",
-    "newerVersion": "This file was made by a newer version of MyPrepstock. Update the app to import it.",
-    "invalid": "This file is damaged or incomplete.",
-    "invalidRow": "Row {row} of {table} is not valid.",
-    "invalidDate": "Row {row} of {table}: {field} is not a date.",
-    "invalidNumber": "Row {row} of {table}: {field} is not a whole number in the allowed range.",
-    "invalidMissing": "Row {row} of {table}: {field} is missing.",
-    "invalidReference": "Row {row} of {table}: {field} points to something that is not in the file.",
-    "invalidOther": "Row {row} of {table}: {field} is not valid.",
-    "empty": "There is nothing to import in this file.",
-    "tooLarge": "This file is too large to import. The limit is 20 MB.",
-    "nothingChanged": "Nothing on this phone was changed.",
-    "applyFailed": "Nothing was imported.",
-    "retry": "Retry"
+    "notJsonOrCsv": "To nie jest kopia zapasowa MyPrepstock (.json) ani plik CSV.",
+    "notMyPrepstock": "Ten plik nie został utworzony przez MyPrepstock.",
+    "newerVersion": "Ten plik utworzyła nowsza wersja MyPrepstock. Zaktualizuj aplikację, aby go zaimportować.",
+    "invalid": "Ten plik jest uszkodzony lub niekompletny.",
+    "invalidRow": "Wiersz {row} ({table}) jest nieprawidłowy.",
+    "invalidDate": "Wiersz {row} ({table}): {field} nie jest datą.",
+    "invalidNumber": "Wiersz {row} ({table}): {field} nie jest liczbą całkowitą z dozwolonego zakresu.",
+    "invalidMissing": "Wiersz {row} ({table}): brakuje pola {field}.",
+    "invalidReference": "Wiersz {row} ({table}): {field} wskazuje na coś, czego nie ma w pliku.",
+    "invalidOther": "Wiersz {row} ({table}): {field} jest nieprawidłowe.",
+    "empty": "W tym pliku nie ma nic do zaimportowania.",
+    "tooLarge": "Ten plik jest zbyt duży do importu. Limit to 20 MB.",
+    "nothingChanged": "Nic na tym telefonie nie zostało zmienione.",
+    "applyFailed": "Nic nie zostało zaimportowane.",
+    "retry": "Ponów"
   },
   "table": {
-    "household": "household",
-    "pets": "pets",
-    "settings": "settings",
-    "categories": "categories",
-    "locations": "locations",
-    "products": "products",
-    "batches": "batches",
-    "stockEvents": "history",
-    "kitReviews": "kit reviews",
-    "csv": "the spreadsheet"
+    "household": "gospodarstwo domowe",
+    "pets": "zwierzęta",
+    "settings": "ustawienia",
+    "categories": "kategorie",
+    "locations": "miejsca",
+    "products": "produkty",
+    "batches": "partie",
+    "stockEvents": "historia",
+    "kitReviews": "przeglądy zapasów",
+    "csv": "arkusz"
   }
 }

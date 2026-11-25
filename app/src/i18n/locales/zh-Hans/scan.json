@@ -1,68 +1,67 @@
 {
-  "_status": "untranslated",
-  "title": "Scan",
-  "titleMd": "Scan barcode",
+  "title": "扫描",
+  "titleMd": "扫描条码",
   "close": {
-    "a11y": "Close scanner"
+    "a11y": "关闭扫描器"
   },
   "offline": {
-    "chip": "Offline",
-    "a11y": "Offline. Scanning works. Known products fill in from this phone.",
-    "card": "Scanning works offline. Products you have scanned before fill in from this phone. A new one can be named by hand and completed later.",
-    "cardMd": "You are offline. Scanning still works: products you have scanned before fill in from this phone. A new one can be named by hand and completed later."
+    "chip": "离线",
+    "a11y": "当前离线。扫描仍可使用，已知商品会从这部手机上自动填写。",
+    "card": "离线也能扫描。你扫描过的商品会从这部手机上自动填写；新商品可以手动命名，稍后再补全。",
+    "cardMd": "你当前处于离线状态，扫描仍可使用：你扫描过的商品会从这部手机上自动填写；新商品可以手动命名，稍后再补全。"
   },
   "viewfinder": {
-    "a11y": "Camera viewfinder. Hold the barcode inside the frame."
+    "a11y": "相机取景框。请把条码对准框内。"
   },
   "hint": {
-    "title": "Point at the barcode on the pack",
-    "body": "It is read automatically. No need to tap."
+    "title": "对准包装上的条码",
+    "body": "会自动识别，无需点按。"
   },
   "torch": {
     "on": {
-      "a11y": "Turn torch on"
+      "a11y": "打开手电筒"
     },
     "off": {
-      "a11y": "Turn torch off"
+      "a11y": "关闭手电筒"
     }
   },
   "manual": {
-    "button": "Enter barcode manually",
-    "buttonMd": "Enter manually",
-    "title": "Enter barcode manually",
-    "label": "Barcode number",
-    "help": "Type the digits under the bars: 8 to 14 numbers.",
-    "submit": "Continue",
-    "error": "That does not look like a barcode. Check the number under the bars.",
-    "useAnyway": "Use it anyway"
+    "button": "手动输入条码",
+    "buttonMd": "手动输入",
+    "title": "手动输入条码",
+    "label": "条码号码",
+    "help": "请输入条码下方的数字，共8到14位。",
+    "submit": "继续",
+    "error": "这看起来不像条码。请检查条码下方的数字。",
+    "useAnyway": "仍然使用"
   },
   "noBarcode": {
-    "button": "Add without barcode",
-    "sheetTitle": "Add without barcode",
-    "item": "An item",
-    "water": "A water container you fill yourself"
+    "button": "无条码添加",
+    "sheetTitle": "无条码添加",
+    "item": "一件物品",
+    "water": "自行灌装的储水容器"
   },
   "denied": {
-    "title": "Camera access is off",
-    "why": "MyPrepstock uses the camera only to read barcodes. No photos are taken and nothing is uploaded.",
-    "howSettings": "You can turn it on in Settings, or type the number under the barcode instead.",
-    "howBrowser": "You can turn it on in your browser's site settings for this page, or type the number under the barcode instead.",
-    "openSettings": "Open Settings"
+    "title": "相机权限已关闭",
+    "why": "MyPrepstock 只用相机读取条码，不会拍照，也不会上传任何内容。",
+    "howSettings": "你可以在“设置”中开启，也可以改为输入条码下方的数字。",
+    "howBrowser": "你可以在浏览器的网站设置中为此页面开启，也可以改为输入条码下方的数字。",
+    "openSettings": "打开设置"
   },
   "noCamera": {
-    "title": "No camera available",
-    "body": "MyPrepstock could not find a camera it can use. Type the number under the barcode instead."
+    "title": "没有可用的相机",
+    "body": "MyPrepstock 找不到可用的相机。请改为输入条码下方的数字。"
   },
   "cameraInUse": {
-    "title": "The camera is busy",
-    "body": "Another app is using the camera. Close it and come back, or type the number under the barcode instead."
+    "title": "相机正忙",
+    "body": "另一个应用正在使用相机。请关闭它后再回来，或改为输入条码下方的数字。"
   },
   "engineFailed": {
-    "title": "The barcode reader could not start",
-    "body": "Type the number under the barcode instead. Restarting the app may fix the reader."
+    "title": "条码读取器无法启动",
+    "body": "请改为输入条码下方的数字。重新启动应用可能会修复读取器。"
   },
   "result": {
-    "read": "Barcode read: {barcode}",
-    "scanAgain": "Scan again"
+    "read": "已读取条码：{barcode}",
+    "scanAgain": "重新扫描"
   }
 }

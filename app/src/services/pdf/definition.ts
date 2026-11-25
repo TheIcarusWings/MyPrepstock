@@ -21,7 +21,13 @@ import type {
   Product,
 } from '../../domain/types';
 import i18n from '../../i18n';
-import { formatDate, formatDays, formatNumber } from '../../i18n/format';
+import {
+  formatDate,
+  formatDays,
+  formatList,
+  formatNumber,
+  joinSentences,
+} from '../../i18n/format';
 import { getPreset } from '../../presets';
 import type { InventorySnapshot } from '../../data/queries';
 
@@ -73,10 +79,11 @@ function householdLine(t: Translate, input: SheetInput): string {
     ['pdf:household.cat', count('cat')],
     ['pdf:household.otherPet', count('other')],
   ];
-  return parts
-    .filter(([, n]) => n > 0)
-    .map(([key, n]) => t(key, { count: n }))
-    .join(', ');
+  return formatList(
+    parts.filter(([, n]) => n > 0).map(([key, n]) => t(key, { count: n })),
+    'enumeration',
+    input.language,
+  );
 }
 
 function locationName(t: Translate, location: Pick<Location, 'name' | 'nameKey'>): string {
@@ -155,16 +162,28 @@ export function headerLines(input: SheetInput): { household: string; cover: stri
 
   const litres = (ml: number) => formatNumber(ml / 1000, { maximumFractionDigits: 1 });
   const days = (value: number | null) =>
-    value === null ? '' : ` ${t('pdf:header.daysPart', { value: formatDays(value) })}`;
+    value === null ? '' : t('pdf:header.daysPart', { value: formatDays(value) });
   const parts = [
-    t('pdf:header.water', {
-      stock: litres(readiness.water.stock),
-      target: litres(readiness.water.target),
-    }) + days(readiness.water.days),
-    t('pdf:header.food', {
-      stock: formatNumber(Math.round(readiness.food.stock)),
-      target: formatNumber(Math.round(readiness.food.target)),
-    }) + days(readiness.food.days),
+    joinSentences(
+      [
+        t('pdf:header.water', {
+          stock: litres(readiness.water.stock),
+          target: litres(readiness.water.target),
+        }),
+        days(readiness.water.days),
+      ],
+      input.language,
+    ),
+    joinSentences(
+      [
+        t('pdf:header.food', {
+          stock: formatNumber(Math.round(readiness.food.stock)),
+          target: formatNumber(Math.round(readiness.food.target)),
+        }),
+        days(readiness.food.days),
+      ],
+      input.language,
+    ),
     t('pdf:header.counts', { products, batches: liveBatches.length }),
   ];
   return {
@@ -332,7 +351,7 @@ export function buildInventoryDefinition(input: SheetInput): TDocumentDefinition
       margin: [MARGIN, 14, MARGIN, 0],
       columns: [
         {
-          text: `${t('pdf:footer.madeWith')} ${t('pdf:footer.off')}`,
+          text: joinSentences([t('pdf:footer.madeWith'), t('pdf:footer.off')], input.language),
           fontSize: 10,
           color: QUIET,
         },

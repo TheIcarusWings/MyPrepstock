@@ -1,66 +1,65 @@
 {
-  "_status": "untranslated",
-  "title": "Kit review",
-  "close": "Close",
-  "saved": "Saved as you go",
-  "subtitle": "{months, plural, =1 {Monthly check} =6 {Six-monthly check} =12 {Yearly check} other {Check every # months}} · started {date}",
+  "title": "储备检查",
+  "close": "关闭",
+  "saved": "边做边自动保存",
+  "subtitle": "{months, plural, =1 {每月检查} =6 {每半年检查} =12 {每年检查} other {每#个月检查}} · 开始于{date}",
   "progress": {
-    "done": "{done} of {total} checks done",
-    "minutesLeft": "About {minutes} minutes left"
+    "done": "已完成{done} / {total}项检查",
+    "minutesLeft": "大约还需{minutes}分钟"
   },
   "sections": {
-    "places": "Confirm quantities, shelf by shelf",
-    "dates": "Check dates",
-    "supplies": "Water, light and power",
-    "note": "Note for next time"
+    "places": "逐个位置核对数量",
+    "dates": "检查日期",
+    "supplies": "水、照明与电力",
+    "note": "给下次的备注"
   },
   "check": {
-    "checked": "{title} checked",
-    "notChecked": "{title} not checked yet",
+    "checked": "{title}，已检查",
+    "notChecked": "{title}，尚未检查",
     "loc": {
-      "confirmed": "{count, plural, one {# batch} other {# batches}} confirmed",
-      "toCheck": "{count, plural, one {# batch} other {# batches}} to check",
-      "empty": "Nothing stored here",
-      "removed": "Place removed"
+      "confirmed": "{count, plural, other {#个批次}}已确认",
+      "toCheck": "{count, plural, other {#个批次}}待检查",
+      "empty": "这里没有存放物品",
+      "removed": "该位置已被移除"
     },
     "dates": {
-      "title": "Use or replace what is due",
-      "expired": "{count} expired",
-      "within": "{count} within {days} days",
-      "none": "Nothing is due in the next {days} days",
-      "open": "Open the Expiring list"
+      "title": "用掉或更换到期的物品",
+      "expired": "{count}项已过期",
+      "within": "{days}天内有{count}项到期",
+      "none": "未来{days}天内没有到期的物品",
+      "open": "打开“即将到期”列表"
     },
     "waterRefill": {
-      "title": "Refill self-filled water",
-      "detail": "{count, plural, one {# container} other {# containers}}, filled {filled} · due {due}",
-      "detailCount": "{count, plural, one {# container} other {# containers}}"
+      "title": "更换自行灌装的水",
+      "detail": "{count, plural, other {#个容器}}，灌装于{filled} · 换水日{due}",
+      "detailCount": "{count, plural, other {#个容器}}"
     },
     "lightPower": {
-      "title": "Test torch and spare batteries",
-      "detail": "{items}. Switch on for 10 seconds",
-      "hint": "Switch on for 10 seconds"
+      "title": "测试手电筒和备用电池",
+      "detail": "{items}。打开试用10秒",
+      "hint": "打开试用10秒"
     },
     "essentials": {
-      "title": "Review the essentials checklist",
-      "detail": "{met} of {total}",
-      "missing": "{met} of {total} · missing: {items}",
-      "more": "{items} and {count} more"
+      "title": "查看必备物品清单",
+      "detail": "{met} / {total}",
+      "missing": "{met} / {total} · 缺少：{items}",
+      "more": "{items}等，另有{count}项"
     }
   },
   "note": {
-    "label": "Note for next time",
-    "placeholder": "Optional, for example what to buy"
+    "label": "给下次的备注",
+    "placeholder": "可选，例如要买什么"
   },
   "footer": {
-    "next": "Next review after this one: {date}",
-    "markDone": "Mark review done"
+    "next": "下一次检查：{date}",
+    "markDone": "标记检查完成"
   },
   "error": {
-    "save": "Could not save. Try again."
+    "save": "无法保存，请重试。"
   },
   "done": {
-    "title": "Review done",
-    "completed": "Completed {date}",
-    "next": "Next review: {date}"
+    "title": "检查完成",
+    "completed": "完成于{date}",
+    "next": "下一次检查：{date}"
   }
 }

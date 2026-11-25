@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // The ten languages in a real browser on the test-flag build (VITE_LANGS=all; docs/architecture.md
 // 14, T31): the picker lists them by native name, a placeholder locale shows English text (never
-// keys) and is cached for offline use, Russian adds the Cyrillic font and makes a PDF, and Japanese
-// prints the sheet as HTML through the system print dialog. No request leaves localhost.
+// keys) and is cached for offline use, Russian adds the Cyrillic font and makes a PDF, and Japanese and
+// Simplified Chinese print the sheet as HTML through the system print dialog. No request leaves localhost.
 import { expect, test, type Page } from '@playwright/test';
 import { freezeClock } from './clock';
 import { FLAGS, FLAGS_HOST, PROD } from './ports';
@@ -49,26 +49,28 @@ test('picker, placeholder locale, offline cache, Russian PDF and the Japanese pr
   await expect(radios.nth(0)).toHaveAccessibleName('English');
   await expect(radios.nth(0)).toHaveAttribute('aria-checked', 'true');
   await expect(radios.nth(1)).toHaveAccessibleName('Português (Portugal)');
+  // All eight new languages are translated (T32): none carries the "(untranslated)" mark.
   for (const name of [
     'Español',
     'Français',
-    'Deutsch',
     'Italiano',
+    'Deutsch',
     'Polski',
     'Русский',
     '日本語',
     '简体中文',
   ])
-    await expect(page.getByRole('radio', { name: `${name} (untranslated)` })).toBeVisible();
+    await expect(page.getByRole('radio', { name, exact: true })).toBeVisible();
+  await expect(page.getByRole('dialog').getByText('(untranslated)')).toHaveCount(0);
   await page.getByRole('radio', { name: /^Deutsch/ }).click();
 
-  // German placeholder files: English text, never keys; <html lang> follows; switch is immediate.
+  // German files: real German, never keys; <html lang> follows; switch is immediate.
   await expect(page.locator('html')).toHaveAttribute('lang', 'de');
   await expect(page.getByTestId('row-language')).toContainText('Deutsch');
-  await expect(page.getByTestId('page-settings')).toContainText('Household');
+  await expect(page.getByTestId('page-settings')).toContainText('Haushalt und Ziele');
   await expect(page.getByTestId('page-settings')).not.toContainText('settings:');
   await page.getByTestId('tab-dashboard').click();
-  await expect(page.getByTestId('page-dashboard')).toContainText('Reminders');
+  await expect(page.getByTestId('page-dashboard')).toContainText('Erinnerungen');
 
   // Its files are kept in the language cache for offline use (not in the precache).
   await expect
@@ -80,7 +82,8 @@ test('picker, placeholder locale, offline cache, Russian PDF and the Japanese pr
     )
     .toBeGreaterThanOrEqual(20);
 
-  // Russian: the Cyrillic Inter face is declared, and the PDF is made with the Cyrillic cut.
+  // Russian (translated in T32): the Cyrillic Inter face is declared, and the PDF is made with the
+  // Cyrillic cut.
   await chooseLanguage(page, /^Русский/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
   expect(
@@ -89,7 +92,7 @@ test('picker, placeholder locale, offline cache, Russian PDF and the Japanese pr
     ),
   ).toBe(true);
   await page.getByTestId('row-print').click();
-  await expect(page.getByTestId('print-create')).toHaveText('Create PDF');
+  await expect(page.getByTestId('print-create')).toHaveText('Создать PDF');
   const download = page.waitForEvent('download');
   await page.getByTestId('print-create').click();
   expect((await download).suggestedFilename()).toMatch(/\.pdf$/);
@@ -106,19 +109,38 @@ test('picker, placeholder locale, offline cache, Russian PDF and the Japanese pr
     await page.evaluate(() => [...document.fonts].some((f) => f.unicodeRange.includes('400'))),
   ).toBe(false);
   await page.getByTestId('row-print').click();
-  await expect(page.getByTestId('print-create')).toHaveText('Print or save as PDF');
+  await expect(page.getByTestId('print-create')).toHaveText('印刷またはPDFで保存');
   await page.getByTestId('print-create').click();
-  await expect(page.getByTestId('print-status')).toContainText('print dialog opened');
+  await expect(page.getByTestId('print-status')).toContainText('印刷ダイアログが開きました');
   expect(await page.evaluate(() => (window as unknown as { __printed: number }).__printed)).toBe(1);
   const host = page.locator('.mp-print-host');
   await expect(host).toHaveAttribute('lang', 'ja-JP');
-  await expect(host.locator('h1')).toHaveText('Emergency supplies inventory');
+  await expect(host.locator('h1')).toHaveText('防災備蓄の在庫表');
   expect(await host.locator('table').count()).toBeGreaterThanOrEqual(3);
   expect(await host.locator('.box').count()).toBe(25);
   // Hidden on screen: only print media shows it.
   await expect(host).toBeHidden();
   await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
   await expect(host).toHaveCount(0);
+
+  // Simplified Chinese (T32, translated): real Chinese strings, and the same HTML print path.
+  await page.goBack();
+  await chooseLanguage(page, /^简体中文/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hans');
+  await expect(page.getByTestId('page-settings')).toContainText('家庭与目标');
+  await expect(page.getByTestId('page-settings')).not.toContainText('settings:');
+  await page.getByTestId('row-print').click();
+  await expect(page.getByTestId('print-create')).toHaveText('打印或存为 PDF');
+  await page.getByTestId('print-create').click();
+  await expect(page.getByTestId('print-status')).toContainText('打印对话框已打开');
+  expect(await page.evaluate(() => (window as unknown as { __printed: number }).__printed)).toBe(2);
+  const zhHost = page.locator('.mp-print-host');
+  await expect(zhHost).toHaveAttribute('lang', 'zh-Hans-CN');
+  await expect(zhHost.locator('h1')).toHaveText('应急物资清单');
+  expect(await zhHost.locator('table').count()).toBeGreaterThanOrEqual(3);
+  expect(await zhHost.locator('.box').count()).toBe(25);
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await expect(zhHost).toHaveCount(0);
 
   expect(problems).toEqual([]);
   expect([...hosts].filter((h) => h !== FLAGS_HOST)).toEqual([]);

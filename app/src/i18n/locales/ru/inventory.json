@@ -1,68 +1,67 @@
 {
-  "_status": "untranslated",
-  "title": "Inventory",
-  "header": "{products, plural, one {# product} other {# products}} · {batches, plural, one {# batch} other {# batches}} · {locations, plural, one {# location} other {# locations}}",
+  "title": "Запасы",
+  "header": "{products, plural, one {# товар} few {# товара} many {# товаров} other {# товара}} · {batches, plural, one {# партия} few {# партии} many {# партий} other {# партии}} · {locations, plural, one {# место} few {# места} many {# мест} other {# места}}",
   "add": {
-    "a11y": "Add item manually"
+    "a11y": "Добавить товар вручную"
   },
   "search": {
-    "placeholder": "Search name or barcode",
-    "a11y": "Search inventory",
-    "clear": "Clear search"
+    "placeholder": "Поиск по названию или штрихкоду",
+    "a11y": "Поиск по запасам",
+    "clear": "Очистить поиск"
   },
   "filter": {
-    "button": "Filter",
-    "a11y": "{count, plural, =0 {Filter and sort: location, sort order, to complete, checklist items} one {Filter and sort, # filter active} other {Filter and sort, # filters active}}",
-    "title": "Filter and sort",
-    "location": "Location",
-    "allLocations": "All locations",
-    "sort": "Sort",
-    "toComplete": "To complete only",
-    "checklist": "Checklist items only"
+    "button": "Фильтр",
+    "a11y": "{count, plural, =0 {Фильтр и сортировка: место, порядок, что дополнить, пункты списка} one {Фильтр и сортировка, # фильтр включён} few {Фильтр и сортировка, # фильтра включены} many {Фильтр и сортировка, # фильтров включено} other {Фильтр и сортировка, # фильтра включено}}",
+    "title": "Фильтр и сортировка",
+    "location": "Место хранения",
+    "allLocations": "Все места",
+    "sort": "Сортировка",
+    "toComplete": "Только то, что нужно дополнить",
+    "checklist": "Только пункты списка"
   },
   "sort": {
-    "name": "Name",
-    "expiry": "Earliest expiry",
-    "added": "Recently added"
+    "name": "По названию",
+    "expiry": "По ближайшему сроку",
+    "added": "Недавно добавленные"
   },
   "chips": {
-    "a11y": "Filter by category",
-    "all": "All"
+    "a11y": "Фильтр по категории",
+    "all": "Все"
   },
   "group": {
-    "summary": "{count, plural, one {# product} other {# products}}",
-    "summaryWater": "{count, plural, one {# product} other {# products}} · {volume}",
-    "summaryKcal": "{count, plural, one {# product} other {# products}} · {kcal} kcal"
+    "summary": "{count, plural, one {# товар} few {# товара} many {# товаров} other {# товара}}",
+    "summaryWater": "{count, plural, one {# товар} few {# товара} many {# товаров} other {# товара}} · {volume}",
+    "summaryKcal": "{count, plural, one {# товар} few {# товара} many {# товаров} other {# товара}} · {kcal} ккал"
   },
   "row": {
-    "selfFilled": "{name} (self-filled)",
-    "batches": "{count, plural, one {# batch} other {# batches}}",
-    "noKcal": "no kcal",
-    "toComplete": "To complete"
+    "selfFilled": "{name} (налито вами)",
+    "batches": "{count, plural, one {# партия} few {# партии} many {# партий} other {# партии}}",
+    "noKcal": "нет ккал",
+    "toComplete": "Дополнить"
   },
   "badge": {
-    "expired": "Expired",
-    "days": "{count, plural, =0 {Today} one {# day} other {# days}}",
-    "noExpiry": "No expiry",
-    "refillOverdue": "Refill overdue",
-    "refillIn": "Refill {count, plural, =0 {today} one {in # day} other {in # days}}",
-    "refillOn": "Refill {month}",
+    "expired": "Просрочено",
+    "days": "{count, plural, =0 {Сегодня} one {# день} few {# дня} many {# дней} other {# дня}}",
+    "noExpiry": "Без срока",
+    "refillOverdue": "Обновление просрочено",
+    "refillIn": "Обновить {count, plural, =0 {сегодня} one {через # день} few {через # дня} many {через # дней} other {через # дня}}",
+    "refillOn": "Обновить: {month}",
     "a11y": {
-      "expiresIn": "Expires {count, plural, =0 {today} one {in # day} other {in # days}}",
-      "expiresOn": "Expires {month}"
+      "expiresIn": "Срок годности истекает {count, plural, =0 {сегодня} one {через # день} few {через # дня} many {через # дней} other {через # дня}}",
+      "expiresOn": "Срок годности истекает: {month}"
     }
   },
   "empty": {
-    "title": "No items yet",
-    "body": "Scan a barcode and the name fills in for you. Things without a barcode, like a torch or a first-aid kit, are typed in once and remembered.",
-    "scan": "Scan barcode",
-    "add": "Add manually"
+    "title": "Товаров пока нет",
+    "body": "Отсканируйте штрихкод, и название заполнится само. Вещи без штрихкода, например фонарь или аптечку, достаточно ввести один раз: приложение их запомнит.",
+    "scan": "Сканировать штрихкод",
+    "add": "Добавить вручную"
   },
   "noResults": {
-    "titleQuery": "No items match \"{query}\"",
-    "titleFilters": "No items match these filters",
-    "filtered": "Filtered to {filters}.",
-    "essentialMissing": "It is on your essentials checklist as missing.",
-    "clear": "Clear search and filters"
+    "titleQuery": "Нет товаров по запросу «{query}»",
+    "titleFilters": "Нет товаров с такими фильтрами",
+    "filtered": "Фильтры: {filters}.",
+    "essentialMissing": "Этого не хватает по вашему списку необходимого.",
+    "clear": "Сбросить поиск и фильтры"
   }
 }

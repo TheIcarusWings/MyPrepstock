@@ -5,6 +5,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getPreset } from '../../../presets';
+import { sentenceSpace } from '../../../i18n/format';
 import { useSettings } from '../../hooks/useInventory';
 import { useRepositories } from '../../hooks/useOperations';
 import { useReadiness } from '../../hooks/useReadiness';
@@ -72,7 +73,7 @@ export function TargetFields() {
       )}
       {anepc && (
         <p className="mp-onb-foot" data-testid="anepc-note">
-          {t('target.anepc')}{' '}
+          {t('target.anepc')}{sentenceSpace()}
           <a
             href={anepc.url}
             target="_blank"

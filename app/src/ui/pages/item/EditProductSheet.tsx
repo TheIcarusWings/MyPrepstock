@@ -16,6 +16,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { needsDetailsFlag } from '../../../domain/product';
 import { parseMassInput, parseVolumeInput } from '../../../domain/units';
+import { unitSymbol } from '../../../i18n/format';
 import { ValidationError, validateProduct } from '../../../domain/validation';
 import { getPreset } from '../../../presets';
 import type {
@@ -65,12 +66,12 @@ interface Form {
 /** "1500 ml" becomes "1.5 L" so the field reads like the label; anything else stays in ml. */
 function volumeInput(ml: number | null): string {
   if (ml === null) return '';
-  return ml >= 1000 && ml % 10 === 0 ? `${ml / 1000} L` : `${ml} ml`;
+  return ml >= 1000 && ml % 10 === 0 ? `${ml / 1000} ${unitSymbol('L')}` : `${ml} ${unitSymbol('ml')}`;
 }
 
 function massInput(g: number | null): string {
   if (g === null) return '';
-  return g >= 1000 && g % 10 === 0 ? `${g / 1000} kg` : `${g} g`;
+  return g >= 1000 && g % 10 === 0 ? `${g / 1000} ${unitSymbol('kg')}` : `${g} ${unitSymbol('g')}`;
 }
 
 function toForm(p: Product): Form {
@@ -514,8 +515,8 @@ function EditForm({
             onChange={(e) => set('kcalBasis', e.target.value as '' | KcalBasis)}
           >
             <option value="">–</option>
-            <option value="g">g</option>
-            <option value="ml">ml</option>
+            <option value="g">{unitSymbol('g')}</option>
+            <option value="ml">{unitSymbol('ml')}</option>
           </select>
         )}
       </Field>

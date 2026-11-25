@@ -1,42 +1,41 @@
 {
-  "_status": "untranslated",
   "appName": "MyPrepstock",
   "nav": {
     "main": {
-      "a11y": "Main navigation"
+      "a11y": "Основная навигация"
     },
-    "dashboard": "Dashboard",
-    "inventory": "Inventory",
-    "scan": "Scan",
-    "expiring": "Expiring",
-    "expiringBadge": "{count} to act on",
-    "settings": "Settings",
+    "dashboard": "Главная",
+    "inventory": "Запасы",
+    "scan": "Сканер",
+    "expiring": "Сроки годности",
+    "expiringBadge": "Требуют внимания: {count}",
+    "settings": "Настройки",
     "tabShort": {
-      "dashboard": "Dashboard",
-      "inventory": "Inventory",
-      "scan": "Scan",
-      "expiring": "Expiring",
-      "settings": "Settings"
+      "dashboard": "Главная",
+      "inventory": "Запасы",
+      "scan": "Сканер",
+      "expiring": "Сроки",
+      "settings": "Настройки"
     }
   },
   "empty": {
-    "nothingYet": "Nothing here yet."
+    "nothingYet": "Пока здесь ничего нет."
   },
   "actions": {
-    "back": "Back",
-    "cancel": "Cancel",
-    "done": "Done",
-    "undo": "Undo"
+    "back": "Назад",
+    "cancel": "Отмена",
+    "done": "Готово",
+    "undo": "Отменить"
   },
   "status": {
-    "offline": "Offline"
+    "offline": "Офлайн"
   },
   "update": {
-    "title": "Update ready",
-    "body": "A new version of MyPrepstock is ready.",
-    "reload": "Reload"
+    "title": "Обновление готово",
+    "body": "Готова новая версия MyPrepstock.",
+    "reload": "Перезагрузить"
   },
   "language": {
-    "untranslated": "(untranslated)"
+    "untranslated": "(не переведено)"
   }
 }
