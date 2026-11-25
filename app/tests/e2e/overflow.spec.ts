@@ -35,6 +35,8 @@ const LOCALES: Array<{ name: string; query: string; mode: 'md' | 'ios' }> = [
   { name: 'pseudo-ios', query: 'pseudo=1', mode: 'ios' },
   { name: 'de-md', query: 'lang=de', mode: 'md' },
   { name: 'de-ios', query: 'lang=de', mode: 'ios' },
+  { name: 'es-md', query: 'lang=es', mode: 'md' },
+  { name: 'es-ios', query: 'lang=es', mode: 'ios' },
 ];
 
 for (const locale of LOCALES) {
