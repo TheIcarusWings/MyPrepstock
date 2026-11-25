@@ -50,6 +50,12 @@
     "working": "Creating the PDF…",
     "shared": "The PDF was shared.",
     "saved": "The PDF was saved to your downloads.",
-    "failed": "Could not create the PDF. Try again."
+    "failed": "Could not create the PDF. Try again.",
+    "introPrint": "Prepares an A4 sheet of everything you have, grouped by storage location, with a box to tick as you check each item. Print it, or save it as a PDF from the print dialog. It is made on this phone and needs no connection.",
+    "print": "Print or save as PDF",
+    "printing": "Preparing the sheet…",
+    "printOpened": "The print dialog opened. Choose “Save as PDF” to keep a file.",
+    "htmlShared": "The sheet was shared as a web page. Open it in a browser to print it or save it as a PDF.",
+    "htmlSaved": "The sheet was saved to your downloads as a web page. Open it to print it or save it as a PDF."
   }
 }

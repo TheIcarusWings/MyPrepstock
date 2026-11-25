@@ -140,7 +140,7 @@ export async function createNativePlatform(
     );
   };
 
-  return {
+  const service: PlatformService = {
     platform,
     appVersion,
     buildNumber,
@@ -198,6 +198,12 @@ export async function createNativePlatform(
 
     // Rule 4: write to Directory.Cache/share/, then the system share sheet.
     // The OS infers the type from the file extension, so the MIME type is not passed on.
+    // CJK inventory sheet: WebViews do not implement window.print(), so the HTML document goes to
+    // the share sheet, from where it can be printed or opened in a browser (architecture 10.6).
+    async printHtml(html, fileName) {
+      return service.shareFile(fileName, html, 'text/html');
+    },
+
     async shareFile(fileName, data, _mimeType): Promise<ShareResult> {
       let uri: string;
       try {
@@ -260,4 +266,5 @@ export async function createNativePlatform(
       }
     },
   };
+  return service;
 }

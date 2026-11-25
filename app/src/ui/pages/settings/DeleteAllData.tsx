@@ -6,7 +6,7 @@
 import { useIonRouter } from '@ionic/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { setLanguage } from '../../../i18n';
+import { ENABLED_LANGUAGES, setLanguage } from '../../../i18n';
 import { ROUTES } from '../../../routes';
 import { useOperations, useRepositories } from '../../hooks/useOperations';
 import { useServices } from '../../hooks/useServices';
@@ -37,7 +37,7 @@ export function DeleteAllData() {
       backup.stop();
       try {
         await backup.whenIdle();
-        await ops.deleteAllData();
+        await ops.deleteAllData({ languages: ENABLED_LANGUAGES });
         await backup.removeAll();
         // E19: no reminder may outlive the data it was about.
         await notifications.cancelAll();

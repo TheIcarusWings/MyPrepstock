@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
+import { languageAssetName, languagePacks } from './scripts/language-packs.ts';
 import { thirdPartyLicenses } from './scripts/licenses.mjs';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf-8')) as {
@@ -36,6 +38,11 @@ export default defineConfig({
     devCsp(),
     // Settings > About lists the third-party licences, read from node_modules at build time.
     thirdPartyLicenses(),
+    // VITE_LANGS: the languages this build offers; their files beyond en and pt-PT (architecture 14.1).
+    languagePacks({
+      localesDir: fileURLToPath(new URL('./src/i18n/locales', import.meta.url)),
+      pdfFontsDir: fileURLToPath(new URL('./src/services/pdf/fonts', import.meta.url)),
+    }),
     VitePWA({
       // A new worker waits until the person taps Reload (architecture 16.4 E18); services/pwa/update.ts.
       registerType: 'prompt',
@@ -47,6 +54,19 @@ export default defineConfig({
         // reader .wasm (about 0.95 MB, emitted by the `?url` import in services/scanner/zxing.ts)
         // must be in the precache so the scanner initialises offline (architecture 10.1 rule 2).
         globPatterns: ['**/*.{js,css,html,woff2,svg,png,webmanifest,wasm,json}'],
+        // Languages beyond en and pt-PT (assets/i18n/<lang>/, with the Cyrillic PDF font) and the
+        // Cyrillic Inter cut are not precached: the app caches the active language's files when it is
+        // chosen (i18n/packs.ts), and this route serves them from that cache offline (architecture 14.1).
+        globIgnores: ['**/node_modules/**/*', 'assets/i18n/**', 'fonts/inter-cyrillic-*'],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) =>
+              url.pathname.includes('/assets/i18n/') ||
+              url.pathname.includes('/fonts/inter-cyrillic-'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'mp-languages' },
+          },
+        ],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
@@ -61,7 +81,19 @@ export default defineConfig({
   build: {
     target: 'es2022',
     // The scanner .wasm is always a separate, hashed file of the app (never inlined, never a CDN).
-    assetsInlineLimit: (file) => (file.endsWith('.wasm') ? false : undefined),
+    // Language files are fetched by URL (scripts/language-packs.ts), so they are never inlined either.
+    assetsInlineLimit: (file) =>
+      file.endsWith('.wasm') || languageAssetName(file.replace(/\\/g, '/')) !== null
+        ? false
+        : undefined,
+    rolldownOptions: {
+      output: {
+        assetFileNames: (asset) =>
+          asset.originalFileNames
+            .map((name) => languageAssetName(name.replace(/\\/g, '/')))
+            .find((name) => name !== null) ?? 'assets/[name]-[hash][extname]',
+      },
+    },
     sourcemap: false,
   },
   server: { host: 'localhost' },

@@ -5,6 +5,9 @@ ion-tab-bar {
   border-top: 1px solid var(--mp-line);
   --border: 0;
   padding-bottom: env(safe-area-inset-bottom);
+  /* A label that needs two lines in a longer language makes the bar taller (T31). */
+  height: auto;
+  min-height: 50px;
 }
 
 ion-tab-button {
@@ -12,6 +15,17 @@ ion-tab-button {
   --color-selected: var(--mp-pine);
   font-weight: 500;
   min-height: var(--mp-target);
+  min-width: 0;
+}
+
+ion-tab-button ion-label {
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  text-align: center;
+  line-height: 1.15;
+  max-width: 100%;
 }
 
 .mp-tab-icon {

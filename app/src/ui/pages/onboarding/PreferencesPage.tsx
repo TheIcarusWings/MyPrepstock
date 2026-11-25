@@ -14,6 +14,7 @@ import { useRepositories } from '../../hooks/useOperations';
 import { useServices } from '../../hooks/useServices';
 import { clamp, dailyWaterText } from './amounts';
 import { ChoiceSheet } from './ChoiceSheet';
+import { languageName, languageSheetChoices } from './languages';
 import { NumberStepper, Segmented, useSerial } from './controls';
 import { ChevronGlyph } from './icons';
 import { OnboardingPage, PrimaryButton } from './OnboardingPage';
@@ -143,11 +144,7 @@ export function PreferencesPage({ onFinished }: { onFinished: () => void }) {
               onClick={() => setSheet('language')}
             >
               <span className="mp-onb-t mp-onb-grow">{t('onboarding:preferences.language')}</span>
-              <span className="mp-onb-v">
-                {settings.language === 'pt-PT'
-                  ? t('onboarding:preferences.portuguese')
-                  : t('onboarding:preferences.english')}
-              </span>
+              <span className="mp-onb-v">{languageName(settings.language)}</span>
               <span className="mp-onb-ch">
                 <ChevronGlyph />
               </span>
@@ -192,10 +189,7 @@ export function PreferencesPage({ onFinished }: { onFinished: () => void }) {
             <ChoiceSheet
               title={t('onboarding:preferences.languageSheet')}
               cancelLabel={t('common:actions.cancel')}
-              choices={[
-                { value: 'en', label: t('onboarding:preferences.english') },
-                { value: 'pt-PT', label: t('onboarding:preferences.portuguese') },
-              ]}
+              choices={languageSheetChoices(t('common:language.untranslated'))}
               selected={settings.language}
               onClose={() => setSheet(null)}
               onChoose={(value) => {

@@ -14,6 +14,8 @@ export interface PlatformCapabilities {
 }
 
 export type ShareResult = 'shared' | 'saved' | 'cancelled' | 'failed';
+/** `printed`: the system print dialog was opened (web). Native shares the document instead. */
+export type PrintResult = 'printed' | ShareResult;
 export type HapticKind = 'selection' | 'success' | 'warning';
 
 export interface PlatformService {
@@ -35,6 +37,13 @@ export interface PlatformService {
   haptic(kind: HapticKind): void;
   // leaving the app
   shareFile(fileName: string, data: string | Blob, mimeType: string): Promise<ShareResult>;
+  /**
+   * A print-styled HTML document (the CJK inventory sheet, architecture 10.6 and 14.1). Web: the
+   * system print dialog (`window.print()`), where "Save as PDF" gives a file. Native: the document is
+   * shared as an `.html` file through `shareFile` (WebViews do not implement `window.print()`; a
+   * print plugin would be needed for a direct print dialog).
+   */
+  printHtml(html: string, fileName: string): Promise<PrintResult>;
   openExternal(url: string): Promise<void>;
   openAppSettings(): Promise<void>;
   // chrome

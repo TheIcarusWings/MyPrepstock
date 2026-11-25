@@ -99,10 +99,14 @@ S1 is the only ANEPC document of this kind found on prociv.gov.pt. It is an eart
 
 `custom.ts`: `countryCode: null`, `source: null`, no disclaimer, 3000 ml, 7 days. Eight neutral items: water, food, first-aid kit, usual medication, torch, radio, hygiene products, copies of documents. All are app defaults, with no official claim.
 
+### Countries of the new languages (T31)
+
+The app speaks ten languages (architecture §14.1), but Portugal is still the only researched country. A Spanish, French, German, Italian, Polish, Russian, Japanese or Chinese device, like any device outside Portugal, starts with **Other / custom** (`defaultsFromLocale` in `data/seed.ts`: region `PT` → `pt`, anything else → `custom`). The language and the country are independent: a German speaker in Portugal gets German text and the Portugal preset. No country preset is added for a language until its official guidance has been read and recorded here with verbatim quotes, as for Portugal; the preset texts (`presets:<id>.*`) then go into every locale.
+
 ## How to add a country
 
 1. Create `app/src/presets/<id>.ts`, where `<id>` is the lower-case ISO 3166-1 alpha-2 code. Default-export a `PresetDefinition` (`{ preset, provenance }`); copy `pt.ts` as a template. `index.ts` registers it automatically through `import.meta.glob`, with no other code changes.
 2. Reuse the shared essential ids (`radio`, `torch`, …) and their `essentials.<id>.label` strings where the meaning is the same. Add new ids with labels in **every** locale.
-3. Add `<id>.name`, and if the preset cites a source, `<id>.basedOn`, `<id>.disclaimer` and `<id>.sourceTitle`, to every `presets.json`.
+3. Add `<id>.name`, and if the preset cites a source, `<id>.basedOn`, `<id>.disclaimer` and `<id>.sourceTitle`, to every `presets.json` (all ten locales: add it to `en` and `pt-PT`, translate it where a locale is translated, and run `npm run i18n:placeholders` for the untranslated placeholder locales, architecture §14.5).
 4. Record every value's provenance in the file and in a section of this document with verbatim quotes. Never mark a value `official` without having read the source.
 5. Run the schema test.

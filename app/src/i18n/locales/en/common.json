@@ -27,5 +27,8 @@
     "title": "Update ready",
     "body": "A new version of MyPrepstock is ready.",
     "reload": "Reload"
+  },
+  "language": {
+    "untranslated": "(untranslated)"
   }
 }

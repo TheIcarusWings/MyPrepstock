@@ -89,12 +89,19 @@
   font-size: 14px;
 }
 
+/* When the title and the control do not both fit (other languages, T31), the control moves to its
+   own line, right-aligned, instead of squeezing the title. */
 .mp-set-row.mp-onb-row--seg {
   gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mp-set-row.mp-onb-row--seg .mp-onb-seg {
+  margin-left: auto;
 }
 
 .mp-set .mp-onb-row--seg .mp-onb-t {
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 /* ------------------------------------------------------------------ switch */
@@ -196,6 +203,10 @@
   font-weight: 400;
   text-align: left;
   color: var(--mp-ink);
+  /* A long title (other languages, T31) wraps; the toolbar grows. */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 4px 0;
 }
 
 :root.md .mp-set-toolbar {
@@ -268,27 +279,34 @@
 }
 
 /* Appearance on Material: three outlined chips under the row text (artboard `.ac`). */
+/* Flexible chips: in a longer language they wrap onto a second line, and a long label wraps inside
+   its chip (T31), so nothing leaves the screen. */
 .mp-set-chips {
   width: 100%;
+  box-sizing: border-box;
   padding-left: 40px;
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  column-gap: 8px;
 }
 
 .mp-set-chips button {
-  height: 48px;
+  min-height: 48px;
   border: 0;
   background: none;
   padding: 0;
   display: inline-flex;
   align-items: center;
   cursor: pointer;
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
 }
 
 .mp-set-chips button > span {
-  height: 32px;
-  padding: 0 16px;
+  min-height: 32px;
+  box-sizing: border-box;
+  padding: 4px 16px;
+  overflow-wrap: anywhere;
   border-radius: 8px;
   border: 1px solid var(--mp-outline);
   font-size: 14px;
@@ -297,7 +315,6 @@
   align-items: center;
   gap: 8px;
   color: var(--mp-ink3);
-  white-space: nowrap;
 }
 
 .mp-set-chips button.on > span {

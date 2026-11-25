@@ -393,7 +393,15 @@
           "type": "string",
           "enum": [
             "en",
-            "pt-PT"
+            "pt-PT",
+            "es",
+            "fr",
+            "de",
+            "it",
+            "pl",
+            "ru",
+            "ja",
+            "zh-Hans"
           ]
         },
         "appearance": {

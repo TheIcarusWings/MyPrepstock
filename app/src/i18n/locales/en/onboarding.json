@@ -79,8 +79,6 @@
     "metric": "Metric",
     "imperial": "Imperial",
     "remindersNote": "Reminders are offered later, when you save your first item with an expiry date.",
-    "finish": "Finish setup",
-    "english": "English",
-    "portuguese": "Português (Portugal)"
+    "finish": "Finish setup"
   }
 }

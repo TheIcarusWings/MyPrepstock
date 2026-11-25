@@ -50,6 +50,12 @@
     "working": "A criar o PDF…",
     "shared": "O PDF foi partilhado.",
     "saved": "O PDF foi guardado nas suas transferências.",
-    "failed": "Não foi possível criar o PDF. Tente novamente."
+    "failed": "Não foi possível criar o PDF. Tente novamente.",
+    "introPrint": "Prepara uma folha A4 de tudo o que tem, agrupado por local de arrumação, com uma caixa para assinalar à medida que confere cada artigo. Imprima-a ou guarde-a em PDF a partir da janela de impressão. É feita neste telemóvel e não precisa de ligação.",
+    "print": "Imprimir ou guardar em PDF",
+    "printing": "A preparar a folha…",
+    "printOpened": "Abriu a janela de impressão. Escolha “Guardar como PDF” para ficar com um ficheiro.",
+    "htmlShared": "A folha foi partilhada como página web. Abra-a num navegador para a imprimir ou guardar em PDF.",
+    "htmlSaved": "A folha foi guardada nas suas transferências como página web. Abra-a para a imprimir ou guardar em PDF."
   }
 }

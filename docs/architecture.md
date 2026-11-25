@@ -1375,8 +1375,8 @@ Content, per the Print-Sheet artboard (light only, A4 portrait, 15 mm margins, b
 6. **Footer on every page:** "Made with MyPrepstock on this phone." plus the Open Food Facts line (§10.2 rule 7), and "Page 1 of 2".
 7. **Pagination:** table header rows repeat on each page (`headerRows: 1`); a location heading is kept with at least its first two rows.
 8. Statuses are words, never colour. Text is in the app language; numbers and dates use §14.4.
-9. **Fonts:** pdfmake's bundled Roboto (`vfs_fonts`), which covers Portuguese. pdfmake and the font file are a separate lazy chunk (§18.1).
-10. The screen passes the blob to `platform.shareFile`.
+9. **Fonts:** pdfmake's bundled Roboto, cut to Latin (`services/pdf/fonts/`), which covers Portuguese and the other Latin-script languages. pdfmake and the font file are a separate lazy chunk (§18.1). Russian uses a Latin + Cyrillic cut loaded as a ru language file; Japanese and Simplified Chinese print as HTML instead of a PDF (§14.7).
+10. The screen passes the blob to `platform.shareFile`; for the HTML sheet (ja, zh-Hans) it calls `platform.printHtml` (§10.8, §14.7).
 
 ### 10.7 Purchases (iOS tip jar)
 
@@ -1421,6 +1421,7 @@ export interface PlatformService {
   haptic(kind: 'selection' | 'success' | 'warning'): void;
   // leaving the app
   shareFile(fileName: string, data: string | Blob, mimeType: string): Promise<'shared' | 'saved' | 'cancelled' | 'failed'>;
+  printHtml(html: string, fileName: string): Promise<'printed' | 'shared' | 'saved' | 'cancelled' | 'failed'>;  // §14.7
   openExternal(url: string): Promise<void>;
   openAppSettings(): Promise<void>;
   // chrome
@@ -1554,7 +1555,7 @@ Ionic picks the mode from the platform: `ios` on iPhone and iPad, `md` on Androi
 
 ### 12.4 Fonts
 
-System fonts are the design: San Francisco on iOS, Roboto on Android. Inter (SIL OFL) is bundled as a variable `woff2` in `public/fonts/` and declared in `fonts.css` as the fallback for PWA users on systems with neither. No font is loaded from the network.
+System fonts are the design: San Francisco on iOS, Roboto on Android. Inter (SIL OFL) is bundled as variable `woff2` cuts in `public/fonts/` (latin and Latin Extended-A precached; Cyrillic only while Russian is active) and declared as the fallback for PWA users on systems with neither. Japanese and Chinese use the system CJK fonts. No font is loaded from the network. Details per script: §14.7.
 
 ---
 
@@ -1628,9 +1629,25 @@ All illustration assets together ≤ **300 KB** uncompressed on disk (both theme
 
 ## 14. i18n
 
-### 14.1 Setup
+### 14.1 Setup, the locale model and loading
 
-`i18next` + `react-i18next` + `i18next-icu` (ICU MessageFormat for plurals and selects). Every locale file is bundled; nothing is fetched. Only the shell's namespaces (`common`, `units`, `categories`, `locations`, `illustrations`, `presets`, `startup`) are imported statically in `i18n/index.ts`. Each screen namespace (`onboarding`, `dashboard`, `inventory`, `item`, `scan`, `add`, `kitReview`, `settings`, `expiring`, …) is its own lazy chunk, listed in `LAZY` in `i18n/index.ts`: `withNamespaces` loads it in both languages together with the page chunk that uses it (AppShell), so a page never paints raw keys and the initial JS stays within §18.1. Keys stay typed from the `en` files through type-only imports. `fallbackLng: 'en'`. Language comes from `settings.language`; changing it calls `i18n.changeLanguage`, updates `<html lang>`, and triggers a notification reconcile.
+`i18next` + `react-i18next` + `i18next-icu` (ICU MessageFormat for plurals and selects, CLDR plural rules through `Intl.PluralRules`: `pl` and `ru` use one / few / many / other, `ja` and `zh-Hans` other only). `fallbackLng: 'en'`. Language comes from `settings.language`; changing it calls `setLanguage`, which loads the language's files, calls `i18n.changeLanguage`, updates `<html lang>` and `dir`, and triggers a notification reconcile.
+
+**Locale model** (`domain/languages.ts`, the single source of truth). v1 has ten languages: `en`, `pt-PT`, `es`, `fr`, `de`, `it`, `pl`, `ru`, `ja`, `zh-Hans` (no pt-BR). Each has its code (the stored `Settings.language`), its native name ("Deutsch", "Русский", "日本語", "简体中文", never translated), a BCP 47 tag for `Intl` (`en-GB`, `de-DE`, `zh-Hans-CN` …), a script (`latin`, `cyrillic`, `cjk`) and a direction (all `ltr`; the field exists for a future RTL language). `Language` is derived from the list; the export schema's enum, the settings validation, the picker, detection, fonts and the PDF path all read it.
+
+**Offered languages** (`i18n/languages.ts`). A build offers the languages in `VITE_LANGS` (`en,pt-PT,de` or `all`; default `en,pt-PT`; English is always in). A store build (`vite build` without the test flags) also drops every locale still marked untranslated (§14.5), with a build warning, so production never shows English under another language's name. Until T32 ships real translations, production offers en and pt-PT only. The Vite plugin `scripts/language-packs.ts` computes the list and injects it as `__MP_LANGUAGES__`, with each locale's status as `__MP_LANGUAGE_STATUS__`. A stored language the build does not offer (a backup from a dev build) is kept in settings and shown as English.
+
+**Device language on first run** (`matchLanguage`): the first device locale that maps to an offered language wins, else English. `es-MX` → `es`, `pt-BR` → `pt-PT`, `zh-CN`, `zh-SG` and `zh-Hans-*` → `zh-Hans`; Traditional Chinese (`zh-TW`, `zh-HK`, `zh-Hant-*`) has no match and falls through to the next locale. The country preset is independent (region PT → `pt`, else `custom`, `docs/presets.md`).
+
+**Loading.**
+
+1. **en and pt-PT** are bundled and precached. Only the shell's namespaces (`common`, `units`, `categories`, `locations`, `illustrations`, `presets`, `startup`) are imported statically in `i18n/index.ts`. Each screen namespace (`onboarding`, `dashboard`, `inventory`, …) is its own lazy chunk, listed in `LAZY`: `withNamespaces` loads it in en and pt-PT together with the page chunk that uses it (AppShell), so a page never paints raw keys and the initial JS stays within §18.1. Keys stay typed from the `en` files through type-only imports.
+2. **Every other offered language is a language pack.** The plugin serves `virtual:mp-language-packs` (a lazy chunk; empty in a build that offers only en and pt-PT) mapping each pack language and namespace to a hashed JSON file emitted under `assets/i18n/<lang>/` (identical placeholder files are emitted once and shared). `i18n/packs.ts` fetches a file only when its language is the app language: the shell namespaces before the first paint (`initI18n` awaits them), the screen namespaces with their page chunk. Nothing of a language that is not active is fetched.
+3. **Not precached.** The PWA precache excludes `assets/i18n/**` and the Cyrillic font (`globIgnores`). When a pack language becomes active, `cacheLanguageFiles` stores all of its files (namespaces, its script font, ru's Cyrillic PDF font) in the `mp-languages` cache, reads from that cache first, and drops files of older builds; a Workbox `CacheFirst` route serves the same cache to the service worker, so the language works offline from then on. Native builds serve the files from inside the app. A file that cannot be loaded (offline before it was ever cached) never blocks the UI: its strings fall back to English.
+4. **Missing keys** fall back to `en` (`fallbackLng`). Dev builds log `[i18n] missing <lng>:<ns>:<key>; showing en` once per key (an i18next post-processor).
+5. **Pseudo-locale `en-XA`** (`i18n/pseudo.ts`, dev and test-flag builds, `?pseudo=1`): every message is accented, about 40% longer (with a 12-letter word, like German compounds) and bracketed. `tests/e2e/overflow.spec.ts` uses it (§14.7). `?lang=<code>` sets the app language at start-up in the same builds.
+
+Measured with T31 (`npm run budget`): initial JS 323.1 → 325.7 KB gzip; precache 3918.5 → 3947.1 KB (118 → 121 files: the Latin Extended-A Inter cut, the empty pack chunk and the CJK print writer). A build with every language offered adds nothing to the precache: the packs are runtime-cached.
 
 ### 14.2 File layout
 
@@ -1640,6 +1657,7 @@ i18n/locales/en/     common.json  onboarding.json  dashboard.json  inventory.jso
                      exportImport.json  pdf.json  notifications.json  support.json  errors.json
                      units.json  categories.json  locations.json  presets.json  illustrations.json
 i18n/locales/pt-PT/  the same files
+i18n/locales/{es,fr,de,it,pl,ru,ja,zh-Hans}/  the same files (T31: English placeholders, see 14.5)
 ```
 
 One namespace per file, named after the screen or domain. `common` holds shared words (Back, Cancel, Done, Undo, Offline).
@@ -1668,19 +1686,32 @@ All formatting goes through these helpers, which wrap `Intl` with the **formatti
 | `formatVolume(52500)` | 52.5 L | 52,5 L |
 | `formatTime('09:00')` | 09:00 (device 12/24 h preference) | 09:00 |
 
+Other languages use their own CLDR data through `Intl` with the language's tag (or the device locale when its language matches: `de-AT` for an Austrian device): `formatDate` "24. Nov. 2026" (de), "24 nov. 2026" (fr), "24 нояб. 2026 г." (ru), "2026年11月24日" (ja, zh-Hans); `formatDays(5.2)` "5,2" (de, fr, es, it, pl, ru), "5.2" (ja, zh); `formatNumber(32480)` "32.480" (de, es, it), "32 480" with narrow no-break spaces (fr) or no-break spaces (pl, ru); `formatPercent(0.85)` "85 %" (de, fr, ru), "85%" (en, it, pl, ja, zh). Only English cuts short months to three letters; en and pt-PT outputs are unchanged by T31.
+
 - Numbers use `useGrouping: 'always'` so pt-PT four-digit numbers are grouped ("5 320", as on the Dashboard-PT artboard). On engines that ignore the option (iOS < 15.4) "5320" is acceptable.
 - `LocalDate` values are formatted with `timeZone: 'UTC'` on a `Date.UTC` value, so the printed day never shifts.
 - Relative phrases ("24 days ago", "in 127 days") are ICU plural messages fed by `daysLeft`, not `Intl.RelativeTimeFormat`, so wording matches the design.
 
-### 14.5 Adding pt-PT strings, and adding a language
+### 14.5 Adding strings, and adding a language
 
-1. A change that adds an `en` key adds the `pt-PT` key in the same commit. A Vitest test compares the key sets and the ICU argument names of every namespace across locales and fails on any difference.
+1. A change that adds an `en` key adds the `pt-PT` key in the same commit, then runs `npm run i18n:placeholders`, which rewrites every placeholder locale from `en`. The parity test (`i18n/parity.test.ts`) compares the files, the key sets and the ICU argument names of every **translated** locale with `en` and fails on any difference; untranslated locales are reported, not failed.
 2. Feature tasks write a careful first pt-PT translation in European Portuguese (the Dashboard-PT artboard is the reference for vocabulary: Painel, Inventário, Ler código, Validades, Definições, Sem ligação, agregado). T22 reviews every string.
-3. A new language = a new folder with the same files, one entry in `Language` and the language list, and a pt-style review. No code changes elsewhere.
+3. **Placeholder locales.** Each new language starts as copies of the `en` files with `"_status": "untranslated"` as their first key (`scripts/placeholder-locales.mjs`). The app runs in that language showing English (never keys); the picker marks it "(untranslated)" in dev and test-flag builds; a store build never offers it. A locale counts as translated when none of its files carries the marker.
+4. **Translating a placeholder locale (T32).** Translate each file of `i18n/locales/<code>/` in place, keeping keys and ICU arguments (plural categories per CLDR: `pl` and `ru` need `one`, `few`, `many`, `other`; `ja` and `zh-Hans` only `other`), and delete the `_status` line of each finished file. When no file has it, the parity test checks the locale strictly and a store build with that code in `VITE_LANGS` offers it. Set `VITE_LANGS` in the release build to the languages to ship.
+5. **Adding an eleventh language.** Add its entry to `LANGUAGE_CODES` and `LANGUAGE_INFO` in `domain/languages.ts` (code, native name, BCP 47 tag, script, direction) and to the written-out list in `services/exportImport/schema.ts` (a compile-time check keeps them equal; then `npm run gen:schema`), add the code to `PACK_LANGUAGES` in `scripts/placeholder-locales.mjs`, run `npm run i18n:placeholders`, and check `languageForTag` maps its device tags. A new script needs its fonts (§14.7). No other code changes. A right-to-left language also needs `dir: 'rtl'` and a layout review.
 
 ### 14.6 Country presets and their texts
 
 Preset **data** (`presets/pt.ts`) holds numbers, ids, the source URL and i18n **keys**. Preset **texts** live in `presets.json` in every locale: `presets:pt.name`, `presets:pt.basedOn` ("Based on ANEPC guidance."), `presets:pt.disclaimer` ("MyPrepstock is not affiliated with ANEPC."), `presets:pt.sourceTitle`, and `presets:essentials.<id>.label`. Essentials shared by several presets share the label key. The source document may exist in one language only; the link opens it as is.
+
+### 14.7 Fonts, the printable sheet per script, and the overflow check
+
+1. **Latin** (en, pt-PT, es, fr, de, it, pl): the bundled Inter cuts (`public/fonts/`, §12.4): `inter-latin-wght.woff2` and `inter-latin-ext-wght.woff2` (Latin Extended-A, cut from Inter's latin-ext subset: Polish ą ć ę ł ń ś ź ż, also Czech and Romanian; 14 KB). Both precached; `unicode-range` makes the browser fetch a cut only when a page uses it.
+2. **Cyrillic** (ru): `inter-cyrillic-wght.woff2` (19 KB), declared from `i18n/fonts.ts` with the FontFace API only while Russian is the app language, excluded from the precache and stored with ru's language files.
+3. **CJK** (ja, zh-Hans): system fonts only, chosen by `:lang()` in `ui/theme/fonts.css` (`system-ui, -apple-system, "Hiragino Sans", "Noto Sans CJK JP" …` for ja; `… "PingFang SC", "Noto Sans CJK SC" …` for zh-Hans) so that unified Han characters take their regional forms. No CJK font is bundled.
+4. **PDF sheet** (§10.6): Latin languages use the Latin Roboto cut inlined in the pdfmake chunk. Russian uses a Latin + Cyrillic Roboto cut (`Roboto-*-cyrillic.ttf`, 43 KB each), emitted as ru language files under `assets/i18n/ru/`, fetched or read from the language cache the first time a Russian sheet is made (`render.ts`, `{ cyrillic: true }`).
+5. **CJK print path:** Japanese and Simplified Chinese get **no pdfmake** (a CJK font would be megabytes). `PdfService.buildInventorySheet()` returns `{ kind: 'html' }`: the same document definition written out by `services/pdf/printHtml.ts` as a print-styled A4 HTML document in the system CJK fonts: header lines, the boxed legend, one table per location whose `<thead>` (location and column titles) repeats on every printed page, tick boxes, the essentials line, and the footer (its page numbers become an `@page` margin box with CSS counters; the "Made with … / Open Food Facts" line closes the document). `PlatformService.printHtml` then opens the system print dialog on the web (`window.print()` on a copy of the sheet shown only to print media, so the user can "Save as PDF"); on native, where WebViews do not implement `window.print()`, it shares the `.html` file through `shareFile`, from where it can be printed or opened in a browser. A print plugin would be needed for a direct native print dialog; none is added in v1. The Print screen says "Print or save as PDF" for these languages.
+6. **Overflow check:** `tests/e2e/overflow.spec.ts` renders onboarding (with the language sheet), dashboard, inventory, item, expiring, every settings page, export, print, about, kit review, scan and each add-flow step at 360×800 in the pseudo-locale (iOS and Material) and in the `de` placeholder locale, and fails on horizontal page scroll, an element past the viewport edge, text spilling out of its box, or text cut by a clipping container. Screenshots: `tests/screenshots/t31/`. Layouts fix overflow by wrapping (`overflow-wrap: anywhere`, `min-width: 0`, flexible chips and segments that grow in height, rows whose control moves to its own line), never by truncating safety text.
 
 ---
 
@@ -1867,7 +1898,7 @@ frame-ancestors 'none'
 | Lazy chunks: scanner (JS + `.wasm`) | ≤ 1.2 MB, loaded on first Scan or when idle |
 | Lazy chunk: pdfmake + fonts | loaded only when a PDF is built |
 | Illustrations | ≤ 300 KB total (§13.5) |
-| Fonts (Inter variable, latin subset) | ≤ 120 KB |
+| Fonts (Inter variable: latin, latin-ext and the lazy Cyrillic cut) | ≤ 120 KB (T31: 80 KB) |
 | PWA precache total | ≤ 4 MB |
 | Cold start to interactive Dashboard, mid-range 2020 Android | ≤ 2.5 s |
 | Cold start, iPhone from the last five years | ≤ 1.5 s |

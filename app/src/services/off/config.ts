@@ -55,9 +55,9 @@ export function userAgent(appVersion: string): string {
   return `${APP_NAME}/${appVersion} (${CONTACT_EMAIL})`;
 }
 
-/** `lc` is the only language hint sent: `pt` for Portuguese, else `en`. */
-export function lcFor(language: Language): 'en' | 'pt' {
-  return language.startsWith('pt') ? 'pt' : 'en';
+/** `lc` is the only language hint sent: the app language's ISO 639-1 code (`pt`, `en`, `de`, `zh`). */
+export function lcFor(language: Language): string {
+  return language.split('-')[0] ?? 'en';
 }
 
 /**

@@ -24,6 +24,7 @@ import { setAppearance } from '../../theme/appearance';
 import { getAppMode } from '../../theme/mode';
 import { dailyWaterText, kcalText } from '../onboarding/amounts';
 import { ChoiceSheet } from '../onboarding/ChoiceSheet';
+import { languageName, languageSheetChoices } from '../onboarding/languages';
 import { Segmented } from '../onboarding/controls';
 import { DeleteAllData } from './DeleteAllData';
 import { SOURCE_URL } from './links';
@@ -143,11 +144,7 @@ export function SettingsPage() {
           <Row
             icon="language"
             title={t('settings:language.row')}
-            value={
-              settings.language === 'pt-PT'
-                ? t('onboarding:preferences.portuguese')
-                : t('onboarding:preferences.english')
-            }
+            value={languageName(settings.language)}
             testId="row-language"
             onClick={() => setSheet('language')}
           />
@@ -394,10 +391,7 @@ export function SettingsPage() {
         <ChoiceSheet
           title={t('settings:language.sheet')}
           cancelLabel={t('common:actions.cancel')}
-          choices={[
-            { value: 'en', label: t('onboarding:preferences.english') },
-            { value: 'pt-PT', label: t('onboarding:preferences.portuguese') },
-          ]}
+          choices={languageSheetChoices(t('common:language.untranslated'))}
           selected={settings.language}
           onClose={() => setSheet(null)}
           onChoose={(value) => {

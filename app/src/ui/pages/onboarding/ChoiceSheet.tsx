@@ -10,6 +10,8 @@ import { CheckGlyph } from './icons';
 export interface Choice {
   value: string;
   label: string;
+  /** BCP 47 language of the label (language names are written in their own language). */
+  lang?: string;
 }
 
 export function ChoiceSheet({
@@ -84,7 +86,7 @@ export function ChoiceSheet({
               className="mp-onb-row"
               onClick={() => onChoose(c.value)}
             >
-              <span className="mp-onb-t" style={{ flex: 1 }}>
+              <span className="mp-onb-t" style={{ flex: 1 }} lang={c.lang}>
                 {c.label}
               </span>
               {c.value === selected && (

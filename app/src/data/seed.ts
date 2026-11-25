@@ -18,6 +18,7 @@ import {
   type Settings,
   type SyncedTable,
 } from '../domain/types';
+import { matchLanguage, SHIPPED_LANGUAGES } from '../domain/languages';
 import { getClock, getDb, nextId } from './context';
 import { runWrite } from './write';
 
@@ -63,6 +64,8 @@ export interface SeedOptions {
   countryPresetId?: string;
   /** Device locales, most preferred first (defaults to navigator.languages). */
   locales?: readonly string[];
+  /** The languages this build offers (i18n ENABLED_LANGUAGES); defaults to en and pt-PT. */
+  languages?: readonly Language[];
 }
 
 function deviceLocales(): readonly string[] {
@@ -71,15 +74,21 @@ function deviceLocales(): readonly string[] {
   return nav?.language ? [nav.language] : [];
 }
 
-/** §4.3 defaults: `pt*` → pt-PT else en; region PT → preset `pt` else `custom`. */
-export function defaultsFromLocale(locales: readonly string[]): { language: Language; countryPresetId: string } {
-  const first = (locales[0] ?? 'en').toLowerCase();
+/**
+ * §4.3 defaults: the nearest offered language (domain/languages.ts `matchLanguage`: `pt*` → pt-PT,
+ * `es-MX` → es, …, else en); region PT → preset `pt` else `custom` (other countries use the custom
+ * preset until researched, docs/presets.md).
+ */
+export function defaultsFromLocale(
+  locales: readonly string[],
+  languages: readonly Language[] = SHIPPED_LANGUAGES,
+): { language: Language; countryPresetId: string } {
   const region = locales.map((l) => l.split(/[-_]/)[1]?.toUpperCase()).find((r) => r !== undefined);
-  return { language: first.startsWith('pt') ? 'pt-PT' : 'en', countryPresetId: region === 'PT' ? 'pt' : 'custom' };
+  return { language: matchLanguage(locales, languages), countryPresetId: region === 'PT' ? 'pt' : 'custom' };
 }
 
 export function defaultSettings(options: SeedOptions = {}): Settings {
-  const fromLocale = defaultsFromLocale(options.locales ?? deviceLocales());
+  const fromLocale = defaultsFromLocale(options.locales ?? deviceLocales(), options.languages);
   return {
     ...seedStamps(SETTINGS_ID),
     id: SETTINGS_ID,

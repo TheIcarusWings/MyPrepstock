@@ -25,6 +25,7 @@ export interface FakePlatform extends PlatformService {
   readonly calls: {
     haptics: HapticKind[];
     shared: { fileName: string; mimeType: string }[];
+    printed: { fileName: string; html: string }[];
     opened: string[];
     statusBar: ('light' | 'dark')[];
     splashHidden: number;
@@ -41,6 +42,7 @@ export function createFakePlatform(options: FakePlatformOptions = {}): FakePlatf
   const calls: FakePlatform['calls'] = {
     haptics: [],
     shared: [],
+    printed: [],
     opened: [],
     statusBar: [],
     splashHidden: 0,
@@ -75,6 +77,10 @@ export function createFakePlatform(options: FakePlatformOptions = {}): FakePlatf
     async shareFile(fileName, _data, mimeType) {
       calls.shared.push({ fileName, mimeType });
       return options.shareResult ?? 'shared';
+    },
+    async printHtml(html, fileName) {
+      calls.printed.push({ fileName, html });
+      return 'printed';
     },
     async openExternal(url) {
       calls.opened.push(url);

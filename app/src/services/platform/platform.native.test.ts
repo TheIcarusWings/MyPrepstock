@@ -170,6 +170,14 @@ describe('native PlatformService', () => {
     );
   });
 
+  it('printHtml shares the HTML sheet as a file (WebViews have no print dialog)', async () => {
+    const p = await createNativePlatform('ios');
+    await expect(p.printHtml('<p>x</p>', 'sheet.html')).resolves.toBe('shared');
+    expect(mocks.writeFile).toHaveBeenCalledWith(
+      expect.objectContaining({ path: 'share/sheet.html', data: '<p>x</p>' }),
+    );
+  });
+
   it('shareFile writes a Blob as base64 and strips path separators from the name', async () => {
     const p = await createNativePlatform('ios');
     await p.shareFile(

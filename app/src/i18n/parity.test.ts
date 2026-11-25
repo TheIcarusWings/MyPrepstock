@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // @vitest-environment node
-// i18n parity (docs/architecture.md 14.5): en and pt-PT have the same files, the same keys and the
-// same ICU argument names in every message.
+// i18n parity (docs/architecture.md 14.5): every translated locale (en, pt-PT, and each language
+// whose files no longer carry `"_status": "untranslated"`) has the same files, the same keys and the
+// same ICU argument names in every message as en. Untranslated locales (English placeholders, T32)
+// are reported, not failed.
 import { readdirSync, readFileSync } from 'node:fs';
 import { parse, TYPE, type MessageFormatElement } from '@formatjs/icu-messageformat-parser';
 import { describe, expect, it } from 'vitest';
@@ -57,12 +59,16 @@ export function icuArgs(message: string): string[] {
 }
 
 /** Human-readable differences between two flattened locales (empty = in parity). */
-export function parityProblems(en: Record<string, string>, pt: Record<string, string>): string[] {
+export function parityProblems(
+  en: Record<string, string>,
+  pt: Record<string, string>,
+  name = 'pt-PT',
+): string[] {
   const problems: string[] = [];
   const missing = Object.keys(en).filter((k) => !(k in pt));
   const extra = Object.keys(pt).filter((k) => !(k in en));
-  if (missing.length) problems.push(`missing in pt-PT: ${missing.join(', ')}`);
-  if (extra.length) problems.push(`extra in pt-PT: ${extra.join(', ')}`);
+  if (missing.length) problems.push(`missing in ${name}: ${missing.join(', ')}`);
+  if (extra.length) problems.push(`extra in ${name}: ${extra.join(', ')}`);
   for (const key of Object.keys(en)) {
     const a = icuArgs(en[key]!);
     const b = icuArgs(pt[key] ?? '');
@@ -72,37 +78,93 @@ export function parityProblems(en: Record<string, string>, pt: Record<string, st
   return problems;
 }
 
-describe('i18n parity en / pt-PT', () => {
-  it('has the same namespace files', () => {
-    expect(files('pt-PT')).toEqual(files('en'));
-    expect(files('en')).toEqual(
-      expect.arrayContaining([
-        'common.json',
-        'units.json',
-        'categories.json',
-        'locations.json',
-        'illustrations.json',
-      ]),
+/** The locale folders, en first. */
+const LANGS = readdirSync(LOCALES, { withFileTypes: true })
+  .filter((d) => d.isDirectory())
+  .map((d) => d.name)
+  .sort((a, b) => (a === 'en' ? -1 : b === 'en' ? 1 : a.localeCompare(b)));
+
+/** A file's messages without the `_status` marker of placeholder files. */
+function messages(lang: string, file: string): Record<string, string> {
+  const { _status: _ignored, ...rest } = load(lang, file);
+  return flatten(rest);
+}
+
+/** Translated unless any of its files still says `"_status": "untranslated"`. */
+function isTranslated(lang: string): boolean {
+  return files(lang).every((f) => load(lang, f)['_status'] !== 'untranslated');
+}
+
+const TRANSLATED = LANGS.filter((l) => l !== 'en' && isTranslated(l));
+const UNTRANSLATED = LANGS.filter((l) => !isTranslated(l));
+
+describe('i18n locales', () => {
+  it('has en, pt-PT and the eight T31 languages', () => {
+    expect(LANGS).toEqual(
+      expect.arrayContaining(['en', 'pt-PT', 'es', 'fr', 'de', 'it', 'pl', 'ru', 'ja', 'zh-Hans']),
     );
+    expect(TRANSLATED).toContain('pt-PT');
   });
 
-  for (const file of files('en')) {
-    describe(file, () => {
-      const en = flatten(load('en', file));
-      const pt = flatten(load('pt-PT', file));
+  it('reports the untranslated locales (not a failure)', () => {
+    const report = UNTRANSLATED.map((lang) => {
+      const keys = files('en').reduce(
+        (sum, f) => sum + Object.keys(flatten(load('en', f))).length,
+        0,
+      );
+      return `${lang}: untranslated (${files(lang).length} files, ${keys} en keys to translate)`;
+    });
+    if (report.length > 0) console.info(`[i18n] ${report.join('; ')}`);
+    expect(UNTRANSLATED).not.toContain('en');
+  });
 
-      it('has the same keys and the same ICU arguments in every message', () => {
-        expect(parityProblems(en, pt)).toEqual([]);
-      });
-
-      it('has no empty messages', () => {
-        for (const [key, message] of [...Object.entries(en), ...Object.entries(pt)]) {
-          expect(message.trim(), key).not.toBe('');
-        }
-      });
+  for (const lang of UNTRANSLATED) {
+    it(`${lang} (untranslated) has every en namespace and valid ICU messages`, () => {
+      expect(files(lang)).toEqual(files('en'));
+      for (const file of files(lang)) {
+        const problems = parityProblems(flatten(load('en', file)), messages(lang, file), lang);
+        if (problems.length > 0) console.info(`[i18n] ${lang}/${file}: ${problems.join('; ')}`);
+        for (const message of Object.values(messages(lang, file)))
+          expect(() => icuArgs(message)).not.toThrow();
+      }
     });
   }
+});
 
+for (const lang of TRANSLATED)
+  describe(`i18n parity en / ${lang}`, () => {
+    it('has the same namespace files', () => {
+      expect(files(lang)).toEqual(files('en'));
+      expect(files('en')).toEqual(
+        expect.arrayContaining([
+          'common.json',
+          'units.json',
+          'categories.json',
+          'locations.json',
+          'illustrations.json',
+        ]),
+      );
+    });
+
+    for (const file of files('en')) {
+      describe(file, () => {
+        const en = flatten(load('en', file));
+        const pt = messages(lang, file);
+
+        it('has the same keys and the same ICU arguments in every message', () => {
+          expect(parityProblems(en, pt, lang)).toEqual([]);
+        });
+
+        it('has no empty messages', () => {
+          for (const [key, message] of [...Object.entries(en), ...Object.entries(pt)]) {
+            expect(message.trim(), key).not.toBe('');
+          }
+        });
+      });
+    }
+  });
+
+describe('i18n parity self-test', () => {
   it('the comparison detects missing keys and changed arguments (self-test)', () => {
     expect(icuArgs('{count, plural, one {# box} other {# boxes}} in {place}')).toEqual([
       'count',

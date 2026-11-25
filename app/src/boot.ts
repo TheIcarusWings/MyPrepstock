@@ -11,6 +11,7 @@
 //   7. after first paint: backup.start(), lookup-queue triggers, settings watchers, `begin()`
 //      and the notification reconcile triggers (T17; the scanner preloads when Scan opens, T14)
 import i18next from 'i18next';
+import type { Language } from './domain/languages';
 import { setLanguage } from './i18n';
 import { ROUTES } from './routes';
 import { startServices, type StartServicesOptions, type StartServicesResult } from './services';
@@ -37,12 +38,14 @@ export interface ReadyState {
 export interface BootOptions extends StartServicesOptions {
   /** `?seed=sample` (development and test builds only). */
   seed?: 'sample';
+  /** `?lang=de` (development and test builds only): stored as settings.language at start-up. */
+  lang?: Language;
   /** Tests replace phase 2. */
   start?: (base: BaseServices) => Promise<StartServicesResult>;
 }
 
 export async function bootApp(base: BaseServices, options: BootOptions = {}): Promise<BootState> {
-  const { seed, start, ...startOptions } = options;
+  const { seed, lang, start, ...startOptions } = options;
   const started = await (start ? start(base) : startServices(base, startOptions));
   if (started.status === 'upgradeFailed') {
     return { kind: 'error', error: 'upgradeFailed', exportReadable: started.exportReadable };
@@ -53,6 +56,9 @@ export async function bootApp(base: BaseServices, options: BootOptions = {}): Pr
   if ((import.meta.env.DEV || import.meta.env.VITE_TEST_FLAGS === '1') && seed === 'sample') {
     const { loadSampleHousehold } = await import('./devSeed');
     await loadSampleHousehold();
+  }
+  if ((import.meta.env.DEV || import.meta.env.VITE_TEST_FLAGS === '1') && lang) {
+    await started.services.repositories.settings.update({ language: lang });
   }
 
   const snapshot = await started.services.backup.findRestorable();
