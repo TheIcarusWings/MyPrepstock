@@ -28,7 +28,8 @@
     "store:screenshots": "node scripts/store-screenshots.mjs && node scripts/store-review-sheet.mjs",
     "version:apply": "node scripts/version.mjs apply",
     "version:check": "node scripts/version.mjs check",
-    "changelog": "node scripts/changelog.mjs"
+    "changelog": "node scripts/changelog.mjs",
+    "check:store-metadata": "node scripts/check-store-metadata.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.6.2",

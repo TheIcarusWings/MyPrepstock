@@ -1,64 +1,195 @@
-# Release checklist: Apple App Store (iOS)
+# Release runbook: Apple App Store (iOS)
+
+The single list of steps from an Apple account to an app on the App Store. Do the sections in
+order; each step says who does it.
 
 **Legend:**
 - **[YOU]**: only the owner can do it (needs your Apple account, Mac, money or legal answers).
 - **[CLAUDE]**: prepared or done in the repo by Claude sessions.
 - **[BOTH]**: Claude prepares it and you click or confirm.
 
-Sources and dates: [`../plan/research-2026-11.md`](../plan/research-2026-11.md) §3 and §7.
+Nothing in this runbook needs a secret in the repository. Signing happens inside Xcode with your
+own Apple account; the repo never contains a Team ID, certificate, provisioning profile or key.
 
-## A. Now (before or while building)
-1. **[YOU]** Check that your Mac can run **Xcode 26**: App Store uploads have required the Xcode 26 / iOS 26 SDK since 28 Apr 2026. Install Xcode 26 from the Mac App Store and open it once to install its components.
-2. **[YOU]** Confirm your Apple Developer Program membership is active. Note your **Team ID** (Membership page); it is not a secret.
-3. **[YOU]** In App Store Connect → **Business**, sign the **Paid Apps agreement** and add your bank and tax details. The app is free, but the In-App Purchase tip jar requires this.
-4. **[YOU]** In App Store Connect, create the app record:
-   - Name: "MyPrepstock". If the name is taken, try a subtitle-style variant and tell me.
-   - Bundle ID: `com.myprepstock.app` (create it under Certificates, Identifiers & Profiles if it isn't offered).
-   - SKU: `myprepstock-ios`.
-   - Primary language: English (U.K.) or (U.S.) — your choice.
-5. **[BOTH]** Decide the device scope. **Recommendation: iPhone only for v1**, because iPad would need its own screenshots and layout review.
+Sources and dates: [`../plan/research-2026-11.md`](../plan/research-2026-11.md) §3 and §7. The
+paste-ready texts are in [`app-store-metadata/`](app-store-metadata/README.md); the questionnaire
+answers are in [`app-privacy-answers.md`](app-privacy-answers.md).
 
-## B. During the build (tasks T21 and T27)
-6. **[CLAUDE]** Prepare the iOS project:
-   - bundle id
-   - `PrivacyInfo.xcprivacy`
-   - camera and notification usage strings in EN/PT
-   - `ITSAppUsesNonExemptEncryption = NO` (the app only uses standard HTTPS)
-   - app icon set
-   - launch screen
-   - the version and build number scheme
-7. **[YOU]** Create the three **consumable IAP tip products** in App Store Connect, exactly as in [section F](#f-tip-jar-in-app-purchases-t21). You choose the prices. IAPs must be submitted together with the first app version.
-8. **[YOU]** First build on your Mac. Claude gives you the exact commands (`npm ci`, `npm run build`, `npx cap sync ios`, `npx cap open ios`). In Xcode:
-   - Signing & Capabilities → choose your Team, keep "Automatically manage signing" on, and add the In-App Purchase capability.
-   - Product → Archive → Distribute App → App Store Connect → Upload.
-9. **[YOU]** TestFlight:
-   - Add yourself as an internal tester.
-   - Install the build on your iPhone and run the test script Claude provides: offline mode, scanning, notifications, export, print, and the tip jar in the sandbox.
-   - Report anything odd.
+## What is already in the repo **[CLAUDE]**
 
-## C. Store listing (Claude drafts it, you paste or confirm)
-10. **[CLAUDE]** Draft the metadata in **EN and PT**: subtitle, promotional text, description, keywords, What's New, review notes.
-11. **[YOU]** Enter the URLs:
-    - Privacy Policy: `https://myprepstock.com/privacy`
-    - Support: `https://myprepstock.com/support`
-    - Marketing: `https://myprepstock.com`
+| Item | Where | Value |
+|---|---|---|
+| Bundle ID | `project.pbxproj` (`PRODUCT_BUNDLE_IDENTIFIER`) | `com.myprepstock.app` |
+| Display name | `Info.plist` (`CFBundleDisplayName`) | MyPrepstock |
+| Version / build | `project.pbxproj` (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`) | 1.0.0 / 1 (section I) |
+| Deployment target | `project.pbxproj`, `CapApp-SPM/Package.swift` | iOS 15.0 |
+| Device family | `project.pbxproj` (`TARGETED_DEVICE_FAMILY`) | **1 = iPhone only** (item B.6) |
+| Orientation | `Info.plist` (`UISupportedInterfaceOrientations`) | portrait |
+| Signing | `project.pbxproj` (`CODE_SIGN_STYLE`) | Automatic, **no team set** (you choose it in D.4) |
+| Privacy manifest | `App/PrivacyInfo.xcprivacy`, in the App target's Copy Bundle Resources | no tracking, no collected data, one required-reason API (section H) |
+| Encryption | `Info.plist` | `ITSAppUsesNonExemptEncryption = NO` (standard HTTPS only) |
+| Usage strings | `Info.plist`, `en.lproj/` and `pt-PT.lproj/InfoPlist.strings` | camera only, EN and PT (notifications need none) |
+| Languages | `Info.plist` (`CFBundleLocalizations`), project known regions | en, pt-PT (section G) |
+| App icon, launch screen | `App/Assets.xcassets`, `Base.lproj/LaunchScreen.storyboard` | T23 |
+| Tip products (local test file) | `App/Tips.storekit` | section F |
+| Screenshots | `docs/release/screenshots/ios/{en,pt-PT}/` | 6.9" (1320 × 2868), six per language |
+| Store texts | `docs/release/app-store-metadata/` | EN and PT |
 
-    Review the privacy policy text first; it is a draft.
-12. **[YOU]** Answer the **App Privacy** questionnaire with Claude's prepared answers. Expected result: **"Data Not Collected"**. There is no account and no analytics, and the barcode lookup sends only the barcode number for an immediate response; nothing is stored by us.
-13. **[YOU]** Age rating questionnaire. Expected: 4+, no objectionable content.
-14. **[YOU]** Category: **Utilities** (secondary: Lifestyle). Price: Free. Availability: all countries, or your choice.
-15. **[CLAUDE]** (task T23) Screenshots at the required iPhone size (6.9", 1320 × 2868), EN and PT, from the real app: `docs/release/screenshots/ios/en/` and `docs/release/screenshots/ios/pt-PT/`, six each, in file-name order. Regenerate with `npm run store:screenshots` in `app/`. **[YOU]** upload them.
-16. **Account deletion:** not applicable, because v1 has no accounts. If sync accounts arrive in v2, in-app account deletion becomes mandatory.
+## A. Apple account and agreements (once)
 
-## D. Submit
-17. **[YOU]** Select the build, attach the IAP products, and paste the review notes. Claude's draft explains: offline-first, no login needed, sample barcodes to test with, and that tips are optional consumables that unlock nothing.
-18. **[YOU]** Submit for review. Reply to any questions from App Review; Claude can draft the replies.
-19. **[YOU]** Choose a manual or automatic release, then release.
+1. **[YOU]** Check that your Mac runs **Xcode 26** or later: App Store uploads have required the
+   Xcode 26 / iOS 26 SDK since 28 Apr 2026. Install Xcode from the Mac App Store and open it once
+   so it installs its components and an iOS 26 simulator.
+2. **[YOU]** Confirm your **Apple Developer Program** membership is active
+   (https://developer.apple.com/account → Membership). Your Team ID is shown there; it is not a
+   secret, but it stays out of the repo (D.4).
+3. **[YOU]** In Xcode → Settings → **Accounts**, add your Apple Account so Xcode can sign with
+   your team.
+4. **[YOU]** App Store Connect → **Business**: accept the **Paid Apps agreement** and fill in bank
+   and tax details. The app is free, but the In-App Purchase tip jar needs this agreement, and the
+   IAP products cannot be submitted without it.
+5. **[YOU]** App Store Connect → **Business** (or the app's **App Information**): answer the
+   **EU Digital Services Act trader status**. Apple requires it before the app can be offered in
+   EU storefronts. If you declare yourself a trader, your address, phone and email are shown on
+   the product page in the EU. This is a legal decision for you; if unsure, ask before submitting.
 
-## E. Every later release
-- **[CLAUDE]** bumps the version, updates `CHANGELOG.md` and drafts What's New.
-- **[YOU]** archive and upload, test in TestFlight, then submit.
-- Re-check that the privacy answers are still true whenever network features change.
+## B. App record (once)
+
+1. **[YOU]** If `com.myprepstock.app` is not offered in the next step: Certificates, Identifiers &
+   Profiles → **Identifiers** → **+** → App IDs → App → Bundle ID **Explicit**
+   `com.myprepstock.app`, description "MyPrepstock". In-App Purchase is enabled by default; add no
+   other capability (no Push Notifications: reminders are local).
+2. **[YOU]** App Store Connect → Apps → **+** → New App:
+   - Platform: **iOS**
+   - Name: **MyPrepstock** (if the name is taken, tell Claude; the subtitle carries the keywords)
+   - Primary language: **English (U.K.)** or **English (U.S.)**, your choice
+   - Bundle ID: `com.myprepstock.app`
+   - SKU: `myprepstock-ios`
+   - User Access: Full Access
+3. **[YOU]** App Information:
+   - Category: primary **Utilities**, secondary **Lifestyle**.
+   - Content Rights: **Yes, contains third-party content; Yes, I have the rights**
+     ([`app-privacy-answers.md`](app-privacy-answers.md) section 5).
+   - Age Rating: section C, step 6.
+   - Add the localisation **Portuguese (Portugal)** (language menu at the top right) so section C
+     can fill it.
+4. **[YOU]** Pricing and Availability: **Free**; availability: all countries and regions, or your
+   choice.
+5. **[YOU]** Create the three **tip products** exactly as in [section F](#f-tip-jar-in-app-purchases-t21).
+   You choose the prices.
+6. **[BOTH]** Device family. **Recommendation, already set: iPhone only for v1**
+   (`TARGETED_DEVICE_FAMILY = 1`). An iPad build would need its own 13" iPad screenshots and a
+   layout review on large screens, and Apple reviews iPad layout for any app that supports it.
+   iPhone-only apps still install on iPads in an iPhone-sized window. **To reverse it:** Xcode →
+   App target → General → **Supported Destinations** → **+** → iPad (this sets "1,2"), then ask
+   Claude for an iPad layout pass and 13" screenshots before submitting. Once a version supporting
+   iPad is live, later versions cannot drop iPad again, so start with iPhone only unless you are
+   sure.
+
+## C. Store listing (Claude drafts, you paste)
+
+Texts: [`app-store-metadata/`](app-store-metadata/README.md). Paste each file's content into the
+field named in that README. Do it once for English and once for Portuguese (Portugal).
+
+1. **[CLAUDE]** Drafts in EN and PT: name, subtitle, promotional text, description, keywords,
+   What's New, review notes. Limits checked with `npm run check:store-metadata` in `app/`.
+2. **[YOU]** Read the drafts once. Change anything that does not sound like you; then run the check
+   again (or ask Claude to).
+3. **[YOU]** On the version page (iOS App → 1.0 Prepare for Submission), for each language:
+   - **Screenshots:** iPhone **6.9" Display**: upload the six files of
+     `docs/release/screenshots/ios/en/` (or `pt-PT/`) in file-name order (01 to 06). Smaller iPhone
+     sizes are scaled from these. No iPad screenshots (iPhone only). Regenerate with
+     `npm run store:screenshots` in `app/` if the UI changes.
+   - **Promotional Text, Description, Keywords, Support URL, Marketing URL:** from the language's
+     folder (`promotional-text.txt`, `description.txt`, `keywords.txt`, `urls.txt`).
+   - **What's New:** not shown for a first version; keep `whats-new.txt` for 1.0.1.
+4. **[YOU]** App Information, for each language: **Name** (`name.txt`), **Subtitle**
+   (`subtitle.txt`), and **Privacy Policy URL** (`urls.txt`).
+   Check first that the privacy policy (`https://myprepstock.com/privacy` and `/pt/privacy`) and
+   support pages are live and say what [`app-privacy-answers.md`](app-privacy-answers.md) says.
+5. **[YOU]** **App Privacy:** answer exactly as in
+   [`app-privacy-answers.md`](app-privacy-answers.md) section 1 → **"Data Not Collected"**, then
+   Publish.
+6. **[YOU]** **Age Rating** (App Information → Age Rating → Edit). Expected result: **4+**.
+   - Every content question (violence, horror, mature or suggestive themes, profanity, alcohol,
+     tobacco or drugs, simulated gambling, sexual content or nudity): **None**.
+   - Medical or treatment information: **None** (the app counts supplies; it gives no medical
+     advice). Health or wellness topics: **No**.
+   - Contests: **No**. Real-money gambling: **No**. Loot boxes: **No**.
+   - Unrestricted web access: **No** (links open Safari; there is no in-app browser).
+   - User-generated content: **No**. Messaging or chat: **No**. Advertising: **No**.
+   - Parental controls: **No**. Age assurance: **No**.
+   - Made for Kids: **No**.
+   If App Store Connect shows a question not listed here, answer it from these facts: no account,
+   no network content except product names from Open Food Facts, no communication between users,
+   no ads; then tell Claude so this list can be updated.
+7. **[YOU]** **App Review Information:** sign-in required **off** (no account); contact name, phone
+   and email: yours (Apple only); **Notes:** paste `app-store-metadata/review-notes.txt`.
+8. **[YOU]** **Version Release:** choose manual or automatic release after approval.
+9. **Account deletion:** not applicable, because v1 has no accounts. If sync accounts arrive in v2,
+   in-app account deletion becomes mandatory.
+
+## D. Build, archive and upload (Xcode 26)
+
+On your Mac, from the repository root, on the commit you want to ship:
+
+```sh
+cd app
+npm ci                 # exact dependencies from package-lock.json
+npm run build          # production web build into app/dist
+npx cap sync ios       # copies dist into the iOS app and regenerates the plugin packages
+npx cap open ios       # opens ios/App/App.xcodeproj in Xcode
+```
+
+1. **[YOU]** Run the commands above. `npm run build` must be the production build (no test flags);
+   it ships English and Portuguese only (section G).
+2. **[YOU]** Wait for Xcode to finish "Resolving Package Graph". If it fails: File → Packages →
+   **Reset Package Caches**. If it reports "Missing package product 'CordovaPluginPurchase'", run
+   `npx cap sync ios` again.
+3. **[YOU]** Select the **App** project → **App** target → **General**:
+   - Identity: Display Name **MyPrepstock**, Bundle Identifier `com.myprepstock.app`,
+     **Version 1.0.0**, **Build** 1 for the first upload. Every later upload needs a higher Build
+     number (section I).
+   - Supported Destinations: **iPhone** only (B.6). Minimum Deployments: iOS 15.0.
+4. **[YOU]** **Signing & Capabilities** → **All**:
+   - Keep **Automatically manage signing** ticked.
+   - **Team:** choose your team from the menu. Xcode creates the certificate and the App Store
+     profile for you.
+   - **+ Capability → In-App Purchase** if it is not already listed.
+   - Do not add Push Notifications, Background Modes or any other capability.
+   - Xcode writes your team into `project.pbxproj` as `DEVELOPMENT_TEAM = …`. **Do not commit that
+     line**: before committing, run `git diff app/ios/App/App.xcodeproj/project.pbxproj` and drop
+     it (`git checkout -p` on that file), so the repo stays free of account details.
+5. **[YOU]** Check (once per release) in the Project navigator that `PrivacyInfo.xcprivacy` is
+   listed under **App** and that, in its File inspector, **Target Membership → App** is ticked.
+6. **[YOU]** Set the run destination (top bar) to **Any iOS Device (arm64)**.
+7. **[YOU]** **Product → Archive.** When it finishes the Organizer opens with the new archive.
+   - Optional but useful: **Validate App** first; it catches icon, plist and privacy-manifest
+     problems before upload.
+8. **[YOU]** **Distribute App → App Store Connect → Distribute** (Xcode 26 shows "App Store
+   Connect" as the first option; choose it, not "TestFlight Internal Only", so the build can also
+   be submitted for review). Keep the defaults (upload symbols on, automatic signing). Xcode
+   uploads the build.
+9. **[YOU]** After a few minutes the build appears in App Store Connect → TestFlight as
+   "Processing", then "Ready to Submit" / "Ready to Test". No export-compliance question appears,
+   because `ITSAppUsesNonExemptEncryption = NO`
+   ([`app-privacy-answers.md`](app-privacy-answers.md) section 4). If Apple emails "ITMS-91053:
+   Missing API declaration" or a similar privacy-manifest warning, forward it to Claude.
+
+## E. TestFlight, then submit
+
+1. **[YOU]** TestFlight → Internal Testing → add yourself as a tester; install the TestFlight app on
+   your iPhone and install the build.
+2. **[YOU]** Run the iPhone column of [`test-matrix.md`](test-matrix.md) on that build: offline use,
+   scanning, reminders, export and print, and the tip jar (TestFlight purchases are sandbox and
+   free; section F.3). Report anything odd to Claude.
+3. **[YOU]** Version page → **Build** → **+** → choose the tested build.
+4. **[YOU]** Version page → **In-App Purchases and Subscriptions** → **+** → select the three
+   tips. They must go with this first version.
+5. **[YOU]** Check sections C.3 to C.8 are filled for both languages, then **Add for Review** →
+   **Submit for Review**.
+6. **[YOU]** Reply to any message from App Review in App Store Connect; Claude can draft the replies.
+7. **[YOU]** After approval: release (manual) or wait (automatic).
 
 ## F. Tip jar In-App Purchases (T21)
 
@@ -105,8 +236,8 @@ If App Store Connect rejects a description as too long, shorten it there and tel
   free. Reached from Settings → About → Support MyPrepstock."
 
 Leave **Family Sharing** off (consumables cannot be shared). Leave the products in "Ready to Submit"
-and attach all three to the first app version when you submit it (D.17). Requirements before they can
-be submitted: the Paid Apps agreement (A.3) and the **In-App Purchase** capability in Xcode (B.8).
+and attach all three to the first app version when you submit it (E.4). Requirements before they can
+be submitted: the Paid Apps agreement (A.4) and the **In-App Purchase** capability in Xcode (D.4).
 
 ### F.2 Test locally with the StoreKit configuration file (no App Store Connect needed)
 
@@ -143,3 +274,105 @@ connected to Xcode; no Apple account, no sandbox tester, no money.
 3. Install a build from Xcode (scheme StoreKit Configuration **None**) or from TestFlight
    (TestFlight purchases are always sandbox and free).
 4. Run the "Tip jar" rows of [`test-matrix.md`](test-matrix.md) and record the results there.
+
+## G. Languages
+
+The app ships the languages the production build offers: **English and Portuguese (Portugal)**
+until T32 translates more (`docs/architecture.md` §14.1). iOS must be told the same list:
+
+- `Info.plist` → `CFBundleLocalizations`: `en`, `pt-PT`.
+- Project → Info → Localizations (`knownRegions` in `project.pbxproj`): English (development
+  language), Base, Portuguese (Portugal).
+- `en.lproj/` and `pt-PT.lproj/InfoPlist.strings`: the camera usage text in each language.
+
+This list matters beyond the App Store page: iOS picks the app's language from it, and the
+WebView's `navigator.language` (which the app uses to detect the language) follows that choice. A
+language missing here falls back to English on the device even if the web build contains it.
+
+**Adding a language when T32 enables it** **[CLAUDE]**, in one change, for each new code
+(`es`, `fr`, `de`, `it`, `pl`, `ru`, `ja`, `zh-Hans`):
+
+1. Add the code to `VITE_LANGS` of the release build (§14.5 item 4).
+2. Create `app/ios/App/App/<code>.lproj/InfoPlist.strings` with the translated
+   `NSCameraUsageDescription` (same key and comment style as the `pt-PT` file).
+3. `project.pbxproj`: add a `PBXFileReference` for it (name `<code>`, path
+   `<code>.lproj/InfoPlist.strings`) to the `InfoPlist.strings` variant group, and add the code
+   to `knownRegions` (quoted if it contains a hyphen). In Xcode the same is: Project → Info →
+   Localizations → **+**, tick only `InfoPlist.strings`.
+4. `Info.plist` → `CFBundleLocalizations`: add the code.
+5. `docs/release/app-store-metadata/<code>/` with the six text files and `urls.txt`, then
+   `npm run check:store-metadata`; screenshots in `docs/release/screenshots/ios/<code>/`.
+6. **[YOU]** Add the localisation in App Store Connect (Spanish (Spain), French, German, Italian,
+   Polish, Russian, Japanese, Chinese (Simplified)) and paste the texts and screenshots.
+
+## H. Privacy manifest: required-reason APIs
+
+`app/ios/App/App/PrivacyInfo.xcprivacy` declares:
+
+| Key | Value | Why |
+|---|---|---|
+| `NSPrivacyTracking` | false | No tracking, no ATT prompt. |
+| `NSPrivacyTrackingDomains` | empty | No domain is contacted for tracking. |
+| `NSPrivacyCollectedDataTypes` | empty | Matches "Data Not Collected" ([`app-privacy-answers.md`](app-privacy-answers.md)). |
+| `NSPrivacyAccessedAPITypes` | File timestamp, reason **C617.1** | See below. |
+
+**Declared: File timestamp APIs (`NSPrivacyAccessedAPICategoryFileTimestamp`), reason `C617.1`**
+("access the timestamps, size, or other metadata of files inside the app container, app group
+container, or the app's CloudKit container"). The automatic safety copy (`docs/architecture.md`
+§10.4) lists its snapshot files in the app's own Documents folder with `Filesystem.readdir`, which
+returns each file's size and modification time. `@capacitor/filesystem` 8.1.5 does this through its
+dependency `ion-ios-filesystem` 2.0.1, which calls `FileManager.attributesOfItem(atPath:)`. Only
+files inside the app container are read; no timestamp leaves the device. Neither package ships a
+privacy manifest (checked: neither contains a `PrivacyInfo.xcprivacy`), so the app declares it.
+
+**Not declared, because nothing in the app uses them:**
+
+| Category | Why not |
+|---|---|
+| User defaults (`CA92.1`) | The app does not use `@capacitor/preferences`; settings live in IndexedDB. No `UserDefaults` / `NSUserDefaults` call in the app's Swift code, in the seven Capacitor plugins in use (app, filesystem, haptics, local-notifications, share, splash-screen, status-bar), in `ion-ios-filesystem`, or in `cordova-plugin-purchase`. |
+| System boot time | No `systemUptime` / `mach_absolute_time` call. |
+| Disk space | No free-space query (`volumeAvailableCapacity…`, `NSFileSystemFreeSize`). |
+| Active keyboards | Not used. |
+
+**Manifests shipped by dependencies:** Capacitor itself ships two manifests
+(`Capacitor/PrivacyInfo.xcprivacy` and `CapacitorCordova/PrivacyInfo.xcprivacy`, both with no
+tracking, no collected data and no required-reason APIs); they are bundled with the Capacitor
+framework and are not duplicated here. No plugin in use ships its own. None of the dependencies is
+on Apple's list of commonly used third-party SDKs that need a signed manifest.
+
+**Re-check when a native plugin is added or updated** **[CLAUDE]**, from `app/` after `npm ci`:
+
+```sh
+find node_modules/@capacitor node_modules/cordova-plugin-purchase -name PrivacyInfo.xcprivacy
+grep -rnE "UserDefaults|attributesOfItem|creationDate|modificationDate|systemUptime|mach_absolute_time|volumeAvailableCapacity|NSFileSystemFreeSize|activeInputModes" \
+  ios/App/App node_modules/@capacitor/*/ios node_modules/cordova-plugin-purchase/src/ios
+```
+
+Remote Swift packages (such as `ion-ios-filesystem`) are not in `node_modules`: after Xcode resolves
+the packages, search `~/Library/Developer/Xcode/DerivedData/App-*/SourcePackages/checkouts/` the
+same way. Add a category to the manifest only for an API that is really called, with Apple's
+reason code for that use.
+
+## I. Version and build numbers
+
+- **Version** (`MARKETING_VERSION`, "Version" in Xcode): `1.0.0` for the first release. It is
+  what the App Store shows.
+- **Build** (`CURRENT_PROJECT_VERSION`, "Build" in Xcode): `1` for the first upload. Every upload
+  to App Store Connect needs a build number higher than the previous one for that version; a
+  rejected or replaced build also needs a new number.
+- **Release scripts (T26):** `app/scripts/version.mjs` is **not on `main` yet**. When T26 lands, the
+  version comes from `app/package.json` (currently `0.1.0`, to be set to `1.0.0` for the release)
+  and the script should also write `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in
+  `project.pbxproj`. Until then, set both in Xcode (D.3) and commit that change (it holds no account
+  details).
+
+## J. Every later release
+
+1. **[CLAUDE]** Bumps the version (section I), updates the changelog, drafts What's New
+   (`whats-new.txt` in each language) and re-runs `npm run check:store-metadata`.
+2. **[CLAUDE]** Re-checks the privacy manifest (section H) and the privacy answers
+   ([`app-privacy-answers.md`](app-privacy-answers.md) section 6) whenever a plugin or a network
+   feature changes.
+3. **[YOU]** App Store Connect → **+ Version** → the new version number; paste What's New.
+4. **[YOU]** Section D (build, archive, upload with a higher build number), then section E steps
+   1 to 3 and 5 to 7 (TestFlight, choose the build, submit).

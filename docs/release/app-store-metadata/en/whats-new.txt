@@ -1,0 +1,1 @@
+First release. Track your household emergency supplies, see how many days they cover, and rotate stock before it expires. Works offline, with no account.

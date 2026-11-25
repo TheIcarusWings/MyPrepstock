@@ -1,0 +1,34 @@
+MyPrepstock helps you keep your household's emergency supplies in order: food, water, medicine, batteries, first aid, pet supplies and anything else you keep for a bad day.
+
+Everything stays on your phone. There is no account to create and nothing to sign in to. The app works fully offline, so it is there when the network is not.
+
+KNOW WHERE YOU STAND
+• Tell the app who lives with you, pets included, and how many days you want to be ready for.
+• The dashboard shows how many days your water and food cover, and what is missing to reach your target.
+• Daily amounts start from app defaults that you can change to suit your household.
+
+ADD SUPPLIES QUICKLY
+• Scan the barcode on a pack with the camera, or type the number.
+• Products you have scanned before fill in from your phone, even offline.
+• For a new barcode, the app can look up the product name in Open Food Facts, a free and open database. You can switch this off in Settings.
+• Keep several batches of the same product with different expiry dates, in the places where you store them.
+• Water containers you fill yourself get their own refill dates.
+
+ROTATE BEFORE IT EXPIRES
+• The Expiring list shows what is coming up, and using an item takes the oldest batch first.
+• Reminders are local notifications scheduled on your phone. No push service is involved.
+• A regular kit review walks you through checking your supplies.
+
+YOUR DATA, YOUR FILE
+• Export a backup file or a spreadsheet (CSV) and keep it wherever you like.
+• Print an inventory sheet (PDF) to keep with your supplies.
+
+PRIVATE BY DESIGN
+• No account, no ads, no analytics, no tracking.
+• The only thing the app ever sends is a barcode number to Open Food Facts, and only while the lookup is switched on.
+
+Available in English and Portuguese (Portugal).
+
+MyPrepstock is free software (GPL-3.0). Every feature is free. If you find it useful, you can leave an optional tip in the app; it unlocks nothing.
+
+Product data from Open Food Facts, available under the Open Database License (ODbL).
