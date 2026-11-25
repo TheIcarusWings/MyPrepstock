@@ -20,6 +20,17 @@ const BUNDLED_EXTRAS = [
   },
 ];
 
+/** Listed only while the app depends on `pdfmake`, whose `vfs_fonts` the inventory PDF embeds. */
+const PDF_FONT = {
+  name: 'Roboto (PDF sheet font, from pdfmake)',
+  version: '',
+  license: 'Apache-2.0',
+  url: 'https://github.com/googlefonts/roboto',
+};
+
+/** Packages whose package.json names no licence but whose LICENSE file does (checked by hand). */
+const LICENSE_FILE_OVERRIDES = { 'png-js': 'MIT' };
+
 function readJson(path) {
   try {
     return JSON.parse(readFileSync(path, 'utf-8'));
@@ -29,9 +40,10 @@ function readJson(path) {
 }
 
 /** The licence as an SPDX-like string, whatever shape the package.json uses. */
-export function licenseOf(pkg) {
+export function licenseOf(pkg, overrides = {}) {
   const one = (l) => (typeof l === 'string' ? l : l && typeof l.type === 'string' ? l.type : '');
   if (pkg.license) return one(pkg.license) || 'UNKNOWN';
+  if (typeof pkg.name === 'string' && overrides[pkg.name]) return overrides[pkg.name];
   if (Array.isArray(pkg.licenses)) {
     const all = pkg.licenses.map(one).filter(Boolean);
     if (all.length > 0) return `(${all.join(' OR ')})`;
@@ -85,14 +97,15 @@ export function collectLicenses(appRoot = root) {
     seen.set(key, {
       name: String(pkg.name),
       version: String(pkg.version),
-      license: licenseOf(pkg),
+      license: licenseOf(pkg, LICENSE_FILE_OVERRIDES),
       url: urlOf(pkg),
     });
     const next = { ...pkg.dependencies, ...pkg.optionalDependencies };
     for (const dep of Object.keys(next)) visit(dep, dir);
   };
   for (const dep of Object.keys(app.dependencies ?? {})) visit(dep, appRoot);
-  const list = [...seen.values(), ...BUNDLED_EXTRAS];
+  const extras = app.dependencies?.pdfmake ? [...BUNDLED_EXTRAS, PDF_FONT] : BUNDLED_EXTRAS;
+  const list = [...seen.values(), ...extras];
   return list.sort((a, b) => a.name.localeCompare(b.name) || a.version.localeCompare(b.version));
 }
 

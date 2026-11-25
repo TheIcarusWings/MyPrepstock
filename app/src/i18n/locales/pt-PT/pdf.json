@@ -1,0 +1,55 @@
+{
+  "title": "Inventário de mantimentos de emergência",
+  "docTitle": "Folha de inventário MyPrepstock",
+  "header": {
+    "household": "Agregado: {household} · Objetivo: {days, plural, one {# dia} other {# dias}} · Impresso em {date}",
+    "water": "Água {stock} de {target} L",
+    "food": "Comida {stock} de {target} kcal",
+    "daysPart": "({value} dias)",
+    "counts": "{products, plural, one {# produto} other {# produtos}}, {batches, plural, one {# lote} other {# lotes}}"
+  },
+  "household": {
+    "adults": "{count, plural, one {# adulto} other {# adultos}}",
+    "children": "{count, plural, one {# criança} other {# crianças}}",
+    "dog": "{count, plural, one {# cão} other {# cães}}",
+    "cat": "{count, plural, one {# gato} other {# gatos}}",
+    "otherPet": "{count, plural, one {# outro animal} other {# outros animais}}"
+  },
+  "legend": {
+    "expired": "VENCIDO",
+    "soon": "A VENCER",
+    "expiredText": "passou da validade.",
+    "soonText": "{days, plural, one {dentro de # dia} other {dentro de # dias}}.",
+    "tick": "Assinale a caixa depois de ver o artigo e de confirmar a quantidade. Corrija à mão e depois atualize a app."
+  },
+  "columns": {
+    "item": "Artigo",
+    "qty": "Qtd.",
+    "unit": "Unidade",
+    "expiry": "Validade",
+    "status": "Estado",
+    "check": "Visto"
+  },
+  "row": {
+    "selfFilled": "{name} (enchido por si em {date})",
+    "noExpiry": "Sem validade",
+    "refillBy": "Encher de novo até {date}"
+  },
+  "missing": {
+    "title": "Em falta na lista de essenciais",
+    "item": "{label} ({have} de {needed})"
+  },
+  "footer": {
+    "madeWith": "Feito com o MyPrepstock neste telemóvel.",
+    "off": "Nomes de produtos do Open Food Facts (ODbL).",
+    "page": "Página {page} de {pages}"
+  },
+  "page": {
+    "intro": "Cria um PDF A4 de tudo o que tem, agrupado por local de arrumação, com uma caixa para assinalar à medida que confere cada artigo. É feito neste telemóvel e não precisa de ligação.",
+    "create": "Criar PDF",
+    "working": "A criar o PDF…",
+    "shared": "O PDF foi partilhado.",
+    "saved": "O PDF foi guardado nas suas transferências.",
+    "failed": "Não foi possível criar o PDF. Tente novamente."
+  }
+}

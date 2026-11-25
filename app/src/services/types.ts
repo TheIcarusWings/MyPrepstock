@@ -22,6 +22,7 @@ import type {
 import type { BackupService } from './backup/types';
 import type { ExportImportService } from './exportImport/types';
 import type { LookupQueue, OffClient } from './off/types';
+import type { PdfService } from './pdf/types';
 import type { PlatformService } from './platform/types';
 import type { ScannerService } from './scanner/types';
 
@@ -51,6 +52,7 @@ export interface Services extends BaseServices {
   exportImport: ExportImportService;
   off: OffClient;
   lookupQueue: LookupQueue;
+  pdf: PdfService;
 }
 
 export type { Clock } from '../data/clock';
@@ -66,3 +68,4 @@ export type {
   PreviewResult,
 } from './exportImport/types';
 export type { LookupQueue, OffClient } from './off/types';
+export type { PdfService } from './pdf/types';

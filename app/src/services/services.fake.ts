@@ -10,6 +10,7 @@ import { createLazyExportImport } from './exportImport';
 import { createLazyOff } from './off';
 import { createFakeHttp, type FakeHttp } from './off/off.fake';
 import { createOffDataPorts } from './offPorts';
+import { createPdfService } from './pdf/service';
 import {
   createFakePlatform,
   type FakePlatform,
@@ -53,6 +54,7 @@ export function createFakeServices(
     }),
     off,
     lookupQueue,
+    pdf: createPdfService({ clock }),
     files,
     http,
   };

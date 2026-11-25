@@ -30,6 +30,7 @@ import type { SnapshotFiles } from './backup/types';
 import { attachQueueTriggers, createLazyOff } from './off';
 import type { OffHttp } from './off/types';
 import { createOffDataPorts } from './offPorts';
+import { createPdfService } from './pdf/service';
 import type { ShareResult } from './platform/types';
 import type { BaseServices, Repositories, Services } from './types';
 
@@ -170,6 +171,7 @@ export async function startServices(
     }),
     off,
     lookupQueue,
+    pdf: createPdfService({ clock }),
   };
 
   return {
