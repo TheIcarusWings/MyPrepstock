@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // MyPrepstock — domain types. Specified in docs/architecture.md (sections 4–8).
-// This file has no imports and no runtime code except small constant tables.
+// This file has no runtime code except small constant tables; `Language` comes from the locale model.
 // Additional permission for app-store distribution: see LICENSE-APPSTORE-EXCEPTION.md.
+import type { Language } from './languages';
 
 /* ------------------------------------------------------------------ */
 /* Primitives                                                          */
@@ -70,7 +71,8 @@ export const PET_DEFAULTS: Record<PetType, { waterMlPerDay: number; foodGPerDay:
 };
 
 export type UnitSystem = 'metric' | 'imperial';
-export type Language = 'en' | 'pt-PT';
+/** One of `LANGUAGE_CODES` (domain/languages.ts, the locale model). */
+export type { Language };
 export type Appearance = 'system' | 'light' | 'dark';
 
 export interface AlertThreshold {

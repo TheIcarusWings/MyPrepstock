@@ -1,0 +1,57 @@
+{
+  "_status": "untranslated",
+  "title": "Expiring",
+  "header": "{count, plural, one {# batch to act on} other {# batches to act on}} in the next {days} days",
+  "reminders": {
+    "a11y": "Reminder settings"
+  },
+  "order": {
+    "a11y": "List order",
+    "urgency": "By urgency",
+    "oldest": "Use oldest first"
+  },
+  "section": {
+    "expired": "Expired",
+    "within": "Within {days, plural, one {# day} other {# days}}",
+    "later": "Next after that",
+    "oldest": "All batches, oldest first"
+  },
+  "hint": "Swipe a row left, or press and hold it: Used, Replaced, and under More, Donate or Remind me in 7 days.",
+  "foot": "Sealed bottled water follows the date on the label. Self-filled containers follow your refill interval.",
+  "row": {
+    "selfFilled": "{name} (self-filled)",
+    "ofTotal": "{quantity} of {total}",
+    "filled": "Filled {date} · refill every {months, plural, one {# month} other {# months}}"
+  },
+  "badge": {
+    "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
+    "days": "{count, plural, =0 {Today} one {# day} other {# days}}",
+    "refill": "Refill {count, plural, =0 {today} one {# day} other {# days}}"
+  },
+  "actions": {
+    "used": "Used",
+    "replaced": "Replaced",
+    "refilled": "Refilled",
+    "more": "More",
+    "donate": "Donate",
+    "snooze": "Remind me in 7 days",
+    "cancel": "Cancel",
+    "group": "Quick actions for {name}",
+    "moreA11y": "More: Donate, Remind me in 7 days",
+    "moreA11ySnooze": "More: Remind me in 7 days",
+    "menu": "Actions for {name}"
+  },
+  "toast": {
+    "used": "Used {quantity} × {name}",
+    "replaced": "Replaced {quantity} × {name}",
+    "donated": "Donated {quantity} × {name}",
+    "refilled": "Refilled {name}",
+    "snoozed": "Reminder for {name} in 7 days",
+    "failed": "Could not save. Free some space and try again.",
+    "undoFailed": "Could not undo. The item changed."
+  },
+  "empty": {
+    "title": "Nothing to act on",
+    "next": "Next due {date}"
+  }
+}

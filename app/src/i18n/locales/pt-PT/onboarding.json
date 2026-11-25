@@ -79,8 +79,6 @@
     "metric": "Métrico",
     "imperial": "Imperial",
     "remindersNote": "Os lembretes são oferecidos mais tarde, quando guardar o primeiro artigo com data de validade.",
-    "finish": "Concluir configuração",
-    "english": "English",
-    "portuguese": "Português (Portugal)"
+    "finish": "Concluir configuração"
   }
 }

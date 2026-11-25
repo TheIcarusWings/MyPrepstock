@@ -51,8 +51,13 @@ export default defineConfig({
       command:
         'npx vite build --outDir dist-testflags --emptyOutDir --logLevel warn && ' +
         `npx vite preview --outDir dist-testflags --port ${FLAGS_PORT} --strictPort --host localhost`,
-      // VITE_DONATION_URL: the Android support row of tests/e2e/settings.spec.ts.
-      env: { VITE_TEST_FLAGS: '1', VITE_DONATION_URL: 'https://example.org/donate' },
+      // VITE_DONATION_URL: the Android support row of tests/e2e/settings.spec.ts. VITE_LANGS: all
+      // ten languages, the eight placeholder locales included (tests/e2e/overflow.spec.ts, i18n.spec.ts).
+      env: {
+        VITE_TEST_FLAGS: '1',
+        VITE_DONATION_URL: 'https://example.org/donate',
+        VITE_LANGS: 'all',
+      },
       url: FLAGS,
       reuseExistingServer: false,
       timeout: 180_000,

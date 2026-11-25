@@ -5,7 +5,14 @@
 // file) and used by the import validator. No imports: scripts/gen-export-schema.mjs loads this file
 // directly.
 // Additional permission for app-store distribution: see LICENSE-APPSTORE-EXCEPTION.md.
+import type { Language } from '../../domain/languages';
 import type { JsonSchema } from './jsonSchema';
+
+/** domain/languages.ts LANGUAGE_CODES, written out (this file has no runtime imports). */
+const LANGUAGE_CODES = ['en', 'pt-PT', 'es', 'fr', 'de', 'it', 'pl', 'ru', 'ja', 'zh-Hans'] as const;
+// Compile-time check that the list above is exactly the locale model's.
+const languagesMatch: [Language] extends [(typeof LANGUAGE_CODES)[number]] ? true : never = true;
+void languagesMatch;
 
 const ref = (name: string): JsonSchema => ({ $ref: `#/$defs/${name}` });
 const int = (minimum: number, maximum?: number): JsonSchema =>
@@ -122,7 +129,7 @@ export const EXPORT_SCHEMA: JsonSchema = {
       kitReviewIntervalMonths: int(1, 24),
       waterRotationMonths: int(1, 24),
       unitSystem: oneOf('metric', 'imperial'),
-      language: oneOf('en', 'pt-PT'),
+      language: oneOf(...LANGUAGE_CODES),
       appearance: oneOf('system', 'light', 'dark'),
       lookupEnabled: { type: 'boolean' },
       countryPresetId: text(40),

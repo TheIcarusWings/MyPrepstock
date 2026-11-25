@@ -1,0 +1,35 @@
+{
+  "_status": "untranslated",
+  "appName": "MyPrepstock",
+  "nav": {
+    "main": {
+      "a11y": "Main navigation"
+    },
+    "dashboard": "Dashboard",
+    "inventory": "Inventory",
+    "scan": "Scan",
+    "expiring": "Expiring",
+    "expiringBadge": "{count} to act on",
+    "settings": "Settings"
+  },
+  "empty": {
+    "nothingYet": "Nothing here yet."
+  },
+  "actions": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "done": "Done",
+    "undo": "Undo"
+  },
+  "status": {
+    "offline": "Offline"
+  },
+  "update": {
+    "title": "Update ready",
+    "body": "A new version of MyPrepstock is ready.",
+    "reload": "Reload"
+  },
+  "language": {
+    "untranslated": "(untranslated)"
+  }
+}

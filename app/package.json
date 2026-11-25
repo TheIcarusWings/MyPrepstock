@@ -14,6 +14,7 @@
     "preview": "vite preview",
     "gen:theme": "node scripts/gen-theme.mjs",
     "gen:schema": "node scripts/gen-export-schema.mjs",
+    "i18n:placeholders": "node scripts/placeholder-locales.mjs",
     "gen:illustrations": "node scripts/gen-illustrations.mjs",
     "check:illustrations": "node scripts/check-illustrations.mjs",
     "lint": "eslint .",

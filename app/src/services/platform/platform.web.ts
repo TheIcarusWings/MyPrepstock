@@ -1,6 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Web (PWA) implementation of PlatformService: docs/architecture.md section 10.8.
-import type { Platform, PlatformCapabilities, PlatformService, ShareResult } from './types';
+import type {
+  Platform,
+  PlatformCapabilities,
+  PlatformService,
+  PrintResult,
+  ShareResult,
+} from './types';
 
 declare const __APP_VERSION__: string;
 
@@ -60,6 +66,56 @@ async function shareOrDownload(
   }
 }
 
+/** While printing, only the sheet is shown: Ionic's full-height, clipped layout is undone. */
+const PRINT_HOST_CSS = `
+@media screen { .mp-print-host { display: none !important; } }
+@media print {
+  html.mp-printing, html.mp-printing body {
+    height: auto !important; overflow: visible !important; position: static !important;
+    background: #fff !important;
+  }
+  html.mp-printing body > :not(.mp-print-host) { display: none !important; }
+  html.mp-printing .mp-print-host { display: block !important; }
+}`;
+
+/**
+ * Prints an HTML document in this page: its body and styles are copied into a host element that only
+ * the print media shows, then the system print dialog opens. Removed after printing (or replaced by
+ * the next print). No iframe, so it behaves the same in every browser and passes the page's CSP.
+ */
+function printInPage(html: string): PrintResult {
+  try {
+    const parsed = new DOMParser().parseFromString(html, 'text/html');
+    document.querySelectorAll('.mp-print-host, style[data-mp-print]').forEach((n) => n.remove());
+    const style = document.createElement('style');
+    style.dataset['mpPrint'] = '';
+    style.textContent = [
+      ...Array.from(parsed.querySelectorAll('style'), (s) => s.textContent ?? ''),
+      PRINT_HOST_CSS,
+    ].join('\n');
+    const host = document.createElement('div');
+    host.className = 'mp-print-host';
+    host.lang = parsed.documentElement.lang;
+    host.dataset['testid'] = 'print-host';
+    for (const node of Array.from(parsed.body.childNodes))
+      host.append(document.importNode(node, true));
+    document.head.append(style);
+    document.body.append(host);
+    document.documentElement.classList.add('mp-printing');
+    const cleanup = () => {
+      host.remove();
+      style.remove();
+      document.documentElement.classList.remove('mp-printing');
+      window.removeEventListener('afterprint', cleanup);
+    };
+    window.addEventListener('afterprint', cleanup);
+    window.print();
+    return 'printed';
+  } catch {
+    return 'failed';
+  }
+}
+
 /**
  * The web implementation. `platform` and `capabilities` are parameters so tests and tools can
  * build a web-backed service that reports another target.
@@ -113,6 +169,9 @@ export function createWebPlatform(
     },
 
     shareFile: shareOrDownload,
+    async printHtml(html) {
+      return printInPage(html);
+    },
     async openExternal(url) {
       window.open(url, '_blank', 'noopener,noreferrer');
     },

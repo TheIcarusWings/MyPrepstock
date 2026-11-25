@@ -16,7 +16,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import { bootApp } from './boot';
 import { flagsEnabled, parseDevFlags } from './devFlags';
-import { initI18n } from './i18n';
+import { initI18n, setPseudoLocale } from './i18n';
 import { pwaUpdate, registerPwa } from './services/pwa/update';
 import { createServices } from './services';
 import { detectPlatform } from './services/platform/detect';
@@ -34,7 +34,8 @@ async function bootstrap(): Promise<void> {
 
   // 4. i18n: the stored or device language for the first paint; the start-up gate switches to
   //    settings.language once the database is open (boot.ts).
-  await initI18n();
+  setPseudoLocale(flags.pseudo);
+  await initI18n(flags.lang);
 
   const platform = flags.platform ?? detectPlatform();
   const services = await createServices(platform, { fake: flags.fake });
@@ -48,7 +49,7 @@ async function bootstrap(): Promise<void> {
       <App
         services={services}
         updates={platform === 'web' ? pwaUpdate : undefined}
-        boot={(base) => bootApp(base, { fake: flags.fake, seed: flags.seed })}
+        boot={(base) => bootApp(base, { fake: flags.fake, seed: flags.seed, lang: flags.lang })}
       />
     </StrictMode>,
   );

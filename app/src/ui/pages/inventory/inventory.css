@@ -304,14 +304,14 @@
   gap: 2px;
 }
 
-/* Long names wrap to a second line, then end with an ellipsis. */
+/* Long names wrap to a third line, then end with an ellipsis (T31: room for translated suffixes). */
 .mp-inv-t {
   font-size: 17px;
   line-height: 22px;
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
   overflow: hidden;
   overflow-wrap: anywhere;
 }
@@ -323,8 +323,9 @@
 
 .mp-inv-d {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 2px 6px;
   min-width: 0;
   font-size: 13px;
   line-height: 18px;
@@ -337,15 +338,16 @@
 }
 
 .mp-inv-dt {
+  /* Quantity, volume and place: wraps rather than cutting (longer languages, T31). */
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .mp-inv-todo {
   flex: none;
-  height: 20px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  min-height: 20px;
   padding: 0 6px;
   border-radius: 7px;
   background: var(--mp-btob);
@@ -353,7 +355,6 @@
   font-size: 12px;
   line-height: 20px;
   font-weight: 600;
-  white-space: nowrap;
 }
 
 .mp-inv-chev {

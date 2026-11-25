@@ -1,4 +1,5 @@
-Roboto-Regular-latin.ttf and Roboto-Medium-latin.ttf
+Roboto-Regular-latin.ttf, Roboto-Medium-latin.ttf, Roboto-Regular-cyrillic.ttf and
+Roboto-Medium-cyrillic.ttf
 
 Roboto (c) Google, licensed under the Apache License 2.0
 (https://www.apache.org/licenses/LICENSE-2.0), as shipped by pdfmake in
@@ -15,3 +16,13 @@ Recipe (fonttools 4.x, pyftsubset), for each of Regular and Medium:
 That is Basic Latin, Latin-1, Latin Extended-A, general punctuation and the euro sign: Portuguese
 and English with room for other Western European names. src/services/pdf/render.test.ts checks
 that every character the sheet prints has a glyph.
+
+The Cyrillic cuts (T31, used only for a Russian sheet and shipped as ru language files, not in
+the PDF chunk) use the same recipe with the Cyrillic block added:
+
+  pyftsubset Roboto-<Weight>.ttf \
+    --unicodes="U+0020-007E,U+00A0-017F,U+2010-2027,U+2030,U+2039-203A,U+20AC,U+2212,U+0400-045F,U+0490-0491,U+2116" \
+    --no-hinting --layout-features='kern,liga' --output-file=Roboto-<Weight>-cyrillic.ttf
+
+src/services/pdf/scripts.test.ts checks Polish in the Latin cut and Russian in the Cyrillic cut.
+Japanese and Chinese sheets use no embedded font: they print as HTML in the system fonts.

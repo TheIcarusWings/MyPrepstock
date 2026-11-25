@@ -23,6 +23,7 @@ import {
   stockEventsRepository,
 } from '../data/repositories';
 import { startData } from '../data/startup';
+import { ENABLED_LANGUAGES } from '../i18n/languages';
 import { createSnapshotFiles } from './backup';
 import { createLazyExportImport } from './exportImport';
 import { createBackupService, type StorageManagerLike } from './backup/snapshot';
@@ -132,6 +133,8 @@ export async function startServices(
     clock,
     newId: options.newId,
     idb: options.idb,
+    // First run: the nearest language this build offers (architecture 4.3, 14.1).
+    seed: { languages: ENABLED_LANGUAGES },
     // §6.2 rule 4: copy the newest snapshot before the schema changes (files only, no data context).
     onBeforeUpgrade: (oldVersion) => backup.preUpgradeCopy(oldVersion),
     onVersionChange: options.onVersionChange,

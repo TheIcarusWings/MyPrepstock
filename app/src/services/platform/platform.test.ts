@@ -15,6 +15,28 @@ describe('detectPlatform', () => {
 });
 
 describe('web PlatformService', () => {
+  it('prints an HTML document in the page, showing only the sheet, and cleans up after', async () => {
+    const p = createWebPlatform();
+    const print = vi.spyOn(window, 'print').mockImplementation(() => {
+      // While the dialog is open only the print host is in the print media.
+      const host = document.querySelector('.mp-print-host');
+      expect(host?.getAttribute('lang')).toBe('ja-JP');
+      expect(host?.textContent).toContain('在庫');
+      expect(document.documentElement.classList.contains('mp-printing')).toBe(true);
+      expect(document.querySelector('style[data-mp-print]')?.textContent).toContain('.mp-sheet');
+    });
+    const html =
+      '<!doctype html><html lang="ja-JP"><head><style>.mp-sheet{color:#111}</style></head>' +
+      '<body><main class="mp-sheet"><h1>在庫</h1></main></body></html>';
+    await expect(p.printHtml(html, 'sheet.html')).resolves.toBe('printed');
+    expect(print).toHaveBeenCalledTimes(1);
+    window.dispatchEvent(new Event('afterprint'));
+    expect(document.querySelector('.mp-print-host')).toBeNull();
+    expect(document.querySelector('style[data-mp-print]')).toBeNull();
+    expect(document.documentElement.classList.contains('mp-printing')).toBe(false);
+    print.mockRestore();
+  });
+
   it('reports platform, version and capabilities', () => {
     const p = createWebPlatform();
     expect(p.platform).toBe('web');
@@ -103,6 +125,8 @@ describe('fake PlatformService', () => {
     p.hideSplash();
     await p.openExternal('https://example.org');
     await expect(p.shareFile('a.json', '{}', 'application/json')).resolves.toBe('shared');
+    await expect(p.printHtml('<p>x</p>', 'a.html')).resolves.toBe('printed');
+    expect(p.calls.printed).toEqual([{ fileName: 'a.html', html: '<p>x</p>' }]);
     expect(p.calls).toMatchObject({
       haptics: ['warning'],
       statusBar: ['light'],

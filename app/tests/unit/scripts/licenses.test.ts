@@ -119,7 +119,7 @@ describe('collectLicenses', () => {
       'i18next',
       '@ionic/react',
       'zxing-wasm',
-      'Inter (variable font, latin subset)',
+      'Inter (variable font: latin, latin-ext and cyrillic cuts)',
     ]) {
       expect(names).toContain(expected);
     }

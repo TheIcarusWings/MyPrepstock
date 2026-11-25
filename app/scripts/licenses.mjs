@@ -13,7 +13,7 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 /** Files the app serves that are not npm packages. */
 const BUNDLED_EXTRAS = [
   {
-    name: 'Inter (variable font, latin subset)',
+    name: 'Inter (variable font: latin, latin-ext and cyrillic cuts)',
     version: '',
     license: 'OFL-1.1',
     url: 'https://github.com/rsms/inter',
@@ -22,7 +22,7 @@ const BUNDLED_EXTRAS = [
 
 /** Listed only while the app depends on `pdfmake`, whose `vfs_fonts` the inventory PDF embeds. */
 const PDF_FONT = {
-  name: 'Roboto (PDF sheet font, from pdfmake)',
+  name: 'Roboto (PDF sheet font, from pdfmake: latin and cyrillic cuts)',
   version: '',
   license: 'Apache-2.0',
   url: 'https://github.com/googlefonts/roboto',

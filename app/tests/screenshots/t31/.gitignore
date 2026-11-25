@@ -1,0 +1,15 @@
+# tests/e2e/overflow.spec.ts writes about 80 screenshots here on every e2e run (pseudo-locale in
+# both modes, and the de placeholder locale). Only this reference set is kept in the repository.
+*.png
+!pseudo-md-dashboard.png
+!pseudo-md-inventory.png
+!pseudo-md-item.png
+!pseudo-md-expiring.png
+!pseudo-md-settings.png
+!pseudo-md-add-quantity.png
+!pseudo-ios-dashboard.png
+!pseudo-ios-settings.png
+!pseudo-ios-onboarding-household.png
+!pseudo-ios-kit-review.png
+!de-md-onboarding-language-sheet.png
+!de-md-print.png

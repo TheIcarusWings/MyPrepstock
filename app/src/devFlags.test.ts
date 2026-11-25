@@ -23,6 +23,15 @@ describe('dev flags', () => {
     expect(parseDevFlags('?platform=linux', true).platform).toBeUndefined();
   });
 
+  it('reads ?pseudo=1 and a known ?lang', () => {
+    expect(parseDevFlags('?pseudo=1&lang=de', true)).toMatchObject({ pseudo: true, lang: 'de' });
+    expect(parseDevFlags('?lang=xx', true)).toMatchObject({ pseudo: false, lang: undefined });
+    expect(parseDevFlags('?pseudo=1&lang=de', false)).toMatchObject({
+      pseudo: false,
+      lang: undefined,
+    });
+  });
+
   it('ignores everything in a production build', () => {
     const flags = parseDevFlags('?mode=ios&fake=platform&seed=sample', false);
     expect(flags.mode).toBeUndefined();

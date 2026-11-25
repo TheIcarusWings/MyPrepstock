@@ -316,14 +316,18 @@
 .mp-onb-seg button {
   flex: 1;
   min-width: 0;
-  height: var(--mp-target);
+  /* A label longer than its segment (other languages, T31) wraps and the control grows. */
+  min-height: var(--mp-target);
+  padding: 4px 2px;
   border: 0;
   border-radius: 8px;
   background: none;
   font-size: 15px;
+  line-height: 1.2;
   font-weight: 500;
   cursor: pointer;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .mp-onb-seg button.on {

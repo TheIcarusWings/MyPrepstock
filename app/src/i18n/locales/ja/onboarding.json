@@ -1,0 +1,85 @@
+{
+  "_status": "untranslated",
+  "welcome": {
+    "title": "Know what you have, and how many days it lasts.",
+    "body": "Track your household's emergency supplies, see what to use before it expires, and check your cover against your target.",
+    "noAccount": { "lead": "No account needed.", "rest": "Open it and start." },
+    "offline": { "lead": "Works offline.", "rest": "Everything, every day." },
+    "private": { "lead": "Your inventory stays on this device.", "rest": "Only barcode lookups go online." },
+    "start": "Get started",
+    "footer": "Free and open source. No ads, no analytics."
+  },
+  "step": "Step {step} of {total}",
+  "household": {
+    "title": "Your household",
+    "intro": "Used to work out how much water and food you need. You can change it at any time.",
+    "continue": "Continue"
+  },
+  "people": {
+    "title": "People",
+    "adults": {
+      "label": "Adults",
+      "detail": "{water} water and {kcal} a day each",
+      "less": "One adult fewer",
+      "more": "One adult more"
+    },
+    "children": {
+      "label": "Children",
+      "detail": "{water} water and {kcal} a day each",
+      "less": "One child fewer",
+      "more": "One child more"
+    }
+  },
+  "pets": {
+    "title": "Pets",
+    "count": "{count, plural, =0 {No pets} one {# pet} other {# pets}}",
+    "type": "Pet {n}: type",
+    "dog": "Dog",
+    "cat": "Cat",
+    "other": "Other",
+    "water": "Water a day",
+    "food": "Food a day",
+    "add": "Add a pet",
+    "addAnother": "Add another pet",
+    "remove": "Remove pet",
+    "removeA11y": "Remove pet {n}",
+    "footDog": "Typical amounts for a medium dog. Change them to match yours.",
+    "footCat": "Typical amounts for a cat. Change them to match yours.",
+    "footOther": "Enter the amounts for your pet.",
+    "footMixed": "Amounts are pre-filled by type. Change them to match your pets."
+  },
+  "target": {
+    "title": "Days to cover",
+    "a11y": "Target days",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "custom": "Custom",
+    "customLabel": "Number of days",
+    "foot": "Three days (72 hours) is the usual minimum. A week gives a comfortable margin.",
+    "anepc": "ANEPC recommends a reserve for at least 2–3 days; many households aim for 7 or more.",
+    "viewSource": "View source",
+    "card": "Your target for {count, plural, one {# day} other {# days}}",
+    "water": "water, at {perDay} a day",
+    "food": "food, at {perDay} a day"
+  },
+  "preferences": {
+    "title": "Preferences",
+    "intro": "Your country sets sensible defaults. Every value stays editable.",
+    "countrySection": "Country defaults",
+    "country": "Country",
+    "countrySheet": "Country",
+    "water": "Water per person, per day",
+    "waterA11y": "Water per person per day",
+    "waterLess": "Half a litre less",
+    "waterMore": "Half a litre more",
+    "essentials": "Essentials checklist",
+    "essentialsCount": "{count, plural, one {# item} other {# items}}",
+    "languageSection": "Language and units",
+    "language": "Language",
+    "languageSheet": "Language",
+    "units": "Units",
+    "metric": "Metric",
+    "imperial": "Imperial",
+    "remindersNote": "Reminders are offered later, when you save your first item with an expiry date.",
+    "finish": "Finish setup"
+  }
+}

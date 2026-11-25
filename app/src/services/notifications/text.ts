@@ -6,6 +6,7 @@ import { formatNumber } from '../../i18n/format';
 import { daysBetween } from '../../domain/dates';
 import type { PlannedReminderDraft } from '../../domain/reminders';
 import { thresholdPosition } from '../../domain/reminders';
+import { LANGUAGE_INFO } from '../../domain/languages';
 import type { Batch, Language, Location, Product, Settings } from '../../domain/types';
 
 export interface TextContext {
@@ -41,8 +42,10 @@ function listOf(t: T, items: readonly string[]): string {
 }
 
 function placeList(language: Language, names: readonly string[]): string {
-  const locale = language === 'pt-PT' ? 'pt-PT' : 'en-GB';
-  return new Intl.ListFormat(locale, { style: 'long', type: 'conjunction' }).format(names);
+  return new Intl.ListFormat(LANGUAGE_INFO[language].bcp47, {
+    style: 'long',
+    type: 'conjunction',
+  }).format(names);
 }
 
 function quantityOf(t: T, product: Product, count: number): string {
