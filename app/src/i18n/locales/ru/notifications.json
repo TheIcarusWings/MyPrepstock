@@ -1,29 +1,28 @@
 {
-  "_status": "untranslated",
-  "channel": "Reminders",
+  "channel": "Напоминания",
   "expiry": {
-    "title": "{position, select, first {Plan a replacement: {name}} second {Use soon: {name}} other {Use this week: {name}}}",
-    "titleMany": "{position, select, first {Plan a replacement: {count} items} second {Use soon: {count} items} other {Use this week: {count} items}}",
-    "body": "{quantity} in {place} {count, plural, one {expires} other {expire}} in {days, plural, one {# day} other {# days}}.",
-    "bodyMany": "{names} expire in {days, plural, one {# day} other {# days}}."
+    "title": "{position, select, first {Запланируйте замену: {name}} second {Используйте скоро: {name}} other {Используйте на этой неделе: {name}}}",
+    "titleMany": "{position, select, first {Запланируйте замену: {count, plural, one {# позиция} few {# позиции} many {# позиций} other {# позиции}}} second {Используйте скоро: {count, plural, one {# позиция} few {# позиции} many {# позиций} other {# позиции}}} other {Используйте на этой неделе: {count, plural, one {# позиция} few {# позиции} many {# позиций} other {# позиции}}}}",
+    "body": "{quantity} ({place}): {count, plural, one {срок годности истекает} few {сроки годности истекают} many {сроки годности истекают} other {сроки годности истекают}} через {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}.",
+    "bodyMany": "{names}: срок годности истекает через {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}."
   },
   "refill": {
-    "title": "Refill soon: {name}",
-    "titleMany": "Refill soon: {count} items",
-    "body": "{quantity} in {place} {count, plural, one {is} other {are}} due for a refill in {days, plural, one {# day} other {# days}}.",
-    "bodyMany": "{names} are due for a refill in {days, plural, one {# day} other {# days}}."
+    "title": "Скоро нужно обновить воду: {name}",
+    "titleMany": "Скоро нужно обновить воду: {count, plural, one {# позиция} few {# позиции} many {# позиций} other {# позиции}}",
+    "body": "{quantity} ({place}): {count, plural, one {нужно обновить} few {нужно обновить} many {нужно обновить} other {нужно обновить}} через {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}.",
+    "bodyMany": "{names}: нужно обновить через {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}."
   },
   "snooze": {
-    "title": "Reminder: {name}",
-    "expiry": "{quantity} in {place} {when, select, future {{count, plural, one {expires} other {expire}} in {days, plural, one {# day} other {# days}}} today {{count, plural, one {expires} other {expire}} today} other {expired {days, plural, one {# day} other {# days}} ago}}.",
-    "refill": "{quantity} in {place} {when, select, future {{count, plural, one {is} other {are}} due for a refill in {days, plural, one {# day} other {# days}}} today {{count, plural, one {is} other {are}} due for a refill today} other {{count, plural, one {was} other {were}} due for a refill {days, plural, one {# day} other {# days}} ago}}."
+    "title": "Напоминание: {name}",
+    "expiry": "{quantity} ({place}): {when, select, future {{count, plural, one {срок годности истекает} few {сроки годности истекают} many {сроки годности истекают} other {сроки годности истекают}} через {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}} today {{count, plural, one {срок годности истекает} few {сроки годности истекают} many {сроки годности истекают} other {сроки годности истекают}} сегодня} other {срок годности истёк {days, plural, one {# день назад} few {# дня назад} many {# дней назад} other {# дня назад}}}}.",
+    "refill": "{quantity} ({place}): {when, select, future {{count, plural, one {нужно обновить} few {нужно обновить} many {нужно обновить} other {нужно обновить}} через {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}} today {{count, plural, one {нужно обновить} few {нужно обновить} many {нужно обновить} other {нужно обновить}} сегодня} other {{count, plural, one {нужно было обновить} few {нужно было обновить} many {нужно было обновить} other {нужно было обновить}} {days, plural, one {# день назад} few {# дня назад} many {# дней назад} other {# дня назад}}}}."
   },
   "kit": {
-    "title": "Time for your kit review",
-    "body": "Check quantities, dates, water and batteries. About 10 minutes."
+    "title": "Пора проверить запасы",
+    "body": "Проверьте количество, сроки, воду и батарейки. Около 10 минут."
   },
   "names": {
-    "two": "{first} and {second}",
-    "more": "{first}, {second} and {count} more"
+    "two": "{first} и {second}",
+    "more": "{first}, {second} и ещё {count}"
   }
 }

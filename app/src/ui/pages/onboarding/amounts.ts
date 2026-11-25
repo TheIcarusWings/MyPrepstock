@@ -8,16 +8,17 @@ import {
   G_PER_OZ,
   ML_PER_FL_OZ,
   ML_PER_US_GAL,
+  canonicalUnit,
   massParts,
   roundHalfUp,
   volumeParts,
   type Quantity,
 } from '../../../domain/units';
 import type { UnitSystem } from '../../../domain/types';
-import { formatNumber } from '../../../i18n/format';
+import { formatKcal, formatMeasure } from '../../../i18n/format';
 
 function render(q: Quantity): string {
-  return `${formatNumber(q.value, { maximumFractionDigits: 1 })} ${q.unit}`;
+  return formatMeasure(q.value, q.unit, { maximumFractionDigits: 1 });
 }
 
 /** A volume by the §5.1 table: `500 ml`, `70 L`, `18.5 gal`. */
@@ -40,20 +41,21 @@ export function massText(g: number, system: UnitSystem): string {
 }
 
 export function kcalText(kcal: number): string {
-  return `${formatNumber(Math.round(kcal))} kcal`;
+  return formatKcal(kcal);
 }
 
-const INPUT_RE = /^(\d+(?:[.,]\d+)?)\s*([a-zA-Z]+(?:\s+[a-zA-Z]+)?)?$/;
+/** A number and an optional unit in any shipped script ("1,5 л", "2リットル", "16 fl oz"). */
+const INPUT_RE = /^(\d+(?:[.,]\d+)?)\s*(\p{L}+(?:\s+\p{L}+)?)?$/u;
 
 function parse(
   text: string,
   fallbackUnit: string,
   factors: Record<string, number>,
 ): number | null {
-  const match = INPUT_RE.exec(text.trim());
+  const match = INPUT_RE.exec(text.normalize('NFKC').trim());
   if (!match) return null;
   const value = Number((match[1] as string).replace(',', '.'));
-  const unit = (match[2] ?? fallbackUnit).toLowerCase().replace(/\s+/g, ' ');
+  const unit = canonicalUnit(match[2] ?? fallbackUnit);
   const factor = factors[unit];
   if (factor === undefined || !Number.isFinite(value)) return null;
   return Math.round(value * factor);

@@ -7,6 +7,7 @@ import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Language, UnitSystem } from '../../../domain/types';
 import { setLanguage } from '../../../i18n';
+import { sentenceSpace } from '../../../i18n/format';
 import { getPreset, listPresets } from '../../../presets';
 import { ROUTES } from '../../../routes';
 import { useSettings } from '../../hooks/useInventory';
@@ -119,7 +120,7 @@ export function PreferencesPage({ onFinished }: { onFinished: () => void }) {
           </div>
           {source && preset.disclaimerKey && (
             <p className="mp-onb-foot" data-testid="preset-source">
-              {t(`presets:${preset.disclaimerKey.replace(/\.disclaimer$/, '.basedOn')}` as 'presets:pt.basedOn')}{' '}
+              {t(`presets:${preset.disclaimerKey.replace(/\.disclaimer$/, '.basedOn')}` as 'presets:pt.basedOn')}{sentenceSpace()}
               <a
                 href={source.url}
                 target="_blank"

@@ -1,28 +1,27 @@
 {
-  "_status": "untranslated",
-  "title": "Support MyPrepstock",
-  "intro": "MyPrepstock is free and open source, with no ads and no account. If it is useful to your household, a tip helps cover the developer fees and the time to keep it maintained.",
+  "title": "Sostieni MyPrepstock",
+  "intro": "MyPrepstock è gratuita e open source, senza pubblicità e senza account. Se è utile alla tua famiglia, una mancia aiuta a coprire i costi di sviluppo e il tempo per mantenerla aggiornata.",
   "tier": {
-    "small": "Small tip",
-    "smallDetail": "Thank you",
-    "medium": "Medium tip",
-    "mediumDetail": "Covers a month of fees",
-    "large": "Large tip",
-    "largeDetail": "Very generous"
+    "small": "Mancia piccola",
+    "smallDetail": "Grazie",
+    "medium": "Mancia media",
+    "mediumDetail": "Copre un mese di costi",
+    "large": "Mancia grande",
+    "largeDetail": "Molto generosa"
   },
   "buy": "{tier}, {price}",
-  "loadingPrice": "{tier}, loading the price from the App Store",
-  "tierUnavailable": "{tier}, not available right now",
-  "notAvailable": "Not available",
-  "honest": "A one-time purchase through the App Store. Nothing unlocks: every feature is already free, and stays free.",
-  "notNow": "Not now",
-  "done": "Done",
-  "unavailable": "The App Store cannot be reached right now",
-  "failed": "The purchase did not go through. You were not charged.",
-  "pending": "Waiting for approval",
+  "loadingPrice": "{tier}, prezzo in caricamento dall’App Store",
+  "tierUnavailable": "{tier}, al momento non disponibile",
+  "notAvailable": "Non disponibile",
+  "honest": "Un acquisto una tantum tramite l’App Store. Non si sblocca nulla: ogni funzione è già gratuita e lo resterà.",
+  "notNow": "Non ora",
+  "done": "Fatto",
+  "unavailable": "L’App Store al momento non è raggiungibile",
+  "failed": "L’acquisto non è andato a buon fine. Non ti è stato addebitato nulla.",
+  "pending": "In attesa di approvazione",
   "thanks": {
-    "title": "Thank you!",
-    "body": "Your tip went through. It helps keep MyPrepstock free and maintained, with no ads, for every household.",
-    "note": "Thank you for your tip."
+    "title": "Grazie!",
+    "body": "La tua mancia è arrivata. Aiuta a mantenere MyPrepstock gratuita e aggiornata, senza pubblicità, per ogni famiglia.",
+    "note": "Grazie per la tua mancia."
   }
 }

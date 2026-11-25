@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { dicts, path, ISSUES, EMAIL, type Lang } from '../i18n';
+import { dicts, path, ISSUES, EMAIL, REPO_PUBLIC, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = dicts[lang];
@@ -10,7 +10,6 @@ const s = t.supportPage;
 <Base lang={lang} page="support" title={s.metaTitle} description={s.metaDescription}>
   <div class="wrap">
     <header class="page-head">
-      <p class="kicker">MyPrepstock</p>
       <h1 class="display">{s.title}</h1>
       <p class="lead">{s.intro}</p>
     </header>
@@ -18,12 +17,14 @@ const s = t.supportPage;
       <section aria-labelledby="contact-h">
         <h2 id="contact-h">{s.contactTitle}</h2>
         <div class="contact-cards">
+          {REPO_PUBLIC && (
           <div class="card">
             <span class="cicon"><Icon name="bug" size={22} /></span>
             <h3>{s.issuesTitle}</h3>
             <p>{s.issuesBody}</p>
             <a class="btn-p" href={ISSUES} rel="noopener">{s.issuesCta}<Icon name="arrow" size={18} /></a>
           </div>
+          )}
           <div class="card">
             <span class="cicon"><Icon name="mail" size={22} /></span>
             <h3>{s.emailTitle}</h3>

@@ -1,28 +1,27 @@
 {
-  "_status": "untranslated",
-  "title": "Support MyPrepstock",
-  "intro": "MyPrepstock is free and open source, with no ads and no account. If it is useful to your household, a tip helps cover the developer fees and the time to keep it maintained.",
+  "title": "Поддержать MyPrepstock",
+  "intro": "MyPrepstock бесплатен и имеет открытый исходный код, в нём нет рекламы и не нужен аккаунт. Если приложение полезно вашей семье, чаевые помогут покрыть расходы разработчика и время на поддержку приложения.",
   "tier": {
-    "small": "Small tip",
-    "smallDetail": "Thank you",
-    "medium": "Medium tip",
-    "mediumDetail": "Covers a month of fees",
-    "large": "Large tip",
-    "largeDetail": "Very generous"
+    "small": "Небольшие чаевые",
+    "smallDetail": "Спасибо",
+    "medium": "Средние чаевые",
+    "mediumDetail": "Покрывает месяц расходов",
+    "large": "Крупные чаевые",
+    "largeDetail": "Очень щедро"
   },
   "buy": "{tier}, {price}",
-  "loadingPrice": "{tier}, loading the price from the App Store",
-  "tierUnavailable": "{tier}, not available right now",
-  "notAvailable": "Not available",
-  "honest": "A one-time purchase through the App Store. Nothing unlocks: every feature is already free, and stays free.",
-  "notNow": "Not now",
-  "done": "Done",
-  "unavailable": "The App Store cannot be reached right now",
-  "failed": "The purchase did not go through. You were not charged.",
-  "pending": "Waiting for approval",
+  "loadingPrice": "{tier}: загружаем цену из App Store",
+  "tierUnavailable": "{tier}: сейчас недоступно",
+  "notAvailable": "Недоступно",
+  "honest": "Разовая покупка через App Store. Ничего не открывается за плату: все функции уже бесплатны и останутся бесплатными.",
+  "notNow": "Не сейчас",
+  "done": "Готово",
+  "unavailable": "App Store сейчас недоступен",
+  "failed": "Покупка не прошла. Деньги не списаны.",
+  "pending": "Ожидает подтверждения",
   "thanks": {
-    "title": "Thank you!",
-    "body": "Your tip went through. It helps keep MyPrepstock free and maintained, with no ads, for every household.",
-    "note": "Thank you for your tip."
+    "title": "Спасибо!",
+    "body": "Ваши чаевые получены. Они помогают сохранять MyPrepstock бесплатным и поддерживаемым, без рекламы, для каждой семьи.",
+    "note": "Спасибо за чаевые."
   }
 }

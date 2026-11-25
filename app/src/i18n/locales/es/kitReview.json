@@ -1,66 +1,65 @@
 {
-  "_status": "untranslated",
-  "title": "Kit review",
-  "close": "Close",
-  "saved": "Saved as you go",
-  "subtitle": "{months, plural, =1 {Monthly check} =6 {Six-monthly check} =12 {Yearly check} other {Check every # months}} · started {date}",
+  "title": "Revisión del kit",
+  "close": "Cerrar",
+  "saved": "Se guarda sobre la marcha",
+  "subtitle": "{months, plural, =1 {Revisión mensual} =6 {Revisión semestral} =12 {Revisión anual} other {Revisión cada # meses}} · iniciada el {date}",
   "progress": {
-    "done": "{done} of {total} checks done",
-    "minutesLeft": "About {minutes} minutes left"
+    "done": "{done} de {total} comprobaciones hechas",
+    "minutesLeft": "Faltan unos {minutes} minutos"
   },
   "sections": {
-    "places": "Confirm quantities, shelf by shelf",
-    "dates": "Check dates",
-    "supplies": "Water, light and power",
-    "note": "Note for next time"
+    "places": "Confirma las cantidades, estante por estante",
+    "dates": "Comprueba las fechas",
+    "supplies": "Agua, luz y energía",
+    "note": "Nota para la próxima vez"
   },
   "check": {
-    "checked": "{title} checked",
-    "notChecked": "{title} not checked yet",
+    "checked": "{title} comprobado",
+    "notChecked": "{title} aún sin comprobar",
     "loc": {
-      "confirmed": "{count, plural, one {# batch} other {# batches}} confirmed",
-      "toCheck": "{count, plural, one {# batch} other {# batches}} to check",
-      "empty": "Nothing stored here",
-      "removed": "Place removed"
+      "confirmed": "{count, plural, one {# lote confirmado} other {# lotes confirmados}}",
+      "toCheck": "{count, plural, one {# lote por comprobar} other {# lotes por comprobar}}",
+      "empty": "No hay nada guardado aquí",
+      "removed": "Lugar eliminado"
     },
     "dates": {
-      "title": "Use or replace what is due",
-      "expired": "{count} expired",
-      "within": "{count} within {days} days",
-      "none": "Nothing is due in the next {days} days",
-      "open": "Open the Expiring list"
+      "title": "Usa o repón lo que toca",
+      "expired": "{count} caducados",
+      "within": "{count} en {days} días",
+      "none": "Nada caduca en los próximos {days} días",
+      "open": "Abrir la lista de caducidades"
     },
     "waterRefill": {
-      "title": "Refill self-filled water",
-      "detail": "{count, plural, one {# container} other {# containers}}, filled {filled} · due {due}",
-      "detailCount": "{count, plural, one {# container} other {# containers}}"
+      "title": "Rellena el agua que llenas en casa",
+      "detail": "{count, plural, one {# envase} other {# envases}}, llenado el {filled} · toca el {due}",
+      "detailCount": "{count, plural, one {# envase} other {# envases}}"
     },
     "lightPower": {
-      "title": "Test torch and spare batteries",
-      "detail": "{items}. Switch on for 10 seconds",
-      "hint": "Switch on for 10 seconds"
+      "title": "Prueba la linterna y las pilas de repuesto",
+      "detail": "{items}. Enciéndelas 10 segundos",
+      "hint": "Enciéndelas 10 segundos"
     },
     "essentials": {
-      "title": "Review the essentials checklist",
-      "detail": "{met} of {total}",
-      "missing": "{met} of {total} · missing: {items}",
-      "more": "{items} and {count} more"
+      "title": "Revisa la lista de imprescindibles",
+      "detail": "{met} de {total}",
+      "missing": "{met} de {total} · faltan: {items}",
+      "more": "{items} y {count} más"
     }
   },
   "note": {
-    "label": "Note for next time",
-    "placeholder": "Optional, for example what to buy"
+    "label": "Nota para la próxima vez",
+    "placeholder": "Opcional, por ejemplo qué comprar"
   },
   "footer": {
-    "next": "Next review after this one: {date}",
-    "markDone": "Mark review done"
+    "next": "Siguiente revisión: {date}",
+    "markDone": "Marcar revisión como hecha"
   },
   "error": {
-    "save": "Could not save. Try again."
+    "save": "No se pudo guardar. Inténtalo de nuevo."
   },
   "done": {
-    "title": "Review done",
-    "completed": "Completed {date}",
-    "next": "Next review: {date}"
+    "title": "Revisión hecha",
+    "completed": "Completada el {date}",
+    "next": "Próxima revisión: {date}"
   }
 }

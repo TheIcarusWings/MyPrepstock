@@ -1,68 +1,67 @@
 {
-  "_status": "untranslated",
-  "title": "Inventory",
-  "header": "{products, plural, one {# product} other {# products}} · {batches, plural, one {# batch} other {# batches}} · {locations, plural, one {# location} other {# locations}}",
+  "title": "Zapasy",
+  "header": "{products, plural, one {# produkt} few {# produkty} many {# produktów} other {# produktu}} · {batches, plural, one {# partia} few {# partie} many {# partii} other {# partii}} · {locations, plural, one {# miejsce} few {# miejsca} many {# miejsc} other {# miejsca}}",
   "add": {
-    "a11y": "Add item manually"
+    "a11y": "Dodaj pozycję ręcznie"
   },
   "search": {
-    "placeholder": "Search name or barcode",
-    "a11y": "Search inventory",
-    "clear": "Clear search"
+    "placeholder": "Szukaj nazwy lub kodu",
+    "a11y": "Szukaj w zapasach",
+    "clear": "Wyczyść wyszukiwanie"
   },
   "filter": {
-    "button": "Filter",
-    "a11y": "{count, plural, =0 {Filter and sort: location, sort order, to complete, checklist items} one {Filter and sort, # filter active} other {Filter and sort, # filters active}}",
-    "title": "Filter and sort",
-    "location": "Location",
-    "allLocations": "All locations",
-    "sort": "Sort",
-    "toComplete": "To complete only",
-    "checklist": "Checklist items only"
+    "button": "Filtr",
+    "a11y": "{count, plural, =0 {Filtruj i sortuj: miejsce, kolejność, do uzupełnienia, lista podstawowych rzeczy} one {Filtruj i sortuj, # aktywny filtr} few {Filtruj i sortuj, # aktywne filtry} many {Filtruj i sortuj, # aktywnych filtrów} other {Filtruj i sortuj, # aktywnego filtra}}",
+    "title": "Filtruj i sortuj",
+    "location": "Miejsce",
+    "allLocations": "Wszystkie miejsca",
+    "sort": "Sortuj",
+    "toComplete": "Tylko do uzupełnienia",
+    "checklist": "Tylko z listy podstawowych rzeczy"
   },
   "sort": {
-    "name": "Name",
-    "expiry": "Earliest expiry",
-    "added": "Recently added"
+    "name": "Nazwa",
+    "expiry": "Najwcześniejszy termin",
+    "added": "Ostatnio dodane"
   },
   "chips": {
-    "a11y": "Filter by category",
-    "all": "All"
+    "a11y": "Filtruj według kategorii",
+    "all": "Wszystkie"
   },
   "group": {
-    "summary": "{count, plural, one {# product} other {# products}}",
-    "summaryWater": "{count, plural, one {# product} other {# products}} · {volume}",
-    "summaryKcal": "{count, plural, one {# product} other {# products}} · {kcal} kcal"
+    "summary": "{count, plural, one {# produkt} few {# produkty} many {# produktów} other {# produktu}}",
+    "summaryWater": "{count, plural, one {# produkt} few {# produkty} many {# produktów} other {# produktu}} · {volume}",
+    "summaryKcal": "{count, plural, one {# produkt} few {# produkty} many {# produktów} other {# produktu}} · {kcal} kcal"
   },
   "row": {
-    "selfFilled": "{name} (self-filled)",
-    "batches": "{count, plural, one {# batch} other {# batches}}",
-    "noKcal": "no kcal",
-    "toComplete": "To complete"
+    "selfFilled": "{name} (własna woda)",
+    "batches": "{count, plural, one {# partia} few {# partie} many {# partii} other {# partii}}",
+    "noKcal": "brak kcal",
+    "toComplete": "Do uzupełnienia"
   },
   "badge": {
-    "expired": "Expired",
-    "days": "{count, plural, =0 {Today} one {# day} other {# days}}",
-    "noExpiry": "No expiry",
-    "refillOverdue": "Refill overdue",
-    "refillIn": "Refill {count, plural, =0 {today} one {in # day} other {in # days}}",
-    "refillOn": "Refill {month}",
+    "expired": "Po terminie",
+    "days": "{count, plural, =0 {Dziś} one {# dzień} few {# dni} many {# dni} other {# dnia}}",
+    "noExpiry": "Bez terminu",
+    "refillOverdue": "Zaległa wymiana",
+    "refillIn": "Wymiana {count, plural, =0 {dziś} one {za # dzień} few {za # dni} many {za # dni} other {za # dnia}}",
+    "refillOn": "Wymiana {month}",
     "a11y": {
-      "expiresIn": "Expires {count, plural, =0 {today} one {in # day} other {in # days}}",
-      "expiresOn": "Expires {month}"
+      "expiresIn": "Ważność upływa {count, plural, =0 {dziś} one {za # dzień} few {za # dni} many {za # dni} other {za # dnia}}",
+      "expiresOn": "Ważne do {month}"
     }
   },
   "empty": {
-    "title": "No items yet",
-    "body": "Scan a barcode and the name fills in for you. Things without a barcode, like a torch or a first-aid kit, are typed in once and remembered.",
-    "scan": "Scan barcode",
-    "add": "Add manually"
+    "title": "Brak pozycji",
+    "body": "Zeskanuj kod kreskowy, a nazwa uzupełni się sama. Rzeczy bez kodu, jak latarka czy apteczka, wpisujesz raz i aplikacja je zapamiętuje.",
+    "scan": "Skanuj kod kreskowy",
+    "add": "Dodaj ręcznie"
   },
   "noResults": {
-    "titleQuery": "No items match \"{query}\"",
-    "titleFilters": "No items match these filters",
-    "filtered": "Filtered to {filters}.",
-    "essentialMissing": "It is on your essentials checklist as missing.",
-    "clear": "Clear search and filters"
+    "titleQuery": "Brak pozycji pasujących do „{query}”",
+    "titleFilters": "Brak pozycji pasujących do filtrów",
+    "filtered": "Filtry: {filters}.",
+    "essentialMissing": "Jest na Twojej liście podstawowych rzeczy jako brakująca.",
+    "clear": "Wyczyść wyszukiwanie i filtry"
   }
 }

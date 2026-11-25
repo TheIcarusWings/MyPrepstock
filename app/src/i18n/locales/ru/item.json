@@ -1,232 +1,231 @@
 {
-  "_status": "untranslated",
   "header": {
     "back": {
-      "label": "Inventory",
-      "a11y": "Back to Inventory"
+      "label": "Запасы",
+      "a11y": "Назад к запасам"
     },
     "edit": {
-      "label": "Edit",
-      "a11y": "Edit item"
+      "label": "Изменить",
+      "a11y": "Изменить товар"
     }
   },
   "notFound": {
-    "title": "This item is not here any more",
-    "body": "It may have been deleted.",
-    "action": "Back to Inventory"
+    "title": "Этого товара больше нет",
+    "body": "Возможно, он был удалён.",
+    "action": "Назад к запасам"
   },
   "subtitle": {
-    "sealed": "sealed {unit}",
-    "kcalEach": "{kcal} kcal each"
+    "sealed": "запечатано: {unit}",
+    "kcalEach": "по {kcal} ккал"
   },
   "tiles": {
-    "quantityWas": "{unit}, was {before}",
+    "quantityWas": "{unit}, было {before}",
     "water": {
-      "days": "{days} days of water",
-      "none": "counted as water",
-      "was": "{days} days, was {before}"
+      "days": "воды на {days} дн.",
+      "none": "учтено как вода",
+      "was": "{days} дн., было {before}"
     },
     "food": {
-      "days": "kcal · {days} days of food",
-      "none": "kcal counted",
-      "was": "kcal, was {before}"
+      "days": "ккал · еды на {days} дн.",
+      "none": "ккал учтены",
+      "was": "ккал, было {before}"
     },
     "petFood": {
-      "days": "{days} days of pet food",
-      "none": "counted as pet food",
-      "was": "{days} days, was {before}"
+      "days": "корма на {days} дн.",
+      "none": "учтено как корм для питомцев",
+      "was": "{days} дн., было {before}"
     },
     "notCounted": {
-      "value": "Not counted",
-      "volume": "add the volume in Edit",
-      "kcal": "add the kcal in Edit",
-      "mass": "add the weight in Edit"
+      "value": "Не учитывается",
+      "volume": "укажите объём в «Изменить»",
+      "kcal": "укажите ккал в «Изменить»",
+      "mass": "укажите вес в «Изменить»"
     },
     "expiry": {
-      "label": "earliest expiry",
-      "refill": "earliest refill by",
-      "none": "No expiry"
+      "label": "ближайший срок годности",
+      "refill": "ближайшее обновление до",
+      "none": "Без срока"
     }
   },
   "use": {
     "group": {
-      "a11y": "Use from stock"
+      "a11y": "Расходовать из запаса"
     },
     "stepper": {
-      "a11y": "Amount to use",
-      "less": "One fewer",
-      "more": "One more"
+      "a11y": "Сколько израсходовать",
+      "less": "На один меньше",
+      "more": "На один больше"
     },
-    "button": "Use {quantity}",
+    "button": "Использовать {quantity}",
     "helper": {
-      "expires": "Taken from the oldest batch first: {location}, expires {date}.",
-      "refill": "Taken from the oldest batch first: {location}, refill by {date}.",
-      "plain": "Taken from the oldest batch first: {location}.",
-      "many": "Taken from the oldest batches first: {list}.",
-      "part": "{quantity} from {location}"
+      "expires": "Сначала берётся самая старая партия: {location}, годна до {date}.",
+      "refill": "Сначала берётся самая старая партия: {location}, обновить до {date}.",
+      "plain": "Сначала берётся самая старая партия: {location}.",
+      "many": "Сначала берутся самые старые партии: {list}.",
+      "part": "{quantity} ({location})"
     }
   },
   "batches": {
-    "title": "Batches · {count}",
-    "useFirst": "Use first",
-    "add": "Add batch",
+    "title": "Партии · {count}",
+    "useFirst": "Использовать первой",
+    "add": "Добавить партию",
     "edit": {
-      "a11y": "Edit batch: {summary}"
+      "a11y": "Изменить партию: {summary}"
     },
-    "expires": "Expires {date}",
-    "expired": "Expired {date}",
-    "noExpiry": "No expiry",
-    "refillBy": "Refill by {date}",
-    "filledOn": "Filled {date}",
+    "expires": "Годна до {date}",
+    "expired": "Срок истёк {date}",
+    "noExpiry": "Без срока",
+    "refillBy": "Обновить до {date}",
+    "filledOn": "Налито {date}",
     "line": "{date} · {relative}",
-    "in": "{days, plural, =0 {today} one {in # day} other {in # days}}",
-    "ago": "{days, plural, one {# day ago} other {# days ago}}"
+    "in": "{days, plural, =0 {сегодня} one {через # день} few {через # дня} many {через # дней} other {через # дня}}",
+    "ago": "{days, plural, one {# день назад} few {# дня назад} many {# дней назад} other {# дня назад}}"
   },
   "details": {
-    "title": "Details",
-    "barcode": "Barcode",
-    "brand": "Brand",
-    "countsToward": "Counts toward",
+    "title": "Подробности",
+    "barcode": "Штрихкод",
+    "brand": "Бренд",
+    "countsToward": "Учитывается в",
     "counts": {
-      "water": "{category} · {volume} each",
-      "food": "{category} · {kcal} kcal each",
-      "petFood": "{category} · {mass} each",
-      "checklist": "Essentials checklist",
-      "notCounted": "Not counted yet"
+      "water": "{category} · по {volume}",
+      "food": "{category} · по {kcal} ккал",
+      "petFood": "{category} · по {mass}",
+      "checklist": "Список необходимого",
+      "notCounted": "Пока не учитывается"
     },
-    "size": "Size",
-    "energy": "Energy",
-    "energyValue": "{kcal} kcal per 100 {basis}",
-    "usualPlace": "Usual place",
-    "checklistItem": "Checklist item",
-    "expiryRule": "Expiry rule",
+    "size": "Размер",
+    "energy": "Калорийность",
+    "energyValue": "{kcal} ккал на 100 {basis}",
+    "usualPlace": "Обычное место",
+    "checklistItem": "Пункт списка",
+    "expiryRule": "Правило срока",
     "rule": {
-      "sealed": "Sealed water uses the date on the label",
-      "selfFilled": "Self-filled water: refill {months, plural, one {# month} other {# months}} after filling"
+      "sealed": "Для воды в закрытых бутылках действует дата на этикетке",
+      "selfFilled": "Налитая вами вода: обновлять через {months, plural, one {# месяц} few {# месяца} many {# месяцев} other {# месяца}} после налива"
     }
   },
   "off": {
-    "attribution": "Product name from {source}, saved on this device."
+    "attribution": "Название товара из {source}, сохранено на этом устройстве."
   },
   "notes": {
-    "title": "Notes"
+    "title": "Заметки"
   },
   "history": {
-    "title": "History",
-    "added": "Added {quantity}",
-    "used": "Used {quantity}",
-    "replaced": "Replaced {quantity}",
-    "donated": "Donated {quantity}",
-    "discarded": "Removed {quantity}",
-    "refilled": "Refilled {quantity}",
-    "moved": "Moved {quantity}",
-    "adjusted": "Quantity corrected",
-    "imported": "Imported {quantity}",
+    "title": "История",
+    "added": "Добавлено: {quantity}",
+    "used": "Использовано: {quantity}",
+    "replaced": "Заменено: {quantity}",
+    "donated": "Пожертвовано: {quantity}",
+    "discarded": "Удалено: {quantity}",
+    "refilled": "Обновлено: {quantity}",
+    "moved": "Перемещено: {quantity}",
+    "adjusted": "Количество исправлено",
+    "imported": "Импортировано: {quantity}",
     "sub": {
-      "expires": "{location} · expires {date}",
-      "noExpiry": "{location} · no expiry",
-      "filled": "{location} · filled {date}",
-      "from": "From the {location} batch",
-      "moved": "From {from} to {location}",
+      "expires": "{location} · годен до {date}",
+      "noExpiry": "{location} · без срока",
+      "filled": "{location} · налито {date}",
+      "from": "Из партии: {location}",
+      "moved": "Из «{from}» в «{location}»",
       "adjusted": "{location} · {before} → {after}"
     }
   },
   "suggestion": {
-    "title": "Details found for this barcode",
-    "body": "Tick what to fill in. Your own entries stay as they are unless you tick them.",
-    "name": "Name",
-    "brand": "Brand",
-    "size": "Size",
-    "energy": "Energy",
-    "use": "Use these",
-    "dismiss": "Dismiss"
+    "title": "Найдены подробности для этого штрихкода",
+    "body": "Отметьте, что заполнить. Ваши собственные записи останутся прежними, пока вы их не отметите.",
+    "name": "Название",
+    "brand": "Бренд",
+    "size": "Размер",
+    "energy": "Калорийность",
+    "use": "Применить",
+    "dismiss": "Закрыть"
   },
   "toast": {
-    "used": "Used {quantity} × {name}",
-    "undoFailed": "Could not undo. The item changed.",
-    "edited": "Batch updated",
-    "merged": "Merged into your {location} batch",
-    "moved": "Moved to {location}",
-    "refilled": "Marked as refilled today",
-    "removed": "Removed the {location} batch",
-    "saveFailed": "Could not save. Free some space and try again."
+    "used": "Использовано: {quantity} × {name}",
+    "undoFailed": "Не удалось отменить: товар изменился.",
+    "edited": "Партия обновлена",
+    "merged": "Объединено с партией: {location}",
+    "moved": "Перемещено: {location}",
+    "refilled": "Отмечено: вода обновлена сегодня",
+    "removed": "Партия удалена: {location}",
+    "saveFailed": "Не удалось сохранить. Освободите место и повторите попытку."
   },
   "batchSheet": {
-    "title": "Edit batch",
-    "save": "Save",
-    "quantity": "Quantity",
-    "expiry": "Expiry",
+    "title": "Изменить партию",
+    "save": "Сохранить",
+    "quantity": "Количество",
+    "expiry": "Срок годности",
     "expiryMode": {
-      "month": "Month",
-      "day": "Exact date",
-      "none": "No expiry"
+      "month": "Месяц",
+      "day": "Точная дата",
+      "none": "Без срока"
     },
-    "filledOn": "Filled on",
-    "location": "Location",
+    "filledOn": "Дата налива",
+    "location": "Место хранения",
     "refill": {
-      "title": "Refill",
-      "count": "Containers refilled",
-      "action": "Refilled today"
+      "title": "Обновление воды",
+      "count": "Обновлено ёмкостей",
+      "action": "Обновлено сегодня"
     },
     "remove": {
-      "action": "Remove batch",
-      "confirm": "Remove this batch? Its {quantity} will leave your stock.",
-      "yes": "Remove",
-      "keep": "Keep"
+      "action": "Удалить партию",
+      "confirm": "Удалить эту партию? Её количество ({quantity}) будет вычтено из ваших запасов.",
+      "yes": "Удалить",
+      "keep": "Оставить"
     },
     "error": {
-      "quantity": "Enter a whole number, 1 or more.",
-      "date": "Pick a valid date.",
-      "future": "The fill date cannot be in the future."
+      "quantity": "Введите целое число от 1.",
+      "date": "Выберите корректную дату.",
+      "future": "Дата налива не может быть в будущем."
     }
   },
   "editSheet": {
-    "title": "Edit item",
-    "save": "Save",
-    "name": "Name",
-    "brand": "Brand",
-    "barcode": "Barcode",
-    "category": "Category",
-    "kind": "Type",
+    "title": "Изменить товар",
+    "save": "Сохранить",
+    "name": "Название",
+    "brand": "Бренд",
+    "barcode": "Штрихкод",
+    "category": "Категория",
+    "kind": "Тип",
     "kindValue": {
-      "standard": "Standard item",
-      "waterContainer": "Self-filled water container"
+      "standard": "Обычный товар",
+      "waterContainer": "Ёмкость с водой, налитой вами"
     },
-    "unit": "Counted in",
-    "unitLabel": "Unit name",
-    "volume": "Volume of one",
-    "volumeHint": "For example 1.5 L or 500 ml",
-    "mass": "Weight of one",
-    "massHint": "For example 120 g or 1 kg",
-    "kcalPerUnit": "Energy of one (kcal)",
-    "kcalPer100": "Energy per 100 g or 100 ml (kcal)",
-    "kcalBasis": "Per 100",
-    "usualPlace": "Usual place",
-    "noUsualPlace": "Ask each time",
-    "petType": "Pet food for",
-    "petTypeAny": "Any pet",
+    "unit": "Единица учёта",
+    "unitLabel": "Название единицы",
+    "volume": "Объём одной единицы",
+    "volumeHint": "Например, 1,5 л или 500 мл",
+    "mass": "Вес одной единицы",
+    "massHint": "Например, 120 г или 1 кг",
+    "kcalPerUnit": "Калорийность одной единицы (ккал)",
+    "kcalPer100": "Калорийность на 100 г или 100 мл (ккал)",
+    "kcalBasis": "На 100",
+    "usualPlace": "Обычное место",
+    "noUsualPlace": "Спрашивать каждый раз",
+    "petType": "Корм для",
+    "petTypeAny": "Любых питомцев",
     "pet": {
-      "dog": "Dogs",
-      "cat": "Cats",
-      "other": "Other pets"
+      "dog": "Собак",
+      "cat": "Кошек",
+      "other": "Других питомцев"
     },
-    "checklistItem": "Checklist item",
-    "noChecklistItem": "None",
-    "notes": "Notes",
+    "checklistItem": "Пункт списка",
+    "noChecklistItem": "Нет",
+    "notes": "Заметки",
     "error": {
-      "name": "Enter a name of up to 120 characters.",
-      "brand": "Use up to 80 characters.",
-      "barcode": "Use 8 to 14 digits.",
-      "barcodeUsed": "This barcode belongs to {name}",
-      "barcodeUsedLink": "Open {name}",
-      "unitLabel": "Name the unit, up to 20 characters.",
-      "volumeMl": "Enter a size from 1 ml to 1,000 L, like 1.5 L.",
-      "massG": "Enter a weight from 1 g to 1,000 kg, like 250 g.",
-      "kcalPerUnit": "Enter whole kcal from 0 to 100,000.",
-      "kcalPer100": "Enter kcal from 0 to 900.",
-      "kcalBasis": "Choose per 100 g or per 100 ml.",
-      "notes": "Use up to 2,000 characters.",
-      "generic": "Check this field."
+      "name": "Введите название не длиннее 120 символов.",
+      "brand": "Не более 80 символов.",
+      "barcode": "Введите от 8 до 14 цифр.",
+      "barcodeUsed": "Этот штрихкод принадлежит товару «{name}»",
+      "barcodeUsedLink": "Открыть: {name}",
+      "unitLabel": "Назовите единицу, не более 20 символов.",
+      "volumeMl": "Введите размер от 1 мл до 1 000 л, например 1,5 л.",
+      "massG": "Введите вес от 1 г до 1 000 кг, например 250 г.",
+      "kcalPerUnit": "Введите целое число ккал от 0 до 100 000.",
+      "kcalPer100": "Введите ккал от 0 до 900.",
+      "kcalBasis": "Выберите: на 100 г или на 100 мл.",
+      "notes": "Не более 2 000 символов.",
+      "generic": "Проверьте это поле."
     }
   }
 }

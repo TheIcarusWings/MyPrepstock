@@ -22,7 +22,7 @@ import type {
   LocalDate,
   Location,
 } from '../../../domain/types';
-import { formatDate, formatDays, formatMonth, formatVolume } from '../../../i18n/format';
+import { formatDate, formatDays, formatMonth, formatVolume, unitSymbol } from '../../../i18n/format';
 import { categoryName, locationName } from '../item/format';
 import { litres } from './format';
 
@@ -86,7 +86,7 @@ export function NameStep({ state, send }: { state: AddFlowState; send: Send }) {
                   pick(ml);
                 }}
               >
-                <span>{litres(ml)} L</span>
+                <span>{litres(ml)} {unitSymbol('L')}</span>
               </button>
             ))}
             <button

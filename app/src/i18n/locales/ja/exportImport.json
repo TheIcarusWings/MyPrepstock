@@ -1,103 +1,102 @@
 {
-  "_status": "untranslated",
-  "title": "Export & import",
+  "title": "書き出しと読み込み",
   "export": {
-    "section": "Export",
+    "section": "書き出し",
     "backup": {
-      "title": "Backup file",
-      "detail": "Everything, ready to restore · JSON",
-      "action": "Export",
-      "a11y": "Export backup file"
+      "title": "バックアップファイル",
+      "detail": "すべてのデータを復元できます・JSON",
+      "action": "書き出す",
+      "a11y": "バックアップファイルを書き出す"
     },
     "csv": {
-      "title": "Spreadsheet",
-      "detail": "One row per batch · CSV",
-      "action": "Export",
-      "a11y": "Export spreadsheet"
+      "title": "スプレッドシート",
+      "detail": "ロット1件につき1行・CSV",
+      "action": "書き出す",
+      "a11y": "スプレッドシートを書き出す"
     },
-    "lastBackup": "Last backup {date}, {ago}. Export opens the share sheet, so you choose where the file goes.",
-    "noBackup": "No backup yet. Export opens the share sheet, so you choose where the file goes.",
-    "ago": "{days, plural, =0 {today} =1 {yesterday} other {# days ago}}",
-    "safetyCopyFailed": "Automatic safety copy failed. Export a backup.",
-    "shareFailed": "Could not share the file",
-    "retry": "Retry"
+    "lastBackup": "最終バックアップ：{date}（{ago}）。書き出すと共有シートが開くので、保存先を選べます。",
+    "noBackup": "まだバックアップがありません。書き出すと共有シートが開くので、保存先を選べます。",
+    "ago": "{days, plural, =0 {今日} =1 {昨日} other {#日前}}",
+    "safetyCopyFailed": "自動の安全コピーに失敗しました。バックアップを書き出してください。",
+    "shareFailed": "ファイルを共有できませんでした",
+    "retry": "再試行"
   },
   "import": {
-    "section": "Import",
-    "choose": "Choose a file",
-    "chooseAnother": "Choose another file",
-    "chooseDetail": "A MyPrepstock backup (.json) or a CSV",
-    "reading": "Reading the file…"
+    "section": "読み込み",
+    "choose": "ファイルを選ぶ",
+    "chooseAnother": "別のファイルを選ぶ",
+    "chooseDetail": "MyPrepstockのバックアップ（.json）またはCSV",
+    "reading": "ファイルを読み込んでいます…"
   },
   "preview": {
-    "section": "Preview before importing",
-    "createdLine": "Created {date} · {count, plural, one {# product} other {# products}}",
-    "csvLine": "Spreadsheet · {count, plural, one {# product} other {# products}}",
-    "unchanged": "Unchanged",
-    "unchangedDetail": "Same as on this phone; left alone",
-    "new": "New",
-    "conflicts": "Conflicts",
-    "conflictsDetail": "{names}: {reason}",
-    "conflictsCount": "{count, plural, one {# conflict} other {# conflicts}}",
-    "more": "{names} and {count} more",
+    "section": "読み込み前のプレビュー",
+    "createdLine": "作成日：{date}・{count, plural, other {#商品}}",
+    "csvLine": "スプレッドシート・{count, plural, other {#商品}}",
+    "unchanged": "変更なし",
+    "unchangedDetail": "このスマートフォンと同じなので、そのままにします",
+    "new": "新規",
+    "conflicts": "競合",
+    "conflictsDetail": "{names}：{reason}",
+    "conflictsCount": "{count, plural, other {#件の競合}}",
+    "more": "{names}ほか{count}件",
     "reason": {
-      "quantity": "quantities differ",
-      "details": "details differ",
-      "both": "quantities and details differ",
-      "mixed": "they differ from this phone"
+      "quantity": "数量が異なります",
+      "details": "詳細が異なります",
+      "both": "数量と詳細が異なります",
+      "mixed": "このスマートフォンと内容が異なります"
     },
     "rule": {
-      "legend": "For the {count, plural, one {# conflict} other {# conflicts}}",
-      "group": "Conflict rule",
-      "keepNewest": "Keep newest",
-      "keepBoth": "Keep both",
-      "help": "Keep newest uses whichever version was edited last. Keep both adds the imported one as a separate batch.",
-      "helpBoth": "This can count the same stock twice."
+      "legend": "{count, plural, other {#件の競合}}の扱い",
+      "group": "競合の扱い",
+      "keepNewest": "新しい方を残す",
+      "keepBoth": "両方残す",
+      "help": "「新しい方を残す」は、最後に編集された方を使います。「両方残す」は、読み込んだものを別のロットとして追加します。",
+      "helpBoth": "同じ在庫が二重に数えられることがあります。"
     },
-    "foot": "Nothing on this phone changes until you tap Import.",
-    "footKept": "Household and settings on this phone are kept.",
-    "footRestore": "This phone has no inventory yet, so household and settings in the file are restored too.",
+    "foot": "「読み込む」をタップするまで、このスマートフォンのデータは変わりません。",
+    "footKept": "このスマートフォンの世帯情報と設定はそのまま残ります。",
+    "footRestore": "このスマートフォンにはまだ在庫がないため、ファイル内の世帯情報と設定も復元されます。",
     "button": {
-      "both": "Import {added} new and {updated} updated",
-      "added": "Import {added} new",
-      "updated": "Import {updated} updated",
-      "nothing": "Nothing to import",
-      "restore": "Restore from this backup",
-      "importing": "Importing…"
+      "both": "新規{added}件・更新{updated}件を読み込む",
+      "added": "新規{added}件を読み込む",
+      "updated": "更新{updated}件を読み込む",
+      "nothing": "読み込むものがありません",
+      "restore": "このバックアップから復元",
+      "importing": "読み込んでいます…"
     }
   },
   "result": {
-    "done": "Imported {added} new and {updated} updated.",
-    "restored": "Backup restored.",
-    "unchanged": "Nothing needed to change."
+    "done": "新規{added}件、更新{updated}件を読み込みました。",
+    "restored": "バックアップを復元しました。",
+    "unchanged": "変更の必要はありませんでした。"
   },
   "error": {
-    "notJsonOrCsv": "This is not a MyPrepstock backup (.json) or a CSV file.",
-    "notMyPrepstock": "This file was not made by MyPrepstock.",
-    "newerVersion": "This file was made by a newer version of MyPrepstock. Update the app to import it.",
-    "invalid": "This file is damaged or incomplete.",
-    "invalidRow": "Row {row} of {table} is not valid.",
-    "invalidDate": "Row {row} of {table}: {field} is not a date.",
-    "invalidNumber": "Row {row} of {table}: {field} is not a whole number in the allowed range.",
-    "invalidMissing": "Row {row} of {table}: {field} is missing.",
-    "invalidReference": "Row {row} of {table}: {field} points to something that is not in the file.",
-    "invalidOther": "Row {row} of {table}: {field} is not valid.",
-    "empty": "There is nothing to import in this file.",
-    "tooLarge": "This file is too large to import. The limit is 20 MB.",
-    "nothingChanged": "Nothing on this phone was changed.",
-    "applyFailed": "Nothing was imported.",
-    "retry": "Retry"
+    "notJsonOrCsv": "MyPrepstockのバックアップ（.json）でもCSVファイルでもありません。",
+    "notMyPrepstock": "このファイルはMyPrepstockで作成されたものではありません。",
+    "newerVersion": "このファイルは、より新しいバージョンのMyPrepstockで作成されました。読み込むにはアプリを更新してください。",
+    "invalid": "このファイルは破損しているか、不完全です。",
+    "invalidRow": "{table}の{row}行目が正しくありません。",
+    "invalidDate": "{table}の{row}行目：{field}が日付ではありません。",
+    "invalidNumber": "{table}の{row}行目：{field}が、許可された範囲の整数ではありません。",
+    "invalidMissing": "{table}の{row}行目：{field}がありません。",
+    "invalidReference": "{table}の{row}行目：{field}が、ファイルにないものを指しています。",
+    "invalidOther": "{table}の{row}行目：{field}が正しくありません。",
+    "empty": "このファイルには読み込めるものがありません。",
+    "tooLarge": "ファイルが大きすぎて読み込めません。上限は20MBです。",
+    "nothingChanged": "このスマートフォンのデータは変更されていません。",
+    "applyFailed": "何も読み込まれませんでした。",
+    "retry": "再試行"
   },
   "table": {
-    "household": "household",
-    "pets": "pets",
-    "settings": "settings",
-    "categories": "categories",
-    "locations": "locations",
-    "products": "products",
-    "batches": "batches",
-    "stockEvents": "history",
-    "kitReviews": "kit reviews",
-    "csv": "the spreadsheet"
+    "household": "世帯",
+    "pets": "ペット",
+    "settings": "設定",
+    "categories": "カテゴリ",
+    "locations": "場所",
+    "products": "商品",
+    "batches": "ロット",
+    "stockEvents": "履歴",
+    "kitReviews": "備蓄の点検",
+    "csv": "スプレッドシート"
   }
 }

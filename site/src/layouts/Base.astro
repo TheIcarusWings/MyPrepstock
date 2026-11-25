@@ -7,8 +7,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { dicts, path, SITE, type Lang } from '../i18n';
 
-interface Props { lang: Lang; page?: '' | 'privacy' | 'support'; title: string; description: string; home?: boolean; noindex?: boolean }
-const { lang, page = '', title, description, home = false, noindex = false } = Astro.props;
+interface Props { lang: Lang; page?: '' | 'privacy' | 'support' | 'backpack'; title: string; description: string; home?: boolean; noindex?: boolean; script?: 'site' | 'backpack' }
+const { lang, page = '', title, description, home = false, noindex = false, script = 'site' } = Astro.props;
 const t = dicts[lang];
 const abs = (l: Lang) => SITE + (path(l, page) === '/' ? '/' : path(l, page));
 const canonical = abs(lang);
@@ -82,8 +82,14 @@ const og = `${SITE}/og-${lang}.png`;
       <slot />
     </main>
     <Footer lang={lang} />
-    <script>
-      import '../scripts/site.ts';
-    </script>
+    {script === 'backpack' ? (
+      <script>
+        import '../scripts/site-backpack.ts';
+      </script>
+    ) : (
+      <script>
+        import '../scripts/site.ts';
+      </script>
+    )}
   </body>
 </html>

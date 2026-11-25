@@ -1,28 +1,27 @@
 {
-  "_status": "untranslated",
-  "title": "Support MyPrepstock",
-  "intro": "MyPrepstock is free and open source, with no ads and no account. If it is useful to your household, a tip helps cover the developer fees and the time to keep it maintained.",
+  "title": "MyPrepstockを応援",
+  "intro": "MyPrepstockは無料のオープンソースで、広告もアカウントもありません。ご家庭のお役に立てたなら、チップは開発者への手数料や、メンテナンスの時間をまかなう助けになります。",
   "tier": {
-    "small": "Small tip",
-    "smallDetail": "Thank you",
-    "medium": "Medium tip",
-    "mediumDetail": "Covers a month of fees",
-    "large": "Large tip",
-    "largeDetail": "Very generous"
+    "small": "小さなチップ",
+    "smallDetail": "ありがとうございます",
+    "medium": "中くらいのチップ",
+    "mediumDetail": "1か月分の手数料をまかなえます",
+    "large": "大きなチップ",
+    "largeDetail": "たいへん心強いです"
   },
-  "buy": "{tier}, {price}",
-  "loadingPrice": "{tier}, loading the price from the App Store",
-  "tierUnavailable": "{tier}, not available right now",
-  "notAvailable": "Not available",
-  "honest": "A one-time purchase through the App Store. Nothing unlocks: every feature is already free, and stays free.",
-  "notNow": "Not now",
-  "done": "Done",
-  "unavailable": "The App Store cannot be reached right now",
-  "failed": "The purchase did not go through. You were not charged.",
-  "pending": "Waiting for approval",
+  "buy": "{tier}、{price}",
+  "loadingPrice": "{tier}、App Storeから価格を読み込み中",
+  "tierUnavailable": "{tier}、現在ご利用いただけません",
+  "notAvailable": "利用できません",
+  "honest": "App Storeでの1回限りの購入です。何かが解放されるわけではありません。すべての機能はすでに無料で、これからも無料です。",
+  "notNow": "今はしない",
+  "done": "完了",
+  "unavailable": "現在App Storeに接続できません",
+  "failed": "購入が完了しませんでした。課金はされていません。",
+  "pending": "承認待ちです",
   "thanks": {
-    "title": "Thank you!",
-    "body": "Your tip went through. It helps keep MyPrepstock free and maintained, with no ads, for every household.",
-    "note": "Thank you for your tip."
+    "title": "ありがとうございます！",
+    "body": "チップを受け取りました。MyPrepstockを広告なしの無料のまま、すべての世帯のために維持していく助けになります。",
+    "note": "チップをありがとうございます。"
   }
 }

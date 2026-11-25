@@ -1,26 +1,25 @@
 {
-  "_status": "untranslated",
   "upgradeFailed": {
-    "title": "Could not update your data",
-    "body": "MyPrepstock could not finish updating the data saved on this phone. Nothing was deleted.",
-    "retry": "Retry",
-    "export": "Export what can be read",
-    "exportFailed": "Could not share the file"
+    "title": "Impossibile aggiornare i tuoi dati",
+    "body": "MyPrepstock non è riuscita a completare l’aggiornamento dei dati salvati su questo telefono. Non è stato cancellato nulla.",
+    "retry": "Riprova",
+    "export": "Esporta ciò che si può leggere",
+    "exportFailed": "Impossibile condividere il file"
   },
   "newerVersion": {
-    "title": "This data was saved by a newer version",
-    "body": "Update MyPrepstock to open it."
+    "title": "Questi dati sono stati salvati da una versione più recente",
+    "body": "Aggiorna MyPrepstock per aprirli."
   },
   "unavailable": {
-    "title": "Your browser is not letting MyPrepstock store data",
-    "body": "This happens in some private browsing windows. Open MyPrepstock in a normal window, or allow this site to store data."
+    "title": "Il tuo browser non permette a MyPrepstock di salvare dati",
+    "body": "Succede in alcune finestre di navigazione privata. Apri MyPrepstock in una finestra normale, oppure consenti a questo sito di salvare dati."
   },
   "restore": {
-    "title": "We found a safety copy",
-    "summary": "From {date} · {products, plural, one {# product} other {# products}}, {batches, plural, one {# batch} other {# batches}}",
-    "body": "Your items were not found on this phone, but an automatic safety copy was.",
-    "restore": "Restore",
-    "startFresh": "Start fresh",
-    "failed": "Could not restore the safety copy. Try again, or start fresh."
+    "title": "Abbiamo trovato una copia di sicurezza",
+    "summary": "Del {date} · {products, plural, one {# prodotto} other {# prodotti}}, {batches, plural, one {# lotto} other {# lotti}}",
+    "body": "I tuoi articoli non sono stati trovati su questo telefono, ma esiste una copia di sicurezza automatica.",
+    "restore": "Ripristina",
+    "startFresh": "Ricomincia da zero",
+    "failed": "Impossibile ripristinare la copia di sicurezza. Riprova, oppure ricomincia da zero."
   }
 }

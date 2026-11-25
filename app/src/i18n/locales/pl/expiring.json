@@ -1,57 +1,56 @@
 {
-  "_status": "untranslated",
-  "title": "Expiring",
-  "header": "{count, plural, one {# batch to act on} other {# batches to act on}} in the next {days} days",
+  "title": "Terminy ważności",
+  "header": "{count, plural, one {# partia wymaga uwagi} few {# partie wymagają uwagi} many {# partii wymaga uwagi} other {# partii wymaga uwagi}} w ciągu {days, plural, one {# dnia} few {# dni} many {# dni} other {# dnia}}",
   "reminders": {
-    "a11y": "Reminder settings"
+    "a11y": "Ustawienia przypomnień"
   },
   "order": {
-    "a11y": "List order",
-    "urgency": "By urgency",
-    "oldest": "Use oldest first"
+    "a11y": "Kolejność listy",
+    "urgency": "Według pilności",
+    "oldest": "Najpierw najstarsze"
   },
   "section": {
-    "expired": "Expired",
-    "within": "Within {days, plural, one {# day} other {# days}}",
-    "later": "Next after that",
-    "oldest": "All batches, oldest first"
+    "expired": "Po terminie",
+    "within": "W ciągu {days, plural, one {# dnia} few {# dni} many {# dni} other {# dnia}}",
+    "later": "Kolejne",
+    "oldest": "Wszystkie partie, najstarsze najpierw"
   },
-  "hint": "Swipe a row left, or press and hold it: Used, Replaced, and under More, Donate or Remind me in 7 days.",
-  "foot": "Sealed bottled water follows the date on the label. Self-filled containers follow your refill interval.",
+  "hint": "Przesuń wiersz w lewo albo przytrzymaj go: Zużyte, Zastąpione, a pod Więcej: Oddaj lub Przypomnij za 7 dni.",
+  "foot": "Zamknięta woda butelkowana kieruje się datą z etykiety. Pojemniki napełniane samodzielnie kierują się Twoim odstępem wymiany.",
   "row": {
-    "selfFilled": "{name} (self-filled)",
-    "ofTotal": "{quantity} of {total}",
-    "filled": "Filled {date} · refill every {months, plural, one {# month} other {# months}}"
+    "selfFilled": "{name} (własna woda)",
+    "ofTotal": "{quantity} z {total}",
+    "filled": "Napełniono {date} · wymiana co {months, plural, one {# miesiąc} few {# miesiące} many {# miesięcy} other {# miesiąca}}"
   },
   "badge": {
-    "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
-    "days": "{count, plural, =0 {Today} one {# day} other {# days}}",
-    "refill": "Refill {count, plural, =0 {today} one {# day} other {# days}}"
+    "daysAgo": "{count, plural, one {# dzień temu} few {# dni temu} many {# dni temu} other {# dnia temu}}",
+    "days": "{count, plural, =0 {Dziś} one {# dzień} few {# dni} many {# dni} other {# dnia}}",
+    "refill": "Wymiana {count, plural, =0 {dziś} one {za # dzień} few {za # dni} many {za # dni} other {za # dnia}}"
   },
   "actions": {
-    "used": "Used",
-    "replaced": "Replaced",
-    "refilled": "Refilled",
-    "more": "More",
-    "donate": "Donate",
-    "snooze": "Remind me in 7 days",
-    "cancel": "Cancel",
-    "group": "Quick actions for {name}",
-    "moreA11y": "More: Donate, Remind me in 7 days",
-    "moreA11ySnooze": "More: Remind me in 7 days",
-    "menu": "Actions for {name}"
+    "used": "Zużyte",
+    "replaced": "Zastąpione",
+    "refilled": "Wymieniona",
+    "more": "Więcej",
+    "donate": "Oddaj",
+    "snooze": "Przypomnij za 7 dni",
+    "cancel": "Anuluj",
+    "group": "Szybkie akcje dla: {name}",
+    "moreA11y": "Więcej: Oddaj, Przypomnij za 7 dni",
+    "moreA11ySnooze": "Więcej: Przypomnij za 7 dni",
+    "menu": "Akcje dla: {name}"
   },
   "toast": {
-    "used": "Used {quantity} × {name}",
-    "replaced": "Replaced {quantity} × {name}",
-    "donated": "Donated {quantity} × {name}",
-    "refilled": "Refilled {name}",
-    "snoozed": "Reminder for {name} in 7 days",
-    "failed": "Could not save. Free some space and try again.",
-    "undoFailed": "Could not undo. The item changed."
+    "used": "Zużyto {quantity} × {name}",
+    "replaced": "Zastąpiono {quantity} × {name}",
+    "donated": "Oddano {quantity} × {name}",
+    "refilled": "Wymieniono wodę: {name}",
+    "snoozed": "Przypomnienie o: {name} za 7 dni",
+    "failed": "Nie udało się zapisać. Zwolnij miejsce i spróbuj ponownie.",
+    "undoFailed": "Nie udało się cofnąć. Pozycja się zmieniła."
   },
   "empty": {
-    "title": "Nothing to act on",
-    "next": "Next due {date}"
+    "title": "Nic do zrobienia",
+    "next": "Najbliższy termin: {date}"
   }
 }

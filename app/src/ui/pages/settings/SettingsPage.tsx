@@ -6,7 +6,7 @@ import { useIonRouter } from '@ionic/react';
 import { lazy, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Appearance, Language, UnitSystem } from '../../../domain/types';
-import { formatDate, formatNumber } from '../../../i18n/format';
+import { formatDate, formatNumber, sentenceSpace } from '../../../i18n/format';
 import { setLanguage, withNamespaces } from '../../../i18n';
 import { getPreset, listPresets } from '../../../presets';
 import { ROUTES } from '../../../routes';
@@ -235,7 +235,7 @@ export function SettingsPage() {
           <Foot testId="preset-source">
             {t(
               `presets:${preset.disclaimerKey.replace(/\.disclaimer$/, '.basedOn')}` as 'presets:pt.basedOn',
-            )}{' '}
+            )}{sentenceSpace()}
             <a
               href={source.url}
               target="_blank"
