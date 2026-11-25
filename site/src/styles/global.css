@@ -455,3 +455,7 @@ main{counter-reset:sec}
 .foot-cols h2{font-family:inherit;font-size:.9rem;letter-spacing:0;text-transform:none}
 .tank-read{font-family:inherit;font-size:.9rem}
 .cupboard ul li:first-child{border-top:0;padding-top:4px}
+
+/* two feature cards */
+@media (min-width:1080px){.bento{grid-template-columns:repeat(2,1fr)}}
+.resolve{display:none}

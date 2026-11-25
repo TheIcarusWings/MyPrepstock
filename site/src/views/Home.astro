@@ -33,8 +33,7 @@ const cfg = {
 };
 const stepScreens = [ScanScreen, ExpiryScreen, QtyScreen];
 const privIcons = ['plane', 'user', 'eyeoff'];
-const rotIcons = ['swap', 'water', 'list', 'bell'];
-const extraIcons = ['print', 'box', 'pin', 'torch', 'paw', 'scan'];
+const extraIcons = ['print', 'box'];
 const platIcons = ['phone', 'phone', 'globe'];
 const gapIcons = ['water', 'food', 'radio'];
 ---
@@ -90,59 +89,6 @@ const gapIcons = ['water', 'food', 'radio'];
           <p class="vh" role="status" aria-live="polite" data-announce></p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Problem -->
-  <section class="section" id="problem" aria-labelledby="problem-title">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <h2 class="display" id="problem-title">{t.problem.title}</h2>
-        <p class="lead">{t.problem.lead}</p>
-      </div>
-      <div class="problem-grid">
-        <ul class="points">
-          {t.problem.points.map((p, i) => (
-            <li class="point" data-reveal style={`--d:${i * 90}ms`}>
-              <h3>{p.title}</h3>
-              <p>{p.body}</p>
-            </li>
-          ))}
-        </ul>
-        <aside class="cupboard" data-reveal aria-labelledby="cupboard-title">
-          <h3 id="cupboard-title" class="vh">{t.problem.ledgerTitle}</h3>
-          <ul>
-            {t.problem.ledger.map(([a, b]) => <li><span>{a}</span><span>{b}</span></li>)}
-          </ul>
-        </aside>
-      </div>
-      <p class="resolve" data-reveal>{t.problem.resolve}</p>
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section class="section" id="how" aria-labelledby="how-title" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <h2 class="display" id="how-title">{t.how.title}</h2>
-        <p class="lead">{t.how.lead}</p>
-      </div>
-      <ol class="steps" data-steps>
-        {t.how.steps.map((s, i) => {
-          const Screen = stepScreens[i];
-          return (
-            <li class:list={['step', { active: i === 0 }]} data-step>
-              <div class="step-text">
-                <span class="step-n" aria-hidden="true">{s.n}</span>
-                <h3><span class="vh">{t.how.stepLabel} {s.n}: </span>{s.title}</h3>
-                <p>{s.body}</p>
-                <p class="step-note"><Icon name="info" size={18} />{s.note}</p>
-              </div>
-              <div class="step-screen"><Phone><Screen t={t} /></Phone></div>
-            </li>
-          );
-        })}
-      </ol>
     </div>
   </section>
 
@@ -229,6 +175,58 @@ const gapIcons = ['water', 'food', 'radio'];
     </div>
   </section>
 
+  <!-- Problem -->
+  <section class="section" id="problem" aria-labelledby="problem-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 class="display" id="problem-title">{t.problem.title}</h2>
+        <p class="lead">{t.problem.lead}</p>
+      </div>
+      <div class="problem-grid">
+        <ul class="points">
+          {t.problem.points.map((p, i) => (
+            <li class="point" data-reveal style={`--d:${i * 90}ms`}>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </li>
+          ))}
+        </ul>
+        <aside class="cupboard" data-reveal aria-labelledby="cupboard-title">
+          <h3 id="cupboard-title" class="vh">{t.problem.ledgerTitle}</h3>
+          <ul>
+            {t.problem.ledger.map(([a, b]) => <li><span>{a}</span><span>{b}</span></li>)}
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how" aria-labelledby="how-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 class="display" id="how-title">{t.how.title}</h2>
+        <p class="lead">{t.how.lead}</p>
+      </div>
+      <ol class="steps" data-steps>
+        {t.how.steps.map((s, i) => {
+          const Screen = stepScreens[i];
+          return (
+            <li class:list={['step', { active: i === 0 }]} data-step>
+              <div class="step-text">
+                <span class="step-n" aria-hidden="true">{s.n}</span>
+                <h3><span class="vh">{t.how.stepLabel} {s.n}: </span>{s.title}</h3>
+                <p>{s.body}</p>
+                <p class="step-note"><Icon name="info" size={18} />{s.note}</p>
+              </div>
+              <div class="step-screen"><Phone><Screen t={t} /></Phone></div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+
   <!-- Rotation and reminders -->
   <section class="section" id="rotation" aria-labelledby="rot-title">
     <div class="wrap">
@@ -258,15 +256,6 @@ const gapIcons = ['water', 'food', 'radio'];
           <Phone h={900} label={`${t.app.expiring}. ${t.app.expiringSub}.`}><ExpiringScreen t={t} /></Phone>
         </div>
       </div>
-      <ul class="rot-cards">
-        {t.rotate.cards.map((c, i) => (
-          <li class="card" data-reveal style={`--d:${i * 90}ms`}>
-            <span class="cicon"><Icon name={rotIcons[i]} size={22} /></span>
-            <h3>{c.title}</h3>
-            <p>{c.body}</p>
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
 

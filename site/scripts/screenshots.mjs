@@ -40,6 +40,9 @@ for (const [lang, url] of [['en', '/'], ['pt', '/pt']]) {
         for (let y = 0; y < H; y += 400) { await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(50); }
         await page.evaluate(() => scrollTo(0, 0));
         await page.waitForTimeout(700);
+        // the pinned phone only makes sense while scrolling; lay the steps out flat for a still capture
+        await page.addStyleTag({ content: '.step-screen{position:static!important;opacity:1!important;transform:none!important;grid-row:auto!important}.step-text{opacity:1!important;min-height:0!important}.steps{row-gap:48px!important;align-items:center}' });
+        await page.waitForTimeout(300);
         await page.screenshot({ path: `${out}home-${lang}-${size}-${theme}-full.jpg`, fullPage: true, type: 'jpeg', quality: 72, scale: 'css' });
       }
       await ctx.close();
