@@ -1,68 +1,67 @@
 {
-  "_status": "untranslated",
-  "title": "Scan",
-  "titleMd": "Scan barcode",
+  "title": "Skanuj",
+  "titleMd": "Skanuj kod kreskowy",
   "close": {
-    "a11y": "Close scanner"
+    "a11y": "Zamknij skaner"
   },
   "offline": {
     "chip": "Offline",
-    "a11y": "Offline. Scanning works. Known products fill in from this phone.",
-    "card": "Scanning works offline. Products you have scanned before fill in from this phone. A new one can be named by hand and completed later.",
-    "cardMd": "You are offline. Scanning still works: products you have scanned before fill in from this phone. A new one can be named by hand and completed later."
+    "a11y": "Offline. Skanowanie działa. Znane produkty uzupełniają się z tego telefonu.",
+    "card": "Skanowanie działa offline. Produkty zeskanowane wcześniej uzupełniają się z tego telefonu. Nowy można nazwać ręcznie i uzupełnić później.",
+    "cardMd": "Jesteś offline. Skanowanie nadal działa: produkty zeskanowane wcześniej uzupełniają się z tego telefonu. Nowy można nazwać ręcznie i uzupełnić później."
   },
   "viewfinder": {
-    "a11y": "Camera viewfinder. Hold the barcode inside the frame."
+    "a11y": "Wizjer aparatu. Ustaw kod kreskowy w ramce."
   },
   "hint": {
-    "title": "Point at the barcode on the pack",
-    "body": "It is read automatically. No need to tap."
+    "title": "Skieruj aparat na kod kreskowy na opakowaniu",
+    "body": "Odczyt jest automatyczny. Nie trzeba dotykać."
   },
   "torch": {
     "on": {
-      "a11y": "Turn torch on"
+      "a11y": "Włącz latarkę"
     },
     "off": {
-      "a11y": "Turn torch off"
+      "a11y": "Wyłącz latarkę"
     }
   },
   "manual": {
-    "button": "Enter barcode manually",
-    "buttonMd": "Enter manually",
-    "title": "Enter barcode manually",
-    "label": "Barcode number",
-    "help": "Type the digits under the bars: 8 to 14 numbers.",
-    "submit": "Continue",
-    "error": "That does not look like a barcode. Check the number under the bars.",
-    "useAnyway": "Use it anyway"
+    "button": "Wpisz kod kreskowy ręcznie",
+    "buttonMd": "Wpisz ręcznie",
+    "title": "Wpisz kod kreskowy ręcznie",
+    "label": "Numer kodu kreskowego",
+    "help": "Wpisz cyfry pod kreskami: od 8 do 14 cyfr.",
+    "submit": "Dalej",
+    "error": "To nie wygląda na kod kreskowy. Sprawdź numer pod kreskami.",
+    "useAnyway": "Użyj mimo to"
   },
   "noBarcode": {
-    "button": "Add without barcode",
-    "sheetTitle": "Add without barcode",
-    "item": "An item",
-    "water": "A water container you fill yourself"
+    "button": "Dodaj bez kodu kreskowego",
+    "sheetTitle": "Dodaj bez kodu kreskowego",
+    "item": "Pozycja",
+    "water": "Pojemnik na wodę, który napełniasz sam"
   },
   "denied": {
-    "title": "Camera access is off",
-    "why": "MyPrepstock uses the camera only to read barcodes. No photos are taken and nothing is uploaded.",
-    "howSettings": "You can turn it on in Settings, or type the number under the barcode instead.",
-    "howBrowser": "You can turn it on in your browser's site settings for this page, or type the number under the barcode instead.",
-    "openSettings": "Open Settings"
+    "title": "Dostęp do aparatu jest wyłączony",
+    "why": "MyPrepstock używa aparatu tylko do odczytu kodów kreskowych. Nie robi zdjęć i niczego nie wysyła.",
+    "howSettings": "Możesz go włączyć w Ustawieniach albo zamiast tego wpisać numer pod kodem kreskowym.",
+    "howBrowser": "Możesz go włączyć w ustawieniach witryny w przeglądarce albo zamiast tego wpisać numer pod kodem kreskowym.",
+    "openSettings": "Otwórz Ustawienia"
   },
   "noCamera": {
-    "title": "No camera available",
-    "body": "MyPrepstock could not find a camera it can use. Type the number under the barcode instead."
+    "title": "Brak dostępnego aparatu",
+    "body": "MyPrepstock nie znalazł aparatu, którego może użyć. Zamiast tego wpisz numer pod kodem kreskowym."
   },
   "cameraInUse": {
-    "title": "The camera is busy",
-    "body": "Another app is using the camera. Close it and come back, or type the number under the barcode instead."
+    "title": "Aparat jest zajęty",
+    "body": "Inna aplikacja używa aparatu. Zamknij ją i wróć albo zamiast tego wpisz numer pod kodem kreskowym."
   },
   "engineFailed": {
-    "title": "The barcode reader could not start",
-    "body": "Type the number under the barcode instead. Restarting the app may fix the reader."
+    "title": "Nie udało się uruchomić czytnika kodów",
+    "body": "Zamiast tego wpisz numer pod kodem kreskowym. Ponowne uruchomienie aplikacji może naprawić czytnik."
   },
   "result": {
-    "read": "Barcode read: {barcode}",
-    "scanAgain": "Scan again"
+    "read": "Odczytano kod kreskowy: {barcode}",
+    "scanAgain": "Skanuj ponownie"
   }
 }

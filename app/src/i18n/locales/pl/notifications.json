@@ -1,29 +1,28 @@
 {
-  "_status": "untranslated",
-  "channel": "Reminders",
+  "channel": "Przypomnienia",
   "expiry": {
-    "title": "{position, select, first {Plan a replacement: {name}} second {Use soon: {name}} other {Use this week: {name}}}",
-    "titleMany": "{position, select, first {Plan a replacement: {count} items} second {Use soon: {count} items} other {Use this week: {count} items}}",
-    "body": "{quantity} in {place} {count, plural, one {expires} other {expire}} in {days, plural, one {# day} other {# days}}.",
-    "bodyMany": "{names} expire in {days, plural, one {# day} other {# days}}."
+    "title": "{position, select, first {Zaplanuj wymianę: {name}} second {Zużyj wkrótce: {name}} other {Zużyj w tym tygodniu: {name}}}",
+    "titleMany": "{position, select, first {Zaplanuj wymianę · pozycje: {count}} second {Zużyj wkrótce · pozycje: {count}} other {Zużyj w tym tygodniu · pozycje: {count}}}",
+    "body": "{quantity} ({place}): {count, plural, one {termin ważności upływa} few {terminy ważności upływają} many {terminy ważności upływają} other {termin ważności upływa}} za {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}.",
+    "bodyMany": "{names}: ważność upływa za {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}."
   },
   "refill": {
-    "title": "Refill soon: {name}",
-    "titleMany": "Refill soon: {count} items",
-    "body": "{quantity} in {place} {count, plural, one {is} other {are}} due for a refill in {days, plural, one {# day} other {# days}}.",
-    "bodyMany": "{names} are due for a refill in {days, plural, one {# day} other {# days}}."
+    "title": "Wkrótce wymiana wody: {name}",
+    "titleMany": "Wkrótce wymiana wody · pozycje: {count}",
+    "body": "{quantity} ({place}): {count, plural, one {termin wymiany wody upływa} few {terminy wymiany wody upływają} many {terminy wymiany wody upływają} other {termin wymiany wody upływa}} za {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}.",
+    "bodyMany": "{names}: wymiana wody za {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}."
   },
   "snooze": {
-    "title": "Reminder: {name}",
-    "expiry": "{quantity} in {place} {when, select, future {{count, plural, one {expires} other {expire}} in {days, plural, one {# day} other {# days}}} today {{count, plural, one {expires} other {expire}} today} other {expired {days, plural, one {# day} other {# days}} ago}}.",
-    "refill": "{quantity} in {place} {when, select, future {{count, plural, one {is} other {are}} due for a refill in {days, plural, one {# day} other {# days}}} today {{count, plural, one {is} other {are}} due for a refill today} other {{count, plural, one {was} other {were}} due for a refill {days, plural, one {# day} other {# days}} ago}}."
+    "title": "Przypomnienie: {name}",
+    "expiry": "{quantity} ({place}): {when, select, future {{count, plural, one {termin ważności upływa} few {terminy ważności upływają} many {terminy ważności upływają} other {termin ważności upływa}} za {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}} today {{count, plural, one {termin ważności upływa} few {terminy ważności upływają} many {terminy ważności upływają} other {termin ważności upływa}} dziś} other {{count, plural, one {termin ważności minął} few {terminy ważności minęły} many {terminy ważności minęły} other {termin ważności minął}} {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} temu}}.",
+    "refill": "{quantity} ({place}): {when, select, future {{count, plural, one {termin wymiany wody upływa} few {terminy wymiany wody upływają} many {terminy wymiany wody upływają} other {termin wymiany wody upływa}} za {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}} today {{count, plural, one {termin wymiany wody upływa} few {terminy wymiany wody upływają} many {terminy wymiany wody upływają} other {termin wymiany wody upływa}} dziś} other {{count, plural, one {termin wymiany wody minął} few {terminy wymiany wody minęły} many {terminy wymiany wody minęły} other {termin wymiany wody minął}} {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} temu}}."
   },
   "kit": {
-    "title": "Time for your kit review",
-    "body": "Check quantities, dates, water and batteries. About 10 minutes."
+    "title": "Czas na przegląd zapasów",
+    "body": "Sprawdź ilości, daty, wodę i baterie. Około 10 minut."
   },
   "names": {
-    "two": "{first} and {second}",
-    "more": "{first}, {second} and {count} more"
+    "two": "{first} i {second}",
+    "more": "{first}, {second} i {count} więcej"
   }
 }

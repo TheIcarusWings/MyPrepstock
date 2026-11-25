@@ -1,28 +1,55 @@
 {
-  "_status": "untranslated",
   "pt": {
-    "name": "Portugal",
-    "basedOn": "Based on ANEPC guidance.",
-    "disclaimer": "MyPrepstock is not affiliated with ANEPC.",
-    "sourceTitle": "Earthquakes: get prepared and protect yourself (ANEPC leaflet, in Portuguese)"
+    "name": "Portugalia",
+    "basedOn": "Na podstawie zaleceń ANEPC.",
+    "disclaimer": "MyPrepstock nie jest powiązany z ANEPC.",
+    "sourceTitle": "Trzęsienia ziemi: przygotuj się i chroń się (ulotka ANEPC, po portugalsku)"
   },
   "custom": {
-    "name": "Other / custom"
+    "name": "Inny / własny"
   },
   "essentials": {
-    "water": { "label": "Water" },
-    "food": { "label": "Non-perishable food" },
-    "firstAidKit": { "label": "First-aid kit" },
-    "medication": { "label": "Usual medication" },
-    "hygiene": { "label": "Personal hygiene products" },
-    "clothes": { "label": "Change of clothes" },
-    "radio": { "label": "Radio" },
-    "torch": { "label": "Torch" },
-    "whistle": { "label": "Whistle" },
-    "powerBank": { "label": "Phone power bank" },
-    "contacts": { "label": "Family and friends' contacts" },
-    "documents": { "label": "Copies of important documents" },
-    "cash": { "label": "Cash" },
-    "extinguisher": { "label": "Fire extinguisher" }
+    "water": {
+      "label": "Woda"
+    },
+    "food": {
+      "label": "Żywność o długim terminie ważności"
+    },
+    "firstAidKit": {
+      "label": "Apteczka"
+    },
+    "medication": {
+      "label": "Stale przyjmowane leki"
+    },
+    "hygiene": {
+      "label": "Środki higieny osobistej"
+    },
+    "clothes": {
+      "label": "Odzież na zmianę"
+    },
+    "radio": {
+      "label": "Radio"
+    },
+    "torch": {
+      "label": "Latarka"
+    },
+    "whistle": {
+      "label": "Gwizdek"
+    },
+    "powerBank": {
+      "label": "Powerbank do telefonu"
+    },
+    "contacts": {
+      "label": "Kontakty do rodziny i znajomych"
+    },
+    "documents": {
+      "label": "Kopie ważnych dokumentów"
+    },
+    "cash": {
+      "label": "Gotówka"
+    },
+    "extinguisher": {
+      "label": "Gaśnica"
+    }
   }
 }
