@@ -37,7 +37,8 @@ export default defineConfig({
     // Settings > About lists the third-party licences, read from node_modules at build time.
     thirdPartyLicenses(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // A new worker waits until the person taps Reload (architecture 16.4 E18); services/pwa/update.ts.
+      registerType: 'prompt',
       injectRegister: false,
       // The manifest is a static file in public/ (architecture §2).
       manifest: false,
@@ -49,8 +50,10 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: 'index.html',
         cleanupOutdatedCaches: true,
-        // The first visit must already be controlled so a reload straight after works offline.
-        skipWaiting: true,
+        // No skipWaiting: an update waits for the person's Reload (the first install has no
+        // previous worker, so it activates at once). clientsClaim makes the first visit controlled
+        // so a reload straight after works offline.
+        skipWaiting: false,
         clientsClaim: true,
       },
     }),

@@ -1,0 +1,53 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+.mp-update {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  top: calc(env(safe-area-inset-top, 0px) + 8px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 6px 6px 6px 16px;
+  border-radius: 14px;
+  background: var(--mp-toastb);
+  color: var(--mp-toastt);
+  font-size: 14px;
+  line-height: 20px;
+  box-shadow: 0 6px 20px rgba(12, 18, 16, 0.28);
+}
+
+.mp-update__text {
+  flex: 1;
+}
+
+.mp-update__action,
+.mp-update__close {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.mp-update__action {
+  padding: 0 12px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.mp-update__close {
+  min-width: 44px;
+  display: grid;
+  place-items: center;
+}
+
+.mp-update__close svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
