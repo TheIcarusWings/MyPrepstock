@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scan barcode</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./kit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.s.dk a{color:#E6ECE9}
+.s.dk a.btn.bw{color:#0F5C4D}
+a{color:#0F5C4D}
+.dk .tab{background:#141B18;border-top-color:#2B3531}
+.s.dk .ti{color:#C5CEC9}
+.s.dk .ti.sc{color:#fff}
+.dk .ti.sc>b{background:#fff;color:#0A4338}
+.dk .off>span{background:#2B3531;color:#E6ECE9}
+.cb{width:56px;height:56px;border-radius:28px;border:0;background:#2B3531;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+</style>
+</helmet>
+<main class="s dk" style="width: 390px; height: 844px; background: #0C1210; color: #fff">
+<div class="safe"></div>
+<div class="nav" style="padding: 0 16px">
+<h1 style="font-size: 22px; line-height: 28px; font-weight: 700">Scan</h1>
+<button type="button" class="off" aria-label="Offline. Scanning works. Known products fill in from this phone."><span><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-7.95A6 6 0 0 1 9 6.8M12.5 6A6 6 0 0 1 18 10a4 4 0 0 1 2.5 6.5M17 18H7M3 3l18 18"/></svg>Offline</span></button>
+</div>
+
+<div style="flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 0 24px">
+<span style="font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #9FACA6">Live camera preview</span>
+<a href="Add-1-Product-Found.dc.html" style="width: 310px; height: 190px; position: relative; display: flex; align-items: center; justify-content: center" aria-label="Viewfinder with a barcode in frame. In this prototype, tap to simulate a scan">
+<svg aria-hidden="true" width="310" height="190" viewBox="0 0 310 190" style="position: absolute; left: 0; top: 0; color: #fff"><path d="M2 34V14A12 12 0 0 1 14 2h20M276 2h20a12 12 0 0 1 12 12v20M308 156v20a12 12 0 0 1-12 12h-20M34 188H14A12 12 0 0 1 2 176v-20" stroke-width="3"/></svg>
+<div style="width: 232px; height: 104px; border-radius: 6px; background: #E9EEEB; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="200" height="72" viewBox="0 0 200 72" style="color: #14201C"><path d="M12 6v60M18 6v60M27 6v60M36 6v60M44 6v60M57 6v60M66 6v60M78 6v60M90 6v60M99 6v60M112 6v60M121 6v60M133 6v60M146 6v60M158 6v60M170 6v60M182 6v60M188 6v60" stroke-width="1.5" stroke-linecap="butt"/><path d="M22 6v60M40 6v60M51 6v60M72 6v60M84 6v60M105 6v60M127 6v60M139 6v60M152 6v60M164 6v60M176 6v60" stroke-width="3" stroke-linecap="butt"/></svg>
+</div>
+<div style="position: absolute; left: 18px; right: 18px; top: 94px; height: 2px; border-radius: 1px; background: #7FD1BC"></div>
+</a>
+<div style="display: flex; flex-direction: column; gap: 4px; text-align: center">
+<p style="font-size: 17px; line-height: 22px; font-weight: 600">Point at the barcode on the pack</p>
+<p style="font-size: 15px; line-height: 20px; color: #C5CEC9">It is read automatically. No need to tap.</p>
+</div>
+</div>
+
+<div style="margin: 0 16px; padding: 12px 14px; border-radius: 12px; background: #1B2420; display: flex; gap: 10px; align-items: flex-start">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="color: #C5CEC9; margin-top: 1px"><path d="M7 18a4 4 0 0 1-.6-7.95A6 6 0 0 1 9 6.8M12.5 6A6 6 0 0 1 18 10a4 4 0 0 1 2.5 6.5M17 18H7M3 3l18 18"/></svg>
+<p style="font-size: 14px; line-height: 19px; color: #E6ECE9; text-wrap: pretty">Scanning works offline. Products you have scanned before fill in from this phone. A new one can be named by hand and completed later.</p>
+</div>
+
+<div style="padding: 16px 16px 18px; display: flex; align-items: center; gap: 12px">
+<button type="button" class="cb" aria-label="Turn torch on" aria-pressed="false"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></button>
+<a class="btn bw" href="Add-1-Product-NotFound-Offline.dc.html" style="flex: 1; height: 56px; border-radius: 28px; padding: 0 12px; font-size: 16px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.1M9.5 10h.1M13 10h.1M16.5 10h.1M7 14h10"/></svg>Enter barcode manually</a>
+</div>
+<a href="Add-2-Name.dc.html" style="align-self: center; min-height: 44px; display: flex; align-items: center; margin: -14px 0 4px; color: #E6ECE9; font-size: 15px; font-weight: 500">Add without barcode</a>
+
+<nav class="tab" aria-label="Main">
+<a class="ti" href="Dashboard.dc.html"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Dashboard</span></a>
+<a class="ti" href="Inventory.dc.html"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg><span>Inventory</span></a>
+<a class="ti sc on" aria-current="page" href="Scan.dc.html"><b><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8v8M11 8v8M14 8v8M16.5 8v8"/></svg></b><span>Scan</span></a>
+<a class="ti" href="Expiring.dc.html"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Expiring</span><em>3</em></a>
+<a class="ti" href="Settings.dc.html"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.8"/><circle cx="12" cy="12" r="2.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span>Settings</span></a>
+</nav>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

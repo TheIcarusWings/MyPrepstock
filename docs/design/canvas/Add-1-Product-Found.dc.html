@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add: product found</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./kit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<main class="s {{tc}}" style="width: 390px; height: 844px; position: relative">
+<div class="cam"><span>Live camera preview</span><svg aria-hidden="true" width="230" height="120" viewBox="0 0 230 120" style="color: #fff"><path d="M2 30V14A12 12 0 0 1 14 2h20M196 2h20a12 12 0 0 1 12 12v16M228 90v16a12 12 0 0 1-12 12h-20M34 118H14A12 12 0 0 1 2 106V90" stroke-width="3"/></svg></div>
+
+<section class="sheet" aria-labelledby="pf">
+<span class="grab"></span>
+<div style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink2)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>Recognised from this phone · works offline</div>
+<div style="display: flex; gap: 14px; align-items: center; margin-top: 12px">
+<span class="ph" style="width: 72px; height: 72px">Photo</span>
+<div class="g" style="gap: 3px">
+<h1 id="pf" style="font-size: 22px; line-height: 28px; font-weight: 700">Água mineral 1.5 L</h1>
+<span class="d">[BRAND] · still water · bottle</span>
+<span class="d num">Barcode 5601045300150</span>
+</div>
+</div>
+
+<div class="grp" style="margin: 16px 0 0; padding: 12px 14px; flex-direction: row; gap: 12px; align-items: flex-start">
+<span class="ic"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg></span>
+<div class="g"><span style="font-size: 15px; line-height: 20px; font-weight: 600">You have 2 batches · 18 bottles</span><span class="d">Kept as Water, in bottles, usually in the Garage. We will only ask the date and how many.</span></div>
+</div>
+
+<div style="margin-top: 18px; display: flex; flex-direction: column; gap: 2px">
+<a class="btn" href="Add-4-Expiry.dc.html">Yes, add more</a>
+<a href="Add-2-Name.dc.html" style="min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500; text-decoration: none">Not this?</a>
+</div>
+</section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return { tc: (this.props.theme ?? 'dark') === 'light' ? 'light' : '' };
+}
+}
+</script>
+</body>
+</html>

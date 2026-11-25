@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Support MyPrepstock: tip jar</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./kit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.tp{height:44px;border:0;background:none;padding:0;display:inline-flex;align-items:center;cursor:pointer;flex:none}
+.tp>span{min-width:84px;height:34px;padding:0 14px;border-radius:17px;background:var(--pinet);color:var(--pined);font-size:15px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<main class="s {{tc}}" style="width: 390px; height: 844px; position: relative">
+<div class="safe"></div>
+<div style="padding: 48px 16px 10px"><h1 class="lt">Settings</h1></div>
+<h2 class="sec" style="padding-top: 8px">About</h2>
+<div class="grp">
+<div class="row" style="cursor: default"><span class="g"><span class="t">Support MyPrepstock</span><span class="d">Leave a tip. The app stays free, with no ads</span></span></div>
+<div class="row" style="cursor: default"><span class="t" style="flex: 1">Licence</span><span class="v">GPL-3.0</span></div>
+</div>
+
+<div class="dim"></div>
+<section class="sheet" aria-labelledby="sup">
+<span class="grab"></span>
+<div style="display: flex; align-items: center; gap: 12px">
+<span class="ic" style="width: 40px; height: 40px; border-radius: 12px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg></span>
+<h2 id="sup" style="font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: -0.3px">Support MyPrepstock</h2>
+</div>
+<p style="margin-top: 12px; font-size: 15px; line-height: 21px; color: var(--ink3); text-wrap: pretty">MyPrepstock is free and open source, with no ads and no account. If it is useful to your household, a tip helps cover the developer fees and the time to keep it maintained.</p>
+
+<div class="grp" style="margin: 18px 0 0">
+<div class="row" style="cursor: default"><span class="g"><span class="t">Small tip</span><span class="d">Thank you</span></span><button type="button" class="tp" aria-label="Small tip, price shown by the App Store"><span>[PRICE]</span></button></div>
+<div class="row" style="cursor: default"><span class="g"><span class="t">Medium tip</span><span class="d">Covers a month of fees</span></span><button type="button" class="tp" aria-label="Medium tip, price shown by the App Store"><span>[PRICE]</span></button></div>
+<div class="row" style="cursor: default"><span class="g"><span class="t">Large tip</span><span class="d">Very generous</span></span><button type="button" class="tp" aria-label="Large tip, price shown by the App Store"><span>[PRICE]</span></button></div>
+</div>
+<p style="margin-top: 10px; padding: 0 16px; font-size: 13px; line-height: 18px; color: var(--ink2); text-wrap: pretty">A one-time purchase through the App Store. Nothing unlocks: every feature is already free, and stays free.</p>
+<button type="button" class="btn b3" style="margin-top: 8px">Not now</button>
+</section>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return { tc: (this.props.theme ?? 'dark') === 'light' ? 'light' : '' };
+}
+}
+</script>
+</body>
+</html>

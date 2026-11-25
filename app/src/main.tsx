@@ -1,0 +1,56 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Entry point: creates the services and mounts <App> (docs/architecture.md 2.1, 11.4).
+import '@ionic/react/css/core.css';
+import '@ionic/react/css/normalize.css';
+import '@ionic/react/css/structure.css';
+import '@ionic/react/css/typography.css';
+import './ui/theme/fonts.css';
+import './ui/theme/tokens.css';
+import './ui/theme/material.css';
+import './ui/theme/ionic-map.css';
+import './ui/theme/global.css';
+
+import { isPlatform, setupIonicReact } from '@ionic/react';
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import App from './App';
+import { flagsEnabled, parseDevFlags } from './devFlags';
+import { initI18n } from './i18n';
+import { createServices } from './services';
+import { detectPlatform } from './services/platform/detect';
+import { getResolvedTheme, initAppearance, subscribeTheme } from './ui/theme/appearance';
+import { resolveMode, setAppMode } from './ui/theme/mode';
+
+async function bootstrap(): Promise<void> {
+  // 1. Appearance from the localStorage mirror (public/theme-init.js already did this before paint).
+  initAppearance();
+
+  const flags = parseDevFlags(window.location.search, flagsEnabled());
+  const mode = resolveMode(flags.mode, isPlatform('ios'));
+  setupIonicReact({ mode });
+  setAppMode(mode);
+
+  // 4. i18n (stored or device language until the settings row can be read, T4).
+  await initI18n();
+
+  const platform = detectPlatform();
+  const services = await createServices(platform, { fake: flags.fake });
+  services.platform.setStatusBarStyle(getResolvedTheme());
+  subscribeTheme(() => services.platform.setStatusBarStyle(getResolvedTheme()));
+
+  const root = document.getElementById('root');
+  if (!root) throw new Error('#root is missing from index.html');
+  createRoot(root).render(
+    <StrictMode>
+      <App services={services} />
+    </StrictMode>,
+  );
+
+  // The service worker serves the PWA offline; native builds ship their files inside the app.
+  if (import.meta.env.PROD && platform === 'web') {
+    const { registerSW } = await import('virtual:pwa-register');
+    registerSW({ immediate: true });
+  }
+}
+
+void bootstrap();

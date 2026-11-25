@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add flow prototype</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./kit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.s button.opt{width:100%;text-align:left}
+.s button.sm{border:0;background:none;padding:0;cursor:pointer}
+.s button.mo{width:100%}
+.s .qk{height:64px;width:100%;border:0;border-radius:12px;background:var(--pinet);color:var(--pined);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:17px;font-weight:700;cursor:pointer}
+.qk small{font-size:13px;font-weight:500}
+.yb{width:44px;height:44px;border:0;background:none;color:var(--pine);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.bs{width:72px;height:72px;border-radius:36px;border:0;background:var(--fill);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.tx{min-height:44px;border:0;background:none;color:var(--pine);font-size:15px;font-weight:500;cursor:pointer;padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.s .mo.dy{height:44px;font-size:15px}
+.demo{font-size:12px;line-height:16px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2);padding:16px 32px 8px}
+</style>
+</helmet>
+<main class="s {{tc}}" style="width: 390px; height: 844px; position: relative">
+
+<sc-if value="{{sScan}}" hint-placeholder-val="{{ true }}">
+<div class="cam" style="flex: none; height: 300px; padding-top: 96px"><span>Mock viewfinder</span><svg aria-hidden="true" width="230" height="120" viewBox="0 0 230 120" style="color: #fff"><path d="M2 30V14A12 12 0 0 1 14 2h20M196 2h20a12 12 0 0 1 12 12v16M228 90v16a12 12 0 0 1-12 12h-20M34 118H14A12 12 0 0 1 2 106V90" stroke-width="3"/></svg></div>
+<p class="demo">Prototype: choose what the camera sees</p>
+<div class="opts">
+<button type="button" class="opt" onClick="{{goKnown}}">Simulate: known product<span class="v">Água mineral 1.5 L</span></button>
+<button type="button" class="opt" onClick="{{goOffline}}">Simulate: new barcode (offline)</button>
+<button type="button" class="opt" onClick="{{goOnline}}">Simulate: new barcode (online)</button>
+</div>
+<p class="demo">Secondary actions in the app</p>
+<div class="opts">
+<button type="button" class="opt" onClick="{{goManual}}">Add without barcode</button>
+<button type="button" class="opt" onClick="{{goWater}}">Self-filled water container</button>
+</div>
+</sc-if>
+
+<sc-if value="{{sSheet}}" hint-placeholder-val="{{ false }}">
+<div class="cam"><span>Mock viewfinder</span><svg aria-hidden="true" width="230" height="120" viewBox="0 0 230 120" style="color: #fff"><path d="M2 30V14A12 12 0 0 1 14 2h20M196 2h20a12 12 0 0 1 12 12v16M228 90v16a12 12 0 0 1-12 12h-20M34 118H14A12 12 0 0 1 2 106V90" stroke-width="3"/></svg></div>
+<section class="sheet">
+<span class="grab"></span>
+<sc-if value="{{sFound}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink2)">Recognised from this phone · works offline</div>
+<div style="display: flex; gap: 14px; align-items: center; margin-top: 12px">
+<span class="ph" style="width: 72px; height: 72px">Photo</span>
+<div class="g" style="gap: 3px"><h1 style="font-size: 22px; line-height: 28px; font-weight: 700">Água mineral 1.5 L</h1><span class="d">[BRAND] · still water · bottle</span><span class="d num">Barcode 5601045300150</span></div>
+</div>
+<div class="grp" style="margin: 16px 0 0; padding: 12px 14px"><span style="font-size: 15px; line-height: 20px; font-weight: 600">You have 2 batches · 18 bottles</span><span class="d">Kept as Water, in bottles, usually in the Garage. We will only ask the date and how many.</span></div>
+<div style="margin-top: 18px; display: flex; flex-direction: column; gap: 2px">
+<button type="button" class="btn" onClick="{{next}}">Yes, add more</button>
+<button type="button" class="tx" onClick="{{goManual}}">Not this?</button>
+</div>
+</sc-if>
+<sc-if value="{{sNf}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{isOffline}}" hint-placeholder-val="{{ false }}"><span class="off" style="align-self: flex-start; cursor: default"><span>Offline</span></span></sc-if>
+<div style="display: flex; gap: 14px; align-items: center; margin-top: 6px">
+<span class="ph" style="width: 56px; height: 56px">Code</span>
+<div class="g" style="gap: 3px"><h1 style="font-size: 22px; line-height: 28px; font-weight: 700">{{nfTitle}}</h1><span class="d num">5601009920143</span></div>
+</div>
+<p style="margin-top: 14px; font-size: 15px; line-height: 21px; color: var(--ink3); text-wrap: pretty">{{nfBody}}</p>
+<div style="margin-top: 18px; display: flex; flex-direction: column; gap: 2px">
+<button type="button" class="btn" onClick="{{next}}">Name it</button>
+<button type="button" class="tx" onClick="{{restart}}">Scan again</button>
+</div>
+<sc-if value="{{isOnline}}" hint-placeholder-val="{{ false }}"><span class="d" style="text-align: center; padding-top: 4px">Optional: add it to Open Food Facts later</span></sc-if>
+</sc-if>
+</section>
+</sc-if>
+
+<sc-if value="{{sStep}}" hint-placeholder-val="{{ false }}">
+<div class="safe"></div>
+<div class="nav">
+<button type="button" class="nb" onClick="{{back}}" aria-label="Back"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Back</button>
+<button type="button" class="nb" onClick="{{restart}}">Start over</button>
+</div>
+<div class="sum" aria-label="Your answers so far. Tap one to change it">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="2">
+<button type="button" class="sm" onClick="{{c.go}}"><span class="num">{{c.label}}</span></button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{sName}}" hint-placeholder-val="{{ false }}">
+<h1 class="q"><label for="pn">What is it?</label></h1>
+<p class="qh">The name you would use at home. You can change it later.</p>
+<div style="margin: 0 16px; height: 60px; border-radius: 12px; background: var(--card); border: 1.5px solid var(--pine); display: flex; align-items: center; padding: 0 16px">
+<input id="pn" type="text" value="{{name}}" onChange="{{onName}}" autocomplete="off" placeholder="For example: Velas" style="border: 0; background: none; flex: 1; min-width: 0; height: 56px; font-size: 22px; font-weight: 600; padding: 0">
+</div>
+<sc-if value="{{isWater}}" hint-placeholder-val="{{ false }}">
+<p class="qh" style="padding: 14px 16px 0">Size of one container</p>
+<div style="display: flex; gap: 8px; padding: 0 16px" role="group" aria-label="Container size">
+<sc-for list="{{sizes}}" as="z" hint-placeholder-count="4"><button type="button" class="chip {{z.cls}}" onClick="{{z.pick}}"><span class="num">{{z.label}}</span></button></sc-for>
+</div>
+</sc-if>
+<div style="padding: 14px 16px 0; display: flex; flex-direction: column"><button type="button" class="btn" onClick="{{next}}">Continue</button></div>
+</sc-if>
+
+<sc-if value="{{sCat}}" hint-placeholder-val="{{ false }}">
+<h1 class="q">Which category?</h1>
+<p class="qh">One tap. This decides what it counts toward.</p>
+<div class="opts">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="7"><button type="button" class="opt {{c.cls}}" onClick="{{c.pick}}">{{c.label}}</button></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{sExp}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{isFill}}" hint-placeholder-val="{{ false }}">
+<h1 class="q">When did you fill it?</h1>
+<p class="qh">Self-filled water is rotated 6 months after the fill date.</p>
+<div class="opts">
+<sc-for list="{{fills}}" as="f" hint-placeholder-count="3"><button type="button" class="opt" onClick="{{f.pick}}">{{f.label}}<span class="v num">{{f.sub}}</span></button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{notFill}}" hint-placeholder-val="{{ false }}">
+<h1 class="q">When does it expire?</h1>
+<p class="qh">{{expHint}}</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 16px">
+<sc-for list="{{quick}}" as="k" hint-placeholder-count="3"><button type="button" class="qk" onClick="{{k.pick}}">{{k.top}}<small class="num">{{k.sub}}</small></button></sc-for>
+</div>
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 16px 2px">
+<button type="button" class="yb" onClick="{{yearPrev}}" aria-label="Previous year"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+<span class="num" style="font-size: 17px; font-weight: 600">{{year}}</span>
+<button type="button" class="yb" onClick="{{yearNext}}" aria-label="Next year"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 0 16px">
+<sc-for list="{{months}}" as="m" hint-placeholder-count="12"><button type="button" class="mo" onClick="{{m.pick}}">{{m.label}}</button></sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 16px 16px 0">
+<button type="button" class="opt" style="justify-content: center" onClick="{{noExp}}">No expiry</button>
+<button type="button" class="opt {{exactCls}}" style="justify-content: center" aria-pressed="{{exactOn}}" onClick="{{toggleExact}}">Exact date</button>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{sDay}}" hint-placeholder-val="{{ false }}">
+<h1 class="q">Which day?</h1>
+<p class="qh num">{{dayTitle}} · tap the day printed on the label.</p>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding: 0 16px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="30"><button type="button" class="mo dy num" onClick="{{d.pick}}">{{d.label}}</button></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{sQty}}" hint-placeholder-val="{{ false }}">
+<h1 class="q">{{qtyTitle}}</h1>
+<p class="qh">Count what you are putting away now.</p>
+<div style="padding: 20px 16px 0; display: flex; align-items: center; justify-content: center; gap: 28px">
+<button type="button" class="bs" onClick="{{qtyMinus}}" aria-label="Fewer"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<div style="display: flex; flex-direction: column; align-items: center; min-width: 96px">
+<output class="num" style="font-size: 72px; line-height: 76px; font-weight: 700; letter-spacing: -2px">{{qty}}</output>
+<span style="font-size: 17px; line-height: 22px; color: var(--ink3)">{{unit}}</span>
+</div>
+<button type="button" class="bs" onClick="{{qtyPlus}}" aria-label="More"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+<div style="display: flex; justify-content: center; gap: 8px; padding: 12px 16px 0">
+<sc-for list="{{packs}}" as="p" hint-placeholder-count="3"><button type="button" class="chip {{p.cls}}" onClick="{{p.pick}}"><span class="num">{{p.label}}</span></button></sc-for>
+</div>
+<p class="num" style="padding: 14px 32px 0; text-align: center; font-size: 15px; line-height: 20px; color: var(--ink3)">{{qtyHint}}</p>
+<div style="padding: 22px 16px 0; display: flex; flex-direction: column"><button type="button" class="btn" onClick="{{qtyDone}}">Done</button></div>
+</sc-if>
+
+<sc-if value="{{sLoc}}" hint-placeholder-val="{{ false }}">
+<h1 class="q">Where will you keep it?</h1>
+<p class="qh">One tap. Next time this product goes here without asking.</p>
+<div class="opts">
+<sc-for list="{{locs}}" as="l" hint-placeholder-count="4"><button type="button" class="opt {{l.cls}}" onClick="{{l.pick}}">{{l.label}}<span class="v">{{l.tag}}</span></button></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{sSaved}}" hint-placeholder-val="{{ false }}">
+<div class="safe"></div>
+<div style="padding: 56px 16px 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center">
+<span style="width: 64px; height: 64px; border-radius: 32px; background: var(--pinet); color: var(--pined); display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+<h1 style="font-size: 28px; line-height: 34px; font-weight: 700">Added</h1>
+</div>
+<div class="grp" style="margin-top: 20px">
+<div class="row" style="cursor: default; min-height: 64px"><span class="g"><span class="t" style="font-weight: 600">{{sName2}}</span><span class="d num">{{sLine}}</span></span></div>
+<div class="row" style="cursor: default; min-height: 64px"><span class="g"><span class="t">{{sBatch}}</span><span class="d">{{sBatchSub}}</span></span></div>
+<div class="row" style="cursor: default; min-height: 64px"><span class="g"><span class="t num">{{sCover}}</span><span class="d num">{{sCoverSub}}</span></span></div>
+</div>
+<sc-if value="{{askUsual}}" hint-placeholder-val="{{ false }}">
+<div class="grp" style="margin-top: 12px; padding: 12px 16px 6px; gap: 4px">
+<span class="t" style="font-weight: 600">{{usualQ}}</span>
+<div style="display: flex; gap: 8px"><button type="button" class="tx" style="padding: 0 12px 0 0" onClick="{{usualYes}}">Yes</button><button type="button" class="tx" onClick="{{usualNo}}">Not now</button></div>
+</div>
+</sc-if>
+<sc-if value="{{usualAnswered}}" hint-placeholder-val="{{ false }}"><p class="foot">{{usualDone}}</p></sc-if>
+<div class="grp" style="margin-top: 12px">
+<button type="button" class="row" onClick="{{toggleDetails}}"><span class="g"><span class="t">Add details</span><span class="d">{{detailsText}}</span></span></button>
+</div>
+<div class="bar">
+<button type="button" class="btn" onClick="{{restart}}">Scan next</button>
+<button type="button" class="btn b3" onClick="{{restart}}">Done</button>
+</div>
+</sc-if>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { step: 'scan', kind: '', name: '', cat: '', expKey: '', expLabel: '', expText: '', expDay: 0, qty: 1, qd: false, loc: '', ret: '', year: 2027, exact: false, py: 2027, pm: 0, details: false, size: 10, usual: '' };
+
+order(kind) {
+if (kind === 'known') return ['found', 'exp', 'qty', 'saved'];
+if (kind === 'offline' || kind === 'online') return ['nf', 'name', 'cat', 'exp', 'qty', 'loc', 'saved'];
+if (kind === 'water') return ['name', 'exp', 'qty', 'loc', 'saved'];
+return ['name', 'cat', 'exp', 'qty', 'loc', 'saved'];
+}
+
+renderVals() {
+var self = this, s = this.state;
+var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+var order = this.order(s.kind);
+var cur = s.step === 'day' ? 'exp' : s.step;
+function set(p) { self.setState(p); }
+function advance(patch) {
+var p = patch || {};
+var i = order.indexOf(cur);
+p.step = s.ret || order[Math.min(i + 1, order.length - 1)];
+p.ret = '';
+set(p);
+}
+function start(kind) {
+var base = { kind: kind, cat: '', expKey: '', expLabel: '', expText: '', expDay: 0, qd: false, loc: '', ret: '', year: 2027, exact: false, details: false, size: 10, usual: '' };
+if (kind === 'known') { base.name = 'Água mineral 1.5 L'; base.cat = 'Water'; base.qty = 12; base.loc = 'Garage'; }
+else if (kind === 'water') { base.name = 'Jerrican 10 L'; base.cat = 'Water'; base.qty = 2; }
+else if (kind === 'manual') { base.name = ''; base.qty = 1; }
+else { base.name = 'Barras de cereais'; base.qty = 6; }
+base.step = self.order(kind)[0];
+set(base);
+}
+function restart() { set({ step: 'scan', kind: '', ret: '' }); }
+function back() {
+if (s.ret) { set({ step: s.ret, ret: '' }); return; }
+if (s.step === 'day') { set({ step: 'exp' }); return; }
+var i = order.indexOf(s.step);
+if (i <= 0) { restart(); return; }
+set({ step: order[i - 1] });
+}
+function jump(target) { set({ step: target, ret: cur }); }
+function lastDay(y, m) { return new Date(y, m + 1, 0).getDate(); }
+function pickMonth(y, m) {
+if (s.exact) { set({ step: 'day', py: y, pm: m }); return; }
+advance({ expKey: y + '-' + (m + 1), expLabel: MON[m] + ' ' + y, expDay: 0, expText: 'Expires ' + lastDay(y, m) + ' ' + MON[m] + ' ' + y });
+}
+function pickDay(d) {
+advance({ expKey: s.py + '-' + (s.pm + 1), expLabel: d + ' ' + MON[s.pm] + ' ' + s.py, expDay: d, expText: 'Expires ' + d + ' ' + MON[s.pm] + ' ' + s.py });
+}
+function fmt(n) { return (Math.round(n * 10) / 10).toString(); }
+
+var unit = s.kind === 'known' ? 'bottles' : (s.kind === 'water' ? (s.qty === 1 ? 'jerrican' : 'jerricans') : (s.qty === 1 ? 'unit' : 'units'));
+var stepQ = 1;
+var litres = s.kind === 'known' ? s.qty * 1.5 : (s.kind === 'water' ? s.qty * s.size : null);
+var sizes = [5, 10, 20, 15].map(function (z, i) { return { label: i === 3 ? 'Other' : z + ' L', cls: s.size === z ? 'on' : '', pick: function () { set({ size: z }); } }; });
+
+var chips = [];
+if (s.name && s.step !== 'name') chips.push({ label: s.name, go: function () { jump(s.kind === 'known' ? 'found' : 'name'); } });
+if (s.cat && s.kind !== 'known' && s.kind !== 'water' && s.step !== 'cat') chips.push({ label: s.cat, go: function () { jump('cat'); } });
+if (s.expLabel && cur !== 'exp') chips.push({ label: s.expLabel, go: function () { jump('exp'); } });
+if (s.qd && s.step !== 'qty') chips.push({ label: s.kind === 'water' ? (s.qty + ' × ' + s.size + ' L') : (s.qty + ' ' + unit), go: function () { jump('qty'); } });
+if (s.loc && s.step !== 'loc') chips.push({ label: s.loc, go: function () { jump('loc'); } });
+
+var cats = ['Water', 'Food', 'Medicine & first aid', 'Light & power', 'Fuel & cooking', 'Pets', 'Tools & other'].map(function (c) {
+return { label: c, cls: s.cat === c ? 'on' : '', pick: function () { advance({ cat: c }); } };
+});
+var quick = [[6, 4, 2027], [12, 10, 2027], [24, 10, 2028]].map(function (q) {
+return { top: q[0] === 6 ? '+6 mo' : (q[0] === 12 ? '+1 yr' : '+2 yr'), sub: MON[q[1]] + ' ' + q[2], pick: function () {
+advance({ expKey: q[2] + '-' + (q[1] + 1), expLabel: MON[q[1]] + ' ' + q[2], expDay: 0, expText: 'Expires ' + lastDay(q[2], q[1]) + ' ' + MON[q[1]] + ' ' + q[2] });
+} };
+});
+var months = MON.map(function (m, i) { return { label: m, pick: function () { pickMonth(s.year, i); } }; });
+var days = [];
+for (var d = 1; d <= lastDay(s.py, s.pm); d++) { (function (dd) { days.push({ label: String(dd), pick: function () { pickDay(dd); } }); })(d); }
+var fills = [['Today', '24 Nov 2026', '24 May 2027'], ['Yesterday', '23 Nov 2026', '23 May 2027'], ['A week ago', '17 Nov 2026', '17 May 2027']].map(function (f) {
+return { label: f[0] + ' · ' + f[1], sub: 'refill by ' + f[2], pick: function () { advance({ expKey: 'fill', expLabel: 'Filled ' + f[1].slice(0, 6), expDay: 0, expText: 'filled ' + f[1] + ' · refill by ' + f[2] }); } };
+});
+var packs = (s.kind === 'water' ? [1, 2, 4] : [6, 12, 24]).map(function (n) {
+return { label: String(n), cls: s.qty === n ? 'on' : '', pick: function () { set({ qty: n }); } };
+});
+var lastLoc = 'Pantry';
+var locs = ['Pantry', 'Garage', 'Go-bag', 'Bathroom'].map(function (l) {
+var on = s.loc ? s.loc === l : l === lastLoc;
+return { label: l, cls: on ? 'on' : '', tag: (!s.loc && l === lastLoc) ? 'Last used' : (s.kind === 'known' && l === 'Garage' ? 'Usual place' : ''), pick: function () { advance({ loc: l }); } };
+});
+
+var qtyHint = s.kind === 'water' ? (s.qty + ' × ' + s.size + ' L = ' + fmt(litres) + ' L, about ' + fmt(litres / 10) + ' days of water. Each container keeps its fill date.') : litres !== null ? (s.qty + ' ' + unit + ' = ' + fmt(litres) + ' L, about ' + fmt(litres / 10) + ' days of water for your household.') : 'You can change the unit under Add details.';
+
+var merge = s.kind === 'known' && s.expKey === '2027-11' && (s.expDay === 0 || s.expDay === 30) && s.loc === 'Garage';
+var sBatch = '', sBatchSub = '';
+if (s.kind === 'known') {
+sBatch = merge ? ('Added to your Garage batch (Nov 2027): 12 → ' + (12 + s.qty) + ' bottles') : ('New batch · ' + s.loc + ' · ' + s.expLabel);
+sBatchSub = merge ? 'Same expiry date and same place, so it joins the existing batch' : 'Different date or place from your existing batches';
+} else {
+sBatch = 'New product · first batch';
+sBatchSub = s.kind === 'water' ? (s.loc + ' · each container keeps its fill date for rotation') : (s.kind === 'offline') ? 'Barcode saved. Details are suggested when you are next online' : (s.kind === 'online' ? 'Barcode remembered on this phone' : 'No barcode. Remembered by name');
+}
+var sCover = '', sCoverSub = '';
+if (litres !== null) {
+var total = 52.5 + litres;
+sCover = 'Water cover: 5.2 → ' + (Math.floor(total) / 10).toFixed(1) + ' days';
+sCoverSub = fmt(total) + ' L of 70 L' + (total >= 70 ? '. Your 7-day water target is met' : '. ' + fmt(70 - total) + ' L still short');
+} else if (s.cat === 'Food') {
+sCover = 'Not counted in food cover yet'; sCoverSub = 'Add kcal under details and it will count. Food stays at 6.0 days';
+} else if (s.cat === 'Water') {
+sCover = 'Not counted in water cover yet'; sCoverSub = 'Add the volume under details and it will count';
+} else {
+sCover = 'Water and food cover unchanged'; sCoverSub = 'This category counts toward the essentials checklist';
+}
+
+return {
+tc: (this.props.theme ?? 'dark') === 'light' ? 'light' : '',
+sScan: s.step === 'scan', sFound: s.step === 'found', sNf: s.step === 'nf', sSheet: s.step === 'found' || s.step === 'nf',
+sStep: ['name', 'cat', 'exp', 'day', 'qty', 'loc'].indexOf(s.step) >= 0,
+sName: s.step === 'name', sCat: s.step === 'cat', sExp: s.step === 'exp', sDay: s.step === 'day', sQty: s.step === 'qty', sLoc: s.step === 'loc', sSaved: s.step === 'saved',
+isOffline: s.kind === 'offline', isOnline: s.kind === 'online',
+nfTitle: s.kind === 'offline' ? 'New barcode, saved' : 'We don’t know this product yet',
+nfBody: s.kind === 'offline' ? 'This product has not been scanned on this phone before, and the name cannot be looked up without internet. Give it a name and carry on. Details are suggested next time the app is open and online, and never overwrite what you typed.' : 'Open Food Facts has no entry for this barcode. Give it a name and this phone will remember it, so the next scan fills in by itself.',
+goKnown: function () { start('known'); }, goOffline: function () { start('offline'); }, goOnline: function () { start('online'); }, goManual: function () { start('manual'); }, goWater: function () { start('water'); },
+next: function () { advance({}); }, back: back, restart: restart, chips: chips,
+name: s.name, onName: function (e) { set({ name: e.target.value }); },
+cats: cats,
+isFill: s.kind === 'water', notFill: s.kind !== 'water',
+expHint: s.exact ? 'Exact date is on: pick the month, then the day.' : 'Tap a month. The day is set to the end of that month.',
+quick: quick, months: months, year: s.year,
+yearPrev: function () { set({ year: Math.max(2026, s.year - 1) }); }, yearNext: function () { set({ year: s.year + 1 }); },
+noExp: function () { advance({ expKey: 'none', expLabel: 'No expiry', expDay: 0, expText: 'No expiry' }); },
+exactOn: s.exact, exactCls: s.exact ? 'on' : '', toggleExact: function () { set({ exact: !s.exact }); },
+days: days, dayTitle: MON[s.pm] + ' ' + s.py, fills: fills,
+qty: s.qty, unit: unit, packs: packs, qtyHint: qtyHint,
+qtyMinus: function () { set({ qty: Math.max(stepQ, s.qty - stepQ) }); }, qtyPlus: function () { set({ qty: s.qty + stepQ }); },
+qtyDone: function () { advance({ qd: true }); },
+locs: locs,
+sName2: s.name || 'Unnamed item', sLine: s.kind === 'water' ? (s.qty + ' × ' + s.size + ' L jerrican · ' + s.expText) : (s.qty + ' ' + unit + ' · ' + s.loc + ' · ' + s.expText),
+isWater: s.kind === 'water', sizes: sizes, qtyTitle: s.kind === 'water' ? 'How many containers?' : 'How many?',
+askUsual: s.kind === 'known' && s.loc !== 'Garage' && s.usual === '', usualAnswered: s.kind === 'known' && s.loc !== 'Garage' && s.usual !== '',
+usualQ: 'Make ' + s.loc + ' the usual place for Água mineral 1.5 L?',
+usualYes: function () { set({ usual: 'yes' }); }, usualNo: function () { set({ usual: 'no' }); },
+usualDone: s.usual === 'yes' ? (s.loc + ' is now the usual place for this product.') : 'Garage stays the usual place.',
+sBatch: sBatch, sBatchSub: sBatchSub, sCover: sCover, sCoverSub: sCoverSub,
+detailsText: s.details ? 'Note, kcal, volume and unit would open here' : 'Optional: a note, kcal, unit',
+toggleDetails: function () { set({ details: !s.details }); }
+};
+}
+}
+</script>
+</body>
+</html>

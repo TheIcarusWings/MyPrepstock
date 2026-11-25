@@ -1,0 +1,141 @@
+/* MyPrepstock design kit — "Quiet Ledger"
+   System type, pine accent, hairline grouped lists, tabular numbers.
+   Shared by every phone artboard on this canvas.
+   Theme: the first block holds the light tokens; the second block overrides them with the dark tokens
+   unless the root carries class "light". On this canvas every artboard has a "theme" tweak that
+   defaults to dark. In the app itself, Appearance defaults to System (follows the OS). */
+.s{
+--bg:#EEF1EF;--card:#FFFFFF;--sheet:#EEF1EF;--fill:#E0E6E2;--line:#DCE2DE;--track:#D5DDD8;--outline:#C9D1CC;
+--ink:#14201C;--ink2:#4D5A55;--ink3:#33403B;
+--pine:#0F5C4D;--onpine:#FFFFFF;--pined:#0A4338;--pinet:#DBEAE4;--danger:#8C2A1A;
+--srch:#DCE3DF;--tabbg:rgba(255,255,255,.96);--swoff:#77837D;--segon:#FFFFFF;--chev:#7C8782;
+--bxb:#8C2A1A;--bxt:#FFFFFF;
+--b7b:#F4D29C;--b7t:#4F2B00;--b7l:#B5761F;
+--b30b:#F4EED3;--b30t:#4A4000;--b30l:#D9CC8C;
+--b90b:#FFFFFF;--b90t:#33403B;--b90l:#98A39E;
+--btob:#E0E6E2;--btot:#33403B;
+--toastb:#14201C;--toastt:#FFFFFF;--toasta:#9FE0CD;
+box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,"Segoe UI",sans-serif;font-size:17px;line-height:22px;-webkit-font-smoothing:antialiased}
+/* Dark: toned near-black ground, elevated surfaces lighter (iOS semantic behaviour), accent brightened,
+   status ladder inverted so the most urgent state is still the strongest contrast. */
+.s:not(.light){
+--bg:#0E1412;--card:#1A2320;--sheet:#161E1B;--fill:#2A3531;--line:#2F3A36;--track:#34403B;--outline:#46524D;
+--ink:#F1F5F3;--ink2:#A9B5AF;--ink3:#CDD6D1;
+--pine:#6FCDB5;--onpine:#06241D;--pined:#BFEBDD;--pinet:#1F3D35;--danger:#FF9B88;
+--srch:#232D29;--tabbg:rgba(20,28,25,.96);--swoff:#5D6964;--segon:#46524D;--chev:#8A9590;
+--bxb:#FFB4A4;--bxt:#4A0E04;
+--b7b:#7A5210;--b7t:#FFF1D6;--b7l:#C9933A;
+--b30b:#3D3A1C;--b30t:#EFE6B0;--b30l:#6E6830;
+--b90b:#1A2320;--b90t:#CDD6D1;--b90l:#7C8782;
+--btob:#2A3531;--btot:#CDD6D1;
+--toastb:#E6ECE9;--toastt:#14201C;--toasta:#0A4338}
+.s *{box-sizing:border-box}
+.s button,.s input,.s select{font:inherit;color:inherit}
+.s p,.s h1,.s h2,.s h3{margin:0}
+.s svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.s a{color:var(--pine)}
+
+/* structure */
+.safe{height:54px;flex:none}
+.nav{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 8px;gap:8px}
+.s .nb{min-width:44px;height:44px;border:0;background:none;color:var(--pine);display:inline-flex;align-items:center;justify-content:center;gap:2px;font-size:17px;padding:0 8px;cursor:pointer;text-decoration:none;flex:none}
+.nt{font-size:17px;font-weight:600}
+.lt{font-size:34px;line-height:41px;font-weight:700;letter-spacing:-.4px}
+.hd{padding:4px 16px 8px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+.sec{font-size:13px;line-height:18px;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em;padding:22px 32px 8px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex:none}
+.foot{font-size:13px;line-height:18px;color:var(--ink2);padding:8px 32px 0;flex:none;text-wrap:pretty}
+
+/* grouped lists */
+.grp{background:var(--card);border-radius:12px;margin:0 16px;overflow:hidden;display:flex;flex-direction:column;flex:none}
+.s .row{min-height:52px;padding:9px 16px;display:flex;align-items:center;gap:12px;background:none;border:0;border-top:1px solid var(--line);text-align:left;width:100%;text-decoration:none;color:var(--ink);cursor:pointer}
+.s .row:first-child{border-top:0}
+.g{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.t{font-size:17px;line-height:22px}
+.d{font-size:13px;line-height:18px;color:var(--ink2)}
+.v{font-size:17px;color:var(--ink2);white-space:nowrap;flex:none}
+.num{font-variant-numeric:tabular-nums}
+.ic{width:30px;height:30px;border-radius:8px;background:var(--pinet);color:var(--pined);display:flex;align-items:center;justify-content:center;flex:none}
+.ch{color:var(--chev);flex:none;display:flex}
+
+/* buttons */
+.btn{height:50px;border-radius:12px;border:0;background:var(--pine);font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;text-decoration:none;padding:0 18px;flex:none}
+.s .btn{color:var(--onpine)}
+.s .btn.b2{background:var(--pinet);color:var(--pined)}
+.s .btn.b3{background:none;color:var(--pine)}
+.s .btn.bw{background:#FFFFFF;color:#0F5C4D}
+
+/* chips: 44 px hit area, 34 px visible pill */
+.chip{min-height:44px;border:0;background:none;padding:0;display:inline-flex;align-items:center;cursor:pointer;flex:none}
+.chip>span{height:34px;padding:0 14px;border-radius:17px;background:var(--card);border:1px solid var(--outline);font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.chip.on>span{background:var(--pine);border-color:var(--pine);color:var(--onpine);font-weight:600}
+
+/* status badges: a lightness ladder plus icon and label, never hue alone */
+.bd{height:24px;padding:0 8px 0 6px;border-radius:7px;font-size:12px;line-height:16px;font-weight:600;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;flex:none;border:1px solid transparent}
+.bx{background:var(--bxb);color:var(--bxt)}
+.b7{background:var(--b7b);color:var(--b7t);border-color:var(--b7l)}
+.b30{background:var(--b30b);color:var(--b30t);border-color:var(--b30l)}
+.b90{background:var(--b90b);color:var(--b90t);border-color:var(--b90l)}
+.bok{color:var(--pined);padding-left:0}
+.bto{background:var(--btob);color:var(--btot)}
+.buf{background:var(--pinet);color:var(--pined);padding:0 8px}
+
+/* offline indicator: shown only while offline; neutral, never alarming */
+.off{min-height:44px;border:0;background:none;padding:0;display:inline-flex;align-items:center;cursor:pointer;flex:none}
+.off>span{height:28px;padding:0 11px 0 8px;border-radius:14px;background:var(--srch);color:var(--ink3);font-size:13px;font-weight:600;display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
+/* quiet variant for screens where nothing needs a connection (Dashboard): icon and word, no pill */
+.off.q>span{background:none;padding:0;color:var(--ink2);font-weight:500}
+
+/* pinned bottom action bar, bottom sheet, toast */
+.bar{margin-top:auto;flex:none;padding:12px 16px 46px;background:var(--tabbg);border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.dim{position:absolute;inset:0;background:rgba(12,18,16,.45)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--sheet);border-radius:20px 20px 0 0;padding:8px 16px 46px;display:flex;flex-direction:column}
+.grab{width:36px;height:5px;border-radius:3px;background:var(--chev);align-self:center;margin-bottom:14px;flex:none}
+.toast{margin:0 12px 10px;flex:none;min-height:52px;border-radius:14px;background:var(--toastb);color:var(--toastt);display:flex;align-items:center;gap:8px;padding:4px 6px 4px 16px;font-size:15px;line-height:20px;box-shadow:0 6px 20px rgba(12,18,16,.28)}
+.toast button{min-width:64px;height:44px;border:0;background:none;color:var(--toasta);font-size:15px;font-weight:700;cursor:pointer;flex:none}
+
+/* controls */
+.stp{display:inline-flex;align-items:center;background:var(--fill);border-radius:10px;flex:none}
+.stp button{width:44px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.stp output{min-width:34px;text-align:center;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+.seg{display:flex;background:var(--fill);border-radius:10px;padding:2px;gap:2px;flex:none}
+.seg button{flex:1;height:44px;border:0;border-radius:8px;background:none;font-size:15px;font-weight:500;cursor:pointer;white-space:nowrap}
+.seg button.on{background:var(--segon);font-weight:600;box-shadow:0 1px 3px rgba(20,32,28,.18)}
+.sw{width:51px;height:44px;border:0;background:none;padding:0;flex:none;display:flex;align-items:center;cursor:pointer}
+.sw>span{width:51px;height:31px;border-radius:16px;background:var(--swoff);position:relative;display:block}
+.sw>span::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sw.on>span{background:var(--pine)}
+.sw.on>span::after{left:22px}
+.sw.na{opacity:.45;cursor:default}
+.mt{height:10px;border-radius:5px;background:var(--track);position:relative;overflow:hidden;flex:none}
+.mt>i{position:absolute;left:0;top:0;bottom:0;background:var(--pine);border-radius:5px}
+.in{border:0;background:none;font-size:17px;text-align:right;flex:1;min-width:0;height:34px;padding:0}
+.in::placeholder{color:var(--ink2)}
+.lab{font-size:17px;flex:none}
+.srch{height:44px;margin:0 16px;border-radius:10px;background:var(--srch);display:flex;align-items:center;gap:6px;padding:0 10px;color:var(--ink2);flex:none}
+.srch input{border:0;background:none;flex:1;min-width:0;height:44px;font-size:17px}
+.srch input::placeholder{color:var(--ink2)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.days i{height:12px;border-radius:4px;background:var(--track)}
+.days i.f{background:var(--pine)}
+
+/* tab bar: 49 px bar + 34 px home-indicator safe area (left blank) */
+.tab{margin-top:auto;flex:none;height:84px;padding:0 4px 34px;background:var(--tabbg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center}
+.s .ti{height:49px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;line-height:12px;font-weight:500;color:var(--ink2);text-decoration:none;position:relative}
+.s .ti.on{color:var(--pine);font-weight:700}
+.s .ti.sc{color:var(--pined);font-weight:600}
+.ti.sc>b{width:56px;height:32px;border-radius:16px;background:var(--pine);color:var(--onpine);display:flex;align-items:center;justify-content:center}
+.ti em{position:absolute;top:1px;left:calc(50% + 5px);min-width:17px;height:17px;border-radius:9px;background:var(--bxb);color:var(--bxt);font-size:11px;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px}
+
+/* add flow: one question per step. Answered steps collapse into summary chips; options are links that advance. */
+.sum{display:flex;flex-wrap:wrap;gap:0 8px;padding:0 16px;flex:none}
+.sm{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.sm>span{height:32px;padding:0 12px;border-radius:8px;background:var(--fill);color:var(--ink3);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.q{font-size:28px;line-height:34px;font-weight:700;letter-spacing:-.3px;padding:14px 16px 6px;text-wrap:balance}
+.qh{font-size:15px;line-height:20px;color:var(--ink2);padding:0 16px 16px;text-wrap:pretty}
+.opts{display:flex;flex-direction:column;gap:8px;padding:0 16px;flex:none}
+.s .opt{min-height:56px;border-radius:12px;background:var(--card);color:var(--ink);display:flex;align-items:center;gap:12px;padding:8px 16px;font-size:17px;font-weight:500;text-decoration:none;border:1.5px solid transparent;cursor:pointer}
+.s .opt.on{border-color:var(--pine)}
+.opt .v{font-size:15px;margin-left:auto}
+.s .mo{height:52px;border-radius:10px;background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:500;text-decoration:none;border:0;cursor:pointer}
+.cam{flex:1;min-height:0;background:#0C1210;color:#9FACA6;display:flex;flex-direction:column;align-items:center;padding-top:150px;gap:16px;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.ph{border-radius:12px;background:var(--fill);color:var(--ink2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex:none}

@@ -1,0 +1,63 @@
+// SPDX-License-Identifier: GPL-3.0-only
+import { describe, expect, it } from 'vitest';
+import {
+  formatInteger,
+  formatKcal,
+  formatMass,
+  formatVolume,
+  massParts,
+  parseMassInput,
+  parseVolumeInput,
+  roundHalfUp,
+  volumeParts,
+  wholeDays,
+} from '../../../src/domain/units';
+
+describe('§5.1 units: display table', () => {
+  it.each([
+    [500, 'metric', '500 ml'],
+    [1500, 'metric', '1.5 L'],
+    [70000, 'metric', '70 L'],
+    [52500, 'metric', '52.5 L'],
+    [1000, 'metric', '1 L'],
+    [500, 'imperial', '16.9 fl oz'],
+    [52500, 'imperial', '13.9 gal'],
+  ] as const)('formatVolume(%i, %s) = %s', (ml, system, expected) => {
+    expect(formatVolume(ml, system)).toBe(expected);
+  });
+  it.each([
+    [250, 'metric', '250 g'],
+    [3000, 'metric', '3 kg'],
+    [250, 'imperial', '8.8 oz'],
+    [3000, 'imperial', '6.6 lb'],
+  ] as const)('formatMass(%i, %s) = %s', (g, system, expected) => {
+    expect(formatMass(g, system)).toBe(expected);
+  });
+  it('formatKcal 32480 = "32,480 kcal"', () => {
+    expect(formatKcal(32480)).toBe('32,480 kcal');
+    expect(formatKcal(900)).toBe('900 kcal');
+    expect(formatInteger(1234567)).toBe('1,234,567');
+  });
+  it('parts expose value and unit', () => {
+    expect(volumeParts(1500, 'metric')).toEqual({ value: 1.5, unit: 'L' });
+    expect(massParts(250, 'metric')).toEqual({ value: 250, unit: 'g' });
+  });
+  it('rounds half up and floors headline days', () => {
+    expect(roundHalfUp(2.25, 1)).toBe(2.3);
+    expect(roundHalfUp(0.05, 1)).toBe(0.1);
+    expect(wholeDays(5.2)).toBe(5);
+    expect(wholeDays(6.0)).toBe(6);
+  });
+  it('parses metric input', () => {
+    expect(parseVolumeInput('1.5 L')).toBe(1500);
+    expect(parseVolumeInput('1,5l')).toBe(1500);
+    expect(parseVolumeInput('500 ml')).toBe(500);
+    expect(parseVolumeInput('500')).toBe(500);
+    expect(parseVolumeInput('2 gal')).toBeNull();
+    expect(parseVolumeInput('abc')).toBeNull();
+    expect(parseMassInput('3 kg')).toBe(3000);
+    expect(parseMassInput('250g')).toBe(250);
+    expect(parseMassInput('250')).toBe(250);
+    expect(parseMassInput('3 lb')).toBeNull();
+  });
+});

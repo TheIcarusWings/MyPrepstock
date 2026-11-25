@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add: location</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./kit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.opt svg{color:var(--pine)}
+</style>
+</helmet>
+<main class="s {{tc}}" style="width: 390px; height: 844px">
+<div class="safe"></div>
+<div class="nav">
+<a class="nb" href="Add-5-Quantity.dc.html" aria-label="Back"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></a>
+<span class="d" style="font-weight: 600">Add item</span>
+<a class="nb" href="Scan.dc.html" aria-label="Cancel adding this item"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+</div>
+<div class="sum" aria-label="Your answers so far. Tap one to change it">
+<a class="sm" href="Add-2-Name.dc.html" aria-label="Name: Barras de cereais. Change"><span>Barras de cereais</span></a>
+<a class="sm" href="Add-3-Category.dc.html" aria-label="Category: Food. Change"><span>Food</span></a>
+<a class="sm" href="Add-4-Expiry.dc.html" aria-label="Expiry: December 2026. Change"><span class="num">Dec 2026</span></a>
+<a class="sm" href="Add-5-Quantity.dc.html" aria-label="Quantity: 6 bars. Change"><span class="num">6 bars</span></a>
+</div>
+<h1 class="q">Where will you keep it?</h1>
+<p class="qh">One tap. Next time this product goes here without asking.</p>
+<div class="opts" role="group" aria-label="Location">
+<a class="opt on" href="Add-7-Saved.dc.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5a7 7 0 0 0-14 0C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Pantry<span class="v">Last used</span></a>
+<a class="opt" href="Add-7-Saved.dc.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5a7 7 0 0 0-14 0C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Garage</a>
+<a class="opt" href="Add-7-Saved.dc.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5a7 7 0 0 0-14 0C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Go-bag</a>
+<a class="opt" href="Add-7-Saved.dc.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5a7 7 0 0 0-14 0C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Bathroom</a>
+<a class="opt" href="Add-6-Location.dc.html" style="background: none; color: var(--pine)"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New location</a>
+</div>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return { tc: (this.props.theme ?? 'dark') === 'light' ? 'light' : '' };
+}
+}
+</script>
+</body>
+</html>

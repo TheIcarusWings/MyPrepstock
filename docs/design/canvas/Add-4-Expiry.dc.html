@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add: expiry</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./kit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.s .qk{height:64px;border-radius:12px;background:var(--pinet);color:var(--pined);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;font-size:17px;font-weight:700}
+.qk small{font-size:13px;font-weight:500}
+.yb{width:44px;height:44px;border:0;background:none;color:var(--pine);display:flex;align-items:center;justify-content:center;cursor:pointer}
+</style>
+</helmet>
+<main class="s {{tc}}" style="width: 390px; height: 844px">
+<div class="safe"></div>
+<div class="nav">
+<a class="nb" href="Add-1-Product-Found.dc.html" aria-label="Back"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></a>
+<span class="d" style="font-weight: 600">Add item</span>
+<a class="nb" href="Scan.dc.html" aria-label="Cancel adding this item"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></a>
+</div>
+<div class="sum" aria-label="Your answers so far. Tap one to change it">
+<a class="sm" href="Add-1-Product-Found.dc.html" aria-label="Product: Água mineral 1.5 L. Change"><span>Água mineral 1.5 L</span></a>
+</div>
+<h1 class="q">When does it expire?</h1>
+<p class="qh">Tap a month. The day is set to the end of that month.</p>
+
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 0 16px" role="group" aria-label="Quick answers">
+<a class="qk" href="Add-5-Quantity.dc.html">+6 mo<small class="num">May 2027</small></a>
+<a class="qk" href="Add-5-Quantity.dc.html">+1 yr<small class="num">Nov 2027</small></a>
+<a class="qk" href="Add-5-Quantity.dc.html">+2 yr<small class="num">Nov 2028</small></a>
+</div>
+
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 10px 16px 2px">
+<button type="button" class="yb" aria-label="Previous year"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+<span class="num" style="font-size: 17px; font-weight: 600">2027</span>
+<button type="button" class="yb" aria-label="Next year"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 0 16px" role="group" aria-label="Month in 2027">
+<a class="mo" href="Add-5-Quantity.dc.html">Jan</a>
+<a class="mo" href="Add-5-Quantity.dc.html">Feb</a>
+<a class="mo" href="Add-5-Quantity.dc.html">Mar</a>
+<a class="mo" href="Add-5-Quantity.dc.html">Apr</a>
+<a class="mo" href="Add-5-Quantity.dc.html">May</a>
+<a class="mo" href="Add-5-Quantity.dc.html">Jun</a>
+<a class="mo" href="Add-5-Quantity.dc.html">Jul</a>
+<a class="mo" href="Add-5-Quantity.dc.html">Aug</a>
+<a class="mo" href="Add-5-Quantity.dc.html">Sep</a>
+<a class="mo" href="Add-5-Quantity.dc.html">Oct</a>
+<a class="mo" href="Add-5-Quantity.dc.html">Nov</a>
+<a class="mo" href="Add-5-Quantity.dc.html">Dec</a>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 16px 16px 0">
+<a class="opt" href="Add-5-Quantity.dc.html" style="justify-content: center">No expiry</a>
+<button type="button" class="opt" style="justify-content: center; width: 100%" aria-haspopup="dialog"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="color: var(--pine)"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg>Exact date</button>
+</div>
+<p class="foot" style="text-align: center">Exact date opens the iOS date picker, for medicines and labels with a full date.</p>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return { tc: (this.props.theme ?? 'dark') === 'light' ? 'light' : '' };
+}
+}
+</script>
+</body>
+</html>

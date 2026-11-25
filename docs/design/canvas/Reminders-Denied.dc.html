@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reminders: notifications off</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./kit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.pv{height:44px;padding:0;display:inline-flex;align-items:center;flex:none}
+.pv>span{height:32px;padding:0 12px;border-radius:8px;background:var(--bg);font-size:15px;font-weight:600;display:inline-flex;align-items:center;font-variant-numeric:tabular-nums}
+.na2{opacity:.5}
+</style>
+</helmet>
+<main class="s {{tc}}" style="width: 390px; height: 844px">
+<div class="safe"></div>
+<div class="nav">
+<a class="nb" href="Settings.dc.html"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>Settings</a>
+</div>
+<div style="padding: 4px 16px 10px">
+<h1 class="lt">Reminders</h1>
+</div>
+
+<section class="grp" style="padding: 14px 16px 6px; gap: 8px; background: var(--b30b); border: 1px solid var(--b30l)" aria-label="Notifications are off">
+<div style="display: flex; align-items: flex-start; gap: 10px; color: var(--b30t)">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style="margin-top: 1px"><path d="M8.500 5.500A6 6 0 0 1 18 11v4M19.500 18h-15L6 16v-5c0-.700.100-1.300.300-1.900M10 21h4M3 3l18 18"/></svg>
+<div class="g"><h2 style="font-size: 17px; line-height: 22px; font-weight: 600">Notifications are off for MyPrepstock</h2><p style="font-size: 15px; line-height: 20px; text-wrap: pretty">Reminders cannot reach you until notifications are allowed in iOS Settings. Your choices below are kept.</p></div>
+</div>
+<button type="button" class="btn b3" style="height: 44px; align-self: flex-start; padding: 0 2px; color: var(--b30t); text-decoration: underline">Open Settings</button>
+</section>
+
+<h2 class="sec">Before an item expires</h2>
+<div class="grp">
+<div class="row" style="cursor: default"><span class="g na2"><span class="t">First reminder</span><span class="d">Time to plan a replacement</span></span><span class="pv na2"><span>90 days</span></span><button type="button" class="sw on na" role="switch" aria-checked="true" aria-disabled="true" aria-label="First reminder, inactive while notifications are off"><span></span></button></div>
+<div class="row" style="cursor: default"><span class="g na2"><span class="t">Second reminder</span><span class="d">Use it or swap it this month</span></span><span class="pv na2"><span>30 days</span></span><button type="button" class="sw on na" role="switch" aria-checked="true" aria-disabled="true" aria-label="Second reminder, inactive while notifications are off"><span></span></button></div>
+<div class="row" style="cursor: default"><span class="g na2"><span class="t">Last reminder</span><span class="d">Use it this week</span></span><span class="pv na2"><span>7 days</span></span><button type="button" class="sw on na" role="switch" aria-checked="true" aria-disabled="true" aria-label="Last reminder, inactive while notifications are off"><span></span></button></div>
+</div>
+
+<h2 class="sec">Kit review</h2>
+<div class="grp">
+<div class="row" style="cursor: default"><span class="g na2"><span class="t">Full kit review</span><span class="d num">Every 6 months · next 14 Mar 2027</span></span><button type="button" class="sw on na" role="switch" aria-checked="true" aria-disabled="true" aria-label="Kit review reminder, inactive while notifications are off"><span></span></button></div>
+</div>
+<p class="foot">Expiry badges, the Expiring tab and the kit review still work without notifications.</p>
+
+<nav class="tab" aria-label="Main">
+<a class="ti" href="Dashboard.dc.html"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Dashboard</span></a>
+<a class="ti" href="Inventory.dc.html"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg><span>Inventory</span></a>
+<a class="ti sc" href="Scan.dc.html"><b><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8v8M11 8v8M14 8v8M16.5 8v8"/></svg></b><span>Scan</span></a>
+<a class="ti" href="Expiring.dc.html"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Expiring</span><em>3</em></a>
+<a class="ti on" aria-current="page" href="Settings.dc.html"><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.8"/><circle cx="12" cy="12" r="2.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg><span>Settings</span></a>
+</nav>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["dark","light"],"default":"dark"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return { tc: (this.props.theme ?? 'dark') === 'light' ? 'light' : '' };
+}
+}
+</script>
+</body>
+</html>

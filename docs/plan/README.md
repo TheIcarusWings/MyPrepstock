@@ -1,0 +1,147 @@
+# MyPrepstock v1: recommendations and build plan
+
+Status: **proposal, waiting for the owner's confirmation** (24 Nov 2026).
+The sourced facts behind this plan are in [`research-2026-11.md`](research-2026-11.md).
+The architecture and data-model spec (task T1) is in [`../architecture.md`](../architecture.md).
+
+---
+
+## 1. Packaging: Capacitor (recommended)
+
+One TypeScript web codebase, packaged with **Capacitor 8.6.x** for iOS and
+Android, and served as an installable **PWA**. React Native or Flutter would
+lose the PWA, and fully native means three codebases. Nothing in the
+requirements needs a native UI toolkit.
+
+| Concern | Decision |
+|---|---|
+| UI framework | **Ionic Framework 8 + React + Vite + TypeScript.** Ionic's adaptive components give iOS styling on iPhone and Material styling on Android: native navigation transitions, swipe-back, sheets, action sheets, pull-to-refresh. That matters for App Store guideline 4.2 ("must not feel like a website"). The approved "Quiet Ledger" tokens are applied through Ionic's CSS variables. |
+| Local database | **IndexedDB via Dexie 4** for all three targets, behind a storage interface. Client-generated UUIDv7 ids, `updatedAt` and `deletedAt` tombstones, and an append-only change log, so sync can be added later without migrating. |
+| Durability safeguard | IndexedDB inside the iOS WebView is not formally guaranteed against eviction. The app therefore writes an **automatic snapshot file** with `@capacitor/filesystem` after changes (debounced) and daily, into the app's Documents/data folder, which is included in the device backup. If the database is ever found empty while a snapshot exists, it offers a restore. The PWA calls `navigator.storage.persist()`. |
+| Barcode scanning | **`barcode-detector/ponyfill` (zxing-wasm, MIT)** in the WebView on all platforms, with the `.wasm` bundled (no CDN), so it works offline. **Every ready-made Capacitor scanner plugin links Google ML Kit on Android**, which breaks the no-Google rule. An optional later task can evaluate Apple Vision via `@capacitor/barcode-scanner`, restricted to iOS with `ios.includePlugins`, if WASM scanning on iPhone feels slow. |
+| Notifications | `@capacitor/local-notifications`. The scheduler respects the iOS limit of 64 pending notifications (it schedules the soonest and tops up on every app open) and uses inexact alarms on Android, so no `USE_EXACT_ALARM` policy is needed. Permission requests follow the design. In the PWA, reminders appear in-app only, because web push needs a server and is unreliable offline. |
+| Product lookup | Open Food Facts API **v3.6**, read-only. Native builds use `CapacitorHttp`, so we can send `User-Agent: MyPrepstock/<ver> (hello@myprepstock.com)`. The staging server is used during development. Every result is cached locally. Respects the 15 reads/min limit. ODbL and CC BY-SA attribution in Settings and on the product sheet. |
+| Other plugins | `@capacitor/filesystem`, `@capacitor/share`, `@capacitor/preferences`, `@aparajita/capacitor-secure-storage` (only if a secret is ever stored; v1 stores none), `@capacitor/haptics`, `@capacitor/status-bar`, `@capacitor/splash-screen`, `@capacitor/app`. All are MIT and free of Google dependencies. |
+| iOS tip jar | `cordova-plugin-purchase` with three consumable IAP tips, **iOS only** (`android.includePlugins` excludes it, so Play Billing never enters the Android build). No server or account. |
+| Android donations | External donation link inside the Android app only. Per hosting decision option 1, there are no donation asks on Vercel-hosted pages (website and PWA). |
+| PDF | Generated on the device (pdfmake with bundled fonts), then saved or shared through the share sheet. |
+| i18n | i18next with `en` and `pt-PT` JSON files, ICU plurals, locale-aware dates and numbers. Adding a language means adding one file. |
+| Fonts | Bundled, never loaded from Google. |
+| Platform minimums | iOS 15+, Android 7.0+ (API 24), target SDK 36. Builds for App Store upload need **Xcode 26 / iOS 26 SDK**. |
+
+## 2. Backend and hosting
+
+**v1 has no backend.** The data lives on the device. Export and import cover
+backup and moving to a new phone.
+
+| What | Where |
+|---|---|
+| Landing page, `/privacy`, `/support` | Vercel project `myprepstock` → **myprepstock.com** (done; the site is being built in a separate session) |
+| PWA | Second Vercel project → **app.myprepstock.com** (task T25) |
+| Android APK | GitHub Releases, indexed by Zapstore |
+| iOS | App Store |
+
+Constraint: on the Vercel Hobby plan, nothing hosted there asks for
+donations (owner decision, option 1). Revisit before launch: Vercel Pro, or
+move the static hosting to the owner's EU VPS.
+
+**Later (v2, needs separate approval):** optional sync and sharing on the
+owner's **Hetzner VPS in the EU**, with automatic encrypted database backups
+to separate storage. Nostr login is a candidate. The v1 data model is built
+for this.
+
+## 3. Build plan
+
+### How tasks run
+- Every task gets a standalone brief: goal, context, files, constraints,
+  "done" criteria and how to verify.
+- The coordinator verifies each result before marking it done: build, tests,
+  and screenshots of the running app where relevant.
+- If a task comes back wrong twice, it goes to a bigger model.
+- Each task lands as a pull request for the owner to review and merge.
+
+### Model per task
+
+| Model | Used for |
+|---|---|
+| **Fable** | architecture, all design work, final review of risky areas |
+| **Opus** | judgment-heavy work: data layer, offline, native, notifications, release |
+| **Sonnet** | screens built from the approved design and well-specified logic or tests |
+
+### Phase 0: Foundation
+| # | Task | Model | Depends on |
+|---|---|---|---|
+| T1 | **Architecture and data-model spec** (`docs/architecture.md`): module boundaries, storage interface, entity schema (Product, Batch, Location, Category, Household, Pet, Settings, ScanCache, ChangeLog), the snapshot/restore design, notification-scheduling design, and error/offline states. All later briefs build on it. | Fable | — |
+| T2 | **App scaffold:** Vite + React + TS + Ionic, ESLint/Prettier, Vitest, Playwright, i18next (en, pt-PT), Quiet Ledger theme tokens from `kit.css` (light/dark/system), bundled fonts, PWA manifest + service worker (offline app shell), GitHub Actions CI (lint, test, build). | Sonnet | T1 |
+| T3 | **Capacitor iOS and Android projects:** app id `com.myprepstock.app`, `includePlugins` allowlists, permissions strings (camera, notifications) in en/pt, Android manifest with no Google dependencies, a dependency check in CI that fails the build if `com.google.*` or `gms` appears in the Android dependency tree. | Opus | T2 |
+
+### Phase 1: Core data and logic
+| # | Task | Model | Depends on |
+|---|---|---|---|
+| T4 | **Data layer:** Dexie schema and migrations, repositories, UUIDv7, tombstones, change log, snapshot file and restore, `storage.persist()`. Unit tests. | Opus | T1, T2 |
+| T5 | **Domain logic (pure functions + tests):** readiness (water L/day incl. pets, kcal/day, "covered for X days", limiting factor, "not counted" items), expiry buckets (expired / 7 / 30 / 90, configurable), oldest-first selection, the **batch merge rule**, month-only vs exact dates, self-filled water rotation per container. | Sonnet | T1 |
+| T6 | **Country presets:** Portugal from official ANEPC guidance, with the source verified and linked (water figure and essentials checklist), plus a neutral "Other / custom" preset. The data format lets more countries be added. | Opus | T1 |
+
+### Phase 2: Screens (from the approved canvas; each brief links its artboards)
+| # | Task | Model | Depends on |
+|---|---|---|---|
+| T7 | Onboarding (welcome, household with pets, country & preferences, pinned CTA) | Sonnet | T4, T5, T6 |
+| T8 | Dashboard (filled, empty, offline indicator, expiring list, gaps) | Sonnet | T4, T5 |
+| T9 | Inventory list + filter sheet + empty/no-results | Sonnet | T4, T5 |
+| T10 | Item detail: batches, Use (oldest first) + Undo, edit, history | Sonnet | T4, T5 |
+| T11 | Expiring list with swipe actions (Used / Replaced / More) | Sonnet | T4, T5 |
+| T12 | Settings: household, targets, preset, language, units, Appearance, privacy lookup switch, about, licences, attributions, delete all data | Sonnet | T4, T6 |
+| T13 | Kit review (guided 6-month checklist) | Sonnet | T4, T5 |
+
+### Phase 3: Add flow and scanning
+| # | Task | Model | Depends on |
+|---|---|---|---|
+| T14 | **Scanner module:** zxing-wasm ponyfill with the bundled `.wasm`, camera permission flow and denied state, torch where supported, manual barcode entry. Tested on a real iPhone and a de-Googled Android. | Opus | T3 |
+| T15 | **Open Food Facts client:** v3.6, `CapacitorHttp` with the User-Agent, rate limiting, product cache, "complete later" queue that retries when back online, lookup on/off switch. | Opus | T4 |
+| T16 | **Add flow UI**, progressive disclosure exactly as `Add-Flow-Prototype`: summary chips, auto-advance, exact date, merge, the "usual place?" question, water containers. | Sonnet | T5, T14, T15 |
+
+### Phase 4: Reminders
+| # | Task | Model | Depends on |
+|---|---|---|---|
+| T17 | **Notification scheduler:** 90/30/7 alerts, time of day, kit review, water refill; the 64-pending cap with top-ups; reschedule on app resume, on data change and after reboot; pre-permission sheet after the first dated save; denied state; in-app reminders on the PWA. | Opus | T4, T5, T3 |
+
+### Phase 5: Export, import, print
+| # | Task | Model | Depends on |
+|---|---|---|---|
+| T18 | Export (JSON backup, CSV) and import with preview and conflict rule (keep newest / keep both), through Share and Filesystem | Sonnet | T4 |
+| T19 | Printable A4 PDF (grouped by location, tick boxes, multi-page) | Sonnet | T4 |
+
+### Phase 6: Platform polish and payments
+| # | Task | Model | Depends on |
+|---|---|---|---|
+| T20 | Native polish: status bar, safe areas, splash, haptics, Android back button, keyboard handling, large-text check, performance on older phones | Opus | T7–T16 |
+| T21 | iOS tip jar (IAP consumables, iOS only) and the Support sheet; Android external donation link | Opus | T12 |
+| T22 | pt-PT language pass over every string (natural European Portuguese) | Sonnet | T7–T19 |
+| T23 | App icon, splash art, App Store and Zapstore screenshots (EN + PT) | Fable | T7–T16 |
+| T24 | Optional spike: Apple Vision scanner on iOS vs WASM (go/no-go) | Opus | T14 |
+| T30 | **In-app illustration system:** a library of prepper-gear illustrations (go-bag, water tanks/jerricans, bottled water, cans, rice buckets, first-aid kit, batteries, headlamp, radio, stove/gas, water filter, clipboard inventory), mostly SVG, in light and dark, bundled offline, ≤ 300 KB total, art direction matched to the landing page. Placed on the canvas (Welcome hero, empty states, Kit review, Saved confirmation, category/item placeholders) for owner review, then delivered into the image slots that T7–T13 and T16 render. No 3D or photos in the app. | Fable | landing page PR (art direction) |
+
+### Phase 7: Release engineering and QA
+| # | Task | Model | Depends on |
+|---|---|---|---|
+| T25 | PWA deployment: second Vercel project → app.myprepstock.com, headers, service-worker update flow | Sonnet | T2 |
+| T26 | **Release pipeline:** SemVer, `CHANGELOG.md` (Keep a Changelog, used by Zapstore), versionCode derived from the version, GitHub Actions workflow that builds a signed release APK on a `v*` tag and attaches it to a GitHub Release, `zapstore.yaml`, `docs/release/` steps verified | Opus | T3 |
+| T27 | iOS release setup: bundle id, signing via Xcode automatic signing, build/archive steps, privacy manifest (`PrivacyInfo.xcprivacy`), export-compliance answer, App Store Connect metadata in EN/PT | Opus | T3 |
+| T28 | QA: Playwright end-to-end flows in offline mode, accessibility audit (VoiceOver/TalkBack, contrast, 44/48 px), test matrix on a real iPhone and a de-Googled Android | Sonnet | all features |
+| T29 | **Final review** of risky areas: data durability and migrations, notification scheduling, import/merge, release and signing pipeline, privacy claims vs actual network calls | Fable | T28 |
+
+### Order and parallelism
+1. T1 → T2 → T3. T5 and T6 can start as soon as T1 is done.
+2. Then T4, T14, T15, T25 and T26 in parallel.
+3. Screens T7–T13 run in parallel once T4 and T5 are merged.
+4. T16 and T17 follow, then T18, T19 and T21.
+5. T20, T22, T23 and T30 next (T30 can start as soon as the landing page sets the art direction; screens ship with fallback icons until it lands), then T27, T28 and T29.
+6. TestFlight and a Zapstore pre-release happen after T26/T27, before T29 closes.
+
+## 4. Open items for the owner
+- [ ] Confirm this plan (packaging, stack, task list) before T1 starts.
+- [ ] Vercel donations: Hobby without donation asks for now. Decide Pro vs VPS before launch if the website should ask for donations.
+- [ ] Review the privacy policy draft (on the landing page) before launch.
+- [ ] Set up email forwarding for `hello@myprepstock.com` (App Store support contact, Open Food Facts User-Agent).
+- [ ] Choose the Android donation destination (e.g. Lightning address or zaps, Liberapay).
+- [ ] Optional: fill in Open Food Facts' API-usage form.

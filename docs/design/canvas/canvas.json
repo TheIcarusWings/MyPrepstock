@@ -1,0 +1,602 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-24T17:04:41Z"
+ },
+ "title": "MyPrepstock — Design Canvas",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "01 Onboarding — Welcome"
+  },
+  "Onboarding-Household.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 1040,
+   "title": "02 Onboarding — Household"
+  },
+  "Onboarding-Preferences.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "03 Onboarding — Country & preferences"
+  },
+  "Dashboard.dc.html": {
+   "x": 0,
+   "y": 1880,
+   "w": 390,
+   "h": 1480,
+   "title": "04 Dashboard — populated"
+  },
+  "Dashboard-Empty.dc.html": {
+   "x": 470,
+   "y": 1880,
+   "w": 390,
+   "h": 844,
+   "title": "05 Dashboard — empty state"
+  },
+  "Inventory.dc.html": {
+   "x": 940,
+   "y": 1880,
+   "w": 390,
+   "h": 1180,
+   "title": "07 Inventory — populated"
+  },
+  "Inventory-Empty.dc.html": {
+   "x": 1410,
+   "y": 1880,
+   "w": 390,
+   "h": 844,
+   "title": "08 Inventory — empty and no results"
+  },
+  "Item-Detail.dc.html": {
+   "x": 1880,
+   "y": 1880,
+   "w": 390,
+   "h": 1360,
+   "title": "09 Item detail"
+  },
+  "Scan.dc.html": {
+   "x": 0,
+   "y": 4260,
+   "w": 390,
+   "h": 844,
+   "title": "10 Scan — camera viewfinder",
+   "is_interactive": true
+  },
+  "Notif-Prepermission.dc.html": {
+   "x": 4700,
+   "y": 4260,
+   "w": 390,
+   "h": 844,
+   "title": "19 Reminder ask — after the first dated item"
+  },
+  "Expiring.dc.html": {
+   "x": 0,
+   "y": 6400,
+   "w": 390,
+   "h": 1400,
+   "title": "13 Expiring / rotation"
+  },
+  "Reminders.dc.html": {
+   "x": 470,
+   "y": 6400,
+   "w": 390,
+   "h": 1120,
+   "title": "14 Reminders"
+  },
+  "Kit-Review.dc.html": {
+   "x": 940,
+   "y": 6400,
+   "w": 390,
+   "h": 1240,
+   "title": "20 Kit review (6-month checklist)"
+  },
+  "Settings.dc.html": {
+   "x": 0,
+   "y": 8700,
+   "w": 390,
+   "h": 1700,
+   "title": "15 Settings"
+  },
+  "Export-Import.dc.html": {
+   "x": 470,
+   "y": 8700,
+   "w": 390,
+   "h": 1200,
+   "title": "16 Export & import"
+  },
+  "Print-Sheet.dc.html": {
+   "x": 940,
+   "y": 8700,
+   "w": 794,
+   "h": 1660,
+   "title": "17 Printable inventory sheet (A4)",
+   "print": "flow",
+   "paper": "a4"
+  },
+  "Support-Sheet.dc.html": {
+   "x": 1814,
+   "y": 8700,
+   "w": 390,
+   "h": 844,
+   "title": "21 Support MyPrepstock — tip jar (iOS)"
+  },
+  "Dashboard-PT.dc.html": {
+   "x": 0,
+   "y": 11300,
+   "w": 390,
+   "h": 1480,
+   "title": "06 Dashboard — Português (pt-PT)"
+  },
+  "Dashboard-Android.dc.html": {
+   "x": 470,
+   "y": 11300,
+   "w": 412,
+   "h": 1480,
+   "title": "18 Dashboard — Android (Material 3)"
+  },
+  "Scan-Android.dc.html": {
+   "x": 962,
+   "y": 11300,
+   "w": 412,
+   "h": 892,
+   "title": "22 Scan — Android"
+  },
+  "Settings-Android.dc.html": {
+   "x": 1946,
+   "y": 11300,
+   "w": 412,
+   "h": 1760,
+   "title": "24 Settings — Android"
+  },
+  "Scan-Camera-Denied.dc.html": {
+   "x": 0,
+   "y": 13960,
+   "w": 390,
+   "h": 844,
+   "title": "25 Scan — camera access off"
+  },
+  "Item-Detail-Undo.dc.html": {
+   "x": 940,
+   "y": 13960,
+   "w": 390,
+   "h": 844,
+   "title": "27 Item detail — after Use, with Undo"
+  },
+  "Reminders-Denied.dc.html": {
+   "x": 1410,
+   "y": 13960,
+   "w": 390,
+   "h": 844,
+   "title": "28 Reminders — notifications off in iOS"
+  },
+  "Add-1-Product-Found.dc.html": {
+   "x": 470,
+   "y": 4260,
+   "w": 390,
+   "h": 844,
+   "title": "11 Add · Product found (known product)",
+   "is_interactive": true
+  },
+  "Add-1-Product-NotFound-Offline.dc.html": {
+   "x": 940,
+   "y": 4260,
+   "w": 390,
+   "h": 844,
+   "title": "12a Add · Not found, offline",
+   "is_interactive": true
+  },
+  "Add-1-Product-NotFound-Online.dc.html": {
+   "x": 1410,
+   "y": 4260,
+   "w": 390,
+   "h": 844,
+   "title": "12b Add · Not found, online",
+   "is_interactive": true
+  },
+  "Add-2-Name.dc.html": {
+   "x": 1880,
+   "y": 4260,
+   "w": 390,
+   "h": 844,
+   "title": "12c Add · What is it?",
+   "is_interactive": true
+  },
+  "Add-3-Category.dc.html": {
+   "x": 2350,
+   "y": 4260,
+   "w": 390,
+   "h": 844,
+   "title": "12d Add · Category",
+   "is_interactive": true
+  },
+  "Add-4-Expiry.dc.html": {
+   "x": 2820,
+   "y": 4260,
+   "w": 390,
+   "h": 844,
+   "title": "13 Add · Expiry",
+   "is_interactive": true
+  },
+  "Add-5-Quantity.dc.html": {
+   "x": 3290,
+   "y": 4260,
+   "w": 390,
+   "h": 844,
+   "title": "14 Add · Quantity",
+   "is_interactive": true
+  },
+  "Add-6-Location.dc.html": {
+   "x": 3760,
+   "y": 4260,
+   "w": 390,
+   "h": 844,
+   "title": "15 Add · Location",
+   "is_interactive": true
+  },
+  "Add-7-Saved.dc.html": {
+   "x": 4230,
+   "y": 4260,
+   "w": 390,
+   "h": 844,
+   "title": "16 Add · Saved",
+   "is_interactive": true
+  },
+  "Add-4-Expiry-Android.dc.html": {
+   "x": 1454,
+   "y": 11300,
+   "w": 412,
+   "h": 892,
+   "title": "23a Add · Expiry — Android",
+   "is_interactive": true
+  },
+  "Add-7-Saved-Android.dc.html": {
+   "x": 2438,
+   "y": 11300,
+   "w": 412,
+   "h": 892,
+   "title": "23b Add · Saved — Android",
+   "is_interactive": true
+  },
+  "Add-Flow-Prototype.dc.html": {
+   "x": -470,
+   "y": 4260,
+   "w": 390,
+   "h": 844,
+   "title": "Add flow — interactive prototype",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Onboarding-Household.dc.html",
+  "Onboarding-Preferences.dc.html",
+  "Dashboard.dc.html",
+  "Dashboard-Empty.dc.html",
+  "Inventory.dc.html",
+  "Inventory-Empty.dc.html",
+  "Item-Detail.dc.html",
+  "Add-Flow-Prototype.dc.html",
+  "Scan.dc.html",
+  "Add-1-Product-Found.dc.html",
+  "Add-1-Product-NotFound-Offline.dc.html",
+  "Add-1-Product-NotFound-Online.dc.html",
+  "Add-2-Name.dc.html",
+  "Add-3-Category.dc.html",
+  "Add-4-Expiry.dc.html",
+  "Add-5-Quantity.dc.html",
+  "Add-6-Location.dc.html",
+  "Add-7-Saved.dc.html",
+  "Notif-Prepermission.dc.html",
+  "Expiring.dc.html",
+  "Reminders.dc.html",
+  "Kit-Review.dc.html",
+  "Settings.dc.html",
+  "Export-Import.dc.html",
+  "Print-Sheet.dc.html",
+  "Support-Sheet.dc.html",
+  "Dashboard-PT.dc.html",
+  "Dashboard-Android.dc.html",
+  "Scan-Android.dc.html",
+  "Add-4-Expiry-Android.dc.html",
+  "Settings-Android.dc.html",
+  "Add-7-Saved-Android.dc.html",
+  "Scan-Camera-Denied.dc.html",
+  "Item-Detail-Undo.dc.html",
+  "Reminders-Denied.dc.html"
+ ],
+ "notes": {
+  "row-1": {
+   "x": 0,
+   "y": -300,
+   "text": "Onboarding",
+   "kind": "title1",
+   "maxW": 1330
+  },
+  "row-2": {
+   "x": 0,
+   "y": 1580,
+   "text": "Core",
+   "kind": "title1",
+   "maxW": 2270
+  },
+  "row-3": {
+   "x": 0,
+   "y": 3960,
+   "text": "Add flow (one question at a time)",
+   "kind": "title1",
+   "maxW": 5090
+  },
+  "row-4": {
+   "x": 0,
+   "y": 6100,
+   "text": "Rotation & reminders",
+   "kind": "title1",
+   "maxW": 1330
+  },
+  "row-5": {
+   "x": 0,
+   "y": 8400,
+   "text": "Settings, export & print",
+   "kind": "title1",
+   "maxW": 2204
+  },
+  "row-6": {
+   "x": 0,
+   "y": 11000,
+   "text": "Platform & language variants",
+   "kind": "title1",
+   "maxW": 2850
+  },
+  "row-7": {
+   "x": 0,
+   "y": 13660,
+   "text": "States",
+   "kind": "title1",
+   "maxW": 1800
+  },
+  "note-Main": {
+   "x": 0,
+   "y": 892,
+   "w": 390,
+   "text": "Welcome. One promise per line, in the order a store reviewer and a cautious user both check: what it does, no account, works offline, where the data lives. The privacy line names its one exception (barcode lookups) so the claim holds up against network traffic. A single primary action; there is no sign-in to skip. The tiles use the app's real category names."
+  },
+  "note-Onboarding-Household": {
+   "x": 470,
+   "y": 1088,
+   "w": 390,
+   "text": "Household (revised). People use native steppers. Each pet is its own card with a type (dog, cat, other) and editable daily water and food, pre-filled per type, so the dashboard only ever shows what was entered here: 1 dog, 1 L water, 250 g food a day. The target card updates live (10 L, 5,400 kcal a day). The page scrolls and Continue is pinned; the artboard shows the full scroll."
+  },
+  "note-Onboarding-Preferences": {
+   "x": 940,
+   "y": 892,
+   "w": 390,
+   "text": "Country & preferences (revised). Fits one 844 px screen with 'Finish setup' pinned and always visible. The notification ask has moved out of onboarding to the moment the first dated item is saved (artboard 19). The preset is labelled 'Portugal defaults', says 'Based on ANEPC guidance' with a source link and 'Not affiliated with ANEPC'. Water per person is a stepper in 0.5 L steps."
+  },
+  "note-Dashboard": {
+   "x": 0,
+   "y": 3408,
+   "w": 390,
+   "text": "Dashboard (revised). The headline is the lower of water and food ('Covered for 5 days', limited by water); days are always rounded down. Each meter shows its arithmetic. 'Expiring soon' is now three ordinary rows plus 'See all 8' instead of clipped cards. The offline indicator is a conditional state: it appears only when the phone is offline, and here it is a quiet icon and word, not a pill, because nothing on this screen needs a connection."
+  },
+  "note-Dashboard-Empty": {
+   "x": 470,
+   "y": 2772,
+   "w": 390,
+   "text": "Empty dashboard. Same structure as the populated one so nothing moves later: 0 of 7 days with targets already calculated from onboarding (70 L, 37,800 kcal). Three ways to start: scan, load the recommended checklist as placeholders, or add by hand (many first items, like water containers, have no barcode). Offline indicator as on the dashboard: only when offline, quiet."
+  },
+  "note-Inventory": {
+   "x": 940,
+   "y": 3108,
+   "w": 390,
+   "text": "Inventory (revised). Search with one Filter button beside it; the button opens a sheet with Location, Sort and 'To complete only', and shows a count when filters are active. Category chips stay and scroll sideways (the last one is cut on purpose). Rows show quantity, batch count and the earliest expiry as a badge that differs by lightness, icon and label, not hue alone. 20 products, 25 batches."
+  },
+  "note-Inventory-Empty": {
+   "x": 1410,
+   "y": 2772,
+   "w": 390,
+   "text": "Inventory, empty. First-run state with the two real entry points (scan, add manually) and a hint that non-food items are entered by hand once and remembered. The inset card below shows the separate 'no results' state for an active search or filter, with a one-tap clear action, so the two cases are never confused."
+  },
+  "note-Item-Detail": {
+   "x": 1880,
+   "y": 3288,
+   "w": 390,
+   "text": "Item detail (revised). Each batch carries quantity, location and expiry; the oldest is labelled 'Use first'. 'Use 1 bottle' takes from the oldest batch and says so; the result and its Undo are on artboard 27. 'Add batch' is now a full-width 52 px row at the end of the Batches group (it was an 18 px text button). Rows that do not apply, such as energy for water, are hidden. Adding more with the same expiry date and location merges into that batch; a different date or place creates a new one."
+  },
+  "note-Scan": {
+   "x": 0,
+   "y": 5152,
+   "w": 390,
+   "text": "Scan, step 1. Full-bleed camera, torch, and two secondary actions that never go away: 'Enter barcode manually' and 'Add without barcode'. Native camera scanner plugin on iOS and Android; ZXing-wasm only as the PWA fallback. Offline chip and card appear only while offline. Dark in both themes (camera view). In the click-through, tap the viewfinder to simulate a successful scan."
+  },
+  "note-Notif-Prepermission": {
+   "x": 4700,
+   "y": 5152,
+   "w": 390,
+   "text": "New. The reminder ask appears as a sheet right after the first item with an expiry date is saved, when a reminder has something to be about. It previews the real notification for that item, lists the 90 / 30 / 7 day schedule, and promises nothing else is sent. 'Allow reminders' leads to the system prompt; 'Not now' is equal and the choice stays in Settings."
+  },
+  "note-Expiring": {
+   "x": 0,
+   "y": 7848,
+   "w": 390,
+   "text": "Expiring (revised). Sections by urgency matching the three notification thresholds. One row is shown swiped: Used and Replaced are direct, More opens Donate and 'Remind me in 7 days' (four labelled swipe buttons did not fit in Portuguese). Press and hold gives the same menu. The tab badge counts expired plus within 7 days (3). Self-filled water has its own rule: refill 6 months after the fill date. Each self-filled container keeps its own fill date, so containers filled on different days come due separately."
+  },
+  "note-Reminders": {
+   "x": 470,
+   "y": 7568,
+   "w": 390,
+   "text": "Reminders. Three thresholds (90 / 30 / 7 days) as editable rows with switches, one time of day, and the 6-month kit review with its next date, which opens the Kit review screen (artboard 20). Water has two rules: self-filled containers rotate from the fill date, sealed bottles use the label date. Notifications are scheduled on the device. Permission-off state: artboard 28. The self-filled rule runs per container, from each container's fill date."
+  },
+  "note-Kit-Review": {
+   "x": 940,
+   "y": 7688,
+   "w": 390,
+   "text": "New. Destination of the 6-month notification. A guided checklist with progress (3 of 8 checks): confirm quantities location by location, deal with expired and soon-to-expire items, refill self-filled water, test the torch and radio batteries, check essentials. Each step opens the relevant filtered list. 'Mark review done' is pinned and shows the next review date (24 May 2027)."
+  },
+  "note-Settings": {
+   "x": 0,
+   "y": 10448,
+   "w": 390,
+   "text": "Settings (revised). Grouped list: household, region and display, reminders, data, privacy, about. Appearance is System (default) / Light / Dark: the app follows the phone's setting unless overridden. No 'Sync & backup, coming later' row (placeholder features are a review risk). Privacy names the one exception: only barcode numbers go to Open Food Facts, with a switch to turn lookup off. The Portugal preset carries a source link and 'not affiliated with ANEPC'. 'Support MyPrepstock' opens the tip jar (artboard 21)."
+  },
+  "note-Export-Import": {
+   "x": 470,
+   "y": 9948,
+   "w": 390,
+   "text": "Export & import. Two exports with one purpose each: JSON backup (restorable) and CSV (spreadsheets), through the system share sheet, with the last backup date as a nudge. Print sheet is linked here too. Import previews before anything changes: unchanged, new and conflicting counts, with 'Keep newest' as the default rule because 'Keep both' can duplicate stock. With no sync, this is the backup path."
+  },
+  "note-Print-Sheet": {
+   "x": 940,
+   "y": 10408,
+   "w": 794,
+   "text": "Printable sheet, A4. Grouped by storage location because that is how a person checks shelves; columns are item, quantity, unit, expiry and an empty box for a manual tick. The header carries household, target, print date and the coverage summary. Body text is 12 pt, rules are 1 px, and statuses are words (EXPIRED, SOON) so it works on a black-and-white printer. It is a flow document: the PDF export paginates it across A4 pages, so this artboard is taller than one page. The sheet is light only, whatever the app theme: it is made for paper."
+  },
+  "note-Support-Sheet": {
+   "x": 1814,
+   "y": 9592,
+   "w": 390,
+   "text": "New. On iOS, support is a tip jar using In-App Purchase with three one-time tiers; prices are [PRICE] placeholders until set in App Store Connect and are shown localised by StoreKit. No perks, no subscription, nothing unlocks. On Android (Zapstore) and the web an external donation link is allowed and is used instead; see artboard 24."
+  },
+  "note-Dashboard-PT": {
+   "x": 0,
+   "y": 12828,
+   "w": 390,
+   "text": "Dashboard in pt-PT (revised to match 04). Real European Portuguese strings; the longest ('Coberto para 5 dias', 'Juntar 5 320 kcal de comida', 'Para chegar aos 7 dias') fit without truncation. Numbers use Portuguese formatting (decimal comma, space as thousands separator). Tab labels stay on one line at 10 px. Offline reads 'Sem ligação', shown only when offline."
+  },
+  "note-Dashboard-Android": {
+   "x": 470,
+   "y": 12828,
+   "w": 412,
+   "text": "Android dashboard (revised). Same content and colour tokens, Material 3 structure: top app bar, a 4-destination navigation bar with pill indicators, and Scan as an extended FAB instead of a centre tab. Offline is a quiet text chip in the app bar, only when offline. Roboto, 16 px card radius, 48 dp targets, Material 3 dark surfaces by default on this canvas. This build ships to Zapstore; nothing depends on Google Play services."
+  },
+  "note-Scan-Android": {
+   "x": 962,
+   "y": 12240,
+   "w": 412,
+   "text": "New. Android scanner: native camera scanner plugin with an on-device decoder (no Google Play services code scanner), close and torch as icon buttons in the app bar, and 'Enter manually' as a tonal button. The offline card appears only when offline. In the click-through 'Enter manually' continues to the Android expiry step. Opened from the FAB as a full-screen destination, so there is no navigation bar."
+  },
+  "note-Settings-Android": {
+   "x": 1946,
+   "y": 13108,
+   "w": 412,
+   "text": "New. Android settings as a Material list with section labels and Material switches. Appearance is System (default) / Light / Dark. No sync row. 'Support MyPrepstock' opens an external donation page, which is allowed outside the App Store; there is no In-App Purchase on this build. A help row explains that battery optimisation can delay reminders, since scheduling cannot rely on Google services. The donation address is a placeholder until the project has one."
+  },
+  "note-Scan-Camera-Denied": {
+   "x": 0,
+   "y": 14852,
+   "w": 390,
+   "text": "New state. Camera access is off. The screen explains why the camera is wanted and that nothing is uploaded, then offers two ways forward: 'Open Settings' and 'Enter barcode manually'. The manual path means the app is fully usable without the camera, which is also what App Review checks."
+  },
+  "note-Item-Detail-Undo": {
+   "x": 940,
+   "y": 14852,
+   "w": 390,
+   "text": "New state. After 'Use 1 can' on Atum em azeite 120 g: tiles and the batch update at once (10 to 9 cans, 2,300 to 2,070 kcal) and a toast above the tab bar says 'Used 1 × Atum em azeite' with Undo for about 6 seconds. One mistaken tap never corrupts the coverage number. On Android this is a Material snackbar."
+  },
+  "note-Reminders-Denied": {
+   "x": 1410,
+   "y": 14852,
+   "w": 390,
+   "text": "New state. Notifications are turned off for MyPrepstock in iOS. A banner at the top says so and offers 'Open Settings'; the reminder rows stay visible but are inactive, so the screen never shows switches that do nothing. Expiry badges and the Expiring tab keep working without notifications."
+  },
+  "note-theme": {
+   "x": 1410,
+   "y": 0,
+   "w": 480,
+   "fill": "blue",
+   "text": "Theme. Every phone artboard has a 'theme' tweak (dark / light) and this canvas shows DARK by default; switch the tweak on any artboard to see light. That is only how the canvas is presented: in the app, Settings › Appearance defaults to System and follows the phone's setting, with Light and Dark as overrides. Dark follows iOS semantic behaviour: a toned near-black ground (#0E1412) with lighter elevated cards (#1A2320), a brighter pine accent (#6FCDB5) carrying dark text on filled buttons, and the status ladder inverted so 'Expired' is still the strongest contrast (light solid), then mid fill, dark fill, outline, plain text, each with its icon and label. Android uses Material 3 dark surfaces (#101513 / #1C2421). The Scan screen is dark in both themes because it is a camera view; its offline chip is a dark grey pill with light text in both. The A4 print sheet is light only."
+  },
+  "note-Add-1-Product-Found": {
+   "x": 470,
+   "y": 5152,
+   "w": 390,
+   "text": "Step 2, product found. A sheet slides over the live camera with the identified product and one confirm action; 'Not this?' is small. This barcode was already on the phone, so it works offline, and the app says 'You have 2 batches' and remembers category (Water), unit (bottles) and usual place (Garage). Those steps are skipped: confirm goes straight to Expiry. Flow logic: the interactive prototype at the start of this row is the source of truth."
+  },
+  "note-Add-1-Product-NotFound-Offline": {
+   "x": 940,
+   "y": 5152,
+   "w": 390,
+   "text": "Step 2, unknown barcode while offline. Same sheet, calm copy: the barcode is saved and the lookup is retried when the app is next open and online, as a suggestion that never overwrites the typed name. Offline is explicit here because it is the reason. One action: 'Name it', which opens the name step. Flow logic: the interactive prototype at the start of this row is the source of truth."
+  },
+  "note-Add-1-Product-NotFound-Online": {
+   "x": 1410,
+   "y": 5152,
+   "w": 390,
+   "text": "Step 2, online but Open Food Facts has no entry. Different promise from the offline case: no later lookup, the phone simply remembers the barcode with the name the user gives. The optional 'Add it to Open Food Facts later' link is opt-in; nothing is uploaded otherwise. Flow logic: the interactive prototype at the start of this row is the source of truth."
+  },
+  "note-Add-2-Name": {
+   "x": 1880,
+   "y": 5152,
+   "w": 390,
+   "text": "Name step, shown only when the product is unknown or added without a barcode. One field, keyboard up (the lower half is left clear for the system keyboard; none is drawn). Typing cannot auto-advance, so this is one of the two steps with a button: Return or Continue moves on. The summary line above shows what is already known and each part is tappable to edit. Flow logic: the interactive prototype at the start of this row is the source of truth."
+  },
+  "note-Add-3-Category": {
+   "x": 2350,
+   "y": 5152,
+   "w": 390,
+   "text": "Category step, shown only for unknown products (known ones remember theirs). One tap on a row answers and advances; there is no Next button. Food is pre-highlighted when the name suggests it, but the tap is still the answer. Flow logic: the interactive prototype at the start of this row is the source of truth. Water entered by hand does not count toward cover until a volume is added; food not until kcal are added."
+  },
+  "note-Add-4-Expiry": {
+   "x": 2820,
+   "y": 5152,
+   "w": 390,
+   "text": "Expiry step, always shown: it is the one thing a barcode cannot know. Quick rows show the month they resolve to (+1 yr · Nov 2027); the grid picks any month, with the day set to the end of the month. One tap advances. 'No expiry' is a first-class answer. For self-filled water the question becomes 'When did you fill it?' with Today preselected. Summary chips above go back to edit one answer. A month-only answer means the last day of that month. 'Exact date' is a small secondary action that opens the iOS date picker (day precision) for medicines and labels with a full date. Flow logic: the interactive prototype at the start of this row is the source of truth."
+  },
+  "note-Add-5-Quantity": {
+   "x": 3290,
+   "y": 5152,
+   "w": 390,
+   "text": "Quantity step, always shown. A large stepper with the unit pre-filled from the product ('Change unit' is a small link) and pack shortcuts (6, 12, 24). A number has no single-tap answer, so 'Done' advances. The helper line translates the number into cover (18 L, 1.8 days of water). Flow logic: the interactive prototype at the start of this row is the source of truth. Self-filled water asks 'How many containers?' (unit: jerrican) and multiplies by the container size. Unknown products default to the unit 'units'."
+  },
+  "note-Add-6-Location": {
+   "x": 3760,
+   "y": 5152,
+   "w": 390,
+   "text": "Location step, shown only when the product has no usual place yet; the last-used location is highlighted and one tap advances. For known products it is skipped and appears in the summary instead, where it can be tapped to change. In this click-through, Quantity goes straight to Saved (known-product path); on the unknown path this step sits between them. Flow logic: the interactive prototype at the start of this row is the source of truth."
+  },
+  "note-Add-7-Saved": {
+   "x": 4230,
+   "y": 5152,
+   "w": 390,
+   "text": "Saved. Same expiry month and same place as an existing batch, so the quantity joins it: 'Added to your Garage batch (Nov 2027): 12 → 24 bottles'. A different date or place would read 'New batch · Pantry · Nov 2027'. Cover change is shown (water 5.2 to 7.0 days: target met). 'Scan next' is primary, 'Done' secondary; notes and kcal sit behind a collapsed 'Add details'. After the first dated save, the reminder sheet (19) follows. Flow logic: the interactive prototype at the start of this row is the source of truth. If a known product was put somewhere other than its usual place, Saved shows a new batch and one inline question: 'Make Pantry the usual place for Água mineral 1.5 L?' with Yes and Not now (in the prototype; not drawn here)."
+  },
+  "note-add-overview": {
+   "x": 5170,
+   "y": 4260,
+   "w": 520,
+   "fill": "green",
+   "text": "Add flow: progressive disclosure, never a form. One question per screen, shown only when needed; a tap that answers also advances. 1) Scan. 2) Product known (cache or Open Food Facts)? Confirm it; if it is already in the inventory, category, unit and usual place are remembered. Unknown or no barcode? Ask the name, then the category. 3) Expiry, always (self-filled water: fill date instead). 4) Quantity, always. 5) Location, only if the product has no usual place. 6) Saved, with Scan next. Answered steps collapse into the summary chips at the top; tapping a chip reopens just that step and returns. Optional details (notes, kcal) are never asked in the flow. Click-through: Scan (tap the viewfinder) → Found → Expiry → Quantity → Saved; or 'Enter manually' → Not found → Name → Category → Expiry → Quantity → Saved. Batches: same product + same expiry date + same location = merged; otherwise a new batch. Merge detail: a month-only answer equals the last day of that month, so it merges with an exact date on that day; a mid-month exact date never merges with a month-only batch. Known product put in a different place: new batch, plus one question on Saved ('Make Pantry the usual place for Água mineral 1.5 L?' Yes / Not now), asked once per change, never changed silently. Self-filled water is counted in containers (size chosen with the name: 5 / 10 / 20 L / other); each container keeps its fill date. Unknown products default to the unit 'units'; water entered by hand does not count toward cover until it has a volume, food not until it has kcal."
+  },
+  "note-Add-4-Expiry-Android": {
+   "x": 1454,
+   "y": 12240,
+   "w": 412,
+   "text": "Android expiry step. Same one-question rule with Material 3 parts: top app bar with back, summary as assist chips, quick answers and the month grid as large tonal buttons (48 dp or more). One tap advances; no Next button. System back returns to the previous answered step. 'Exact date' opens the Material date picker; month-only answers default to the last day of the month."
+  },
+  "note-Add-7-Saved-Android": {
+   "x": 2438,
+   "y": 12240,
+   "w": 412,
+   "text": "Android saved step. Filled button 'Scan next', text button 'Done', and 'Add details' as an expandable list item. Same content and arithmetic as iOS (water 5.2 to 7.0 days). Same merge rule: a batch with the same date and place absorbs the quantity."
+  },
+  "note-Add-Flow-Prototype": {
+   "x": -470,
+   "y": 5152,
+   "w": 390,
+   "fill": "green",
+   "text": "Press Play to try both paths. This one artboard holds every answer in state and is the source of truth for the add-flow logic. Start by choosing what the camera 'sees': known product, new barcode offline, new barcode online, add without barcode, or self-filled water. Single taps advance; Name and Quantity have a button. Summary chips jump back to one step and then return. Known product + Nov 2027 merges into the existing Garage batch (12 → 24 bottles); any other date or place makes a new batch. 'Exact date' turns on a day picker after the month. Saved computes the cover change from the answers. To change the place on the known path, tap the 'Garage' chip; Saved then asks once whether the new place should become the usual one. Self-filled water asks the container size with the name and then 'How many containers?'."
+  }
+ },
+ "designSystems": []
+}

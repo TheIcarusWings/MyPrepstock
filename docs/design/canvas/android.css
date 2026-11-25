@@ -1,0 +1,50 @@
+/* MyPrepstock — Material 3 layer. Used with kit.css on the Android artboards (root class "s m").
+   Same colour tokens and status badges; Material structure, Roboto, 48 dp targets, 16 px card radius.
+   Light surfaces first; Material 3 dark surfaces apply unless the root carries class "light". */
+.s.m{--bg:#F4F7F5;--nbar:#E6ECE8;--fabb:#BFE3D8;--fabt:#0A4338;--mout:#6F7A75;font-family:Roboto,"Noto Sans",system-ui,sans-serif;font-size:16px;line-height:24px;position:relative}
+.s.m:not(.light){--bg:#101513;--card:#1C2421;--nbar:#1A221F;--fabb:#1F4B40;--fabt:#BFEBDD;--mout:#8A9590}
+.m .sb{height:36px;flex:none}
+.m .tb{height:64px;flex:none;display:flex;align-items:center;gap:4px;padding:0 4px 0 16px}
+.m .tb h1{font-size:22px;line-height:28px;font-weight:400;flex:1;min-width:0}
+.s.m .ib{width:48px;height:48px;border:0;background:none;border-radius:24px;display:flex;align-items:center;justify-content:center;color:var(--ink3);cursor:pointer;flex:none;text-decoration:none}
+.m .grp{border-radius:16px}
+.s.m .row{min-height:56px;padding:8px 16px;gap:16px}
+.m .t{font-size:16px;line-height:24px}
+.m .d{font-size:14px;line-height:20px}
+.m .v{font-size:14px}
+.m .sec{font-size:14px;line-height:20px;font-weight:500;text-transform:none;letter-spacing:.1px;color:var(--pined);padding:20px 32px 8px}
+.m .foot{font-size:12px;line-height:16px}
+
+/* assist / filter chips: 32 px visible, 48 px target */
+.m .ac{height:48px;border:0;background:none;padding:0;display:inline-flex;align-items:center;cursor:pointer;flex:none}
+.m .ac>span{height:32px;padding:0 16px;border-radius:8px;border:1px solid var(--mout);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:8px;color:var(--ink3);white-space:nowrap}
+.m .ac.on>span{background:var(--pinet);border-color:var(--pinet);color:var(--pined)}
+.m .ac.q>span{border:0;padding:0 8px}
+
+/* buttons: 40 px visible, 48 px target */
+.m .bf{height:48px;border:0;background:none;padding:0;display:flex;align-items:center;cursor:pointer;text-decoration:none;flex:none}
+.m .bf>span{flex:1;height:40px;border-radius:20px;background:var(--pine);color:var(--onpine);font-size:14px;font-weight:500;letter-spacing:.1px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 24px;white-space:nowrap}
+.m .bf.tn>span{background:var(--pinet);color:var(--pined)}
+.m .bf.tx>span{background:none;color:var(--pine)}
+
+/* extended FAB and navigation bar */
+.s.m .fab{position:absolute;right:16px;bottom:120px;height:56px;border-radius:16px;background:var(--fabb);color:var(--fabt);display:flex;align-items:center;gap:12px;padding:0 20px 0 16px;font-size:14px;font-weight:500;text-decoration:none;box-shadow:0 3px 8px rgba(12,18,16,.25)}
+.m .nbar{margin-top:auto;flex:none;height:104px;padding:0 0 24px;background:var(--nbar);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.s.m .nd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;line-height:16px;font-weight:500;color:var(--ink3);text-decoration:none}
+.m .nd>b{width:64px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;position:relative}
+.s.m .nd.on{color:var(--ink);font-weight:700}
+.m .nd.on>b{background:var(--fabb);color:var(--fabt)}
+.m .nd em{position:absolute;top:-2px;right:8px;min-width:16px;height:16px;border-radius:8px;background:var(--bxb);color:var(--bxt);font-size:11px;font-style:normal;font-weight:500;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.m .mbar{margin-top:auto;flex:none;padding:8px 16px 32px;background:var(--nbar);display:flex;gap:8px}
+
+/* Material switch */
+.m .msw{width:52px;height:48px;border:0;background:none;padding:0;display:flex;align-items:center;cursor:pointer;flex:none}
+.m .msw>span{width:52px;height:32px;border-radius:16px;border:2px solid var(--mout);background:var(--fill);position:relative;display:block}
+.m .msw>span::after{content:"";position:absolute;top:6px;left:6px;width:16px;height:16px;border-radius:50%;background:var(--mout)}
+.m .msw.on>span{background:var(--pine);border-color:var(--pine)}
+.m .msw.on>span::after{top:2px;left:22px;width:24px;height:24px;background:var(--onpine)}
+
+/* outlined text field */
+.m .tf{position:relative;height:56px;border:1px solid var(--mout);border-radius:4px;display:flex;align-items:center;padding:0 16px;gap:12px;flex:none}
+.m .tf>label{position:absolute;top:-9px;left:12px;padding:0 4px;background:var(--bg);font-size:12px;line-height:16px;color:var(--ink3)}
+.m .tf input{border:0;background:none;flex:1;min-width:0;height:48px;font-size:16px;padding:0}
