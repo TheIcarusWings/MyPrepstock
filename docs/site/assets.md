@@ -27,16 +27,23 @@ To regenerate the images: `cd site && npm run build && npm run assets && npm run
 | Astro | MIT | build tool only; ships no runtime |
 | GitHub mark (inline SVG path) | CC0, via Simple Icons | used on the "Follow on GitHub" buttons; subject to GitHub's logo guidelines |
 
-## Generated images: none
+## Generated images (photo version, branch `site/landing-images`)
 
-The owner allowed the Higgsfield connector for images if it still had credits.
-On 24 Nov 2026 its balance tool reported **0 credits on the free plan**, so nothing
-was generated and nothing was bought; the gear visuals are procedural instead. If
-credits are added later, record each generated asset here with its prompt, tool,
-model and date.
+The gear photographs were generated on 25 Nov 2026 with the Grok CLI (`image_gen`
+tool; the CLI did not report the image model). The originals, with the exact prompt
+for each, are in `docs/site/gear-originals/` (`SOURCES.md`). They were checked for
+logos and readable text.
+
+| Shipped file | From | Processing |
+|---|---|---|
+| `site/public/img/gear/{jerricans,water-pack,tins,buckets,stove,go-bag,first-aid,radio,dog-food}.webp` | the PNG of the same name | background removed with rembg (isnet-general-use model, MIT), cropped, 480 px transparent WebP, by `site/scripts/cut-gear.py` |
+| `site/public/img/gear/rack-hero.webp` | `rack-hero.png` | converted to WebP, not cut out |
+
+`headlamp.png` and `clipboard.png` are kept as originals but are not used on the page.
+Before launch, the owner should confirm the image tool's terms allow this use.
 
 ## Not used
 
-- No AI-generated images or 3D models (see above).
+- The 3D version (branch `site/landing-page`) uses no generated images; this photo version does (see above).
 - No stock photos, no Apple or Google store badges, no press logos.
 - No Google Fonts requests, no CDNs, no analytics.

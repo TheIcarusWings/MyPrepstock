@@ -15,7 +15,7 @@ const pt: typeof en = {
   meta: {
     title: 'MyPrepstock: saiba quanto tempo duram as suas reservas',
     description:
-      'Um inventário gratuito e de código aberto para reservas de emergência: despensa de longa duração, água armazenada, combustível, medicamentos e mochilas. Lembretes de rotação e dias de cobertura. Totalmente sem ligação, sem conta, e o inventário nunca nos é enviado.',
+      'Um inventário gratuito para reservas de emergência: despensa de longa duração, água armazenada, combustível, medicamentos e mochilas. Lembretes de rotação e dias de cobertura. Totalmente sem ligação, sem conta, e o inventário nunca nos é enviado.',
     ogAlt: 'MyPrepstock. Coberto para 5 dias: a água acaba primeiro.',
   },
 
@@ -44,17 +44,14 @@ const pt: typeof en = {
     eyebrow: 'Inventário para quem se prepara',
     title: 'Saiba quanto tempo duram as suas reservas.',
     lead:
-      'O MyPrepstock é um inventário para quem leva a preparação a sério: despensa de longa duração, água armazenada, combustível, medicamentos, pilhas e mochilas de emergência. Regista o que tem, onde está e quando deve rodar, e calcula os seus dias de cobertura. Totalmente sem ligação. Sem conta. O seu inventário nunca nos é enviado, nem a nenhum servidor nosso.',
+      'O MyPrepstock é um inventário para despensa de longa duração, água armazenada, combustível, medicamentos, pilhas e mochilas de emergência. Regista o que tem, onde está e quando deve rodar, e calcula os seus dias de cobertura. Totalmente sem ligação. Sem conta. O seu inventário nunca nos é enviado, nem a nenhum servidor nosso.',
     cta: 'Seguir no GitHub',
     cta2: 'Ver como funciona',
     soon: 'Em breve na App Store e na Zapstore.',
     free: 'Gratuito · código aberto · sem ligação',
-    strip: ['Funciona sem ligação', 'Sem conta, sem servidor', 'Dados só no dispositivo', 'GPL-3.0, auditável', 'Android sem Google'],
-    demoTitle: 'Experimente: registe a estante',
-    demoHint: 'Toque num equipamento da estante, ou escolha um aqui. Cada um mostra como a aplicação o regista.',
+    demoTitle: 'Experimente: toque num artigo',
+    demoHint: 'Toque num equipamento e veja o painel. Cada um mostra como a aplicação o regista.',
     reset: 'Recomeçar',
-    shelfAlt: 'Uma estante metálica bem arrumada: uma mochila de emergência, um estojo de primeiros socorros, um rádio e uma lanterna frontal; latas, baldes de comida selados e um fogão de campismo; jerricans de água, um pack de água engarrafada e um saco de ração para cão. Um inventário em papel está pendurado numa prancheta.',
-    sceneLabel: 'Estante interativa. Cada artigo também pode ser registado com os botões abaixo.',
     scanned: 'Registado',
     announceAdded: 'Adicionado: {name}, {qty}. Coberto para {days} dias.',
     announceReset: 'Estante reposta ao stock inicial.',
@@ -149,7 +146,7 @@ const pt: typeof en = {
   problem: {
     kicker: 'O problema',
     title: 'Reservas que não se conseguem contar são um palpite.',
-    lead: 'Comprar os mantimentos é a parte fácil. Mantê-los rodados, datados e contados, ano após ano, é onde a maioria das reservas se desfaz sem ninguém dar por isso.',
+    lead: 'Uma caixa nova fica à frente de uma antiga. Um ano depois, a data e a quantidade são um palpite.',
     points: [
       {
         title: 'A rotação falha',
@@ -164,14 +161,7 @@ const pt: typeof en = {
         body: 'Uma folha de cálculo está certa no dia em que é escrita. Uma aplicação na nuvem é pior: põe a lista do que guarda, e onde, no servidor de outra pessoa.',
       },
     ],
-    ledgerTitle: 'No fundo da prateleira',
-    ledger: [
-      ['Pêssego em calda', 'Expirou há 7 meses'],
-      ['Jerrican, 20 L', 'Enchido… quando?'],
-      ['Cartuchos de gás', 'Quantidade desconhecida'],
-      ['Pilhas AA', 'Compradas em… 2021?'],
-    ],
-    resolve: 'O MyPrepstock transforma as prateleiras em números com que pode trabalhar.',
+    rackAlt: 'Uma estante metálica com água engarrafada, jerricans e uma mochila em cima; latas, um fogão de campismo, cartuchos de gás e baldes de comida ao meio; um estojo de primeiros socorros, um rádio, uma lanterna frontal, uma prancheta e um saco de ração para cão em baixo.',
   },
 
   how: {
@@ -203,7 +193,7 @@ const pt: typeof en = {
 
   ready: {
     kicker: 'Dias de cobertura',
-    title: 'Um número, para o horizonte que escolher.',
+    title: 'Dias de cobertura, face ao objetivo que definir.',
     lead: 'Defina o agregado e o objetivo: 72 horas, duas semanas, 30 dias, 90 dias. O MyPrepstock calcula a água e a comida necessárias por dia, quanto tempo as reservas durariam e o que acaba primeiro.',
     coveredFor: 'Coberto para',
     days: 'dias',
@@ -242,32 +232,14 @@ const pt: typeof en = {
 
   rotate: {
     kicker: 'Rotação e lembretes',
-    title: 'O primeiro a entrar é o primeiro a sair. Sem prancheta.',
-    lead: 'Cada lote tem a sua data e o seu lugar. O MyPrepstock diz o que usar a seguir e o que repor, com tempo, para que as reservas sejam consumidas e não deitadas fora.',
+    title: 'Os mais antigos primeiro, sem lista em papel.',
+    lead: 'Cada lote tem a sua data e o seu lugar, e um toque ordena a lista para que o stock mais antigo seja o próximo a sair. A água selada segue a data do rótulo; os recipientes que encheu em casa voltam para reencher de 6 em 6 meses. Os lembretes são agendados no dispositivo, por isso não precisam de rede.',
     ladderTitle: 'Três lembretes e depois um aviso claro',
     ladder: [
       { badge: '90 dias', title: 'Altura de planear a reposição', cls: 'b90' },
       { badge: '30 dias', title: 'Use ou troque este mês', cls: 'b30' },
       { badge: '7 dias', title: 'Use esta semana', cls: 'b7' },
       { badge: 'Expirado', title: 'Assinalado com clareza, nunca escondido', cls: 'bx' },
-    ],
-    cards: [
-      {
-        title: 'Usar os mais antigos primeiro',
-        body: 'Vários lotes do mesmo produto, cada um com a sua data. Um toque ordena a lista para que o stock mais antigo seja sempre o próximo a sair.',
-      },
-      {
-        title: 'A água tem dois relógios',
-        body: 'As garrafas seladas seguem a data do rótulo. Os jerricans e depósitos que encheu em casa contam a partir da data de enchimento e voltam para reencher de 6 em 6 meses.',
-      },
-      {
-        title: 'Revisão do kit, duas vezes por ano',
-        body: 'De seis em seis meses, uma lista curta para todo o kit e para a mochila: quantidades, datas, água, pilhas, medicamentos.',
-      },
-      {
-        title: 'Lembretes que não precisam de rede',
-        body: 'As notificações são agendadas no próprio dispositivo. Nenhum servidor as envia, por isso chegam mesmo quando a eletricidade ou a rede falham.',
-      },
     ],
     notifApp: 'MyPrepstock',
     notifTime: '09:00',
@@ -277,15 +249,15 @@ const pt: typeof en = {
 
   privacy: {
     kicker: 'Sem ligação, privado, seu',
-    title: 'Ninguém sabe o que tem guardado, nem onde.',
+    title: 'O inventário fica neste dispositivo.',
     lead: 'Um inventário das suas reservas não é coisa que se entregue a um serviço na nuvem. O MyPrepstock não tem conta nem servidor: a lista inteira vive no seu dispositivo e funciona sem qualquer ligação.',
     cards: [
       { title: 'Funciona com a rede em baixo', body: 'Inventário, painel, leitura de códigos de barras, lista de validades e lembretes correm no dispositivo. Não é preciso sinal, nesse dia ou noutro qualquer.' },
-      { title: 'Sem conta, sem servidor', body: 'Sem registo, sem endereço de email, sem palavra-passe, sem servidor de sincronização. Não guardamos nada seu, por isso não há nada que nos possam roubar, divulgar ou exigir.' },
+      { title: 'Sem conta, sem servidor', body: 'Sem registo, sem endereço de email, sem palavra-passe, sem servidor de sincronização. Nunca recebemos o inventário, por isso não temos nenhuma lista para entregar.' },
       { title: 'Sem rastreio', body: 'Sem estatísticas de utilização, sem SDK de publicidade, sem relatórios enviados às escondidas. O mesmo vale para este site.' },
     ],
     ledgerTitle: 'O que sai do seu dispositivo',
-    ledgerOn: 'Uma coisa, e só quando lê um código de barras novo.',
+    ledgerOn: 'Um pedido, e só para um código de barras que este telemóvel ainda não conhece. O número vai para o Open Food Facts, e o seu endereço IP vai com ele. O inventário não.',
     ledgerOff: 'Absolutamente nada.',
     rows: [
       ['O seu inventário e as quantidades', 'Fica no dispositivo'],
@@ -295,7 +267,7 @@ const pt: typeof en = {
       ['Cópia de segurança automática', 'No armazenamento privado da aplicação. No iPhone, faz parte da sua cópia de segurança do dispositivo, se a usar'],
     ],
     lookupRow: 'Número do código de barras',
-    lookupOn: 'Enviado ao Open Food Facts para obter o nome do produto',
+    lookupOn: 'Enviado ao Open Food Facts, com o seu endereço IP e um identificador genérico da aplicação, para obter o nome do produto',
     lookupOff: 'Não é enviado. Escreve o nome à mão',
     switchLabel: 'Pesquisa de produtos',
     switchHint: 'O mesmo interruptor existe nas definições da aplicação.',
@@ -304,13 +276,13 @@ const pt: typeof en = {
 
   open: {
     kicker: 'Código aberto',
-    title: 'Código auditável. Sem precisar da Google.',
-    lead: 'Uma promessa de privacidade não devia depender de confiança. O MyPrepstock é publicado sob a licença GPL-3.0, por isso qualquer pessoa pode ler o código, compilá-lo e verificar o que faz.',
+    title: 'Código aberto no lançamento. Sem precisar da Google.',
+    lead: 'Uma promessa de privacidade não devia depender de confiança. O MyPrepstock será publicado sob a licença GPL-3.0 quando for lançado, para que qualquer pessoa possa ler o código, compilá-lo e verificar o que faz. O repositório ainda não é público.',
     points: [
-      { title: 'GPL-3.0', body: 'O código continua livre. Uma permissão adicional autoriza a distribuição em lojas de aplicações.' },
+      { title: 'GPL-3.0', body: 'O código será publicado sob GPL-3.0 e continuará livre. Uma permissão adicional autoriza a distribuição em lojas de aplicações.' },
       { title: 'Android sem Google', body: 'A versão Android não precisa de Play Services, Firebase nem notificações push da Google. Foi feita para correr em sistemas como GrapheneOS, CalyxOS e LineageOS.' },
       { title: 'Zapstore', body: 'As versões Android são assinadas e distribuídas via Nostr através da Zapstore.' },
-      { title: 'Gratuito, sem condições', body: 'Sem publicidade, sem subscrição, sem conta. A aplicação inteira é gratuita.' },
+      { title: 'Gratuito', body: 'Sem publicidade, sem subscrição, sem conta.' },
     ],
     platformsTitle: 'Onde vai funcionar',
     platforms: [
@@ -323,23 +295,11 @@ const pt: typeof en = {
 
   extras: {
     kicker: 'Feito para uma despensa a sério',
-    title: 'Mais do que comida e água.',
+    title: 'Um inventário em papel e um ficheiro de exportação.',
     items: [
       { title: 'Um inventário em papel', body: 'Imprima o inventário completo numa folha PDF limpa para a porta da despensa ou para a mochila. Funciona quando nenhum dispositivo funciona.' },
       { title: 'Exportar para os seus ficheiros', body: 'Guarde tudo num ficheiro que controla: pen USB, disco cifrado, onde confiar. Importe-o noutro dispositivo.' },
-      { title: 'Mochilas e locais', body: 'Despensa, cave, garagem, carro, mochila de emergência. O mesmo produto pode estar em vários sítios, cada lote com a sua data.' },
-      { title: 'Combustível, pilhas, medicamentos, primeiros socorros', body: 'Cada artigo tem categoria, quantidade, local, notas e uma data de validade opcional, com uma lista de essenciais para o que não é comida.' },
-      { title: 'Os animais também contam', body: 'Cães e gatos têm os seus próprios objetivos de água e comida.' },
-      { title: 'Ler ou escrever', body: 'A leitura de códigos de barras é rápida, e o que não tem código adiciona-se à mão com os mesmos poucos toques.' },
     ],
-  },
-
-  looks: {
-    kicker: 'Idiomas e temas',
-    title: 'Em português and in English. Claro e escuro.',
-    lead: 'A aplicação segue o idioma e o aspeto do telemóvel, ou pode escolhê-los. Esta página faz o mesmo: experimente os botões no topo.',
-    captionA: 'English · Light',
-    captionB: 'Português · Escuro',
   },
 
   faq: {
@@ -348,11 +308,11 @@ const pt: typeof en = {
     items: [
       {
         q: 'Quando fica disponível?',
-        a: 'O MyPrepstock ainda está em desenvolvimento e não foi lançado. Vai chegar à App Store, para iPhone, e à Zapstore, para Android, com uma aplicação web instalável. Siga o projeto no GitHub para saber quando sair.',
+        a: 'O MyPrepstock ainda está em desenvolvimento e não foi lançado. Vai chegar à App Store, para iPhone, e à Zapstore, para Android, com uma aplicação web instalável. Esta página dirá quando sair.',
       },
       {
         q: 'Quanto vai custar?',
-        a: 'Nada. A aplicação é gratuita e de código aberto, sem publicidade, sem subscrição e sem conta.',
+        a: 'Nada para usar. Sem publicidade, sem subscrição e sem conta. O código será publicado como código aberto no lançamento.',
       },
       {
         q: 'Funciona mesmo sem internet nenhuma?',
@@ -360,7 +320,7 @@ const pt: typeof en = {
       },
       {
         q: 'Que dados saem do meu telemóvel?',
-        a: 'Apenas o número do código de barras de um produto que leia, enviado ao Open Food Facts para obter o nome. Pode desligar essa pesquisa nas definições. A aplicação nunca envia o inventário, as quantidades ou os locais para lado nenhum.',
+        a: 'O código de barras de um produto que este telemóvel ainda não conhece, enviado ao Open Food Facts juntamente com o seu endereço IP e um identificador genérico da aplicação. Pode desligar essa pesquisa e escrever o nome. O inventário, as quantidades e os locais não vão nesse pedido. No iPhone, a sua cópia de segurança do dispositivo pode incluir os dados da aplicação, se a tiver ativa.',
       },
       {
         q: 'Há sincronização ou cópia na nuvem?',
@@ -387,7 +347,7 @@ const pt: typeof en = {
 
   final: {
     title: 'As suas reservas, contadas e dentro da validade.',
-    lead: 'Em breve na App Store e na Zapstore. Siga o projeto para saber quando estiver pronto.',
+    lead: 'Em breve na App Store e na Zapstore.',
     cta: 'Seguir no GitHub',
     cta2: 'Dúvidas? Veja o apoio',
   },
@@ -404,9 +364,9 @@ const pt: typeof en = {
     privacy: 'Política de privacidade',
     licence: 'Licença (GPL-3.0)',
     off: `Os nomes dos produtos vêm do <a href="${OFF}" rel="noopener">Open Food Facts</a>, disponível sob a <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">Open Database License</a>.`,
-    free: 'O MyPrepstock é gratuito e de código aberto. Não há publicidade nem rastreio, na aplicação ou neste site.',
+    free: 'O MyPrepstock é gratuito, e o seu código será publicado sob GPL-3.0 no lançamento. Não há publicidade nem rastreio, na aplicação ou neste site.',
     marks: 'App Store é uma marca de serviço da Apple Inc. O MyPrepstock é um projeto independente.',
-    copyright: 'Contribuidores do MyPrepstock. Código sob GPL-3.0.',
+    copyright: 'Contribuidores do MyPrepstock. Código a publicar sob GPL-3.0.',
   },
 
   legal: {
@@ -434,7 +394,7 @@ const pt: typeof en = {
       {
         h: 'Quem é responsável',
         p: [
-          'O MyPrepstock é um projeto de código aberto. Para qualquer questão sobre privacidade, escreva para <a href="mailto:hello@myprepstock.com">hello@myprepstock.com</a>.',
+          'O MyPrepstock é um projeto independente, e o seu código será publicado como código aberto no lançamento. Para qualquer questão sobre privacidade, escreva para <a href="mailto:hello@myprepstock.com">hello@myprepstock.com</a>.',
         ],
       },
       {
@@ -470,7 +430,7 @@ const pt: typeof en = {
           '<strong>Sem cookies, sem estatísticas.</strong> O myprepstock.com não define cookies, não usa ferramentas de análise e não carrega nada de terceiros. Os tipos de letra e os scripts são servidos por este site.',
           '<strong>A sua escolha de tema.</strong> Se usar o botão claro/escuro, a escolha fica guardada no armazenamento local do seu navegador. Nunca sai do navegador.',
           '<strong>Alojamento.</strong> O site está alojado na Vercel Inc. Como qualquer serviço de alojamento, a Vercel trata os dados técnicos necessários para entregar as páginas, como o endereço IP, o tipo de navegador e a hora do pedido, e mantém registos de servidor por razões de segurança e fiabilidade. Consulte a <a href="https://vercel.com/legal/privacy-policy" rel="noopener">política de privacidade da Vercel</a>.',
-          '<strong>Ligações.</strong> As ligações para o GitHub, o Open Food Facts e as lojas de aplicações levam a sites com políticas próprias.',
+          '<strong>Ligações.</strong> As ligações para o Open Food Facts, o texto da licença e as lojas de aplicações levam a sites com políticas próprias.',
         ],
       },
       {
@@ -488,7 +448,7 @@ const pt: typeof en = {
       {
         h: 'Alterações',
         p: [
-          'Se a aplicação vier a ter uma função opcional de sincronização ou cópia de segurança, será de adesão voluntária e esta política será atualizada antes do lançamento. O histórico desta página é público no repositório do projeto.',
+          'Se a aplicação vier a ter uma função opcional de sincronização ou cópia de segurança, será de adesão voluntária e esta política será atualizada antes do lançamento. O histórico desta página será público no repositório do projeto quando o código for publicado.',
         ],
       },
     ],
@@ -496,9 +456,9 @@ const pt: typeof en = {
 
   supportPage: {
     metaTitle: 'Apoio · MyPrepstock',
-    metaDescription: 'Ajuda com o MyPrepstock: perguntas frequentes, como comunicar um problema no GitHub e como contactar o projeto.',
+    metaDescription: 'Ajuda com o MyPrepstock: perguntas frequentes e como contactar o projeto.',
     title: 'Apoio',
-    intro: 'O MyPrepstock é um pequeno projeto de código aberto. Veja aqui como encontrar respostas e como falar connosco.',
+    intro: 'O MyPrepstock é um pequeno projeto independente. Veja aqui como encontrar respostas e como falar connosco.',
     contactTitle: 'Fale connosco',
     issuesTitle: 'Comunicar um erro ou sugerir uma ideia',
     issuesBody: 'As issues do GitHub são o caminho mais rápido. Indique se usa iPhone, Android ou a web, a versão da aplicação e o que fez antes de o problema aparecer.',
@@ -509,7 +469,7 @@ const pt: typeof en = {
     faq: [
       {
         q: 'A aplicação já está disponível?',
-        a: 'Ainda não. Vai chegar à App Store e à Zapstore, com uma aplicação web instalável. Siga o repositório no GitHub para saber as novidades.',
+        a: 'Ainda não. Vai chegar à App Store e à Zapstore, com uma aplicação web instalável. Este site dirá quando sair.',
       },
       {
         q: 'Um código de barras não foi reconhecido. E agora?',
@@ -529,7 +489,7 @@ const pt: typeof en = {
       },
       {
         q: 'Como posso ajudar?',
-        a: 'Comunique problemas, sugira melhorias, ajude a traduzir ou contribua com código no GitHub.',
+        a: 'Para já, escreva-nos com ideias, correções ou problemas que encontre. Quando o código for publicado, poderá comunicar problemas, ajudar a traduzir e contribuir no GitHub.',
       },
     ],
   },

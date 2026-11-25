@@ -13,7 +13,7 @@ export default {
   meta: {
     title: 'MyPrepstock: know how long your stores will last',
     description:
-      'A free, open-source inventory for emergency supplies: deep pantry, stored water, fuel, meds and go-bags. Rotation reminders and days of cover. Fully offline, no account, and your inventory is never sent to us.',
+      'A free inventory for emergency supplies: deep pantry, stored water, fuel, meds and go-bags. Rotation reminders and days of cover. Fully offline, no account, and your inventory is never sent to us.',
     ogAlt: 'MyPrepstock. Covered for 5 days: water runs out first.',
   },
 
@@ -42,17 +42,14 @@ export default {
     eyebrow: 'Inventory for preparedness',
     title: 'Know how long your stores will last.',
     lead:
-      'MyPrepstock is an inventory for people who take preparedness seriously: deep pantry, stored water, fuel, meds, batteries and go-bags. It tracks what you have, where it is and when to rotate it, and works out your days of cover. Fully offline. No account. Your inventory is never sent to us or to any server of ours.',
+      'MyPrepstock is an inventory for a deep pantry, stored water, fuel, meds, batteries and go-bags. It tracks what you have, where it is and when to rotate it, and works out your days of cover. Fully offline. No account. Your inventory is never sent to us or to any server of ours.',
     cta: 'Follow on GitHub',
     cta2: 'See how it works',
     soon: 'Coming soon to the App Store and Zapstore.',
     free: 'Free · open source · offline',
-    strip: ['Works offline', 'No account, no server', 'Data stays on device', 'GPL-3.0, auditable', 'De-Googled Android'],
-    demoTitle: 'Try it: log the rack',
-    demoHint: 'Tap a piece of gear on the rack, or pick one here. Each one shows how the app tracks it.',
+    demoTitle: 'Try it: tap an item',
+    demoHint: 'Tap a piece of gear and watch the dashboard. Each one shows how the app tracks it.',
     reset: 'Start again',
-    shelfAlt: 'A steel storage rack, neatly stocked: a go-bag, first aid kit, radio and headlamp; tins, sealed food buckets and a camping stove; water jerricans, a pack of bottled water and a bag of dog food. A paper inventory hangs on a clipboard.',
-    sceneLabel: 'Interactive storage rack. Each item can also be logged with the buttons below.',
     scanned: 'Logged',
     announceAdded: 'Added: {name}, {qty}. Covered for {days} days.',
     announceReset: 'Rack reset to the starting stock.',
@@ -96,7 +93,7 @@ export default {
       'Scanning works offline. Products you have scanned before fill in from this phone. A new one can be named by hand and completed later.',
     enterManually: 'Enter barcode manually',
     addItem: 'Add item',
-    productChip: 'Água mineral 1.5 L',
+    productChip: 'Mineral water 1.5 L',
     expiryQ: 'When does it expire?',
     expiryHint: 'Tap a month. The day is set to the end of that month.',
     quick: [
@@ -125,12 +122,12 @@ export default {
     grp90: 'Within 90 days',
     rows: {
       paracetamol: ['Paracetamol 500 mg', '20 tablets · Bathroom', '24 days ago', '31 Oct 2026'],
-      milk: ['Leite UHT meio-gordo 1 L', '2 cartons · Pantry', '4 days', '28 Nov 2026'],
-      biscuits: ['Bolachas Maria 200 g', '1 pack · Pantry', '6 days', '30 Nov 2026'],
+      milk: ['UHT semi-skimmed milk 1 L', '2 cartons · Pantry', '4 days', '28 Nov 2026'],
+      biscuits: ['Marie biscuits 200 g', '1 pack · Pantry', '6 days', '30 Nov 2026'],
       jerrican: ['Jerrican 10 L (self-filled)', '2 containers · 20 L · Garage', 'Refill 18 days', '12 Dec 2026'],
-      bars: ['Barras de cereais', '6 bars · Pantry', '21 days', '15 Dec 2026'],
-      pasta: ['Esparguete 500 g', '2 of 5 packs · Pantry', '37 days', '31 Dec 2026'],
-      peach: ['Pêssego em calda 820 g', '1 of 3 cans · Pantry', '68 days', '31 Jan 2027'],
+      bars: ['Cereal bars', '6 bars · Pantry', '21 days', '15 Dec 2026'],
+      pasta: ['Spaghetti 500 g', '2 of 5 packs · Pantry', '37 days', '31 Dec 2026'],
+      peach: ['Peaches in syrup 820 g', '1 of 3 cans · Pantry', '68 days', '31 Jan 2027'],
     },
   },
   // Items on the hero rack. Water and food add up to the approved dashboard: 52.5 L and 32,480 kcal.
@@ -149,7 +146,7 @@ export default {
   problem: {
     kicker: 'The problem',
     title: 'A stockpile you cannot count is a guess.',
-    lead: 'Buying the supplies is the easy part. Keeping them rotated, dated and counted, year after year, is where most stores quietly fall apart.',
+    lead: 'A new case gets pushed in front of an old one. A year later, the date and the count are a guess.',
     points: [
       {
         title: 'Rotation slips',
@@ -164,14 +161,7 @@ export default {
         body: 'A spreadsheet is right on the day you write it. A cloud inventory app is worse: it puts a list of what you store, and where, on someone else’s server.',
       },
     ],
-    ledgerTitle: 'Back of the shelf',
-    ledger: [
-      ['Tinned peaches', 'Expired 7 months ago'],
-      ['Jerrican, 20 L', 'Filled… when?'],
-      ['Gas canisters', 'Count unknown'],
-      ['AA batteries', 'Bought in… 2021?'],
-    ],
-    resolve: 'MyPrepstock turns the shelves into numbers you can act on.',
+    rackAlt: 'A steel storage rack with bottled water, jerricans and a backpack on top; tins, a camping stove, gas canisters and food buckets in the middle; a first aid kit, radio, headlamp, clipboard and a bag of dog food below.',
   },
 
   how: {
@@ -203,7 +193,7 @@ export default {
 
   ready: {
     kicker: 'Days of cover',
-    title: 'One number, for the horizon you choose.',
+    title: 'Days of cover, against the target you set.',
     lead: 'Set your household and your target: 72 hours, two weeks, 30 days, 90 days. MyPrepstock works out the water and food you need per day, how long your stores would last and which runs out first.',
     coveredFor: 'Covered for',
     days: 'days',
@@ -242,8 +232,8 @@ export default {
 
   rotate: {
     kicker: 'Rotation and reminders',
-    title: 'First in, first out. Without the clipboard.',
-    lead: 'Every batch carries its own date and place. MyPrepstock tells you what to use next and what to replace, in good time, so stock gets eaten rather than binned.',
+    title: 'Oldest first, without a paper list.',
+    lead: 'Every batch carries its own date and place, and one tap sorts the list so the oldest stock is next out. Sealed water follows the label date; containers you filled yourself come round for a refill every 6 months. Reminders are scheduled on the device, so they need no network.',
     ladderTitle: 'Three reminders, then a clear flag',
     ladder: [
       { badge: '90 days', title: 'Time to plan a replacement', cls: 'b90' },
@@ -251,41 +241,23 @@ export default {
       { badge: '7 days', title: 'Use it this week', cls: 'b7' },
       { badge: 'Expired', title: 'Marked clearly, never hidden', cls: 'bx' },
     ],
-    cards: [
-      {
-        title: 'Use oldest first',
-        body: 'Several batches of the same product, each with its own date. One tap sorts the list so the oldest stock is always the next out.',
-      },
-      {
-        title: 'Water has two clocks',
-        body: 'Sealed bottles follow the date on the label. Jerricans and tanks you filled yourself are counted from the fill date and come round for a refill every 6 months.',
-      },
-      {
-        title: 'Kit review, twice a year',
-        body: 'Every six months, a short checklist for the whole kit and the go-bag: quantities, dates, water, batteries, meds.',
-      },
-      {
-        title: 'Reminders that need no network',
-        body: 'Notifications are scheduled on the device itself. No server sends them, so they still arrive when the grid or the network does not.',
-      },
-    ],
     notifApp: 'MyPrepstock',
     notifTime: '09:00',
     notifTitle: '2 items to use this week',
-    notifBody: 'Leite UHT meio-gordo 1 L and Bolachas Maria 200 g expire within 7 days.',
+    notifBody: 'UHT semi-skimmed milk 1 L and Marie biscuits 200 g expire within 7 days.',
   },
 
   privacy: {
     kicker: 'Offline, private, yours',
-    title: 'Nobody knows what you have stored, or where.',
+    title: 'The inventory stays on this device.',
     lead: 'An inventory of your supplies is not something to hand to a cloud service. MyPrepstock has no account and no server: the whole list lives on your device and works with no connection at all.',
     cards: [
       { title: 'Works with the grid down', body: 'Inventory, dashboard, barcode scanning, the expiring list and reminders all run on the device. No signal needed, on the day or any other.' },
-      { title: 'No account, no server', body: 'No sign-up, no email address, no password, no sync server. We hold nothing of yours, so there is nothing for us to breach, leak or hand over.' },
+      { title: 'No account, no server', body: 'No sign-up, no email address, no password, no sync server. We never receive the inventory, so we have no list to hand over.' },
       { title: 'No tracking', body: 'No analytics, no advertising SDKs, no crash reporters phoning home. The same goes for this website.' },
     ],
     ledgerTitle: 'What leaves your device',
-    ledgerOn: 'One thing, and only when you scan a new barcode.',
+    ledgerOn: 'One request, and only for a barcode this phone has not seen. The number goes to Open Food Facts, and your IP address goes with it. The inventory does not.',
     ledgerOff: 'Nothing at all.',
     rows: [
       ['Your inventory and quantities', 'Stays on the device'],
@@ -295,7 +267,7 @@ export default {
       ['Automatic safety copy', 'In the app’s private storage. On iPhone it is part of your own device backup, if you use one'],
     ],
     lookupRow: 'Barcode number',
-    lookupOn: 'Sent to Open Food Facts to find the product name',
+    lookupOn: 'Sent to Open Food Facts, with your IP address and a generic app identifier, to find the product name',
     lookupOff: 'Not sent. Name products by hand',
     switchLabel: 'Product lookup',
     switchHint: 'The same switch is in the app’s settings.',
@@ -304,13 +276,13 @@ export default {
 
   open: {
     kicker: 'Open source',
-    title: 'Auditable code. No Google required.',
-    lead: 'You should not have to take a privacy claim on trust. MyPrepstock is published under the GPL-3.0 licence, so anyone can read the code, build it and check what it does.',
+    title: 'Open source at release. No Google required.',
+    lead: 'You should not have to take a privacy claim on trust. MyPrepstock will be published under the GPL-3.0 licence when it is released, so anyone will be able to read the code, build it and check what it does. The repository is not public yet.',
     points: [
-      { title: 'GPL-3.0', body: 'The source stays free. An extra permission allows app-store distribution.' },
+      { title: 'GPL-3.0', body: 'The source will be published under GPL-3.0 and stay free. An extra permission allows app-store distribution.' },
       { title: 'De-Googled Android', body: 'The Android build needs no Play Services, no Firebase and no Google push. It is built to run on systems such as GrapheneOS, CalyxOS and LineageOS.' },
       { title: 'Zapstore', body: 'Android releases are signed and distributed over Nostr through Zapstore.' },
-      { title: 'Free, no strings', body: 'No adverts, no subscription, no account. The whole app is free.' },
+      { title: 'Free to use', body: 'No adverts, no subscription, no account.' },
     ],
     platformsTitle: 'Where it will run',
     platforms: [
@@ -323,23 +295,11 @@ export default {
 
   extras: {
     kicker: 'Built for a real store room',
-    title: 'More than food and water.',
+    title: 'A paper inventory and an export file.',
     items: [
       { title: 'A paper inventory', body: 'Print the whole inventory as a clean PDF sheet for the store-room door or the go-bag. It works when no device does.' },
       { title: 'Export to your own files', body: 'Save everything to a file you control: USB stick, encrypted drive, wherever you trust. Import it on another device.' },
-      { title: 'Go-bags and locations', body: 'Pantry, cellar, garage, vehicle, go-bag. The same product can sit in several places, each batch with its own date.' },
-      { title: 'Fuel, batteries, meds, first aid', body: 'Every item has a category, quantity, place, notes and an optional expiry date, with an essentials checklist for the things that are not food.' },
-      { title: 'Pets count too', body: 'Dogs and cats get their own water and food targets.' },
-      { title: 'Scan or type', body: 'Barcode scanning is quick, and anything without a barcode is added by hand in the same few taps.' },
     ],
-  },
-
-  looks: {
-    kicker: 'Languages and themes',
-    title: 'In English e em português. Light and dark.',
-    lead: 'The app follows your phone’s language and appearance, or you can set them yourself. This page does the same: try the switches at the top.',
-    captionA: 'English · Light',
-    captionB: 'Português · Escuro',
   },
 
   faq: {
@@ -348,11 +308,11 @@ export default {
     items: [
       {
         q: 'When can I get it?',
-        a: 'MyPrepstock is still in development and has not been released. It is coming to the App Store for iPhone and to Zapstore for Android, with an installable web app alongside. Follow the project on GitHub to hear when it is out.',
+        a: 'MyPrepstock is still in development and has not been released. It is coming to the App Store for iPhone and to Zapstore for Android, with an installable web app alongside. This page will say when it is out.',
       },
       {
         q: 'What will it cost?',
-        a: 'Nothing. The app is free and open source, with no adverts, no subscription and no account.',
+        a: 'Nothing to use. No adverts, no subscription and no account. The code will be published as open source at release.',
       },
       {
         q: 'Does it work with no internet at all?',
@@ -360,7 +320,7 @@ export default {
       },
       {
         q: 'What data leaves my phone?',
-        a: 'Only the barcode number of a product you scan, which is sent to Open Food Facts to look up its name. You can turn that off in settings. The app never sends your inventory, quantities or locations anywhere.',
+        a: 'The barcode of a product this phone has not seen, sent to Open Food Facts along with your IP address and a generic app identifier. You can turn that off and type the name. The inventory, quantities and locations are not in that request. On iPhone, your own device backup can still include the app’s data if you have backup switched on.',
       },
       {
         q: 'Is there cloud sync or backup?',
@@ -387,7 +347,7 @@ export default {
 
   final: {
     title: 'Your stores, counted and in date.',
-    lead: 'Coming soon to the App Store and Zapstore. Follow the project to know when it is ready.',
+    lead: 'Coming soon to the App Store and Zapstore.',
     cta: 'Follow on GitHub',
     cta2: 'Questions? See support',
   },
@@ -404,9 +364,9 @@ export default {
     privacy: 'Privacy policy',
     licence: 'Licence (GPL-3.0)',
     off: `Product names come from <a href="${OFF}" rel="noopener">Open Food Facts</a>, available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">Open Database License</a>.`,
-    free: 'MyPrepstock is free and open source. There are no adverts and no tracking, in the app or on this site.',
+    free: 'MyPrepstock is free, and its code will be published under GPL-3.0 at release. There are no adverts and no tracking, in the app or on this site.',
     marks: 'App Store is a service mark of Apple Inc. MyPrepstock is an independent project.',
-    copyright: 'MyPrepstock contributors. Code under GPL-3.0.',
+    copyright: 'MyPrepstock contributors. Code to be released under GPL-3.0.',
   },
 
   legal: {
@@ -434,7 +394,7 @@ export default {
       {
         h: 'Who is responsible',
         p: [
-          'MyPrepstock is an open-source project. For any question about privacy, write to <a href="mailto:hello@myprepstock.com">hello@myprepstock.com</a>.',
+          'MyPrepstock is an independent project, and its code will be published as open source at release. For any question about privacy, write to <a href="mailto:hello@myprepstock.com">hello@myprepstock.com</a>.',
         ],
       },
       {
@@ -470,7 +430,7 @@ export default {
           '<strong>No cookies, no analytics.</strong> myprepstock.com does not set cookies, does not use analytics and loads nothing from third parties. Fonts and scripts are served from this site.',
           '<strong>Your theme choice.</strong> If you use the light/dark switch, your choice is remembered in your browser’s local storage. It never leaves your browser.',
           '<strong>Hosting.</strong> The site is hosted by Vercel Inc. Like any web host, Vercel processes technical data needed to deliver pages, such as your IP address, browser type and the time of the request, and keeps server logs for security and reliability. See <a href="https://vercel.com/legal/privacy-policy" rel="noopener">Vercel’s privacy policy</a>.',
-          '<strong>Links.</strong> Links to GitHub, Open Food Facts and the app stores take you to sites with their own policies.',
+          '<strong>Links.</strong> Links to Open Food Facts, the licence text and the app stores take you to sites with their own policies.',
         ],
       },
       {
@@ -488,7 +448,7 @@ export default {
       {
         h: 'Changes',
         p: [
-          'If the app gains an optional sync or backup feature in the future, it will be opt-in and this policy will be updated before it ships. The history of this page is public in the project’s repository.',
+          'If the app gains an optional sync or backup feature in the future, it will be opt-in and this policy will be updated before it ships. The history of this page will be public in the project’s repository once the code is published.',
         ],
       },
     ],
@@ -496,9 +456,9 @@ export default {
 
   supportPage: {
     metaTitle: 'Support · MyPrepstock',
-    metaDescription: 'Help with MyPrepstock: common questions, how to report a problem on GitHub and how to contact the project.',
+    metaDescription: 'Help with MyPrepstock: common questions and how to contact the project.',
     title: 'Support',
-    intro: 'MyPrepstock is a small open-source project. Here is how to find answers and how to reach us.',
+    intro: 'MyPrepstock is a small independent project. Here is how to find answers and how to reach us.',
     contactTitle: 'Get in touch',
     issuesTitle: 'Report a bug or suggest an idea',
     issuesBody: 'GitHub issues are the quickest way. Please say whether you are on iPhone, Android or the web, which version of the app you have, and what you did before the problem appeared.',
@@ -509,7 +469,7 @@ export default {
     faq: [
       {
         q: 'Is the app available yet?',
-        a: 'Not yet. It is coming to the App Store and Zapstore, with an installable web app. Follow the GitHub repository for release news.',
+        a: 'Not yet. It is coming to the App Store and Zapstore, with an installable web app. This site will say when it is out.',
       },
       {
         q: 'A barcode was not recognised. What now?',
@@ -529,7 +489,7 @@ export default {
       },
       {
         q: 'How can I help?',
-        a: 'Report problems, suggest improvements, help translate or contribute code on GitHub.',
+        a: 'For now, write to us with ideas, corrections or problems you spot. Once the code is published you will be able to report issues, help translate and contribute on GitHub.',
       },
     ],
   },
