@@ -52,7 +52,6 @@ test('picker, placeholder locale, offline cache, Russian PDF and the Japanese pr
   for (const name of [
     'Español',
     'Français',
-    'Deutsch',
     'Italiano',
     'Polski',
     'Русский',
@@ -60,15 +59,17 @@ test('picker, placeholder locale, offline cache, Russian PDF and the Japanese pr
     '简体中文',
   ])
     await expect(page.getByRole('radio', { name: `${name} (untranslated)` })).toBeVisible();
+  // German is translated (T32): no "(untranslated)" mark.
+  await expect(page.getByRole('radio', { name: 'Deutsch', exact: true })).toBeVisible();
   await page.getByRole('radio', { name: /^Deutsch/ }).click();
 
-  // German placeholder files: English text, never keys; <html lang> follows; switch is immediate.
+  // German files: real German, never keys; <html lang> follows; switch is immediate.
   await expect(page.locator('html')).toHaveAttribute('lang', 'de');
   await expect(page.getByTestId('row-language')).toContainText('Deutsch');
-  await expect(page.getByTestId('page-settings')).toContainText('Household');
+  await expect(page.getByTestId('page-settings')).toContainText('Haushalt und Ziele');
   await expect(page.getByTestId('page-settings')).not.toContainText('settings:');
   await page.getByTestId('tab-dashboard').click();
-  await expect(page.getByTestId('page-dashboard')).toContainText('Reminders');
+  await expect(page.getByTestId('page-dashboard')).toContainText('Erinnerungen');
 
   // Its files are kept in the language cache for offline use (not in the precache).
   await expect

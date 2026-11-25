@@ -1,68 +1,67 @@
 {
-  "_status": "untranslated",
-  "title": "Inventory",
-  "header": "{products, plural, one {# product} other {# products}} · {batches, plural, one {# batch} other {# batches}} · {locations, plural, one {# location} other {# locations}}",
+  "title": "Vorrat",
+  "header": "{products, plural, one {# Produkt} other {# Produkte}} · {batches, plural, one {# Charge} other {# Chargen}} · {locations, plural, one {# Lagerort} other {# Lagerorte}}",
   "add": {
-    "a11y": "Add item manually"
+    "a11y": "Artikel manuell hinzufügen"
   },
   "search": {
-    "placeholder": "Search name or barcode",
-    "a11y": "Search inventory",
-    "clear": "Clear search"
+    "placeholder": "Name oder Barcode suchen",
+    "a11y": "Vorrat durchsuchen",
+    "clear": "Suche löschen"
   },
   "filter": {
     "button": "Filter",
-    "a11y": "{count, plural, =0 {Filter and sort: location, sort order, to complete, checklist items} one {Filter and sort, # filter active} other {Filter and sort, # filters active}}",
-    "title": "Filter and sort",
-    "location": "Location",
-    "allLocations": "All locations",
-    "sort": "Sort",
-    "toComplete": "To complete only",
-    "checklist": "Checklist items only"
+    "a11y": "{count, plural, =0 {Filtern und sortieren: Lagerort, Reihenfolge, zu ergänzen, Checklisten-Artikel} one {Filtern und sortieren, # Filter aktiv} other {Filtern und sortieren, # Filter aktiv}}",
+    "title": "Filtern und sortieren",
+    "location": "Lagerort",
+    "allLocations": "Alle Lagerorte",
+    "sort": "Sortierung",
+    "toComplete": "Nur zu ergänzende",
+    "checklist": "Nur Checklisten-Artikel"
   },
   "sort": {
     "name": "Name",
-    "expiry": "Earliest expiry",
-    "added": "Recently added"
+    "expiry": "Frühestes Ablaufdatum",
+    "added": "Zuletzt hinzugefügt"
   },
   "chips": {
-    "a11y": "Filter by category",
-    "all": "All"
+    "a11y": "Nach Kategorie filtern",
+    "all": "Alle"
   },
   "group": {
-    "summary": "{count, plural, one {# product} other {# products}}",
-    "summaryWater": "{count, plural, one {# product} other {# products}} · {volume}",
-    "summaryKcal": "{count, plural, one {# product} other {# products}} · {kcal} kcal"
+    "summary": "{count, plural, one {# Produkt} other {# Produkte}}",
+    "summaryWater": "{count, plural, one {# Produkt} other {# Produkte}} · {volume}",
+    "summaryKcal": "{count, plural, one {# Produkt} other {# Produkte}} · {kcal} kcal"
   },
   "row": {
-    "selfFilled": "{name} (self-filled)",
-    "batches": "{count, plural, one {# batch} other {# batches}}",
-    "noKcal": "no kcal",
-    "toComplete": "To complete"
+    "selfFilled": "{name} (selbst abgefüllt)",
+    "batches": "{count, plural, one {# Charge} other {# Chargen}}",
+    "noKcal": "keine kcal",
+    "toComplete": "Zu ergänzen"
   },
   "badge": {
-    "expired": "Expired",
-    "days": "{count, plural, =0 {Today} one {# day} other {# days}}",
-    "noExpiry": "No expiry",
-    "refillOverdue": "Refill overdue",
-    "refillIn": "Refill {count, plural, =0 {today} one {in # day} other {in # days}}",
-    "refillOn": "Refill {month}",
+    "expired": "Abgelaufen",
+    "days": "{count, plural, =0 {Heute} one {# Tag} other {# Tage}}",
+    "noExpiry": "Ohne Ablauf",
+    "refillOverdue": "Erneuern überfällig",
+    "refillIn": "Erneuern {count, plural, =0 {heute} one {in # Tag} other {in # Tagen}}",
+    "refillOn": "Erneuern {month}",
     "a11y": {
-      "expiresIn": "Expires {count, plural, =0 {today} one {in # day} other {in # days}}",
-      "expiresOn": "Expires {month}"
+      "expiresIn": "Läuft {count, plural, =0 {heute} one {in # Tag} other {in # Tagen}} ab",
+      "expiresOn": "Läuft {month} ab"
     }
   },
   "empty": {
-    "title": "No items yet",
-    "body": "Scan a barcode and the name fills in for you. Things without a barcode, like a torch or a first-aid kit, are typed in once and remembered.",
-    "scan": "Scan barcode",
-    "add": "Add manually"
+    "title": "Noch keine Artikel",
+    "body": "Scanne einen Barcode, und der Name wird für dich eingetragen. Dinge ohne Barcode, etwa eine Taschenlampe oder ein Erste-Hilfe-Set, gibst du einmal ein, danach werden sie gemerkt.",
+    "scan": "Barcode scannen",
+    "add": "Manuell hinzufügen"
   },
   "noResults": {
-    "titleQuery": "No items match \"{query}\"",
-    "titleFilters": "No items match these filters",
-    "filtered": "Filtered to {filters}.",
-    "essentialMissing": "It is on your essentials checklist as missing.",
-    "clear": "Clear search and filters"
+    "titleQuery": "Keine Artikel passen zu „{query}“",
+    "titleFilters": "Keine Artikel passen zu diesen Filtern",
+    "filtered": "Gefiltert nach {filters}.",
+    "essentialMissing": "Er steht als fehlend auf deiner Basis-Checkliste.",
+    "clear": "Suche und Filter zurücksetzen"
   }
 }

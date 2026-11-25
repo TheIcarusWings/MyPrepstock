@@ -1,57 +1,56 @@
 {
-  "_status": "untranslated",
-  "title": "Expiring",
-  "header": "{count, plural, one {# batch to act on} other {# batches to act on}} in the next {days} days",
+  "title": "Bald ablaufend",
+  "header": "{count, plural, one {# Charge} other {# Chargen}} in den nächsten {days} Tagen fällig",
   "reminders": {
-    "a11y": "Reminder settings"
+    "a11y": "Erinnerungseinstellungen"
   },
   "order": {
-    "a11y": "List order",
-    "urgency": "By urgency",
-    "oldest": "Use oldest first"
+    "a11y": "Reihenfolge der Liste",
+    "urgency": "Nach Dringlichkeit",
+    "oldest": "Älteste zuerst"
   },
   "section": {
-    "expired": "Expired",
-    "within": "Within {days, plural, one {# day} other {# days}}",
-    "later": "Next after that",
-    "oldest": "All batches, oldest first"
+    "expired": "Abgelaufen",
+    "within": "Innerhalb von {days, plural, one {# Tag} other {# Tagen}}",
+    "later": "Danach",
+    "oldest": "Alle Chargen, älteste zuerst"
   },
-  "hint": "Swipe a row left, or press and hold it: Used, Replaced, and under More, Donate or Remind me in 7 days.",
-  "foot": "Sealed bottled water follows the date on the label. Self-filled containers follow your refill interval.",
+  "hint": "Wische eine Zeile nach links oder halte sie gedrückt: Verbraucht, Ersetzt und unter Mehr Spenden oder In 7 Tagen erinnern.",
+  "foot": "Versiegeltes Flaschenwasser richtet sich nach dem Datum auf dem Etikett. Selbst abgefüllte Behälter folgen deinem Erneuerungsintervall.",
   "row": {
-    "selfFilled": "{name} (self-filled)",
-    "ofTotal": "{quantity} of {total}",
-    "filled": "Filled {date} · refill every {months, plural, one {# month} other {# months}}"
+    "selfFilled": "{name} (selbst abgefüllt)",
+    "ofTotal": "{quantity} von {total}",
+    "filled": "Abgefüllt {date} · erneuern alle {months, plural, one {# Monat} other {# Monate}}"
   },
   "badge": {
-    "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
-    "days": "{count, plural, =0 {Today} one {# day} other {# days}}",
-    "refill": "Refill {count, plural, =0 {today} one {# day} other {# days}}"
+    "daysAgo": "{count, plural, one {vor # Tag} other {vor # Tagen}}",
+    "days": "{count, plural, =0 {Heute} one {# Tag} other {# Tage}}",
+    "refill": "Erneuern {count, plural, =0 {heute} one {# Tag} other {# Tage}}"
   },
   "actions": {
-    "used": "Used",
-    "replaced": "Replaced",
-    "refilled": "Refilled",
-    "more": "More",
-    "donate": "Donate",
-    "snooze": "Remind me in 7 days",
-    "cancel": "Cancel",
-    "group": "Quick actions for {name}",
-    "moreA11y": "More: Donate, Remind me in 7 days",
-    "moreA11ySnooze": "More: Remind me in 7 days",
-    "menu": "Actions for {name}"
+    "used": "Verbraucht",
+    "replaced": "Ersetzt",
+    "refilled": "Erneuert",
+    "more": "Mehr",
+    "donate": "Spenden",
+    "snooze": "In 7 Tagen erinnern",
+    "cancel": "Abbrechen",
+    "group": "Schnellaktionen für {name}",
+    "moreA11y": "Mehr: Spenden, In 7 Tagen erinnern",
+    "moreA11ySnooze": "Mehr: In 7 Tagen erinnern",
+    "menu": "Aktionen für {name}"
   },
   "toast": {
-    "used": "Used {quantity} × {name}",
-    "replaced": "Replaced {quantity} × {name}",
-    "donated": "Donated {quantity} × {name}",
-    "refilled": "Refilled {name}",
-    "snoozed": "Reminder for {name} in 7 days",
-    "failed": "Could not save. Free some space and try again.",
-    "undoFailed": "Could not undo. The item changed."
+    "used": "{quantity} × {name} verbraucht",
+    "replaced": "{quantity} × {name} ersetzt",
+    "donated": "{quantity} × {name} gespendet",
+    "refilled": "{name} erneuert",
+    "snoozed": "Erinnerung an {name} in 7 Tagen",
+    "failed": "Speichern fehlgeschlagen. Schaffe Speicherplatz und versuche es erneut.",
+    "undoFailed": "Rückgängig nicht möglich. Der Artikel wurde geändert."
   },
   "empty": {
-    "title": "Nothing to act on",
-    "next": "Next due {date}"
+    "title": "Nichts zu erledigen",
+    "next": "Als Nächstes fällig am {date}"
   }
 }

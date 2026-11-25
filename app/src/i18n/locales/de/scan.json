@@ -1,68 +1,67 @@
 {
-  "_status": "untranslated",
-  "title": "Scan",
-  "titleMd": "Scan barcode",
+  "title": "Scannen",
+  "titleMd": "Barcode scannen",
   "close": {
-    "a11y": "Close scanner"
+    "a11y": "Scanner schließen"
   },
   "offline": {
     "chip": "Offline",
-    "a11y": "Offline. Scanning works. Known products fill in from this phone.",
-    "card": "Scanning works offline. Products you have scanned before fill in from this phone. A new one can be named by hand and completed later.",
-    "cardMd": "You are offline. Scanning still works: products you have scanned before fill in from this phone. A new one can be named by hand and completed later."
+    "a11y": "Offline. Scannen funktioniert. Bekannte Produkte werden von diesem Telefon ergänzt.",
+    "card": "Scannen funktioniert offline. Produkte, die du schon gescannt hast, werden von diesem Telefon ergänzt. Ein neues kannst du von Hand benennen und später vervollständigen.",
+    "cardMd": "Du bist offline. Scannen funktioniert trotzdem: Produkte, die du schon gescannt hast, werden von diesem Telefon ergänzt. Ein neues kannst du von Hand benennen und später vervollständigen."
   },
   "viewfinder": {
-    "a11y": "Camera viewfinder. Hold the barcode inside the frame."
+    "a11y": "Kamerasucher. Halte den Barcode in den Rahmen."
   },
   "hint": {
-    "title": "Point at the barcode on the pack",
-    "body": "It is read automatically. No need to tap."
+    "title": "Auf den Barcode der Packung richten",
+    "body": "Er wird automatisch gelesen. Kein Tippen nötig."
   },
   "torch": {
     "on": {
-      "a11y": "Turn torch on"
+      "a11y": "Taschenlampe einschalten"
     },
     "off": {
-      "a11y": "Turn torch off"
+      "a11y": "Taschenlampe ausschalten"
     }
   },
   "manual": {
-    "button": "Enter barcode manually",
-    "buttonMd": "Enter manually",
-    "title": "Enter barcode manually",
-    "label": "Barcode number",
-    "help": "Type the digits under the bars: 8 to 14 numbers.",
-    "submit": "Continue",
-    "error": "That does not look like a barcode. Check the number under the bars.",
-    "useAnyway": "Use it anyway"
+    "button": "Barcode manuell eingeben",
+    "buttonMd": "Manuell eingeben",
+    "title": "Barcode manuell eingeben",
+    "label": "Barcode-Nummer",
+    "help": "Gib die Ziffern unter den Strichen ein: 8 bis 14 Zahlen.",
+    "submit": "Weiter",
+    "error": "Das sieht nicht nach einem Barcode aus. Prüfe die Nummer unter den Strichen.",
+    "useAnyway": "Trotzdem verwenden"
   },
   "noBarcode": {
-    "button": "Add without barcode",
-    "sheetTitle": "Add without barcode",
-    "item": "An item",
-    "water": "A water container you fill yourself"
+    "button": "Ohne Barcode hinzufügen",
+    "sheetTitle": "Ohne Barcode hinzufügen",
+    "item": "Ein Artikel",
+    "water": "Ein Wasserbehälter, den du selbst befüllst"
   },
   "denied": {
-    "title": "Camera access is off",
-    "why": "MyPrepstock uses the camera only to read barcodes. No photos are taken and nothing is uploaded.",
-    "howSettings": "You can turn it on in Settings, or type the number under the barcode instead.",
-    "howBrowser": "You can turn it on in your browser's site settings for this page, or type the number under the barcode instead.",
-    "openSettings": "Open Settings"
+    "title": "Kamerazugriff ist aus",
+    "why": "MyPrepstock nutzt die Kamera nur, um Barcodes zu lesen. Es werden keine Fotos gemacht und nichts hochgeladen.",
+    "howSettings": "Du kannst ihn in den Einstellungen einschalten oder stattdessen die Nummer unter dem Barcode eintippen.",
+    "howBrowser": "Du kannst ihn in den Website-Einstellungen deines Browsers für diese Seite einschalten oder stattdessen die Nummer unter dem Barcode eintippen.",
+    "openSettings": "Einstellungen öffnen"
   },
   "noCamera": {
-    "title": "No camera available",
-    "body": "MyPrepstock could not find a camera it can use. Type the number under the barcode instead."
+    "title": "Keine Kamera verfügbar",
+    "body": "MyPrepstock hat keine nutzbare Kamera gefunden. Tippe stattdessen die Nummer unter dem Barcode ein."
   },
   "cameraInUse": {
-    "title": "The camera is busy",
-    "body": "Another app is using the camera. Close it and come back, or type the number under the barcode instead."
+    "title": "Die Kamera ist belegt",
+    "body": "Eine andere App nutzt die Kamera. Schließe sie und komm zurück oder tippe stattdessen die Nummer unter dem Barcode ein."
   },
   "engineFailed": {
-    "title": "The barcode reader could not start",
-    "body": "Type the number under the barcode instead. Restarting the app may fix the reader."
+    "title": "Der Barcode-Leser konnte nicht starten",
+    "body": "Tippe stattdessen die Nummer unter dem Barcode ein. Ein Neustart der App kann den Leser beheben."
   },
   "result": {
-    "read": "Barcode read: {barcode}",
-    "scanAgain": "Scan again"
+    "read": "Barcode gelesen: {barcode}",
+    "scanAgain": "Erneut scannen"
   }
 }
