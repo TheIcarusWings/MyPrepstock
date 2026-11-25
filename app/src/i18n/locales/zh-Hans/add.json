@@ -1,186 +1,185 @@
 {
-  "_status": "untranslated",
   "nav": {
-    "back": "Back",
-    "startOver": "Start over"
+    "back": "返回",
+    "startOver": "重新开始"
   },
   "chips": {
-    "a11y": "Your answers so far. Tap one to change it",
-    "noExpiry": "No expiry",
-    "filled": "Filled {date}",
+    "a11y": "你目前的选择。点按可修改",
+    "noExpiry": "无到期日",
+    "filled": "灌装于{date}",
     "container": "{count} × {size} L"
   },
-  "resolving": "Looking up this barcode…",
+  "resolving": "正在查询此条码…",
   "found": {
-    "recognised": "Recognised from this phone · works offline",
-    "fromOff": "Found in Open Food Facts",
-    "barcode": "Barcode {barcode}",
-    "have": "You have {batches, plural, one {# batch} other {# batches}} · {quantity}",
-    "haveNone": "You have none of this yet",
-    "kept": "Kept as {category}, in {unit}, usually in the {location}. We will only ask the date and how many.",
-    "keptNoPlace": "Kept as {category}, in {unit}. We will ask the date, how many and where.",
-    "newBody": "The name comes from Open Food Facts and is saved on this phone. You can change it later.",
-    "addMore": "Yes, add more",
-    "addIt": "Yes, add it",
-    "notThis": "Not this?"
+    "recognised": "已在这部手机上识别 · 可离线使用",
+    "fromOff": "已在 Open Food Facts 中找到",
+    "barcode": "条码 {barcode}",
+    "have": "你已有{batches, plural, other {#个批次}} · {quantity}",
+    "haveNone": "你还没有这件物品",
+    "kept": "归为{category}，单位为{unit}，通常放在{location}。只需再问日期和数量。",
+    "keptNoPlace": "归为{category}，单位为{unit}。接下来会询问日期、数量和存放位置。",
+    "newBody": "名称来自 Open Food Facts，并保存在这部手机上，之后可以修改。",
+    "addMore": "是，继续添加",
+    "addIt": "是，添加",
+    "notThis": "不是这个？"
   },
   "nf": {
-    "title": "We don’t know this product yet",
+    "title": "暂时不认识这件商品",
     "offline": {
-      "title": "New barcode, saved",
-      "body": "This product has not been scanned on this phone before, and the name cannot be looked up without internet. Give it a name and carry on. Details are suggested next time the app is open and online, and never overwrite what you typed."
+      "title": "新条码，已保存",
+      "body": "这部手机之前没有扫描过这件商品，没有网络时也无法查询名称。请先给它起个名字再继续。下次联网并打开应用时会给出详细信息建议，不会覆盖你输入的内容。"
     },
     "slow": {
-      "title": "The lookup is taking too long",
-      "body": "The name could not be looked up in time. Give it a name and carry on. Details are suggested next time the app is open and online, and never overwrite what you typed."
+      "title": "查询时间过长",
+      "body": "未能及时查到名称。请先给它起个名字再继续。下次联网并打开应用时会给出详细信息建议，不会覆盖你输入的内容。"
     },
     "online": {
-      "body": "Open Food Facts has no entry for this barcode. Give it a name and this phone will remember it, so the next scan fills in by itself."
+      "body": "Open Food Facts 中没有这个条码。给它起个名字，这部手机会记住它，下次扫描时就会自动填写。"
     },
     "lookupOff": {
-      "body": "Online lookup is off. Give it a name and this phone will remember it."
+      "body": "在线查询已关闭。给它起个名字，这部手机会记住它。"
     },
-    "nameIt": "Name it",
-    "scanAgain": "Scan again",
-    "addToOff": "Add it to Open Food Facts later (optional)"
+    "nameIt": "命名",
+    "scanAgain": "重新扫描",
+    "addToOff": "稍后添加到 Open Food Facts（可选）"
   },
   "name": {
-    "title": "What is it?",
-    "hint": "The name you would use at home. You can change it later.",
-    "placeholder": "For example: Velas",
-    "continue": "Continue",
-    "size": "Size of one container",
-    "sizes": "Container size",
-    "other": "Other",
-    "otherLabel": "Litres in one container",
-    "barcode": "Barcode {barcode}"
+    "title": "这是什么？",
+    "hint": "用你在家里的叫法即可，之后可以修改。",
+    "placeholder": "例如：蜡烛",
+    "continue": "继续",
+    "size": "单个容器的容量",
+    "sizes": "容器容量",
+    "other": "其他",
+    "otherLabel": "单个容器的升数",
+    "barcode": "条码 {barcode}"
   },
   "water": {
-    "defaultName": "Jerrican {size} L"
+    "defaultName": "储水桶 {size} L"
   },
   "cat": {
-    "title": "Which category?",
-    "hint": "One tap. This decides what it counts toward."
+    "title": "属于哪一类？",
+    "hint": "点一下即可。这决定它计入哪项储备。"
   },
   "exp": {
-    "title": "When does it expire?",
-    "hint": "Tap a month. The day is set to the end of that month.",
-    "hintExact": "Exact date is on: pick the month, then the day.",
-    "plus6": "+6 mo",
-    "plus12": "+1 yr",
-    "plus24": "+2 yr",
-    "yearPrev": "Previous year",
-    "yearNext": "Next year",
-    "none": "No expiry",
-    "exact": "Exact date"
+    "title": "什么时候到期？",
+    "hint": "点选月份，日期默认为该月月底。",
+    "hintExact": "已开启精确日期：先选月份，再选日期。",
+    "plus6": "+6个月",
+    "plus12": "+1年",
+    "plus24": "+2年",
+    "yearPrev": "上一年",
+    "yearNext": "下一年",
+    "none": "无到期日",
+    "exact": "精确日期"
   },
   "day": {
-    "title": "Which day?",
-    "hint": "{month} · tap the day printed on the label."
+    "title": "是哪一天？",
+    "hint": "{month} · 请点选标签上印的日期。"
   },
   "fill": {
-    "title": "When did you fill it?",
-    "hint": "Self-filled water is rotated {months, plural, one {# month} other {# months}} after the fill date.",
-    "today": "Today",
-    "yesterday": "Yesterday",
-    "weekAgo": "A week ago",
+    "title": "什么时候灌装的？",
+    "hint": "自行灌装的水在灌装日期{months, plural, other {#个月}}后需要换水。",
+    "today": "今天",
+    "yesterday": "昨天",
+    "weekAgo": "一周前",
     "row": "{label} · {date}",
-    "refillBy": "refill by {date}",
-    "another": "Another date",
-    "anotherLabel": "Fill date"
+    "refillBy": "{date}前换水",
+    "another": "其他日期",
+    "anotherLabel": "灌装日期"
   },
   "qty": {
-    "title": "How many?",
-    "titleWater": "How many containers?",
-    "hint": "Count what you are putting away now.",
-    "fewer": "Fewer",
-    "more": "More",
-    "value": "Quantity",
-    "packs": "Quick amounts",
-    "done": "Done",
+    "title": "有多少？",
+    "titleWater": "有几个容器？",
+    "hint": "填写这次要存放的数量。",
+    "fewer": "减少",
+    "more": "增加",
+    "value": "数量",
+    "packs": "常用数量",
+    "done": "完成",
     "helper": {
-      "water": "{count} × {size} L = {total} L, about {days} days of water. Each container keeps its fill date.",
-      "volume": "{quantity} = {total}, about {days} days of water for your household.",
-      "default": "You can change the unit under Add details."
+      "water": "{count} × {size} L = {total} L，约够喝{days}天。每个容器各自记录灌装日期。",
+      "volume": "{quantity} = {total}，全家约够喝{days}天。",
+      "default": "单位可在“添加详细信息”中修改。"
     }
   },
   "loc": {
-    "title": "Where will you keep it?",
-    "hint": "One tap. Next time this product goes here without asking.",
-    "lastUsed": "Last used",
-    "usual": "Usual place",
-    "new": "New location",
-    "newLabel": "Name of the new place",
-    "newAdd": "Add"
+    "title": "放在哪里？",
+    "hint": "点一下即可。下次这件商品会直接放到这里，不再询问。",
+    "lastUsed": "上次使用",
+    "usual": "常用位置",
+    "new": "新位置",
+    "newLabel": "新位置的名称",
+    "newAdd": "添加"
   },
   "saved": {
-    "title": "Added",
-    "saving": "Saving…",
-    "failed": "Could not save. Free some space and try again.",
-    "retry": "Try again",
+    "title": "已添加",
+    "saving": "正在保存…",
+    "failed": "无法保存。请释放一些存储空间后重试。",
+    "retry": "重试",
     "line": {
       "dated": "{quantity} · {location} · {when}",
-      "water": "{count} × {size} L jerrican · {when}"
+      "water": "{count} × {size} L 储水桶 · {when}"
     },
     "when": {
-      "expires": "Expires {date}",
-      "none": "No expiry",
-      "filled": "filled {date} · refill by {refill}"
+      "expires": "{date}到期",
+      "none": "无到期日",
+      "filled": "灌装于{date} · {refill}前换水"
     },
     "batch": {
-      "merged": "Added to your {location} batch ({date}): {before} → {after} {unit}",
-      "new": "New batch · {location} · {date}",
-      "newProduct": "New product · first batch",
-      "filledDate": "filled {date}"
+      "merged": "已加入你在{location}的批次（{date}）：{before} → {after} {unit}",
+      "new": "新批次 · {location} · {date}",
+      "newProduct": "新商品 · 第一个批次",
+      "filledDate": "灌装于{date}"
     },
     "sub": {
-      "merged": "Same expiry date and same place, so it joins the existing batch",
-      "mergedFilled": "Same fill date and same place, so it joins the existing batch",
-      "newBatch": "Different date or place from your existing batches",
-      "foundNew": "Name and size from Open Food Facts, saved on this device",
-      "offline": "Barcode saved. Details are suggested when you are next online",
-      "online": "Barcode remembered on this phone",
-      "manual": "No barcode. Remembered by name",
-      "water": "{location} · each container keeps its fill date for rotation"
+      "merged": "到期日和位置都相同，所以并入已有批次",
+      "mergedFilled": "灌装日期和位置都相同，所以并入已有批次",
+      "newBatch": "日期或位置与已有批次不同",
+      "foundNew": "名称和规格来自 Open Food Facts，已保存在本设备上",
+      "offline": "条码已保存。下次联网时会给出详细信息建议",
+      "online": "这部手机已记住该条码",
+      "manual": "没有条码，按名称记住",
+      "water": "{location} · 每个容器各自记录灌装日期，用于轮换"
     },
     "cover": {
-      "water": "Water cover: {before} → {after} days",
-      "food": "Food cover: {before} → {after} days",
-      "ofTarget": "{stock} of {target}",
-      "met": "{amounts}. Your {days}-day {resource} target is met",
-      "short": "{amounts}. {short} still short",
-      "resource": "{resource, select, water {water} other {food}}",
-      "notCountedWater": "Not counted in water cover yet",
-      "notCountedWaterSub": "Add the volume under details and it will count",
-      "notCountedFood": "Not counted in food cover yet",
-      "notCountedFoodSub": "Add kcal under details and it will count. Food stays at {days} days",
-      "unchanged": "Water and food cover unchanged",
-      "unchangedSub": "This category counts toward the essentials checklist"
+      "water": "饮用水天数：{before} → {after}天",
+      "food": "食物天数：{before} → {after}天",
+      "ofTarget": "{stock} / {target}",
+      "met": "{amounts}。已达到{days}天的{resource}目标",
+      "short": "{amounts}。还差{short}",
+      "resource": "{resource, select, water {饮用水} other {食物}}",
+      "notCountedWater": "尚未计入饮用水天数",
+      "notCountedWaterSub": "在详细信息中填写容量后即可计入",
+      "notCountedFood": "尚未计入食物天数",
+      "notCountedFoodSub": "在详细信息中填写 kcal 后即可计入。食物目前为{days}天",
+      "unchanged": "饮用水和食物天数不变",
+      "unchangedSub": "这一类计入必备物品清单"
     },
     "usual": {
-      "question": "Make {location} the usual place for {name}?",
-      "yes": "Yes",
-      "notNow": "Not now",
-      "changed": "{location} is now the usual place for this product.",
-      "kept": "{location} stays the usual place."
+      "question": "把{location}设为{name}的常用位置吗？",
+      "yes": "是",
+      "notNow": "暂不",
+      "changed": "{location}现在是这件商品的常用位置。",
+      "kept": "常用位置仍是{location}。"
     },
-    "scanNext": "Scan next",
-    "done": "Done"
+    "scanNext": "继续扫描",
+    "done": "完成"
   },
   "details": {
-    "title": "Add details",
-    "hint": "Optional: a note, kcal, unit",
-    "note": "Note",
-    "unit": "Unit",
-    "volume": "Volume of one unit",
-    "volumeHint": "For example 1.5 L or 500 ml",
-    "mass": "Weight of one unit",
-    "massHint": "For example 500 g or 1 kg",
-    "kcal": "Energy of one unit (kcal)",
-    "exactDay": "Exact expiry day",
-    "save": "Save details",
-    "savedMessage": "Details saved. They count from now on.",
-    "invalid": "Check the highlighted fields.",
-    "failed": "Could not save. Free some space and try again."
+    "title": "添加详细信息",
+    "hint": "可选：备注、kcal、单位",
+    "note": "备注",
+    "unit": "单位",
+    "volume": "每单位的容量",
+    "volumeHint": "例如 1.5 L 或 500 ml",
+    "mass": "每单位的重量",
+    "massHint": "例如 500 g 或 1 kg",
+    "kcal": "每单位的热量（kcal）",
+    "exactDay": "精确到期日",
+    "save": "保存详细信息",
+    "savedMessage": "详细信息已保存，从现在起开始计入。",
+    "invalid": "请检查标出的字段。",
+    "failed": "无法保存。请释放一些存储空间后重试。"
   }
 }

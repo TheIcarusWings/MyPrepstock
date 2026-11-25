@@ -1,68 +1,67 @@
 {
-  "_status": "untranslated",
-  "title": "Inventory",
-  "header": "{products, plural, one {# product} other {# products}} · {batches, plural, one {# batch} other {# batches}} · {locations, plural, one {# location} other {# locations}}",
+  "title": "库存",
+  "header": "{products, plural, other {#件商品}} · {batches, plural, other {#个批次}} · {locations, plural, other {#个位置}}",
   "add": {
-    "a11y": "Add item manually"
+    "a11y": "手动添加物品"
   },
   "search": {
-    "placeholder": "Search name or barcode",
-    "a11y": "Search inventory",
-    "clear": "Clear search"
+    "placeholder": "搜索名称或条码",
+    "a11y": "搜索库存",
+    "clear": "清除搜索"
   },
   "filter": {
-    "button": "Filter",
-    "a11y": "{count, plural, =0 {Filter and sort: location, sort order, to complete, checklist items} one {Filter and sort, # filter active} other {Filter and sort, # filters active}}",
-    "title": "Filter and sort",
-    "location": "Location",
-    "allLocations": "All locations",
-    "sort": "Sort",
-    "toComplete": "To complete only",
-    "checklist": "Checklist items only"
+    "button": "筛选",
+    "a11y": "{count, plural, =0 {筛选与排序：位置、排序方式、待补全、清单物品} other {筛选与排序，已启用#项筛选}}",
+    "title": "筛选与排序",
+    "location": "位置",
+    "allLocations": "所有位置",
+    "sort": "排序",
+    "toComplete": "仅显示待补全",
+    "checklist": "仅显示清单物品"
   },
   "sort": {
-    "name": "Name",
-    "expiry": "Earliest expiry",
-    "added": "Recently added"
+    "name": "名称",
+    "expiry": "最早到期",
+    "added": "最近添加"
   },
   "chips": {
-    "a11y": "Filter by category",
-    "all": "All"
+    "a11y": "按分类筛选",
+    "all": "全部"
   },
   "group": {
-    "summary": "{count, plural, one {# product} other {# products}}",
-    "summaryWater": "{count, plural, one {# product} other {# products}} · {volume}",
-    "summaryKcal": "{count, plural, one {# product} other {# products}} · {kcal} kcal"
+    "summary": "{count, plural, other {#件商品}}",
+    "summaryWater": "{count, plural, other {#件商品}} · {volume}",
+    "summaryKcal": "{count, plural, other {#件商品}} · {kcal} kcal"
   },
   "row": {
-    "selfFilled": "{name} (self-filled)",
-    "batches": "{count, plural, one {# batch} other {# batches}}",
-    "noKcal": "no kcal",
-    "toComplete": "To complete"
+    "selfFilled": "{name}（自装）",
+    "batches": "{count, plural, other {#个批次}}",
+    "noKcal": "无 kcal",
+    "toComplete": "待补全"
   },
   "badge": {
-    "expired": "Expired",
-    "days": "{count, plural, =0 {Today} one {# day} other {# days}}",
-    "noExpiry": "No expiry",
-    "refillOverdue": "Refill overdue",
-    "refillIn": "Refill {count, plural, =0 {today} one {in # day} other {in # days}}",
-    "refillOn": "Refill {month}",
+    "expired": "已过期",
+    "days": "{count, plural, =0 {今天} other {#天}}",
+    "noExpiry": "无到期日",
+    "refillOverdue": "已逾期未换水",
+    "refillIn": "{count, plural, =0 {今天换水} other {#天后换水}}",
+    "refillOn": "{month}换水",
     "a11y": {
-      "expiresIn": "Expires {count, plural, =0 {today} one {in # day} other {in # days}}",
-      "expiresOn": "Expires {month}"
+      "expiresIn": "{count, plural, =0 {今天到期} other {#天后到期}}",
+      "expiresOn": "{month}到期"
     }
   },
   "empty": {
-    "title": "No items yet",
-    "body": "Scan a barcode and the name fills in for you. Things without a barcode, like a torch or a first-aid kit, are typed in once and remembered.",
-    "scan": "Scan barcode",
-    "add": "Add manually"
+    "title": "还没有物品",
+    "body": "扫描条码，名称会自动填好。手电筒、急救包这类没有条码的物品，只需手动输入一次，之后会被记住。",
+    "scan": "扫描条码",
+    "add": "手动添加"
   },
   "noResults": {
-    "titleQuery": "No items match \"{query}\"",
-    "titleFilters": "No items match these filters",
-    "filtered": "Filtered to {filters}.",
-    "essentialMissing": "It is on your essentials checklist as missing.",
-    "clear": "Clear search and filters"
+    "titleQuery": "没有与“{query}”匹配的物品",
+    "titleFilters": "没有符合这些筛选条件的物品",
+    "filtered": "已筛选：{filters}。",
+    "essentialMissing": "它在你的必备物品清单中被标为缺少。",
+    "clear": "清除搜索和筛选"
   }
 }

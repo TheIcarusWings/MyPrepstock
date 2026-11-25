@@ -1,232 +1,231 @@
 {
-  "_status": "untranslated",
   "header": {
     "back": {
-      "label": "Inventory",
-      "a11y": "Back to Inventory"
+      "label": "库存",
+      "a11y": "返回库存"
     },
     "edit": {
-      "label": "Edit",
-      "a11y": "Edit item"
+      "label": "编辑",
+      "a11y": "编辑物品"
     }
   },
   "notFound": {
-    "title": "This item is not here any more",
-    "body": "It may have been deleted.",
-    "action": "Back to Inventory"
+    "title": "这件物品已不存在",
+    "body": "它可能已被删除。",
+    "action": "返回库存"
   },
   "subtitle": {
-    "sealed": "sealed {unit}",
-    "kcalEach": "{kcal} kcal each"
+    "sealed": "密封{unit}",
+    "kcalEach": "每份 {kcal} kcal"
   },
   "tiles": {
-    "quantityWas": "{unit}, was {before}",
+    "quantityWas": "{unit}，原为{before}",
     "water": {
-      "days": "{days} days of water",
-      "none": "counted as water",
-      "was": "{days} days, was {before}"
+      "days": "够喝{days}天",
+      "none": "计入饮用水",
+      "was": "{days}天，原为{before}"
     },
     "food": {
-      "days": "kcal · {days} days of food",
-      "none": "kcal counted",
-      "was": "kcal, was {before}"
+      "days": "kcal · 够吃{days}天",
+      "none": "已计入 kcal",
+      "was": "kcal，原为{before}"
     },
     "petFood": {
-      "days": "{days} days of pet food",
-      "none": "counted as pet food",
-      "was": "{days} days, was {before}"
+      "days": "宠物粮够吃{days}天",
+      "none": "计入宠物粮",
+      "was": "{days}天，原为{before}"
     },
     "notCounted": {
-      "value": "Not counted",
-      "volume": "add the volume in Edit",
-      "kcal": "add the kcal in Edit",
-      "mass": "add the weight in Edit"
+      "value": "未计入",
+      "volume": "请在“编辑”中填写容量",
+      "kcal": "请在“编辑”中填写 kcal",
+      "mass": "请在“编辑”中填写重量"
     },
     "expiry": {
-      "label": "earliest expiry",
-      "refill": "earliest refill by",
-      "none": "No expiry"
+      "label": "最早到期",
+      "refill": "最迟换水日",
+      "none": "无到期日"
     }
   },
   "use": {
     "group": {
-      "a11y": "Use from stock"
+      "a11y": "从库存中取用"
     },
     "stepper": {
-      "a11y": "Amount to use",
-      "less": "One fewer",
-      "more": "One more"
+      "a11y": "取用数量",
+      "less": "减一",
+      "more": "加一"
     },
-    "button": "Use {quantity}",
+    "button": "取用{quantity}",
     "helper": {
-      "expires": "Taken from the oldest batch first: {location}, expires {date}.",
-      "refill": "Taken from the oldest batch first: {location}, refill by {date}.",
-      "plain": "Taken from the oldest batch first: {location}.",
-      "many": "Taken from the oldest batches first: {list}.",
-      "part": "{quantity} from {location}"
+      "expires": "先取用最旧的批次：{location}，{date}到期。",
+      "refill": "先取用最旧的批次：{location}，{date}前换水。",
+      "plain": "先取用最旧的批次：{location}。",
+      "many": "先取用最旧的几个批次：{list}。",
+      "part": "{location}的{quantity}"
     }
   },
   "batches": {
-    "title": "Batches · {count}",
-    "useFirst": "Use first",
-    "add": "Add batch",
+    "title": "批次 · {count}",
+    "useFirst": "先用",
+    "add": "添加批次",
     "edit": {
-      "a11y": "Edit batch: {summary}"
+      "a11y": "编辑批次：{summary}"
     },
-    "expires": "Expires {date}",
-    "expired": "Expired {date}",
-    "noExpiry": "No expiry",
-    "refillBy": "Refill by {date}",
-    "filledOn": "Filled {date}",
+    "expires": "{date}到期",
+    "expired": "{date}已过期",
+    "noExpiry": "无到期日",
+    "refillBy": "{date}前换水",
+    "filledOn": "灌装于{date}",
     "line": "{date} · {relative}",
-    "in": "{days, plural, =0 {today} one {in # day} other {in # days}}",
-    "ago": "{days, plural, one {# day ago} other {# days ago}}"
+    "in": "{days, plural, =0 {今天} other {#天后}}",
+    "ago": "{days, plural, other {#天前}}"
   },
   "details": {
-    "title": "Details",
-    "barcode": "Barcode",
-    "brand": "Brand",
-    "countsToward": "Counts toward",
+    "title": "详细信息",
+    "barcode": "条码",
+    "brand": "品牌",
+    "countsToward": "计入",
     "counts": {
-      "water": "{category} · {volume} each",
-      "food": "{category} · {kcal} kcal each",
-      "petFood": "{category} · {mass} each",
-      "checklist": "Essentials checklist",
-      "notCounted": "Not counted yet"
+      "water": "{category} · 每份{volume}",
+      "food": "{category} · 每份 {kcal} kcal",
+      "petFood": "{category} · 每份{mass}",
+      "checklist": "必备物品清单",
+      "notCounted": "尚未计入"
     },
-    "size": "Size",
-    "energy": "Energy",
-    "energyValue": "{kcal} kcal per 100 {basis}",
-    "usualPlace": "Usual place",
-    "checklistItem": "Checklist item",
-    "expiryRule": "Expiry rule",
+    "size": "规格",
+    "energy": "热量",
+    "energyValue": "每100{basis} {kcal} kcal",
+    "usualPlace": "常用位置",
+    "checklistItem": "清单物品",
+    "expiryRule": "到期规则",
     "rule": {
-      "sealed": "Sealed water uses the date on the label",
-      "selfFilled": "Self-filled water: refill {months, plural, one {# month} other {# months}} after filling"
+      "sealed": "密封瓶装水以标签上的日期为准",
+      "selfFilled": "自行灌装的水：灌装{months, plural, other {#个月}}后换水"
     }
   },
   "off": {
-    "attribution": "Product name from {source}, saved on this device."
+    "attribution": "商品名称来自{source}，已保存在本设备上。"
   },
   "notes": {
-    "title": "Notes"
+    "title": "备注"
   },
   "history": {
-    "title": "History",
-    "added": "Added {quantity}",
-    "used": "Used {quantity}",
-    "replaced": "Replaced {quantity}",
-    "donated": "Donated {quantity}",
-    "discarded": "Removed {quantity}",
-    "refilled": "Refilled {quantity}",
-    "moved": "Moved {quantity}",
-    "adjusted": "Quantity corrected",
-    "imported": "Imported {quantity}",
+    "title": "历史记录",
+    "added": "已添加{quantity}",
+    "used": "已使用{quantity}",
+    "replaced": "已换新{quantity}",
+    "donated": "已捐赠{quantity}",
+    "discarded": "已移除{quantity}",
+    "refilled": "已换水{quantity}",
+    "moved": "已移动{quantity}",
+    "adjusted": "数量已更正",
+    "imported": "已导入{quantity}",
     "sub": {
-      "expires": "{location} · expires {date}",
-      "noExpiry": "{location} · no expiry",
-      "filled": "{location} · filled {date}",
-      "from": "From the {location} batch",
-      "moved": "From {from} to {location}",
+      "expires": "{location} · {date}到期",
+      "noExpiry": "{location} · 无到期日",
+      "filled": "{location} · 灌装于{date}",
+      "from": "来自{location}的批次",
+      "moved": "从{from}移到{location}",
       "adjusted": "{location} · {before} → {after}"
     }
   },
   "suggestion": {
-    "title": "Details found for this barcode",
-    "body": "Tick what to fill in. Your own entries stay as they are unless you tick them.",
-    "name": "Name",
-    "brand": "Brand",
-    "size": "Size",
-    "energy": "Energy",
-    "use": "Use these",
-    "dismiss": "Dismiss"
+    "title": "已找到此条码的详细信息",
+    "body": "勾选要填入的内容。你自己填写的内容不会被改动，除非你勾选它。",
+    "name": "名称",
+    "brand": "品牌",
+    "size": "规格",
+    "energy": "热量",
+    "use": "使用所选内容",
+    "dismiss": "忽略"
   },
   "toast": {
-    "used": "Used {quantity} × {name}",
-    "undoFailed": "Could not undo. The item changed.",
-    "edited": "Batch updated",
-    "merged": "Merged into your {location} batch",
-    "moved": "Moved to {location}",
-    "refilled": "Marked as refilled today",
-    "removed": "Removed the {location} batch",
-    "saveFailed": "Could not save. Free some space and try again."
+    "used": "已使用 {quantity} × {name}",
+    "undoFailed": "无法撤销，该物品已发生变化。",
+    "edited": "批次已更新",
+    "merged": "已并入你在{location}的批次",
+    "moved": "已移到{location}",
+    "refilled": "已标记为今天换水",
+    "removed": "已移除{location}的批次",
+    "saveFailed": "无法保存。请释放一些存储空间后重试。"
   },
   "batchSheet": {
-    "title": "Edit batch",
-    "save": "Save",
-    "quantity": "Quantity",
-    "expiry": "Expiry",
+    "title": "编辑批次",
+    "save": "保存",
+    "quantity": "数量",
+    "expiry": "到期日",
     "expiryMode": {
-      "month": "Month",
-      "day": "Exact date",
-      "none": "No expiry"
+      "month": "月份",
+      "day": "精确日期",
+      "none": "无到期日"
     },
-    "filledOn": "Filled on",
-    "location": "Location",
+    "filledOn": "灌装日期",
+    "location": "位置",
     "refill": {
-      "title": "Refill",
-      "count": "Containers refilled",
-      "action": "Refilled today"
+      "title": "换水",
+      "count": "已换水的容器数",
+      "action": "今天已换水"
     },
     "remove": {
-      "action": "Remove batch",
-      "confirm": "Remove this batch? Its {quantity} will leave your stock.",
-      "yes": "Remove",
-      "keep": "Keep"
+      "action": "移除批次",
+      "confirm": "要移除这个批次吗？其中的{quantity}将从库存中扣除。",
+      "yes": "移除",
+      "keep": "保留"
     },
     "error": {
-      "quantity": "Enter a whole number, 1 or more.",
-      "date": "Pick a valid date.",
-      "future": "The fill date cannot be in the future."
+      "quantity": "请输入不小于1的整数。",
+      "date": "请选择有效的日期。",
+      "future": "灌装日期不能晚于今天。"
     }
   },
   "editSheet": {
-    "title": "Edit item",
-    "save": "Save",
-    "name": "Name",
-    "brand": "Brand",
-    "barcode": "Barcode",
-    "category": "Category",
-    "kind": "Type",
+    "title": "编辑物品",
+    "save": "保存",
+    "name": "名称",
+    "brand": "品牌",
+    "barcode": "条码",
+    "category": "分类",
+    "kind": "类型",
     "kindValue": {
-      "standard": "Standard item",
-      "waterContainer": "Self-filled water container"
+      "standard": "普通物品",
+      "waterContainer": "自行灌装的储水容器"
     },
-    "unit": "Counted in",
-    "unitLabel": "Unit name",
-    "volume": "Volume of one",
-    "volumeHint": "For example 1.5 L or 500 ml",
-    "mass": "Weight of one",
-    "massHint": "For example 120 g or 1 kg",
-    "kcalPerUnit": "Energy of one (kcal)",
-    "kcalPer100": "Energy per 100 g or 100 ml (kcal)",
-    "kcalBasis": "Per 100",
-    "usualPlace": "Usual place",
-    "noUsualPlace": "Ask each time",
-    "petType": "Pet food for",
-    "petTypeAny": "Any pet",
+    "unit": "计数单位",
+    "unitLabel": "单位名称",
+    "volume": "单个容量",
+    "volumeHint": "例如 1.5 L 或 500 ml",
+    "mass": "单个重量",
+    "massHint": "例如 120 g 或 1 kg",
+    "kcalPerUnit": "单个热量（kcal）",
+    "kcalPer100": "每100 g 或100 ml 的热量（kcal）",
+    "kcalBasis": "每100",
+    "usualPlace": "常用位置",
+    "noUsualPlace": "每次都询问",
+    "petType": "宠物粮适用于",
+    "petTypeAny": "任何宠物",
     "pet": {
-      "dog": "Dogs",
-      "cat": "Cats",
-      "other": "Other pets"
+      "dog": "狗",
+      "cat": "猫",
+      "other": "其他宠物"
     },
-    "checklistItem": "Checklist item",
-    "noChecklistItem": "None",
-    "notes": "Notes",
+    "checklistItem": "清单物品",
+    "noChecklistItem": "无",
+    "notes": "备注",
     "error": {
-      "name": "Enter a name of up to 120 characters.",
-      "brand": "Use up to 80 characters.",
-      "barcode": "Use 8 to 14 digits.",
-      "barcodeUsed": "This barcode belongs to {name}",
-      "barcodeUsedLink": "Open {name}",
-      "unitLabel": "Name the unit, up to 20 characters.",
-      "volumeMl": "Enter a size from 1 ml to 1,000 L, like 1.5 L.",
-      "massG": "Enter a weight from 1 g to 1,000 kg, like 250 g.",
-      "kcalPerUnit": "Enter whole kcal from 0 to 100,000.",
-      "kcalPer100": "Enter kcal from 0 to 900.",
-      "kcalBasis": "Choose per 100 g or per 100 ml.",
-      "notes": "Use up to 2,000 characters.",
-      "generic": "Check this field."
+      "name": "请输入不超过120个字符的名称。",
+      "brand": "最多80个字符。",
+      "barcode": "请输入8到14位数字。",
+      "barcodeUsed": "此条码已属于{name}",
+      "barcodeUsedLink": "打开{name}",
+      "unitLabel": "请为单位命名，最多20个字符。",
+      "volumeMl": "请输入1 ml 到1,000 L 之间的容量，例如 1.5 L。",
+      "massG": "请输入1 g 到1,000 kg 之间的重量，例如 250 g。",
+      "kcalPerUnit": "请输入0到100,000之间的整数 kcal。",
+      "kcalPer100": "请输入0到900之间的 kcal。",
+      "kcalBasis": "请选择每100 g 或每100 ml。",
+      "notes": "最多2,000个字符。",
+      "generic": "请检查此项。"
     }
   }
 }

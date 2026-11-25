@@ -1,32 +1,31 @@
 {
-  "_status": "untranslated",
   "ask": {
-    "title": "Want a reminder before this expires?",
-    "titleRefill": "Want a reminder before this needs a refill?",
-    "body": "You just saved your first item with a date. MyPrepstock can tell you when it is time to use or replace it.",
+    "title": "要在到期前收到提醒吗？",
+    "titleRefill": "要在需要换水前收到提醒吗？",
+    "body": "你刚保存了第一件带日期的物品。MyPrepstock 可以在该用掉或更换它时通知你。",
     "app": "MyPrepstock",
-    "example": "Example",
-    "exampleA11y": "Example notification: {title} {body}",
-    "thresholds": "{times} days before an item expires",
-    "kitReview": "{count, plural, one {Every month, to review your kit} other {Every # months, to review your kit}}",
-    "nothingElse": "Nothing else. Created on this phone, no server",
-    "allow": "Allow reminders",
-    "notNow": "Not now",
-    "confirmIos": "iOS asks you to confirm next. You can change this in Settings.",
-    "confirmAndroid": "Android asks you to confirm next. You can change this in Settings."
+    "example": "示例",
+    "exampleA11y": "通知示例：{title} {body}",
+    "thresholds": "物品到期前{times}天",
+    "kitReview": "{count, plural, other {每#个月一次，检查你的储备}}",
+    "nothingElse": "仅此而已。在这部手机上创建，不经过服务器",
+    "allow": "允许提醒",
+    "notNow": "暂不",
+    "confirmIos": "接下来 iOS 会请你确认。你可以随时在“设置”中更改。",
+    "confirmAndroid": "接下来 Android 会请你确认。你可以随时在“设置”中更改。"
   },
   "denied": {
-    "a11y": "Notifications are off",
-    "title": "Notifications are off for MyPrepstock",
-    "bodyIos": "Reminders cannot reach you until notifications are allowed in iOS Settings. Your choices below are kept.",
-    "bodyAndroid": "Reminders cannot reach you until notifications are allowed in Android settings. Your choices below are kept.",
-    "openSettings": "Open Settings",
-    "inactiveA11y": "{name}, inactive while notifications are off",
-    "kitDetail": "Every {count, plural, one {# month} other {# months}} · next {date}",
-    "kitDetailNoDate": "Every {count, plural, one {# month} other {# months}}",
-    "foot": "Expiry badges, the Expiring tab and the kit review still work without notifications."
+    "a11y": "通知已关闭",
+    "title": "MyPrepstock 的通知已关闭",
+    "bodyIos": "在 iOS“设置”中允许通知之前，提醒无法送达。下方你的选择会保留。",
+    "bodyAndroid": "在 Android 设置中允许通知之前，提醒无法送达。下方你的选择会保留。",
+    "openSettings": "打开设置",
+    "inactiveA11y": "{name}，通知关闭期间不生效",
+    "kitDetail": "每{count, plural, other {#个月}} · 下次{date}",
+    "kitDetailNoDate": "每{count, plural, other {#个月}}",
+    "foot": "没有通知时，到期标记、“到期”标签页和储备检查仍然可用。"
   },
   "enable": {
-    "denied": "Notifications are off for MyPrepstock. You can allow them in the system settings."
+    "denied": "MyPrepstock 的通知已关闭。你可以在系统设置中允许。"
   }
 }
