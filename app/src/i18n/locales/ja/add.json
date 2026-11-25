@@ -1,186 +1,185 @@
 {
-  "_status": "untranslated",
   "nav": {
-    "back": "Back",
-    "startOver": "Start over"
+    "back": "戻る",
+    "startOver": "最初からやり直す"
   },
   "chips": {
-    "a11y": "Your answers so far. Tap one to change it",
-    "noExpiry": "No expiry",
-    "filled": "Filled {date}",
-    "container": "{count} × {size} L"
+    "a11y": "これまでの回答です。タップすると変更できます",
+    "noExpiry": "期限なし",
+    "filled": "{date}に汲み置き",
+    "container": "{count} × {size}L"
   },
-  "resolving": "Looking up this barcode…",
+  "resolving": "バーコードを調べています…",
   "found": {
-    "recognised": "Recognised from this phone · works offline",
-    "fromOff": "Found in Open Food Facts",
-    "barcode": "Barcode {barcode}",
-    "have": "You have {batches, plural, one {# batch} other {# batches}} · {quantity}",
-    "haveNone": "You have none of this yet",
-    "kept": "Kept as {category}, in {unit}, usually in the {location}. We will only ask the date and how many.",
-    "keptNoPlace": "Kept as {category}, in {unit}. We will ask the date, how many and where.",
-    "newBody": "The name comes from Open Food Facts and is saved on this phone. You can change it later.",
-    "addMore": "Yes, add more",
-    "addIt": "Yes, add it",
-    "notThis": "Not this?"
+    "recognised": "このスマートフォンで認識済み・オフラインでも使えます",
+    "fromOff": "Open Food Factsで見つかりました",
+    "barcode": "バーコード：{barcode}",
+    "have": "手持ち：{batches, plural, other {#ロット}}・{quantity}",
+    "haveNone": "まだ手持ちはありません",
+    "kept": "{category}として保存済みです（単位：{unit}、いつもの置き場所：{location}）。日付と数量だけお聞きします。",
+    "keptNoPlace": "{category}として保存済みです（単位：{unit}）。日付、数量、保管場所をお聞きします。",
+    "newBody": "名前はOpen Food Factsから取得し、このスマートフォンに保存されます。あとから変更できます。",
+    "addMore": "さらに追加",
+    "addIt": "追加する",
+    "notThis": "違いますか？"
   },
   "nf": {
-    "title": "We don’t know this product yet",
+    "title": "まだ登録のない商品です",
     "offline": {
-      "title": "New barcode, saved",
-      "body": "This product has not been scanned on this phone before, and the name cannot be looked up without internet. Give it a name and carry on. Details are suggested next time the app is open and online, and never overwrite what you typed."
+      "title": "新しいバーコードを保存しました",
+      "body": "この商品はこのスマートフォンでまだスキャンされておらず、インターネットがないと名前を調べられません。名前を付けて進めてください。詳細は、次にアプリを開いてオンラインのときに提案され、入力した内容が上書きされることはありません。"
     },
     "slow": {
-      "title": "The lookup is taking too long",
-      "body": "The name could not be looked up in time. Give it a name and carry on. Details are suggested next time the app is open and online, and never overwrite what you typed."
+      "title": "検索に時間がかかっています",
+      "body": "名前を時間内に調べられませんでした。名前を付けて進めてください。詳細は、次にアプリを開いてオンラインのときに提案され、入力した内容が上書きされることはありません。"
     },
     "online": {
-      "body": "Open Food Facts has no entry for this barcode. Give it a name and this phone will remember it, so the next scan fills in by itself."
+      "body": "Open Food Factsにこのバーコードの登録はありません。名前を付けるとこのスマートフォンが覚えるので、次回のスキャンから自動で入力されます。"
     },
     "lookupOff": {
-      "body": "Online lookup is off. Give it a name and this phone will remember it."
+      "body": "オンライン検索はオフです。名前を付けると、このスマートフォンが覚えます。"
     },
-    "nameIt": "Name it",
-    "scanAgain": "Scan again",
-    "addToOff": "Add it to Open Food Facts later (optional)"
+    "nameIt": "名前を付ける",
+    "scanAgain": "もう一度スキャン",
+    "addToOff": "あとでOpen Food Factsに登録する（任意）"
   },
   "name": {
-    "title": "What is it?",
-    "hint": "The name you would use at home. You can change it later.",
-    "placeholder": "For example: Velas",
-    "continue": "Continue",
-    "size": "Size of one container",
-    "sizes": "Container size",
-    "other": "Other",
-    "otherLabel": "Litres in one container",
-    "barcode": "Barcode {barcode}"
+    "title": "品名は？",
+    "hint": "ご家庭で呼んでいる名前で入力してください。あとから変更できます。",
+    "placeholder": "例：ろうそく",
+    "continue": "次へ",
+    "size": "容器1つの大きさ",
+    "sizes": "容器の大きさ",
+    "other": "その他",
+    "otherLabel": "容器1つのリットル数",
+    "barcode": "バーコード：{barcode}"
   },
   "water": {
-    "defaultName": "Jerrican {size} L"
+    "defaultName": "ポリタンク{size}L"
   },
   "cat": {
-    "title": "Which category?",
-    "hint": "One tap. This decides what it counts toward."
+    "title": "カテゴリは？",
+    "hint": "タップするだけです。どの備蓄に数えるかが決まります。"
   },
   "exp": {
-    "title": "When does it expire?",
-    "hint": "Tap a month. The day is set to the end of that month.",
-    "hintExact": "Exact date is on: pick the month, then the day.",
-    "plus6": "+6 mo",
-    "plus12": "+1 yr",
-    "plus24": "+2 yr",
-    "yearPrev": "Previous year",
-    "yearNext": "Next year",
-    "none": "No expiry",
-    "exact": "Exact date"
+    "title": "期限はいつですか？",
+    "hint": "月をタップしてください。日付はその月の末日になります。",
+    "hintExact": "日付の指定がオンです。月を選んでから、日を選びます。",
+    "plus6": "+6か月",
+    "plus12": "+1年",
+    "plus24": "+2年",
+    "yearPrev": "前の年",
+    "yearNext": "次の年",
+    "none": "期限なし",
+    "exact": "日付を指定"
   },
   "day": {
-    "title": "Which day?",
-    "hint": "{month} · tap the day printed on the label."
+    "title": "何日ですか？",
+    "hint": "{month}・ラベルに印字されている日をタップしてください。"
   },
   "fill": {
-    "title": "When did you fill it?",
-    "hint": "Self-filled water is rotated {months, plural, one {# month} other {# months}} after the fill date.",
-    "today": "Today",
-    "yesterday": "Yesterday",
-    "weekAgo": "A week ago",
-    "row": "{label} · {date}",
-    "refillBy": "refill by {date}",
-    "another": "Another date",
-    "anotherLabel": "Fill date"
+    "title": "いつ汲みましたか？",
+    "hint": "汲み置きの水は、汲んだ日から{months, plural, other {#か月}}後に入れ替えます。",
+    "today": "今日",
+    "yesterday": "昨日",
+    "weekAgo": "1週間前",
+    "row": "{label}・{date}",
+    "refillBy": "{date}までに入れ替え",
+    "another": "別の日付",
+    "anotherLabel": "汲んだ日"
   },
   "qty": {
-    "title": "How many?",
-    "titleWater": "How many containers?",
-    "hint": "Count what you are putting away now.",
-    "fewer": "Fewer",
-    "more": "More",
-    "value": "Quantity",
-    "packs": "Quick amounts",
-    "done": "Done",
+    "title": "いくつですか？",
+    "titleWater": "容器はいくつですか？",
+    "hint": "今回しまうぶんの数を入れてください。",
+    "fewer": "減らす",
+    "more": "増やす",
+    "value": "数量",
+    "packs": "かんたん入力",
+    "done": "完了",
     "helper": {
-      "water": "{count} × {size} L = {total} L, about {days} days of water. Each container keeps its fill date.",
-      "volume": "{quantity} = {total}, about {days} days of water for your household.",
-      "default": "You can change the unit under Add details."
+      "water": "{count} × {size}L = {total}L、約{days}日分の水です。容器ごとに汲んだ日を記録します。",
+      "volume": "{quantity} = {total}、世帯で約{days}日分の水です。",
+      "default": "単位は「詳細を追加」で変更できます。"
     }
   },
   "loc": {
-    "title": "Where will you keep it?",
-    "hint": "One tap. Next time this product goes here without asking.",
-    "lastUsed": "Last used",
-    "usual": "Usual place",
-    "new": "New location",
-    "newLabel": "Name of the new place",
-    "newAdd": "Add"
+    "title": "どこに保管しますか？",
+    "hint": "タップするだけです。次回からこの商品は確認なしでここに入ります。",
+    "lastUsed": "前回の場所",
+    "usual": "いつもの場所",
+    "new": "新しい場所",
+    "newLabel": "新しい場所の名前",
+    "newAdd": "追加"
   },
   "saved": {
-    "title": "Added",
-    "saving": "Saving…",
-    "failed": "Could not save. Free some space and try again.",
-    "retry": "Try again",
+    "title": "追加しました",
+    "saving": "保存しています…",
+    "failed": "保存できませんでした。空き容量を確保してから、もう一度お試しください。",
+    "retry": "もう一度試す",
     "line": {
-      "dated": "{quantity} · {location} · {when}",
-      "water": "{count} × {size} L jerrican · {when}"
+      "dated": "{quantity}・{location}・{when}",
+      "water": "{count} × {size}Lのポリタンク・{when}"
     },
     "when": {
-      "expires": "Expires {date}",
-      "none": "No expiry",
-      "filled": "filled {date} · refill by {refill}"
+      "expires": "期限：{date}",
+      "none": "期限なし",
+      "filled": "{date}に汲み置き・入れ替え期限：{refill}"
     },
     "batch": {
-      "merged": "Added to your {location} batch ({date}): {before} → {after} {unit}",
-      "new": "New batch · {location} · {date}",
-      "newProduct": "New product · first batch",
-      "filledDate": "filled {date}"
+      "merged": "{location}のロット（{date}）に追加しました：{before} → {after}{unit}",
+      "new": "新しいロット・{location}・{date}",
+      "newProduct": "新しい商品・最初のロット",
+      "filledDate": "{date}に汲み置き"
     },
     "sub": {
-      "merged": "Same expiry date and same place, so it joins the existing batch",
-      "mergedFilled": "Same fill date and same place, so it joins the existing batch",
-      "newBatch": "Different date or place from your existing batches",
-      "foundNew": "Name and size from Open Food Facts, saved on this device",
-      "offline": "Barcode saved. Details are suggested when you are next online",
-      "online": "Barcode remembered on this phone",
-      "manual": "No barcode. Remembered by name",
-      "water": "{location} · each container keeps its fill date for rotation"
+      "merged": "期限と場所が同じなので、既存のロットにまとめました",
+      "mergedFilled": "汲んだ日と場所が同じなので、既存のロットにまとめました",
+      "newBatch": "既存のロットと日付または場所が異なります",
+      "foundNew": "名前と大きさはOpen Food Factsから取得し、この端末に保存しました",
+      "offline": "バーコードを保存しました。詳細は、次にオンラインになったときに提案します",
+      "online": "バーコードをこのスマートフォンに記憶しました",
+      "manual": "バーコードなし。名前で記憶します",
+      "water": "{location}・入れ替えの目安として、容器ごとに汲んだ日を記録します"
     },
     "cover": {
-      "water": "Water cover: {before} → {after} days",
-      "food": "Food cover: {before} → {after} days",
-      "ofTarget": "{stock} of {target}",
-      "met": "{amounts}. Your {days}-day {resource} target is met",
-      "short": "{amounts}. {short} still short",
-      "resource": "{resource, select, water {water} other {food}}",
-      "notCountedWater": "Not counted in water cover yet",
-      "notCountedWaterSub": "Add the volume under details and it will count",
-      "notCountedFood": "Not counted in food cover yet",
-      "notCountedFoodSub": "Add kcal under details and it will count. Food stays at {days} days",
-      "unchanged": "Water and food cover unchanged",
-      "unchangedSub": "This category counts toward the essentials checklist"
+      "water": "水の備え：{before} → {after}日分",
+      "food": "食料の備え：{before} → {after}日分",
+      "ofTarget": "目標{target}のうち{stock}",
+      "met": "{amounts}。{days}日分の{resource}の目標を達成しました",
+      "short": "{amounts}。あと{short}足りません",
+      "resource": "{resource, select, water {水} other {食料}}",
+      "notCountedWater": "水の備えにまだ集計されていません",
+      "notCountedWaterSub": "「詳細」で容量を追加すると集計されます",
+      "notCountedFood": "食料の備えにまだ集計されていません",
+      "notCountedFoodSub": "「詳細」でkcalを追加すると集計されます。食料は{days}日分のままです",
+      "unchanged": "水と食料の備えは変わりません",
+      "unchangedSub": "このカテゴリは必須アイテムのチェックリストに数えられます"
     },
     "usual": {
-      "question": "Make {location} the usual place for {name}?",
-      "yes": "Yes",
-      "notNow": "Not now",
-      "changed": "{location} is now the usual place for this product.",
-      "kept": "{location} stays the usual place."
+      "question": "{location}を{name}のいつもの場所にしますか？",
+      "yes": "はい",
+      "notNow": "今はしない",
+      "changed": "{location}をこの商品のいつもの場所にしました。",
+      "kept": "いつもの場所は{location}のままです。"
     },
-    "scanNext": "Scan next",
-    "done": "Done"
+    "scanNext": "次をスキャン",
+    "done": "完了"
   },
   "details": {
-    "title": "Add details",
-    "hint": "Optional: a note, kcal, unit",
-    "note": "Note",
-    "unit": "Unit",
-    "volume": "Volume of one unit",
-    "volumeHint": "For example 1.5 L or 500 ml",
-    "mass": "Weight of one unit",
-    "massHint": "For example 500 g or 1 kg",
-    "kcal": "Energy of one unit (kcal)",
-    "exactDay": "Exact expiry day",
-    "save": "Save details",
-    "savedMessage": "Details saved. They count from now on.",
-    "invalid": "Check the highlighted fields.",
-    "failed": "Could not save. Free some space and try again."
+    "title": "詳細を追加",
+    "hint": "任意：メモ、kcal、単位",
+    "note": "メモ",
+    "unit": "単位",
+    "volume": "1個あたりの容量",
+    "volumeHint": "例：1.5L、500ml",
+    "mass": "1個あたりの重さ",
+    "massHint": "例：500g、1kg",
+    "kcal": "1個あたりのエネルギー（kcal）",
+    "exactDay": "期限の日付",
+    "save": "詳細を保存",
+    "savedMessage": "詳細を保存しました。今後の集計に反映されます。",
+    "invalid": "ハイライトされた項目を確認してください。",
+    "failed": "保存できませんでした。空き容量を確保してから、もう一度お試しください。"
   }
 }

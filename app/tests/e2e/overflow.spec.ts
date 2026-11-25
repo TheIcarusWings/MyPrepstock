@@ -4,6 +4,7 @@
 //   - the en-XA pseudo-locale (`?pseudo=1`: every string about 40% longer, accented, bracketed),
 //     in both Ionic modes, and
 //   - the translated locales de, es, it, fr and pl (T32), in both Ionic modes,
+//   - the translated locales de, es, it, fr and ja (T32), in both Ionic modes,
 // and fails when the page scrolls sideways, an element sticks out of the viewport, or text is cut
 // by its container. Screenshots go to tests/screenshots/t31/.
 import { expect, test, type Page } from '@playwright/test';
@@ -48,6 +49,9 @@ const LOCALES: Array<{ name: string; query: string; mode: 'md' | 'ios' }> = [
   // Russian (T32): Cyrillic, long words and four plural forms; iOS too, for the short tab labels.
   { name: 'ru-md', query: 'lang=ru', mode: 'md' },
   { name: 'ru-ios', query: 'lang=ru', mode: 'ios' },
+  // Japanese (T32): system CJK fonts; the real strings are measured, iOS too for the short tab labels.
+  { name: 'ja-md', query: 'lang=ja', mode: 'md' },
+  { name: 'ja-ios', query: 'lang=ja', mode: 'ios' },
 ];
 
 for (const locale of LOCALES) {

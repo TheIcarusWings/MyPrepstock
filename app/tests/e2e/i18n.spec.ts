@@ -58,6 +58,10 @@ test('picker, placeholder locale, offline cache, Russian PDF and the Japanese pr
     await expect(page.getByRole('radio', { name: `${name} (untranslated)` })).toBeVisible();
   // Translated in T32: no "(untranslated)" mark.
   for (const name of ['Español', 'Français', 'Italiano', 'Deutsch', 'Русский'])
+  for (const name of ['Polski', 'Русский', '简体中文'])
+    await expect(page.getByRole('radio', { name: `${name} (untranslated)` })).toBeVisible();
+  // Translated in T32 (es, fr, it, de, ja): no "(untranslated)" mark.
+  for (const name of ['Español', 'Français', 'Italiano', 'Deutsch', '日本語'])
     await expect(page.getByRole('radio', { name, exact: true })).toBeVisible();
   await page.getByRole('radio', { name: /^Deutsch/ }).click();
 
@@ -106,13 +110,13 @@ test('picker, placeholder locale, offline cache, Russian PDF and the Japanese pr
     await page.evaluate(() => [...document.fonts].some((f) => f.unicodeRange.includes('400'))),
   ).toBe(false);
   await page.getByTestId('row-print').click();
-  await expect(page.getByTestId('print-create')).toHaveText('Print or save as PDF');
+  await expect(page.getByTestId('print-create')).toHaveText('印刷またはPDFで保存');
   await page.getByTestId('print-create').click();
-  await expect(page.getByTestId('print-status')).toContainText('print dialog opened');
+  await expect(page.getByTestId('print-status')).toContainText('印刷ダイアログが開きました');
   expect(await page.evaluate(() => (window as unknown as { __printed: number }).__printed)).toBe(1);
   const host = page.locator('.mp-print-host');
   await expect(host).toHaveAttribute('lang', 'ja-JP');
-  await expect(host.locator('h1')).toHaveText('Emergency supplies inventory');
+  await expect(host.locator('h1')).toHaveText('防災備蓄の在庫表');
   expect(await host.locator('table').count()).toBeGreaterThanOrEqual(3);
   expect(await host.locator('.box').count()).toBe(25);
   // Hidden on screen: only print media shows it.
