@@ -24,6 +24,7 @@ import {
 } from '../data/repositories';
 import { startData } from '../data/startup';
 import { createSnapshotFiles } from './backup';
+import { createLazyExportImport } from './exportImport';
 import { createBackupService, type StorageManagerLike } from './backup/snapshot';
 import type { SnapshotFiles } from './backup/types';
 import { attachQueueTriggers, createLazyOff } from './off';
@@ -163,6 +164,11 @@ export async function startServices(
     clock,
     repositories: REPOSITORIES,
     backup,
+    exportImport: createLazyExportImport({
+      clock,
+      appVersion: platform.appVersion,
+      suspendBackup: (fn) => backup.suspendWhile(fn),
+    }),
     off,
     lookupQueue,
     pdf: createPdfService({ clock }),

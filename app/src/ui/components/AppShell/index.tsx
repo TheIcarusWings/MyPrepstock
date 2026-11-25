@@ -50,6 +50,13 @@ const AboutPage = lazy(() => loadSettings().then((m) => ({ default: m.AboutPage 
 const PrintPage = lazy(() => loadSettings().then((m) => ({ default: m.PrintPage })));
 const PendingPage = lazy(() => loadSettings().then((m) => ({ default: m.PendingPage })));
 
+// Export and import is its own chunk with its own strings (docs/architecture.md 18.1, 19 T18).
+const ExportImportPage = lazy(() =>
+  withNamespaces(['exportImport', 'settings'], () => import('../../pages/exportImport')).then((m) => ({
+    default: m.ExportImportPage,
+  })),
+);
+
 const lazyRoute = (page: JSX.Element) => () => <Suspense fallback={null}>{page}</Suspense>;
 
 interface TabSpec {
@@ -127,18 +134,9 @@ function TabsLayout({ mode }: { mode: 'ios' | 'md' }) {
           <Route exact path={ROUTES.settingsLocations} render={lazyRoute(<LocationsPage />)} />
           <Route exact path={ROUTES.settingsReminders} render={lazyRoute(<RemindersPage />)} />
           <Route exact path={ROUTES.settingsAbout} render={lazyRoute(<AboutPage />)} />
-          {/* Screens of later tasks (Export and import T18, tip jar T21): the row leads
-              to a page frame until they land. */}
-          <Route
-            exact
-            path={ROUTES.settingsData}
-            render={lazyRoute(<PendingPage testId="page-data" titleKey="data.export" />)}
-          />
-          <Route
-            exact
-            path={ROUTES.settingsPrint}
-            render={lazyRoute(<PrintPage />)}
-          />
+          <Route exact path={ROUTES.settingsData} render={lazyRoute(<ExportImportPage />)} />
+          <Route exact path={ROUTES.settingsPrint} render={lazyRoute(<PrintPage />)} />
+          {/* The tip jar (T21) leads to a page frame until it lands. */}
           <Route
             exact
             path={ROUTES.settingsSupport}

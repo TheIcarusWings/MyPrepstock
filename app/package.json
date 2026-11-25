@@ -13,6 +13,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "gen:theme": "node scripts/gen-theme.mjs",
+    "gen:schema": "node scripts/gen-export-schema.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",

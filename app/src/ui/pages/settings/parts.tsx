@@ -33,12 +33,15 @@ export function SettingsFrame({
   testId,
   title,
   back = false,
+  overlay,
   children,
 }: {
   testId: string;
   title: string;
   /** A sub-page: shows Back. */
   back?: boolean;
+  /** Rendered inside the page after the content (a toast). */
+  overlay?: ReactNode;
   children: ReactNode;
 }) {
   const { t } = useTranslation(['settings', 'common']);
@@ -80,6 +83,7 @@ export function SettingsFrame({
           {children}
         </div>
       </IonContent>
+      {overlay}
     </IonPage>
   );
 }

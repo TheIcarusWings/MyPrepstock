@@ -27,6 +27,11 @@ export function parseBackupFile(text: string): ParseResult {
   } catch {
     return { ok: false, error: 'notJson' };
   }
+  return parseBackupObject(raw);
+}
+
+/** The same checks on an already parsed value (Import runs the JSON Schema and the sanitiser first). */
+export function parseBackupObject(raw: unknown): ParseResult {
   if (!isObj(raw) || raw.format !== EXPORT_FORMAT) return { ok: false, error: 'notMyPrepstock' };
   if (raw.formatVersion !== 1) return { ok: false, error: 'newerVersion' };
   const schemaVersion = raw.schemaVersion;
