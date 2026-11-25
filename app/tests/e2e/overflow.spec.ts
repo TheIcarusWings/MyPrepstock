@@ -41,6 +41,9 @@ const LOCALES: Array<{ name: string; query: string; mode: 'md' | 'ios' }> = [
   { name: 'es-ios', query: 'lang=es', mode: 'ios' },
   { name: 'it-md', query: 'lang=it', mode: 'md' },
   { name: 'it-ios', query: 'lang=it', mode: 'ios' },
+  // French (T32): translated, so the real strings are measured; iOS too, for the short tab labels.
+  { name: 'fr-md', query: 'lang=fr', mode: 'md' },
+  { name: 'fr-ios', query: 'lang=fr', mode: 'ios' },
 ];
 
 for (const locale of LOCALES) {
