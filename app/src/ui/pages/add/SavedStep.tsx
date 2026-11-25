@@ -14,6 +14,8 @@ import type {
 import { refillBy } from '../../../domain/water';
 import { formatDate, formatDays, formatNumber, formatQuantity, formatVolume } from '../../../i18n/format';
 import type { ProductWithBatches } from '../../hooks/useProduct';
+import { ImageSlot } from '../../illustrations/ImageSlot';
+import { productIllustration } from '../../illustrations/registry';
 import { locationName, unitName } from '../item/format';
 import { DetailsPanel } from './DetailsPanel';
 import { batchDateLabel, litres } from './format';
@@ -127,16 +129,22 @@ export function SavedStep(props: SavedStepProps) {
     coverSub = t('saved.cover.unchangedSub');
   }
 
+  // The tile behind the tick: the saved product's category illustration, else `clipboard` (§13.3).
+  const art = data && category ? productIllustration(data, category) : 'clipboard';
+
   const asked = result.askUsualPlace && state.usualAnswer === null;
   const answered = result.askUsualPlace && state.usualAnswer !== null;
 
   return (
     <div className="mp-add__saved" data-testid="add-saved">
       <div className="mp-add__done">
-        <span className="mp-add__check" aria-hidden="true">
-          <svg width="32" height="32" viewBox="0 0 24 24">
-            <path d="m5 12.5 4.5 4.5L19 7.5" />
-          </svg>
+        <span className="mp-add__art" data-testid="saved-art" data-illustration={art}>
+          <ImageSlot id={art} size="tile" decorative />
+          <span className="mp-add__check" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24">
+              <path d="m5 12.5 4.5 4.5L19 7.5" />
+            </svg>
+          </span>
         </span>
         <h1>{t('saved.title')}</h1>
       </div>

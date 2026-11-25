@@ -8,14 +8,20 @@
   padding: 3px 8px 3px 6px;
   border-radius: 7px;
   border: 1px solid transparent;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: calc(12 * var(--mp-px));
+  line-height: calc(16 * var(--mp-px));
   font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 4px;
   flex: 0 1 auto;
-  overflow-wrap: anywhere;
+  /*
+   * Wrap between words only (T20): `anywhere` let a row squeeze the badge to one character per
+   * line. A flex item never gets narrower than its longest word, so the label stays readable;
+   * `break-word` still breaks a single word longer than the whole row.
+   */
+  overflow-wrap: break-word;
+  min-width: min-content;
   box-sizing: border-box;
 }
 

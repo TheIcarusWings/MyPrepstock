@@ -260,7 +260,7 @@ export default function ExpiringScreen() {
 
             {showEmpty ? (
               <div className="mp-exp-empty" data-testid="expiring-empty">
-                <ImageSlot id="clipboard" size="empty" decorative />
+                <ImageSlot id="cans" size="empty" decorative />
                 <h2 className="mp-exp-empty-title">{t('empty.title')}</h2>
                 {next && <p className="mp-exp-empty-text">{t('empty.next', { date: formatDate(next) })}</p>}
               </div>

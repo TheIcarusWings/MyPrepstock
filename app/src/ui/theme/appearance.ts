@@ -80,9 +80,10 @@ export function applyAppearance(appearance: Appearance, options: AppearanceOptio
 
   const theme = getResolvedTheme();
   const tokenBg = getComputedStyle(root).getPropertyValue('--mp-bg').trim();
-  document
-    .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', tokenBg || FALLBACK_BG[theme]);
+  const bg = tokenBg || FALLBACK_BG[theme];
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
+  // Kept in step with public/theme-init.js, which sets it before the stylesheet loads.
+  root.style.backgroundColor = bg;
   options.onTheme?.(theme);
   listeners.forEach((listener) => listener());
 }

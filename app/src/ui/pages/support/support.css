@@ -38,8 +38,8 @@
 }
 
 .mp-onb-sheet h2.mp-sup-title {
-  font-size: 24px;
-  line-height: 30px;
+  font-size: calc(24 * var(--mp-px));
+  line-height: calc(30 * var(--mp-px));
   font-weight: 700;
   letter-spacing: -0.3px;
   text-align: left;
@@ -48,8 +48,8 @@
 
 .mp-sup-sheet .mp-sup-intro {
   margin: 12px 0 0;
-  font-size: 15px;
-  line-height: 21px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(21 * var(--mp-px));
   color: var(--mp-ink3);
   text-wrap: pretty;
 }
@@ -77,12 +77,12 @@
 
 .mp-sup-tp > span {
   min-width: 84px;
-  height: 34px;
+  min-height: 34px;
   padding: 0 14px;
   border-radius: 17px;
   background: var(--mp-pinet);
   color: var(--mp-pined);
-  font-size: 15px;
+  font-size: calc(15 * var(--mp-px));
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   display: inline-flex;
@@ -126,8 +126,8 @@
 .mp-sup-sheet .mp-sup-honest {
   margin: 10px 0 0;
   padding: 0 16px;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   color: var(--mp-ink2);
   text-wrap: pretty;
 }
@@ -135,8 +135,8 @@
 .mp-sup-sheet .mp-sup-note,
 .mp-sup-sheet .mp-sup-alert {
   margin: 12px 0 0;
-  font-size: 15px;
-  line-height: 21px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(21 * var(--mp-px));
   font-weight: 500;
   text-wrap: pretty;
 }
@@ -156,12 +156,12 @@
 
 .mp-sup-sheet .mp-sup-later {
   margin-top: 8px;
-  height: 50px;
+  min-height: 50px;
   border: 0;
   background: none;
   color: var(--mp-pine);
   font: inherit;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   font-weight: 600;
   cursor: pointer;
   border-radius: 12px;

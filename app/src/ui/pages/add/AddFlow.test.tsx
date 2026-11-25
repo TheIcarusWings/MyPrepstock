@@ -115,6 +115,10 @@ describe('known product (8.6, 9.7)', () => {
     expect(text('saved-batch')).toBe('Added to your Garage batch (Nov 2027): 12 → 24 bottles');
     expect(text('saved-cover')).toBe('Water cover: 5.2 → 7.0 days');
     expect(text('saved-cover-sub')).toBe('70.5 L of 70 L. Your 7-day water target is met');
+    // §13.3: the tick sits on the category's illustration tile (water → bottledWater).
+    expect(screen.getByTestId('saved-art')).toHaveAttribute('data-illustration', 'bottledWater');
+    // §10.8.3: success haptic on Saved.
+    expect(services.platform.calls.haptics).toContain('success');
     // The save wrote one merged batch.
     const batches = (await h.db.batches.toArray()).filter((b) => b.productId === 'p_agua15' && b.deletedAt === null);
     expect(batches.map((b) => b.quantity).sort((a, b) => a - b)).toEqual([6, 24]);
@@ -303,6 +307,7 @@ describe('self-filled water (8.8)', () => {
     await click('loc-loc_garage');
     await waitFor(() => expect(screen.getByTestId('add-saved')).toBeInTheDocument());
     expect(text('saved-line')).toBe('2 × 10 L jerrican · filled 24 Nov 2026 · refill by 24 May 2027');
+    expect(screen.getByTestId('saved-art')).toHaveAttribute('data-illustration', 'waterTank');
     expect(screen.getByTestId('add-saved')).toHaveTextContent('Garage · each container keeps its fill date for rotation');
     expect(text('saved-cover')).toBe('Water cover: 5.2 → 7.2 days');
     expect(text('saved-cover-sub')).toBe('72.5 L of 70 L. Your 7-day water target is met');

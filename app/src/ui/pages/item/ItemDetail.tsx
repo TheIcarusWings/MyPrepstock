@@ -161,7 +161,6 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
     setBusy(true);
     try {
       const groupId = await ops.useStock(p.id, n);
-      platform.haptic('success');
       showToast({
         message: t('toast.used', { quantity: formatNumber(n), name: p.name }),
         groupId,
@@ -175,7 +174,6 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
   };
 
   const undo = async (groupId: Id) => {
-    platform.haptic('selection');
     try {
       const result = await ops.undo(groupId);
       if (result.ok) setToast(null);
@@ -212,10 +210,7 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
               locations={locations}
               amount={amount}
               busy={busy}
-              onAmount={(n) => {
-                platform.haptic('selection');
-                setAmount(n);
-              }}
+              onAmount={setAmount}
               onUse={() => void use()}
             />
           )}

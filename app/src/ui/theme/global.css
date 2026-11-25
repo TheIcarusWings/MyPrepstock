@@ -1,6 +1,23 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 /* App-wide base rules built on the --mp- tokens (docs/architecture.md 12.1 rule 3, 18.2). */
 
+/*
+ * Text size follows the system (docs/architecture.md 18.2, T20). App font sizes and line heights are
+ * written as `calc(N * var(--mp-px))`: N CSS pixels at the default text size, scaled with the root
+ * font size. The root is 16 px by default (the browser's or WebView's text setting changes it); on
+ * iPhone and iPad (Ionic's iOS mode in WebKit) Ionic sets it to `-apple-system-body`, which is 17 px
+ * at the default Dynamic Type size and follows Dynamic Type, so a unit is 1/17 of it there.
+ */
+:root {
+  --mp-px: 0.0625rem;
+}
+
+@supports (font: -apple-system-body) {
+  html.ios {
+    --mp-px: calc(1rem / 17);
+  }
+}
+
 html,
 body {
   /* Explicit background so the first paint already uses the theme (no flash). */

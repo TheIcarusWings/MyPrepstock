@@ -18,7 +18,7 @@ type Step = 'closed' | 'sheet' | 'alert';
 
 export function DeleteAllData() {
   const { t } = useTranslation(['settings', 'common']);
-  const { backup, notifications } = useServices();
+  const { backup, notifications, platform } = useServices();
   const ops = useOperations();
   const repos = useRepositories();
   const router = useIonRouter();
@@ -28,6 +28,7 @@ export function DeleteAllData() {
 
   const wipe = async () => {
     if (busy) return;
+    platform.haptic('warning');
     setBusy(true);
     setFailed(false);
     try {

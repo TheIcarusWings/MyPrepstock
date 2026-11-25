@@ -4,7 +4,14 @@
 //   iOS mode: tab bar, Dashboard / Inventory / Scan (centre) / Expiring / Settings.
 //   md mode:  four-destination navigation bar (no Scan) plus an extended "Scan" FAB on Dashboard and
 //             Inventory; Scan opens as a full-screen page at /scan.
-import { IonLabel, IonRouterOutlet, IonTabBar, IonTabButton, IonTabs } from '@ionic/react';
+import {
+  IonLabel,
+  IonRouterOutlet,
+  IonTabBar,
+  IonTabButton,
+  IonTabs,
+  useIonRouter,
+} from '@ionic/react';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Redirect, Route, useHistory, useLocation } from 'react-router-dom';
@@ -19,6 +26,8 @@ import { useServices } from '../../hooks/useServices';
 import { useDueList } from '../../hooks/useReadiness';
 import { getAppMode } from '../../theme/mode';
 import { Icon, type IconName } from '../Icon';
+import { decideBack, topIonicOverlay } from './back';
+import { ScanStatusBar } from './statusBar';
 import './AppShell.css';
 
 // Item detail is a lazy chunk (docs/architecture.md 18.1: initial JS budget).
@@ -67,6 +76,17 @@ interface TabSpec {
   href: string;
   icon: IconName;
   labelKey: 'nav.dashboard' | 'nav.inventory' | 'nav.scan' | 'nav.expiring' | 'nav.settings';
+  /**
+   * The bar's visible label (T20): a separate key so a translator can give a short word where the
+   * full name crowds five tabs at 360 px (German "Einstellungen"). The full name stays the
+   * accessible name.
+   */
+  shortKey:
+    | 'nav.tabShort.dashboard'
+    | 'nav.tabShort.inventory'
+    | 'nav.tabShort.scan'
+    | 'nav.tabShort.expiring'
+    | 'nav.tabShort.settings';
 }
 
 // Onboarding is used once per install, so its three pages are their own chunk (docs/architecture.md 18.1).
@@ -76,11 +96,11 @@ const HouseholdPage = lazy(() => loadOnboarding().then((m) => ({ default: m.Hous
 const PreferencesPage = lazy(() => loadOnboarding().then((m) => ({ default: m.PreferencesPage })));
 
 const TABS: readonly TabSpec[] = [
-  { tab: 'dashboard', href: ROUTES.dashboard, icon: 'dashboard', labelKey: 'nav.dashboard' },
-  { tab: 'inventory', href: ROUTES.inventory, icon: 'inventory', labelKey: 'nav.inventory' },
-  { tab: 'scan', href: ROUTES.scanTab, icon: 'scan', labelKey: 'nav.scan' },
-  { tab: 'expiring', href: ROUTES.expiring, icon: 'expiring', labelKey: 'nav.expiring' },
-  { tab: 'settings', href: ROUTES.settings, icon: 'settings', labelKey: 'nav.settings' },
+  { tab: 'dashboard', href: ROUTES.dashboard, icon: 'dashboard', labelKey: 'nav.dashboard', shortKey: 'nav.tabShort.dashboard' },
+  { tab: 'inventory', href: ROUTES.inventory, icon: 'inventory', labelKey: 'nav.inventory', shortKey: 'nav.tabShort.inventory' },
+  { tab: 'scan', href: ROUTES.scanTab, icon: 'scan', labelKey: 'nav.scan', shortKey: 'nav.tabShort.scan' },
+  { tab: 'expiring', href: ROUTES.expiring, icon: 'expiring', labelKey: 'nav.expiring', shortKey: 'nav.tabShort.expiring' },
+  { tab: 'settings', href: ROUTES.settings, icon: 'settings', labelKey: 'nav.settings', shortKey: 'nav.tabShort.settings' },
 ];
 
 /** The extended Scan button of the Android layout: only on the Dashboard and Inventory roots. */
@@ -146,8 +166,18 @@ function TabsLayout({ mode }: { mode: 'ios' | 'md' }) {
           aria-label={t('nav.main.a11y')}
           data-testid={mode === 'ios' ? 'tab-bar' : 'nav-bar'}
         >
-          {tabs.map(({ tab, href, icon, labelKey }) => (
-            <IonTabButton key={tab} tab={tab} href={href} data-testid={`tab-${tab}`}>
+          {tabs.map(({ tab, href, icon, labelKey, shortKey }) => (
+            <IonTabButton
+              key={tab}
+              tab={tab}
+              href={href}
+              data-testid={`tab-${tab}`}
+              aria-label={
+                tab === 'expiring' && badge > 0
+                  ? `${t(labelKey)}, ${t('nav.expiringBadge', { count: badge })}`
+                  : t(labelKey)
+              }
+            >
               <span className={`mp-tab-icon${tab === 'scan' ? ' mp-tab-icon--scan' : ''}`}>
                 <Icon name={icon} />
                 {tab === 'expiring' && badge > 0 && (
@@ -157,7 +187,7 @@ function TabsLayout({ mode }: { mode: 'ios' | 'md' }) {
                   </em>
                 )}
               </span>
-              <IonLabel>{t(labelKey)}</IonLabel>
+              <IonLabel aria-hidden="true">{t(shortKey)}</IonLabel>
             </IonTabButton>
           ))}
         </IonTabBar>
@@ -178,6 +208,40 @@ function NotificationRoutes({ enabled }: { enabled: boolean }) {
     if (!enabled) return undefined;
     return notifications.onOpen((route) => history.push(route));
   }, [enabled, notifications, history]);
+  return null;
+}
+
+/**
+ * The shell's Android back handler (back.ts): registered first, so it runs after every sheet and
+ * the add flow have declined the press. Returning false lets the platform minimise the app.
+ */
+function BackButton() {
+  const { platform } = useServices();
+  const router = useIonRouter();
+  const location = useLocation();
+  const latest = useRef({ router, path: location.pathname });
+  latest.current = { router, path: location.pathname };
+  useEffect(
+    () =>
+      platform.onBackButton(() => {
+        const { router: r, path } = latest.current;
+        const overlay = topIonicOverlay();
+        switch (decideBack({ overlayOpen: overlay !== null, path, canGoBack: r.canGoBack() })) {
+          case 'closeOverlay':
+            void overlay?.dismiss(undefined, 'cancel');
+            return true;
+          case 'goBack':
+            r.goBack();
+            return true;
+          case 'toDashboard':
+            r.push(ROUTES.dashboard, 'back', 'replace');
+            return true;
+          case 'exit':
+            return false;
+        }
+      }),
+    [platform],
+  );
   return null;
 }
 
@@ -212,6 +276,8 @@ export function AppShell({ home = ROUTES.home }: { home?: string }) {
     completed ? page() : <Redirect to={ROUTES.welcome} />;
   return (
     <>
+      <BackButton />
+      <ScanStatusBar />
       <NotificationRoutes enabled={completed} />
       <IonRouterOutlet>
         <Route

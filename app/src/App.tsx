@@ -23,6 +23,22 @@ export type Boot = (base: BaseServices) => Promise<BootState>;
 
 type GateState = { kind: 'loading' } | BootState;
 
+/** Hides the splash after the next frame has painted (docs/architecture.md 10.8 rule 8, T20). */
+function hideSplashAfterPaint(services: BaseServices): void {
+  const hide = () => services.platform.hideSplash();
+  if (typeof requestAnimationFrame !== 'function') {
+    hide();
+    return;
+  }
+  requestAnimationFrame(() => requestAnimationFrame(hide));
+}
+
+/** Mounted with the app shell, once its lazy chunk has loaded and rendered. */
+function SplashHandOff({ services }: { services: BaseServices }) {
+  useEffect(() => hideSplashAfterPaint(services), [services]);
+  return null;
+}
+
 function StartupGate({ services, boot }: { services: BaseServices; boot: Boot }) {
   const [attempt, setAttempt] = useState(0);
   const [state, setState] = useState<GateState>({ kind: 'loading' });
@@ -48,11 +64,13 @@ function StartupGate({ services, boot }: { services: BaseServices; boot: Boot })
     };
   }, [services, boot, attempt]);
 
-  // Step 5: the splash stays until a screen (app, restore or error) is decided.
-  const decided = state.kind !== 'loading';
+  // Step 5: the splash stays until a screen (app, restore or error) is decided and painted. The app
+  // shell is a lazy chunk: its splash hand-off waits for it (<SplashHandOff> inside the Suspense),
+  // so the splash never uncovers an empty page.
+  const decidedOther = state.kind === 'restore' || state.kind === 'error';
   useEffect(() => {
-    if (decided) services.platform.hideSplash();
-  }, [decided, services]);
+    if (decidedOther) hideSplashAfterPaint(services);
+  }, [decidedOther, services]);
 
   // Step 7, after the first paint of the app.
   const ready = state.kind === 'ready' ? state : null;
@@ -104,6 +122,7 @@ function StartupGate({ services, boot }: { services: BaseServices; boot: Boot })
           <IonReactRouter>
             <Suspense fallback={null}>
               <AppShell home={state.home} />
+              <SplashHandOff services={services} />
             </Suspense>
           </IonReactRouter>
         </ServicesProvider>

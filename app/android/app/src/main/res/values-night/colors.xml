@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Dark theme `--mp-bg` (docs/architecture.md 12.1): the system dark mode picks this file. -->
+<resources>
+    <color name="mp_launch_bg">#0E1412</color>
+</resources>

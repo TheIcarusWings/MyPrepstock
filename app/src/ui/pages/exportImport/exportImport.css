@@ -15,12 +15,12 @@
 }
 
 .mp-xi-export > span {
-  height: 34px;
+  min-height: 34px;
   padding: 0 14px;
   border-radius: 17px;
   background: var(--mp-pinet);
   color: var(--mp-pined);
-  font-size: 15px;
+  font-size: calc(15 * var(--mp-px));
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -51,11 +51,11 @@
 }
 
 .mp-xi-badge {
-  height: 24px;
+  min-height: 24px;
   padding: 0 8px 0 6px;
   border-radius: 7px;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: calc(12 * var(--mp-px));
+  line-height: calc(16 * var(--mp-px));
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -75,8 +75,8 @@
 }
 
 .mp-xi-rule__legend {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   font-weight: 600;
   color: var(--mp-ink2);
 }
@@ -89,8 +89,8 @@
 .mp-xi-message {
   margin: 0;
   padding: 14px 16px;
-  font-size: 15px;
-  line-height: 21px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(21 * var(--mp-px));
   color: var(--mp-danger);
   text-wrap: pretty;
 }

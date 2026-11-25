@@ -11,6 +11,7 @@ import { getFormatLocale } from '../../../i18n/format';
 import type { NotificationPreview } from '../../../services/notifications/types';
 import { getAppMode } from '../../theme/mode';
 import './reminders.css';
+import { useBackClose } from '../../hooks/useBackClose';
 
 export interface PrePermissionSheetProps {
   preview: NotificationPreview | null;
@@ -30,11 +31,12 @@ const Check = () => (
   </svg>
 );
 
-const Box = () => (
-  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
-    <path d="M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8" />
-  </svg>
-);
+/**
+ * The app's own icon, as the system shows it on a notification (T20). It is the PWA icon file,
+ * which the icon task (T23) generates from the app mark together with the native icons, so the
+ * preview always matches the installed icon. Decorative: the preview has its own label.
+ */
+const APP_ICON = '/icons/icon-192.png';
 
 export function PrePermissionSheet({
   preview,
@@ -47,6 +49,8 @@ export function PrePermissionSheet({
   const titleId = useId();
   const box = useRef<HTMLElement>(null);
   const md = getAppMode() === 'md';
+  // Android back is "Not now" (docs/architecture.md 10.3.5).
+  useBackClose(true, onNotNow);
 
   useEffect(() => {
     box.current?.querySelector<HTMLElement>('button')?.focus();
@@ -103,7 +107,7 @@ export function PrePermissionSheet({
             data-testid="prepermission-preview"
           >
             <span className="mp-rem-preview__icon">
-              <Box />
+              <img src={APP_ICON} alt="" width={36} height={36} data-testid="prepermission-app-icon" />
             </span>
             <span className="mp-rem-preview__text">
               <span className="mp-rem-preview__meta">

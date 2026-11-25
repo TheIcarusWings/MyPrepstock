@@ -12,6 +12,7 @@ import { initI18n, setLanguage } from '../../../i18n';
 import { createFakeServices, type FakeServices } from '../../../services/services.fake';
 import { loadSample, setupData, type Harness } from '../../../test/dataHarness';
 import { ServicesProvider } from '../../hooks/useServices';
+import { ILLUSTRATIONS } from '../../illustrations/registry';
 import { setAppMode } from '../../theme/mode';
 import ExpiringScreen from './ExpiringScreen';
 
@@ -371,7 +372,10 @@ describe('S6: nothing to act on', () => {
 
   it('shows the empty state on an empty inventory', async () => {
     await renderScreen();
-    expect(await screen.findByTestId('expiring-empty')).toHaveTextContent('Nothing to act on');
+    const empty = await screen.findByTestId('expiring-empty');
+    expect(empty).toHaveTextContent('Nothing to act on');
+    // §13.3: the empty state shows `cans`.
+    expect(empty.querySelector('img')?.getAttribute('src')).toBe(ILLUSTRATIONS.cans.light);
     expect(screen.queryByTestId('expiring-count')).toBeNull();
     expect(screen.queryByTestId('order-oldest')).toBeNull();
   });

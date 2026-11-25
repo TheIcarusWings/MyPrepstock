@@ -21,8 +21,11 @@
   if (appearance === 'light') root.classList.add('theme-light');
   if (appearance === 'dark') root.classList.add('theme-dark');
   root.style.colorScheme = appearance === 'system' ? 'light dark' : appearance;
+  var bg = dark ? '#0E1412' : '#EEF1EF';
+  // The page background before the stylesheet loads: no white flash after the splash (T20).
+  root.style.backgroundColor = bg;
   var meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', dark ? '#0E1412' : '#EEF1EF');
+  if (meta) meta.setAttribute('content', bg);
   try {
     var lang = window.localStorage.getItem('mp.language');
     if (lang === 'en' || lang === 'pt-PT') root.setAttribute('lang', lang);

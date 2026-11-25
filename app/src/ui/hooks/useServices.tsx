@@ -20,3 +20,8 @@ export function useServices(): Services {
   if (!services) throw new Error('useServices must be used inside <ServicesProvider>');
   return services;
 }
+
+/** The services, or null outside a provider (shared controls also rendered in isolation). */
+export function useOptionalServices(): Services | null {
+  return useContext(ServicesContext);
+}

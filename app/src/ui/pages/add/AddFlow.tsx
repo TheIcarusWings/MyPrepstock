@@ -60,6 +60,18 @@ const entryKey = (entry: AddEntry): string =>
 
 const OFF_PRODUCT_URL = 'https://world.openfoodfacts.org/product/';
 
+/** The haptics map (docs/architecture.md 10.8.3): single-tap answers and steppers. */
+const SELECTION_EVENTS: ReadonlySet<AddEvent['type']> = new Set<AddEvent['type']>([
+  'pickCategory',
+  'pickMonth',
+  'pickDay',
+  'pickNoExpiry',
+  'pickFillDate',
+  'setContainerMl',
+  'setQuantity',
+  'pickLocation',
+]);
+
 export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
   const { t } = useTranslation('add');
   const { t: tc } = useTranslation();
@@ -99,8 +111,17 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
     (ml = 10000) => t('water.defaultName', { size: litres(ml) }),
     [t],
   );
-  /** `setContainerMl` carries the translated default name so the reducer stays free of i18n. */
-  const send = useCallback((event: AddEvent) => dispatch(event), []);
+  /**
+   * `setContainerMl` carries the translated default name so the reducer stays free of i18n.
+   * A single-tap answer or a stepper tap gives the `selection` haptic (§10.8.3).
+   */
+  const send = useCallback(
+    (event: AddEvent) => {
+      if (SELECTION_EVENTS.has(event.type)) platform.haptic('selection');
+      dispatch(event);
+    },
+    [platform],
+  );
 
   /* ---------------------------------------------------------------- how the flow starts */
   const started = useRef<string | null>(null);
@@ -179,7 +200,10 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
           // The queued lookup now knows the product it can attach a suggestion to (10.2 rule 5).
           void lookupQueue.enqueue(state.barcode, result.productId);
         }
-        if (mounted.current) dispatch({ type: 'saved', result });
+        if (mounted.current) {
+          dispatch({ type: 'saved', result });
+          platform.haptic('success');
+        }
         const next = await prePermissionFor(notifications, result, state.kind === 'water' ? 'refill' : 'expiry');
         if (next && mounted.current) setAsk(next);
       } catch {
@@ -188,7 +212,7 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
         saving.current = false;
       }
     })();
-  }, [state, ops, lookupQueue, attempt, notifications]);
+  }, [state, ops, lookupQueue, attempt, notifications, platform]);
 
   /* ---------------------------------------------------------------- the reminder ask (§10.3.5) */
   const answerAsk = useCallback(
@@ -207,17 +231,7 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
     },
     [notifications],
   );
-  // Android back on the sheet is "Not now".
-  useEffect(
-    () =>
-      ask
-        ? platform.onBackButton(() => {
-            answerAsk('notNow');
-            return true;
-          })
-        : undefined,
-    [ask, platform, answerAsk],
-  );
+  // Android back on the sheet is "Not now": PrePermissionSheet registers it (useBackClose).
 
   /* ---------------------------------------------------------------- system back is `back` */
   const latest = useRef({ state, onClose });

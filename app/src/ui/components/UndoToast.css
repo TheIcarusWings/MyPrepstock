@@ -22,8 +22,8 @@
   padding: 4px 6px 4px 16px;
   background: var(--mp-toastb);
   color: var(--mp-toastt);
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
 }
 
 .mp-toast--ios {
@@ -35,8 +35,8 @@
   min-height: 48px;
   border-radius: 4px;
   padding: 0 8px 0 16px;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: calc(14 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   box-shadow: 0 3px 8px rgba(12, 18, 16, 0.25);
 }
 
@@ -59,19 +59,19 @@
 .mp-toast__action {
   flex: none;
   min-width: 64px;
-  height: 44px;
+  min-height: 44px;
   border: 0;
   background: none;
   color: var(--mp-toasta);
   font: inherit;
-  font-size: 15px;
+  font-size: calc(15 * var(--mp-px));
   font-weight: 700;
   cursor: pointer;
 }
 
 .mp-toast--md .mp-toast__action {
-  height: 48px;
-  font-size: 14px;
+  min-height: 48px;
+  font-size: calc(14 * var(--mp-px));
   font-weight: 500;
   letter-spacing: 0.1px;
 }

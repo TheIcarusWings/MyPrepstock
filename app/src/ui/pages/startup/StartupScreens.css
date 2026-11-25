@@ -16,22 +16,22 @@
 
 .mp-startup__title {
   margin: 0 0 12px;
-  font-size: 22px;
-  line-height: 28px;
+  font-size: calc(22 * var(--mp-px));
+  line-height: calc(28 * var(--mp-px));
   font-weight: 700;
 }
 
 .mp-startup__summary {
   margin: 0 0 8px;
-  font-size: 17px;
-  line-height: 22px;
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
   font-weight: 600;
 }
 
 .mp-startup__body {
   margin: 0 0 24px;
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   color: var(--mp-ink2);
 }
 
@@ -43,7 +43,7 @@
 
 .mp-startup__note {
   margin: 8px 0 0;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   color: var(--mp-danger);
 }

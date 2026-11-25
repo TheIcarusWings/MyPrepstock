@@ -6,6 +6,7 @@
 import { useEffect, useId, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { CheckGlyph } from './icons';
+import { useBackClose } from '../../hooks/useBackClose';
 
 export interface Choice {
   value: string;
@@ -32,6 +33,7 @@ export function ChoiceSheet({
   const titleId = useId();
   const sheet = useRef<HTMLDivElement>(null);
   const opener = useRef<Element | null>(document.activeElement);
+  useBackClose(true, onClose);
 
   useEffect(() => {
     const target = sheet.current?.querySelector<HTMLElement>('[aria-checked="true"]');
