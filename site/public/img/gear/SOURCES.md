@@ -102,3 +102,20 @@ Backgrounds came out light neutral grey (roughly #CBC7C6 to #EAE8E9), not exactl
 - Prompt:
 
 > A kraft paper bag of dog food standing upright, with only a simple pine-green paw mark on the front. Clean studio product photograph, three-quarter view, soft diffused daylight, gentle contact shadow, seamless plain very light cool-grey background (#EEF1EF). Palette: pine green #0F5C4D, cool neutrals, a little warm amber and cream. Well-kept everyday gear, organised, not tactical. Strictly: no brand logos, no real product labels, no readable text, no people, no weapons, no disaster or doom imagery. Square format.
+## rack-hero.png
+
+- Tool: Grok CLI 1.0.70, `image_gen`, aspect ratio 3:2
+- Size: 1248 x 832
+- Date: 2026-11-25
+- Third of three candidates; the other two showed fake lettering (radio dial, jerrican embossing).
+- Prompt:
+
+> Clean studio product photograph, wide 3:2, soft diffused daylight, gentle contact shadows, seamless plain very light cool-grey background #EEF1EF. A tidy three-shelf storage rack made of plain brushed bare grey steel, unpainted, seen in a three-quarter view from the front-left with the camera a little below middle-shelf height, looking slightly upward so the shelf undersides show softly. Palette pine green #0F5C4D, cool grey metal, cream, and a little warm amber. Calm organised everyday supplies, not tactical, not military.
+
+Top shelf: shrink-wrapped six-pack of clear 1.5 litre bottles with cream caps on the left; three green rectangular 10 L jerricans with cream caps stacked in a straight column in the middle; a packed dark pine green backpack on the right, rucksack shape with visible shoulder straps and front pockets, fully stuffed, not a duffel bag.
+
+Middle shelf: small stack of unlabeled food tins with only pine-green and cream bands on the left; compact single-burner camping stove with pine green base toward the center-left and two small unmarked gas canisters standing beside it, one matte grey and one cream; two white sealed food-storage buckets with dark green lids on the right, one slightly behind the other.
+
+Bottom shelf in a neat row: white rectangular first aid box with a single plain green cross and nothing else printed; pine green and cream hand-crank radio with a blank cream dial and a small crank, no numbers; pine green and cream headlamp resting on its plain striped strap; clipboard angled slightly with a blank off-white ruled sheet and no writing; upright kraft paper dog-food sack with one pine green paw mark only.
+
+Absolutely no text, letters, digits, logos, brands, labels, or watermarks on any object, strap, cap, dial, or paper. No people, weapons, smoke, damage, or doom imagery. Photorealistic, clean, sharp.
