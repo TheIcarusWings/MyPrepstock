@@ -1,29 +1,28 @@
 {
-  "_status": "untranslated",
-  "channel": "Reminders",
+  "channel": "提醒",
   "expiry": {
-    "title": "{position, select, first {Plan a replacement: {name}} second {Use soon: {name}} other {Use this week: {name}}}",
-    "titleMany": "{position, select, first {Plan a replacement: {count} items} second {Use soon: {count} items} other {Use this week: {count} items}}",
-    "body": "{quantity} in {place} {count, plural, one {expires} other {expire}} in {days, plural, one {# day} other {# days}}.",
-    "bodyMany": "{names} expire in {days, plural, one {# day} other {# days}}."
+    "title": "{position, select, first {计划更换：{name}} second {尽快用掉：{name}} other {本周内用掉：{name}}}",
+    "titleMany": "{position, select, first {计划更换：{count}件物品} second {尽快用掉：{count}件物品} other {本周内用掉：{count}件物品}}",
+    "body": "{place}的{quantity}{count, plural, other {将}}在{days, plural, other {#天}}后到期。",
+    "bodyMany": "{names}将在{days, plural, other {#天}}后到期。"
   },
   "refill": {
-    "title": "Refill soon: {name}",
-    "titleMany": "Refill soon: {count} items",
-    "body": "{quantity} in {place} {count, plural, one {is} other {are}} due for a refill in {days, plural, one {# day} other {# days}}.",
-    "bodyMany": "{names} are due for a refill in {days, plural, one {# day} other {# days}}."
+    "title": "即将换水：{name}",
+    "titleMany": "即将换水：{count}件物品",
+    "body": "{place}的{quantity}{count, plural, other {将}}在{days, plural, other {#天}}后该换水。",
+    "bodyMany": "{names}将在{days, plural, other {#天}}后该换水。"
   },
   "snooze": {
-    "title": "Reminder: {name}",
-    "expiry": "{quantity} in {place} {when, select, future {{count, plural, one {expires} other {expire}} in {days, plural, one {# day} other {# days}}} today {{count, plural, one {expires} other {expire}} today} other {expired {days, plural, one {# day} other {# days}} ago}}.",
-    "refill": "{quantity} in {place} {when, select, future {{count, plural, one {is} other {are}} due for a refill in {days, plural, one {# day} other {# days}}} today {{count, plural, one {is} other {are}} due for a refill today} other {{count, plural, one {was} other {were}} due for a refill {days, plural, one {# day} other {# days}} ago}}."
+    "title": "提醒：{name}",
+    "expiry": "{place}的{quantity}{count, plural, other {}}{when, select, future {将在{days, plural, other {#天}}后到期} today {今天到期} other {已过期{days, plural, other {#天}}}}。",
+    "refill": "{place}的{quantity}{count, plural, other {}}{when, select, future {将在{days, plural, other {#天}}后该换水} today {今天该换水} other {已逾期{days, plural, other {#天}}未换水}}。"
   },
   "kit": {
-    "title": "Time for your kit review",
-    "body": "Check quantities, dates, water and batteries. About 10 minutes."
+    "title": "该做储备检查了",
+    "body": "核对数量、日期、水和电池。大约需要10分钟。"
   },
   "names": {
-    "two": "{first} and {second}",
-    "more": "{first}, {second} and {count} more"
+    "two": "{first}和{second}",
+    "more": "{first}、{second}等，另有{count}项"
   }
 }

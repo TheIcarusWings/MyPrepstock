@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // The ten languages in a real browser on the test-flag build (VITE_LANGS=all; docs/architecture.md
 // 14, T31): the picker lists them by native name, a placeholder locale shows English text (never
-// keys) and is cached for offline use, Russian adds the Cyrillic font and makes a PDF, and Japanese
-// prints the sheet as HTML through the system print dialog. No request leaves localhost.
+// keys) and is cached for offline use, Russian adds the Cyrillic font and makes a PDF, and Japanese and
+// Simplified Chinese print the sheet as HTML through the system print dialog. No request leaves localhost.
 import { expect, test, type Page } from '@playwright/test';
 import { freezeClock } from './clock';
 import { FLAGS, FLAGS_HOST, PROD } from './ports';
@@ -62,6 +62,10 @@ test('picker, placeholder locale, offline cache, Russian PDF and the Japanese pr
     await expect(page.getByRole('radio', { name: `${name} (untranslated)` })).toBeVisible();
   // Translated in T32 (es, fr, it, de, ja): no "(untranslated)" mark.
   for (const name of ['Español', 'Français', 'Italiano', 'Deutsch', '日本語'])
+  for (const name of ['Polski', 'Русский', '日本語'])
+    await expect(page.getByRole('radio', { name: `${name} (untranslated)` })).toBeVisible();
+  // Translated in T32: no "(untranslated)" mark.
+  for (const name of ['Español', 'Français', 'Italiano', 'Deutsch', '简体中文'])
     await expect(page.getByRole('radio', { name, exact: true })).toBeVisible();
   await page.getByRole('radio', { name: /^Deutsch/ }).click();
 
@@ -123,6 +127,25 @@ test('picker, placeholder locale, offline cache, Russian PDF and the Japanese pr
   await expect(host).toBeHidden();
   await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
   await expect(host).toHaveCount(0);
+
+  // Simplified Chinese (T32, translated): real Chinese strings, and the same HTML print path.
+  await page.goBack();
+  await chooseLanguage(page, /^简体中文/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hans');
+  await expect(page.getByTestId('page-settings')).toContainText('家庭与目标');
+  await expect(page.getByTestId('page-settings')).not.toContainText('settings:');
+  await page.getByTestId('row-print').click();
+  await expect(page.getByTestId('print-create')).toHaveText('打印或存为 PDF');
+  await page.getByTestId('print-create').click();
+  await expect(page.getByTestId('print-status')).toContainText('打印对话框已打开');
+  expect(await page.evaluate(() => (window as unknown as { __printed: number }).__printed)).toBe(2);
+  const zhHost = page.locator('.mp-print-host');
+  await expect(zhHost).toHaveAttribute('lang', 'zh-Hans-CN');
+  await expect(zhHost.locator('h1')).toHaveText('应急物资清单');
+  expect(await zhHost.locator('table').count()).toBeGreaterThanOrEqual(3);
+  expect(await zhHost.locator('.box').count()).toBe(25);
+  await page.evaluate(() => window.dispatchEvent(new Event('afterprint')));
+  await expect(zhHost).toHaveCount(0);
 
   expect(problems).toEqual([]);
   expect([...hosts].filter((h) => h !== FLAGS_HOST)).toEqual([]);

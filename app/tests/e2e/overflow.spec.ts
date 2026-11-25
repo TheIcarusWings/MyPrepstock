@@ -5,6 +5,7 @@
 //     in both Ionic modes, and
 //   - the translated locales de, es, it, fr and pl (T32), in both Ionic modes,
 //   - the translated locales de, es, it, fr and ja (T32), in both Ionic modes,
+//   - the translated locales de, es, it, fr and zh-Hans (T32), in both Ionic modes,
 // and fails when the page scrolls sideways, an element sticks out of the viewport, or text is cut
 // by its container. Screenshots go to tests/screenshots/t31/.
 import { expect, test, type Page } from '@playwright/test';
@@ -52,6 +53,10 @@ const LOCALES: Array<{ name: string; query: string; mode: 'md' | 'ios' }> = [
   // Japanese (T32): system CJK fonts; the real strings are measured, iOS too for the short tab labels.
   { name: 'ja-md', query: 'lang=ja', mode: 'md' },
   { name: 'ja-ios', query: 'lang=ja', mode: 'ios' },
+  // Simplified Chinese (T32): system CJK fonts, characters break anywhere, so the risks are tab
+  // labels and rows that assume word gaps.
+  { name: 'zh-md', query: 'lang=zh-Hans', mode: 'md' },
+  { name: 'zh-ios', query: 'lang=zh-Hans', mode: 'ios' },
 ];
 
 for (const locale of LOCALES) {

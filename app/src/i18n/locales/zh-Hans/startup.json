@@ -1,26 +1,25 @@
 {
-  "_status": "untranslated",
   "upgradeFailed": {
-    "title": "Could not update your data",
-    "body": "MyPrepstock could not finish updating the data saved on this phone. Nothing was deleted.",
-    "retry": "Retry",
-    "export": "Export what can be read",
-    "exportFailed": "Could not share the file"
+    "title": "无法更新你的数据",
+    "body": "MyPrepstock 未能完成对这部手机上已保存数据的更新。没有删除任何内容。",
+    "retry": "重试",
+    "export": "导出可读取的内容",
+    "exportFailed": "无法分享文件"
   },
   "newerVersion": {
-    "title": "This data was saved by a newer version",
-    "body": "Update MyPrepstock to open it."
+    "title": "这些数据由更新的版本保存",
+    "body": "请更新 MyPrepstock 后再打开。"
   },
   "unavailable": {
-    "title": "Your browser is not letting MyPrepstock store data",
-    "body": "This happens in some private browsing windows. Open MyPrepstock in a normal window, or allow this site to store data."
+    "title": "你的浏览器不允许 MyPrepstock 存储数据",
+    "body": "某些无痕浏览窗口会出现这种情况。请在普通窗口中打开 MyPrepstock，或允许此网站存储数据。"
   },
   "restore": {
-    "title": "We found a safety copy",
-    "summary": "From {date} · {products, plural, one {# product} other {# products}}, {batches, plural, one {# batch} other {# batches}}",
-    "body": "Your items were not found on this phone, but an automatic safety copy was.",
-    "restore": "Restore",
-    "startFresh": "Start fresh",
-    "failed": "Could not restore the safety copy. Try again, or start fresh."
+    "title": "找到了一份安全副本",
+    "summary": "来自{date} · {products, plural, other {#件商品}}，{batches, plural, other {#个批次}}",
+    "body": "这部手机上没有找到你的物品，但找到了一份自动安全副本。",
+    "restore": "恢复",
+    "startFresh": "重新开始",
+    "failed": "无法恢复安全副本。请重试，或重新开始。"
   }
 }
