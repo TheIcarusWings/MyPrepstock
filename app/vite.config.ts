@@ -102,5 +102,9 @@ export default defineConfig({
     setupFiles: ['src/test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}', 'tests/unit/**/*.test.{ts,tsx}'],
     css: false,
+    // jsdom + Ionic UI tests are slow to cold-start when many files run in parallel (CI runners,
+    // busy machines). 5 s, the default, gave load-dependent timeouts; the tests themselves are fast.
+    testTimeout: 20_000,
+    hookTimeout: 20_000,
   },
 });
