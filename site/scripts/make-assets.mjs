@@ -46,8 +46,8 @@ for (const lang of ['en', 'pt']) {
     phone.querySelector('[data-d="toast"]')?.remove();
     const logo = document.querySelector('.brand').cloneNode(true);
     const copy = lang === 'en'
-      ? ['Know how long your stores will last.', 'Inventory, rotation and days of cover. Offline, no account, open source.']
-      : ['Saiba quanto tempo duram as suas reservas.', 'Inventário, rotação e dias de cobertura. Sem ligação, sem conta, código aberto.'];
+      ? ['Know how long your stores will last.', 'Inventory, rotation and days of cover. Offline, no account, free.']
+      : ['Saiba quanto tempo duram as suas reservas.', 'Inventário, rotação e dias de cobertura. Sem ligação, sem conta, gratuito.'];
     document.documentElement.dataset.theme = 'light';
     document.body.innerHTML = `<div id="og" style="width:1200px;height:630px;position:relative;overflow:hidden;background:#EEF1EF">
       <div style="position:absolute;right:-180px;top:-260px;width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,#CFE3DB,transparent 70%)"></div>

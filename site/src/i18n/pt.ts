@@ -15,7 +15,7 @@ const pt: typeof en = {
   meta: {
     title: 'MyPrepstock: saiba quanto tempo duram as suas reservas',
     description:
-      'Um inventário gratuito e de código aberto para reservas de emergência: despensa de longa duração, água armazenada, combustível, medicamentos e mochilas. Lembretes de rotação e dias de cobertura. Totalmente sem ligação, sem conta, e o inventário nunca nos é enviado.',
+      'Um inventário gratuito para reservas de emergência: despensa de longa duração, água armazenada, combustível, medicamentos e mochilas. Lembretes de rotação e dias de cobertura. Totalmente sem ligação, sem conta, e o inventário nunca nos é enviado.',
     ogAlt: 'MyPrepstock. Coberto para 5 dias: a água acaba primeiro.',
   },
 
@@ -284,10 +284,10 @@ const pt: typeof en = {
 
   open: {
     kicker: 'Código aberto',
-    title: 'Código auditável. Sem precisar da Google.',
-    lead: 'Uma promessa de privacidade não devia depender de confiança. O MyPrepstock é publicado sob a licença GPL-3.0, por isso qualquer pessoa pode ler o código, compilá-lo e verificar o que faz.',
+    title: 'Código aberto no lançamento. Sem precisar da Google.',
+    lead: 'Uma promessa de privacidade não devia depender de confiança. O MyPrepstock será publicado sob a licença GPL-3.0 quando for lançado, para que qualquer pessoa possa ler o código, compilá-lo e verificar o que faz. O repositório ainda não é público.',
     points: [
-      { title: 'GPL-3.0', body: 'O código continua livre. Uma permissão adicional autoriza a distribuição em lojas de aplicações.' },
+      { title: 'GPL-3.0', body: 'O código será publicado sob GPL-3.0 e continuará livre. Uma permissão adicional autoriza a distribuição em lojas de aplicações.' },
       { title: 'Android sem Google', body: 'A versão Android não precisa de Play Services, Firebase nem notificações push da Google. Foi feita para correr em sistemas como GrapheneOS, CalyxOS e LineageOS.' },
       { title: 'Zapstore', body: 'As versões Android são assinadas e distribuídas via Nostr através da Zapstore.' },
       { title: 'Gratuito', body: 'Sem publicidade, sem subscrição, sem conta.' },
@@ -316,11 +316,11 @@ const pt: typeof en = {
     items: [
       {
         q: 'Quando fica disponível?',
-        a: 'O MyPrepstock ainda está em desenvolvimento e não foi lançado. Vai chegar à App Store, para iPhone, e à Zapstore, para Android, com uma aplicação web instalável. Siga o projeto no GitHub para saber quando sair.',
+        a: 'O MyPrepstock ainda está em desenvolvimento e não foi lançado. Vai chegar à App Store, para iPhone, e à Zapstore, para Android, com uma aplicação web instalável. Esta página dirá quando sair.',
       },
       {
         q: 'Quanto vai custar?',
-        a: 'Nada para usar. Gratuito e de código aberto, sem publicidade, sem subscrição e sem conta.',
+        a: 'Nada para usar. Sem publicidade, sem subscrição e sem conta. O código será publicado como código aberto no lançamento.',
       },
       {
         q: 'Funciona mesmo sem internet nenhuma?',
@@ -355,7 +355,7 @@ const pt: typeof en = {
 
   final: {
     title: 'As suas reservas, contadas e dentro da validade.',
-    lead: 'Em breve na App Store e na Zapstore. Siga o projeto para saber quando estiver pronto.',
+    lead: 'Em breve na App Store e na Zapstore.',
     cta: 'Seguir no GitHub',
     cta2: 'Dúvidas? Veja o apoio',
   },
@@ -372,9 +372,9 @@ const pt: typeof en = {
     privacy: 'Política de privacidade',
     licence: 'Licença (GPL-3.0)',
     off: `Os nomes dos produtos vêm do <a href="${OFF}" rel="noopener">Open Food Facts</a>, disponível sob a <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">Open Database License</a>.`,
-    free: 'O MyPrepstock é gratuito e de código aberto. Não há publicidade nem rastreio, na aplicação ou neste site.',
+    free: 'O MyPrepstock é gratuito, e o seu código será publicado sob GPL-3.0 no lançamento. Não há publicidade nem rastreio, na aplicação ou neste site.',
     marks: 'App Store é uma marca de serviço da Apple Inc. O MyPrepstock é um projeto independente.',
-    copyright: 'Contribuidores do MyPrepstock. Código sob GPL-3.0.',
+    copyright: 'Contribuidores do MyPrepstock. Código a publicar sob GPL-3.0.',
   },
 
   legal: {
@@ -402,7 +402,7 @@ const pt: typeof en = {
       {
         h: 'Quem é responsável',
         p: [
-          'O MyPrepstock é um projeto de código aberto. Para qualquer questão sobre privacidade, escreva para <a href="mailto:hello@myprepstock.com">hello@myprepstock.com</a>.',
+          'O MyPrepstock é um projeto independente, e o seu código será publicado como código aberto no lançamento. Para qualquer questão sobre privacidade, escreva para <a href="mailto:hello@myprepstock.com">hello@myprepstock.com</a>.',
         ],
       },
       {
@@ -438,7 +438,7 @@ const pt: typeof en = {
           '<strong>Sem cookies, sem estatísticas.</strong> O myprepstock.com não define cookies, não usa ferramentas de análise e não carrega nada de terceiros. Os tipos de letra e os scripts são servidos por este site.',
           '<strong>A sua escolha de tema.</strong> Se usar o botão claro/escuro, a escolha fica guardada no armazenamento local do seu navegador. Nunca sai do navegador.',
           '<strong>Alojamento.</strong> O site está alojado na Vercel Inc. Como qualquer serviço de alojamento, a Vercel trata os dados técnicos necessários para entregar as páginas, como o endereço IP, o tipo de navegador e a hora do pedido, e mantém registos de servidor por razões de segurança e fiabilidade. Consulte a <a href="https://vercel.com/legal/privacy-policy" rel="noopener">política de privacidade da Vercel</a>.',
-          '<strong>Ligações.</strong> As ligações para o GitHub, o Open Food Facts e as lojas de aplicações levam a sites com políticas próprias.',
+          '<strong>Ligações.</strong> As ligações para o Open Food Facts, o texto da licença e as lojas de aplicações levam a sites com políticas próprias.',
         ],
       },
       {
@@ -456,7 +456,7 @@ const pt: typeof en = {
       {
         h: 'Alterações',
         p: [
-          'Se a aplicação vier a ter uma função opcional de sincronização ou cópia de segurança, será de adesão voluntária e esta política será atualizada antes do lançamento. O histórico desta página é público no repositório do projeto.',
+          'Se a aplicação vier a ter uma função opcional de sincronização ou cópia de segurança, será de adesão voluntária e esta política será atualizada antes do lançamento. O histórico desta página será público no repositório do projeto quando o código for publicado.',
         ],
       },
     ],
@@ -464,9 +464,9 @@ const pt: typeof en = {
 
   supportPage: {
     metaTitle: 'Apoio · MyPrepstock',
-    metaDescription: 'Ajuda com o MyPrepstock: perguntas frequentes, como comunicar um problema no GitHub e como contactar o projeto.',
+    metaDescription: 'Ajuda com o MyPrepstock: perguntas frequentes e como contactar o projeto.',
     title: 'Apoio',
-    intro: 'O MyPrepstock é um pequeno projeto de código aberto. Veja aqui como encontrar respostas e como falar connosco.',
+    intro: 'O MyPrepstock é um pequeno projeto independente. Veja aqui como encontrar respostas e como falar connosco.',
     contactTitle: 'Fale connosco',
     issuesTitle: 'Comunicar um erro ou sugerir uma ideia',
     issuesBody: 'As issues do GitHub são o caminho mais rápido. Indique se usa iPhone, Android ou a web, a versão da aplicação e o que fez antes de o problema aparecer.',
@@ -477,7 +477,7 @@ const pt: typeof en = {
     faq: [
       {
         q: 'A aplicação já está disponível?',
-        a: 'Ainda não. Vai chegar à App Store e à Zapstore, com uma aplicação web instalável. Siga o repositório no GitHub para saber as novidades.',
+        a: 'Ainda não. Vai chegar à App Store e à Zapstore, com uma aplicação web instalável. Este site dirá quando sair.',
       },
       {
         q: 'Um código de barras não foi reconhecido. E agora?',
@@ -497,7 +497,7 @@ const pt: typeof en = {
       },
       {
         q: 'Como posso ajudar?',
-        a: 'Comunique problemas, sugira melhorias, ajude a traduzir ou contribua com código no GitHub.',
+        a: 'Para já, escreva-nos com ideias, correções ou problemas que encontre. Quando o código for publicado, poderá comunicar problemas, ajudar a traduzir e contribuir no GitHub.',
       },
     ],
   },

@@ -9,7 +9,7 @@ import ExpiryScreen from '../components/ExpiryScreen.astro';
 import QtyScreen from '../components/QtyScreen.astro';
 import ExpiringScreen from '../components/ExpiringScreen.astro';
 import { githubPath } from '../components/icons';
-import { dicts, path, GITHUB, type Lang } from '../i18n';
+import { dicts, path, GITHUB, REPO_PUBLIC, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -48,10 +48,13 @@ const gapIcons = ['water', 'food', 'radio'];
         <h1 class="display" id="hero-title">{t.hero.title}</h1>
         <p class="lead">{t.hero.lead}</p>
         <div class="hero-cta">
+          {REPO_PUBLIC && (
           <a class="btn-p" href={GITHUB} rel="noopener">
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d={githubPath} /></svg>{t.hero.cta}
           </a>
-          <a class="btn-s" href="#how">{t.hero.cta2}<Icon name="down" size={18} /></a>
+          )}
+          <a class={REPO_PUBLIC ? 'btn-s' : 'btn-p'} href="#how">{t.hero.cta2}<Icon name="down" size={18} /></a>
+          {!REPO_PUBLIC && <a class="btn-s" href="#readiness">{t.ready.calcTitle}</a>}
         </div>
         <p class="soon"><Icon name="clock" size={18} />{t.hero.soon}</p>
       </div>
@@ -315,9 +318,11 @@ const gapIcons = ['water', 'food', 'radio'];
             {t.open.points.map((p) => <li data-reveal><b>{p.title}</b><span>{p.body}</span></li>)}
           </ul>
           <div class="hero-cta" style="margin-top:28px">
+            {REPO_PUBLIC && (
             <a class="btn-p" href={GITHUB} rel="noopener">
               <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d={githubPath} /></svg>{t.open.cta}
             </a>
+            )}
           </div>
         </div>
         <div class="platforms">
@@ -378,10 +383,12 @@ const gapIcons = ['water', 'food', 'radio'];
         <h2 class="display" id="final-title">{t.final.title}</h2>
         <p class="lead">{t.final.lead}</p>
         <div class="hero-cta">
+          {REPO_PUBLIC && (
           <a class="btn-p" href={GITHUB} rel="noopener">
             <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d={githubPath} /></svg>{t.final.cta}
           </a>
-          <a class="btn-s" href={path(lang, 'support')}>{t.final.cta2}</a>
+          )}
+          <a class={REPO_PUBLIC ? 'btn-s' : 'btn-p'} href={path(lang, 'support')}>{t.final.cta2}</a>
         </div>
       </div>
     </div>

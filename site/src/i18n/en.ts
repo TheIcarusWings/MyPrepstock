@@ -13,7 +13,7 @@ export default {
   meta: {
     title: 'MyPrepstock: know how long your stores will last',
     description:
-      'A free, open-source inventory for emergency supplies: deep pantry, stored water, fuel, meds and go-bags. Rotation reminders and days of cover. Fully offline, no account, and your inventory is never sent to us.',
+      'A free inventory for emergency supplies: deep pantry, stored water, fuel, meds and go-bags. Rotation reminders and days of cover. Fully offline, no account, and your inventory is never sent to us.',
     ogAlt: 'MyPrepstock. Covered for 5 days: water runs out first.',
   },
 
@@ -284,10 +284,10 @@ export default {
 
   open: {
     kicker: 'Open source',
-    title: 'Auditable code. No Google required.',
-    lead: 'You should not have to take a privacy claim on trust. MyPrepstock is published under the GPL-3.0 licence, so anyone can read the code, build it and check what it does.',
+    title: 'Open source at release. No Google required.',
+    lead: 'You should not have to take a privacy claim on trust. MyPrepstock will be published under the GPL-3.0 licence when it is released, so anyone will be able to read the code, build it and check what it does. The repository is not public yet.',
     points: [
-      { title: 'GPL-3.0', body: 'The source stays free. An extra permission allows app-store distribution.' },
+      { title: 'GPL-3.0', body: 'The source will be published under GPL-3.0 and stay free. An extra permission allows app-store distribution.' },
       { title: 'De-Googled Android', body: 'The Android build needs no Play Services, no Firebase and no Google push. It is built to run on systems such as GrapheneOS, CalyxOS and LineageOS.' },
       { title: 'Zapstore', body: 'Android releases are signed and distributed over Nostr through Zapstore.' },
       { title: 'Free to use', body: 'No adverts, no subscription, no account.' },
@@ -316,11 +316,11 @@ export default {
     items: [
       {
         q: 'When can I get it?',
-        a: 'MyPrepstock is still in development and has not been released. It is coming to the App Store for iPhone and to Zapstore for Android, with an installable web app alongside. Follow the project on GitHub to hear when it is out.',
+        a: 'MyPrepstock is still in development and has not been released. It is coming to the App Store for iPhone and to Zapstore for Android, with an installable web app alongside. This page will say when it is out.',
       },
       {
         q: 'What will it cost?',
-        a: 'Nothing to use. Free and open source, with no adverts, no subscription and no account.',
+        a: 'Nothing to use. No adverts, no subscription and no account. The code will be published as open source at release.',
       },
       {
         q: 'Does it work with no internet at all?',
@@ -355,7 +355,7 @@ export default {
 
   final: {
     title: 'Your stores, counted and in date.',
-    lead: 'Coming soon to the App Store and Zapstore. Follow the project to know when it is ready.',
+    lead: 'Coming soon to the App Store and Zapstore.',
     cta: 'Follow on GitHub',
     cta2: 'Questions? See support',
   },
@@ -372,9 +372,9 @@ export default {
     privacy: 'Privacy policy',
     licence: 'Licence (GPL-3.0)',
     off: `Product names come from <a href="${OFF}" rel="noopener">Open Food Facts</a>, available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/" rel="noopener">Open Database License</a>.`,
-    free: 'MyPrepstock is free and open source. There are no adverts and no tracking, in the app or on this site.',
+    free: 'MyPrepstock is free, and its code will be published under GPL-3.0 at release. There are no adverts and no tracking, in the app or on this site.',
     marks: 'App Store is a service mark of Apple Inc. MyPrepstock is an independent project.',
-    copyright: 'MyPrepstock contributors. Code under GPL-3.0.',
+    copyright: 'MyPrepstock contributors. Code to be released under GPL-3.0.',
   },
 
   legal: {
@@ -402,7 +402,7 @@ export default {
       {
         h: 'Who is responsible',
         p: [
-          'MyPrepstock is an open-source project. For any question about privacy, write to <a href="mailto:hello@myprepstock.com">hello@myprepstock.com</a>.',
+          'MyPrepstock is an independent project, and its code will be published as open source at release. For any question about privacy, write to <a href="mailto:hello@myprepstock.com">hello@myprepstock.com</a>.',
         ],
       },
       {
@@ -438,7 +438,7 @@ export default {
           '<strong>No cookies, no analytics.</strong> myprepstock.com does not set cookies, does not use analytics and loads nothing from third parties. Fonts and scripts are served from this site.',
           '<strong>Your theme choice.</strong> If you use the light/dark switch, your choice is remembered in your browser’s local storage. It never leaves your browser.',
           '<strong>Hosting.</strong> The site is hosted by Vercel Inc. Like any web host, Vercel processes technical data needed to deliver pages, such as your IP address, browser type and the time of the request, and keeps server logs for security and reliability. See <a href="https://vercel.com/legal/privacy-policy" rel="noopener">Vercel’s privacy policy</a>.',
-          '<strong>Links.</strong> Links to GitHub, Open Food Facts and the app stores take you to sites with their own policies.',
+          '<strong>Links.</strong> Links to Open Food Facts, the licence text and the app stores take you to sites with their own policies.',
         ],
       },
       {
@@ -456,7 +456,7 @@ export default {
       {
         h: 'Changes',
         p: [
-          'If the app gains an optional sync or backup feature in the future, it will be opt-in and this policy will be updated before it ships. The history of this page is public in the project’s repository.',
+          'If the app gains an optional sync or backup feature in the future, it will be opt-in and this policy will be updated before it ships. The history of this page will be public in the project’s repository once the code is published.',
         ],
       },
     ],
@@ -464,9 +464,9 @@ export default {
 
   supportPage: {
     metaTitle: 'Support · MyPrepstock',
-    metaDescription: 'Help with MyPrepstock: common questions, how to report a problem on GitHub and how to contact the project.',
+    metaDescription: 'Help with MyPrepstock: common questions and how to contact the project.',
     title: 'Support',
-    intro: 'MyPrepstock is a small open-source project. Here is how to find answers and how to reach us.',
+    intro: 'MyPrepstock is a small independent project. Here is how to find answers and how to reach us.',
     contactTitle: 'Get in touch',
     issuesTitle: 'Report a bug or suggest an idea',
     issuesBody: 'GitHub issues are the quickest way. Please say whether you are on iPhone, Android or the web, which version of the app you have, and what you did before the problem appeared.',
@@ -477,7 +477,7 @@ export default {
     faq: [
       {
         q: 'Is the app available yet?',
-        a: 'Not yet. It is coming to the App Store and Zapstore, with an installable web app. Follow the GitHub repository for release news.',
+        a: 'Not yet. It is coming to the App Store and Zapstore, with an installable web app. This site will say when it is out.',
       },
       {
         q: 'A barcode was not recognised. What now?',
@@ -497,7 +497,7 @@ export default {
       },
       {
         q: 'How can I help?',
-        a: 'Report problems, suggest improvements, help translate or contribute code on GitHub.',
+        a: 'For now, write to us with ideas, corrections or problems you spot. Once the code is published you will be able to report issues, help translate and contribute on GitHub.',
       },
     ],
   },
