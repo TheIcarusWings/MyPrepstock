@@ -25,7 +25,8 @@
     "screenshots": "node scripts/screenshots.mjs",
     "gen:icons": "node scripts/gen-icons.mjs",
     "check:icons": "node scripts/check-adaptive-icon.mjs",
-    "store:screenshots": "node scripts/store-screenshots.mjs && node scripts/store-review-sheet.mjs"
+    "store:screenshots": "node scripts/store-screenshots.mjs && node scripts/store-review-sheet.mjs",
+    "check:store-metadata": "node scripts/check-store-metadata.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.6.2",
