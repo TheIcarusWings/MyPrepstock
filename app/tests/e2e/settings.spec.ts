@@ -55,9 +55,15 @@ test('settings (iOS): Dark, Português, then Delete all data returns to Welcome'
   await page.getByTestId('delete-all').click();
   await page.getByTestId('delete-confirm').click();
   await page.getByTestId('delete-yes').click();
-  await expect(page.getByTestId('page-welcome')).toBeVisible();
+  // Exactly one Welcome page, and visible: two navigations to Welcome once mounted two hidden ones.
+  const welcome = page.getByTestId('page-welcome');
+  await expect(welcome).toHaveCount(1);
+  await expect(welcome).toBeVisible();
+  await expect(welcome).not.toHaveClass(/ion-page-invisible/);
   await expect(html).not.toHaveClass(/theme-dark/);
   await expect(page.getByRole('button', { name: 'Get started' })).toBeVisible();
+  // Still one after the language and appearance have settled.
+  await expect(welcome).toHaveCount(1);
 
   expect([...hosts].filter((h) => h !== FLAGS_HOST)).toEqual([]);
   expect(problems).toEqual([]);

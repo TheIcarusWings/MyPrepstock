@@ -251,6 +251,10 @@ function BackButton() {
  *
  * The tab routes and the Scan page are closed until onboarding is completed: a deep link to them
  * redirects to Welcome (§11.5). Once it is completed, the onboarding routes lead to the Dashboard.
+ *
+ * The gate is the only thing that moves to Welcome after "Delete all data": that page resets the
+ * stored row and does not navigate, so exactly one navigation happens (two to the same route could
+ * mount two Welcome pages in the outlet).
  */
 export function AppShell({ home = ROUTES.home }: { home?: string }) {
   const mode = getAppMode();
