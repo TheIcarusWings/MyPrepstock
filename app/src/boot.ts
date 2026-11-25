@@ -8,8 +8,8 @@
 //   4. i18n with settings.language                       finishBoot
 //   5. hide splash                                       App, once a screen is decided
 //   6. route: onboarding if not completed, else tabs     finishBoot → `home`
-//   7. after first paint: backup.start(), lookup-queue triggers, settings watchers  `begin()`
-//      (notifications.reconcile arrives with T17; the scanner preloads when Scan opens, T14)
+//   7. after first paint: backup.start(), lookup-queue triggers, settings watchers, `begin()`
+//      and the notification reconcile triggers (T17; the scanner preloads when Scan opens, T14)
 import i18next from 'i18next';
 import { setLanguage } from './i18n';
 import { ROUTES } from './routes';

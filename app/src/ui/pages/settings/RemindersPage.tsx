@@ -1,7 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Settings > Reminders (artboard Reminders): the LAYOUT only. Every control is wired to its settings
-// field (§4.3); nothing is scheduled here. The scheduler, the permission flow and the denied state
-// are task T17, which owns `ui/pages/reminders/*` and takes this page over.
+// Settings > Reminders (artboards Reminders and Reminders-Denied; docs/architecture.md 10.3.5,
+// R4–R6). Every control writes its settings field (§4.3) and asks for a reconcile, so what is
+// scheduled follows at once. The master switch runs the permission flow: on → the system prompt
+// (enableReminders), off → everything pending cancelled (disableReminders).
+//   - Permission denied (R5): a banner with "Open Settings"; the threshold and kit review rows stay
+//     visible but inactive, and the stored choices are kept. Returning from the system settings
+//     reads the permission again (resume).
+//   - PWA (R6): no master switch, the note about in-app reminders; the rows drive the in-app list.
 import { useIonRouter } from '@ionic/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -11,8 +16,12 @@ import { ROUTES } from '../../../routes';
 import { useSettings } from '../../hooks/useInventory';
 import { useLastCompletedKitReview } from '../../hooks/useKitReview';
 import { useRepositories } from '../../hooks/useOperations';
+import { useReconcile } from '../../hooks/useReconcile';
+import { useNotificationPermission } from '../../hooks/useReminders';
 import { useServices } from '../../hooks/useServices';
+import { getAppMode } from '../../theme/mode';
 import { ChoiceSheet } from '../onboarding/ChoiceSheet';
+import { DeniedBanner, InactiveSwitch } from '../reminders/Denied';
 import { Foot, Group, Row, Section, SettingsFrame, Switch } from './parts';
 import { nextKitReviewDate } from './summary';
 
@@ -37,13 +46,16 @@ function monthChoices(current: number): number[] {
 }
 
 export function RemindersPage() {
-  const { t } = useTranslation(['settings', 'common']);
+  const { t } = useTranslation(['settings', 'common', 'reminders']);
   const settings = useSettings();
   const lastReview = useLastCompletedKitReview();
   const repos = useRepositories();
-  const { platform } = useServices();
+  const { platform, notifications } = useServices();
+  const reconcile = useReconcile();
+  const { permission, refresh } = useNotificationPermission();
   const router = useIonRouter();
   const [picker, setPicker] = useState<Picker>(null);
+  const [busy, setBusy] = useState(false);
 
   if (!settings || lastReview === undefined) {
     return (
@@ -52,13 +64,31 @@ export function RemindersPage() {
       </SettingsFrame>
     );
   }
+  const system = platform.capabilities.systemNotifications;
+  const denied = system && permission === 'denied';
   const update = (patch: Parameters<typeof repos.settings.update>[0]) =>
-    void repos.settings.update(patch);
+    void repos.settings
+      .update(patch)
+      .then(() => reconcile('settingsChange'))
+      .catch(() => undefined);
   const setThreshold = (index: 0 | 1 | 2, patch: Partial<Thresholds[number]>) => {
     const next = settings.alertThresholds.map((x, i) =>
       i === index ? { ...x, ...patch } : x,
     ) as Thresholds;
     update({ alertThresholds: next });
+  };
+  const setAllowed = async (on: boolean) => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      if (on) await notifications.enableReminders();
+      else await notifications.disableReminders();
+      await refresh();
+    } catch {
+      /* the switch shows the stored state */
+    } finally {
+      setBusy(false);
+    }
   };
   const names = [
     { title: t('settings:reminders.first'), detail: t('settings:reminders.firstDetail') },
@@ -72,11 +102,40 @@ export function RemindersPage() {
     lastReview?.completedOn ?? null,
   );
   const monthsText = (count: number) => t('settings:reminders.months', { count });
+  const inactive = (name: string) => t('reminders:denied.inactiveA11y', { name });
+
+  const waterSection = (
+    <Section title={t('settings:reminders.waterSection')}>
+      <Group>
+        <Row
+          title={t('settings:reminders.selfFilled')}
+          detail={t('settings:reminders.selfFilledDetail')}
+          value={t('settings:reminders.everyMonths', { count: settings.waterRotationMonths })}
+          valueRight
+          testId="row-water-rotation"
+          onClick={() => setPicker({ kind: 'water' })}
+        />
+        <Row
+          title={t('settings:reminders.sealed')}
+          detail={t('settings:reminders.sealedDetail')}
+          value={t('settings:reminders.labelDate')}
+          valueRight
+          testId="row-sealed"
+        />
+      </Group>
+      <Foot>{t('settings:reminders.localNote')}</Foot>
+    </Section>
+  );
 
   return (
     <SettingsFrame testId="page-reminders" title={t('settings:reminders.title')} back>
       <div className="mp-set-listgap" />
-      {platform.capabilities.systemNotifications ? (
+      {denied ? (
+        <DeniedBanner
+          android={getAppMode() === 'md'}
+          onOpenSettings={() => void platform.openAppSettings()}
+        />
+      ) : system ? (
         <Group>
           <Row
             title={t('settings:reminders.allow')}
@@ -84,10 +143,11 @@ export function RemindersPage() {
             testId="row-allow"
             trailing={
               <Switch
-                checked={settings.remindersEnabled}
+                checked={settings.remindersEnabled && permission === 'granted'}
                 label={t('settings:reminders.allow')}
                 testId="switch-allow"
-                onChange={(remindersEnabled) => update({ remindersEnabled })}
+                disabled={busy || permission === undefined}
+                onChange={(on) => void setAllowed(on)}
               />
             }
           />
@@ -101,6 +161,28 @@ export function RemindersPage() {
           {settings.alertThresholds.map((threshold, i) => {
             const index = i as 0 | 1 | 2;
             const name = names[index];
+            if (denied) {
+              return (
+                <div
+                  key={index}
+                  className="mp-onb-row mp-onb-row--static mp-set-row mp-set-noicon"
+                  data-testid={`row-threshold-${index + 1}`}
+                >
+                  <span className="mp-onb-g mp-rem-na">
+                    <span className="mp-onb-t">{name.title}</span>
+                    <span className="mp-onb-d">{name.detail}</span>
+                  </span>
+                  <span className="mp-set-pv mp-rem-na" data-testid={`pill-threshold-${index + 1}`}>
+                    <span>{t('settings:reminders.daysValue', { count: threshold.days })}</span>
+                  </span>
+                  <InactiveSwitch
+                    checked={threshold.enabled}
+                    label={inactive(name.title)}
+                    testId={`switch-threshold-${index + 1}`}
+                  />
+                </div>
+              );
+            }
             return (
               <Row
                 key={index}
@@ -133,91 +215,109 @@ export function RemindersPage() {
             );
           })}
         </Group>
-        <Foot>{t('settings:reminders.groupNote')}</Foot>
+        {!denied && <Foot>{t('settings:reminders.groupNote')}</Foot>}
       </Section>
 
-      <Section title={t('settings:reminders.timeSection')}>
-        <Group>
-          <div className="mp-onb-row mp-onb-row--static mp-set-row">
-            <span className="mp-onb-t mp-onb-grow">{t('settings:reminders.notifyAt')}</span>
-            <label className="mp-set-pv">
-              <span data-testid="notify-time">{formatTime(settings.notificationTime)}</span>
-              <input
-                type="time"
-                step={300}
-                value={settings.notificationTime}
-                aria-label={t('settings:reminders.notifyAt')}
-                data-testid="input-notify-time"
-                onChange={(e) => {
-                  // §4.3: HH:mm in steps of five minutes.
-                  const match = /^(\d{2}):(\d{2})$/.exec(e.target.value);
-                  if (!match) return;
-                  const minutes = Math.min(55, Math.round(Number(match[2]) / 5) * 5);
-                  update({ notificationTime: `${match[1]}:${String(minutes).padStart(2, '0')}` });
-                }}
+      {denied ? (
+        <>
+          <Section title={t('settings:reminders.kitSection')}>
+            <Group>
+              <div
+                className="mp-onb-row mp-onb-row--static mp-set-row mp-set-noicon"
+                data-testid="row-kit-review"
+              >
+                <span className="mp-onb-g mp-rem-na">
+                  <span className="mp-onb-t">{t('settings:reminders.kitReviewTitle')}</span>
+                  <span className="mp-onb-d mp-onb-num">
+                    {reviewDate
+                      ? t('reminders:denied.kitDetail', {
+                          count: settings.kitReviewIntervalMonths,
+                          date: formatDate(reviewDate),
+                        })
+                      : t('reminders:denied.kitDetailNoDate', {
+                          count: settings.kitReviewIntervalMonths,
+                        })}
+                  </span>
+                </span>
+                <InactiveSwitch
+                  checked={settings.kitReviewEnabled}
+                  label={inactive(t('settings:reminders.kitReviewA11y'))}
+                  testId="switch-kit-review"
+                />
+              </div>
+            </Group>
+            <Foot testId="denied-foot">{t('reminders:denied.foot')}</Foot>
+          </Section>
+          {waterSection}
+        </>
+      ) : (
+        <>
+          <Section title={t('settings:reminders.timeSection')}>
+            <Group>
+              <div className="mp-onb-row mp-onb-row--static mp-set-row">
+                <span className="mp-onb-t mp-onb-grow">{t('settings:reminders.notifyAt')}</span>
+                <label className="mp-set-pv">
+                  <span data-testid="notify-time">{formatTime(settings.notificationTime)}</span>
+                  <input
+                    type="time"
+                    step={300}
+                    value={settings.notificationTime}
+                    aria-label={t('settings:reminders.notifyAt')}
+                    data-testid="input-notify-time"
+                    onChange={(e) => {
+                      // §4.3: HH:mm in steps of five minutes.
+                      const match = /^(\d{2}):(\d{2})$/.exec(e.target.value);
+                      if (!match) return;
+                      const minutes = Math.min(55, Math.round(Number(match[2]) / 5) * 5);
+                      update({
+                        notificationTime: `${match[1]}:${String(minutes).padStart(2, '0')}`,
+                      });
+                    }}
+                  />
+                </label>
+              </div>
+            </Group>
+          </Section>
+
+          <Section title={t('settings:reminders.kitSection')}>
+            <Group>
+              <Row
+                title={t('settings:reminders.kitReviewTitle')}
+                detail={t('settings:reminders.kitReviewDetail')}
+                testId="row-kit-review"
+                trailing={
+                  <Switch
+                    checked={settings.kitReviewEnabled}
+                    label={t('settings:reminders.kitReviewA11y')}
+                    testId="switch-kit-review"
+                    onChange={(kitReviewEnabled) => update({ kitReviewEnabled })}
+                  />
+                }
               />
-            </label>
-          </div>
-        </Group>
-      </Section>
-
-      <Section title={t('settings:reminders.kitSection')}>
-        <Group>
-          <Row
-            title={t('settings:reminders.kitReviewTitle')}
-            detail={t('settings:reminders.kitReviewDetail')}
-            testId="row-kit-review"
-            trailing={
-              <Switch
-                checked={settings.kitReviewEnabled}
-                label={t('settings:reminders.kitReviewA11y')}
-                testId="switch-kit-review"
-                onChange={(kitReviewEnabled) => update({ kitReviewEnabled })}
+              <Row
+                title={t('settings:reminders.every')}
+                value={monthsText(settings.kitReviewIntervalMonths)}
+                valueRight
+                testId="row-kit-every"
+                onClick={() => setPicker({ kind: 'kit' })}
               />
-            }
-          />
-          <Row
-            title={t('settings:reminders.every')}
-            value={monthsText(settings.kitReviewIntervalMonths)}
-            valueRight
-            testId="row-kit-every"
-            onClick={() => setPicker({ kind: 'kit' })}
-          />
-          <Row
-            title={t('settings:reminders.nextReview')}
-            detail={
-              lastReview?.completedOn
-                ? t('settings:reminders.lastDone', { date: formatDate(lastReview.completedOn) })
-                : t('settings:reminders.neverDone')
-            }
-            value={reviewDate ? formatDate(reviewDate) : undefined}
-            valueRight
-            testId="row-kit-next"
-            onClick={() => router.push(ROUTES.kitReview, 'forward')}
-          />
-        </Group>
-      </Section>
-
-      <Section title={t('settings:reminders.waterSection')}>
-        <Group>
-          <Row
-            title={t('settings:reminders.selfFilled')}
-            detail={t('settings:reminders.selfFilledDetail')}
-            value={t('settings:reminders.everyMonths', { count: settings.waterRotationMonths })}
-            valueRight
-            testId="row-water-rotation"
-            onClick={() => setPicker({ kind: 'water' })}
-          />
-          <Row
-            title={t('settings:reminders.sealed')}
-            detail={t('settings:reminders.sealedDetail')}
-            value={t('settings:reminders.labelDate')}
-            valueRight
-            testId="row-sealed"
-          />
-        </Group>
-        <Foot>{t('settings:reminders.localNote')}</Foot>
-      </Section>
+              <Row
+                title={t('settings:reminders.nextReview')}
+                detail={
+                  lastReview?.completedOn
+                    ? t('settings:reminders.lastDone', { date: formatDate(lastReview.completedOn) })
+                    : t('settings:reminders.neverDone')
+                }
+                value={reviewDate ? formatDate(reviewDate) : undefined}
+                valueRight
+                testId="row-kit-next"
+                onClick={() => router.push(ROUTES.kitReview, 'forward')}
+              />
+            </Group>
+          </Section>
+          {waterSection}
+        </>
+      )}
 
       {picker?.kind === 'threshold' && (
         <ChoiceSheet

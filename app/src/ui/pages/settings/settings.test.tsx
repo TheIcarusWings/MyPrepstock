@@ -14,6 +14,7 @@ import {
   type FakePlatform,
   type FakePlatformOptions,
 } from '../../../services/platform/platform.fake';
+import type { FakeNotificationOptions } from '../../../services/notifications/backend.fake';
 import { NATIVE_CAPABILITIES } from '../../../services/platform/platform.native';
 import { createFakeScanner } from '../../../services/scanner/scanner.fake';
 import type { Services } from '../../../services/types';
@@ -48,11 +49,16 @@ function open(
     seed?: 'sample';
     platform?: FakePlatformOptions;
     onboarded?: boolean;
+    notifications?: FakeNotificationOptions;
   } = {},
 ): Opened {
   setAppMode(options.mode ?? 'ios');
   window.history.pushState({}, '', path);
-  const harness = testBoot({ onboarded: options.onboarded ?? true, seed: options.seed });
+  const harness = testBoot({
+    onboarded: options.onboarded ?? true,
+    seed: options.seed,
+    notifications: options.notifications,
+  });
   let started: Services | undefined;
   const capture: Boot = async (base) => {
     const state = await harness.boot(base);
@@ -521,7 +527,7 @@ describe('Locations (section 4.5, E7)', () => {
   });
 });
 
-describe('Reminders (layout, wired to settings)', () => {
+describe('Reminders (wired to settings and the scheduler)', () => {
   async function openReminders(options: Parameters<typeof open>[1] = {}) {
     const app = open(ROUTES.settingsReminders, options);
     await screen.findByTestId('page-reminders');
@@ -623,6 +629,57 @@ describe('Reminders (layout, wired to settings)', () => {
     fireEvent.click(screen.getByTestId('row-kit-next'));
     expect(await screen.findByTestId('page-kit-review')).toBeInTheDocument();
     expect(window.location.pathname).toBe(ROUTES.kitReview);
+  });
+
+  it('Allow reminders asks the system, then every change reconciles what is scheduled', async () => {
+    const app = await openReminders({ platform: native, seed: 'sample' });
+    fireEvent.click(screen.getByRole('switch', { name: 'Allow reminders' }));
+    await waitFor(() => expect(app.notifications().calls.requests).toBe(1));
+    await waitFor(() =>
+      expect(screen.getByRole('switch', { name: 'Allow reminders' })).toHaveAttribute('aria-checked', 'true'),
+    );
+    const keys = () => [...app.notifications().pending.values()].map((i) => i.extra.key);
+    await waitFor(() => expect(keys()).toContain('exp:2027-03-31:30'));
+    // The second threshold off: its reminders are cancelled.
+    fireEvent.click(screen.getByTestId('switch-threshold-2'));
+    await waitFor(() => expect(keys()).not.toContain('exp:2027-03-31:30'));
+    expect(keys()).toContain('exp:2027-03-31:90');
+    // Off: everything pending goes.
+    fireEvent.click(screen.getByRole('switch', { name: 'Allow reminders' }));
+    await waitFor(() => expect(app.notifications().pending.size).toBe(0));
+    expect((await app.services().repositories.settings.get()).remindersEnabled).toBe(false);
+  });
+
+  it('denied (R5): banner with Open Settings, rows inactive, choices kept; resume reads it again', async () => {
+    const app = await openReminders({ platform: native, notifications: { permission: 'denied' } });
+    const banner = await screen.findByTestId('denied-banner');
+    expect(banner).toHaveTextContent('Notifications are off for MyPrepstock');
+    expect(banner).toHaveTextContent(
+      'Reminders cannot reach you until notifications are allowed in iOS Settings. Your choices below are kept.',
+    );
+    expect(screen.queryByRole('switch', { name: 'Allow reminders' })).not.toBeInTheDocument();
+    const first = screen.getByRole('switch', {
+      name: 'First reminder, inactive while notifications are off',
+    });
+    expect(first).toHaveAttribute('aria-disabled', 'true');
+    expect(first).toHaveAttribute('aria-checked', 'true');
+    fireEvent.click(first);
+    expect((await app.services().repositories.settings.get()).alertThresholds[0].enabled).toBe(true);
+    expect(
+      screen.getByRole('switch', { name: 'Full kit review reminder, inactive while notifications are off' }),
+    ).toHaveAttribute('aria-disabled', 'true');
+    expect(screen.getByTestId('row-kit-review')).toHaveTextContent('Every 6 months · next');
+    expect(screen.getByTestId('denied-foot')).toHaveTextContent(
+      'Expiry badges, the Expiring tab and the kit review still work without notifications.',
+    );
+    fireEvent.click(screen.getByTestId('denied-open-settings'));
+    await waitFor(() => expect(app.platform.calls.appSettingsOpened).toBe(1));
+
+    // Back from the system settings with notifications allowed.
+    app.notifications().setPermission('granted');
+    act(() => app.platform.emitResume());
+    await waitFor(() => expect(screen.queryByTestId('denied-banner')).not.toBeInTheDocument());
+    expect(screen.getByRole('switch', { name: 'Allow reminders' })).toBeInTheDocument();
   });
 
   it('in the browser the Allow switch is replaced by the in-app note', async () => {
@@ -747,5 +804,18 @@ describe('Delete all data (E19)', () => {
     expect(root).not.toHaveClass('theme-dark');
     expect(root.lang).toBe('en');
     expect(screen.getByRole('button', { name: 'Get started' })).toBeInTheDocument();
+  });
+
+  it('cancels every pending notification', async () => {
+    const app = await openSettings({ seed: 'sample', platform: { platform: 'ios', capabilities: NATIVE_CAPABILITIES.ios } });
+    await app.services().notifications.enableReminders();
+    expect(app.notifications().pending.size).toBeGreaterThan(0);
+    clickId('delete-all');
+    fireEvent.click(await screen.findByTestId('delete-confirm'));
+    await act(async () => {
+      fireEvent.click(await screen.findByTestId('delete-yes'));
+    });
+    await screen.findByTestId('page-welcome');
+    expect(app.notifications().pending.size).toBe(0);
   });
 });

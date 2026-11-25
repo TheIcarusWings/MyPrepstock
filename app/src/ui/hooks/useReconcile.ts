@@ -1,13 +1,27 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Additional permission for app-store distribution: see LICENSE-APPSTORE-EXCEPTION.md.
-// Notification reconcile hook (docs/architecture.md 10.3). A review marked done moves the next review
-// date, so the planned reminders must be reconciled.
-// TODO(T17): the notification scheduler does not exist yet. When it lands, call
-// `scheduler.reconcile(reason)` from `useServices()` here; callers do not change.
+// Notification reconcile hook (docs/architecture.md 10.3.4). A review marked done moves the next
+// review date; a reminder setting changes what is planned. Screens call this after such a write;
+// calls in a burst are debounced into one reconcile (the scheduler also serialises them). The
+// returned promise resolves once that reconcile has run.
 import { useCallback } from 'react';
+import type { ReconcileReason as SchedulerReason } from '../../services/notifications/types';
+import { useServices } from './useServices';
 
-export type ReconcileReason = 'kitReview';
+export type ReconcileReason = 'kitReview' | 'settingsChange' | 'dataChange';
+
+/** Short: the user is waiting on the screen that changed something. */
+const DEBOUNCE_MS = 300;
+
+const REASONS: Record<ReconcileReason, SchedulerReason> = {
+  kitReview: 'dataChange',
+  dataChange: 'dataChange',
+  settingsChange: 'settingsChange',
+};
 
 export function useReconcile(): (reason: ReconcileReason) => Promise<void> {
-  return useCallback(() => Promise.resolve(), []);
+  const { notifications } = useServices();
+  return useCallback(
+    (reason: ReconcileReason) => notifications.reconcileSoon(REASONS[reason], DEBOUNCE_MS),
+    [notifications],
+  );
 }

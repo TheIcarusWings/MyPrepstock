@@ -6,6 +6,12 @@
 import type { Clock } from '../data/clock';
 import { createFakeSnapshotFiles, type FakeSnapshotFiles } from './backup/files.fake';
 import { createBackupService } from './backup/snapshot';
+import {
+  createFakeNotificationBackend,
+  type FakeNotificationBackend,
+  type FakeNotificationOptions,
+} from './notifications/backend.fake';
+import { createNotificationScheduler, type LocalTime } from './notifications/scheduler';
 import { createLazyExportImport } from './exportImport';
 import { createLazyOff } from './off';
 import { createFakeHttp, type FakeHttp } from './off/off.fake';
@@ -24,13 +30,29 @@ export interface FakeServices extends Services {
   platform: FakePlatform;
   files: FakeSnapshotFiles;
   http: FakeHttp;
+  notificationBackend: FakeNotificationBackend;
 }
 
 export function createFakeServices(
   clock: Clock,
-  options: { platform?: FakePlatformOptions; scanner?: FakeScannerOptions } = {},
+  options: {
+    platform?: FakePlatformOptions;
+    scanner?: FakeScannerOptions;
+    notifications?: FakeNotificationOptions;
+    /** Local wall-clock time; default: the fake clock's instant read as local `YYYY-MM-DDTHH:mm` (UTC). */
+    time?: LocalTime;
+  } = {},
 ): FakeServices {
   const platform = createFakePlatform(options.platform);
+  const notificationBackend = createFakeNotificationBackend({
+    supportsSystemNotifications: platform.capabilities.systemNotifications,
+    ...options.notifications,
+  });
+  const time: LocalTime = options.time ?? {
+    nowLocal: () => clock.now().slice(0, 16),
+    localDateOf: (instant) => instant.slice(0, 10),
+    toDate: (local) => new Date(`${local}:00.000Z`),
+  };
   const files = createFakeSnapshotFiles(() => clock.now());
   const http = createFakeHttp();
   const backup = createBackupService({ files, clock, appVersion: platform.appVersion, storage: null });
@@ -54,8 +76,10 @@ export function createFakeServices(
     }),
     off,
     lookupQueue,
+    notifications: createNotificationScheduler({ backend: notificationBackend, clock, time }),
     pdf: createPdfService({ clock }),
     files,
     http,
+    notificationBackend,
   };
 }

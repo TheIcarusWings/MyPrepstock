@@ -91,6 +91,14 @@ const LAZY = {
     en: () => import('./locales/en/expiring.json'),
     'pt-PT': () => import('./locales/pt-PT/expiring.json'),
   },
+  reminders: {
+    en: () => import('./locales/en/reminders.json'),
+    'pt-PT': () => import('./locales/pt-PT/reminders.json'),
+  },
+  notifications: {
+    en: () => import('./locales/en/notifications.json'),
+    'pt-PT': () => import('./locales/pt-PT/notifications.json'),
+  },
   exportImport: {
     en: () => import('./locales/en/exportImport.json'),
     'pt-PT': () => import('./locales/pt-PT/exportImport.json'),
@@ -116,6 +124,8 @@ type AllResources = (typeof resources)['en'] & {
   kitReview: typeof import('./locales/en/kitReview.json');
   settings: typeof import('./locales/en/settings.json');
   expiring: typeof import('./locales/en/expiring.json');
+  reminders: typeof import('./locales/en/reminders.json');
+  notifications: typeof import('./locales/en/notifications.json');
   exportImport: typeof import('./locales/en/exportImport.json');
   pdf: typeof import('./locales/en/pdf.json');
 };

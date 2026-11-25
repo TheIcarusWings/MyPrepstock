@@ -24,7 +24,8 @@ import { useServices } from '../../hooks/useServices';
 import { useToday } from '../../hooks/useToday';
 import { categoryName, locationName, unitName } from '../item/format';
 import { expiryLabel, litres } from './format';
-import { shouldShowPrePermission } from './prePermission';
+import { PrePermissionSheet } from '../reminders/PrePermissionSheet';
+import { prePermissionFor, type PrePermissionAsk } from './prePermission';
 import { SavedStep } from './SavedStep';
 import { FoundSheet, NotFoundSheet, notFoundVariant, SheetBackdrop } from './sheets';
 import {
@@ -62,7 +63,7 @@ const OFF_PRODUCT_URL = 'https://world.openfoodfacts.org/product/';
 export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
   const { t } = useTranslation('add');
   const { t: tc } = useTranslation();
-  const { off, lookupQueue, platform } = useServices();
+  const { off, lookupQueue, platform, notifications } = useServices();
   const repositories = useRepositories();
   const ops = useOperations();
   const today = useToday();
@@ -81,6 +82,8 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
   const [phase, setPhase] = useState<'resolving' | 'ready'>('resolving');
   const [saveFailed, setSaveFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  /** The reminder ask over Saved (§10.3.5 rule 1), once, after the first dated save. */
+  const [ask, setAsk] = useState<PrePermissionAsk | null>(null);
   const saving = useRef(false);
   const mounted = useRef(true);
   const root = useRef<HTMLDivElement>(null);
@@ -177,16 +180,44 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
           void lookupQueue.enqueue(state.barcode, result.productId);
         }
         if (mounted.current) dispatch({ type: 'saved', result });
-        if (result.firstDatedSave && (await shouldShowPrePermission())) {
-          // TODO(T17): open the reminder pre-permission sheet over Saved.
-        }
+        const next = await prePermissionFor(notifications, result, state.kind === 'water' ? 'refill' : 'expiry');
+        if (next && mounted.current) setAsk(next);
       } catch {
         if (mounted.current) setSaveFailed(true);
       } finally {
         saving.current = false;
       }
     })();
-  }, [state, ops, lookupQueue, attempt]);
+  }, [state, ops, lookupQueue, attempt, notifications]);
+
+  /* ---------------------------------------------------------------- the reminder ask (§10.3.5) */
+  const answerAsk = useCallback(
+    (answer: 'allow' | 'notNow') => {
+      setAsk(null);
+      void (async () => {
+        try {
+          await notifications.markPrePermissionShown(answer);
+          // "Allow" leads to the system prompt; "Not now" changes nothing else.
+          if (answer === 'allow') await notifications.enableReminders();
+          else await notifications.reconcile('permissionChange');
+        } catch {
+          /* the next reconcile catches up */
+        }
+      })();
+    },
+    [notifications],
+  );
+  // Android back on the sheet is "Not now".
+  useEffect(
+    () =>
+      ask
+        ? platform.onBackButton(() => {
+            answerAsk('notNow');
+            return true;
+          })
+        : undefined,
+    [ask, platform, answerAsk],
+  );
 
   /* ---------------------------------------------------------------- system back is `back` */
   const latest = useRef({ state, onClose });
@@ -423,6 +454,15 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
       <div className="mp-add__step" key={state.step === 'day' ? 'exp' : state.step}>
         {body}
       </div>
+      {ask && state.step === 'saved' && settings && (
+        <PrePermissionSheet
+          preview={ask.preview}
+          kind={ask.kind}
+          settings={settings}
+          onAllow={() => answerAsk('allow')}
+          onNotNow={() => answerAsk('notNow')}
+        />
+      )}
     </div>
   );
 }

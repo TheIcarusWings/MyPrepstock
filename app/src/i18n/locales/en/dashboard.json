@@ -102,7 +102,17 @@
     "ago": "{count, plural, one {# day ago} other {# days ago}}"
   },
   "reminders": {
-    "a11y": "Reminders"
+    "a11y": "Reminders",
+    "heading": "Reminders",
+    "kitTitle": "Time for your kit review",
+    "kitDetail": "About 10 minutes",
+    "many": "{first} and {count, plural, one {# more} other {# more}}",
+    "expiresIn": "{days, plural, =0 {Expires today} one {Expires in # day} other {Expires in # days}}",
+    "expired": "Expired {days, plural, one {# day} other {# days}} ago",
+    "refillIn": "{days, plural, =0 {Refill due today} one {Refill due in # day} other {Refill due in # days}}",
+    "refillOverdue": "Refill was due {days, plural, one {# day} other {# days}} ago",
+    "dismissA11y": "Dismiss reminder: {name}",
+    "more": "{count, plural, one {# more reminder} other {# more reminders}}"
   },
   "empty": {
     "headline": "Nothing added yet",

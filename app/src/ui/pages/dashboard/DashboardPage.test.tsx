@@ -193,3 +193,26 @@ describe('Material mode', () => {
     expect(screen.getByTestId('action-add')).toHaveTextContent('Add manually');
   });
 });
+
+describe('Dashboard page, in-app reminders (§10.3.7)', () => {
+  it('on the PWA the due reminders appear, open their screen and can be dismissed', async () => {
+    await renderDashboard('ios', { seed: 'sample' });
+    const area = await screen.findByTestId('dashboard-reminders');
+    await waitFor(() => expect(within(area).getAllByTestId('reminder-row').length).toBeGreaterThan(0));
+    const first = within(area).getAllByTestId('reminder-row')[0]!;
+    const key = first.getAttribute('data-key');
+    // The sample's earliest due: Paracetamol, expired on 31 Oct.
+    expect(text(first)).toBe('Paracetamol 500 mgExpired 24 days ago');
+    expect(within(area).getByTestId('reminders-more')).toBeInTheDocument();
+    fireEvent.click(within(first).getByRole('button', { name: /Dismiss reminder/ }));
+    await waitFor(() =>
+      expect(
+        within(screen.getByTestId('dashboard-reminders'))
+          .getAllByTestId('reminder-row')
+          .map((r) => r.getAttribute('data-key')),
+      ).not.toContain(key),
+    );
+    fireEvent.click(within(screen.getByTestId('dashboard-reminders')).getAllByRole('link')[0]!);
+    await screen.findByTestId('page-expiring');
+  });
+});

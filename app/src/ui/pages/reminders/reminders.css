@@ -1,0 +1,247 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* The reminder ask (artboard 19 Notif-Prepermission) and the notifications-off banner (artboard 28
+   Reminders-Denied). Colours are the kit tokens, so both themes and both modes follow. */
+
+/* ---------------------------------------------------------------- pre-permission sheet */
+.mp-rem-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 30000;
+  color: var(--mp-ink);
+  font-family: var(--ion-font-family);
+}
+
+.mp-rem-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 18, 16, 0.45);
+}
+
+.mp-rem-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  background: var(--mp-sheet);
+  border-radius: 20px 20px 0 0;
+  padding: 8px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+}
+
+.md .mp-rem-sheet {
+  border-radius: 28px 28px 0 0;
+}
+
+.mp-rem-grab {
+  width: 36px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--mp-chev);
+  align-self: center;
+  margin-bottom: 14px;
+  flex: none;
+}
+
+.mp-rem-sheet__title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  text-wrap: balance;
+}
+
+.mp-rem-sheet__body {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--mp-ink3);
+  text-wrap: pretty;
+}
+
+.mp-rem-preview {
+  margin-top: 16px;
+  padding: 12px 14px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border-radius: var(--mp-radius-card);
+  background: var(--mp-card);
+}
+
+.mp-rem-preview__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.mp-rem-preview__icon svg,
+.mp-rem-points svg,
+.mp-rem-banner svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mp-rem-preview__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mp-rem-preview__meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-ink2);
+}
+
+.mp-rem-preview__title {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.mp-rem-preview__body {
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--mp-ink3);
+}
+
+.mp-rem-points {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mp-rem-points li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--mp-ink3);
+}
+
+.mp-rem-points svg {
+  flex: none;
+  color: var(--mp-pine);
+}
+
+.mp-rem-actions {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mp-rem-btn {
+  height: 50px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mp-rem-btn--plain {
+  background: none;
+  color: var(--mp-pine);
+}
+
+.md .mp-rem-btn {
+  height: 48px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.mp-rem-note {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-ink2);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------- notifications-off banner */
+.mp-rem-banner {
+  margin: 0 16px;
+  padding: 14px 16px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: var(--mp-radius-card);
+  background: var(--mp-b30b);
+  border: 1px solid var(--mp-b30l);
+  color: var(--mp-b30t);
+}
+
+.mp-rem-banner__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.mp-rem-banner__head svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.mp-rem-banner__title {
+  margin: 0;
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.mp-rem-banner__body {
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 20px;
+  text-wrap: pretty;
+}
+
+.mp-rem-banner__open {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Rows that stay visible but do nothing while notifications are off. */
+.mp-rem-na {
+  opacity: 0.5;
+}
+
+.mp-set-sw.mp-rem-sw-na {
+  cursor: default;
+  opacity: 0.5;
+}

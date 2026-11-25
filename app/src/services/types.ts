@@ -20,6 +20,7 @@ import type {
   stockEventsRepository,
 } from '../data/repositories';
 import type { BackupService } from './backup/types';
+import type { NotificationScheduler } from './notifications/types';
 import type { ExportImportService } from './exportImport/types';
 import type { LookupQueue, OffClient } from './off/types';
 import type { PdfService } from './pdf/types';
@@ -52,6 +53,7 @@ export interface Services extends BaseServices {
   exportImport: ExportImportService;
   off: OffClient;
   lookupQueue: LookupQueue;
+  notifications: NotificationScheduler;
   pdf: PdfService;
 }
 
@@ -68,4 +70,5 @@ export type {
   PreviewResult,
 } from './exportImport/types';
 export type { LookupQueue, OffClient } from './off/types';
+export type { NotificationScheduler } from './notifications/types';
 export type { PdfService } from './pdf/types';

@@ -22,6 +22,7 @@ import { Meter } from '../../components/Meter';
 import type { DueEntry, DueList } from '../../hooks/useReadiness';
 import type { AppMode } from '../../theme/mode';
 import { ImageSlot } from '../../illustrations/ImageSlot';
+import type { InAppReminder } from '../reminders/inApp';
 import { DashboardIcon } from './DashboardIcons';
 import {
   ADD_ROUTE,
@@ -57,6 +58,8 @@ export interface DashboardData {
   products: readonly Product[];
   /** False while no product has stock: the empty state (S1). */
   hasStock: boolean;
+  /** In-app reminders that are due (§10.3.7): on the PWA, and while notifications are off. */
+  reminders?: readonly InAppReminder[];
 }
 
 export interface DashboardViewProps {
@@ -67,6 +70,8 @@ export interface DashboardViewProps {
   onNavigate: (path: string) => void;
   onStartChecklist: () => void;
   checklist: 'idle' | 'working' | 'failed';
+  /** ✕ on an in-app reminder. */
+  onDismissReminder?: (key: string) => void;
 }
 
 export function DashboardView(props: DashboardViewProps) {
@@ -147,7 +152,7 @@ function Populated(props: DashboardViewProps) {
         </div>
       )}
 
-      <RemindersArea />
+      <RemindersArea {...props} />
 
       <h2 className="mp-sec">{t('coverage.heading')}</h2>
       <CoverageCard {...props} />
@@ -223,14 +228,87 @@ function link(onNavigate: (path: string) => void, path: string) {
 /* Reminders (§10.3.7)                                                 */
 /* ------------------------------------------------------------------ */
 
+/** Reminders listed on the card before "N more reminders". */
+const REMINDERS_SHOWN = 3;
+
 /**
- * The in-app reminder area, above "Expiring soon" (§10.3.7). The reminder service (T17) is not
- * merged yet, so there is nothing to list: the area is rendered empty and takes no space. T17 fills
- * it with the rows of `notifications.dueInApp()`.
+ * The in-app reminder card, above "Expiring soon" (§10.3.7): one row per due reminder; a tap opens
+ * Expiring, the item or the Kit review, ✕ dismisses it. Empty (and hidden) when nothing is due, and
+ * whenever the system delivers the reminders as notifications.
  */
-function RemindersArea() {
+function RemindersArea({ data, mode, onNavigate, onDismissReminder }: DashboardViewProps) {
   const { t } = useTranslation('dashboard');
-  return <section data-testid="dashboard-reminders" aria-label={t('reminders.a11y')} hidden />;
+  const all = data.reminders ?? [];
+  // The card stays short: the soonest few, then a row to the Expiring tab, which lists them all.
+  const rows = all.slice(0, REMINDERS_SHOWN);
+  const more = all.length - rows.length;
+  if (all.length === 0) {
+    return <section data-testid="dashboard-reminders" aria-label={t('reminders.a11y')} hidden />;
+  }
+  return (
+    <section data-testid="dashboard-reminders" aria-label={t('reminders.a11y')}>
+      <h2 className="mp-sec">{t('reminders.heading')}</h2>
+      <div className="mp-grp">
+        {rows.map((row) => {
+          const { title, detail } = reminderLines(t, row);
+          return (
+            <div key={row.key} className="mp-row mp-row--rem" data-testid="reminder-row" data-key={row.key}>
+              <a className="mp-rem__open" href={row.route} onClick={link(onNavigate, row.route)}>
+                <span className="mp-ic" aria-hidden="true">
+                  <DashboardIcon name="bell" size={18} />
+                </span>
+                <span className="mp-g">
+                  <span className="mp-t">{title}</span>
+                  <span className="mp-d">{detail}</span>
+                </span>
+              </a>
+              {onDismissReminder && (
+                <button
+                  type="button"
+                  className="mp-rem__dismiss"
+                  aria-label={t('reminders.dismissA11y', { name: title })}
+                  data-testid="reminder-dismiss"
+                  onClick={() => onDismissReminder(row.key)}
+                >
+                  <DashboardIcon name="close" size={18} />
+                </button>
+              )}
+            </div>
+          );
+        })}
+        {more > 0 && (
+          <a
+            className="mp-row mp-row--link"
+            href={EXPIRING_ROUTE}
+            data-testid="reminders-more"
+            onClick={link(onNavigate, EXPIRING_ROUTE)}
+          >
+            <span className="mp-t mp-row__grow">{t('reminders.more', { count: more })}</span>
+            {mode === 'ios' && (
+              <span className="mp-ch">
+                <DashboardIcon name="chevron" />
+              </span>
+            )}
+          </a>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function reminderLines(t: T, row: InAppReminder): { title: string; detail: string } {
+  if (row.kind === 'kitReview') return { title: t('reminders.kitTitle'), detail: t('reminders.kitDetail') };
+  const title = row.more > 0 ? t('reminders.many', { first: row.name ?? '', count: row.more }) : (row.name ?? '');
+  const days = Math.max(0, row.daysLeft);
+  const detail =
+    row.kind === 'refill'
+      ? row.daysLeft < 0
+        ? t('reminders.refillOverdue', { days: -row.daysLeft })
+        : t('reminders.refillIn', { days })
+      : row.daysLeft < 0
+        ? t('reminders.expired', { days: -row.daysLeft })
+        : t('reminders.expiresIn', { days });
+  return { title, detail };
 }
 
 /* ------------------------------------------------------------------ */

@@ -4,8 +4,8 @@
 // repositories, the backup writer) is not part of the initial JS (§18.1).
 //
 // `startServices` runs start-up step 2 (open the database, seed if new) and builds the services
-// that need it. `begin()` is step 7: it starts the backup writer, the lookup-queue triggers and the
-// settings watchers once the first screen is up.
+// that need it. `begin()` is step 7: it starts the backup writer, the lookup-queue triggers, the
+// settings watchers and the notification reconcile triggers once the first screen is up.
 import { systemClock, type Clock } from '../data/clock';
 import type { PrepDb } from '../data/db';
 import type { IdGenerator } from '../data/ids';
@@ -27,6 +27,13 @@ import { createSnapshotFiles } from './backup';
 import { createLazyExportImport } from './exportImport';
 import { createBackupService, type StorageManagerLike } from './backup/snapshot';
 import type { SnapshotFiles } from './backup/types';
+import {
+  attachNotificationTriggers,
+  createNotificationBackend,
+  createNotificationScheduler,
+} from './notifications';
+import type { LocalTime } from './notifications/scheduler';
+import type { NotificationBackend } from './notifications/types';
 import { attachQueueTriggers, createLazyOff } from './off';
 import type { OffHttp } from './off/types';
 import { createOffDataPorts } from './offPorts';
@@ -45,6 +52,9 @@ export interface StartServicesOptions {
   /** Tests: snapshot files and the OFF transport. */
   files?: SnapshotFiles;
   offHttp?: OffHttp;
+  /** Tests: the notification backend and the local wall clock the scheduler reads. */
+  notificationBackend?: NotificationBackend;
+  localTime?: LocalTime;
   storage?: StorageManagerLike | null;
   /** Another tab opened a newer version of the database (this connection is closed). */
   onVersionChange?: () => void;
@@ -159,6 +169,12 @@ export async function startServices(
     ...ports,
   });
 
+  const notifications = createNotificationScheduler({
+    backend: options.notificationBackend ?? (await createNotificationBackend(platform, options.fake)),
+    clock,
+    time: options.localTime,
+  });
+
   const services: Services = {
     ...base,
     clock,
@@ -171,6 +187,7 @@ export async function startServices(
     }),
     off,
     lookupQueue,
+    notifications,
     pdf: createPdfService({ clock }),
   };
 
@@ -187,6 +204,8 @@ export async function startServices(
       // §10.2 rule 5: drain now, on resume and on reconnect.
       stops.push(attachQueueTriggers(platform, lookupQueue));
       stops.push(watchSettings(services));
+      // §10.3.4: reconcile now, on resume, on data and settings changes, at midnight.
+      stops.push(attachNotificationTriggers(platform, notifications, options.localTime));
       return () => {
         for (const stop of stops.splice(0)) stop();
       };

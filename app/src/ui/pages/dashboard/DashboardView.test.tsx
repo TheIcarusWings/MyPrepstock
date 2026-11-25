@@ -239,11 +239,48 @@ describe('Dashboard, sample household, English (artboard Dashboard)', () => {
     expect(text(byId('expiring-see-all'))).toBe('See all 7');
   });
 
-  it('has an empty in-app reminder area above Expiring soon (T17 not merged)', () => {
+  it('has an empty, hidden in-app reminder area when nothing is due', () => {
     renderView(build());
     const area = document.querySelector('[data-testid="dashboard-reminders"]');
     expect(area).not.toBeNull();
     expect(area?.children).toHaveLength(0);
+  });
+
+  it('lists the due in-app reminders above Expiring soon, three at most (§10.3.7)', () => {
+    const reminders = [
+      { key: 'kit:2026-11-24', kind: 'kitReview', name: null, more: 0, daysLeft: 0, route: '/kit-review' },
+      { key: 'exp:2026-11-28:7', kind: 'expiry', name: 'Leite UHT meio-gordo 1 L', more: 0, daysLeft: 4, route: EXPIRING_ROUTE },
+      { key: 'exp:2026-10-31:7', kind: 'expiry', name: 'Paracetamol 500 mg', more: 1, daysLeft: -24, route: EXPIRING_ROUTE },
+      { key: 'refill:2026-12-12:30', kind: 'refill', name: 'Jerrican 10 L', more: 0, daysLeft: 18, route: EXPIRING_ROUTE },
+    ] as const;
+    const onNavigate = vi.fn();
+    const onDismissReminder = vi.fn();
+    render(
+      <DashboardView
+        data={{ ...build(), reminders: [...reminders] }}
+        mode="ios"
+        essentialLabel={(k) => k}
+        onNavigate={onNavigate}
+        onStartChecklist={() => undefined}
+        checklist="idle"
+        onDismissReminder={onDismissReminder}
+      />,
+    );
+    const area = byId('dashboard-reminders');
+    expect(area).toBeVisible();
+    const rows = within(area).getAllByTestId('reminder-row').map(text);
+    expect(rows).toEqual([
+      'Time for your kit review About 10 minutes',
+      'Leite UHT meio-gordo 1 L Expires in 4 days',
+      'Paracetamol 500 mg and 1 more Expired 24 days ago',
+    ]);
+    expect(text(byId('reminders-more'))).toBe('1 more reminder');
+    // Reminders come before Expiring soon.
+    expect(area.compareDocumentPosition(byId('expiring')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    fireEvent.click(within(area).getAllByRole('link')[0]!);
+    expect(onNavigate).toHaveBeenCalledWith('/kit-review');
+    fireEvent.click(within(area).getByRole('button', { name: 'Dismiss reminder: Leite UHT meio-gordo 1 L' }));
+    expect(onDismissReminder).toHaveBeenCalledWith('exp:2026-11-28:7');
   });
 });
 
