@@ -2,7 +2,14 @@
 // Text helpers of the item detail screen: names of categories and locations, units, amounts in the
 // display unit system (docs/architecture.md 5.1) and the date forms of 5.2 rule 4.
 import i18n from '../../../i18n';
-import { formatDate, formatMonth, formatNumber } from '../../../i18n/format';
+import {
+  countText,
+  formatDate,
+  formatKcal,
+  formatMeasure,
+  formatMonth,
+  type UnitSymbol,
+} from '../../../i18n/format';
 import { toYearMonth } from '../../../domain/dates';
 import { massParts, volumeParts } from '../../../domain/units';
 import type {
@@ -34,13 +41,13 @@ export function unitName(product: Pick<Product, 'unit' | 'unitLabel'>, count: nu
   return dynamic('units', product.unit, { count });
 }
 
-/** "12 bottles". */
+/** "12 bottles", "12本". */
 export function quantityText(product: Pick<Product, 'unit' | 'unitLabel'>, count: number): string {
-  return `${formatNumber(count)} ${unitName(product, count)}`.trim();
+  return countText(count, unitName(product, count).trim());
 }
 
-function parts(value: number, unit: string): string {
-  return `${formatNumber(value, { maximumFractionDigits: 1 })} ${unit}`;
+function parts(value: number, unit: UnitSymbol): string {
+  return formatMeasure(value, unit, { maximumFractionDigits: 1 });
 }
 
 /** "1.5 L", "500 ml"; US customary when the setting says so (display only). */
@@ -56,7 +63,7 @@ export function massText(g: number, system: UnitSystem): string {
 }
 
 export function kcalText(kcal: number): string {
-  return `${formatNumber(Math.round(kcal))} kcal`;
+  return formatKcal(kcal);
 }
 
 /** The device-local calendar date of an instant (History shows when the user did it). */

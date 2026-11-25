@@ -28,8 +28,7 @@
   "resource": {
     "water": "水",
     "food": "食料",
-    "petFood": "{type, select, dog {犬用フード} cat {猫用フード} other {ペットフード}}",
-    "and": "と"
+    "petFood": "{type, select, dog {犬用フード} cat {猫用フード} other {ペットフード}}"
   },
   "actions": {
     "scan": "スキャン",

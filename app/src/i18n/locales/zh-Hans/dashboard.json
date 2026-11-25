@@ -28,8 +28,7 @@
   "resource": {
     "water": "水",
     "food": "食物",
-    "petFood": "{type, select, dog {狗粮} cat {猫粮} other {宠物粮}}",
-    "and": "和"
+    "petFood": "{type, select, dog {狗粮} cat {猫粮} other {宠物粮}}"
   },
   "actions": {
     "scan": "扫描物品",

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { describe, expect, it } from 'vitest';
 import {
+  canonicalUnit,
   formatInteger,
   formatKcal,
   formatMass,
@@ -59,5 +60,48 @@ describe('§5.1 units: display table', () => {
     expect(parseMassInput('250g')).toBe(250);
     expect(parseMassInput('250')).toBe(250);
     expect(parseMassInput('3 lb')).toBeNull();
+  });
+});
+
+describe('§5.1 units: localised input', () => {
+  it('reads the decimal comma and the Cyrillic symbols, in any case (ru)', () => {
+    expect(parseVolumeInput('2,5 л')).toBe(2500);
+    expect(parseVolumeInput('2 Л')).toBe(2000);
+    expect(parseVolumeInput('500 мл')).toBe(500);
+    expect(parseMassInput('500 г')).toBe(500);
+    expect(parseMassInput('1,5 КГ')).toBe(1500);
+  });
+
+  it('keeps the Latin symbols (en, pt-PT, de, fr, pl)', () => {
+    expect(parseVolumeInput('1.5 L')).toBe(1500);
+    expect(parseVolumeInput('1,5 l')).toBe(1500);
+    expect(parseVolumeInput('500 mL')).toBe(500);
+    expect(parseMassInput('2 KG')).toBe(2000);
+  });
+
+  it('reads Japanese words, full-width forms and compatibility signs', () => {
+    expect(parseVolumeInput('2リットル')).toBe(2000);
+    expect(parseVolumeInput('500ミリリットル')).toBe(500);
+    expect(parseVolumeInput('２Ｌ')).toBe(2000);
+    expect(parseVolumeInput('1.5㍑')).toBe(1500);
+    expect(parseMassInput('250グラム')).toBe(250);
+    expect(parseMassInput('2キロ')).toBe(2000);
+    expect(parseMassInput('2キログラム')).toBe(2000);
+    expect(parseMassInput('3㎏')).toBe(3000);
+  });
+
+  it('reads Chinese words', () => {
+    expect(parseVolumeInput('2升')).toBe(2000);
+    expect(parseVolumeInput('500毫升')).toBe(500);
+    expect(parseMassInput('500克')).toBe(500);
+    expect(parseMassInput('2千克')).toBe(2000);
+    expect(parseMassInput('2 公斤')).toBe(2000);
+  });
+
+  it('rejects a unit of the other quantity and folds tokens to the Latin symbol', () => {
+    expect(parseVolumeInput('2 кг')).toBeNull();
+    expect(parseMassInput('2リットル')).toBeNull();
+    expect(canonicalUnit('ККАЛ')).toBe('kcal');
+    expect(canonicalUnit('ｍｌ')).toBe('ml');
   });
 });

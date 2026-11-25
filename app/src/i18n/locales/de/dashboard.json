@@ -28,8 +28,7 @@
   "resource": {
     "water": "Wasser",
     "food": "Lebensmittel",
-    "petFood": "{type, select, dog {Hundefutter} cat {Katzenfutter} other {Tierfutter}}",
-    "and": "und"
+    "petFood": "{type, select, dog {Hundefutter} cat {Katzenfutter} other {Tierfutter}}"
   },
   "actions": {
     "scan": "Artikel scannen",

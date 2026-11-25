@@ -28,8 +28,7 @@
   "resource": {
     "water": "вода",
     "food": "еда",
-    "petFood": "{type, select, dog {корм для собак} cat {корм для кошек} other {корм для питомцев}}",
-    "and": "и"
+    "petFood": "{type, select, dog {корм для собак} cat {корм для кошек} other {корм для питомцев}}"
   },
   "actions": {
     "scan": "Сканировать товар",

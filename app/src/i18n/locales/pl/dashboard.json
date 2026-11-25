@@ -28,8 +28,7 @@
   "resource": {
     "water": "woda",
     "food": "żywność",
-    "petFood": "{type, select, dog {karma dla psa} cat {karma dla kota} other {karma dla zwierząt}}",
-    "and": "i"
+    "petFood": "{type, select, dog {karma dla psa} cat {karma dla kota} other {karma dla zwierząt}}"
   },
   "actions": {
     "scan": "Skanuj produkt",

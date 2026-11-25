@@ -3,7 +3,7 @@
   "docTitle": "Опись запасов MyPrepstock",
   "header": {
     "household": "Семья: {household} · Цель: {days, plural, one {# день} few {# дня} many {# дней} other {# дня}} · Распечатано {date}",
-    "water": "Вода: {stock} из {target} L",
+    "water": "Вода: {stock} из {target} л",
     "food": "Еда: {stock} из {target} ккал",
     "daysPart": "({value} дн.)",
     "counts": "{products, plural, one {# товар} few {# товара} many {# товаров} other {# товара}}, {batches, plural, one {# партия} few {# партии} many {# партий} other {# партии}}"

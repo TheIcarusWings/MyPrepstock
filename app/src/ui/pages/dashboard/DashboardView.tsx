@@ -16,7 +16,15 @@ import type {
   ResourceCover,
   Settings,
 } from '../../../domain/types';
-import { formatDays, formatNumber, formatQuantity, formatVolume } from '../../../i18n/format';
+import {
+  formatDays,
+  formatKcal,
+  formatList,
+  formatNumber,
+  formatQuantity,
+  formatVolume,
+  joinSentences,
+} from '../../../i18n/format';
 import { Icon, type IconName } from '../../components/Icon';
 import { Meter } from '../../components/Meter';
 import type { DueEntry, DueList } from '../../hooks/useReadiness';
@@ -91,7 +99,7 @@ export function DashboardView(props: DashboardViewProps) {
   return (
     <div className="mp-dash" data-testid="dashboard" data-mode={mode}>
       <p className="mp-dash__sub" data-testid="dashboard-household">
-        {t('household.summary', { household: people.join(', '), days })}
+        {t('household.summary', { household: formatList(people, 'enumeration'), days })}
       </p>
       {data.hasStock ? <Populated {...props} /> : <Empty {...props} />}
       {md && <div className="mp-dash__fab-room" aria-hidden="true" />}
@@ -167,22 +175,19 @@ function Populated(props: DashboardViewProps) {
 function LimitingLine({ view }: { view: NonNullable<ReturnType<typeof limitingView>> }) {
   const { t } = useTranslation('dashboard');
   const names = view.first.map((r) => resourceName(t, r));
-  const joined =
-    names.length <= 1
-      ? (names[0] ?? '')
-      : `${names.slice(0, -1).join(', ')} ${t('resource.and')} ${names[names.length - 1]}`;
+  const first = t('readiness.limiting.first', {
+    names: capitalise(formatList(names, 'and')),
+    count: names.length,
+  });
+  const also = view.alsoLasts
+    ? t('readiness.limiting.alsoLasts', {
+        name: capitalise(resourceName(t, { kind: view.alsoLasts.resource })),
+        days: view.alsoLasts.days,
+      })
+    : '';
   return (
     <p className="mp-dash__limiting" data-testid="limiting">
-      {t('readiness.limiting.first', { names: capitalise(joined), count: names.length })}
-      {view.alsoLasts && (
-        <>
-          {' '}
-          {t('readiness.limiting.alsoLasts', {
-            name: capitalise(resourceName(t, { kind: view.alsoLasts.resource })),
-            days: view.alsoLasts.days,
-          })}
-        </>
-      )}
+      {joinSentences([first, also])}
     </p>
   );
 }
@@ -373,7 +378,7 @@ function CoverageCard(props: DashboardViewProps) {
             {t('coverage.ofKcal', { stock: formatNumber(food.stock), target: formatNumber(food.target) })}
           </span>
           <span className="mp-num mp-cap__rest">
-            {food.met ? t('coverage.met') : t('coverage.short', { amount: `${formatNumber(food.short)} kcal` })}
+            {food.met ? t('coverage.met') : t('coverage.short', { amount: formatKcal(food.short) })}
           </span>
         </div>
         <p className="mp-dash__d mp-num" data-testid="arith-food">
@@ -560,7 +565,10 @@ function GapItem({ gap, data, mode, onNavigate, essentialLabel }: { gap: GapRow 
         .map((g) =>
           t('gap.notCounted.line', {
             reason: t(`gap.notCounted.reason.${g.reason}`),
-            names: g.productIds.map((id) => productName.get(id) ?? '').join(', '),
+            names: formatList(
+              g.productIds.map((id) => productName.get(id) ?? ''),
+              'enumeration',
+            ),
           }),
         )
         .join(' · ');
