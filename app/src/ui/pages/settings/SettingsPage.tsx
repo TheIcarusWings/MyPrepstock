@@ -3,11 +3,11 @@
 // list, with Appearance, Language, Units, the country preset and the lookup switch applied at once.
 // Every other row opens a sub-page. There is no sync row (placeholder features are a review risk).
 import { useIonRouter } from '@ionic/react';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Appearance, Language, UnitSystem } from '../../../domain/types';
 import { formatDate, formatNumber } from '../../../i18n/format';
-import { setLanguage } from '../../../i18n';
+import { setLanguage, withNamespaces } from '../../../i18n';
 import { getPreset, listPresets } from '../../../presets';
 import { ROUTES } from '../../../routes';
 import {
@@ -32,7 +32,14 @@ import { Foot, Group, Row, Section, SettingsFrame, Switch, useOpenExternal } fro
 import { householdSummary, nextKitReviewDate, reminderSummary, type Translate } from './summary';
 import { supportRow } from './support';
 
-type Sheet = 'country' | 'language' | 'units' | null;
+type Sheet = 'country' | 'language' | 'units' | 'support' | null;
+
+// The iOS tip jar is its own chunk with its own strings, loaded on the first tap (§18.1, T21).
+const SupportSheet = lazy(() =>
+  withNamespaces(['support'], () => import('../support')).then((m) => ({
+    default: m.SupportSheet,
+  })),
+);
 const APPEARANCES: readonly Appearance[] = ['system', 'light', 'dark'];
 
 export function SettingsPage() {
@@ -330,7 +337,7 @@ export function SettingsPage() {
               title={t('settings:about.support')}
               detail={t('settings:about.supportTip')}
               testId="row-support"
-              onClick={go(ROUTES.settingsSupport)}
+              onClick={() => setSheet('support')}
             />
           )}
           {support?.kind === 'donate' && (
@@ -424,6 +431,11 @@ export function SettingsPage() {
             setSheet(null);
           }}
         />
+      )}
+      {sheet === 'support' && (
+        <Suspense fallback={null}>
+          <SupportSheet onClose={() => setSheet(null)} />
+        </Suspense>
       )}
     </SettingsFrame>
   );

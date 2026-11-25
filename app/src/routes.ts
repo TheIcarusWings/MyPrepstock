@@ -27,8 +27,6 @@ export const ROUTES = {
   settingsData: '/tabs/settings/data',
   /** Entry point of "Print inventory sheet" (T19 builds the screen). */
   settingsPrint: '/tabs/settings/print',
-  /** iOS "Support MyPrepstock": the tip-jar sheet is built by T21. */
-  settingsSupport: '/tabs/settings/support',
   settingsAbout: '/tabs/settings/about',
 
   /** Modal over the current tab. */

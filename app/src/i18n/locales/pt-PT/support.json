@@ -1,0 +1,27 @@
+{
+  "title": "Apoiar a MyPrepstock",
+  "intro": "A MyPrepstock é gratuita e de código aberto, sem anúncios e sem conta. Se for útil para a sua casa, uma gorjeta ajuda a pagar as taxas de programador e o tempo para a manter.",
+  "tier": {
+    "small": "Gorjeta pequena",
+    "smallDetail": "Obrigado",
+    "medium": "Gorjeta média",
+    "mediumDetail": "Paga um mês de taxas",
+    "large": "Gorjeta grande",
+    "largeDetail": "Muito generosa"
+  },
+  "buy": "{tier}, {price}",
+  "loadingPrice": "{tier}, a obter o preço da App Store",
+  "tierUnavailable": "{tier}, indisponível de momento",
+  "notAvailable": "Indisponível",
+  "honest": "Uma compra única através da App Store. Não desbloqueia nada: todas as funcionalidades já são gratuitas e continuam a ser.",
+  "notNow": "Agora não",
+  "done": "Concluído",
+  "unavailable": "Não é possível contactar a App Store neste momento",
+  "failed": "A compra não foi concluída. Não lhe foi cobrado nada.",
+  "pending": "A aguardar aprovação",
+  "thanks": {
+    "title": "Obrigado!",
+    "body": "A sua gorjeta foi recebida. Ajuda a manter a MyPrepstock gratuita, atualizada e sem anúncios, para todas as casas.",
+    "note": "Obrigado pela sua gorjeta."
+  }
+}

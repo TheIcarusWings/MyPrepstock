@@ -61,3 +61,26 @@ ahead and a threshold that matches the item (for example 3 days for an item date
 | N15 | No exact-alarm permission is requested or listed in the app's system permissions (`SCHEDULE_EXACT_ALARM`, `USE_EXACT_ALARM` removed) | n/a | not yet run | CI manifest check (T3) |
 | N16 | No Google: reminders work with no Play Services installed | n/a | not yet run | |
 | N17 | Android: the small notification icon renders (not a white square) and the "Reminders" channel appears in the app's notification settings | n/a | not yet run | The plugin's default icon is used until a monochrome icon exists |
+
+## Tip jar and Support (T21)
+
+A real StoreKit purchase cannot run in CI or in a browser; the app's side is covered by the fake
+store (unit and Playwright tests). These rows are the owner's checks on an iPhone. Set-up: either
+Xcode with `Tips.storekit` selected in the scheme (local, no money), or a sandbox tester / TestFlight
+build against the products created in App Store Connect. Steps for both are in
+[`app-store.md`](app-store.md) section F.
+
+| # | Check | Real iPhone | De-Googled Android | Notes |
+|---|---|---|---|---|
+| T1 | Settings → About → "Support MyPrepstock" opens the sheet: three tiers, a spinner in each price until it loads, then the prices in the storefront's currency (none typed into the app) | not yet run | n/a | Local file: $0.99 / $2.99 / $5.99; sandbox: the prices chosen in App Store Connect |
+| T2 | Buy the small tip: the system purchase sheet names "Small tip"; confirm → "Thank you!"; Done closes it | not yet run | n/a | |
+| T3 | Repeat T2 for the medium and the large tip (consumables can be bought again) | not yet run | n/a | |
+| T4 | Every purchase is **finished**: Xcode → Debug → StoreKit → Manage Transactions shows no unfinished transaction (sandbox: buying the same tier again works at once) | not yet run | n/a | §10.7 rule 4 |
+| T5 | Nothing changes after a tip: no new row or feature, no badge; force-quit and reopen → the sheet no longer says "Thank you for your tip." (nothing stored) | not yet run | n/a | |
+| T6 | Cancel on the system sheet: nothing is shown, the tiers stay enabled | not yet run | n/a | |
+| T7 | Fail Transactions (local file) or an interrupted payment: "The purchase did not go through. You were not charged." (E17) | not yet run | n/a | |
+| T8 | Ask to Buy (local file: Enable Ask to Buy): "Waiting for approval"; approve later → it is finished, nothing else happens | not yet run | n/a | |
+| T9 | Airplane mode, then open the sheet: "The App Store cannot be reached right now", buttons disabled (O5); back online and reopen → prices load | not yet run | n/a | StoreKit may answer from cache for a while; the message appears when it cannot |
+| T10 | pt-PT: the sheet and the system purchase sheet show the Portuguese names | not yet run | n/a | |
+| T11 | Android with `VITE_DONATION_URL` set at build time: "Support MyPrepstock" row opens the page in the system browser; without it: no row | n/a | not yet run | |
+| T12 | Android: no billing in the APK. CI `android` job green (`check-android-deps.mjs` forbids `com.android.billingclient`); `npx cap sync android` lists 7 plugins, none of them `cordova-plugin-purchase` | n/a | not yet run | |

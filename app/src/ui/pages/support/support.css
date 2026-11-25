@@ -1,0 +1,189 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* The Support sheet (artboard Support-Sheet). The sheet frame, rows and buttons are the
+   onboarding/settings ones (`mp-onb-*`); this file adds the tip jar's own pieces. */
+
+.mp-sup-sheet {
+  gap: 0;
+  max-height: calc(100% - 24px);
+  overflow-y: auto;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+}
+
+.mp-sup-sheet .mp-onb-grab {
+  margin-bottom: 14px;
+}
+
+.mp-sup-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mp-sup-ic {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.mp-sup-ic--big {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+}
+
+.mp-onb-sheet h2.mp-sup-title {
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  text-align: left;
+  margin: 0;
+}
+
+.mp-sup-sheet .mp-sup-intro {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--mp-ink3);
+  text-wrap: pretty;
+}
+
+.mp-sup-grp.mp-onb-grp {
+  margin: 18px 0 0;
+}
+
+.mp-sup-grp .mp-onb-row {
+  min-height: 60px;
+}
+
+.mp-sup-sheet .mp-sup-tp {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  flex: none;
+  margin-left: auto;
+  font: inherit;
+}
+
+.mp-sup-tp > span {
+  min-width: 84px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 17px;
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mp-sup-tp:disabled {
+  cursor: default;
+}
+
+.mp-sup-tp:disabled > span {
+  opacity: 0.55;
+}
+
+.mp-sup-tp[aria-busy='true']:disabled > span {
+  opacity: 1;
+}
+
+.mp-sup-spin {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: mp-sup-spin 0.8s linear infinite;
+}
+
+@keyframes mp-sup-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-sup-spin {
+    animation-duration: 2.4s;
+  }
+}
+
+.mp-sup-sheet .mp-sup-honest {
+  margin: 10px 0 0;
+  padding: 0 16px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-ink2);
+  text-wrap: pretty;
+}
+
+.mp-sup-sheet .mp-sup-note,
+.mp-sup-sheet .mp-sup-alert {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 21px;
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.mp-sup-sheet .mp-sup-note {
+  color: var(--mp-pined);
+}
+
+.mp-sup-sheet .mp-sup-alert {
+  color: var(--mp-danger);
+}
+
+.mp-sup-sheet .mp-sup-grp + .mp-sup-note,
+.mp-sup-sheet .mp-sup-grp + .mp-sup-alert {
+  padding: 0 16px;
+}
+
+.mp-sup-sheet .mp-sup-later {
+  margin-top: 8px;
+  height: 50px;
+  border: 0;
+  background: none;
+  color: var(--mp-pine);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+.mp-sup-thanks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 8px;
+}
+
+.mp-sup-sheet .mp-sup-thanks h2.mp-sup-title {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.mp-sup-sheet .mp-sup-thanks .mp-sup-honest {
+  padding: 0;
+}
+
+.mp-sup-thanks .mp-onb-btn {
+  margin-top: 20px;
+}
