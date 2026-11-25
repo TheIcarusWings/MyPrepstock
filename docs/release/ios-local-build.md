@@ -29,14 +29,15 @@ Run `npm run build` and `npx cap sync ios` again after every change to the web c
 2. Select the **App** target → **Signing & Capabilities**:
    - Team: your team (your Team ID is not a secret, but Xcode stores the choice in the project; do not commit a change that adds a provisioning profile or certificate file).
    - Bundle Identifier: `com.myprepstock.app`.
-   - Add the **In-App Purchase** capability when T21 (tip jar) lands.
+   - Add the **In-App Purchase** capability (tip jar, T21).
 3. Pick an iPhone simulator (iOS 26) and press **Run** (⌘R). The app should open on the app shell from T2.
 4. For a device: connect the iPhone, trust the Mac, enable **Developer Mode** on the phone (Settings → Privacy & Security), choose it as the run destination, Run.
 
 ## What the project already contains (T3)
 
 - App id `com.myprepstock.app`, display name "MyPrepstock".
-- Portrait only (iPhone: portrait; iPad: portrait and upside-down with `UIRequiresFullScreen`). The device family is still iPhone + iPad; the release checklist recommends iPhone only for v1 ([`app-store.md`](app-store.md) item 5). To make it iPhone only: App target → General → Supported Destinations → remove iPad.
+- Portrait only. **iPhone only** since T27 (`TARGETED_DEVICE_FAMILY = 1`); the iPad orientation keys and `UIRequiresFullScreen` stay in `Info.plist` so iPad can be turned back on without other changes ([`app-store.md`](app-store.md) item B.6). `UIRequiredDeviceCapabilities` is `arm64` (every iOS 15 device).
+- `App/PrivacyInfo.xcprivacy` (T27): no tracking, no collected data, file-timestamp API reason C617.1 ([`app-store.md`](app-store.md) section H). Signing is automatic with **no team in the repo**: you pick the team in Xcode and do not commit the `DEVELOPMENT_TEAM` line ([`app-store.md`](app-store.md) D.4).
 - `NSCameraUsageDescription` in English (`Info.plist` and `en.lproj/InfoPlist.strings`) and European Portuguese (`pt-PT.lproj/InfoPlist.strings`).
 - `ITSAppUsesNonExemptEncryption = NO` (standard HTTPS only).
 - Plugins: app, filesystem, haptics, local-notifications, share, splash-screen, status-bar, and `cordova-plugin-purchase` (iOS only, for the tip jar of T21).
@@ -45,7 +46,7 @@ Run `npm run build` and `npx cap sync ios` again after every change to the web c
 ## Xcode 26 notes
 
 - Swift Package Manager is the default for Capacitor 8; do not run `pod install`, there is no Podfile.
-- If Xcode warns that `UIRequiresFullScreen` is deprecated: it only matters for iPad, and is harmless; it goes away if you make the app iPhone only.
+- If Xcode warns that `UIRequiresFullScreen` is deprecated: it only matters for iPad, and the app is iPhone only, so it is harmless.
 - If the build fails with "Missing package product 'CordovaPluginPurchase'", run `npx cap sync ios` again: that package is generated into the ignored folder `ios/capacitor-cordova-ios-plugins/`.
 - If Xcode reports the deployment target of a package as lower than 15.0, ignore it; the app target and `Package.swift` both declare iOS 15.
 - Archive for TestFlight with **Product → Archive** using "Any iOS Device (arm64)", then **Distribute App → App Store Connect**. Release steps are in [`app-store.md`](app-store.md).

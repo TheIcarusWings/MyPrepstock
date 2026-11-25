@@ -1,0 +1,29 @@
+MyPrepstock is an offline-first inventory of household emergency supplies (food, water, medicine, first aid and so on). All data is stored on the device.
+
+NO LOGIN
+There is no account and no sign-in. Open the app, complete the short onboarding (household size and target days; every answer can be changed later in Settings) and every feature is available. No demo account is needed.
+
+OFFLINE
+Every feature works with no network: viewing the inventory and dashboard, adding, editing and using items, barcode scanning, the Expiring list, reminders, export and the printable sheet. You can test the whole app in Airplane Mode.
+
+TESTING WITHOUT A PHYSICAL BARCODE
+1. Scan tab > "Enter barcode manually" and type a barcode number, or use "Add without barcode" > "An item" to add an item by name only.
+2. Sample barcodes:
+   - 3017620422003: known to Open Food Facts. With a network connection and the lookup on, the product name fills in.
+   - 2000000000008: a store-internal number that no public database lists. It shows the "not found" path: give it a name, then finish the steps.
+   - Any barcode typed while in Airplane Mode: the app saves the barcode, you name the item by hand, and the details are suggested the next time the device is online.
+3. Enter the same barcode again: it is recognised from the device, also offline.
+
+NETWORK USE
+The only network request the app makes is the optional Open Food Facts product lookup (world.openfoodfacts.org). It sends only the barcode number and the app's name and version. It can be switched off in Settings > Privacy > "Look up product names online"; while it is off, or while the device is offline, nothing is sent. There is no analytics, advertising, tracking or crash reporting.
+
+NOTIFICATIONS
+Expiry and kit-review reminders are local notifications scheduled on the device. No push service is used. Onboarding never asks for permission: the app explains reminders after the first item with an expiry date is saved, and asks only if you choose to turn them on (also available in Settings > Reminders).
+
+TIPS (IN-APP PURCHASE)
+Settings > About > "Support MyPrepstock" offers three optional tips (consumable In-App Purchases). Tips unlock nothing: every feature is free with or without a tip. There is no subscription, no restore button (consumables) and no external payment link.
+
+CAMERA
+The camera is used only to read barcodes, on the device. No photo is stored or sent.
+
+Product data comes from Open Food Facts under the Open Database License (ODbL); attribution is shown in Settings > About > Open Food Facts.

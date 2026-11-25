@@ -1,0 +1,1 @@
+Primeira versão. Registe as reservas de emergência da sua casa, veja para quantos dias chegam e rode os produtos antes de expirarem. Funciona sem rede e sem conta.
