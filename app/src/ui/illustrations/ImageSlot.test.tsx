@@ -9,22 +9,30 @@ import { ImageSlot } from './ImageSlot';
 import { ILLUSTRATIONS, productIllustration } from './registry';
 
 const IDS = Object.keys(ILLUSTRATIONS) as IllustrationId[];
+const DELIVERED = Object.fromEntries(
+  IDS.map((id) => [id, { light: ILLUSTRATIONS[id].light, dark: ILLUSTRATIONS[id].dark }]),
+);
+
+/** Puts the registry in the state where an asset is missing (the fallback path). */
+function withoutAssets(...ids: IllustrationId[]) {
+  for (const id of ids) {
+    ILLUSTRATIONS[id].light = null;
+    ILLUSTRATIONS[id].dark = null;
+  }
+}
 
 beforeAll(async () => {
   await initI18n('en');
 });
 
 afterEach(async () => {
-  for (const id of IDS) {
-    ILLUSTRATIONS[id].light = null;
-    ILLUSTRATIONS[id].dark = null;
-  }
+  for (const id of IDS) Object.assign(ILLUSTRATIONS[id], DELIVERED[id]);
   applyAppearance('system');
   await setLanguage('en');
 });
 
 describe('illustration registry', () => {
-  it('has every IllustrationId with all assets null until T30 delivers them', () => {
+  it('has every IllustrationId with a light and a dark SVG file', () => {
     expect(IDS.sort()).toEqual(
       [
         'goBag',
@@ -44,10 +52,15 @@ describe('illustration registry', () => {
       ].sort(),
     );
     for (const id of IDS) {
-      expect(ILLUSTRATIONS[id].light).toBeNull();
-      expect(ILLUSTRATIONS[id].dark).toBeNull();
+      expect(ILLUSTRATIONS[id].light).toMatch(new RegExp(`${id}-light.*\\.svg`));
+      expect(ILLUSTRATIONS[id].dark).toMatch(new RegExp(`${id}-dark.*\\.svg`));
+      expect(ILLUSTRATIONS[id].light).not.toMatch(/^data:/);
       expect(ILLUSTRATIONS[id].fallbackIcon).toBeTruthy();
     }
+  });
+
+  it('only the Welcome hero (goBag) is not decorative', () => {
+    expect(IDS.filter((id) => !ILLUSTRATIONS[id].decorative)).toEqual(['goBag']);
   });
 
   it('maps a self-filled container to waterTank, else the category illustration', () => {
@@ -60,6 +73,7 @@ describe('illustration registry', () => {
 
 describe('ImageSlot', () => {
   it('renders the fallback tile with the fallback icon while the asset is null, at the same size', () => {
+    withoutAssets('cans');
     render(<ImageSlot id="cans" size="tile" />);
     const slot = screen.getByTestId('image-slot-fallback');
     expect(slot).toHaveStyle({ width: '72px', height: '72px' });
@@ -70,6 +84,14 @@ describe('ImageSlot', () => {
 
   it('reserves the box for every size', () => {
     const sizes = { hero: '240px', empty: '160px', tile: '72px', row: '40px' } as const;
+    for (const [size, height] of Object.entries(sizes)) {
+      const { container, unmount } = render(
+        <ImageSlot id="toolbox" size={size as keyof typeof sizes} />,
+      );
+      expect(container.querySelector('img')).toHaveStyle({ height });
+      unmount();
+    }
+    withoutAssets('toolbox');
     for (const [size, height] of Object.entries(sizes)) {
       const { unmount } = render(<ImageSlot id="toolbox" size={size as keyof typeof sizes} />);
       expect(screen.getByTestId('image-slot-fallback')).toHaveStyle({ height });
@@ -109,6 +131,7 @@ describe('ImageSlot', () => {
   });
 
   it('falls back for one theme when only the other theme has an asset', () => {
+    withoutAssets('cans');
     ILLUSTRATIONS.cans.light = '/assets/cans-light.svg';
     applyAppearance('dark');
     render(<ImageSlot id="cans" size="tile" />);

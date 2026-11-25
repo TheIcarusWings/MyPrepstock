@@ -45,6 +45,9 @@ jobs:
       - name: Unit tests
         run: npm test
 
+      - name: Illustration budget and safety check
+        run: npm run check:illustrations
+
       - name: Build
         run: npm run build
 
