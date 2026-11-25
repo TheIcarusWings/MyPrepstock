@@ -84,7 +84,9 @@ describe('collectLicenses', () => {
         },
       },
     );
-    const list = collectLicenses(root).filter((e) => !e.name.startsWith('Inter'));
+    const list = collectLicenses(root).filter(
+      (e) => !e.name.startsWith('Inter') && !e.name.startsWith('Gear photographs'),
+    );
     expect(list.map((e) => `${e.name}@${e.version}`)).toEqual([
       'a@1.0.0',
       'b@2.0.0',
@@ -120,6 +122,7 @@ describe('collectLicenses', () => {
       '@ionic/react',
       'zxing-wasm',
       'Inter (variable font: latin, latin-ext and cyrillic cuts)',
+      'Gear photographs (AI-generated with the Grok CLI image_gen tool, 25 Nov 2026)',
     ]) {
       expect(names).toContain(expected);
     }

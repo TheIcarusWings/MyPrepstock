@@ -12,7 +12,7 @@ import { initI18n, setLanguage } from '../../../i18n';
 import { createFakeServices, type FakeServices } from '../../../services/services.fake';
 import { loadSample, setupData, type Harness } from '../../../test/dataHarness';
 import { ServicesProvider } from '../../hooks/useServices';
-import { ILLUSTRATIONS } from '../../illustrations/registry';
+import { PHOTOS } from '../../illustrations/registry';
 import { setAppMode } from '../../theme/mode';
 import ExpiringScreen from './ExpiringScreen';
 
@@ -374,8 +374,8 @@ describe('S6: nothing to act on', () => {
     await renderScreen();
     const empty = await screen.findByTestId('expiring-empty');
     expect(empty).toHaveTextContent('Nothing to act on');
-    // §13.3: the empty state shows `cans`.
-    expect(empty.querySelector('img')?.getAttribute('src')).toBe(ILLUSTRATIONS.cans.light);
+    // §13.3, §13.6: the empty state shows the `clipboard` photograph (a blank list).
+    expect(empty.querySelector('img')?.getAttribute('src')).toBe(PHOTOS.clipboard.src);
     expect(screen.queryByTestId('expiring-count')).toBeNull();
     expect(screen.queryByTestId('order-oldest')).toBeNull();
   });

@@ -1,0 +1,41 @@
+Hero photographs: generated third-party assets (not GPL)
+=========================================================
+
+Files: every *.webp in this folder.
+
+These images are NOT covered by the GPL-3.0-only licence of the code around them. They are
+AI-generated pictures; an image generator's output cannot be licensed like the source code, so they
+are recorded here as generated third-party assets.
+
+Tool      Grok CLI (Grok Build 1.0.70), `image_gen` tool. The CLI did not report the image model.
+Date      Generated on 2026-11-25.
+Prompts   docs/site/gear-originals/SOURCES.md has the exact prompt of every original, and the
+          originals themselves (1024 x 1024 PNG) are in docs/site/gear-originals/.
+Terms     The owner confirmed on 2026-11-25 that the image tool's terms allow commercial use of its
+          output. The images are used under those terms.
+Content   Checked for logos, brand labels, readable text and people: none.
+
+Which original each file comes from, and what was done to it (scripts/gen-photos.py; background
+removed with rembg, models isnet-general-use and u2net; build-time only, nothing of rembg ships):
+
+  welcome-*       go-bag.png, jerricans.png and first-aid.png, cut out and composed into one scene
+  water-*         jerricans.png and water-pack.png, cut out and composed into one scene
+  riceBucket-*    buckets.png; the rear bucket's outline was recovered from the original's edges
+  clipboard-*     clipboard.png
+  headlamp-*      headlamp.png
+  firstAidKit-*   first-aid.png
+  bottledWater-*  water-pack.png; the clear plastic was rebuilt as real transparency
+  waterTank-*     jerricans.png
+  cans-*          tins.png; only the top tin of the stack is kept
+  stove-*         stove.png; the two gas canisters were removed
+  petFood-*       dog-food.png
+
+Every file is a transparent square WebP with a contact shadow added by the script. Not used in the
+app: radio.png and rack-hero.png.
+
+No new image was generated for the app. Where they are listed for the people using the app:
+Settings > About > Third-party licences (scripts/licenses.mjs). Where they are used and the rules for
+them: docs/architecture.md section 13.6.
+
+To rebuild: pip install rembg onnxruntime pillow numpy scipy, then `npm run gen:photos`.
+`npm run check:illustrations` checks the names, sizes and the 300 KB budget.

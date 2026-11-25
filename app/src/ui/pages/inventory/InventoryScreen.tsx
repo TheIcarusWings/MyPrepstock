@@ -147,7 +147,7 @@ function NoResults({
       : '';
   return (
     <div className="mp-inv-noresults" data-testid="inventory-no-results">
-      <ImageSlot id="clipboard" size="tile" decorative />
+      <ImageSlot id="clipboard" size="tile" decorative photo="headlamp" />
       <p className="mp-inv-nr-title">
         {query ? t('noResults.titleQuery', { query }) : t('noResults.titleFilters')}
       </p>

@@ -22,6 +22,34 @@
   border-radius: var(--mp-radius-card);
 }
 
+/* Photograph (section 13.6): a transparent cut-out on the same rounded pine-tint panel as the
+   drawings (their 18/120 corner), lit from above. One file serves both themes; the dark panel
+   carries a soft pool of light so the pine-green gear separates from it. */
+.mp-slot--photo {
+  --mp-photo-panel: #dbeae4;
+  --mp-photo-light: #eaf3ef;
+  --mp-photo-floor: #cfe1d9;
+  border-radius: 15%;
+  background:
+    radial-gradient(120% 34% at 50% 100%, var(--mp-photo-floor) 0%, transparent 100%),
+    radial-gradient(78% 70% at 50% 40%, var(--mp-photo-light) 0%, transparent 100%),
+    var(--mp-photo-panel);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.theme-light) .mp-slot--photo {
+    --mp-photo-panel: #1f3d35;
+    --mp-photo-light: #3a6558;
+    --mp-photo-floor: #172e28;
+  }
+}
+
+:root.theme-dark .mp-slot--photo {
+  --mp-photo-panel: #1f3d35;
+  --mp-photo-light: #3a6558;
+  --mp-photo-floor: #172e28;
+}
+
 .mp-slot--row {
   border-radius: 8px;
 }

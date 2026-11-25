@@ -330,7 +330,7 @@ function Checklist(props: ChecklistProps) {
       </div>
 
       <section className="mp-kr-grp mp-kr-progress" aria-label={t('title')}>
-        <ImageSlot id="clipboard" size="tile" />
+        <ImageSlot id="clipboard" size="tile" photo="firstAidKit" />
         <div className="mp-kr-progress__body">
           <div className="mp-kr-progress__line">
             <span className="mp-kr-num mp-kr-progress__text" data-testid="kit-review-progress">

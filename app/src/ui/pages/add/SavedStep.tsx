@@ -145,7 +145,7 @@ export function SavedStep(props: SavedStepProps) {
     <div className="mp-add__saved" data-testid="add-saved">
       <div className="mp-add__done">
         <span className="mp-add__art" data-testid="saved-art" data-illustration={art}>
-          <ImageSlot id={art} size="tile" decorative />
+          <ImageSlot id={art} size="tile" decorative photo />
           <span className="mp-add__check" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24">
               <path d="m5 12.5 4.5 4.5L19 7.5" />

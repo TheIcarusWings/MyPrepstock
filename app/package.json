@@ -16,6 +16,8 @@
     "gen:schema": "node scripts/gen-export-schema.mjs",
     "i18n:placeholders": "node scripts/placeholder-locales.mjs",
     "gen:illustrations": "node scripts/gen-illustrations.mjs",
+    "gen:photos": "python3 scripts/gen-photos.py",
+    "screenshots:photos": "node scripts/screenshots-photos.mjs",
     "check:illustrations": "node scripts/check-illustrations.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

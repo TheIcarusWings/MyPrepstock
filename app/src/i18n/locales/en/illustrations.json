@@ -12,5 +12,9 @@
   "waterFilter": "A water filter",
   "clipboard": "A checklist",
   "petFood": "Pet food",
-  "toolbox": "A toolbox"
+  "toolbox": "A toolbox",
+  "photoWelcome": "A packed go bag beside stacked water jerricans and a first aid kit",
+  "photoWater": "Stacked water jerricans and a pack of bottled water",
+  "photoWaterTank": "Stacked water jerricans",
+  "photoRiceBucket": "Two sealed food storage buckets"
 }

@@ -12,5 +12,9 @@
   "waterFilter": "Um filtro de água",
   "clipboard": "Uma lista de verificação",
   "petFood": "Comida para animais",
-  "toolbox": "Uma caixa de ferramentas"
+  "toolbox": "Uma caixa de ferramentas",
+  "photoWelcome": "Uma mochila de emergência pronta ao lado de jerricans de água empilhados e de um kit de primeiros socorros",
+  "photoWater": "Jerricans de água empilhados e uma embalagem de garrafas de água",
+  "photoWaterTank": "Jerricans de água empilhados",
+  "photoRiceBucket": "Dois baldes de alimentos fechados"
 }

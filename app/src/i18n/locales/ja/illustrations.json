@@ -12,5 +12,9 @@
   "waterFilter": "浄水器",
   "clipboard": "チェックリスト",
   "petFood": "ペットフード",
-  "toolbox": "工具箱"
+  "toolbox": "工具箱",
+  "photoWelcome": "荷物を詰めた非常持ち出し袋と、積み重ねた水のポリタンク、救急セット",
+  "photoWater": "積み重ねた水のポリタンクとペットボトルの水のパック",
+  "photoWaterTank": "積み重ねた水のポリタンク",
+  "photoRiceBucket": "ふたを閉めた食品保存用バケツ2個"
 }

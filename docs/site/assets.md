@@ -40,7 +40,9 @@ logos and readable text.
 | `site/public/img/gear/rack-hero.webp` | `rack-hero.png` | converted to WebP, not cut out |
 
 `headlamp.png` and `clipboard.png` are kept as originals but are not used on the page.
-Before launch, the owner should confirm the image tool's terms allow this use.
+The owner confirmed on 25 Nov 2026 that the image tool's terms allow commercial use.
+The app uses some of the same originals at its hero moments; its record is
+`app/src/ui/illustrations/photo-assets/NOTICE.txt`.
 
 ## Not used
 

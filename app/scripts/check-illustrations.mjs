@@ -8,6 +8,10 @@
 //   - no scripts or event handlers, no external references, no embedded raster images or fonts,
 //     no text (the images must work in every language)
 //   - colours as fill/stroke attributes: no <style>, style="", class="" or currentColor
+//
+// The photographs of section 13.6 (src/ui/illustrations/photo-assets) are checked too:
+//   - only <photo>-<width>.webp files (and NOTICE.txt), each a square WebP of the width in its name
+//   - every photograph has a 320 px file; each file <= 60 KB, all together <= 300 KB
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -81,10 +85,79 @@ export function checkIllustrations(dir, limits = LIMITS) {
   };
 }
 
+export const PHOTO_LIMITS = { file: 60 * KB, total: 300 * KB };
+
+/** Width and height of a WebP file (VP8, VP8L or VP8X), or null when it is not one. */
+export function webpSize(buf) {
+  if (buf.length < 30 || buf.toString('latin1', 0, 4) !== 'RIFF') return null;
+  if (buf.toString('latin1', 8, 12) !== 'WEBP') return null;
+  const chunk = buf.toString('latin1', 12, 16);
+  if (chunk === 'VP8X')
+    return { width: 1 + buf.readUIntLE(24, 3), height: 1 + buf.readUIntLE(27, 3) };
+  if (chunk === 'VP8 ')
+    return { width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff };
+  if (chunk === 'VP8L') {
+    const bits = buf.readUInt32LE(21);
+    return { width: 1 + (bits & 0x3fff), height: 1 + ((bits >> 14) & 0x3fff) };
+  }
+  return null;
+}
+
+export function checkPhotos(dir, limits = PHOTO_LIMITS) {
+  const errors = [];
+  const files = existsSync(dir) ? readdirSync(dir).sort() : [];
+  const sizes = {};
+  const widths = {};
+  for (const name of files) {
+    if (name === 'NOTICE.txt') continue;
+    const match = /^([A-Za-z]+)-(\d+)\.webp$/.exec(name);
+    if (!match) {
+      errors.push(`${name}: must be named <photo>-<width>.webp`);
+      continue;
+    }
+    const buf = readFileSync(join(dir, name));
+    sizes[name] = buf.length;
+    (widths[match[1]] ??= []).push(Number(match[2]));
+    if (buf.length > limits.file)
+      errors.push(`${name}: ${(buf.length / KB).toFixed(1)} KB, over ${limits.file / KB} KB`);
+    const size = webpSize(buf);
+    if (!size) errors.push(`${name}: is not a WebP file`);
+    else if (size.width !== Number(match[2]) || size.height !== size.width)
+      errors.push(`${name}: is ${size.width} x ${size.height}, not a ${match[2]} px square`);
+  }
+  for (const [id, list] of Object.entries(widths))
+    if (!list.includes(320)) errors.push(`${id}: the 320 px file is missing`);
+  const names = Object.keys(sizes);
+  if (names.length === 0) errors.push('no photographs found');
+  else if (!files.includes('NOTICE.txt'))
+    errors.push('NOTICE.txt (the provenance record of the generated images) is missing');
+  const total = names.reduce((sum, n) => sum + sizes[n], 0);
+  if (total > limits.total)
+    errors.push(`set: ${(total / KB).toFixed(1)} KB, over ${limits.total / KB} KB`);
+  const largest = names.reduce((a, b) => (sizes[a] >= sizes[b] ? a : b), names[0]);
+  return {
+    errors,
+    count: names.length,
+    photos: Object.keys(widths).length,
+    total,
+    largest: largest ? { name: largest, size: sizes[largest] } : null,
+  };
+}
+
 function main() {
   const dir = fileURLToPath(new URL('../src/ui/illustrations/assets', import.meta.url));
   const { errors, count, total, largest } = checkIllustrations(dir);
   const kb = (n) => `${(n / KB).toFixed(1)} KB`;
+  const photos = checkPhotos(
+    fileURLToPath(new URL('../src/ui/illustrations/photo-assets', import.meta.url)),
+  );
+  console.log(
+    `${photos.errors.length ? 'FAIL' : 'PASS'}  Photographs: ${photos.photos} photographs in ${photos.count} files, ${kb(photos.total)} (budget ${kb(PHOTO_LIMITS.total)})` +
+      (photos.largest
+        ? `, largest ${photos.largest.name} ${kb(photos.largest.size)} (budget ${kb(PHOTO_LIMITS.file)})`
+        : ''),
+  );
+  errors.push(...photos.errors);
   console.log(
     `${errors.length ? 'FAIL' : 'PASS'}  Illustrations: ${count} files, ${kb(total)} (budget ${kb(LIMITS.total)})` +
       (largest ? `, largest ${largest.name} ${kb(largest.size)} (budget ${kb(LIMITS.file)})` : ''),
