@@ -1,127 +1,126 @@
 {
-  "_status": "untranslated",
   "addManually": {
-    "a11y": "Add item manually"
+    "a11y": "手动添加物品"
   },
   "offline": {
-    "a11y": "Offline. Everything works. Only new barcode lookups wait for a connection."
+    "a11y": "当前离线。所有功能照常可用，只有新条码的查询需要等待网络。"
   },
   "household": {
-    "adults": "{count, plural, one {# adult} other {# adults}}",
-    "children": "{count, plural, one {# child} other {# children}}",
-    "summary": "{household} · {days}-day target"
+    "adults": "{count, plural, other {#位成人}}",
+    "children": "{count, plural, other {#个孩子}}",
+    "summary": "{household} · 目标{days}天"
   },
   "pets": {
-    "dog": "{count, plural, one {# dog} other {# dogs}}",
-    "cat": "{count, plural, one {# cat} other {# cats}}",
-    "other": "{count, plural, one {# pet} other {# pets}}"
+    "dog": "{count, plural, other {#只狗}}",
+    "cat": "{count, plural, other {#只猫}}",
+    "other": "{count, plural, other {#只宠物}}"
   },
   "readiness": {
-    "label": "Overall readiness",
-    "headline": "Covered for {days, plural, one {# day} other {# days}}",
-    "ofTarget": "of your {days}-day target",
-    "daysA11y": "{covered} of {target} days covered",
+    "label": "整体储备",
+    "headline": "够用{days, plural, other {#天}}",
+    "ofTarget": "你的目标是{days}天",
+    "daysA11y": "目标{target}天，已够用{covered}天",
     "limiting": {
-      "first": "{names} {count, plural, one {runs out first} other {run out first}}.",
-      "alsoLasts": "{name} would last {days, plural, one {# day} other {# days}}."
+      "first": "{names}{count, plural, other {}}最先用完。",
+      "alsoLasts": "{name}还够用{days, plural, other {#天}}。"
     }
   },
   "resource": {
-    "water": "water",
-    "food": "food",
-    "petFood": "{type, select, dog {dog food} cat {cat food} other {pet food}}",
-    "and": "and"
+    "water": "水",
+    "food": "食物",
+    "petFood": "{type, select, dog {狗粮} cat {猫粮} other {宠物粮}}",
+    "and": "和"
   },
   "actions": {
-    "scan": "Scan item",
-    "addManually": "Add manually"
+    "scan": "扫描物品",
+    "addManually": "手动添加"
   },
   "coverage": {
-    "heading": "Coverage",
-    "water": "Water",
-    "food": "Food",
-    "days": "{value} days",
-    "of": "{stock} of {target}",
-    "ofKcal": "{stock} of {target} kcal",
-    "short": "{amount} short",
-    "met": "Target met",
-    "waterA11y": "{stock} of {target} litres",
-    "foodA11y": "{stock} of {target} kilocalories",
-    "petFoodA11y": "{stock} of {target}"
+    "heading": "储备情况",
+    "water": "水",
+    "food": "食物",
+    "days": "{value}天",
+    "of": "{stock} / {target}",
+    "ofKcal": "{stock} / {target} kcal",
+    "short": "还差{amount}",
+    "met": "已达到目标",
+    "waterA11y": "目标{target}升，现有{stock}升",
+    "foodA11y": "目标{target}千卡，现有{stock}千卡",
+    "petFoodA11y": "目标{target}，现有{stock}"
   },
   "arith": {
-    "people": "{count, plural, one {# person} other {# people}}",
+    "people": "{count, plural, other {#人}}",
     "term": "{item} × {amount}",
-    "waterTotal": "{terms} = {total} a day",
-    "foodTotal": "{terms} = {total} kcal a day"
+    "waterTotal": "{terms} = 每天{total}",
+    "foodTotal": "{terms} = 每天{total} kcal"
   },
   "petFood": {
-    "name": "{type, select, dog {Dog food} cat {Cat food} other {Pet food}}",
-    "detail": "{stock} at {perDay} a day",
+    "name": "{type, select, dog {狗粮} cat {猫粮} other {宠物粮}}",
+    "detail": "{stock}，每天{perDay}",
     "stockOnly": "{stock}"
   },
   "gap": {
-    "heading": "{days, plural, one {To reach # day} other {To reach # days}}",
-    "count": "{count, plural, one {# gap} other {# gaps}}",
-    "allMet": "Your {days}-day target is met",
+    "heading": "{days, plural, other {要达到#天}}",
+    "count": "{count, plural, other {#项缺口}}",
+    "allMet": "已达到{days}天的目标",
     "water": {
-      "title": "Add {amount} of water",
-      "example": "For example {quantity} of {volume}"
+      "title": "补充{amount}的水",
+      "example": "例如{quantity}，每份{volume}"
     },
     "food": {
-      "title": "Add {amount} kcal of food",
-      "extra": "About {days, plural, one {one more day} other {# more days}} for your household"
+      "title": "补充{amount} kcal的食物",
+      "extra": "可让全家再多撑约{days, plural, other {#天}}"
     },
     "petFood": {
-      "title": "{type, select, dog {Add {amount} of dog food} cat {Add {amount} of cat food} other {Add {amount} of pet food}}"
+      "title": "{type, select, dog {补充{amount}的狗粮} cat {补充{amount}的猫粮} other {补充{amount}的宠物粮}}"
     },
     "essentials": {
-      "title": "{count, plural, one {# essential missing} other {# essentials missing}}",
-      "item": "{label}: {have} of {needed}",
-      "progress": "{met} of {total}"
+      "title": "{count, plural, other {缺少#项必备物品}}",
+      "item": "{label}：{have} / {needed}",
+      "progress": "{met} / {total}"
     },
     "notCounted": {
-      "title": "{kind, select, food {{count, plural, one {# food item not counted} other {# food items not counted}}} water {{count, plural, one {# water item not counted} other {# water items not counted}}} petFood {{count, plural, one {# pet food item not counted} other {# pet food items not counted}}} other {{count, plural, one {# item not counted} other {# items not counted}}}}",
-      "line": "{reason}: {names}",
+      "title": "{kind, select, food {{count, plural, other {#件食物未计入}}} water {{count, plural, other {#件饮用水未计入}}} petFood {{count, plural, other {#件宠物粮未计入}}} other {{count, plural, other {#件物品未计入}}}}",
+      "line": "{reason}：{names}",
       "reason": {
-        "noVolume": "Not counted in water cover yet",
-        "noKcal": "No kcal yet",
-        "noMass": "No weight yet",
-        "expired": "Expired"
+        "noVolume": "尚未计入饮用水天数",
+        "noKcal": "还没有填写 kcal",
+        "noMass": "还没有填写重量",
+        "expired": "已过期"
       }
     }
   },
   "expiring": {
-    "heading": "Expiring soon",
-    "seeAll": "See all {count}",
-    "empty": "Nothing expires in the next {days} days",
-    "expired": "Expired",
-    "today": "Today",
-    "days": "{count, plural, one {# day} other {# days}}",
-    "refillDue": "Refill due",
-    "refillIn": "Refill {days}",
-    "ago": "{count, plural, one {# day ago} other {# days ago}}"
+    "heading": "即将到期",
+    "seeAll": "查看全部{count}项",
+    "empty": "未来{days}天内没有到期的物品",
+    "expired": "已过期",
+    "today": "今天",
+    "days": "{count, plural, other {#天}}",
+    "refillDue": "该换水了",
+    "refillIn": "{days}后换水",
+    "ago": "{count, plural, other {#天前}}"
   },
   "reminders": {
-    "a11y": "Reminders",
-    "heading": "Reminders",
-    "kitTitle": "Time for your kit review",
-    "kitDetail": "About 10 minutes",
-    "many": "{first} and {count, plural, one {# more} other {# more}}",
-    "expiresIn": "{days, plural, =0 {Expires today} one {Expires in # day} other {Expires in # days}}",
-    "expired": "Expired {days, plural, one {# day} other {# days}} ago",
-    "refillIn": "{days, plural, =0 {Refill due today} one {Refill due in # day} other {Refill due in # days}}",
-    "refillOverdue": "Refill was due {days, plural, one {# day} other {# days}} ago",
-    "dismissA11y": "Dismiss reminder: {name}",
-    "more": "{count, plural, one {# more reminder} other {# more reminders}}"
+    "a11y": "提醒",
+    "heading": "提醒",
+    "kitTitle": "该做储备检查了",
+    "kitDetail": "约需10分钟",
+    "many": "{first}，另有{count, plural, other {#项}}",
+    "expiresIn": "{days, plural, =0 {今天到期} other {#天后到期}}",
+    "expired": "已过期{days, plural, other {#天}}",
+    "refillIn": "{days, plural, =0 {今天该换水} other {#天后该换水}}",
+    "refillOverdue": "已逾期{days, plural, other {#天}}未换水",
+    "dismissA11y": "忽略提醒：{name}",
+    "more": "{count, plural, other {还有#条提醒}}"
   },
   "empty": {
-    "headline": "Nothing added yet",
-    "covered": "0 of {days} days covered",
-    "body": "Add what you already have at home. Most households are further along than they think.",
-    "scan": "Scan your first item",
-    "checklist": "Start from the recommended checklist",
-    "byHand": "Or add an item by hand",
-    "saveFailed": "Could not save. Free some space and try again."
+    "headline": "还没有添加任何物品",
+    "covered": "目标{days}天，已够用0天",
+    "body": "先把家里已有的东西加进来。多数家庭的储备比想象中更充足。",
+    "scan": "扫描第一件物品",
+    "checklist": "从推荐清单开始",
+    "byHand": "或手动添加物品",
+    "saveFailed": "无法保存。请释放一些存储空间后重试。"
   }
 }

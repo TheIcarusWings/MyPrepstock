@@ -1,66 +1,65 @@
 {
-  "_status": "untranslated",
-  "title": "Kit review",
-  "close": "Close",
-  "saved": "Saved as you go",
-  "subtitle": "{months, plural, =1 {Monthly check} =6 {Six-monthly check} =12 {Yearly check} other {Check every # months}} · started {date}",
+  "title": "Przegląd zapasów",
+  "close": "Zamknij",
+  "saved": "Zapisywane na bieżąco",
+  "subtitle": "{months, plural, =1 {Przegląd co miesiąc} =6 {Przegląd co pół roku} =12 {Przegląd co rok} one {Przegląd co miesiąc} few {Przegląd co # miesiące} many {Przegląd co # miesięcy} other {Przegląd co # miesiąca}} · rozpoczęty {date}",
   "progress": {
-    "done": "{done} of {total} checks done",
-    "minutesLeft": "About {minutes} minutes left"
+    "done": "Wykonano {done} z {total} kontroli",
+    "minutesLeft": "Zostało około {minutes} min"
   },
   "sections": {
-    "places": "Confirm quantities, shelf by shelf",
-    "dates": "Check dates",
-    "supplies": "Water, light and power",
-    "note": "Note for next time"
+    "places": "Potwierdź ilości, półka po półce",
+    "dates": "Sprawdź daty",
+    "supplies": "Woda, światło i zasilanie",
+    "note": "Notatka na następny raz"
   },
   "check": {
-    "checked": "{title} checked",
-    "notChecked": "{title} not checked yet",
+    "checked": "{title}: sprawdzone",
+    "notChecked": "{title}: jeszcze niesprawdzone",
     "loc": {
-      "confirmed": "{count, plural, one {# batch} other {# batches}} confirmed",
-      "toCheck": "{count, plural, one {# batch} other {# batches}} to check",
-      "empty": "Nothing stored here",
-      "removed": "Place removed"
+      "confirmed": "{count, plural, one {# partia potwierdzona} few {# partie potwierdzone} many {# partii potwierdzonych} other {# partii potwierdzonej}}",
+      "toCheck": "{count, plural, one {# partia do sprawdzenia} few {# partie do sprawdzenia} many {# partii do sprawdzenia} other {# partii do sprawdzenia}}",
+      "empty": "Nic tu nie przechowujesz",
+      "removed": "Miejsce usunięte"
     },
     "dates": {
-      "title": "Use or replace what is due",
-      "expired": "{count} expired",
-      "within": "{count} within {days} days",
-      "none": "Nothing is due in the next {days} days",
-      "open": "Open the Expiring list"
+      "title": "Zużyj lub wymień to, co ma termin",
+      "expired": "{count} po terminie",
+      "within": "{count} w ciągu {days, plural, one {# dnia} few {# dni} many {# dni} other {# dnia}}",
+      "none": "Nic nie ma terminu w ciągu {days, plural, one {# dnia} few {# dni} many {# dni} other {# dnia}}",
+      "open": "Otwórz listę terminów"
     },
     "waterRefill": {
-      "title": "Refill self-filled water",
-      "detail": "{count, plural, one {# container} other {# containers}}, filled {filled} · due {due}",
-      "detailCount": "{count, plural, one {# container} other {# containers}}"
+      "title": "Wymień wodę napełnianą samodzielnie",
+      "detail": "{count, plural, one {# pojemnik} few {# pojemniki} many {# pojemników} other {# pojemnika}}, napełniono {filled} · termin {due}",
+      "detailCount": "{count, plural, one {# pojemnik} few {# pojemniki} many {# pojemników} other {# pojemnika}}"
     },
     "lightPower": {
-      "title": "Test torch and spare batteries",
-      "detail": "{items}. Switch on for 10 seconds",
-      "hint": "Switch on for 10 seconds"
+      "title": "Sprawdź latarkę i zapasowe baterie",
+      "detail": "{items}. Włącz na 10 sekund",
+      "hint": "Włącz na 10 sekund"
     },
     "essentials": {
-      "title": "Review the essentials checklist",
-      "detail": "{met} of {total}",
-      "missing": "{met} of {total} · missing: {items}",
-      "more": "{items} and {count} more"
+      "title": "Przejrzyj listę podstawowych rzeczy",
+      "detail": "{met} z {total}",
+      "missing": "{met} z {total} · brakuje: {items}",
+      "more": "{items} i {count} więcej"
     }
   },
   "note": {
-    "label": "Note for next time",
-    "placeholder": "Optional, for example what to buy"
+    "label": "Notatka na następny raz",
+    "placeholder": "Opcjonalnie, np. co kupić"
   },
   "footer": {
-    "next": "Next review after this one: {date}",
-    "markDone": "Mark review done"
+    "next": "Następny przegląd po tym: {date}",
+    "markDone": "Zakończ przegląd"
   },
   "error": {
-    "save": "Could not save. Try again."
+    "save": "Nie udało się zapisać. Spróbuj ponownie."
   },
   "done": {
-    "title": "Review done",
-    "completed": "Completed {date}",
-    "next": "Next review: {date}"
+    "title": "Przegląd zakończony",
+    "completed": "Ukończono {date}",
+    "next": "Następny przegląd: {date}"
   }
 }

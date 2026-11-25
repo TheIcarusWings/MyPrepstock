@@ -1,68 +1,67 @@
 {
-  "_status": "untranslated",
-  "title": "Scan",
-  "titleMd": "Scan barcode",
+  "title": "スキャン",
+  "titleMd": "バーコードをスキャン",
   "close": {
-    "a11y": "Close scanner"
+    "a11y": "スキャナーを閉じる"
   },
   "offline": {
-    "chip": "Offline",
-    "a11y": "Offline. Scanning works. Known products fill in from this phone.",
-    "card": "Scanning works offline. Products you have scanned before fill in from this phone. A new one can be named by hand and completed later.",
-    "cardMd": "You are offline. Scanning still works: products you have scanned before fill in from this phone. A new one can be named by hand and completed later."
+    "chip": "オフライン",
+    "a11y": "オフラインです。スキャンは使えます。登録済みの商品は、このスマートフォンから自動入力されます。",
+    "card": "スキャンはオフラインでも使えます。以前にスキャンした商品は、このスマートフォンから自動入力されます。新しい商品は手入力で名前を付けて、あとから補えます。",
+    "cardMd": "オフラインですが、スキャンは使えます。以前にスキャンした商品は、このスマートフォンから自動入力されます。新しい商品は手入力で名前を付けて、あとから補えます。"
   },
   "viewfinder": {
-    "a11y": "Camera viewfinder. Hold the barcode inside the frame."
+    "a11y": "カメラのファインダー。バーコードを枠の中に合わせてください。"
   },
   "hint": {
-    "title": "Point at the barcode on the pack",
-    "body": "It is read automatically. No need to tap."
+    "title": "パッケージのバーコードに向けてください",
+    "body": "自動で読み取ります。タップは不要です。"
   },
   "torch": {
     "on": {
-      "a11y": "Turn torch on"
+      "a11y": "ライトをオンにする"
     },
     "off": {
-      "a11y": "Turn torch off"
+      "a11y": "ライトをオフにする"
     }
   },
   "manual": {
-    "button": "Enter barcode manually",
-    "buttonMd": "Enter manually",
-    "title": "Enter barcode manually",
-    "label": "Barcode number",
-    "help": "Type the digits under the bars: 8 to 14 numbers.",
-    "submit": "Continue",
-    "error": "That does not look like a barcode. Check the number under the bars.",
-    "useAnyway": "Use it anyway"
+    "button": "バーコードを手入力",
+    "buttonMd": "手入力",
+    "title": "バーコードを手入力",
+    "label": "バーコード番号",
+    "help": "バーの下の数字を入力してください（8〜14桁）。",
+    "submit": "次へ",
+    "error": "バーコードではないようです。バーの下の数字を確認してください。",
+    "useAnyway": "このまま使う"
   },
   "noBarcode": {
-    "button": "Add without barcode",
-    "sheetTitle": "Add without barcode",
-    "item": "An item",
-    "water": "A water container you fill yourself"
+    "button": "バーコードなしで追加",
+    "sheetTitle": "バーコードなしで追加",
+    "item": "アイテム",
+    "water": "自分で汲む水の容器"
   },
   "denied": {
-    "title": "Camera access is off",
-    "why": "MyPrepstock uses the camera only to read barcodes. No photos are taken and nothing is uploaded.",
-    "howSettings": "You can turn it on in Settings, or type the number under the barcode instead.",
-    "howBrowser": "You can turn it on in your browser's site settings for this page, or type the number under the barcode instead.",
-    "openSettings": "Open Settings"
+    "title": "カメラへのアクセスがオフです",
+    "why": "MyPrepstockは、バーコードの読み取りにだけカメラを使います。写真は撮影されず、何もアップロードされません。",
+    "howSettings": "設定でオンにするか、バーコードの下の数字を入力してください。",
+    "howBrowser": "ブラウザーのこのページのサイト設定でオンにするか、バーコードの下の数字を入力してください。",
+    "openSettings": "設定を開く"
   },
   "noCamera": {
-    "title": "No camera available",
-    "body": "MyPrepstock could not find a camera it can use. Type the number under the barcode instead."
+    "title": "使えるカメラがありません",
+    "body": "MyPrepstockが使えるカメラが見つかりませんでした。バーコードの下の数字を入力してください。"
   },
   "cameraInUse": {
-    "title": "The camera is busy",
-    "body": "Another app is using the camera. Close it and come back, or type the number under the barcode instead."
+    "title": "カメラが使用中です",
+    "body": "ほかのアプリがカメラを使っています。そのアプリを閉じてから戻るか、バーコードの下の数字を入力してください。"
   },
   "engineFailed": {
-    "title": "The barcode reader could not start",
-    "body": "Type the number under the barcode instead. Restarting the app may fix the reader."
+    "title": "バーコードリーダーを起動できませんでした",
+    "body": "バーコードの下の数字を入力してください。アプリを再起動すると直る場合があります。"
   },
   "result": {
-    "read": "Barcode read: {barcode}",
-    "scanAgain": "Scan again"
+    "read": "バーコードを読み取りました：{barcode}",
+    "scanAgain": "もう一度スキャン"
   }
 }

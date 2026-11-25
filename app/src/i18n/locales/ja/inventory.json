@@ -1,68 +1,67 @@
 {
-  "_status": "untranslated",
-  "title": "Inventory",
-  "header": "{products, plural, one {# product} other {# products}} · {batches, plural, one {# batch} other {# batches}} · {locations, plural, one {# location} other {# locations}}",
+  "title": "在庫",
+  "header": "{products, plural, other {#商品}}・{batches, plural, other {#ロット}}・{locations, plural, other {#か所}}",
   "add": {
-    "a11y": "Add item manually"
+    "a11y": "手入力で追加"
   },
   "search": {
-    "placeholder": "Search name or barcode",
-    "a11y": "Search inventory",
-    "clear": "Clear search"
+    "placeholder": "名前またはバーコードで検索",
+    "a11y": "在庫を検索",
+    "clear": "検索をクリア"
   },
   "filter": {
-    "button": "Filter",
-    "a11y": "{count, plural, =0 {Filter and sort: location, sort order, to complete, checklist items} one {Filter and sort, # filter active} other {Filter and sort, # filters active}}",
-    "title": "Filter and sort",
-    "location": "Location",
-    "allLocations": "All locations",
-    "sort": "Sort",
-    "toComplete": "To complete only",
-    "checklist": "Checklist items only"
+    "button": "絞り込み",
+    "a11y": "{count, plural, =0 {絞り込みと並べ替え：保管場所、並び順、要入力のみ、チェックリスト項目のみ} other {絞り込みと並べ替え、#件の条件を適用中}}",
+    "title": "絞り込みと並べ替え",
+    "location": "保管場所",
+    "allLocations": "すべての場所",
+    "sort": "並び順",
+    "toComplete": "要入力のみ",
+    "checklist": "チェックリスト項目のみ"
   },
   "sort": {
-    "name": "Name",
-    "expiry": "Earliest expiry",
-    "added": "Recently added"
+    "name": "名前順",
+    "expiry": "期限が近い順",
+    "added": "追加が新しい順"
   },
   "chips": {
-    "a11y": "Filter by category",
-    "all": "All"
+    "a11y": "カテゴリで絞り込み",
+    "all": "すべて"
   },
   "group": {
-    "summary": "{count, plural, one {# product} other {# products}}",
-    "summaryWater": "{count, plural, one {# product} other {# products}} · {volume}",
-    "summaryKcal": "{count, plural, one {# product} other {# products}} · {kcal} kcal"
+    "summary": "{count, plural, other {#商品}}",
+    "summaryWater": "{count, plural, other {#商品}}・{volume}",
+    "summaryKcal": "{count, plural, other {#商品}}・{kcal}kcal"
   },
   "row": {
-    "selfFilled": "{name} (self-filled)",
-    "batches": "{count, plural, one {# batch} other {# batches}}",
-    "noKcal": "no kcal",
-    "toComplete": "To complete"
+    "selfFilled": "{name}（汲み置き）",
+    "batches": "{count, plural, other {#ロット}}",
+    "noKcal": "kcalなし",
+    "toComplete": "要入力"
   },
   "badge": {
-    "expired": "Expired",
-    "days": "{count, plural, =0 {Today} one {# day} other {# days}}",
-    "noExpiry": "No expiry",
-    "refillOverdue": "Refill overdue",
-    "refillIn": "Refill {count, plural, =0 {today} one {in # day} other {in # days}}",
-    "refillOn": "Refill {month}",
+    "expired": "期限切れ",
+    "days": "{count, plural, =0 {今日} other {あと#日}}",
+    "noExpiry": "期限なし",
+    "refillOverdue": "入れ替え時期超過",
+    "refillIn": "入れ替え{count, plural, =0 {今日} other {あと#日}}",
+    "refillOn": "{month}に入れ替え",
     "a11y": {
-      "expiresIn": "Expires {count, plural, =0 {today} one {in # day} other {in # days}}",
-      "expiresOn": "Expires {month}"
+      "expiresIn": "期限は{count, plural, =0 {今日です} other {あと#日です}}",
+      "expiresOn": "期限は{month}です"
     }
   },
   "empty": {
-    "title": "No items yet",
-    "body": "Scan a barcode and the name fills in for you. Things without a barcode, like a torch or a first-aid kit, are typed in once and remembered.",
-    "scan": "Scan barcode",
-    "add": "Add manually"
+    "title": "まだアイテムがありません",
+    "body": "バーコードをスキャンすると、名前が自動で入ります。懐中電灯や救急セットのようにバーコードのないものは、一度入力すれば覚えてくれます。",
+    "scan": "バーコードをスキャン",
+    "add": "手入力で追加"
   },
   "noResults": {
-    "titleQuery": "No items match \"{query}\"",
-    "titleFilters": "No items match these filters",
-    "filtered": "Filtered to {filters}.",
-    "essentialMissing": "It is on your essentials checklist as missing.",
-    "clear": "Clear search and filters"
+    "titleQuery": "「{query}」に一致するアイテムはありません",
+    "titleFilters": "この条件に一致するアイテムはありません",
+    "filtered": "絞り込み条件：{filters}。",
+    "essentialMissing": "必須アイテムのチェックリストで不足している項目です。",
+    "clear": "検索と絞り込みを解除"
   }
 }

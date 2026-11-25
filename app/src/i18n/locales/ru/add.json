@@ -1,186 +1,185 @@
 {
-  "_status": "untranslated",
   "nav": {
-    "back": "Back",
-    "startOver": "Start over"
+    "back": "Назад",
+    "startOver": "Начать заново"
   },
   "chips": {
-    "a11y": "Your answers so far. Tap one to change it",
-    "noExpiry": "No expiry",
-    "filled": "Filled {date}",
-    "container": "{count} × {size} L"
+    "a11y": "Ваши ответы. Нажмите на любой, чтобы изменить его",
+    "noExpiry": "Без срока",
+    "filled": "Налито {date}",
+    "container": "{count} × {size} L"
   },
-  "resolving": "Looking up this barcode…",
+  "resolving": "Ищем этот штрихкод…",
   "found": {
-    "recognised": "Recognised from this phone · works offline",
-    "fromOff": "Found in Open Food Facts",
-    "barcode": "Barcode {barcode}",
-    "have": "You have {batches, plural, one {# batch} other {# batches}} · {quantity}",
-    "haveNone": "You have none of this yet",
-    "kept": "Kept as {category}, in {unit}, usually in the {location}. We will only ask the date and how many.",
-    "keptNoPlace": "Kept as {category}, in {unit}. We will ask the date, how many and where.",
-    "newBody": "The name comes from Open Food Facts and is saved on this phone. You can change it later.",
-    "addMore": "Yes, add more",
-    "addIt": "Yes, add it",
-    "notThis": "Not this?"
+    "recognised": "Узнали по данным на этом телефоне · работает офлайн",
+    "fromOff": "Найдено в Open Food Facts",
+    "barcode": "Штрихкод {barcode}",
+    "have": "У вас уже {batches, plural, one {# партия} few {# партии} many {# партий} other {# партии}} · {quantity}",
+    "haveNone": "Такого товара у вас ещё нет",
+    "kept": "Категория: «{category}», единица: {unit}, обычно хранится: {location}. Спросим только дату и количество.",
+    "keptNoPlace": "Категория: «{category}», единица: {unit}. Спросим дату, количество и место хранения.",
+    "newBody": "Название взято из Open Food Facts и сохранено на этом телефоне. Позже его можно изменить.",
+    "addMore": "Да, добавить ещё",
+    "addIt": "Да, добавить",
+    "notThis": "Это не он?"
   },
   "nf": {
-    "title": "We don’t know this product yet",
+    "title": "Мы пока не знаем этот товар",
     "offline": {
-      "title": "New barcode, saved",
-      "body": "This product has not been scanned on this phone before, and the name cannot be looked up without internet. Give it a name and carry on. Details are suggested next time the app is open and online, and never overwrite what you typed."
+      "title": "Новый штрихкод сохранён",
+      "body": "Этот товар ещё не сканировался на этом телефоне, а без интернета название найти нельзя. Дайте ему название и продолжайте. Подробности предложим, когда приложение будет открыто при наличии сети; они никогда не заменят то, что вы ввели сами."
     },
     "slow": {
-      "title": "The lookup is taking too long",
-      "body": "The name could not be looked up in time. Give it a name and carry on. Details are suggested next time the app is open and online, and never overwrite what you typed."
+      "title": "Поиск идёт слишком долго",
+      "body": "Название не удалось найти вовремя. Дайте товару название и продолжайте. Подробности предложим, когда приложение будет открыто при наличии сети; они никогда не заменят то, что вы ввели сами."
     },
     "online": {
-      "body": "Open Food Facts has no entry for this barcode. Give it a name and this phone will remember it, so the next scan fills in by itself."
+      "body": "В Open Food Facts нет записи об этом штрихкоде. Дайте товару название, и телефон его запомнит: при следующем сканировании всё заполнится само."
     },
     "lookupOff": {
-      "body": "Online lookup is off. Give it a name and this phone will remember it."
+      "body": "Поиск в интернете выключен. Дайте товару название, и телефон его запомнит."
     },
-    "nameIt": "Name it",
-    "scanAgain": "Scan again",
-    "addToOff": "Add it to Open Food Facts later (optional)"
+    "nameIt": "Дать название",
+    "scanAgain": "Сканировать снова",
+    "addToOff": "Добавить в Open Food Facts позже (по желанию)"
   },
   "name": {
-    "title": "What is it?",
-    "hint": "The name you would use at home. You can change it later.",
-    "placeholder": "For example: Velas",
-    "continue": "Continue",
-    "size": "Size of one container",
-    "sizes": "Container size",
-    "other": "Other",
-    "otherLabel": "Litres in one container",
-    "barcode": "Barcode {barcode}"
+    "title": "Что это?",
+    "hint": "Название, которым вы пользуетесь дома. Позже его можно изменить.",
+    "placeholder": "Например: Свечи",
+    "continue": "Далее",
+    "size": "Размер одной ёмкости",
+    "sizes": "Размер ёмкости",
+    "other": "Другой",
+    "otherLabel": "Литров в одной ёмкости",
+    "barcode": "Штрихкод {barcode}"
   },
   "water": {
-    "defaultName": "Jerrican {size} L"
+    "defaultName": "Канистра {size} L"
   },
   "cat": {
-    "title": "Which category?",
-    "hint": "One tap. This decides what it counts toward."
+    "title": "Какая категория?",
+    "hint": "Одно нажатие. От неё зависит, в какой расчёт попадёт товар."
   },
   "exp": {
-    "title": "When does it expire?",
-    "hint": "Tap a month. The day is set to the end of that month.",
-    "hintExact": "Exact date is on: pick the month, then the day.",
-    "plus6": "+6 mo",
-    "plus12": "+1 yr",
-    "plus24": "+2 yr",
-    "yearPrev": "Previous year",
-    "yearNext": "Next year",
-    "none": "No expiry",
-    "exact": "Exact date"
+    "title": "Когда истекает срок годности?",
+    "hint": "Нажмите на месяц. Днём будет последнее число этого месяца.",
+    "hintExact": "Включена точная дата: выберите месяц, затем день.",
+    "plus6": "+6 мес.",
+    "plus12": "+1 год",
+    "plus24": "+2 года",
+    "yearPrev": "Предыдущий год",
+    "yearNext": "Следующий год",
+    "none": "Без срока",
+    "exact": "Точная дата"
   },
   "day": {
-    "title": "Which day?",
-    "hint": "{month} · tap the day printed on the label."
+    "title": "Какой день?",
+    "hint": "{month} · нажмите на день, указанный на этикетке."
   },
   "fill": {
-    "title": "When did you fill it?",
-    "hint": "Self-filled water is rotated {months, plural, one {# month} other {# months}} after the fill date.",
-    "today": "Today",
-    "yesterday": "Yesterday",
-    "weekAgo": "A week ago",
+    "title": "Когда вы налили воду?",
+    "hint": "Налитую вами воду нужно обновлять через {months, plural, one {# месяц} few {# месяца} many {# месяцев} other {# месяца}} после даты налива.",
+    "today": "Сегодня",
+    "yesterday": "Вчера",
+    "weekAgo": "Неделю назад",
     "row": "{label} · {date}",
-    "refillBy": "refill by {date}",
-    "another": "Another date",
-    "anotherLabel": "Fill date"
+    "refillBy": "обновить до {date}",
+    "another": "Другая дата",
+    "anotherLabel": "Дата налива"
   },
   "qty": {
-    "title": "How many?",
-    "titleWater": "How many containers?",
-    "hint": "Count what you are putting away now.",
-    "fewer": "Fewer",
-    "more": "More",
-    "value": "Quantity",
-    "packs": "Quick amounts",
-    "done": "Done",
+    "title": "Сколько?",
+    "titleWater": "Сколько ёмкостей?",
+    "hint": "Посчитайте то, что вы убираете на хранение сейчас.",
+    "fewer": "Меньше",
+    "more": "Больше",
+    "value": "Количество",
+    "packs": "Быстрый выбор",
+    "done": "Готово",
     "helper": {
-      "water": "{count} × {size} L = {total} L, about {days} days of water. Each container keeps its fill date.",
-      "volume": "{quantity} = {total}, about {days} days of water for your household.",
-      "default": "You can change the unit under Add details."
+      "water": "{count} × {size} L = {total} L, воды примерно на {days} дн. У каждой ёмкости своя дата налива.",
+      "volume": "{quantity} = {total}, воды для вашей семьи примерно на {days} дн.",
+      "default": "Единицу измерения можно изменить в разделе «Добавить подробности»."
     }
   },
   "loc": {
-    "title": "Where will you keep it?",
-    "hint": "One tap. Next time this product goes here without asking.",
-    "lastUsed": "Last used",
-    "usual": "Usual place",
-    "new": "New location",
-    "newLabel": "Name of the new place",
-    "newAdd": "Add"
+    "title": "Где вы будете это хранить?",
+    "hint": "Одно нажатие. В следующий раз этот товар попадёт сюда без вопросов.",
+    "lastUsed": "Последнее",
+    "usual": "Обычное место",
+    "new": "Новое место",
+    "newLabel": "Название нового места",
+    "newAdd": "Добавить"
   },
   "saved": {
-    "title": "Added",
-    "saving": "Saving…",
-    "failed": "Could not save. Free some space and try again.",
-    "retry": "Try again",
+    "title": "Добавлено",
+    "saving": "Сохраняем…",
+    "failed": "Не удалось сохранить. Освободите место и повторите попытку.",
+    "retry": "Повторить",
     "line": {
       "dated": "{quantity} · {location} · {when}",
-      "water": "{count} × {size} L jerrican · {when}"
+      "water": "{count} × канистра {size} L · {when}"
     },
     "when": {
-      "expires": "Expires {date}",
-      "none": "No expiry",
-      "filled": "filled {date} · refill by {refill}"
+      "expires": "Годен до {date}",
+      "none": "Без срока",
+      "filled": "налито {date} · обновить до {refill}"
     },
     "batch": {
-      "merged": "Added to your {location} batch ({date}): {before} → {after} {unit}",
-      "new": "New batch · {location} · {date}",
-      "newProduct": "New product · first batch",
-      "filledDate": "filled {date}"
+      "merged": "Добавлено в существующую партию ({location}, {date}): {before} → {after} {unit}",
+      "new": "Новая партия · {location} · {date}",
+      "newProduct": "Новый товар · первая партия",
+      "filledDate": "налито {date}"
     },
     "sub": {
-      "merged": "Same expiry date and same place, so it joins the existing batch",
-      "mergedFilled": "Same fill date and same place, so it joins the existing batch",
-      "newBatch": "Different date or place from your existing batches",
-      "foundNew": "Name and size from Open Food Facts, saved on this device",
-      "offline": "Barcode saved. Details are suggested when you are next online",
-      "online": "Barcode remembered on this phone",
-      "manual": "No barcode. Remembered by name",
-      "water": "{location} · each container keeps its fill date for rotation"
+      "merged": "Тот же срок годности и то же место, поэтому товар присоединён к существующей партии",
+      "mergedFilled": "Та же дата налива и то же место, поэтому товар присоединён к существующей партии",
+      "newBatch": "Дата или место отличаются от ваших прежних партий",
+      "foundNew": "Название и размер из Open Food Facts, сохранены на этом устройстве",
+      "offline": "Штрихкод сохранён. Подробности предложим, когда вы снова будете онлайн",
+      "online": "Штрихкод запомнен на этом телефоне",
+      "manual": "Без штрихкода. Запоминается по названию",
+      "water": "{location} · у каждой ёмкости своя дата налива для ротации"
     },
     "cover": {
-      "water": "Water cover: {before} → {after} days",
-      "food": "Food cover: {before} → {after} days",
-      "ofTarget": "{stock} of {target}",
-      "met": "{amounts}. Your {days}-day {resource} target is met",
-      "short": "{amounts}. {short} still short",
-      "resource": "{resource, select, water {water} other {food}}",
-      "notCountedWater": "Not counted in water cover yet",
-      "notCountedWaterSub": "Add the volume under details and it will count",
-      "notCountedFood": "Not counted in food cover yet",
-      "notCountedFoodSub": "Add kcal under details and it will count. Food stays at {days} days",
-      "unchanged": "Water and food cover unchanged",
-      "unchangedSub": "This category counts toward the essentials checklist"
+      "water": "Запас воды: {before} → {after} дн.",
+      "food": "Запас еды: {before} → {after} дн.",
+      "ofTarget": "{stock} из {target}",
+      "met": "{amounts}. Цель по {resource} на {days} дн. достигнута",
+      "short": "{amounts}. Всё ещё не хватает: {short}",
+      "resource": "{resource, select, water {воде} other {еде}}",
+      "notCountedWater": "Пока не учитывается в запасе воды",
+      "notCountedWaterSub": "Укажите объём в подробностях, и товар будет учитываться",
+      "notCountedFood": "Пока не учитывается в запасе еды",
+      "notCountedFoodSub": "Укажите ккал в подробностях, и товар будет учитываться. Запас еды пока на {days} дн.",
+      "unchanged": "Запас воды и еды не изменился",
+      "unchangedSub": "Эта категория входит в список необходимого"
     },
     "usual": {
-      "question": "Make {location} the usual place for {name}?",
-      "yes": "Yes",
-      "notNow": "Not now",
-      "changed": "{location} is now the usual place for this product.",
-      "kept": "{location} stays the usual place."
+      "question": "Сделать место «{location}» обычным для товара «{name}»?",
+      "yes": "Да",
+      "notNow": "Не сейчас",
+      "changed": "Место «{location}» теперь обычное для этого товара.",
+      "kept": "Место «{location}» остаётся обычным."
     },
-    "scanNext": "Scan next",
-    "done": "Done"
+    "scanNext": "Сканировать следующий",
+    "done": "Готово"
   },
   "details": {
-    "title": "Add details",
-    "hint": "Optional: a note, kcal, unit",
-    "note": "Note",
-    "unit": "Unit",
-    "volume": "Volume of one unit",
-    "volumeHint": "For example 1.5 L or 500 ml",
-    "mass": "Weight of one unit",
-    "massHint": "For example 500 g or 1 kg",
-    "kcal": "Energy of one unit (kcal)",
-    "exactDay": "Exact expiry day",
-    "save": "Save details",
-    "savedMessage": "Details saved. They count from now on.",
-    "invalid": "Check the highlighted fields.",
-    "failed": "Could not save. Free some space and try again."
+    "title": "Добавить подробности",
+    "hint": "По желанию: заметка, ккал, единица",
+    "note": "Заметка",
+    "unit": "Единица",
+    "volume": "Объём одной единицы",
+    "volumeHint": "Например, 1,5 L или 500 ml",
+    "mass": "Вес одной единицы",
+    "massHint": "Например, 500 g или 1 kg",
+    "kcal": "Калорийность одной единицы (ккал)",
+    "exactDay": "Точный день срока годности",
+    "save": "Сохранить подробности",
+    "savedMessage": "Подробности сохранены. Теперь они учитываются.",
+    "invalid": "Проверьте выделенные поля.",
+    "failed": "Не удалось сохранить. Освободите место и повторите попытку."
   }
 }

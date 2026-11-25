@@ -1,26 +1,25 @@
 {
-  "_status": "untranslated",
   "upgradeFailed": {
-    "title": "Could not update your data",
-    "body": "MyPrepstock could not finish updating the data saved on this phone. Nothing was deleted.",
-    "retry": "Retry",
-    "export": "Export what can be read",
-    "exportFailed": "Could not share the file"
+    "title": "Не удалось обновить ваши данные",
+    "body": "MyPrepstock не смог завершить обновление данных, сохранённых на этом телефоне. Ничего не удалено.",
+    "retry": "Повторить",
+    "export": "Экспортировать то, что можно прочитать",
+    "exportFailed": "Не удалось отправить файл"
   },
   "newerVersion": {
-    "title": "This data was saved by a newer version",
-    "body": "Update MyPrepstock to open it."
+    "title": "Эти данные сохранены в более новой версии",
+    "body": "Обновите MyPrepstock, чтобы их открыть."
   },
   "unavailable": {
-    "title": "Your browser is not letting MyPrepstock store data",
-    "body": "This happens in some private browsing windows. Open MyPrepstock in a normal window, or allow this site to store data."
+    "title": "Браузер не разрешает MyPrepstock хранить данные",
+    "body": "Так бывает в некоторых окнах приватного просмотра. Откройте MyPrepstock в обычном окне или разрешите этому сайту хранить данные."
   },
   "restore": {
-    "title": "We found a safety copy",
-    "summary": "From {date} · {products, plural, one {# product} other {# products}}, {batches, plural, one {# batch} other {# batches}}",
-    "body": "Your items were not found on this phone, but an automatic safety copy was.",
-    "restore": "Restore",
-    "startFresh": "Start fresh",
-    "failed": "Could not restore the safety copy. Try again, or start fresh."
+    "title": "Найдена страховочная копия",
+    "summary": "От {date} · {products, plural, one {# товар} few {# товара} many {# товаров} other {# товара}}, {batches, plural, one {# партия} few {# партии} many {# партий} other {# партии}}",
+    "body": "Ваши товары на этом телефоне не найдены, но есть автоматическая страховочная копия.",
+    "restore": "Восстановить",
+    "startFresh": "Начать с нуля",
+    "failed": "Не удалось восстановить страховочную копию. Повторите попытку или начните с нуля."
   }
 }

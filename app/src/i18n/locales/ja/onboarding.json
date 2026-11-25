@@ -1,85 +1,93 @@
 {
-  "_status": "untranslated",
   "welcome": {
-    "title": "Know what you have, and how many days it lasts.",
-    "body": "Track your household's emergency supplies, see what to use before it expires, and check your cover against your target.",
-    "noAccount": { "lead": "No account needed.", "rest": "Open it and start." },
-    "offline": { "lead": "Works offline.", "rest": "Everything, every day." },
-    "private": { "lead": "Your inventory stays on this device.", "rest": "Only barcode lookups go online." },
-    "start": "Get started",
-    "footer": "Free and open source. No ads, no analytics."
+    "title": "何がどれだけあるか、何日もつかが分かります。",
+    "body": "世帯の防災備蓄を管理して、期限前に使うものを確認し、目標に対する備えの状況をチェックできます。",
+    "noAccount": {
+      "lead": "アカウント不要。",
+      "rest": "開くだけで始められます。"
+    },
+    "offline": {
+      "lead": "オフラインで使えます。",
+      "rest": "いつでも、すべての機能を。"
+    },
+    "private": {
+      "lead": "在庫データはこの端末の中だけに保存されます。",
+      "rest": "オンラインになるのは、バーコード検索だけです。"
+    },
+    "start": "はじめる",
+    "footer": "無料のオープンソース。広告も分析もありません。"
   },
-  "step": "Step {step} of {total}",
+  "step": "ステップ{step}／{total}",
   "household": {
-    "title": "Your household",
-    "intro": "Used to work out how much water and food you need. You can change it at any time.",
-    "continue": "Continue"
+    "title": "あなたの世帯",
+    "intro": "水と食料の必要量の計算に使います。いつでも変更できます。",
+    "continue": "次へ"
   },
   "people": {
-    "title": "People",
+    "title": "人数",
     "adults": {
-      "label": "Adults",
-      "detail": "{water} water and {kcal} a day each",
-      "less": "One adult fewer",
-      "more": "One adult more"
+      "label": "大人",
+      "detail": "1人1日あたり水{water}、{kcal}",
+      "less": "大人を1人減らす",
+      "more": "大人を1人増やす"
     },
     "children": {
-      "label": "Children",
-      "detail": "{water} water and {kcal} a day each",
-      "less": "One child fewer",
-      "more": "One child more"
+      "label": "子ども",
+      "detail": "1人1日あたり水{water}、{kcal}",
+      "less": "子どもを1人減らす",
+      "more": "子どもを1人増やす"
     }
   },
   "pets": {
-    "title": "Pets",
-    "count": "{count, plural, =0 {No pets} one {# pet} other {# pets}}",
-    "type": "Pet {n}: type",
-    "dog": "Dog",
-    "cat": "Cat",
-    "other": "Other",
-    "water": "Water a day",
-    "food": "Food a day",
-    "add": "Add a pet",
-    "addAnother": "Add another pet",
-    "remove": "Remove pet",
-    "removeA11y": "Remove pet {n}",
-    "footDog": "Typical amounts for a medium dog. Change them to match yours.",
-    "footCat": "Typical amounts for a cat. Change them to match yours.",
-    "footOther": "Enter the amounts for your pet.",
-    "footMixed": "Amounts are pre-filled by type. Change them to match your pets."
+    "title": "ペット",
+    "count": "{count, plural, =0 {ペットなし} other {#匹}}",
+    "type": "ペット{n}の種類",
+    "dog": "犬",
+    "cat": "猫",
+    "other": "その他",
+    "water": "1日の水",
+    "food": "1日のフード",
+    "add": "ペットを追加",
+    "addAnother": "ペットをもう1匹追加",
+    "remove": "ペットを削除",
+    "removeA11y": "ペット{n}を削除",
+    "footDog": "中型犬の一般的な量です。実際のペットに合わせて変更してください。",
+    "footCat": "猫の一般的な量です。実際のペットに合わせて変更してください。",
+    "footOther": "ペットに合わせた量を入力してください。",
+    "footMixed": "種類ごとの量が入力済みです。実際のペットに合わせて変更してください。"
   },
   "target": {
-    "title": "Days to cover",
-    "a11y": "Target days",
-    "days": "{count, plural, one {# day} other {# days}}",
-    "custom": "Custom",
-    "customLabel": "Number of days",
-    "foot": "Three days (72 hours) is the usual minimum. A week gives a comfortable margin.",
-    "anepc": "ANEPC recommends a reserve for at least 2–3 days; many households aim for 7 or more.",
-    "viewSource": "View source",
-    "card": "Your target for {count, plural, one {# day} other {# days}}",
-    "water": "water, at {perDay} a day",
-    "food": "food, at {perDay} a day"
+    "title": "備える日数",
+    "a11y": "目標日数",
+    "days": "{count, plural, other {#日}}",
+    "custom": "カスタム",
+    "customLabel": "日数",
+    "foot": "最低でも3日分（72時間）が目安です。1週間分あると余裕を持てます。",
+    "anepc": "ANEPCは少なくとも2〜3日分の備蓄を推奨しています。7日分以上を目指す世帯も多くあります。",
+    "viewSource": "出典を見る",
+    "card": "目標は{count, plural, other {#日分}}",
+    "water": "水（1日{perDay}）",
+    "food": "食料（1日{perDay}）"
   },
   "preferences": {
-    "title": "Preferences",
-    "intro": "Your country sets sensible defaults. Every value stays editable.",
-    "countrySection": "Country defaults",
-    "country": "Country",
-    "countrySheet": "Country",
-    "water": "Water per person, per day",
-    "waterA11y": "Water per person per day",
-    "waterLess": "Half a litre less",
-    "waterMore": "Half a litre more",
-    "essentials": "Essentials checklist",
-    "essentialsCount": "{count, plural, one {# item} other {# items}}",
-    "languageSection": "Language and units",
-    "language": "Language",
-    "languageSheet": "Language",
-    "units": "Units",
-    "metric": "Metric",
-    "imperial": "Imperial",
-    "remindersNote": "Reminders are offered later, when you save your first item with an expiry date.",
-    "finish": "Finish setup"
+    "title": "基本設定",
+    "intro": "お住まいの国に合わせて、適切な初期値が設定されます。どの値も変更できます。",
+    "countrySection": "国ごとの初期値",
+    "country": "国",
+    "countrySheet": "国",
+    "water": "1人1日あたりの水の量",
+    "waterA11y": "1人1日あたりの水の量",
+    "waterLess": "0.5リットル減らす",
+    "waterMore": "0.5リットル増やす",
+    "essentials": "必須アイテムのチェックリスト",
+    "essentialsCount": "{count, plural, other {#点}}",
+    "languageSection": "言語と単位",
+    "language": "言語",
+    "languageSheet": "言語",
+    "units": "単位",
+    "metric": "メートル法",
+    "imperial": "ヤード・ポンド法",
+    "remindersNote": "リマインダーは、期限付きの最初のアイテムを保存したときに、あらためてご案内します。",
+    "finish": "設定を完了"
   }
 }

@@ -1,7 +1,6 @@
 {
-  "_status": "untranslated",
-  "pantry": "Pantry",
-  "garage": "Garage",
-  "goBag": "Go bag",
-  "bathroom": "Bathroom"
+  "pantry": "食品庫",
+  "garage": "ガレージ",
+  "goBag": "非常持ち出し袋",
+  "bathroom": "浴室"
 }

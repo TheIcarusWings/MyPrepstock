@@ -1,127 +1,126 @@
 {
-  "_status": "untranslated",
   "addManually": {
-    "a11y": "Add item manually"
+    "a11y": "Добавить товар вручную"
   },
   "offline": {
-    "a11y": "Offline. Everything works. Only new barcode lookups wait for a connection."
+    "a11y": "Офлайн. Всё работает. Подключения ждут только поиски новых штрихкодов."
   },
   "household": {
-    "adults": "{count, plural, one {# adult} other {# adults}}",
-    "children": "{count, plural, one {# child} other {# children}}",
-    "summary": "{household} · {days}-day target"
+    "adults": "{count, plural, one {# взрослый} few {# взрослых} many {# взрослых} other {# взрослого}}",
+    "children": "{count, plural, one {# ребёнок} few {# ребёнка} many {# детей} other {# ребёнка}}",
+    "summary": "{household} · цель: {days} дн."
   },
   "pets": {
-    "dog": "{count, plural, one {# dog} other {# dogs}}",
-    "cat": "{count, plural, one {# cat} other {# cats}}",
-    "other": "{count, plural, one {# pet} other {# pets}}"
+    "dog": "{count, plural, one {# собака} few {# собаки} many {# собак} other {# собаки}}",
+    "cat": "{count, plural, one {# кошка} few {# кошки} many {# кошек} other {# кошки}}",
+    "other": "{count, plural, one {# питомец} few {# питомца} many {# питомцев} other {# питомца}}"
   },
   "readiness": {
-    "label": "Overall readiness",
-    "headline": "Covered for {days, plural, one {# day} other {# days}}",
-    "ofTarget": "of your {days}-day target",
-    "daysA11y": "{covered} of {target} days covered",
+    "label": "Общая готовность",
+    "headline": "Хватит на {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+    "ofTarget": "из вашей цели на {days} дн.",
+    "daysA11y": "Хватит на {covered} из {target} дн.",
     "limiting": {
-      "first": "{names} {count, plural, one {runs out first} other {run out first}}.",
-      "alsoLasts": "{name} would last {days, plural, one {# day} other {# days}}."
+      "first": "{names} {count, plural, one {закончится} few {закончатся} many {закончатся} other {закончатся}} раньше всего.",
+      "alsoLasts": "{name}: хватит на {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}."
     }
   },
   "resource": {
-    "water": "water",
-    "food": "food",
-    "petFood": "{type, select, dog {dog food} cat {cat food} other {pet food}}",
-    "and": "and"
+    "water": "вода",
+    "food": "еда",
+    "petFood": "{type, select, dog {корм для собак} cat {корм для кошек} other {корм для питомцев}}",
+    "and": "и"
   },
   "actions": {
-    "scan": "Scan item",
-    "addManually": "Add manually"
+    "scan": "Сканировать товар",
+    "addManually": "Добавить вручную"
   },
   "coverage": {
-    "heading": "Coverage",
-    "water": "Water",
-    "food": "Food",
-    "days": "{value} days",
-    "of": "{stock} of {target}",
-    "ofKcal": "{stock} of {target} kcal",
-    "short": "{amount} short",
-    "met": "Target met",
-    "waterA11y": "{stock} of {target} litres",
-    "foodA11y": "{stock} of {target} kilocalories",
-    "petFoodA11y": "{stock} of {target}"
+    "heading": "Запас",
+    "water": "Вода",
+    "food": "Еда",
+    "days": "{value} дн.",
+    "of": "{stock} из {target}",
+    "ofKcal": "{stock} из {target} ккал",
+    "short": "не хватает {amount}",
+    "met": "Цель достигнута",
+    "waterA11y": "{stock} из {target} литров",
+    "foodA11y": "{stock} из {target} килокалорий",
+    "petFoodA11y": "{stock} из {target}"
   },
   "arith": {
-    "people": "{count, plural, one {# person} other {# people}}",
+    "people": "{count, plural, one {# человек} few {# человека} many {# человек} other {# человека}}",
     "term": "{item} × {amount}",
-    "waterTotal": "{terms} = {total} a day",
-    "foodTotal": "{terms} = {total} kcal a day"
+    "waterTotal": "{terms} = {total} в день",
+    "foodTotal": "{terms} = {total} ккал в день"
   },
   "petFood": {
-    "name": "{type, select, dog {Dog food} cat {Cat food} other {Pet food}}",
-    "detail": "{stock} at {perDay} a day",
+    "name": "{type, select, dog {Корм для собак} cat {Корм для кошек} other {Корм для питомцев}}",
+    "detail": "{stock} при расходе {perDay} в день",
     "stockOnly": "{stock}"
   },
   "gap": {
-    "heading": "{days, plural, one {To reach # day} other {To reach # days}}",
-    "count": "{count, plural, one {# gap} other {# gaps}}",
-    "allMet": "Your {days}-day target is met",
+    "heading": "Чтобы хватило на {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+    "count": "{count, plural, one {# нехватка} few {# нехватки} many {# нехваток} other {# нехватки}}",
+    "allMet": "Цель на {days} дн. достигнута",
     "water": {
-      "title": "Add {amount} of water",
-      "example": "For example {quantity} of {volume}"
+      "title": "Добавьте воды: {amount}",
+      "example": "Например: {quantity} по {volume}"
     },
     "food": {
-      "title": "Add {amount} kcal of food",
-      "extra": "About {days, plural, one {one more day} other {# more days}} for your household"
+      "title": "Добавьте еды на {amount} ккал",
+      "extra": "Даст вашей семье ещё примерно {days, plural, one {один день} few {# дня} many {# дней} other {# дня}}"
     },
     "petFood": {
-      "title": "{type, select, dog {Add {amount} of dog food} cat {Add {amount} of cat food} other {Add {amount} of pet food}}"
+      "title": "{type, select, dog {Добавьте корма для собак: {amount}} cat {Добавьте корма для кошек: {amount}} other {Добавьте корма для питомцев: {amount}}}"
     },
     "essentials": {
-      "title": "{count, plural, one {# essential missing} other {# essentials missing}}",
-      "item": "{label}: {have} of {needed}",
-      "progress": "{met} of {total}"
+      "title": "Не хватает {count, plural, one {# позиции} few {# позиций} many {# позиций} other {# позиции}} из списка необходимого",
+      "item": "{label}: {have} из {needed}",
+      "progress": "{met} из {total}"
     },
     "notCounted": {
-      "title": "{kind, select, food {{count, plural, one {# food item not counted} other {# food items not counted}}} water {{count, plural, one {# water item not counted} other {# water items not counted}}} petFood {{count, plural, one {# pet food item not counted} other {# pet food items not counted}}} other {{count, plural, one {# item not counted} other {# items not counted}}}}",
+      "title": "{kind, select, food {Не учитывается: {count, plural, one {# продукт} few {# продукта} many {# продуктов} other {# продукта}}} water {Не учитывается: {count, plural, one {# позиция с водой} few {# позиции с водой} many {# позиций с водой} other {# позиции с водой}}} petFood {Не учитывается: {count, plural, one {# позиция корма} few {# позиции корма} many {# позиций корма} other {# позиции корма}}} other {Не учитывается: {count, plural, one {# позиция} few {# позиции} many {# позиций} other {# позиции}}}}",
       "line": "{reason}: {names}",
       "reason": {
-        "noVolume": "Not counted in water cover yet",
-        "noKcal": "No kcal yet",
-        "noMass": "No weight yet",
-        "expired": "Expired"
+        "noVolume": "Пока не учитывается в запасе воды",
+        "noKcal": "Пока нет ккал",
+        "noMass": "Пока нет веса",
+        "expired": "Просрочено"
       }
     }
   },
   "expiring": {
-    "heading": "Expiring soon",
-    "seeAll": "See all {count}",
-    "empty": "Nothing expires in the next {days} days",
-    "expired": "Expired",
-    "today": "Today",
-    "days": "{count, plural, one {# day} other {# days}}",
-    "refillDue": "Refill due",
-    "refillIn": "Refill {days}",
-    "ago": "{count, plural, one {# day ago} other {# days ago}}"
+    "heading": "Скоро истекает срок",
+    "seeAll": "Показать все: {count}",
+    "empty": "В ближайшие {days} дн. срок не истекает ни у одного товара",
+    "expired": "Просрочено",
+    "today": "Сегодня",
+    "days": "{count, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+    "refillDue": "Пора обновить",
+    "refillIn": "Обновить через {days}",
+    "ago": "{count, plural, one {# день назад} few {# дня назад} many {# дней назад} other {# дня назад}}"
   },
   "reminders": {
-    "a11y": "Reminders",
-    "heading": "Reminders",
-    "kitTitle": "Time for your kit review",
-    "kitDetail": "About 10 minutes",
-    "many": "{first} and {count, plural, one {# more} other {# more}}",
-    "expiresIn": "{days, plural, =0 {Expires today} one {Expires in # day} other {Expires in # days}}",
-    "expired": "Expired {days, plural, one {# day} other {# days}} ago",
-    "refillIn": "{days, plural, =0 {Refill due today} one {Refill due in # day} other {Refill due in # days}}",
-    "refillOverdue": "Refill was due {days, plural, one {# day} other {# days}} ago",
-    "dismissA11y": "Dismiss reminder: {name}",
-    "more": "{count, plural, one {# more reminder} other {# more reminders}}"
+    "a11y": "Напоминания",
+    "heading": "Напоминания",
+    "kitTitle": "Пора проверить запасы",
+    "kitDetail": "Около 10 минут",
+    "many": "{first} и ещё {count, plural, one {#} few {#} many {#} other {#}}",
+    "expiresIn": "{days, plural, =0 {Срок годности истекает сегодня} one {Срок годности истекает через # день} few {Срок годности истекает через # дня} many {Срок годности истекает через # дней} other {Срок годности истекает через # дня}}",
+    "expired": "Срок истёк {days, plural, one {# день назад} few {# дня назад} many {# дней назад} other {# дня назад}}",
+    "refillIn": "{days, plural, =0 {Воду нужно обновить сегодня} one {Воду нужно обновить через # день} few {Воду нужно обновить через # дня} many {Воду нужно обновить через # дней} other {Воду нужно обновить через # дня}}",
+    "refillOverdue": "Воду нужно было обновить {days, plural, one {# день назад} few {# дня назад} many {# дней назад} other {# дня назад}}",
+    "dismissA11y": "Скрыть напоминание: {name}",
+    "more": "{count, plural, one {Ещё # напоминание} few {Ещё # напоминания} many {Ещё # напоминаний} other {Ещё # напоминания}}"
   },
   "empty": {
-    "headline": "Nothing added yet",
-    "covered": "0 of {days} days covered",
-    "body": "Add what you already have at home. Most households are further along than they think.",
-    "scan": "Scan your first item",
-    "checklist": "Start from the recommended checklist",
-    "byHand": "Or add an item by hand",
-    "saveFailed": "Could not save. Free some space and try again."
+    "headline": "Пока ничего не добавлено",
+    "covered": "Хватит на 0 из {days} дн.",
+    "body": "Добавьте то, что у вас уже есть дома. У большинства семей запасов больше, чем им кажется.",
+    "scan": "Отсканируйте первый товар",
+    "checklist": "Начать с рекомендуемого списка",
+    "byHand": "Или добавьте товар вручную",
+    "saveFailed": "Не удалось сохранить. Освободите место и повторите попытку."
   }
 }
