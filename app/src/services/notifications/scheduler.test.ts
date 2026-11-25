@@ -3,7 +3,7 @@
 // 60 scheduled with the kit review always included, ids stable across runs, the reconcile diff
 // (stale cancelled, missing added, unchanged untouched), permission denied → nothing scheduled and
 // rows `inApp`, the pre-permission rules, the in-app list, taps, delete all data, the text.
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { deleteAllData } from '../../data/operations';
 import { metaRepository, remindersRepository, settingsRepository } from '../../data/repositories';
 import type { Batch } from '../../domain/types';
@@ -12,8 +12,8 @@ import { makeBatch } from '../../../tests/fixtures/sample-household';
 import { ROUTES } from '../../routes';
 import { type Harness, loadSample, setupData } from '../../test/dataHarness';
 import { createFakeNotificationBackend, type FakeNotificationBackend } from './backend.fake';
-import { createNotificationScheduler, type LocalTime } from './scheduler';
-import { attachNotificationTriggers, msUntilNextTick } from './triggers';
+import { createNotificationScheduler, deviceLocalTime, type LocalTime } from './scheduler';
+import { attachNotificationTriggers, msUntilNextTick, ZONE_CHECK_MS } from './triggers';
 import type { NotificationScheduler } from './types';
 
 let h: Harness;
@@ -395,5 +395,113 @@ describe('triggers (§10.3.4)', () => {
   it('times the next tick at the reminder time or midnight', () => {
     expect(msUntilNextTick('2026-11-24T08:00', '09:00', time)).toBe(3600_000 + 1000);
     expect(msUntilNextTick('2026-11-24T10:00', '09:00', time)).toBe(14 * 3600_000 + 1000);
+  });
+});
+
+describe('time-zone changes (M1, §5.2 rule 6)', () => {
+  const originalTz = process.env.TZ;
+  afterEach(() => {
+    process.env.TZ = originalTz;
+    vi.useRealTimers();
+  });
+  const at = (key: string) =>
+    [...backend.pending.values()].find((i) => i.extra.key === key)?.at.toISOString();
+  function makeReal() {
+    backend = createFakeNotificationBackend();
+    scheduler = createNotificationScheduler({
+      backend,
+      clock: h.clock,
+      time: deviceLocalTime,
+      debounceMs: 10,
+    });
+  }
+
+  it('moving from Lisbon to New York moves every pending reminder to the new local time', async () => {
+    process.env.TZ = 'Europe/Lisbon';
+    makeReal();
+    await allow();
+    await scheduler.reconcile('start');
+    expect(at('exp:2027-03-31:30')).toBe('2027-03-01T09:00:00.000Z');
+    const count = backend.pending.size;
+
+    process.env.TZ = 'America/New_York';
+    backend.calls.scheduled.length = 0;
+    await scheduler.reconcile('resume');
+    // 09:00 in New York on 1 Mar 2027 (EST, UTC-5).
+    expect(at('exp:2027-03-31:30')).toBe('2027-03-01T14:00:00.000Z');
+    // A full reschedule: every wanted reminder went to the OS again, none was lost.
+    expect(backend.calls.scheduled.flat()).toHaveLength(count);
+    expect(backend.pending.size).toBe(count);
+
+    // Nothing changes on the next reconcile in the same zone.
+    backend.calls.scheduled.length = 0;
+    await scheduler.reconcile('resume');
+    expect(backend.calls.scheduled).toEqual([]);
+  });
+
+  it('keeps 09:00 local on both sides of a DST transition, in each zone', async () => {
+    process.env.TZ = 'Europe/Lisbon';
+    makeReal();
+    await allow();
+    // 7-day reminders on 27 Mar 2027 (WET) and 28 Mar 2027 (Lisbon switches to WEST that night),
+    // and on 13 / 14 Mar 2027 (New York switches to EDT on 14 Mar).
+    for (const expiryDate of ['2027-04-03', '2027-04-04', '2027-03-20', '2027-03-21']) {
+      await addBatch({
+        productId: 'p_atum',
+        locationId: 'loc_pantry',
+        quantity: 1,
+        expiryDate,
+        expiryPrecision: 'day',
+      });
+    }
+    await scheduler.reconcile('start');
+    expect(at('exp:2027-04-03:7')).toBe('2027-03-27T09:00:00.000Z');
+    expect(at('exp:2027-04-04:7')).toBe('2027-03-28T08:00:00.000Z');
+    expect(at('exp:2027-03-20:7')).toBe('2027-03-13T09:00:00.000Z');
+
+    process.env.TZ = 'America/New_York';
+    await scheduler.reconcile('resume');
+    expect(at('exp:2027-03-20:7')).toBe('2027-03-13T14:00:00.000Z'); // EST
+    expect(at('exp:2027-03-21:7')).toBe('2027-03-14T13:00:00.000Z'); // EDT
+    expect(at('exp:2027-04-04:7')).toBe('2027-03-28T13:00:00.000Z');
+  });
+
+  it('an offset change alone (same zone name) forces a full reschedule', async () => {
+    let zone = 'Europe/Lisbon|0';
+    scheduler = createNotificationScheduler({
+      backend,
+      clock: h.clock,
+      time: { ...time, zone: () => zone },
+      debounceMs: 10,
+    });
+    await allow();
+    await scheduler.reconcile('start');
+    const count = backend.pending.size;
+    backend.calls.scheduled.length = 0;
+    await scheduler.reconcile('resume');
+    expect(backend.calls.scheduled).toEqual([]);
+    zone = 'Europe/Lisbon|-60';
+    await scheduler.reconcile('resume');
+    expect(backend.calls.scheduled.flat()).toHaveLength(count);
+  });
+
+  it('the open app notices a zone change within a minute', async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    let zone = 'Europe/Lisbon|0';
+    const zoned: LocalTime = { ...time, zone: () => zone };
+    const calls: string[] = [];
+    const spy: NotificationScheduler = {
+      ...scheduler,
+      reconcile: async (reason) => {
+        calls.push(reason);
+      },
+    };
+    const stop = attachNotificationTriggers({ onResume: () => () => undefined }, spy, zoned);
+    vi.advanceTimersByTime(ZONE_CHECK_MS);
+    expect(calls).toEqual(['start']);
+    zone = 'America/New_York|300';
+    vi.advanceTimersByTime(ZONE_CHECK_MS);
+    expect(calls).toEqual(['start', 'zoneChange']);
+    stop();
   });
 });

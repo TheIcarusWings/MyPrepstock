@@ -35,7 +35,13 @@ export interface NotificationBackend {
 }
 
 export type ReconcileReason =
-  'start' | 'resume' | 'dataChange' | 'settingsChange' | 'permissionChange' | 'midnight';
+  | 'start'
+  | 'resume'
+  | 'dataChange'
+  | 'settingsChange'
+  | 'permissionChange'
+  | 'midnight'
+  | 'zoneChange';
 
 /** The example notification the pre-permission sheet shows for the item just saved. */
 export interface NotificationPreview {

@@ -373,7 +373,7 @@ Shape in `types.ts`. T6 supplies the Portugal values (`waterMlPerPersonPerDay`, 
    - `day`: the user picked an exact day. Shown as "30 Nov 2027" everywhere.
    - `none`: `expiryDate = null`. Shown as "No expiry".
 5. **A batch is expired** when `today > expiryDate`, i.e. `daysLeft < 0`. On the expiry date itself `daysLeft = 0` and the batch is "within 7 days".
-6. **Time-zone changes and travel** do not alter stored dates. `today` follows the device zone, so `daysLeft` can shift by one while travelling; that is correct behaviour. Notifications are scheduled at local wall-clock time and re-planned on resume (§10.3), so they follow the device zone and daylight-saving changes.
+6. **Time-zone changes and travel** do not alter stored dates. `today` follows the device zone, so `daysLeft` can shift by one while travelling; that is correct behaviour. Notifications are scheduled at local wall-clock time and re-planned on resume (§10.3), so they follow the device zone and daylight-saving changes. The scheduler stores the zone and offset it scheduled in and reschedules everything when they change (checked at start, on resume and every minute while the app is open).
 7. **Clock set wrong:** `updatedAt` is forced to increase (§7.2); nothing else depends on instants.
 
 ---
@@ -1148,6 +1148,8 @@ reconcile(reason):
         pending = backend.getPending()
         cancel  pending ids not in wanted                          // includes orphans from older versions
         schedule wanted items that are not pending, or whose contentHash differs from the stored row
+            (contentHash covers title, body, fireAtLocal, the absolute instant and the route)
+        if the device zone or UTC offset differs from notificationState.scheduledZone: schedule all wanted
         store wanted in `reminders` with state 'scheduled'
     else:
         cancel all pending
@@ -1165,6 +1167,7 @@ reconcile(reason):
 | Settings change | thresholds, time of day, intervals, switches, language: immediately |
 | Permission change | after `enableReminders()`, and on resume when `checkPermission()` differs from `lastKnownPermission` |
 | Local midnight | timer while the app is open |
+| Time-zone change | the zone and UTC offset are compared every minute while the app is open and on resume; a change forces a full reschedule |
 | Reboot | the plugin restores its pending alarms after boot on Android (it declares `RECEIVE_BOOT_COMPLETED`); iOS keeps pending requests across reboots. No app code runs at boot; the next app open reconciles. T17 verifies the restore on a real de-Googled device and documents the result. |
 
 #### 10.3.5 Permission flow
