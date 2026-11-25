@@ -49,21 +49,12 @@ test('picker, placeholder locale, offline cache, Russian PDF and the Japanese pr
   await expect(radios.nth(0)).toHaveAccessibleName('English');
   await expect(radios.nth(0)).toHaveAttribute('aria-checked', 'true');
   await expect(radios.nth(1)).toHaveAccessibleName('Português (Portugal)');
-  for (const name of [
-    'Español',
-    'Français',
-    'Italiano',
-    'Deutsch',
-    'Polski',
-    'Русский',
-    '日本語',
-    '简体中文',
-  ])
+  // Not yet translated (test build marks them).
+  for (const name of ['Polski', 'Русский', '日本語', '简体中文'])
     await expect(page.getByRole('radio', { name: `${name} (untranslated)` })).toBeVisible();
-  // German is translated (T32): no "(untranslated)" mark.
-  await expect(page.getByRole('radio', { name: 'Deutsch', exact: true })).toBeVisible();
-  // Italian is translated (T32): no untranslated mark.
-  await expect(page.getByRole('radio', { name: 'Italiano', exact: true })).toBeVisible();
+  // Translated in T32: no "(untranslated)" mark.
+  for (const name of ['Español', 'Français', 'Italiano', 'Deutsch'])
+    await expect(page.getByRole('radio', { name, exact: true })).toBeVisible();
   await page.getByRole('radio', { name: /^Deutsch/ }).click();
 
   // German files: real German, never keys; <html lang> follows; switch is immediate.
