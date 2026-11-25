@@ -447,3 +447,11 @@ main{counter-reset:sec}
 
 /* Portuguese headlines run longer */
 @media (min-width:1020px){:lang(pt) .hero h1.display{font-size:clamp(2.5rem,.9rem + 3.4vw,3.9rem)}}
+
+/* plain labels: no monospace, no capitals */
+.counter-target{font-family:inherit;font-size:.95rem;letter-spacing:0;text-transform:none}
+.tagcard dt{font-family:inherit;font-size:.78rem;letter-spacing:0;text-transform:none}
+.platform em{font-family:inherit;font-size:.82rem;letter-spacing:0;text-transform:none}
+.foot-cols h2{font-family:inherit;font-size:.9rem;letter-spacing:0;text-transform:none}
+.tank-read{font-family:inherit;font-size:.9rem}
+.cupboard ul li:first-child{border-top:0;padding-top:4px}

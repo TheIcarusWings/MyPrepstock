@@ -55,9 +55,6 @@ const gapIcons = ['water', 'food', 'radio'];
           <a class="btn-s" href="#how">{t.hero.cta2}<Icon name="down" size={18} /></a>
         </div>
         <p class="soon"><Icon name="clock" size={18} />{t.hero.soon}</p>
-        <ul class="strip" aria-label={t.hero.free}>
-          {t.hero.strip.map((x) => <li><Icon name="check" size={14} sw={2.6} />{x}</li>)}
-        </ul>
       </div>
 
       <div>
@@ -113,7 +110,7 @@ const gapIcons = ['water', 'food', 'radio'];
           ))}
         </ul>
         <aside class="cupboard" data-reveal aria-labelledby="cupboard-title">
-          <h3 id="cupboard-title">{t.problem.ledgerTitle}</h3>
+          <h3 id="cupboard-title" class="vh">{t.problem.ledgerTitle}</h3>
           <ul>
             {t.problem.ledger.map(([a, b]) => <li><span>{a}</span><span>{b}</span></li>)}
           </ul>
@@ -185,7 +182,7 @@ const gapIcons = ['water', 'food', 'radio'];
             <p class="calc-hint">{t.ready.calcHint}</p>
           </div>
           <fieldset class="targets">
-            <legend>{t.ready.targetLabel}</legend>
+            <legend class="vh">{t.ready.targetLabel}</legend>
             {t.ready.targets.map(([v, label]) => (
               <label><input type="radio" name="target" value={v} checked={v === '30'} /><span>{label}</span></label>
             ))}
@@ -222,7 +219,7 @@ const gapIcons = ['water', 'food', 'radio'];
       </div>
       <div class="ready-foot">
         <div class="gaps" data-reveal>
-          <h3>{t.ready.gapsTitle}</h3>
+          <h3 class="vh">{t.ready.gapsTitle}</h3>
           {t.ready.gaps.map(([a, b], i) => (
             <div class="gap"><span class="gi"><Icon name={gapIcons[i]} size={18} /></span><div><b>{a}</b><span>{b}</span></div></div>
           ))}
@@ -335,7 +332,7 @@ const gapIcons = ['water', 'food', 'radio'];
           </div>
         </div>
         <div class="platforms">
-          <h3>{t.open.platformsTitle}</h3>
+          <h3 class="vh">{t.open.platformsTitle}</h3>
           {t.open.platforms.map((p, i) => (
             <div class="platform" data-reveal style={`--d:${i * 90}ms`}>
               <span class="pi"><Icon name={platIcons[i]} size={22} /></span>

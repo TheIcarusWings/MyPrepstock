@@ -49,7 +49,6 @@ const pt: typeof en = {
     cta2: 'Ver como funciona',
     soon: 'Em breve na App Store e na Zapstore.',
     free: 'Gratuito · código aberto · sem ligação',
-    strip: ['Funciona sem ligação', 'Sem conta, sem servidor', 'Dados só no dispositivo', 'GPL-3.0, auditável', 'Android sem Google'],
     demoTitle: 'Experimente: registe a estante',
     demoHint: 'Toque num equipamento da estante, ou escolha um aqui. Cada um mostra como a aplicação o regista.',
     reset: 'Recomeçar',

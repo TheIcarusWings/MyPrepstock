@@ -47,7 +47,6 @@ export default {
     cta2: 'See how it works',
     soon: 'Coming soon to the App Store and Zapstore.',
     free: 'Free · open source · offline',
-    strip: ['Works offline', 'No account, no server', 'Data stays on device', 'GPL-3.0, auditable', 'De-Googled Android'],
     demoTitle: 'Try it: log the rack',
     demoHint: 'Tap a piece of gear on the rack, or pick one here. Each one shows how the app tracks it.',
     reset: 'Start again',
