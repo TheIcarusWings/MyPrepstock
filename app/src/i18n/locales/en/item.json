@@ -1,0 +1,231 @@
+{
+  "header": {
+    "back": {
+      "label": "Inventory",
+      "a11y": "Back to Inventory"
+    },
+    "edit": {
+      "label": "Edit",
+      "a11y": "Edit item"
+    }
+  },
+  "notFound": {
+    "title": "This item is not here any more",
+    "body": "It may have been deleted.",
+    "action": "Back to Inventory"
+  },
+  "subtitle": {
+    "sealed": "sealed {unit}",
+    "kcalEach": "{kcal} kcal each"
+  },
+  "tiles": {
+    "quantityWas": "{unit}, was {before}",
+    "water": {
+      "days": "{days} days of water",
+      "none": "counted as water",
+      "was": "{days} days, was {before}"
+    },
+    "food": {
+      "days": "kcal · {days} days of food",
+      "none": "kcal counted",
+      "was": "kcal, was {before}"
+    },
+    "petFood": {
+      "days": "{days} days of pet food",
+      "none": "counted as pet food",
+      "was": "{days} days, was {before}"
+    },
+    "notCounted": {
+      "value": "Not counted",
+      "volume": "add the volume in Edit",
+      "kcal": "add the kcal in Edit",
+      "mass": "add the weight in Edit"
+    },
+    "expiry": {
+      "label": "earliest expiry",
+      "refill": "earliest refill by",
+      "none": "No expiry"
+    }
+  },
+  "use": {
+    "group": {
+      "a11y": "Use from stock"
+    },
+    "stepper": {
+      "a11y": "Amount to use",
+      "less": "One fewer",
+      "more": "One more"
+    },
+    "button": "Use {quantity}",
+    "helper": {
+      "expires": "Taken from the oldest batch first: {location}, expires {date}.",
+      "refill": "Taken from the oldest batch first: {location}, refill by {date}.",
+      "plain": "Taken from the oldest batch first: {location}.",
+      "many": "Taken from the oldest batches first: {list}.",
+      "part": "{quantity} from {location}"
+    }
+  },
+  "batches": {
+    "title": "Batches · {count}",
+    "useFirst": "Use first",
+    "add": "Add batch",
+    "edit": {
+      "a11y": "Edit batch: {summary}"
+    },
+    "expires": "Expires {date}",
+    "expired": "Expired {date}",
+    "noExpiry": "No expiry",
+    "refillBy": "Refill by {date}",
+    "filledOn": "Filled {date}",
+    "line": "{date} · {relative}",
+    "in": "{days, plural, =0 {today} one {in # day} other {in # days}}",
+    "ago": "{days, plural, one {# day ago} other {# days ago}}"
+  },
+  "details": {
+    "title": "Details",
+    "barcode": "Barcode",
+    "brand": "Brand",
+    "countsToward": "Counts toward",
+    "counts": {
+      "water": "{category} · {volume} each",
+      "food": "{category} · {kcal} kcal each",
+      "petFood": "{category} · {mass} each",
+      "checklist": "Essentials checklist",
+      "notCounted": "Not counted yet"
+    },
+    "size": "Size",
+    "energy": "Energy",
+    "energyValue": "{kcal} kcal per 100 {basis}",
+    "usualPlace": "Usual place",
+    "checklistItem": "Checklist item",
+    "expiryRule": "Expiry rule",
+    "rule": {
+      "sealed": "Sealed water uses the date on the label",
+      "selfFilled": "Self-filled water: refill {months, plural, one {# month} other {# months}} after filling"
+    }
+  },
+  "off": {
+    "attribution": "Product name from {source}, saved on this device."
+  },
+  "notes": {
+    "title": "Notes"
+  },
+  "history": {
+    "title": "History",
+    "added": "Added {quantity}",
+    "used": "Used {quantity}",
+    "replaced": "Replaced {quantity}",
+    "donated": "Donated {quantity}",
+    "discarded": "Removed {quantity}",
+    "refilled": "Refilled {quantity}",
+    "moved": "Moved {quantity}",
+    "adjusted": "Quantity corrected",
+    "imported": "Imported {quantity}",
+    "sub": {
+      "expires": "{location} · expires {date}",
+      "noExpiry": "{location} · no expiry",
+      "filled": "{location} · filled {date}",
+      "from": "From the {location} batch",
+      "moved": "From {from} to {location}",
+      "adjusted": "{location} · {before} → {after}"
+    }
+  },
+  "suggestion": {
+    "title": "Details found for this barcode",
+    "body": "Tick what to fill in. Your own entries stay as they are unless you tick them.",
+    "name": "Name",
+    "brand": "Brand",
+    "size": "Size",
+    "energy": "Energy",
+    "use": "Use these",
+    "dismiss": "Dismiss"
+  },
+  "toast": {
+    "used": "Used {quantity} × {name}",
+    "undoFailed": "Could not undo. The item changed.",
+    "edited": "Batch updated",
+    "merged": "Merged into your {location} batch",
+    "moved": "Moved to {location}",
+    "refilled": "Marked as refilled today",
+    "removed": "Removed the {location} batch",
+    "saveFailed": "Could not save. Free some space and try again."
+  },
+  "batchSheet": {
+    "title": "Edit batch",
+    "save": "Save",
+    "quantity": "Quantity",
+    "expiry": "Expiry",
+    "expiryMode": {
+      "month": "Month",
+      "day": "Exact date",
+      "none": "No expiry"
+    },
+    "filledOn": "Filled on",
+    "location": "Location",
+    "refill": {
+      "title": "Refill",
+      "count": "Containers refilled",
+      "action": "Refilled today"
+    },
+    "remove": {
+      "action": "Remove batch",
+      "confirm": "Remove this batch? Its {quantity} will leave your stock.",
+      "yes": "Remove",
+      "keep": "Keep"
+    },
+    "error": {
+      "quantity": "Enter a whole number, 1 or more.",
+      "date": "Pick a valid date.",
+      "future": "The fill date cannot be in the future."
+    }
+  },
+  "editSheet": {
+    "title": "Edit item",
+    "save": "Save",
+    "name": "Name",
+    "brand": "Brand",
+    "barcode": "Barcode",
+    "category": "Category",
+    "kind": "Type",
+    "kindValue": {
+      "standard": "Standard item",
+      "waterContainer": "Self-filled water container"
+    },
+    "unit": "Counted in",
+    "unitLabel": "Unit name",
+    "volume": "Volume of one",
+    "volumeHint": "For example 1.5 L or 500 ml",
+    "mass": "Weight of one",
+    "massHint": "For example 120 g or 1 kg",
+    "kcalPerUnit": "Energy of one (kcal)",
+    "kcalPer100": "Energy per 100 g or 100 ml (kcal)",
+    "kcalBasis": "Per 100",
+    "usualPlace": "Usual place",
+    "noUsualPlace": "Ask each time",
+    "petType": "Pet food for",
+    "petTypeAny": "Any pet",
+    "pet": {
+      "dog": "Dogs",
+      "cat": "Cats",
+      "other": "Other pets"
+    },
+    "checklistItem": "Checklist item",
+    "noChecklistItem": "None",
+    "notes": "Notes",
+    "error": {
+      "name": "Enter a name of up to 120 characters.",
+      "brand": "Use up to 80 characters.",
+      "barcode": "Use 8 to 14 digits.",
+      "barcodeUsed": "This barcode belongs to {name}",
+      "barcodeUsedLink": "Open {name}",
+      "unitLabel": "Name the unit, up to 20 characters.",
+      "volumeMl": "Enter a size from 1 ml to 1,000 L, like 1.5 L.",
+      "massG": "Enter a weight from 1 g to 1,000 kg, like 250 g.",
+      "kcalPerUnit": "Enter whole kcal from 0 to 100,000.",
+      "kcalPer100": "Enter kcal from 0 to 900.",
+      "kcalBasis": "Choose per 100 g or per 100 ml.",
+      "notes": "Use up to 2,000 characters.",
+      "generic": "Check this field."
+    }
+  }
+}

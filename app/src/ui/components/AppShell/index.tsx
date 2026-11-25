@@ -5,18 +5,25 @@
 //   md mode:  four-destination navigation bar (no Scan) plus an extended "Scan" FAB on Dashboard and
 //             Inventory; Scan opens as a full-screen page at /scan.
 import { IonLabel, IonRouterOutlet, IonTabBar, IonTabButton, IonTabs } from '@ionic/react';
+import { lazy, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Redirect, Route, useHistory, useLocation } from 'react-router-dom';
+import { withNamespaces } from '../../../i18n';
 import { ROUTES } from '../../../routes';
 import { DashboardPage } from '../../pages/dashboard/DashboardPage';
 import { ExpiringPage } from '../../pages/expiring/ExpiringPage';
 import { InventoryPage } from '../../pages/inventory/InventoryPage';
-import { WelcomePage } from '../../pages/onboarding/WelcomePage';
 import { ScanPage } from '../../pages/scan/ScanPage';
 import { SettingsPage } from '../../pages/settings/SettingsPage';
+import { useSettings } from '../../hooks/useInventory';
 import { getAppMode } from '../../theme/mode';
 import { Icon, type IconName } from '../Icon';
 import './AppShell.css';
+
+// Item detail is a lazy chunk (docs/architecture.md 18.1: initial JS budget).
+const ItemPage = lazy(() =>
+  withNamespaces(['item', 'inventory'], () => import('../../pages/item/ItemPage')),
+);
 
 interface TabSpec {
   tab: string;
@@ -24,6 +31,12 @@ interface TabSpec {
   icon: IconName;
   labelKey: 'nav.dashboard' | 'nav.inventory' | 'nav.scan' | 'nav.expiring' | 'nav.settings';
 }
+
+// Onboarding is used once per install, so its three pages are their own chunk (docs/architecture.md 18.1).
+const loadOnboarding = () => withNamespaces(['onboarding'], () => import('../../pages/onboarding'));
+const WelcomePage = lazy(() => loadOnboarding().then((m) => ({ default: m.WelcomePage })));
+const HouseholdPage = lazy(() => loadOnboarding().then((m) => ({ default: m.HouseholdPage })));
+const PreferencesPage = lazy(() => loadOnboarding().then((m) => ({ default: m.PreferencesPage })));
 
 const TABS: readonly TabSpec[] = [
   { tab: 'dashboard', href: ROUTES.dashboard, icon: 'dashboard', labelKey: 'nav.dashboard' },
@@ -63,6 +76,15 @@ function TabsLayout({ mode }: { mode: 'ios' | 'md' }) {
         <IonRouterOutlet>
           <Route exact path={ROUTES.dashboard} component={DashboardPage} />
           <Route exact path={ROUTES.inventory} component={InventoryPage} />
+          <Route
+            exact
+            path={ROUTES.inventoryItem}
+            render={() => (
+              <Suspense fallback={null}>
+                <ItemPage />
+              </Suspense>
+            )}
+          />
           <Route exact path={ROUTES.scanTab} component={ScanPage} />
           <Route exact path={ROUTES.expiring} component={ExpiringPage} />
           <Route exact path={ROUTES.settings} component={SettingsPage} />
@@ -91,17 +113,48 @@ function TabsLayout({ mode }: { mode: 'ios' | 'md' }) {
 /**
  * `home` is where `/` goes, decided by the start-up gate (docs/architecture.md 11.4 step 6):
  * Welcome while onboarding is not completed, else the Dashboard.
+ *
+ * The tab routes and the Scan page are closed until onboarding is completed: a deep link to them
+ * redirects to Welcome (§11.5). Once it is completed, the onboarding routes lead to the Dashboard.
  */
 export function AppShell({ home = ROUTES.home }: { home?: string }) {
   const mode = getAppMode();
+  const settings = useSettings();
+  // Set by Finish before the live settings query has delivered the completed row.
+  const [finished, setFinished] = useState(false);
+  const bootCompleted = home !== ROUTES.welcome;
+  const completed =
+    finished || (settings ? settings.onboardingCompletedAt !== null : bootCompleted);
+  const onboarding = (page: JSX.Element) => () =>
+    bootCompleted ? <Redirect to={ROUTES.home} /> : <Suspense fallback={null}>{page}</Suspense>;
+  const gated = (page: () => JSX.Element) => () =>
+    completed ? page() : <Redirect to={ROUTES.welcome} />;
   return (
     <IonRouterOutlet>
-      <Route path={ROUTES.tabs} render={() => <TabsLayout mode={mode} />} />
-      <Route exact path={ROUTES.welcome} component={WelcomePage} />
+      <Route
+        path={ROUTES.tabs}
+        render={gated(() => (
+          <TabsLayout mode={mode} />
+        ))}
+      />
+      <Route exact path={ROUTES.welcome} render={onboarding(<WelcomePage />)} />
+      <Route exact path={ROUTES.onboardingHousehold} render={onboarding(<HouseholdPage />)} />
+      <Route
+        exact
+        path={ROUTES.onboardingPreferences}
+        render={onboarding(<PreferencesPage onFinished={() => setFinished(true)} />)}
+      />
       <Route
         exact
         path={ROUTES.scanFull}
-        render={() => (mode === 'md' ? <ScanPage /> : <Redirect to={ROUTES.scanTab} />)}
+        render={gated(() => (mode === 'md' ? <ScanPage /> : <Redirect to={ROUTES.scanTab} />))}
+      />
+      {/* The add flow (T16) is not built yet: until then `/add` (also `?productId=`) is the Scan
+          screen, full screen on Material and the Scan tab on iOS. */}
+      <Route
+        exact
+        path={ROUTES.add}
+        render={gated(() => (mode === 'md' ? <ScanPage /> : <Redirect to={ROUTES.scanTab} />))}
       />
       <Route exact path="/" render={() => <Redirect to={home} />} />
     </IonRouterOutlet>

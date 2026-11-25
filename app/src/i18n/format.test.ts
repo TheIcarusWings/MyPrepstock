@@ -94,6 +94,23 @@ describe('dates', () => {
     expect(formatMonth('2027-11')).toBe('nov. 2027');
   });
 
+  it('English short months are three letters ("Sep", not "Sept"); pt-PT keeps "set."', async () => {
+    useDevice('en-GB');
+    expect(formatMonth('2029-09')).toBe('Sep 2029');
+    expect(formatMonth('2027-03')).toBe('Mar 2027');
+    expect(formatMonth('2027-06')).toBe('Jun 2027');
+    expect(formatDate('2026-09-24')).toBe('24 Sep 2026');
+    const months = Array.from({ length: 12 }, (_, i) => formatMonth(`2027-${String(i + 1).padStart(2, '0')}`));
+    expect(months.map((m) => m.split(' ')[0])).toEqual([
+      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+    ]);
+    useDevice('en-US');
+    expect(formatDate('2026-09-24')).toBe('Sep 24, 2026');
+    await setLanguage('pt-PT');
+    expect(formatMonth('2029-09')).toBe('set. 2029');
+    expect(formatMonth('2026-11')).toBe('nov. 2026');
+  });
+
   it('an American device reading English gets "Nov 24, 2026"', () => {
     useDevice('en-US');
     expect(formatDate('2026-11-24')).toBe('Nov 24, 2026');

@@ -324,6 +324,30 @@ describe('§8.12 gap list', () => {
     expect(gaps[3]).toMatchObject({ kind: 'notCounted' });
     expect(gaps[3]?.kind === 'notCounted' && gaps[3].items).toHaveLength(2);
   });
+  it('essentials never lists the water or food target lines: they have their own rows', () => {
+    const withTargets = [
+      { ...testPreset.essentials[0]!, id: 'water', rule: { kind: 'waterTarget' as const } },
+      { ...testPreset.essentials[0]!, id: 'food', rule: { kind: 'foodTarget' as const } },
+      ...testPreset.essentials,
+    ];
+    const statuses = essentialsStatus(withTargets, sampleHousehold, sampleProducts, sampleBatches, sample);
+    const rows = gapList({ readiness: sample, essentials: statuses, categories: sampleCategories, products: sampleProducts, batches: sampleBatches, today: SAMPLE_TODAY });
+    expect(rows.map((g) => g.kind)).toEqual(['water', 'food', 'essentials', 'notCounted']);
+    const row = rows.find((g) => g.kind === 'essentials');
+    expect(row?.kind === 'essentials' && row.missing.map((m) => m.item.id)).toEqual(['radio', 'whistle']);
+    // The progress still counts the whole checklist: water and food are unmet lines of it.
+    expect(row).toMatchObject({ met: 6, total: 10 });
+  });
+  it('no essentials row when only the water or food target lines are unmet', () => {
+    const items = [
+      { ...testPreset.essentials[0]!, id: 'water', rule: { kind: 'waterTarget' as const } },
+      { ...testPreset.essentials[0]!, id: 'food', rule: { kind: 'foodTarget' as const } },
+    ];
+    const statuses = essentialsStatus(items, sampleHousehold, [], [], sample);
+    expect(statuses.every((s) => !s.met)).toBe(true);
+    const rows = gapList({ readiness: sample, essentials: statuses, categories: sampleCategories, products: sampleProducts, batches: sampleBatches, today: SAMPLE_TODAY });
+    expect(rows.some((g) => g.kind === 'essentials')).toBe(false);
+  });
   it('pet food row appears when dog food is short; no gaps when everything is met', () => {
     const low = sampleProducts.map((p) => (p.id === 'p_racao' ? { ...p, massG: 750 } : p));
     const r = computeReadiness(input({ products: low }));

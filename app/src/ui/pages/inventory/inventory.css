@@ -1,0 +1,621 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Inventory screen, from the design kit (kit.css lists, chips, search, buttons) and its Material 3
+   layer (android.css, under `.md`). Colours come from the --mp- tokens only. */
+
+.mp-inv .mp-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-inv-icon {
+  flex: none;
+}
+
+/* ---- header counts ---- */
+.mp-inv-count {
+  margin: 0;
+  padding: 4px var(--mp-gutter) 10px;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--mp-ink2);
+  min-height: 34px;
+}
+
+.md .mp-inv-count {
+  font-size: 14px;
+  padding-top: 0;
+  padding-bottom: 12px;
+}
+
+/* ---- search, Filter button and category chips (pinned under the title) ---- */
+.mp-inv-controls {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--mp-bg);
+  padding-bottom: 4px;
+}
+
+.mp-inv-bar {
+  display: flex;
+  gap: 8px;
+  padding: 0 var(--mp-gutter);
+}
+
+.mp-inv-search {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border-radius: var(--mp-radius-control);
+  background: var(--mp-srch);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  color: var(--mp-ink2);
+}
+
+.md .mp-inv-search {
+  height: 48px;
+  border-radius: 24px;
+  padding: 0 16px;
+}
+
+.mp-inv-search input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 17px;
+  color: var(--mp-ink);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.mp-inv-search input::placeholder {
+  color: var(--mp-ink2);
+  opacity: 1;
+}
+
+.mp-inv-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.mp-inv-search:focus-within {
+  outline: 2px solid var(--mp-pine);
+  outline-offset: 2px;
+}
+
+.mp-inv-clear {
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  border: 0;
+  background: none;
+  color: var(--mp-ink2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Chips: 44 px hit area, 34 px visible pill (Material: 48 / 32, 8 px corners, tonal when on). */
+.mp-inv-chip {
+  min-height: var(--mp-target);
+  border: 0;
+  background: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  flex: none;
+  font: inherit;
+  color: var(--mp-ink);
+}
+
+.mp-inv-chip > span {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 17px;
+  background: var(--mp-card);
+  border: 1px solid var(--mp-outline);
+  font-size: 15px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.mp-inv-chip--on > span {
+  background: var(--mp-pine);
+  border-color: var(--mp-pine);
+  color: var(--mp-onpine);
+  font-weight: 600;
+}
+
+.md .mp-inv-chip > span {
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: none;
+  border-color: var(--mp-mout);
+  font-size: 14px;
+  color: var(--mp-ink3);
+}
+
+.md .mp-inv-chip--on > span {
+  background: var(--mp-pinet);
+  border-color: var(--mp-pinet);
+  color: var(--mp-pined);
+  font-weight: 500;
+}
+
+/* The Filter button is taller than a chip, like the search field beside it. */
+.mp-inv-filter {
+  height: 44px;
+  border-radius: var(--mp-radius-control);
+  padding: 0 12px;
+  background: var(--mp-card);
+  border: 1px solid var(--mp-outline);
+  font-size: 15px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.mp-inv-bar .mp-inv-chip > .mp-inv-filter {
+  height: 44px;
+  padding: 0 12px;
+  border-radius: var(--mp-radius-control);
+}
+
+.md .mp-inv-bar .mp-inv-chip > .mp-inv-filter {
+  height: 48px;
+  border-radius: 24px;
+  padding: 0 16px;
+  background: none;
+  border-color: var(--mp-mout);
+  color: var(--mp-ink3);
+}
+
+.mp-inv-count-pill {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.mp-inv-chips {
+  display: flex;
+  gap: 8px;
+  padding: 6px var(--mp-gutter) 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.mp-inv-chips::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---- list ---- */
+.mp-inv-list {
+  position: relative;
+}
+
+.mp-inv-slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+/* Headers are fixed; a row grows from its one-line height to fit a two-line name. */
+.mp-inv-slot--header {
+  height: 44px;
+}
+
+.mp-inv-sec {
+  margin: 0;
+  height: 100%;
+  padding: 0 32px 8px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mp-ink2);
+}
+
+.mp-inv-sum {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  text-align: right;
+}
+
+.md .mp-inv-sec {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.1px;
+  color: var(--mp-pined);
+}
+
+.md .mp-inv-sum {
+  font-weight: 400;
+  color: var(--mp-ink2);
+}
+
+.mp-inv-row {
+  box-sizing: border-box;
+  min-height: var(--mp-inv-row-h, 60px);
+  margin: 0 var(--mp-gutter);
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--mp-card);
+  border-top: 1px solid var(--mp-line);
+  color: var(--mp-ink);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mp-inv-row--first {
+  border-top: 0;
+  border-top-left-radius: var(--mp-radius-card);
+  border-top-right-radius: var(--mp-radius-card);
+}
+
+.mp-inv-row--last {
+  border-bottom-left-radius: var(--mp-radius-card);
+  border-bottom-right-radius: var(--mp-radius-card);
+}
+
+.mp-inv-row:active {
+  background: var(--mp-fill);
+}
+
+.md .mp-inv-row {
+  gap: 16px;
+}
+
+.mp-inv-g {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Long names wrap to a second line, then end with an ellipsis. */
+.mp-inv-t {
+  font-size: 17px;
+  line-height: 22px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.md .mp-inv-t {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.mp-inv-d {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-ink2);
+}
+
+.md .mp-inv-d {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.mp-inv-dt {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mp-inv-todo {
+  flex: none;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 7px;
+  background: var(--mp-btob);
+  color: var(--mp-btot);
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.mp-inv-chev {
+  flex: none;
+  display: flex;
+  color: var(--mp-chev);
+}
+
+/* Room for the Material Scan FAB and the last row's shadow. */
+.mp-inv-end {
+  height: 24px;
+}
+
+.md .mp-inv-end {
+  height: 104px;
+}
+
+/* ---- S4: no items ---- */
+.mp-inv-empty {
+  padding: 20px 32px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.mp-inv-empty-title {
+  margin: 8px 0 0;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+}
+
+.mp-inv-empty-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--mp-ink2);
+  text-wrap: pretty;
+}
+
+.mp-inv-empty-actions {
+  align-self: stretch;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mp-inv-btn {
+  height: 50px;
+  border: 0;
+  border-radius: 12px;
+  padding: 0 18px;
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.mp-inv-btn--tonal {
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+}
+
+.mp-inv-btn--text {
+  height: 44px;
+  background: none;
+  color: var(--mp-pine);
+}
+
+.md .mp-inv-btn {
+  height: 48px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ---- S5: no results ---- */
+.mp-inv-noresults {
+  margin: 10px var(--mp-gutter) 0;
+  padding: 12px 12px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.mp-inv-nr-title {
+  margin: 8px 8px 0;
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.mp-inv-nr-text {
+  margin: 0 8px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-ink2);
+}
+
+/* ---- Filter sheet ---- */
+.mp-inv-sheet {
+  --background: var(--mp-sheet);
+}
+
+.mp-inv-sheet-body {
+  padding: 0 var(--mp-gutter) 24px;
+}
+
+.mp-inv-sheet-sec {
+  margin: 0;
+  padding: 18px 16px 8px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mp-ink2);
+}
+
+.md .mp-inv-sheet-sec {
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.1px;
+  color: var(--mp-pined);
+}
+
+.mp-inv-card {
+  background: var(--mp-card);
+  border-radius: var(--mp-radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mp-inv-card--gap {
+  margin-top: 22px;
+}
+
+.mp-inv-opt {
+  min-height: 52px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-top: 1px solid var(--mp-line);
+  background: none;
+  font: inherit;
+  font-size: 17px;
+  color: var(--mp-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.mp-inv-opt:first-child {
+  border-top: 0;
+}
+
+.md .mp-inv-opt {
+  min-height: 56px;
+  font-size: 16px;
+}
+
+.mp-inv-opt--switch {
+  cursor: default;
+}
+
+.mp-inv-opt-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.mp-inv-opt svg {
+  color: var(--mp-pine);
+}
+
+/* Switch: iOS 51 x 31, Material 52 x 32 (kit.css `.sw`, android.css `.msw`). */
+.mp-inv-switch {
+  width: 51px;
+  height: 44px;
+  border: 0;
+  background: none;
+  padding: 0;
+  flex: none;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.mp-inv-switch > span {
+  width: 51px;
+  height: 31px;
+  border-radius: 16px;
+  background: var(--mp-swoff);
+  position: relative;
+  display: block;
+}
+
+.mp-inv-switch > span::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.mp-inv-switch[aria-checked='true'] > span {
+  background: var(--mp-pine);
+}
+
+.mp-inv-switch[aria-checked='true'] > span::after {
+  left: 22px;
+}
+
+.md .mp-inv-switch {
+  width: 52px;
+  height: 48px;
+}
+
+.md .mp-inv-switch > span {
+  width: 52px;
+  height: 32px;
+  border: 2px solid var(--mp-mout);
+  background: var(--mp-fill);
+  box-sizing: border-box;
+}
+
+.md .mp-inv-switch > span::after {
+  top: 6px;
+  left: 6px;
+  width: 16px;
+  height: 16px;
+  background: var(--mp-mout);
+  box-shadow: none;
+}
+
+.md .mp-inv-switch[aria-checked='true'] > span {
+  background: var(--mp-pine);
+  border-color: var(--mp-pine);
+}
+
+.md .mp-inv-switch[aria-checked='true'] > span::after {
+  top: 2px;
+  left: 22px;
+  width: 24px;
+  height: 24px;
+  background: var(--mp-onpine);
+}

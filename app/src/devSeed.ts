@@ -15,12 +15,18 @@ import {
   sampleSettings,
 } from '../tests/fixtures/sample-household';
 
-/** The fixture as export data, onboarding completed (12 Sep 2026). */
+/**
+ * The fixture as export data, onboarding completed (12 Sep 2026). The canvas household is
+ * Portuguese, so it uses the Portugal preset (its essentials checklist); the fixture's own targets
+ * (3 L a day, 7 days) are kept, as onboarding would have copied them.
+ */
 export function sampleData(): ExportData {
   return structuredClone({
     household: [sampleHousehold],
     pets: samplePets,
-    settings: [{ ...sampleSettings, onboardingCompletedAt: '2026-09-12T10:00:00.000Z' }],
+    settings: [
+      { ...sampleSettings, countryPresetId: 'pt', onboardingCompletedAt: '2026-09-12T10:00:00.000Z' },
+    ],
     categories: sampleCategories,
     locations: sampleLocations,
     products: sampleProducts,

@@ -1,0 +1,278 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Item detail (docs/architecture.md 19 T10; artboards Item-Detail and Item-Detail-Undo). Reads the
+// product, its batches in use order and its History live (11.1), and writes only through the
+// operations (11.3): "Use 1 bottle" is `useStock`, Undo is `undo`. Render it inside an IonPage.
+import { IonButton, IonButtons, IonContent, IonHeader, IonToolbar } from '@ionic/react';
+import { useCallback, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { formatNumber } from '../../../i18n/format';
+import type { Batch, Id } from '../../../domain/types';
+import { UndoToast } from '../../components/UndoToast';
+import { useInventory } from '../../hooks/useInventory';
+import { useOperations } from '../../hooks/useOperations';
+import { useOrder, useProduct } from '../../hooks/useProduct';
+import { useServices } from '../../hooks/useServices';
+import { useToday } from '../../hooks/useToday';
+import { getAppMode } from '../../theme/mode';
+import { BatchList } from './BatchList';
+import { BatchSheet, type BatchOutcome } from './BatchSheet';
+import { DetailsGroup } from './DetailsGroup';
+import { EditProductSheet } from './EditProductSheet';
+import { categoryName, unitName } from './format';
+import { HistoryGroup } from './HistoryGroup';
+import { ItemIcon } from './icons';
+import { buildItemModel } from './model';
+import { ItemTiles, type WasValues } from './ItemTiles';
+import { SuggestionCard } from './SuggestionCard';
+import { UseCard } from './UseCard';
+import './ItemPage.css';
+
+export interface ItemDetailProps {
+  productId: Id;
+  onBack(): void;
+  /** Opens the add flow as `known` for this product (routes.ts `addBatchPath`). */
+  onAddBatch(productId: Id): void;
+  onOpenProduct(productId: Id): void;
+}
+
+interface ToastState {
+  id: number;
+  message: string;
+  /** The History group Undo restores; `null` = a plain notice. */
+  groupId: Id | null;
+  /** Quantities before a "Use", shown as "was ..." on the tiles while the toast is up. */
+  was: WasValues | null;
+}
+
+export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: ItemDetailProps) {
+  const { t } = useTranslation('item');
+  const { t: tc } = useTranslation();
+  const mode = getAppMode();
+  const ops = useOperations();
+  const { platform, off } = useServices();
+  const today = useToday();
+  const product = useProduct(productId);
+  const order = useOrder(productId);
+  const inventory = useInventory();
+
+  const [amount, setAmount] = useState(1);
+  const [busy, setBusy] = useState(false);
+  const [toast, setToast] = useState<ToastState | null>(null);
+  const [editOpen, setEditOpen] = useState(false);
+  // The batch being edited, as it was when its row was tapped: the sheet keeps its values even if
+  // the batch changes underneath it.
+  const [editing, setEditing] = useState<Batch | null>(null);
+  const toastSeq = useRef(0);
+
+  const showToast = useCallback((next: Omit<ToastState, 'id'>) => {
+    toastSeq.current += 1;
+    setToast({ id: toastSeq.current, ...next });
+  }, []);
+
+  const category =
+    product && inventory ? inventory.categories.find((c) => c.id === product.product.categoryId) : undefined;
+
+  const model = useMemo(
+    () =>
+      product && order && inventory && category
+        ? buildItemModel({
+            product: product.product,
+            order,
+            category,
+            settings: inventory.settings,
+            household: inventory.household,
+            pets: inventory.pets,
+            today,
+          })
+        : null,
+    [product, order, inventory, category, today],
+  );
+
+  const header = (
+    <IonHeader className={`mp-item__header mp-item__header--${mode}`} translucent={false}>
+      <IonToolbar>
+        <IonButtons slot="start">
+          <IonButton onClick={onBack} aria-label={t('header.back.a11y')} data-testid="item-back">
+            <ItemIcon name={mode === 'ios' ? 'back' : 'arrowBack'} size={mode === 'ios' ? 22 : 24} />
+            {mode === 'ios' && <span>{t('header.back.label')}</span>}
+          </IonButton>
+        </IonButtons>
+        {product && (
+          <IonButtons slot="end">
+            <IonButton
+              onClick={() => setEditOpen(true)}
+              aria-label={t('header.edit.a11y')}
+              data-testid="item-edit"
+            >
+              {t('header.edit.label')}
+            </IonButton>
+          </IonButtons>
+        )}
+      </IonToolbar>
+    </IonHeader>
+  );
+
+  // Loading: the frame with no numbers (11.1 rule 6).
+  if (product === undefined || order === undefined || !inventory || (product && !model)) {
+    return (
+      <>
+        {header}
+        <IonContent className="mp-item__content" data-testid="item-loading" />
+      </>
+    );
+  }
+
+  if (product === null || model === null) {
+    return (
+      <>
+        {header}
+        <IonContent className="mp-item__content" data-testid="item-not-found">
+          <div className="mp-item__missing">
+            <h1>{t('notFound.title')}</h1>
+            <p>{t('notFound.body')}</p>
+            <button type="button" className="mp-item__btn" onClick={onBack}>
+              {t('notFound.action')}
+            </button>
+          </div>
+        </IonContent>
+      </>
+    );
+  }
+
+  const { settings, locations, categories, products } = inventory;
+  const p = model.product;
+  const system = settings.unitSystem;
+
+  const subtitleParts = [categoryName(model.category)];
+  subtitleParts.push(
+    model.role === 'water' && p.kind === 'standard' && p.unit === 'bottle'
+      ? t('subtitle.sealed', { unit: unitName(p, 1) })
+      : unitName(p, 1),
+  );
+  if (model.role === 'food' && model.perUnit !== null)
+    subtitleParts.push(t('subtitle.kcalEach', { kcal: formatNumber(model.perUnit) }));
+
+  const fail = () => showToast({ message: t('toast.saveFailed'), groupId: null, was: null });
+
+  const use = async () => {
+    if (busy || model.total < 1) return;
+    const n = Math.min(Math.max(amount, 1), model.total);
+    const was: WasValues = { total: model.total, counted: model.counted };
+    setBusy(true);
+    try {
+      const groupId = await ops.useStock(p.id, n);
+      platform.haptic('success');
+      showToast({
+        message: t('toast.used', { quantity: formatNumber(n), name: p.name }),
+        groupId,
+        was,
+      });
+    } catch {
+      fail();
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const undo = async (groupId: Id) => {
+    platform.haptic('selection');
+    try {
+      const result = await ops.undo(groupId);
+      if (result.ok) setToast(null);
+      else showToast({ message: t('toast.undoFailed'), groupId: null, was: null }); // E6
+    } catch {
+      fail();
+    }
+  };
+
+  const onBatchDone = (outcome: BatchOutcome) => {
+    setEditing(null);
+    if (outcome.message !== '')
+      showToast({ message: outcome.message, groupId: outcome.groupId, was: null });
+  };
+
+  return (
+    <>
+      {header}
+      <IonContent className="mp-item__content" data-testid="item-content">
+        <div className={`mp-item mp-item--${mode}`}>
+          <div className="mp-item__titles">
+            <h1 className="mp-item__title">{p.name}</h1>
+            <p className="mp-item__subtitle">{subtitleParts.join(' · ')}</p>
+          </div>
+
+          <ItemTiles model={model} system={system} was={toast?.was ?? null} />
+
+          {p.suggestionState === 'available' && <SuggestionCard product={p} system={system} />}
+
+          {model.total >= 1 && (
+            <UseCard
+              model={model}
+              settings={settings}
+              locations={locations}
+              amount={amount}
+              busy={busy}
+              onAmount={(n) => {
+                platform.haptic('selection');
+                setAmount(n);
+              }}
+              onUse={() => void use()}
+            />
+          )}
+
+          <BatchList
+            model={model}
+            locations={locations}
+            system={system}
+            onEdit={(id) => setEditing(model.rows.find((r) => r.batch.id === id)?.batch ?? null)}
+            onAdd={() => onAddBatch(p.id)}
+          />
+
+          <DetailsGroup
+            model={model}
+            settings={settings}
+            locations={locations}
+            attribution={off.attribution}
+            onOpenAttribution={(url) => void platform.openExternal(url)}
+          />
+
+          <HistoryGroup events={product.events} product={p} locations={locations} />
+        </div>
+      </IonContent>
+
+      {toast && (
+        <UndoToast
+          key={toast.id}
+          message={toast.message}
+          actionLabel={toast.groupId !== null ? tc('actions.undo') : undefined}
+          onAction={toast.groupId !== null ? () => void undo(toast.groupId as Id) : undefined}
+          onDismiss={() => setToast(null)}
+        />
+      )}
+
+      <EditProductSheet
+        open={editOpen}
+        product={p}
+        categories={categories}
+        locations={locations}
+        products={products}
+        settings={settings}
+        onClose={() => setEditOpen(false)}
+        onSaved={() => setEditOpen(false)}
+        onOpenProduct={(id) => {
+          setEditOpen(false);
+          onOpenProduct(id);
+        }}
+      />
+
+      <BatchSheet
+        batch={editing}
+        model={model}
+        locations={locations}
+        today={today}
+        onClose={() => setEditing(null)}
+        onDone={onBatchDone}
+      />
+    </>
+  );
+}

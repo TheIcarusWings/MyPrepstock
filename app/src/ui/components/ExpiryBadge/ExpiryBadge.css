@@ -1,0 +1,55 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Status badges from the design kit (kit.css `.bd`): a lightness ladder plus icon and label. */
+.mp-bd {
+  height: 24px;
+  padding: 0 8px 0 6px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  flex: none;
+  box-sizing: border-box;
+}
+
+.mp-bd svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.mp-bd--expired {
+  background: var(--mp-bxb);
+  color: var(--mp-bxt);
+}
+
+.mp-bd--d7 {
+  background: var(--mp-b7b);
+  color: var(--mp-b7t);
+  border-color: var(--mp-b7l);
+}
+
+.mp-bd--d30 {
+  background: var(--mp-b30b);
+  color: var(--mp-b30t);
+  border-color: var(--mp-b30l);
+}
+
+.mp-bd--d90 {
+  background: var(--mp-b90b);
+  color: var(--mp-b90t);
+  border-color: var(--mp-b90l);
+}
+
+.mp-bd--later,
+.mp-bd--none {
+  color: var(--mp-pined);
+  padding-left: 0;
+}

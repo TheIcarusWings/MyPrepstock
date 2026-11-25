@@ -49,17 +49,31 @@ export function formatVolume(ml: number): string {
   return `${formatNumber(ml / 1000, { maximumFractionDigits: 1 })} L`;
 }
 
+/**
+ * English short months are three letters, as in the design ("Sep 2029", "Mar 2027"): en-GB CLDR
+ * data writes September as "Sept", so the month part is cut to three letters.
+ */
+function englishShort(format: Intl.DateTimeFormat, value: number): string {
+  return format
+    .formatToParts(value)
+    .map((part) => (part.type === 'month' ? part.value.slice(0, 3) : part.value))
+    .join('');
+}
+
 /** "24 Nov 2026" (en-GB) or "24 nov. 2026" (pt-PT). */
 export function formatDate(date: LocalDate): string {
   const loc = locale();
   const value = utc(date);
   if (!isPortuguese(loc)) {
-    return new Intl.DateTimeFormat(loc, {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-      timeZone: 'UTC',
-    }).format(value);
+    return englishShort(
+      new Intl.DateTimeFormat(loc, {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC',
+      }),
+      value,
+    );
   }
   // CLDR's pt-PT pattern for day + short month + year is numeric ("24/11/2026"); the design wants
   // the short month name, so the parts are joined by hand.
@@ -74,11 +88,10 @@ export function formatMonth(yearMonth: string): string {
   const loc = locale();
   const value = utc(`${yearMonth}-01`);
   if (!isPortuguese(loc)) {
-    return new Intl.DateTimeFormat(loc, {
-      month: 'short',
-      year: 'numeric',
-      timeZone: 'UTC',
-    }).format(value);
+    return englishShort(
+      new Intl.DateTimeFormat(loc, { month: 'short', year: 'numeric', timeZone: 'UTC' }),
+      value,
+    );
   }
   const month = new Intl.DateTimeFormat(loc, { month: 'short', timeZone: 'UTC' }).format(value);
   const year = new Intl.DateTimeFormat(loc, { year: 'numeric', timeZone: 'UTC' }).format(value);

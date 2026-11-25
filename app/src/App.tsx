@@ -7,11 +7,14 @@ import { IonApp } from '@ionic/react';
 import { IonReactRouter } from '@ionic/react-router';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { bootApp, finishBoot, type BootState } from './boot';
+import { withNamespaces } from './i18n';
 import type { BaseServices } from './services/types';
 import { ServicesProvider } from './ui/hooks/useServices';
 import { RestoreScreen, StartupErrorScreen } from './ui/pages/startup/StartupScreens';
 
-const loadShell = () => import('./ui/components/AppShell');
+// The Dashboard and Scan pages live in the shell chunk, so their strings load with it (§14.1).
+const loadShell = () =>
+  withNamespaces(['dashboard', 'scan'], () => import('./ui/components/AppShell'));
 const AppShell = lazy(() => loadShell().then((m) => ({ default: m.AppShell })));
 
 export type Boot = (base: BaseServices) => Promise<BootState>;
