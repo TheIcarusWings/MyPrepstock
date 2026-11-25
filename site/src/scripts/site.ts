@@ -1,5 +1,5 @@
 // Page behaviour. No dependencies; the 3D scene is a separate chunk loaded on first interaction.
-import type { SceneApi, Theme } from './scene';
+type Theme = 'light' | 'dark';
 
 const doc = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -19,7 +19,6 @@ const fi = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,
 const fl = (n: number) => (Number.isInteger(n) ? String(n) : f1(n));
 
 // ---- theme
-let sceneApi: SceneApi | null = null;
 const themeBtn = $<HTMLButtonElement>('[data-theme-toggle]');
 const currentTheme = (): Theme => (doc.dataset.theme === 'dark' ? 'dark' : 'light');
 function syncThemeBtn() {
@@ -29,7 +28,6 @@ function setTheme(t: Theme, store: boolean) {
   doc.dataset.theme = t;
   if (store) try { localStorage.setItem('theme', t); } catch {}
   syncThemeBtn();
-  sceneApi?.setTheme(t);
 }
 themeBtn?.addEventListener('click', () => setTheme(currentTheme() === 'dark' ? 'light' : 'dark', true));
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
@@ -238,58 +236,42 @@ if (hero && cfg) {
   };
   const scan = (id: string) => {
     if (scanned.has(id) || pending.has(id) || !DATA[id]) return;
-    hero.classList.remove('hinting');
     pending.add(id);
     showTag(id);
     render();
-    if (sceneApi) sceneApi.scan(id, () => arrive(id));
-    else arrive(id);
+    fly(id, () => arrive(id));
   };
   chips.forEach((c) => {
-    c.addEventListener('click', () => { scan(c.dataset.item!); showTag(c.dataset.item!); ensureScene(); });
+    c.addEventListener('click', () => { showTag(c.dataset.item!); scan(c.dataset.item!); });
     c.addEventListener('pointerenter', () => showTag(c.dataset.item!));
     c.addEventListener('focus', () => showTag(c.dataset.item!));
   });
   resetBtn.addEventListener('click', () => {
     scanned.clear(); pending.clear();
-    sceneApi?.reset();
     render();
     announce.textContent = cfg.announceReset;
     chips[0]?.focus();
   });
   render();
 
-  // Lazy 3D: poster first; the scene loads on the first sign of interaction, never under reduced motion.
-  const poster = new URLSearchParams(location.search).has('poster');
-  let started = false;
-  const triggers = ['pointermove', 'pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'] as const;
-  function ensureScene() {
-    if (started) return;
-    started = true;
-    triggers.forEach((ev) => removeEventListener(ev, ensureScene));
-    if (reduce.matches && !poster) return;
-    if ((navigator as any).connection?.saveData) return;
-    import('./scene').then(({ createScene }) => {
-      sceneApi = createScene({
-        host: hero!,
-        zone: $('[data-shelf-zone]', hero!)!,
-        phone: phoneWrap,
-        theme: currentTheme(),
-        label: (hero!.querySelector('img') as HTMLImageElement).alt,
-        still: poster,
-        onPick: (id) => { showTag(id); scan(id); },
-      });
-      if (!sceneApi) return;
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        hero!.classList.add('live');
-        if (poster) return;
-        hero!.classList.add('hinting');
-        setTimeout(() => hero!.classList.remove('hinting'), 6000);
-        // show once how it works, if the visitor has not tried yet
-        setTimeout(() => { if (!scanned.size && !pending.size && hero!.getBoundingClientRect().bottom > 200) scan('jerrican'); }, 1400);
-      }));
-    }).catch(() => {});
+  // A copy of the photo travels from its tile to the phone. Skipped under reduced motion.
+  function fly(id: string, done: () => void) {
+    const img = $<HTMLImageElement>(`[data-item="${id}"] img`);
+    if (reduce.matches || !img || !img.animate) return done();
+    const from = img.getBoundingClientRect(), to = phoneWrap.getBoundingClientRect();
+    const ghost = img.cloneNode() as HTMLImageElement;
+    ghost.removeAttribute('fetchpriority');
+    Object.assign(ghost.style, { position: 'fixed', left: from.left + 'px', top: from.top + 'px', width: from.width + 'px', height: from.height + 'px', zIndex: '60', pointerEvents: 'none', margin: '0' });
+    document.body.appendChild(ghost);
+    const dx = to.left + to.width / 2 - (from.left + from.width / 2), dy = to.top + to.height * 0.3 - (from.top + from.height / 2);
+    const anim = ghost.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 40}px) scale(.7)`, opacity: 1, offset: 0.55 },
+      { transform: `translate(${dx}px, ${dy}px) scale(.18)`, opacity: 0 },
+    ], { duration: 620, easing: 'cubic-bezier(.4,0,.2,1)' });
+    const end = () => { ghost.remove(); done(); };
+    anim.onfinish = end;
+    anim.oncancel = end;
   }
-  if (poster) ensureScene();
-  else triggers.forEach((ev) => addEventListener(ev, ensureScene, { passive: true, once: true }));
+  (window as any).__sceneReady = true; // kept for the screenshot script
 }

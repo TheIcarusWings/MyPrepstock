@@ -50,10 +50,8 @@ const pt: typeof en = {
     soon: 'Em breve na App Store e na Zapstore.',
     free: 'Gratuito · código aberto · sem ligação',
     demoTitle: 'Experimente: toque num artigo',
-    demoHint: 'Toque num equipamento da estante, ou escolha um aqui. Cada um mostra como a aplicação o regista.',
+    demoHint: 'Toque num equipamento e veja o painel. Cada um mostra como a aplicação o regista.',
     reset: 'Recomeçar',
-    shelfAlt: 'Uma estante metálica bem arrumada: uma mochila de emergência, um estojo de primeiros socorros, um rádio e uma lanterna frontal; latas, baldes de comida selados e um fogão de campismo; jerricans de água, um pack de água engarrafada e um saco de ração para cão. Um inventário em papel está pendurado numa prancheta.',
-    sceneLabel: 'Estante interativa. Cada artigo também pode ser registado com os botões abaixo.',
     scanned: 'Registado',
     announceAdded: 'Adicionado: {name}, {qty}. Coberto para {days} dias.',
     announceReset: 'Estante reposta ao stock inicial.',
@@ -163,13 +161,7 @@ const pt: typeof en = {
         body: 'Uma folha de cálculo está certa no dia em que é escrita. Uma aplicação na nuvem é pior: põe a lista do que guarda, e onde, no servidor de outra pessoa.',
       },
     ],
-    ledgerTitle: 'No fundo da prateleira',
-    ledger: [
-      ['Pêssego em calda', 'Expirou há 7 meses'],
-      ['Jerrican, 20 L', 'Enchido… quando?'],
-      ['Cartuchos de gás', 'Quantidade desconhecida'],
-      ['Pilhas AA', 'Compradas em… 2021?'],
-    ],
+    rackAlt: 'Uma estante metálica com água engarrafada, jerricans e uma mochila em cima; latas, um fogão de campismo, cartuchos de gás e baldes de comida ao meio; um estojo de primeiros socorros, um rádio, uma lanterna frontal, uma prancheta e um saco de ração para cão em baixo.',
   },
 
   how: {

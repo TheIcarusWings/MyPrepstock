@@ -31,6 +31,7 @@ const cfg = {
   },
   privacy: { on: t.privacy.ledgerOn, off: t.privacy.ledgerOff, lookupOn: t.privacy.lookupOn, lookupOff: t.privacy.lookupOff },
 };
+const gearImg: Record<string, string> = { jerrican: 'jerricans', water: 'water-pack', cans: 'tins', buckets: 'buckets', stove: 'stove', bag: 'go-bag', aid: 'first-aid', radio: 'radio', dog: 'dog-food' };
 const stepScreens = [ScanScreen, ExpiryScreen, QtyScreen];
 const privIcons = ['plane', 'user', 'eyeoff'];
 const extraIcons = ['print', 'box'];
@@ -60,12 +61,18 @@ const gapIcons = ['water', 'food', 'radio'];
       </div>
 
       <div>
-        <div class="hero-visual" data-hero>
-          <div class="shelf-zone" data-shelf-zone>
-            <img class="p-light" src="/img/shelf-light.webp" width="1120" height="1018" alt={t.hero.shelfAlt} fetchpriority="high" decoding="async" />
-            <img class="p-dark" src="/img/shelf-dark.webp" width="1120" height="1018" alt={t.hero.shelfAlt} decoding="async" />
-          </div>
-          <span class="hint-tag" aria-hidden="true"><Icon name="scan" size={16} />{t.hero.demoTitle}</span>
+        <div class="gear-hero" data-hero>
+          <ul class="gear-grid" role="group" aria-labelledby="demo-title">
+            {itemIds.map((id, i) => (
+              <li>
+                <button class="gear" type="button" data-item={id} aria-pressed="false">
+                  <img src={`/img/gear/${gearImg[id]}.webp`} width="480" height="480" alt="" loading="eager" decoding="async" fetchpriority={i === 0 ? 'high' : undefined} />
+                  <span class="gear-name">{t.items[id].short}</span>
+                  <span class="box" aria-hidden="true"><Icon name="check" size={13} sw={3} /></span>
+                </button>
+              </li>
+            ))}
+          </ul>
           <div class="hero-phone" data-hero-phone>
             <Phone h={860} label={`${t.app.dashboard}. ${t.app.overall}.`}><DashScreen t={t} live h={860} /></Phone>
           </div>
@@ -81,14 +88,7 @@ const gapIcons = ['water', 'food', 'radio'];
               {t.hero.tagLabels.map((l, i) => <div><dt>{l}</dt><dd data-t={['qty', 'place', 'date', 'counts'][i]}>—</dd></div>)}
             </dl>
           </div>
-          <div class="demo-chips" role="group" aria-labelledby="demo-title">
-            {itemIds.map((id) => (
-              <button class="dchip" type="button" data-item={id} aria-pressed="false">
-                <span class="box"><Icon name="check" size={13} sw={3} /></span>{t.items[id].short}
-              </button>
-            ))}
-            <button class="dreset" type="button" data-reset hidden>{t.hero.reset}</button>
-          </div>
+          <p><button class="dreset" type="button" data-reset hidden>{t.hero.reset}</button></p>
           <p class="vh" role="status" aria-live="polite" data-announce></p>
         </div>
       </div>
@@ -194,12 +194,9 @@ const gapIcons = ['water', 'food', 'radio'];
             </li>
           ))}
         </ul>
-        <aside class="cupboard" data-reveal aria-labelledby="cupboard-title">
-          <h3 id="cupboard-title" class="vh">{t.problem.ledgerTitle}</h3>
-          <ul>
-            {t.problem.ledger.map(([a, b]) => <li><span>{a}</span><span>{b}</span></li>)}
-          </ul>
-        </aside>
+        <figure class="rackfig" data-reveal>
+          <img src="/img/gear/rack-hero.webp" width="1248" height="832" alt={t.problem.rackAlt} loading="lazy" decoding="async" />
+        </figure>
       </div>
     </div>
   </section>

@@ -30,10 +30,11 @@ for (const [lang, url] of [['en', '/'], ['pt', '/pt']]) {
   for (const size of ['mobile', 'desktop']) {
     for (const theme of ['light', 'dark']) {
       const { ctx, page } = await open(url, size, theme);
-      // hero with the live 3D scene, after one scan
-      await page.mouse.move(200, 300);
-      await page.waitForFunction(() => window.__sceneReady, null, { timeout: 30000 });
-      await page.waitForTimeout(4200);
+      // hero after logging one item
+      await page.click('[data-item="jerrican"]');
+      await page.waitForTimeout(1500);
+      await page.evaluate(() => scrollTo(0, 0));
+      await page.waitForTimeout(200);
       await page.screenshot({ path: `${out}home-${lang}-${size}-${theme}.jpg`, type: 'jpeg', quality: 84 });
       if (lang === 'en' && theme === 'light' || lang === 'pt' && theme === 'dark') {
         const H = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -55,7 +56,7 @@ for (const [name, url, size, theme] of [['privacy-en-desktop-light', '/privacy',
   await ctx.close();
 }
 
-// reduced motion: the 3D scene must not load, nothing animates, the demo still works
+// reduced motion: nothing animates, the demo still works
 {
   const { ctx, page } = await open('/', 'desktop', 'light', 'reduce');
   await page.mouse.move(200, 300);

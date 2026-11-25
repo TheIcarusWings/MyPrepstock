@@ -48,10 +48,8 @@ export default {
     soon: 'Coming soon to the App Store and Zapstore.',
     free: 'Free · open source · offline',
     demoTitle: 'Try it: tap an item',
-    demoHint: 'Tap a piece of gear on the rack, or pick one here. Each one shows how the app tracks it.',
+    demoHint: 'Tap a piece of gear and watch the dashboard. Each one shows how the app tracks it.',
     reset: 'Start again',
-    shelfAlt: 'A steel storage rack, neatly stocked: a go-bag, first aid kit, radio and headlamp; tins, sealed food buckets and a camping stove; water jerricans, a pack of bottled water and a bag of dog food. A paper inventory hangs on a clipboard.',
-    sceneLabel: 'Interactive storage rack. Each item can also be logged with the buttons below.',
     scanned: 'Logged',
     announceAdded: 'Added: {name}, {qty}. Covered for {days} days.',
     announceReset: 'Rack reset to the starting stock.',
@@ -163,13 +161,7 @@ export default {
         body: 'A spreadsheet is right on the day you write it. A cloud inventory app is worse: it puts a list of what you store, and where, on someone else’s server.',
       },
     ],
-    ledgerTitle: 'Back of the shelf',
-    ledger: [
-      ['Tinned peaches', 'Expired 7 months ago'],
-      ['Jerrican, 20 L', 'Filled… when?'],
-      ['Gas canisters', 'Count unknown'],
-      ['AA batteries', 'Bought in… 2021?'],
-    ],
+    rackAlt: 'A steel storage rack with bottled water, jerricans and a backpack on top; tins, a camping stove, gas canisters and food buckets in the middle; a first aid kit, radio, headlamp, clipboard and a bag of dog food below.',
   },
 
   how: {
