@@ -30,16 +30,20 @@ for (const [lang, url] of [['en', '/'], ['pt', '/pt']]) {
   for (const size of ['mobile', 'desktop']) {
     for (const theme of ['light', 'dark']) {
       const { ctx, page } = await open(url, size, theme);
-      // hero with the live 3D scene, after one scan
-      await page.mouse.move(200, 300);
-      await page.waitForFunction(() => window.__sceneReady, null, { timeout: 30000 });
-      await page.waitForTimeout(4200);
+      // hero after logging one item
+      await page.click('[data-item="jerrican"]');
+      await page.waitForTimeout(1500);
+      await page.evaluate(() => scrollTo(0, 0));
+      await page.waitForTimeout(200);
       await page.screenshot({ path: `${out}home-${lang}-${size}-${theme}.jpg`, type: 'jpeg', quality: 84 });
       if (lang === 'en' && theme === 'light' || lang === 'pt' && theme === 'dark') {
         const H = await page.evaluate(() => document.documentElement.scrollHeight);
         for (let y = 0; y < H; y += 400) { await page.evaluate((y) => scrollTo(0, y), y); await page.waitForTimeout(50); }
         await page.evaluate(() => scrollTo(0, 0));
         await page.waitForTimeout(700);
+        // the pinned phone only makes sense while scrolling; lay the steps out flat for a still capture
+        await page.addStyleTag({ content: '.step-screen{position:static!important;opacity:1!important;transform:none!important;grid-row:auto!important}.step-text{opacity:1!important;min-height:0!important}.steps{row-gap:48px!important;align-items:center}' });
+        await page.waitForTimeout(300);
         await page.screenshot({ path: `${out}home-${lang}-${size}-${theme}-full.jpg`, fullPage: true, type: 'jpeg', quality: 72, scale: 'css' });
       }
       await ctx.close();
@@ -52,7 +56,7 @@ for (const [name, url, size, theme] of [['privacy-en-desktop-light', '/privacy',
   await ctx.close();
 }
 
-// reduced motion: the 3D scene must not load, nothing animates, the demo still works
+// reduced motion: nothing animates, the demo still works
 {
   const { ctx, page } = await open('/', 'desktop', 'light', 'reduce');
   await page.mouse.move(200, 300);

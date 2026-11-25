@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { githubPath } from './icons';
-import { dicts, path, GITHUB, type Lang } from '../i18n';
+import { dicts, path, GITHUB, REPO_PUBLIC, type Lang } from '../i18n';
 interface Props { lang: Lang; page: string; home: boolean }
 const { lang, page, home } = Astro.props;
 const t = dicts[lang];
@@ -29,9 +29,13 @@ const links = [
       <button class="tool" type="button" data-theme-toggle data-to-light={t.a11y.themeToLight} data-to-dark={t.a11y.themeToDark} aria-label={t.a11y.themeToDark}>
         <Icon name="moon" size={20} class="sun" /><Icon name="sun" size={20} class="moon" />
       </button>
-      <a class="btn-p hdr-cta" href={GITHUB} rel="noopener">
-        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d={githubPath} /></svg>{t.nav.follow}
-      </a>
+      {REPO_PUBLIC ? (
+        <a class="btn-p hdr-cta" href={GITHUB} rel="noopener">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d={githubPath} /></svg>{t.nav.follow}
+        </a>
+      ) : (
+        <a class="btn-p hdr-cta" href={base + '#how'}>{t.hero.cta2}</a>
+      )}
     </div>
   </div>
 </header>
