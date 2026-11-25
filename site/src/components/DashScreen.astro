@@ -51,7 +51,7 @@ const n = (s: string) => (pt ? s.replace('.', ',') : s);
     </div>
     <div class="row">
       <span class="ic"><Icon name="paw" size={18} /></span>
-      <span class="g"><span class="t" style="font-weight:600">{a.dogFood}</span><span class="d num">{a.dogDetail}</span></span>
+      <span class="g"><span class="t" style="font-weight:600">{a.dogFood}</span><span class="d num" data-d="dogd">{a.dogDetail}</span></span>
       <span class="bd bok"><Icon name="check" size={14} /><span data-d="dog">12</span> {a.days}</span>
     </div>
     {live && (

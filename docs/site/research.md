@@ -47,3 +47,34 @@ surfaces. After the second pass: monospace labels (the system monospace stack, s
 font), numbered sections, tighter radii, hairline rules and a steel storage rack of
 everyday gear as the hero. App screens on the page are HTML ports of the approved canvas files in
 `docs/design/canvas/`, using the same tokens.
+
+## Third pass: the go-bag version (25 Nov 2026)
+
+Branch `site/landing-backpack` is an alternative hero for the owner to compare with the
+storage rack: one backpack the visitor can turn, open and unpack. No new Mobbin
+research was done for it and no reference site was copied. It draws on two things:
+
+- **How real packs are built.** A top-loading rucksack: a lid (the "brain") with its own
+  zipped pocket, held down by two side-release buckles over a drawcord throat; a zipped
+  front pocket laced with shock cord; a flap pocket on each side; padded shoulder straps
+  with ladder-lock adjusters, a sternum strap and compression straps; ripstop fabric with
+  a darker reinforced base. Each pocket opens the way it would in the hand, so there are
+  four different mechanisms rather than one generic "open" animation.
+- **Product viewers.** The familiar pattern of an object you drag to turn, with inertia,
+  a little zoom and a view that eases round to whatever you opened. We kept that and
+  dropped the usual costs: plain wheel scrolling is never captured (zoom is pinch, or
+  ctrl+wheel, or the buttons), vertical touch movement always scrolls the page, and
+  every pocket and item is also an ordinary button.
+
+Decisions that follow from the project's rules:
+
+- The bag is a household go-bag, not tactical kit: pine green, amber cord, no camouflage,
+  no MOLLE, nothing weapon-shaped.
+- The record shown for each item uses the same four fields as before (quantity, place,
+  date, what it counts as). Several items are honestly "not counted": a water filter
+  stores no water, and documents add no days.
+- Logging everything in the bag does not change "Covered for 5 days": the bag adds 1 L of
+  water and 8,000 kcal to the approved sample (52.5 L, 32,480 kcal), so food reaches its
+  target and water stays the limit. That is what the app would show, so the page shows it.
+- The rule against decorative labels still holds: the stage has a row of view buttons, a
+  short hint that fades, and the record tag. No badges, no numbered labels.

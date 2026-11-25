@@ -1,5 +1,5 @@
 // Page behaviour. No dependencies; the 3D scene is a separate chunk loaded on first interaction.
-import type { SceneApi, Theme } from './scene';
+import type { BagApi, Theme } from './bag';
 
 const doc = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -19,7 +19,8 @@ const fi = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,
 const fl = (n: number) => (Number.isInteger(n) ? String(n) : f1(n));
 
 // ---- theme
-let sceneApi: SceneApi | null = null;
+let sceneApi: BagApi | null = null;
+let onTheme: (() => void) | null = null;
 const themeBtn = $<HTMLButtonElement>('[data-theme-toggle]');
 const currentTheme = (): Theme => (doc.dataset.theme === 'dark' ? 'dark' : 'light');
 function syncThemeBtn() {
@@ -30,6 +31,7 @@ function setTheme(t: Theme, store: boolean) {
   if (store) try { localStorage.setItem('theme', t); } catch {}
   syncThemeBtn();
   sceneApi?.setTheme(t);
+  onTheme?.();
 }
 themeBtn?.addEventListener('click', () => setTheme(currentTheme() === 'dark' ? 'light' : 'dark', true));
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
@@ -165,30 +167,40 @@ if (ledger && cfg) {
   });
 }
 
-// ---- hero demo: scan the shelf
+// ---- hero demo: the go-bag. Pockets open one at a time; logging what is inside updates the dashboard.
 const hero = $('[data-hero]');
 if (hero && cfg) {
-  const DATA: Record<string, { l?: number; kcal?: number; dog?: boolean; ess?: boolean }> = {
-    water: { l: 22.5 }, jerrican: { l: 30 }, cans: { kcal: 14000 }, buckets: { kcal: 18480 }, aid: {}, radio: { ess: true }, stove: {}, bag: { ess: true }, dog: { dog: true },
+  type Pocket = 'lid' | 'main' | 'front' | 'left' | 'right';
+  const POCKETS: Record<Pocket, string[]> = cfg.pockets;
+  const pocketOf = (item: string) => (Object.keys(POCKETS) as Pocket[]).find((p) => POCKETS[p].includes(item))!;
+  // What each item adds. Everything else is tracked but does not move the dashboard.
+  const DATA: Record<string, { l?: number; kcal?: number; ess?: boolean; kg?: number }> = {
+    bottle: { l: 1 }, rations: { kcal: 7200 }, tins: { kcal: 800 }, radio: { ess: true }, whistle: { ess: true }, dog: { kg: 0.5 },
   };
+  const TOTAL = Object.values(POCKETS).reduce((n, list) => n + list.length, 0);
   const NEED_L = 70, NEED_KCAL = 37800, PER_L = 10, PER_KCAL = 5400, TARGET = 7;
-  // The demo starts from the approved dashboard: 52.5 L, 32,480 kcal, 6 of 8 essentials, 12 days of dog food.
-  const BASE = { l: 52.5, kcal: 32480, ess: 6, dog: 12 };
-  const scanned = new Set<string>();
+  // The demo starts from the approved dashboard: 52.5 L, 32,480 kcal, 6 of 8 essentials, 3 kg of dog food.
+  const BASE = { l: 52.5, kcal: 32480, ess: 6, kg: 3 };
+  const logged = new Set<string>();
   const pending = new Set<string>();
+  let open: Pocket | null = null;
   const dash = $('[data-dash]', hero)!;
   const d = (k: string) => $(`[data-d="${k}"]`, dash)!;
+  const pocketBtns = $$<HTMLButtonElement>('[data-pocket]');
+  const panels = $$('[data-panel]');
   const chips = $$<HTMLButtonElement>('[data-item]');
+  const emptyEl = $('[data-pk-empty]')!, progressEl = $('[data-progress]')!, doneEl = $('[data-done]')!;
   const resetBtn = $<HTMLButtonElement>('[data-reset]')!;
   const announce = $('[data-announce]')!;
   const phoneWrap = $('[data-hero-phone]', hero)!;
-  const a = cfg.app;
-  let toastTimer = 0;
+  const views = $('[data-views]', hero)!;
+  const a = cfg.app, b = cfg.bag;
+  let toastTimer = 0, touched = false;
 
   const totals = () => {
-    let { l, kcal, ess, dog } = BASE;
-    scanned.forEach((id) => { const it = DATA[id]; l += it.l || 0; kcal += it.kcal || 0; ess += it.ess ? 1 : 0; dog += it.dog ? 12 : 0; });
-    return { l, kcal, ess, dog, wd: l / PER_L, fd: kcal / PER_KCAL };
+    let { l, kcal, ess, kg } = BASE;
+    logged.forEach((id) => { const it = DATA[id]; if (!it) return; l += it.l || 0; kcal += it.kcal || 0; ess += it.ess ? 1 : 0; kg += it.kg || 0; });
+    return { l, kcal, ess, kg, wd: l / PER_L, fd: kcal / PER_KCAL };
   };
   const render = () => {
     const t = totals();
@@ -207,26 +219,69 @@ if (hero && cfg) {
     d('ws').textContent = t.l >= NEED_L ? a.metShort : `${fl(NEED_L - t.l)} L ${a.short}`;
     d('fv').textContent = `${fi(t.kcal)} ${a.of} ${fi(NEED_KCAL)} kcal`;
     d('fs').textContent = t.kcal >= NEED_KCAL ? a.metShort : `${fi(NEED_KCAL - t.kcal)} kcal ${a.short}`;
-    d('dog').textContent = String(t.dog);
+    d('dog').textContent = String(Math.round(t.kg / 0.25));
+    d('dogd').textContent = a.dogDetail.replace('{kg}', fl(t.kg));
     d('ess').textContent = `${t.ess} ${a.of} 8`;
-    chips.forEach((c) => c.setAttribute('aria-pressed', String(scanned.has(c.dataset.item!) || pending.has(c.dataset.item!))));
-    resetBtn.hidden = !scanned.size;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(logged.has(c.dataset.item!) || pending.has(c.dataset.item!))));
+    $$('[data-count]').forEach((el) => {
+      const list = POCKETS[el.dataset.count as Pocket];
+      el.textContent = `${list.filter((id) => logged.has(id)).length}/${list.length}`;
+    });
+    progressEl.textContent = b.progress.replace('{n}', String(logged.size)).replace('{total}', String(TOTAL));
+    doneEl.hidden = logged.size < TOTAL;
+    resetBtn.hidden = !logged.size;
     return days;
   };
-  const tagEl = $('[data-tag]');
+
+  // the record: a full card under the bag, and a compact tag on the stage next to it
+  const tagEl = $('[data-tag]'), stag = $('[data-stag]', hero);
   const showTag = (id: string) => {
     const it = cfg.items[id];
-    if (!tagEl || !it) return;
-    tagEl.classList.add('on');
-    for (const k of ['name', 'qty', 'place', 'date', 'counts']) $(`[data-t="${k}"]`, tagEl)!.textContent = it[k];
+    if (!it) return;
+    if (tagEl) {
+      tagEl.classList.add('on');
+      for (const k of ['name', 'qty', 'place', 'date', 'counts']) $(`[data-t="${k}"]`, tagEl)!.textContent = it[k];
+    }
+    if (stag) {
+      stag.classList.add('on');
+      $('[data-s="name"]', stag)!.textContent = it.name;
+      $('[data-s="a"]', stag)!.textContent = `${it.qty} · ${it.date}`;
+      $('[data-s="b"]', stag)!.textContent = it.counts;
+    }
+  };
+
+  // without the 3D scene (reduced motion, Save-Data, no WebGL) the poster shows the open pocket instead
+  const posterSync = () => {
+    if (sceneApi) return;
+    const theme = currentTheme();
+    const img = $<HTMLImageElement>(`[data-poster="${theme}"]`, hero);
+    const src = `/img/bag-${open ?? 'closed'}-${theme}.webp`;
+    if (img && !img.src.endsWith(src)) img.src = src;
+  };
+  onTheme = posterSync;
+
+  const setPocket = (id: Pocket | null, quiet = false) => {
+    if (open === id) return;
+    const was = open;
+    open = id;
+    pocketBtns.forEach((btn) => btn.setAttribute('aria-expanded', String(btn.dataset.pocket === id)));
+    panels.forEach((p) => { p.hidden = p.dataset.panel !== id; });
+    emptyEl.hidden = !!id;
+    stag?.classList.remove('on');
+    sceneApi?.open(id);
+    posterSync();
+    if (quiet) return;
+    announce.textContent = id
+      ? b.open.replace('{pocket}', b.names[id]).replace('{items}', POCKETS[id].map((i) => cfg.items[i].short).join(', '))
+      : b.closed.replace('{pocket}', b.names[was!]);
   };
   const arrive = (id: string) => {
     pending.delete(id);
-    scanned.add(id);
+    logged.add(id);
     const days = render();
     const item = cfg.items[id];
     const toast = d('toast');
-    d('toastt').textContent = `${a.added} · ${item.name}`;
+    d('toastt').textContent = `${a.added} · ${item.short}`;
     toast.style.opacity = '1';
     toast.style.transform = 'none';
     clearTimeout(toastTimer);
@@ -234,33 +289,47 @@ if (hero && cfg) {
     phoneWrap.classList.remove('pulse');
     void phoneWrap.offsetWidth;
     phoneWrap.classList.add('pulse');
-    announce.textContent = cfg.announceAdded.replace('{name}', item.name).replace('{qty}', item.qty).replace('{days}', String(days));
+    announce.textContent = b.added.replace('{name}', item.name).replace('{qty}', item.qty).replace('{counts}', item.counts).replace('{days}', String(days));
   };
-  const scan = (id: string) => {
-    if (scanned.has(id) || pending.has(id) || !DATA[id]) return;
+  const pickItem = (id: string) => {
+    touched = true;
     hero.classList.remove('hinting');
-    pending.add(id);
+    if (open !== pocketOf(id)) setPocket(pocketOf(id), true);
     showTag(id);
+    sceneApi?.select(id);
+    if (logged.has(id) || pending.has(id)) return;
+    pending.add(id);
     render();
-    if (sceneApi) sceneApi.scan(id, () => arrive(id));
+    if (sceneApi) sceneApi.log(id, () => arrive(id));
     else arrive(id);
   };
+  const togglePocket = (id: Pocket) => {
+    touched = true;
+    hero.classList.remove('hinting');
+    setPocket(open === id ? null : id);
+  };
+
+  pocketBtns.forEach((btn) => btn.addEventListener('click', () => { togglePocket(btn.dataset.pocket as Pocket); ensureScene(); }));
   chips.forEach((c) => {
-    c.addEventListener('click', () => { scan(c.dataset.item!); showTag(c.dataset.item!); ensureScene(); });
-    c.addEventListener('pointerenter', () => showTag(c.dataset.item!));
-    c.addEventListener('focus', () => showTag(c.dataset.item!));
+    c.addEventListener('click', () => { pickItem(c.dataset.item!); ensureScene(); });
+    c.addEventListener('pointerenter', () => { showTag(c.dataset.item!); sceneApi?.select(c.dataset.item!); });
+    c.addEventListener('focus', () => { showTag(c.dataset.item!); sceneApi?.select(c.dataset.item!); });
   });
+  $$<HTMLButtonElement>('[data-view]', views).forEach((btn) => btn.addEventListener('click', () => { touched = true; sceneApi?.view(btn.dataset.view as any); }));
   resetBtn.addEventListener('click', () => {
-    scanned.clear(); pending.clear();
+    logged.clear(); pending.clear();
     sceneApi?.reset();
+    setPocket(null, true);
+    tagEl?.classList.remove('on');
     render();
-    announce.textContent = cfg.announceReset;
-    chips[0]?.focus();
+    announce.textContent = b.reset;
+    pocketBtns[0]?.focus();
   });
   render();
 
   // Lazy 3D: poster first; the scene loads on the first sign of interaction, never under reduced motion.
-  const poster = new URLSearchParams(location.search).has('poster');
+  const posterParam = new URLSearchParams(location.search).get('poster');
+  const poster = posterParam !== null;
   let started = false;
   const triggers = ['pointermove', 'pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'] as const;
   function ensureScene() {
@@ -269,24 +338,34 @@ if (hero && cfg) {
     triggers.forEach((ev) => removeEventListener(ev, ensureScene));
     if (reduce.matches && !poster) return;
     if ((navigator as any).connection?.saveData) return;
-    import('./scene').then(({ createScene }) => {
-      sceneApi = createScene({
+    import('./bag').then(({ createBag }) => {
+      const api = createBag({
         host: hero!,
-        zone: $('[data-shelf-zone]', hero!)!,
+        zone: $('[data-bag-zone]', hero!)!,
         phone: phoneWrap,
         theme: currentTheme(),
-        label: (hero!.querySelector('img') as HTMLImageElement).alt,
+        label: b.label,
         still: poster,
-        onPick: (id) => { showTag(id); scan(id); },
+        pose: posterParam && posterParam in POCKETS ? (posterParam as Pocket) : null,
+        onPocket: togglePocket,
+        onItem: pickItem,
       });
-      if (!sceneApi) return;
+      if (!api) return;
+      sceneApi = api;
+      if (poster) (window as any).__bag = api; // lets the asset script pose the still
+      if (open) api.open(open);
+      views.hidden = false;
+      // a scroll-driven moment: the bag turns a little as the stage passes through the viewport
+      const onScroll = () => { const r = hero!.getBoundingClientRect(); api.scroll((innerHeight - r.top) / (innerHeight + r.height)); };
+      addEventListener('scroll', onScroll, { passive: true });
+      if (!poster) onScroll();
       requestAnimationFrame(() => requestAnimationFrame(() => {
         hero!.classList.add('live');
         if (poster) return;
         hero!.classList.add('hinting');
-        setTimeout(() => hero!.classList.remove('hinting'), 6000);
+        setTimeout(() => hero!.classList.remove('hinting'), 7000);
         // show once how it works, if the visitor has not tried yet
-        setTimeout(() => { if (!scanned.size && !pending.size && hero!.getBoundingClientRect().bottom > 200) scan('jerrican'); }, 1400);
+        setTimeout(() => { if (!touched && !open && hero!.getBoundingClientRect().bottom > 300) setPocket('front', true); }, 1700);
       }));
     }).catch(() => {});
   }
