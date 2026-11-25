@@ -9,7 +9,14 @@
     "scan": "Scan",
     "expiring": "Expiring",
     "expiringBadge": "{count} to act on",
-    "settings": "Settings"
+    "settings": "Settings",
+    "tabShort": {
+      "dashboard": "Dashboard",
+      "inventory": "Inventory",
+      "scan": "Scan",
+      "expiring": "Expiring",
+      "settings": "Settings"
+    }
   },
   "empty": {
     "nothingYet": "Nothing here yet."

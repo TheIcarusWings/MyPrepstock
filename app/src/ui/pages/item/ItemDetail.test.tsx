@@ -132,7 +132,8 @@ describe('Use (§8.5, §11.3) and Undo (§4.8)', () => {
     expect(tile('counted').getByText('2,070')).toBeInTheDocument();
     expect(tile('counted').getByText('kcal, was 2,300')).toBeInTheDocument();
     expect((await liveBatches('p_atum'))[0]?.quantity).toBe(9);
-    expect(services.platform.calls.haptics).toContain('success');
+    // §10.8.3: "Use" is not in the haptics map (success is for Saved and a decoded barcode).
+    expect(services.platform.calls.haptics).toEqual([]);
 
     fireEvent.click(within(toast).getByRole('button', { name: 'Undo' }));
     await waitFor(() => expect(tile('quantity').getByText('10')).toBeInTheDocument());

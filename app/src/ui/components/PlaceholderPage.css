@@ -3,7 +3,7 @@
   margin: 0;
   padding: 24px var(--mp-gutter);
   color: var(--mp-ink2);
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   text-align: center;
 }

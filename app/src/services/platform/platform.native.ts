@@ -134,7 +134,10 @@ export async function createNativePlatform(
         for (let i = backHandlers.length - 1; i >= 0; i--) {
           if (backHandlers[i]?.()) return;
         }
-        if (canGoBack) window.history.back();
+        // No handler took it: the shell declines on the Dashboard root and on Welcome (AppShell
+        // back.ts), where back leaves the app. Before the shell is mounted (start-up screens), the
+        // WebView history is the only history there is.
+        if (canGoBack && backHandlers.length === 0) window.history.back();
         else ignore(App.minimizeApp());
       }),
     );

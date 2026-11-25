@@ -13,7 +13,7 @@ import { makeDb } from '../test/makeDb';
 import { createFakeSnapshotFiles } from './backup/files.fake';
 import { createFakeHttp } from './off/off.fake';
 import { createFakePlatform } from './platform/platform.fake';
-import { startServices, type StartServicesOptions } from './runtime';
+import { snapshotFiles, startServices, type StartServicesOptions } from './runtime';
 import { createFakeScanner } from './scanner/scanner.fake';
 
 function setup(over: Partial<StartServicesOptions> = {}) {
@@ -166,5 +166,20 @@ describe('startServices: start-up errors (§16.4)', () => {
     expect(platform.calls.shared).toEqual([
       { fileName: 'myprepstock-recovery-2026-11-24.json', mimeType: 'application/json' },
     ]);
+  });
+});
+
+describe('startServices: the fake snapshot files (`?fake=backup`)', () => {
+  it('stamp file times with the injected clock, not the system time', async () => {
+    const clock = createFakeClock('2031-05-06T07:08:09.000Z');
+    const files = await snapshotFiles(
+      { platform: createFakePlatform(), scanner: createFakeScanner() },
+      { fake: new Set(['backup']) },
+      clock,
+    );
+    await files.writeAtomic('latest.json', '{}');
+    const listed = await files.list();
+    expect(listed.length).toBeGreaterThan(0);
+    for (const file of listed) expect(file.modifiedAt).toBe('2031-05-06T07:08:09.000Z');
   });
 });

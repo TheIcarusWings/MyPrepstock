@@ -7,8 +7,8 @@
   gap: 5px;
   flex: none;
   white-space: nowrap;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   font-weight: 600;
   color: var(--mp-ink3);
 }
@@ -31,8 +31,8 @@
 
 .md .mp-offline {
   gap: 8px;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: calc(14 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   font-weight: 500;
 }
 

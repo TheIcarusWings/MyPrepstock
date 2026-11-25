@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useCategories, useInventory, useLocations } from '../../hooks/useInventory';
 import { useOperations, useRepositories } from '../../hooks/useOperations';
+import { useServices } from '../../hooks/useServices';
 import { categoryName, locationName } from '../item/format';
 import { ChoiceSheet } from '../onboarding/ChoiceSheet';
 import { NamedListPage, type NamedItem } from './NamedList';
@@ -16,6 +17,7 @@ export function CategoriesPage() {
   const categories = useCategories();
   const snapshot = useInventory();
   const repos = useRepositories();
+  const { platform } = useServices();
   const [pending, setPending] = useState<NamedItem | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -31,6 +33,7 @@ export function CategoriesPage() {
 
   const remove = async () => {
     if (!pending) return;
+    platform.haptic('warning');
     try {
       await repos.categories.remove(pending.id);
       setError(null);
@@ -86,6 +89,7 @@ export function LocationsPage() {
   const snapshot = useInventory();
   const repos = useRepositories();
   const ops = useOperations();
+  const { platform } = useServices();
   const [pending, setPending] = useState<NamedItem | null>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -101,6 +105,7 @@ export function LocationsPage() {
 
   const finish = async (destinationId: string | null) => {
     if (!pending) return;
+    platform.haptic('warning');
     try {
       // E7: the batches move first (one transaction), then the emptied location goes.
       if (destinationId !== null) await ops.moveAllBatches(pending.id, destinationId);

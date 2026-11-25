@@ -13,8 +13,8 @@
   flex-direction: column;
   padding-top: env(safe-area-inset-top);
   color: var(--mp-ink);
-  font-size: 17px;
-  line-height: 22px;
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
 }
 
 :where(.mp-add) h1,
@@ -76,7 +76,7 @@
 
 .mp-add__nb {
   min-width: 44px;
-  height: 44px;
+  min-height: 44px;
   border: 0;
   background: none;
   color: var(--mp-pine);
@@ -84,21 +84,21 @@
   align-items: center;
   justify-content: center;
   gap: 2px;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   padding: 0 8px;
   cursor: pointer;
 }
 
 .md .mp-add__nb {
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   font-weight: 500;
   min-height: 48px;
 }
 
 /* ---------------------------------------------------------------- question and controls */
 .mp-add__q {
-  font-size: 28px;
-  line-height: 34px;
+  font-size: calc(28 * var(--mp-px));
+  line-height: calc(34 * var(--mp-px));
   font-weight: 700;
   letter-spacing: -0.3px;
   padding: 14px 16px 6px;
@@ -107,15 +107,15 @@
 }
 
 .md .mp-add__q {
-  font-size: 24px;
-  line-height: 32px;
+  font-size: calc(24 * var(--mp-px));
+  line-height: calc(32 * var(--mp-px));
   font-weight: 500;
   letter-spacing: 0;
 }
 
 .mp-add__qh {
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   color: var(--mp-ink2);
   padding: 0 16px 16px;
   text-wrap: pretty;
@@ -141,8 +141,8 @@
   background: none;
   flex: 1;
   min-width: 0;
-  height: 56px;
-  font-size: 22px;
+  min-height: 56px;
+  font-size: calc(22 * var(--mp-px));
   font-weight: 600;
   padding: 0;
   outline: none;
@@ -154,8 +154,8 @@
 }
 
 .mp-add__field--small input {
-  height: 44px;
-  font-size: 17px;
+  min-height: 44px;
+  font-size: calc(17 * var(--mp-px));
 }
 
 .mp-add__actions {
@@ -166,12 +166,12 @@
 }
 
 .mp-add__btn {
-  height: 50px;
+  min-height: 50px;
   border-radius: 12px;
   border: 0;
   background: var(--mp-pine);
   color: var(--mp-onpine);
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -188,8 +188,8 @@
 }
 
 .mp-add__btn--small {
-  height: 44px;
-  font-size: 15px;
+  min-height: 44px;
+  font-size: calc(15 * var(--mp-px));
 }
 
 .mp-add__btn--tonal {
@@ -203,9 +203,9 @@
 }
 
 .md .mp-add__btn {
-  height: 48px;
+  min-height: 48px;
   border-radius: 24px;
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   font-weight: 500;
 }
 
@@ -214,7 +214,7 @@
   border: 0;
   background: none;
   color: var(--mp-pine);
-  font-size: 15px;
+  font-size: calc(15 * var(--mp-px));
   font-weight: 500;
   cursor: pointer;
   padding: 0 8px;
@@ -227,7 +227,7 @@
 .mp-add__tx--quiet {
   align-self: center;
   color: var(--mp-ink2);
-  font-size: 13px;
+  font-size: calc(13 * var(--mp-px));
 }
 
 .mp-add__chips {
@@ -254,12 +254,12 @@
 }
 
 .mp-add__chip > span {
-  height: 34px;
+  min-height: 34px;
   padding: 0 14px;
   border-radius: 17px;
   background: var(--mp-card);
   border: 1px solid var(--mp-outline);
-  font-size: 15px;
+  font-size: calc(15 * var(--mp-px));
   font-weight: 500;
   display: inline-flex;
   align-items: center;
@@ -293,7 +293,7 @@
   align-items: center;
   gap: 12px;
   padding: 8px 16px;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   font-weight: 500;
   text-align: left;
   border: 1.5px solid transparent;
@@ -310,7 +310,7 @@
 }
 
 .mp-add__v {
-  font-size: 15px;
+  font-size: calc(15 * var(--mp-px));
   margin-left: auto;
   color: var(--mp-ink2);
   font-weight: 400;
@@ -329,7 +329,7 @@
 }
 
 .mp-add__qk {
-  height: 64px;
+  min-height: 64px;
   width: 100%;
   border: 0;
   border-radius: 12px;
@@ -340,13 +340,13 @@
   align-items: center;
   justify-content: center;
   gap: 2px;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   font-weight: 700;
   cursor: pointer;
 }
 
 .mp-add__qk small {
-  font-size: 13px;
+  font-size: calc(13 * var(--mp-px));
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
@@ -376,7 +376,7 @@
 }
 
 .mp-add__year {
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -398,22 +398,22 @@
 
 .mp-add__mo {
   width: 100%;
-  height: 52px;
+  min-height: 52px;
   border-radius: 10px;
   background: var(--mp-card);
   color: var(--mp-ink);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: calc(16 * var(--mp-px));
   font-weight: 500;
   border: 0;
   cursor: pointer;
 }
 
 .mp-add__mo--day {
-  height: 44px;
-  font-size: 15px;
+  min-height: 44px;
+  font-size: calc(15 * var(--mp-px));
   font-variant-numeric: tabular-nums;
 }
 
@@ -435,7 +435,7 @@
   flex-direction: column;
   gap: 6px;
   padding: 4px 4px 0;
-  font-size: 15px;
+  font-size: calc(15 * var(--mp-px));
   color: var(--mp-ink2);
 }
 
@@ -445,7 +445,7 @@
   border: 1px solid var(--mp-outline);
   background: var(--mp-card);
   padding: 0 12px;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
 }
 
 /* ---------------------------------------------------------------- quantity */
@@ -484,24 +484,24 @@
 }
 
 .mp-add__qn {
-  font-size: 72px;
-  line-height: 76px;
+  font-size: calc(72 * var(--mp-px));
+  line-height: calc(76 * var(--mp-px));
   font-weight: 700;
   letter-spacing: -2px;
   font-variant-numeric: tabular-nums;
 }
 
 .mp-add__qu {
-  font-size: 17px;
-  line-height: 22px;
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
   color: var(--mp-ink3);
 }
 
 .mp-add__helper {
   padding: 14px 32px 0;
   text-align: center;
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   color: var(--mp-ink3);
   font-variant-numeric: tabular-nums;
 }
@@ -514,7 +514,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 15px;
+  font-size: calc(15 * var(--mp-px));
   color: var(--mp-ink2);
 }
 
@@ -526,12 +526,12 @@
 .mp-add__new-row input {
   flex: 1;
   min-width: 0;
-  height: 44px;
+  min-height: 44px;
   border-radius: 10px;
   border: 1px solid var(--mp-outline);
   background: var(--mp-bg);
   padding: 0 12px;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
 }
 
 /* ---------------------------------------------------------------- the sheets over the camera */
@@ -577,8 +577,8 @@
 }
 
 .mp-add__eyebrow {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   font-weight: 600;
   color: var(--mp-ink2);
 }
@@ -606,15 +606,15 @@
 }
 
 .mp-add__found-text h1 {
-  font-size: 22px;
-  line-height: 28px;
+  font-size: calc(22 * var(--mp-px));
+  line-height: calc(28 * var(--mp-px));
   font-weight: 700;
   outline: none;
 }
 
 .mp-add__d {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   color: var(--mp-ink2);
 }
 
@@ -647,15 +647,15 @@
 }
 
 .mp-add__card-t {
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   font-weight: 600;
 }
 
 .mp-add__body {
   margin-top: 14px;
-  font-size: 15px;
-  line-height: 21px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(21 * var(--mp-px));
   color: var(--mp-ink3);
   text-wrap: pretty;
 }
@@ -675,12 +675,12 @@
 }
 
 .mp-add__offline > span {
-  height: 28px;
+  min-height: 28px;
   padding: 0 11px;
   border-radius: 14px;
   background: var(--mp-srch);
   color: var(--mp-ink3);
-  font-size: 13px;
+  font-size: calc(13 * var(--mp-px));
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -704,20 +704,37 @@
 }
 
 .mp-add__done h1 {
-  font-size: 28px;
-  line-height: 34px;
+  font-size: calc(28 * var(--mp-px));
+  line-height: calc(34 * var(--mp-px));
   font-weight: 700;
 }
 
+/* Saved: the product's illustration tile (§13.3) with the tick as a badge on its corner. */
+.mp-add__art {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  /* Room for the tick badge that hangs below the tile. */
+  margin-bottom: 8px;
+}
+
 .mp-add__check {
-  width: 64px;
-  height: 64px;
-  border-radius: 32px;
-  background: var(--mp-pinet);
-  color: var(--mp-pined);
+  position: absolute;
+  right: -8px;
+  bottom: -8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+  box-shadow: 0 0 0 3px var(--mp-bg);
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.mp-add__check svg {
+  stroke-width: 2.5;
 }
 
 .mp-add__group {
@@ -770,8 +787,8 @@
 }
 
 .mp-add__t {
-  font-size: 17px;
-  line-height: 22px;
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
 }
 
 .mp-add__t--strong {
@@ -788,8 +805,8 @@
 }
 
 .mp-add__foot {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   color: var(--mp-ink2);
   padding: 8px 32px 0;
 }
@@ -830,7 +847,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 15px;
+  font-size: calc(15 * var(--mp-px));
   color: var(--mp-ink2);
   margin-top: 8px;
 }
@@ -843,7 +860,7 @@
   border: 1px solid var(--mp-outline);
   background: var(--mp-bg);
   padding: 8px 12px;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   color: var(--mp-ink);
 }
 
@@ -853,10 +870,10 @@
 
 .mp-add__error {
   color: var(--mp-danger);
-  font-size: 15px;
+  font-size: calc(15 * var(--mp-px));
 }
 
 .mp-add__ok {
   color: var(--mp-pined);
-  font-size: 15px;
+  font-size: calc(15 * var(--mp-px));
 }

@@ -18,13 +18,13 @@
 .mp-exp-count {
   margin: 0;
   padding: 4px var(--mp-gutter) 10px;
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   color: var(--mp-ink2);
 }
 
 .md .mp-exp-count {
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   padding-top: 0;
   padding-bottom: 12px;
 }
@@ -40,17 +40,20 @@
 }
 
 .mp-exp-seg button {
-  flex: 1;
-  height: 44px;
+  flex: 1 1 0;
+  min-width: 0;
+  /* Grows to two lines with large text (T20) rather than running off the screen. */
+  min-height: 44px;
+  padding: 4px 8px;
   border: 0;
   border-radius: 8px;
   background: none;
   color: var(--mp-ink);
   font: inherit;
-  font-size: 15px;
+  font-size: calc(15 * var(--mp-px));
   font-weight: 500;
   cursor: pointer;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .mp-exp-seg button.on {
@@ -69,9 +72,9 @@
 }
 
 .md .mp-exp-seg button {
-  height: 40px;
+  min-height: 40px;
   border-radius: 0;
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
 }
 
 .md .mp-exp-seg button.on {
@@ -88,8 +91,8 @@
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -101,8 +104,8 @@
 }
 
 .md .mp-exp-sec {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: calc(14 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   font-weight: 500;
   text-transform: none;
   letter-spacing: 0.1px;
@@ -126,8 +129,8 @@
 .mp-exp-foot {
   margin: 0;
   padding: 8px 32px 0;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   color: var(--mp-ink2);
   text-wrap: pretty;
 }
@@ -177,8 +180,8 @@
   justify-content: center;
   gap: 4px;
   font: inherit;
-  font-size: 11px;
-  line-height: 14px;
+  font-size: calc(11 * var(--mp-px));
+  line-height: calc(14 * var(--mp-px));
   font-weight: 600;
   cursor: pointer;
 }
@@ -262,18 +265,18 @@
 }
 
 .mp-exp-t {
-  font-size: 17px;
-  line-height: 22px;
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
   overflow-wrap: anywhere;
 }
 
 .md .mp-exp-t {
-  font-size: 16px;
+  font-size: calc(16 * var(--mp-px));
 }
 
 .mp-exp-d {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   color: var(--mp-ink2);
 }
 
@@ -282,7 +285,14 @@
   flex-direction: column;
   align-items: flex-end;
   gap: 4px;
-  flex: none;
+  /* Up to half the row for the badge and date; the badge wraps between words beyond that (T20). */
+  flex: 0 1 auto;
+  max-width: 50%;
+  min-width: min-content;
+}
+
+.mp-exp-x .mp-bd {
+  max-width: 100%;
 }
 
 /* ---- press-and-hold menu ---- */
@@ -328,8 +338,8 @@
   margin: 0;
   padding: 8px 16px 0;
   text-align: center;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   font-weight: 600;
   color: var(--mp-ink2);
   overflow-wrap: anywhere;
@@ -353,7 +363,7 @@
   border-top: 1px solid var(--mp-line);
   background: none;
   font: inherit;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   color: var(--mp-ink);
   text-align: left;
   cursor: pointer;
@@ -369,7 +379,7 @@
 
 .md .mp-exp-opt {
   min-height: 56px;
-  font-size: 16px;
+  font-size: calc(16 * var(--mp-px));
 }
 
 .mp-exp-cancel {
@@ -378,7 +388,7 @@
   border-radius: var(--mp-radius-card);
   background: var(--mp-card);
   font: inherit;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   font-weight: 600;
   color: var(--mp-pine);
   cursor: pointer;
@@ -386,7 +396,7 @@
 
 .md .mp-exp-cancel {
   background: none;
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   font-weight: 500;
 }
 
@@ -403,14 +413,14 @@
 
 .mp-exp-empty-title {
   margin: 8px 0 0;
-  font-size: 22px;
-  line-height: 28px;
+  font-size: calc(22 * var(--mp-px));
+  line-height: calc(28 * var(--mp-px));
   font-weight: 700;
 }
 
 .mp-exp-empty-text {
   margin: 0;
-  font-size: 15px;
-  line-height: 21px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(21 * var(--mp-px));
   color: var(--mp-ink2);
 }

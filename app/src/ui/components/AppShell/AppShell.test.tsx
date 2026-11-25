@@ -112,7 +112,8 @@ describe('start-up gate', () => {
     render(<App services={{ platform, scanner: createFakeScanner() }} boot={testBoot().boot} />);
     await screen.findByTestId('page-welcome');
     await waitFor(() => expect(window.location.pathname).toBe('/welcome'));
-    expect(platform.calls.splashHidden).toBe(1);
+    // Hidden after the first screen has painted (T20 splash hand-off), once.
+    await waitFor(() => expect(platform.calls.splashHidden).toBe(1));
   });
 
   it('with the sample household (dev seed) goes to the tabs', async () => {

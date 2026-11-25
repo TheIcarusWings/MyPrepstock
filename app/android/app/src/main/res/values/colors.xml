@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- docs/architecture.md 12.1 and 19 T20: the app background (the mp-bg token) behind the splash, the
+     window and the WebView before its first paint, so there is no white flash. Dark: values-night. -->
+<resources>
+    <color name="mp_launch_bg">#EEF1EF</color>
+</resources>

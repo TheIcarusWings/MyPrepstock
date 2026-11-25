@@ -15,8 +15,8 @@
 .mp-onb {
   color: var(--mp-ink);
   font-family: var(--ion-font-family);
-  font-size: 17px;
-  line-height: 22px;
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
   padding-bottom: 28px;
 }
 
@@ -64,7 +64,7 @@
 
 .mp-onb-toolbar .mp-onb-nb {
   min-width: 44px;
-  height: 44px;
+  min-height: 44px;
   border: 0;
   background: none;
   color: var(--mp-pine);
@@ -72,13 +72,13 @@
   align-items: center;
   justify-content: center;
   gap: 2px;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   padding: 0 8px;
   cursor: pointer;
 }
 
 .mp-onb-step {
-  font-size: 13px;
+  font-size: calc(13 * var(--mp-px));
   font-weight: 600;
   color: var(--mp-ink2);
   padding-right: 16px;
@@ -92,22 +92,22 @@
 }
 
 .mp-onb-title {
-  font-size: 34px;
-  line-height: 41px;
+  font-size: calc(34 * var(--mp-px));
+  line-height: calc(41 * var(--mp-px));
   font-weight: 700;
   letter-spacing: -0.4px;
 }
 
 .mp-onb-intro {
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   color: var(--mp-ink2);
   text-wrap: pretty;
 }
 
 .mp-onb-sec {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   font-weight: 600;
   color: var(--mp-ink2);
   text-transform: uppercase;
@@ -126,8 +126,8 @@
 }
 
 .mp-onb-foot {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   color: var(--mp-ink2);
   padding: 8px 32px 0;
   text-wrap: pretty;
@@ -207,18 +207,18 @@
 }
 
 .mp-onb-t {
-  font-size: 17px;
-  line-height: 22px;
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
 }
 
 .mp-onb-d {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   color: var(--mp-ink2);
 }
 
 .mp-onb-v {
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   color: var(--mp-ink2);
   white-space: nowrap;
   flex: none;
@@ -237,18 +237,18 @@
 }
 
 .mp-onb-lab {
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   flex: none;
 }
 
 .mp-onb-in {
   border: 0;
   background: none;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   text-align: right;
   flex: 1;
   min-width: 0;
-  height: 34px;
+  min-height: 34px;
   padding: 0;
 }
 
@@ -287,7 +287,7 @@
 .mp-onb-stp__out {
   min-width: 34px;
   text-align: center;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -315,19 +315,20 @@
 
 .mp-onb-seg button {
   flex: 1;
-  min-width: 0;
-  /* A label longer than its segment (other languages, T31) wraps and the control grows. */
+  /* Never narrower than its longest word: "System" broke into "Syste m" at 390 px (T20). */
+  min-width: min-content;
+  /* A label longer than its segment (other languages, T31) wraps between words and the control
+     grows. */
   min-height: var(--mp-target);
   padding: 4px 2px;
   border: 0;
   border-radius: 8px;
   background: none;
-  font-size: 15px;
+  font-size: calc(15 * var(--mp-px));
   line-height: 1.2;
   font-weight: 500;
   cursor: pointer;
-  overflow-wrap: anywhere;
-  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .mp-onb-seg button.on {
@@ -344,8 +345,8 @@
 }
 
 .mp-onb-card__title {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   font-weight: 600;
   color: var(--mp-ink2);
 }
@@ -365,8 +366,8 @@
 }
 
 .mp-onb-card__num {
-  font-size: 24px;
-  line-height: 28px;
+  font-size: calc(24 * var(--mp-px));
+  line-height: calc(28 * var(--mp-px));
   font-weight: 700;
   overflow-wrap: anywhere;
 }
@@ -408,7 +409,7 @@
   border-radius: 12px;
   background: var(--mp-pine);
   color: var(--mp-onpine);
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -422,8 +423,8 @@
 }
 
 .mp-onb-caption {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   color: var(--mp-ink2);
   text-align: center;
 }
@@ -452,7 +453,7 @@
 }
 
 .mp-onb-brand__name {
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   font-weight: 700;
   letter-spacing: -0.2px;
 }
@@ -469,16 +470,16 @@
 }
 
 .mp-onb-pitch h1 {
-  font-size: 30px;
-  line-height: 36px;
+  font-size: calc(30 * var(--mp-px));
+  line-height: calc(36 * var(--mp-px));
   font-weight: 700;
   letter-spacing: -0.5px;
   text-wrap: balance;
 }
 
 .mp-onb-pitch p {
-  font-size: 17px;
-  line-height: 24px;
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(24 * var(--mp-px));
   color: var(--mp-ink2);
   text-wrap: pretty;
 }
@@ -503,8 +504,8 @@
 }
 
 .mp-onb-promise p {
-  font-size: 16px;
-  line-height: 22px;
+  font-size: calc(16 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
 }
 
 .mp-onb-promise strong {
@@ -540,7 +541,7 @@
 }
 
 .mp-onb-sheet h2 {
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   font-weight: 600;
   text-align: center;
 }
@@ -551,7 +552,7 @@
 
 .mp-onb-sheet .mp-onb-row {
   min-height: 52px;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
 }
 
 .mp-onb-grab {
@@ -585,21 +586,21 @@
 }
 
 :root.md .mp-onb-step {
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   font-weight: 500;
   padding-right: 16px;
 }
 
 :root.md .mp-onb-title {
-  font-size: 28px;
-  line-height: 36px;
+  font-size: calc(28 * var(--mp-px));
+  line-height: calc(36 * var(--mp-px));
   font-weight: 400;
   letter-spacing: 0;
 }
 
 :root.md .mp-onb-sec {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: calc(14 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   font-weight: 500;
   text-transform: none;
   letter-spacing: 0.1px;
@@ -608,8 +609,8 @@
 }
 
 :root.md .mp-onb-foot {
-  font-size: 12px;
-  line-height: 16px;
+  font-size: calc(12 * var(--mp-px));
+  line-height: calc(16 * var(--mp-px));
 }
 
 :root.md .mp-onb-row {
@@ -619,17 +620,17 @@
 }
 
 :root.md .mp-onb-t {
-  font-size: 16px;
-  line-height: 24px;
+  font-size: calc(16 * var(--mp-px));
+  line-height: calc(24 * var(--mp-px));
 }
 
 :root.md .mp-onb-d {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: calc(14 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
 }
 
 :root.md .mp-onb-v {
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
 }
 
 :root.md .mp-onb-bar {
@@ -647,10 +648,10 @@
 }
 
 :root.md .mp-onb-btn > span {
-  height: 40px;
+  min-height: 40px;
   align-self: center;
   border-radius: 20px;
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   font-weight: 500;
   letter-spacing: 0.1px;
   padding: 0 24px;
