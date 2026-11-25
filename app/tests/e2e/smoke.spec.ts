@@ -28,7 +28,8 @@ test('the PWA shell loads offline and never talks to another host', async ({ pag
   });
   page.on('pageerror', (error) => problems.push(error.message));
 
-  await page.goto('/');
+  // `/` goes to Welcome on an empty database (start-up gate); the tabs are reached directly.
+  await page.goto('/tabs/dashboard');
   await expect(page.getByTestId('page-dashboard')).toBeVisible();
 
   // Wait until the service worker is active (the install step precached the shell and fonts).

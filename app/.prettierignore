@@ -1,4 +1,5 @@
 dist
+dist-testflags
 node_modules
 package-lock.json
 public/fonts

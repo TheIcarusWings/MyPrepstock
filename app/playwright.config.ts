@@ -2,7 +2,9 @@
 import { defineConfig, devices } from '@playwright/test';
 import { FAKE_CAMERA_Y4M } from './tests/e2e/fake-camera';
 
-// The tests run against the production build served by `vite preview`.
+// The tests run against the production build (`npm run build` first) served by `vite preview` on
+// port 4173. A second server builds the same app with the test flags (VITE_TEST_FLAGS=1: `?seed=`,
+// `?fake=`) into dist-testflags/ and serves it on port 4174 (tests/e2e/startup.spec.ts).
 // Locally, point PW_CHROMIUM_PATH at a pre-installed Chromium; CI installs the browser itself.
 const executablePath = process.env.PW_CHROMIUM_PATH || undefined;
 
@@ -36,10 +38,21 @@ export default defineConfig({
       },
     },
   ],
-  webServer: {
-    command: 'npm run preview -- --port 4173 --strictPort --host localhost',
-    url: 'http://localhost:4173',
-    reuseExistingServer: false,
-    timeout: 60_000,
-  },
+  webServer: [
+    {
+      command: 'npm run preview -- --port 4173 --strictPort --host localhost',
+      url: 'http://localhost:4173',
+      reuseExistingServer: false,
+      timeout: 60_000,
+    },
+    {
+      command:
+        'npx vite build --outDir dist-testflags --emptyOutDir --logLevel warn && ' +
+        'npx vite preview --outDir dist-testflags --port 4174 --strictPort --host localhost',
+      env: { VITE_TEST_FLAGS: '1' },
+      url: 'http://localhost:4174',
+      reuseExistingServer: false,
+      timeout: 180_000,
+    },
+  ],
 });

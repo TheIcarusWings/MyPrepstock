@@ -73,6 +73,7 @@ export default [
   {
     ignores: [
       'dist/**',
+      'dist-testflags/**',
       'dev-dist/**',
       'node_modules/**',
       'coverage/**',

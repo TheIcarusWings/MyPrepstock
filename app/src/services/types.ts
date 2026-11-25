@@ -1,12 +1,58 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // The Services aggregate (docs/architecture.md 3.2, 10). Later tasks add one member per service.
+//
+// Two phases (docs/architecture.md 11.4, 18.1):
+//   - `BaseServices` exist before the database opens (main.tsx): platform and scanner. They carry no
+//     data-layer code, so the initial JS stays small.
+//   - `Services` are complete once the start-up gate has opened the database (`startServices`, a
+//     lazy chunk): repositories, backup, the Open Food Facts client and its queue.
+// ui/ may import this file (types only).
+import type { Clock } from '../data/clock';
+import type {
+  batchesRepository,
+  categoriesRepository,
+  householdRepository,
+  kitReviewsRepository,
+  locationsRepository,
+  petsRepository,
+  productsRepository,
+  settingsRepository,
+  stockEventsRepository,
+} from '../data/repositories';
+import type { BackupService } from './backup/types';
+import type { LookupQueue, OffClient } from './off/types';
 import type { PlatformService } from './platform/types';
 import type { ScannerService } from './scanner/types';
 
-export interface Services {
+/** Repositories of the synced stores (docs/architecture.md 3.3). Every write goes through data/write. */
+export interface Repositories {
+  household: typeof householdRepository;
+  settings: typeof settingsRepository;
+  pets: typeof petsRepository;
+  categories: typeof categoriesRepository;
+  locations: typeof locationsRepository;
+  products: typeof productsRepository;
+  batches: typeof batchesRepository;
+  stockEvents: typeof stockEventsRepository;
+  kitReviews: typeof kitReviewsRepository;
+}
+
+export interface BaseServices {
   platform: PlatformService;
   scanner: ScannerService;
 }
 
+export interface Services extends BaseServices {
+  /** The data layer's clock: `today()` is the device's local date (tests inject a fake one). */
+  clock: Clock;
+  repositories: Repositories;
+  backup: BackupService;
+  off: OffClient;
+  lookupQueue: LookupQueue;
+}
+
+export type { Clock } from '../data/clock';
 export type { Platform, PlatformService } from './platform/types';
 export type { ScannerService, ScanSession } from './scanner/types';
+export type { BackupService, RestorableSnapshot } from './backup/types';
+export type { LookupQueue, OffClient } from './off/types';

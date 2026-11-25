@@ -1,6 +1,8 @@
 node_modules/
 dist/
+dist-testflags/
 dev-dist/
+dist-testflags/
 coverage/
 playwright-report/
 test-results/

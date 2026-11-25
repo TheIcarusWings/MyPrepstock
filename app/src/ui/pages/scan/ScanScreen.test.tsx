@@ -6,6 +6,8 @@ import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { initI18n } from '../../../i18n';
 import { createFakePlatform, type FakePlatform } from '../../../services/platform/platform.fake';
 import { createFakeScanner, type FakeScanner } from '../../../services/scanner/scanner.fake';
+import { createFakeServices } from '../../../services/services.fake';
+import { createFakeClock } from '../../../test/fakeClock';
 import type { FakeScannerOptions } from '../../../services/scanner/scanner.fake';
 import { ServicesProvider } from '../../hooks/useServices';
 import type { AppMode } from '../../theme/mode';
@@ -14,6 +16,13 @@ import { ScanScreen, type ScanScreenProps } from './ScanScreen';
 
 beforeAll(async () => {
   await initI18n('en');
+});
+
+/** The full aggregate of fakes, with this test's platform and scanner. */
+const withFakes = (platform: FakePlatform, scanner: FakeScanner) => ({
+  ...createFakeServices(createFakeClock()),
+  platform,
+  scanner,
 });
 
 interface Setup {
@@ -34,7 +43,7 @@ function setup({
   const scanner: FakeScanner = createFakeScanner(so);
   const platform: FakePlatform = createFakePlatform({ online, capabilities: { openAppSettings } });
   const view = render(
-    <ServicesProvider services={{ platform, scanner }}>
+    <ServicesProvider services={withFakes(platform, scanner)}>
       <ScanScreen active mode={mode} {...props} />
     </ServicesProvider>,
   );
@@ -173,7 +182,7 @@ describe('detection', () => {
     const scanner = createFakeScanner();
     const platform = createFakePlatform();
     const ui = (active: boolean) => (
-      <ServicesProvider services={{ platform, scanner }}>
+      <ServicesProvider services={withFakes(platform, scanner)}>
         <ScanScreen active={active} mode="ios" />
       </ServicesProvider>
     );

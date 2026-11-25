@@ -2,7 +2,7 @@
 // Route path constants: docs/architecture.md section 11.5. Only the tab routes and the Android
 // full-screen scan route exist in T2; the other paths are reserved for the screen tasks.
 export const ROUTES = {
-  /** Where `/` goes once the start-up gate has finished (onboarding is added by T7). */
+  /** Where `/` goes once the start-up gate has finished and onboarding is completed. */
   home: '/tabs/dashboard',
 
   welcome: '/welcome',
