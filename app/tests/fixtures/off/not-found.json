@@ -1,0 +1,28 @@
+{
+  "code": "5601045000106",
+  "errors": [
+    {
+      "field": {
+        "id": "code",
+        "value": "5601045000106"
+      },
+      "impact": {
+        "id": "failure",
+        "lc_name": "Failure",
+        "name": "Failure"
+      },
+      "message": {
+        "id": "product_not_found",
+        "lc_name": "",
+        "name": ""
+      }
+    }
+  ],
+  "result": {
+    "id": "product_not_found",
+    "lc_name": "Product not found",
+    "name": "Product not found"
+  },
+  "status": "failure",
+  "warnings": []
+}

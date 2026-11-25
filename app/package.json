@@ -21,8 +21,20 @@
     "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
+    "@capacitor/android": "8.6.2",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.6.2",
+    "@capacitor/filesystem": "8.1.5",
+    "@capacitor/haptics": "8.0.2",
+    "@capacitor/ios": "8.6.2",
+    "@capacitor/local-notifications": "8.3.1",
+    "@capacitor/share": "8.0.3",
+    "@capacitor/splash-screen": "8.0.2",
+    "@capacitor/status-bar": "8.0.4",
     "@ionic/react": "8.8.21",
     "@ionic/react-router": "8.8.21",
+    "barcode-detector": "3.2.5",
+    "cordova-plugin-purchase": "13.20.0",
     "dexie": "4.4.7",
     "dexie-react-hooks": "4.4.0",
     "i18next": "27.2.7",
@@ -32,9 +44,12 @@
     "react-dom": "18.3.1",
     "react-i18next": "18.0.3",
     "react-router": "5.3.4",
-    "react-router-dom": "5.3.4"
+    "react-router-dom": "5.3.4",
+    "uuid": "14.0.3",
+    "zxing-wasm": "3.1.8"
   },
   "devDependencies": {
+    "@capacitor/cli": "8.6.2",
     "@eslint/js": "9.39.5",
     "@formatjs/icu-messageformat-parser": "3.5.23",
     "@playwright/test": "1.65.1",
@@ -46,6 +61,7 @@
     "@types/react-router": "5.1.20",
     "@types/react-router-dom": "5.3.3",
     "@vitejs/plugin-react": "6.3.0",
+    "bwip-js": "4.11.4",
     "eslint": "9.39.5",
     "eslint-plugin-react-hooks": "7.1.1",
     "fake-indexeddb": "6.2.8",

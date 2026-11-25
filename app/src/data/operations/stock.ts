@@ -1,0 +1,245 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Stock movements: use (§8.5), remove a whole batch (use / replace / donate / discard), refill
+// (§8.8), move and edit a batch (§8.6 rule 7), the Expiring-list actions (§8.13) and Undo (§4.8).
+// Each function is one read-write transaction; every batch it touches gets one StockEvent, and the
+// events of one action share a groupId, which is what Undo takes.
+import { addDays } from '../../domain/dates';
+import { mergeKeysEqual, planUse } from '../../domain/stock';
+import {
+  SETTINGS_ID,
+  type Batch,
+  type ExpiryAnswer,
+  type Id,
+  type LocalDate,
+  type StockEventType,
+} from '../../domain/types';
+import { getClock, getDb, nextId } from '../context';
+import { DataError } from '../errors';
+import { runWrite, write } from '../write';
+import { datesFromAnswer, liveBatch, liveBatchesOf, placeUnits, saveBatch, writeEvent } from './internal';
+
+/* ------------------------------------------------------------------ use (§8.5) */
+
+/** Takes `n` units oldest first. One `use` event per batch touched; returns the groupId for Undo. */
+export async function useStock(productId: Id, n: number): Promise<Id> {
+  if (!Number.isInteger(n) || n < 1) throw new RangeError('n must be an integer >= 1');
+  return runWrite(async () => {
+    const db = getDb();
+    const product = await db.products.get(productId);
+    if (!product || product.deletedAt !== null) throw new DataError('notFound', `products/${productId}`);
+    const settings = await db.settings.get(SETTINGS_ID);
+    const batches = await liveBatchesOf(productId);
+    const total = batches.reduce((s, b) => s + b.quantity, 0);
+    if (n > total) throw new RangeError(`n (${n}) exceeds the stock (${total})`);
+    const plan = planUse(batches, product, { waterRotationMonths: settings?.waterRotationMonths ?? 6 }, n);
+    const groupId = nextId();
+    for (const line of plan) {
+      const b = batches.find((x) => x.id === line.batchId) as Batch;
+      const written = await saveBatch(b, b.quantity - line.take);
+      await writeEvent({ groupId, batch: written, type: 'use', quantityBefore: b.quantity, quantityDelta: -line.take });
+    }
+    return groupId;
+  });
+}
+
+/* ------------------------------------------------------------------ whole batch */
+
+export type RemoveBatchType = Extract<StockEventType, 'use' | 'replace' | 'donate' | 'discard'>;
+
+/** Removes the whole batch with one event of `type` (Expiring actions, item detail → Remove batch). */
+export async function removeBatch(batchId: Id, type: RemoveBatchType): Promise<Id> {
+  return runWrite(async () => {
+    const b = await liveBatch(batchId);
+    const groupId = nextId();
+    const written = await saveBatch(b, 0);
+    await writeEvent({ groupId, batch: written, type, quantityBefore: b.quantity, quantityDelta: -b.quantity });
+    return groupId;
+  });
+}
+
+/* ------------------------------------------------------------------ refill (§8.8) */
+
+/**
+ * `count` containers of a self-filled batch get `filledOn = date`. All of them: the batch's fill
+ * date changes; some: the batch is split. The refilled units are merged per §8.6. Every batch
+ * touched gets a `refill` event (delta 0 when the containers stay in their batch).
+ */
+export async function refill(batchId: Id, count: number, date: LocalDate): Promise<Id> {
+  return runWrite(async () => {
+    const b = await liveBatch(batchId);
+    if (b.filledOn === null) throw new DataError('invalidOperation', 'refill needs a self-filled batch');
+    if (!Number.isInteger(count) || count < 1 || count > b.quantity) throw new RangeError('count out of range');
+    const groupId = nextId();
+    const dates = { expiryDate: null, expiryPrecision: 'none' as const, filledOn: date };
+    const others = (await liveBatchesOf(b.productId)).filter((x) => x.id !== b.id);
+    const collides = others.some((x) => mergeKeysEqual(x, { ...b, filledOn: date }));
+    if (count === b.quantity && !collides) {
+      const written = await write('batches', { ...b, filledOn: date, snoozedUntil: null });
+      await writeEvent({ groupId, batch: written, type: 'refill', quantityBefore: b.quantity, quantityDelta: 0, previousFilledOn: b.filledOn });
+      return groupId;
+    }
+    const left = b.quantity - count;
+    const source = await saveBatch(b, left);
+    await writeEvent({ groupId, batch: source, type: 'refill', quantityBefore: b.quantity, quantityDelta: -count, previousFilledOn: b.filledOn });
+    await placeUnits({ groupId, productId: b.productId, locationId: b.locationId, dates, quantity: count, type: 'refill', exclude: b.id });
+    return groupId;
+  });
+}
+
+/* ------------------------------------------------------------------ edit and move (§8.6 rule 7) */
+
+export interface BatchEdit {
+  quantity?: number;
+  expiry?: ExpiryAnswer;
+  locationId?: Id;
+}
+
+export interface EditResult {
+  /** `null` when nothing that has a History line changed (e.g. only the date). */
+  groupId: Id | null;
+  /** The batch the edited one was merged into, if its new key collided with another batch. */
+  mergedInto: Id | null;
+}
+
+/**
+ * Edits a batch. Quantity changes write an `adjust` event, location changes a `move` event. If the
+ * new merge key equals another live batch's, the edited batch is merged into it and tombstoned.
+ */
+export async function editBatch(batchId: Id, edit: BatchEdit): Promise<EditResult> {
+  return runWrite(async () => {
+    const b = await liveBatch(batchId);
+    const quantity = edit.quantity ?? b.quantity;
+    if (!Number.isInteger(quantity) || quantity < 0) throw new RangeError('quantity must be an integer >= 0');
+    const dates = edit.expiry ? datesFromAnswer(edit.expiry) : { expiryDate: b.expiryDate, expiryPrecision: b.expiryPrecision, filledOn: b.filledOn };
+    const locationId = edit.locationId ?? b.locationId;
+    const moved = locationId !== b.locationId;
+    const type: StockEventType = moved ? 'move' : 'adjust';
+    const groupId = nextId();
+    const keyChanged = moved || dates.expiryDate !== b.expiryDate || dates.filledOn !== b.filledOn;
+    const next = { ...b, ...dates, locationId, snoozedUntil: keyChanged ? null : b.snoozedUntil };
+
+    if (quantity > 0 && keyChanged) {
+      const others = (await liveBatchesOf(b.productId)).filter((x) => x.id !== b.id);
+      if (others.some((x) => mergeKeysEqual(x, next))) {
+        const gone = await saveBatch(next, 0);
+        await writeEvent({ groupId, batch: gone, type, quantityBefore: b.quantity, quantityDelta: -b.quantity, previousLocationId: moved ? b.locationId : null, previousFilledOn: b.filledOn });
+        const placed = await placeUnits({ groupId, productId: b.productId, locationId, dates, quantity, type, exclude: b.id });
+        return { groupId, mergedInto: placed.batch.id };
+      }
+    }
+    const written = await saveBatch(next, quantity);
+    if (quantity === b.quantity && !moved) return { groupId: null, mergedInto: null };
+    await writeEvent({
+      groupId,
+      batch: written,
+      type: quantity !== b.quantity && !moved ? 'adjust' : type,
+      quantityBefore: b.quantity,
+      quantityDelta: quantity - b.quantity,
+      previousLocationId: moved ? b.locationId : null,
+      previousFilledOn: b.filledOn,
+    });
+    return { groupId, mergedInto: null };
+  });
+}
+
+/** Moves a whole batch to another location (merging on collision). */
+export function moveBatch(batchId: Id, locationId: Id): Promise<EditResult> {
+  return editBatch(batchId, { locationId });
+}
+
+/** Moves every live batch of a location (E7, before deleting it), in one transaction. */
+export async function moveAllBatches(fromLocationId: Id, toLocationId: Id): Promise<number> {
+  return runWrite(async () => {
+    const batches = (await getDb().batches.where('locationId').equals(fromLocationId).toArray()).filter((b) => b.deletedAt === null);
+    for (const b of batches) await moveBatch(b.id, toLocationId);
+    return batches.length;
+  });
+}
+
+/* ------------------------------------------------------------------ Expiring actions (§8.13) */
+
+export type ExpiringAction = 'used' | 'replaced' | 'donate' | 'snooze' | 'refilled';
+
+export type ExpiringActionResult =
+  | { kind: 'group'; groupId: Id }
+  | { kind: 'snooze'; batchId: Id; previousSnoozedUntil: LocalDate | null };
+
+export async function expiringAction(batchId: Id, action: ExpiringAction): Promise<ExpiringActionResult> {
+  const today = getClock().today();
+  switch (action) {
+    case 'used':
+      return { kind: 'group', groupId: await removeBatch(batchId, 'use') };
+    case 'replaced':
+      return { kind: 'group', groupId: await removeBatch(batchId, 'replace') };
+    case 'donate':
+      return { kind: 'group', groupId: await removeBatch(batchId, 'donate') };
+    case 'refilled':
+      return runWrite(async () => {
+        const b = await liveBatch(batchId);
+        return { kind: 'group' as const, groupId: await refill(batchId, b.quantity, today) };
+      });
+    case 'snooze':
+      return runWrite(async () => {
+        const b = await liveBatch(batchId);
+        await write('batches', { ...b, snoozedUntil: addDays(today, 7) });
+        return { kind: 'snooze' as const, batchId, previousSnoozedUntil: b.snoozedUntil };
+      });
+  }
+}
+
+/** Undo of "Remind me in 7 days". */
+export async function undoSnooze(batchId: Id, previousSnoozedUntil: LocalDate | null): Promise<boolean> {
+  return runWrite(async () => {
+    const b = await getDb().batches.get(batchId);
+    if (!b || b.deletedAt !== null) return false;
+    await write('batches', { ...b, snoozedUntil: previousSnoozedUntil });
+    return true;
+  });
+}
+
+/* ------------------------------------------------------------------ Undo (§4.8) */
+
+export type UndoResult = { ok: true } | { ok: false; reason: 'changed' | 'notFound' };
+
+/**
+ * Restores each batch the group touched to `quantityBefore` (and its fill date, location and
+ * liveness) and tombstones the group's events. Refused, changing nothing, when a batch was written
+ * after the event, or when restoring would put two live batches on one merge key.
+ */
+export async function undo(groupId: Id): Promise<UndoResult> {
+  return runWrite(async () => {
+    const db = getDb();
+    const events = (await db.stockEvents.where('groupId').equals(groupId).toArray()).filter((e) => e.deletedAt === null);
+    if (events.length === 0) return { ok: false, reason: 'notFound' };
+    const restored = new Map<Id, Batch>();
+    for (const e of events) {
+      const b = await db.batches.get(e.batchId);
+      if (!b) return { ok: false, reason: 'notFound' };
+      if (b.updatedAt > e.updatedAt) return { ok: false, reason: 'changed' };
+      restored.set(b.id, {
+        ...b,
+        quantity: e.quantityBefore,
+        locationId: e.previousLocationId ?? b.locationId,
+        filledOn: e.type === 'refill' || e.type === 'move' || e.type === 'adjust' ? (e.previousFilledOn ?? b.filledOn) : b.filledOn,
+      });
+    }
+    // The restored state must keep the merge-key invariant (§4.7).
+    const productIds = new Set([...restored.values()].map((b) => b.productId));
+    for (const productId of productIds) {
+      const current = await liveBatchesOf(productId);
+      const after = new Map(current.map((b) => [b.id, b]));
+      for (const b of restored.values()) {
+        if (b.productId !== productId) continue;
+        if (b.quantity > 0) after.set(b.id, b);
+        else after.delete(b.id);
+      }
+      const list = [...after.values()];
+      for (let i = 0; i < list.length; i += 1)
+        for (let j = i + 1; j < list.length; j += 1)
+          if (mergeKeysEqual(list[i] as Batch, list[j] as Batch)) return { ok: false, reason: 'changed' };
+    }
+    for (const b of restored.values()) await write('batches', b, b.quantity === 0 ? 'delete' : 'put');
+    for (const e of events) await write('stockEvents', e, 'delete');
+    return { ok: true };
+  });
+}

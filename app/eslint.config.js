@@ -78,6 +78,9 @@ export default [
       'coverage/**',
       'playwright-report/**',
       'test-results/**',
+      // Native projects (T3): their public/ folders are copies of dist/.
+      'ios/**',
+      'android/**',
     ],
   },
   js.configs.recommended,

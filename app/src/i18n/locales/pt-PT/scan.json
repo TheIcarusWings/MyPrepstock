@@ -1,0 +1,67 @@
+{
+  "title": "Ler código",
+  "titleMd": "Ler código de barras",
+  "close": {
+    "a11y": "Fechar a leitura"
+  },
+  "offline": {
+    "chip": "Sem ligação",
+    "a11y": "Sem ligação. A leitura funciona. Os produtos conhecidos são preenchidos a partir deste telemóvel.",
+    "card": "A leitura funciona sem ligação. Os produtos que já leu são preenchidos a partir deste telemóvel. Um produto novo pode ser nomeado à mão e completado mais tarde.",
+    "cardMd": "Está sem ligação. A leitura continua a funcionar: os produtos que já leu são preenchidos a partir deste telemóvel. Um produto novo pode ser nomeado à mão e completado mais tarde."
+  },
+  "viewfinder": {
+    "a11y": "Visor da câmara. Mantenha o código de barras dentro da moldura."
+  },
+  "hint": {
+    "title": "Aponte para o código de barras da embalagem",
+    "body": "É lido automaticamente. Não precisa de tocar."
+  },
+  "torch": {
+    "on": {
+      "a11y": "Ligar a lanterna"
+    },
+    "off": {
+      "a11y": "Desligar a lanterna"
+    }
+  },
+  "manual": {
+    "button": "Introduzir o código à mão",
+    "buttonMd": "Introduzir à mão",
+    "title": "Introduzir o código à mão",
+    "label": "Número do código de barras",
+    "help": "Escreva os algarismos por baixo das barras: 8 a 14 números.",
+    "submit": "Continuar",
+    "error": "Isto não parece um código de barras. Confirme o número por baixo das barras.",
+    "useAnyway": "Usar mesmo assim"
+  },
+  "noBarcode": {
+    "button": "Adicionar sem código",
+    "sheetTitle": "Adicionar sem código",
+    "item": "Um artigo",
+    "water": "Um recipiente de água que enche em casa"
+  },
+  "denied": {
+    "title": "O acesso à câmara está desligado",
+    "why": "O MyPrepstock usa a câmara apenas para ler códigos de barras. Não tira fotografias nem envia nada.",
+    "howSettings": "Pode ligá-lo nas Definições ou escrever o número por baixo do código de barras.",
+    "howBrowser": "Pode ligá-lo nas definições do site no seu navegador ou escrever o número por baixo do código de barras.",
+    "openSettings": "Abrir Definições"
+  },
+  "noCamera": {
+    "title": "Nenhuma câmara disponível",
+    "body": "O MyPrepstock não encontrou uma câmara que possa usar. Escreva o número por baixo do código de barras."
+  },
+  "cameraInUse": {
+    "title": "A câmara está ocupada",
+    "body": "Outra aplicação está a usar a câmara. Feche-a e volte, ou escreva o número por baixo do código de barras."
+  },
+  "engineFailed": {
+    "title": "Não foi possível iniciar o leitor de códigos",
+    "body": "Escreva o número por baixo do código de barras. Reiniciar a aplicação pode resolver o problema."
+  },
+  "result": {
+    "read": "Código lido: {barcode}",
+    "scanAgain": "Ler outro"
+  }
+}

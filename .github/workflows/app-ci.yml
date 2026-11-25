@@ -56,3 +56,62 @@ jobs:
 
       - name: Playwright smoke (offline PWA)
         run: npm run test:e2e
+
+  # Android debug build and the no-Google check (docs/architecture.md 19 T3). The iOS project is
+  # built by the owner on a Mac (docs/release/ios-local-build.md).
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+          cache-dependency-path: |
+            app/android/*.gradle*
+            app/android/**/gradle-wrapper.properties
+
+      # The runner image ships the Android SDK (ANDROID_HOME) with its licences accepted.
+      - name: Android SDK platform 36
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;35.0.0" "platform-tools" > /dev/null
+          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+
+      - name: Install
+        run: npm ci
+
+      - name: Build the web app
+        run: npm run build
+
+      - name: Sync the Android project
+        run: npx cap sync android
+
+      - name: Assemble debug APK
+        working-directory: app/android
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: No-Google dependency and manifest check
+        run: node scripts/check-android-deps.mjs
+
+      # Negative test: inject Play Services with a Gradle init script; the check must reject it.
+      - name: Negative test (the check fails on an injected forbidden dependency)
+        run: >-
+          node scripts/check-android-deps.mjs
+          --init-script scripts/fixtures/inject-play-services.gradle
+          --expect-failure
+
+      - name: Upload the debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug-apk
+          path: app/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 7

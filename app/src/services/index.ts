@@ -5,6 +5,9 @@
 import { createFakePlatform } from './platform/platform.fake';
 import { createWebPlatform } from './platform/platform.web';
 import type { Platform, PlatformService } from './platform/types';
+import { createFakeScanner, type FakeScannerOptions } from './scanner/scanner.fake';
+import { createWebScanner } from './scanner/scanner.web';
+import type { ScannerService } from './scanner/types';
 import type { Services } from './types';
 
 export interface CreateServicesOptions {
@@ -27,7 +30,31 @@ export async function createServices(
   options: CreateServicesOptions = {},
 ): Promise<Services> {
   const fake = options.fake ?? new Set<string>();
-  return { platform: await createPlatformService(platform, fake) };
+  const platformService = await createPlatformService(platform, fake);
+  return {
+    platform: platformService,
+    scanner: createScannerService(platformService, fake),
+  };
+}
+
+/** Test hooks of the fake scanner on `window` (only reachable when the `?fake=` flag is enabled). */
+interface FakeScannerWindow {
+  __mpFakeScannerOptions?: FakeScannerOptions;
+  __mpFakeScanner?: ReturnType<typeof createFakeScanner>;
+}
+
+/** One implementation on every platform: the zxing-wasm ponyfill in the WebView (ADR-0003). */
+function createScannerService(
+  platform: PlatformService,
+  fake: ReadonlySet<string>,
+): ScannerService {
+  if (fake.has('scanner')) {
+    const hooks = (typeof window === 'undefined' ? {} : window) as FakeScannerWindow;
+    const scanner = createFakeScanner(hooks.__mpFakeScannerOptions);
+    hooks.__mpFakeScanner = scanner;
+    return scanner;
+  }
+  return createWebScanner({ haptic: (kind) => platform.haptic(kind) });
 }
 
 export type { Services } from './types';
