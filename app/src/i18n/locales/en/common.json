@@ -22,5 +22,10 @@
   },
   "status": {
     "offline": "Offline"
+  },
+  "update": {
+    "title": "Update ready",
+    "body": "A new version of MyPrepstock is ready.",
+    "reload": "Reload"
   }
 }

@@ -8,7 +8,9 @@ import { IonReactRouter } from '@ionic/react-router';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { bootApp, finishBoot, type BootState } from './boot';
 import { withNamespaces } from './i18n';
+import type { PwaUpdateStore } from './services/pwa/types';
 import type { BaseServices } from './services/types';
+import { UpdatePrompt } from './ui/components/UpdatePrompt';
 import { ServicesProvider } from './ui/hooks/useServices';
 import { RestoreScreen, StartupErrorScreen } from './ui/pages/startup/StartupScreens';
 
@@ -112,14 +114,18 @@ function StartupGate({ services, boot }: { services: BaseServices; boot: Boot })
 export default function App({
   services,
   boot = bootApp,
+  updates,
 }: {
   services: BaseServices;
+  /** The PWA update store (main.tsx, web build only); the "Update ready" prompt (E18). */
+  updates?: PwaUpdateStore;
   /** main.tsx passes the dev flags; tests replace the data phase. */
   boot?: Boot;
 }) {
   return (
     <IonApp>
       <StartupGate services={services} boot={boot} />
+      {updates && <UpdatePrompt store={updates} />}
     </IonApp>
   );
 }
