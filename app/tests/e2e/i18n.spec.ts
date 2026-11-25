@@ -49,24 +49,19 @@ test('picker, placeholder locale, offline cache, Russian PDF and the Japanese pr
   await expect(radios.nth(0)).toHaveAccessibleName('English');
   await expect(radios.nth(0)).toHaveAttribute('aria-checked', 'true');
   await expect(radios.nth(1)).toHaveAccessibleName('Português (Portugal)');
-  // Not yet translated (test build marks them).
-  for (const name of ['Русский', '日本語', '简体中文'])
-    await expect(page.getByRole('radio', { name: `${name} (untranslated)` })).toBeVisible();
-  // Translated in T32: no "(untranslated)" mark.
-  for (const name of ['Español', 'Français', 'Italiano', 'Deutsch', 'Polski'])
-  for (const name of ['Polski', '日本語', '简体中文'])
-    await expect(page.getByRole('radio', { name: `${name} (untranslated)` })).toBeVisible();
-  // Translated in T32: no "(untranslated)" mark.
-  for (const name of ['Español', 'Français', 'Italiano', 'Deutsch', 'Русский'])
-  for (const name of ['Polski', 'Русский', '简体中文'])
-    await expect(page.getByRole('radio', { name: `${name} (untranslated)` })).toBeVisible();
-  // Translated in T32 (es, fr, it, de, ja): no "(untranslated)" mark.
-  for (const name of ['Español', 'Français', 'Italiano', 'Deutsch', '日本語'])
-  for (const name of ['Polski', 'Русский', '日本語'])
-    await expect(page.getByRole('radio', { name: `${name} (untranslated)` })).toBeVisible();
-  // Translated in T32: no "(untranslated)" mark.
-  for (const name of ['Español', 'Français', 'Italiano', 'Deutsch', '简体中文'])
+  // All eight new languages are translated (T32): none carries the "(untranslated)" mark.
+  for (const name of [
+    'Español',
+    'Français',
+    'Italiano',
+    'Deutsch',
+    'Polski',
+    'Русский',
+    '日本語',
+    '简体中文',
+  ])
     await expect(page.getByRole('radio', { name, exact: true })).toBeVisible();
+  await expect(page.getByRole('dialog').getByText('(untranslated)')).toHaveCount(0);
   await page.getByRole('radio', { name: /^Deutsch/ }).click();
 
   // German files: real German, never keys; <html lang> follows; switch is immediate.

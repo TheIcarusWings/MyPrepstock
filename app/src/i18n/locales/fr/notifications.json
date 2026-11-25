@@ -1,8 +1,8 @@
 {
   "channel": "Rappels",
   "expiry": {
-    "title": "{position, select, first {Prévoyez un rlieu : {name}} second {À utiliser bientôt : {name}} other {À utiliser cette semaine : {name}}}",
-    "titleMany": "{position, select, first {Prévoyez un rlieu : {count} articles} second {À utiliser bientôt : {count} articles} other {À utiliser cette semaine : {count} articles}}",
+    "title": "{position, select, first {Prévoyez un remplacement : {name}} second {À utiliser bientôt : {name}} other {À utiliser cette semaine : {name}}}",
+    "titleMany": "{position, select, first {Prévoyez un remplacement : {count} articles} second {À utiliser bientôt : {count} articles} other {À utiliser cette semaine : {count} articles}}",
     "body": "{quantity} dans {place} : {count, plural, one {péremption} other {péremptions}} dans {days, plural, one {# jour} other {# jours}}.",
     "bodyMany": "Péremption dans {days, plural, one {# jour} other {# jours}} : {names}."
   },
