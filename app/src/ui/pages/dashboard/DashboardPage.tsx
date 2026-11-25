@@ -12,6 +12,11 @@ import { OfflineIndicator } from '../../components/OfflineIndicator';
 import { useCounts, useInventory } from '../../hooks/useInventory';
 import { useRepositories } from '../../hooks/useOperations';
 import { useDueList, useGapList, useReadiness } from '../../hooks/useReadiness';
+import { useInAppReminders } from '../../hooks/useReminders';
+import { useServices } from '../../hooks/useServices';
+import { useToday } from '../../hooks/useToday';
+import { inAppReminders } from '../reminders/inApp';
+import { inventoryItemPath } from '../../../routes';
 import { getAppMode } from '../../theme/mode';
 import { startFromChecklist } from './checklist';
 import { DashboardIcon } from './DashboardIcons';
@@ -32,6 +37,9 @@ export function DashboardPage() {
   const gaps = useGapList();
   const due = useDueList();
   const counts = useCounts();
+  const dueReminders = useInAppReminders();
+  const today = useToday();
+  const { notifications } = useServices();
   const [checklist, setChecklist] = useState<'idle' | 'working' | 'failed'>('idle');
 
   const data: DashboardData | undefined = useMemo(
@@ -46,9 +54,14 @@ export function DashboardPage() {
             due,
             products: inventory.products,
             hasStock: counts.productsWithStock > 0,
+            reminders: inAppReminders(dueReminders ?? [], inventory.products, inventory.batches, today, {
+              expiring: ROUTES.expiring,
+              kitReview: ROUTES.kitReview,
+              item: inventoryItemPath,
+            }),
           }
         : undefined,
-    [inventory, readiness, gaps, due, counts],
+    [inventory, readiness, gaps, due, counts, dueReminders, today],
   );
 
   const essentialLabel = useCallback(
@@ -127,6 +140,7 @@ export function DashboardPage() {
             onNavigate={onNavigate}
             onStartChecklist={() => void onStartChecklist()}
             checklist={checklist}
+            onDismissReminder={(key) => void notifications.dismissInApp(key).catch(() => undefined)}
           />
         )}
       </IonContent>

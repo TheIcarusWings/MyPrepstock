@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // The two navigation structures of docs/architecture.md 11.5 / 12.3, rendered through the real App.
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import App from '../../../App';
 import { initI18n, setLanguage } from '../../../i18n';
 import type { Language } from '../../../domain/types';
 import { createFakePlatform } from '../../../services/platform/platform.fake';
+import { NATIVE_CAPABILITIES } from '../../../services/platform/platform.native';
 import { createFakeScanner } from '../../../services/scanner/scanner.fake';
 import { testBoot } from '../../../test/boot';
 import { setAppMode, type AppMode } from '../../theme/mode';
@@ -124,5 +125,24 @@ describe('start-up gate', () => {
       />,
     );
     await screen.findByTestId('page-dashboard');
+  });
+});
+
+describe('notification taps (docs/architecture.md 10.3.1 rule 4)', () => {
+  it('a tap opens the Kit review, Expiring or the item', async () => {
+    setAppMode('ios');
+    window.history.pushState({}, '', '/');
+    const platform = createFakePlatform({ platform: 'ios', capabilities: NATIVE_CAPABILITIES.ios });
+    const harness = testBoot({ onboarded: true, seed: 'sample' });
+    render(<App services={{ platform, scanner: createFakeScanner() }} boot={harness.boot} />);
+    await screen.findByTestId('page-dashboard');
+    act(() => harness.notifications().tap({ key: 'kit:2027-03-12', route: '/kit-review' }));
+    await screen.findByTestId('page-kit-review');
+    act(() => harness.notifications().tap({ key: 'exp:2027-03-31:30', route: '/tabs/expiring' }));
+    await waitFor(() => expect(window.location.pathname).toBe('/tabs/expiring'));
+    act(() =>
+      harness.notifications().tap({ key: 'snooze:b_leite_b:2026-12-01', route: '/tabs/inventory/p_leite' }),
+    );
+    await waitFor(() => expect(window.location.pathname).toBe('/tabs/inventory/p_leite'));
   });
 });

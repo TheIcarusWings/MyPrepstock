@@ -18,7 +18,7 @@ type Step = 'closed' | 'sheet' | 'alert';
 
 export function DeleteAllData() {
   const { t } = useTranslation(['settings', 'common']);
-  const { backup } = useServices();
+  const { backup, notifications } = useServices();
   const ops = useOperations();
   const repos = useRepositories();
   const router = useIonRouter();
@@ -39,6 +39,8 @@ export function DeleteAllData() {
         await backup.whenIdle();
         await ops.deleteAllData();
         await backup.removeAll();
+        // E19: no reminder may outlive the data it was about.
+        await notifications.cancelAll();
       } finally {
         backup.start();
       }

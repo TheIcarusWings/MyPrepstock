@@ -1,0 +1,31 @@
+{
+  "ask": {
+    "title": "Quer um lembrete antes de isto expirar?",
+    "titleRefill": "Quer um lembrete antes de ter de reabastecer?",
+    "body": "Acabou de guardar o seu primeiro artigo com data. A MyPrepstock pode avisá-lo quando for altura de o usar ou substituir.",
+    "app": "MyPrepstock",
+    "example": "Exemplo",
+    "exampleA11y": "Notificação de exemplo: {title} {body}",
+    "thresholds": "{times} dias antes de um artigo expirar",
+    "kitReview": "{count, plural, one {Todos os meses, para rever o seu kit} other {A cada # meses, para rever o seu kit}}",
+    "nothingElse": "Mais nada. Criados neste telemóvel, sem servidor",
+    "allow": "Permitir lembretes",
+    "notNow": "Agora não",
+    "confirmIos": "A seguir, o iOS pede-lhe confirmação. Pode alterar isto nas Definições.",
+    "confirmAndroid": "A seguir, o Android pede-lhe confirmação. Pode alterar isto nas Definições."
+  },
+  "denied": {
+    "a11y": "As notificações estão desativadas",
+    "title": "As notificações estão desativadas para a MyPrepstock",
+    "bodyIos": "Os lembretes não lhe chegam enquanto as notificações não forem permitidas nas Definições do iOS. As suas escolhas abaixo são mantidas.",
+    "bodyAndroid": "Os lembretes não lhe chegam enquanto as notificações não forem permitidas nas definições do Android. As suas escolhas abaixo são mantidas.",
+    "openSettings": "Abrir Definições",
+    "inactiveA11y": "{name}, inativo enquanto as notificações estão desativadas",
+    "kitDetail": "A cada {count, plural, one {# mês} other {# meses}} · próxima a {date}",
+    "kitDetailNoDate": "A cada {count, plural, one {# mês} other {# meses}}",
+    "foot": "Os indicadores de validade, o separador A expirar e a revisão do kit continuam a funcionar sem notificações."
+  },
+  "enable": {
+    "denied": "As notificações estão desativadas para a MyPrepstock. Pode permiti-las nas definições do sistema."
+  }
+}

@@ -8,11 +8,14 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { pendingLookupsRepository, productsRepository } from '../../../data/repositories';
 import { initI18n, setLanguage } from '../../../i18n';
+import type { FakeNotificationOptions } from '../../../services/notifications/backend.fake';
+import { NATIVE_CAPABILITIES } from '../../../services/platform/platform.native';
 import { createFakeServices, type FakeServices } from '../../../services/services.fake';
 import { loadSample, setupData, type Harness } from '../../../test/dataHarness';
 import { ServicesProvider } from '../../hooks/useServices';
 import { setAppMode } from '../../theme/mode';
 import { AddFlow, type AddEntry } from './AddFlow';
+import { prePermissionFor } from './prePermission';
 
 let h: Harness;
 let services: FakeServices;
@@ -42,8 +45,17 @@ afterEach(async () => {
   await setLanguage('en');
 });
 
-function open(entry: AddEntry, options: { online?: boolean } = {}) {
-  services = createFakeServices(h.clock, { platform: { online: options.online ?? true } });
+function open(
+  entry: AddEntry,
+  options: { online?: boolean; native?: boolean; notifications?: FakeNotificationOptions } = {},
+) {
+  services = createFakeServices(h.clock, {
+    platform: {
+      online: options.online ?? true,
+      ...(options.native ? { platform: 'ios' as const, capabilities: NATIVE_CAPABILITIES.ios } : {}),
+    },
+    notifications: options.notifications,
+  });
   return render(
     <ServicesProvider services={services}>
       <AddFlow entry={entry} onLeave={onLeave} onClose={onClose} onScanNext={onScanNext} />
@@ -387,5 +399,91 @@ describe('summary chips, back and motion', () => {
     const outside = css.replace(/@media \(prefers-reduced-motion: no-preference\) \{[\s\S]*?\n\}\n/g, '');
     expect(css).toContain('prefers-reduced-motion: no-preference');
     expect(outside).not.toMatch(/\banimation\b|\btransition\b/);
+  });
+});
+
+describe('the reminder ask after the first dated save (10.3.5, R4)', () => {
+  /** Known Água, Nov 2027, 12 bottles, saved. */
+  async function saveDated(options: Parameters<typeof open>[1] = {}) {
+    open({ type: 'barcode', barcode: AGUA }, options);
+    await click('found-next');
+    await waitStep('exp');
+    await click('month-11');
+    await waitStep('qty');
+    await click('pack-12');
+    await finishQuantity();
+  }
+
+  it('opens over Saved with the real notification for the item, once', async () => {
+    await saveDated({ native: true });
+    const sheet = await tid('prepermission-sheet');
+    expect(within(sheet).getByRole('heading')).toHaveTextContent('Want a reminder before this expires?');
+    // Garage batch, now 24 bottles, due 30 Nov 2027: the second (30-day) reminder is the example.
+    expect(screen.getByTestId('prepermission-preview')).toHaveTextContent(
+      'MyPrepstockExampleUse soon: Água mineral 1.5 L24 bottles in Garage expire in 30 days.',
+    );
+    expect(sheet).toHaveTextContent('90, 30 and 7 days before an item expires');
+    expect(sheet).toHaveTextContent('Every 6 months, to review your kit');
+    expect(sheet).toHaveTextContent('Nothing else. Created on this phone, no server');
+    expect(sheet).toHaveTextContent('iOS asks you to confirm next. You can change this in Settings.');
+    // Nothing was asked of the system yet.
+    expect(services.notificationBackend.calls.requests).toBe(0);
+
+    fireEvent.click(screen.getByTestId('prepermission-not-now'));
+    await waitFor(() => expect(screen.queryByTestId('prepermission-sheet')).not.toBeInTheDocument());
+    await waitFor(async () =>
+      expect((await services.notifications.shouldShowPrePermission())).toBe(false),
+    );
+    expect(services.notificationBackend.calls.requests).toBe(0);
+    cleanup();
+
+    // A second dated save: no sheet.
+    await saveDated({ native: true });
+    await new Promise((r) => setTimeout(r, 50));
+    expect(screen.queryByTestId('prepermission-sheet')).not.toBeInTheDocument();
+  });
+
+  it('"Allow reminders" leads to the system prompt and turns reminders on', async () => {
+    await saveDated({ native: true });
+    fireEvent.click(await tid('prepermission-allow'));
+    await waitFor(() => expect(services.notificationBackend.calls.requests).toBe(1));
+    await waitFor(async () =>
+      expect((await services.repositories.settings.get()).remindersEnabled).toBe(true),
+    );
+    await waitFor(() => expect(services.notificationBackend.pending.size).toBeGreaterThan(0));
+  });
+
+  it('Android back on the sheet is "Not now"', async () => {
+    await saveDated({ native: true });
+    await tid('prepermission-sheet');
+    act(() => {
+      services.platform.pressBack();
+    });
+    await waitFor(() => expect(screen.queryByTestId('prepermission-sheet')).not.toBeInTheDocument());
+    expect(onClose).not.toHaveBeenCalled();
+    await waitFor(async () =>
+      expect((await services.notifications.shouldShowPrePermission())).toBe(false),
+    );
+  });
+
+  it('is never shown on the PWA, nor when notifications are already refused', async () => {
+    await saveDated();
+    await new Promise((r) => setTimeout(r, 50));
+    expect(screen.queryByTestId('prepermission-sheet')).not.toBeInTheDocument();
+    cleanup();
+    await saveDated({ native: true, notifications: { permission: 'denied' } });
+    await new Promise((r) => setTimeout(r, 50));
+    expect(screen.queryByTestId('prepermission-sheet')).not.toBeInTheDocument();
+  });
+
+  it('an undated save does not ask', async () => {
+    const asked = vi.fn(async () => true);
+    const ask = await prePermissionFor(
+      { shouldShowPrePermission: asked, previewFor: async () => null },
+      { firstDatedSave: false, batchId: 'b' },
+      'expiry',
+    );
+    expect(ask).toBeNull();
+    expect(asked).not.toHaveBeenCalled();
   });
 });

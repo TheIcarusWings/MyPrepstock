@@ -10,7 +10,8 @@ import { initI18n, setLanguage } from '../../../i18n';
 import { createFakePlatform, type FakePlatform } from '../../../services/platform/platform.fake';
 import { createFakeScanner } from '../../../services/scanner/scanner.fake';
 import type { Services } from '../../../services/types';
-import { testBoot } from '../../../test/boot';
+import { NATIVE_CAPABILITIES } from '../../../services/platform/platform.native';
+import { testBoot, type TestBoot } from '../../../test/boot';
 import { setAppMode } from '../../theme/mode';
 import { patchForPetType } from './petDefaults';
 
@@ -26,22 +27,29 @@ afterEach(async () => {
 interface Opened {
   platform: FakePlatform;
   services(): Services;
+  notifications: TestBoot['notifications'];
 }
 
-function open(path: string, options: { onboarded?: boolean; language?: Language } = {}): Opened {
+function open(
+  path: string,
+  options: { onboarded?: boolean; language?: Language; native?: boolean } = {},
+): Opened {
   setAppMode('ios');
   window.history.pushState({}, '', path);
-  const { boot } = testBoot(options);
+  const { boot, notifications } = testBoot(options);
   let started: Services | undefined;
   const capture: Boot = async (base) => {
     const state = await boot(base);
     if (state.kind === 'ready') started = state.services;
     return state;
   };
-  const platform = createFakePlatform();
+  const platform = createFakePlatform(
+    options.native ? { platform: 'ios', capabilities: NATIVE_CAPABILITIES.ios } : {},
+  );
   render(<App services={{ platform, scanner: createFakeScanner() }} boot={capture} />);
   return {
     platform,
+    notifications,
     services: () => {
       if (!started) throw new Error('the app has not started');
       return started;
@@ -400,6 +408,24 @@ describe('Finish and the route gate', () => {
     expect(done).not.toBeNull();
     // The reminders switch stays off: nothing was asked.
     expect((await settings.get()).remindersEnabled).toBe(false);
+  });
+
+  it('never asks for notifications: no reminder sheet and no system prompt (10.3.5 rule 1)', async () => {
+    const app = open('/', { native: true });
+    fireEvent.click(await screen.findByRole('button', { name: 'Get started' }));
+    await screen.findByTestId('page-household');
+    fireEvent.click(await screen.findByRole('button', { name: 'Continue' }));
+    await screen.findByTestId('page-preferences');
+    fireEvent.click(screen.getByRole('button', { name: 'Finish setup' }));
+    await screen.findByTestId('page-dashboard');
+    // The start reconcile has run against the native fake.
+    await waitFor(async () =>
+      expect((await app.services().notifications.getPermission())).toBe('prompt'),
+    );
+    expect(screen.queryByTestId('prepermission-sheet')).toBeNull();
+    expect(app.notifications().calls.requests).toBe(0);
+    expect(app.notifications().calls.scheduled).toEqual([]);
+    expect(await app.services().notifications.shouldShowPrePermission()).toBe(true);
   });
 
   it('walks Welcome, Household, Preferences, Dashboard', async () => {

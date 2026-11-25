@@ -6,6 +6,12 @@ import type { Boot } from '../App';
 import type { Language } from '../domain/types';
 import { bootApp } from '../boot';
 import { createFakeSnapshotFiles, type FakeSnapshotFiles } from '../services/backup/files.fake';
+import {
+  createFakeNotificationBackend,
+  type FakeNotificationBackend,
+  type FakeNotificationOptions,
+} from '../services/notifications/backend.fake';
+import type { LocalTime } from '../services/notifications/scheduler';
 import { createFakeHttp } from '../services/off/off.fake';
 import { startServices } from '../services/runtime';
 import { countingIds } from './dataHarness';
@@ -16,11 +22,28 @@ export interface TestBoot {
   boot: Boot;
   clock: FakeClock;
   files: FakeSnapshotFiles;
+  /** The fake notification backend, once the app has started. */
+  notifications(): FakeNotificationBackend;
+}
+
+/** The fake clock's instant read as the local wall clock (the test zone is UTC). */
+export function fakeLocalTime(clock: FakeClock): LocalTime {
+  return {
+    nowLocal: () => clock.now().slice(0, 16),
+    localDateOf: (instant) => instant.slice(0, 10),
+    toDate: (local) => new Date(`${local}:00.000Z`),
+  };
 }
 
 export function testBoot(
-  options: { onboarded?: boolean; seed?: 'sample'; language?: Language } = {},
+  options: {
+    onboarded?: boolean;
+    seed?: 'sample';
+    language?: Language;
+    notifications?: FakeNotificationOptions;
+  } = {},
 ): TestBoot {
+  let backend: FakeNotificationBackend | undefined;
   const clock = createFakeClock();
   const files = createFakeSnapshotFiles(() => clock.now());
   const db = makeDb();
@@ -35,6 +58,11 @@ export function testBoot(
           files,
           offHttp: createFakeHttp(),
           storage: null,
+          notificationBackend: (backend = createFakeNotificationBackend({
+            supportsSystemNotifications: b.platform.capabilities.systemNotifications,
+            ...options.notifications,
+          })),
+          localTime: fakeLocalTime(clock),
         });
         if (started.status === 'ok') {
           const { settings } = started.services.repositories;
@@ -44,5 +72,13 @@ export function testBoot(
         return started;
       },
     });
-  return { boot, clock, files };
+  return {
+    boot,
+    clock,
+    files,
+    notifications: () => {
+      if (!backend) throw new Error('the app has not started');
+      return backend;
+    },
+  };
 }

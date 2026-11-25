@@ -102,7 +102,17 @@
     "ago": "{count, plural, one {há # dia} other {há # dias}}"
   },
   "reminders": {
-    "a11y": "Lembretes"
+    "a11y": "Lembretes",
+    "heading": "Lembretes",
+    "kitTitle": "Hora da revisão do kit",
+    "kitDetail": "Cerca de 10 minutos",
+    "many": "{first} e mais {count, plural, one {#} other {#}}",
+    "expiresIn": "{days, plural, =0 {Expira hoje} one {Expira dentro de # dia} other {Expira dentro de # dias}}",
+    "expired": "Expirou há {days, plural, one {# dia} other {# dias}}",
+    "refillIn": "{days, plural, =0 {Reabastecer hoje} one {Reabastecer dentro de # dia} other {Reabastecer dentro de # dias}}",
+    "refillOverdue": "Devia ter sido reabastecido há {days, plural, one {# dia} other {# dias}}",
+    "dismissA11y": "Dispensar lembrete: {name}",
+    "more": "{count, plural, one {Mais # lembrete} other {Mais # lembretes}}"
   },
   "empty": {
     "headline": "Ainda não adicionou nada",

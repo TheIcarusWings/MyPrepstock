@@ -23,6 +23,8 @@ for (const mode of ['ios', 'md'] as const) {
     const problems: string[] = [];
     page.on('pageerror', (error) => problems.push(error.message));
 
+    // The sample household is dated 24 Nov 2026: the page's clock is fixed there (timers still run).
+    await page.clock.setFixedTime(new Date('2026-11-24T10:00:00'));
     await page.goto(`${FLAGS}/?seed=sample&fake=off&mode=${mode}`);
     await expect(page.getByTestId('page-dashboard')).toBeVisible();
     // The tab badge counts expired + within 7 days.

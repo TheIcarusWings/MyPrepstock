@@ -1,0 +1,28 @@
+{
+  "channel": "Lembretes",
+  "expiry": {
+    "title": "{position, select, first {Planeie a substituição: {name}} second {Use em breve: {name}} other {Use esta semana: {name}}}",
+    "titleMany": "{position, select, first {Planeie a substituição: {count} artigos} second {Use em breve: {count} artigos} other {Use esta semana: {count} artigos}}",
+    "body": "{quantity} ({place}) {count, plural, one {expira} other {expiram}} dentro de {days, plural, one {# dia} other {# dias}}.",
+    "bodyMany": "{names} expiram dentro de {days, plural, one {# dia} other {# dias}}."
+  },
+  "refill": {
+    "title": "Reabastecer em breve: {name}",
+    "titleMany": "Reabastecer em breve: {count} artigos",
+    "body": "{quantity} ({place}) {count, plural, one {deve ser reabastecido} other {devem ser reabastecidos}} dentro de {days, plural, one {# dia} other {# dias}}.",
+    "bodyMany": "{names} devem ser reabastecidos dentro de {days, plural, one {# dia} other {# dias}}."
+  },
+  "snooze": {
+    "title": "Lembrete: {name}",
+    "expiry": "{quantity} ({place}) {when, select, future {{count, plural, one {expira} other {expiram}} dentro de {days, plural, one {# dia} other {# dias}}} today {{count, plural, one {expira} other {expiram}} hoje} other {{count, plural, one {expirou} other {expiraram}} há {days, plural, one {# dia} other {# dias}}}}.",
+    "refill": "{quantity} ({place}) {when, select, future {{count, plural, one {deve ser reabastecido} other {devem ser reabastecidos}} dentro de {days, plural, one {# dia} other {# dias}}} today {{count, plural, one {deve ser reabastecido} other {devem ser reabastecidos}} hoje} other {{count, plural, one {devia ter sido reabastecido} other {deviam ter sido reabastecidos}} há {days, plural, one {# dia} other {# dias}}}}."
+  },
+  "kit": {
+    "title": "Hora da revisão do kit",
+    "body": "Verifique quantidades, datas, água e pilhas. Cerca de 10 minutos."
+  },
+  "names": {
+    "two": "{first} e {second}",
+    "more": "{first}, {second} e mais {count}"
+  }
+}

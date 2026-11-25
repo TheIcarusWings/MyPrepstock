@@ -10,7 +10,9 @@ export type DashboardIconName =
   | 'warning'
   | 'xCircle'
   | 'info'
-  | 'checklist';
+  | 'checklist'
+  | 'close'
+  | 'bell';
 
 const PATHS: Record<DashboardIconName, ReactNode> = {
   chevron: <path d="m9 6 6 6-6 6" />,
@@ -30,6 +32,8 @@ const PATHS: Record<DashboardIconName, ReactNode> = {
     </>
   ),
   checklist: <path d="m4 7 1.5 1.5L8 6M4 13l1.5 1.5L8 12M4 19l1.5 1.5L8 18M11 7.5h9M11 13.5h9M11 19.5h9" />,
+  close: <path d="M6 6l12 12M18 6 6 18" />,
+  bell: <path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4" />,
 };
 
 export function DashboardIcon({ name, size = 18 }: { name: DashboardIconName; size?: number }) {

@@ -23,6 +23,8 @@ for (const mode of ['ios', 'md'] as const) {
     const problems: string[] = [];
     page.on('pageerror', (error) => problems.push(error.message));
 
+    // The sample household is dated 24 Nov 2026: the page's clock is fixed there (timers still run).
+    await page.clock.setFixedTime(new Date('2026-11-24T10:00:00'));
     // First load seeds the database (24 Nov 2026 household); the review is opened by its route, as
     // the notification deep link does.
     await page.goto(`${FLAGS}/?seed=sample&fake=off&mode=${mode}`);

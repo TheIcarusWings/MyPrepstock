@@ -15,6 +15,7 @@ import { ExpiringPage } from '../../pages/expiring/ExpiringPage';
 import { InventoryPage } from '../../pages/inventory/InventoryPage';
 import { ScanPage } from '../../pages/scan/ScanPage';
 import { useSettings } from '../../hooks/useInventory';
+import { useServices } from '../../hooks/useServices';
 import { useDueList } from '../../hooks/useReadiness';
 import { getAppMode } from '../../theme/mode';
 import { Icon, type IconName } from '../Icon';
@@ -26,7 +27,10 @@ const ItemPage = lazy(() =>
 );
 
 // The add flow is a lazy chunk with its own strings, loaded on first use (docs/architecture.md 18.1).
-const AddPage = lazy(() => withNamespaces(['add'], () => import('../../pages/add/AddPage')));
+// It brings the reminder ask (`reminders` strings) with it (docs/architecture.md 10.3.5).
+const AddPage = lazy(() =>
+  withNamespaces(['add', 'reminders'], () => import('../../pages/add/AddPage')),
+);
 
 // The Kit review is a modal over the current tab, so its own chunk (docs/architecture.md 11.5, 18.1).
 const KitReviewPage = lazy(() =>
@@ -35,7 +39,7 @@ const KitReviewPage = lazy(() =>
 
 // Settings is a lazy chunk too (it brings the onboarding editors with it): `onboarding` strings load with it.
 const loadSettings = () =>
-  withNamespaces(['settings', 'onboarding'], () => import('../../pages/settings'));
+  withNamespaces(['settings', 'onboarding', 'reminders'], () => import('../../pages/settings'));
 const SettingsPage = lazy(() => loadSettings().then((m) => ({ default: m.SettingsPage })));
 const HouseholdSettingsPage = lazy(() =>
   loadSettings().then((m) => ({ default: m.HouseholdSettingsPage })),
@@ -172,6 +176,20 @@ function TabsLayout({ mode }: { mode: 'ios' | 'md' }) {
 }
 
 /**
+ * A tapped notification opens its screen (docs/architecture.md 10.3.1 rule 4): Expiring, an item,
+ * or the Kit review. Taps are held until onboarding is completed, when there is somewhere to go.
+ */
+function NotificationRoutes({ enabled }: { enabled: boolean }) {
+  const { notifications } = useServices();
+  const history = useHistory();
+  useEffect(() => {
+    if (!enabled) return undefined;
+    return notifications.onOpen((route) => history.push(route));
+  }, [enabled, notifications, history]);
+  return null;
+}
+
+/**
  * `home` is where `/` goes, decided by the start-up gate (docs/architecture.md 11.4 step 6):
  * Welcome while onboarding is not completed, else the Dashboard.
  *
@@ -201,45 +219,48 @@ export function AppShell({ home = ROUTES.home }: { home?: string }) {
   const gated = (page: () => JSX.Element) => () =>
     completed ? page() : <Redirect to={ROUTES.welcome} />;
   return (
-    <IonRouterOutlet>
-      <Route
-        path={ROUTES.tabs}
-        render={gated(() => (
-          <TabsLayout mode={mode} />
-        ))}
-      />
-      <Route exact path={ROUTES.welcome} render={onboarding(<WelcomePage />)} />
-      <Route exact path={ROUTES.onboardingHousehold} render={onboarding(<HouseholdPage />)} />
-      <Route
-        exact
-        path={ROUTES.onboardingPreferences}
-        render={onboarding(<PreferencesPage onFinished={() => setFinished(true)} />)}
-      />
-      <Route
-        exact
-        path={ROUTES.scanFull}
-        render={gated(() => (mode === 'md' ? <ScanPage /> : <Redirect to={ROUTES.scanTab} />))}
-      />
-      {/* The add flow: a page over the current tab (docs/architecture.md 11.5). */}
-      <Route
-        exact
-        path={ROUTES.add}
-        render={gated(() => (
-          <Suspense fallback={null}>
-            <AddPage />
-          </Suspense>
-        ))}
-      />
-      <Route
-        exact
-        path={ROUTES.kitReview}
-        render={gated(() => (
-          <Suspense fallback={null}>
-            <KitReviewPage />
-          </Suspense>
-        ))}
-      />
-      <Route exact path="/" render={() => <Redirect to={home} />} />
-    </IonRouterOutlet>
+    <>
+      <NotificationRoutes enabled={completed} />
+      <IonRouterOutlet>
+        <Route
+          path={ROUTES.tabs}
+          render={gated(() => (
+            <TabsLayout mode={mode} />
+          ))}
+        />
+        <Route exact path={ROUTES.welcome} render={onboarding(<WelcomePage />)} />
+        <Route exact path={ROUTES.onboardingHousehold} render={onboarding(<HouseholdPage />)} />
+        <Route
+          exact
+          path={ROUTES.onboardingPreferences}
+          render={onboarding(<PreferencesPage onFinished={() => setFinished(true)} />)}
+        />
+        <Route
+          exact
+          path={ROUTES.scanFull}
+          render={gated(() => (mode === 'md' ? <ScanPage /> : <Redirect to={ROUTES.scanTab} />))}
+        />
+        {/* The add flow: a page over the current tab (docs/architecture.md 11.5). */}
+        <Route
+          exact
+          path={ROUTES.add}
+          render={gated(() => (
+            <Suspense fallback={null}>
+              <AddPage />
+            </Suspense>
+          ))}
+        />
+        <Route
+          exact
+          path={ROUTES.kitReview}
+          render={gated(() => (
+            <Suspense fallback={null}>
+              <KitReviewPage />
+            </Suspense>
+          ))}
+        />
+        <Route exact path="/" render={() => <Redirect to={home} />} />
+      </IonRouterOutlet>
+    </>
   );
 }
