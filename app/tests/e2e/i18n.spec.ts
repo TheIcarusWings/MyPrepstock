@@ -53,6 +53,7 @@ test('picker, placeholder locale, offline cache, Russian PDF and the Japanese pr
     'Español',
     'Français',
     'Italiano',
+    'Deutsch',
     'Polski',
     'Русский',
     '日本語',
@@ -61,6 +62,8 @@ test('picker, placeholder locale, offline cache, Russian PDF and the Japanese pr
     await expect(page.getByRole('radio', { name: `${name} (untranslated)` })).toBeVisible();
   // German is translated (T32): no "(untranslated)" mark.
   await expect(page.getByRole('radio', { name: 'Deutsch', exact: true })).toBeVisible();
+  // Italian is translated (T32): no untranslated mark.
+  await expect(page.getByRole('radio', { name: 'Italiano', exact: true })).toBeVisible();
   await page.getByRole('radio', { name: /^Deutsch/ }).click();
 
   // German files: real German, never keys; <html lang> follows; switch is immediate.
