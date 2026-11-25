@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Display names and volume text for the Inventory screen.
 import i18n from '../../../i18n';
-import { formatNumber } from '../../../i18n/format';
+import { formatMeasure } from '../../../i18n/format';
 import { volumeParts } from '../../../domain/units';
 import type { Category, Location, UnitSystem } from '../../../domain/types';
 
@@ -20,8 +20,8 @@ export function displayName(ns: 'categories' | 'locations', item: Named): string
  */
 export function volumeText(ml: number, system: UnitSystem): string {
   if (system === 'metric') {
-    return `${formatNumber(ml / 1000, { maximumFractionDigits: 2 })} L`;
+    return formatMeasure(ml / 1000, 'L', { maximumFractionDigits: 2 });
   }
   const q = volumeParts(ml, 'imperial');
-  return `${formatNumber(q.value, { maximumFractionDigits: 1 })} ${q.unit}`;
+  return formatMeasure(q.value, q.unit, { maximumFractionDigits: 1 });
 }

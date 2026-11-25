@@ -28,7 +28,7 @@ const LANGS = {
   it: ['/it', 'it', 'it'], pl: ['/pl', 'pl', 'pl'], ru: ['/ru', 'ru', 'ru'], ja: ['/ja', 'ja', 'ja'], zh: ['/zh', 'zh-Hans', 'zh-Hans'],
 };
 const NATIVE = { en: 'English', pt: 'Português', es: 'Español', fr: 'Français', de: 'Deutsch', it: 'Italiano', pl: 'Polski', ru: 'Русский', ja: '日本語', zh: '简体中文' };
-const PAGES = ['', '/privacy', '/support'];
+const PAGES = ['', '/privacy', '/support', '/backpack'];
 const url = (lang, page) => {
   const pre = LANGS[lang][0];
   return pre + page || '/';
@@ -119,7 +119,7 @@ for (const lang of ALL) {
 console.log(`pages checked: ${checks}`);
 
 // ---- language menu: every language reachable from the home page and from privacy, keeping the page
-for (const page of ['', '/privacy', '/support']) {
+for (const page of ['', '/privacy', '/support', '/backpack']) {
   const { ctx, page: pg, tag } = await open(url('en', page), { width: 390, height: 844 });
   for (const lang of ALL) {
     await pg.goto(base + url('en', page), { waitUntil: 'networkidle' });
@@ -173,6 +173,23 @@ for (const lang of ALL) {
   await rm.ctx.close();
 }
 
+// ---- go-bag page: open a pocket, log an item, check the dashboard updates and nothing shows NaN or a placeholder
+for (const lang of ALL) {
+  const { ctx, page: pg, tag } = await open(url(lang, '/backpack'), { width: 1440, height: 900 });
+  const before = await pg.locator('[data-d="note"]').first().textContent();
+  await pg.locator('[data-pocket]').nth(3).click();
+  await pg.locator('[data-panel]:not([hidden]) button').first().click();
+  await pg.waitForTimeout(1100);
+  const after = await pg.locator('[data-d="note"]').first().textContent();
+  const body = await pg.locator('.bp-page').innerText();
+  if (before === after && !/\d/.test(await pg.locator('[data-progress]').textContent())) note(`${tag}: nothing changed after logging an item`);
+  if (/NaN|undefined|\{[a-z]+\}/.test(body)) note(`${tag}: NaN/undefined/placeholder on the go-bag page`);
+  const prog = await pg.locator('[data-progress]').textContent();
+  if (!/1/.test(prog)) note(`${tag}: progress text "${prog}"`);
+  await ctx.close();
+  checks++;
+}
+
 // ---- fonts: no external font requests, and only the script cut a page needs is fetched
 for (const lang of ALL) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
@@ -199,6 +216,13 @@ for (const lang of ALL.filter((l) => !['en', 'pt'].includes(l))) {
     await pg.addStyleTag({ content: '[data-reveal]{opacity:1!important;transform:none!important}' });
     await pg.screenshot({ path: `${FULL}/home-${lang}-full.png`, fullPage: true });
   }
+  await ctx.close();
+}
+
+for (const lang of ALL.filter((l) => !['en', 'pt'].includes(l))) {
+  const { ctx, page: pg } = await open(url(lang, '/backpack'), { width: 390, height: 844 }, { deviceScaleFactor: 2 });
+  await pg.waitForTimeout(1200);
+  await pg.screenshot({ path: `${SHOTS}backpack-${lang}-390x844.png` });
   await ctx.close();
 }
 

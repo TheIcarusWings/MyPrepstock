@@ -1,26 +1,25 @@
 {
-  "_status": "untranslated",
   "upgradeFailed": {
-    "title": "Could not update your data",
-    "body": "MyPrepstock could not finish updating the data saved on this phone. Nothing was deleted.",
-    "retry": "Retry",
-    "export": "Export what can be read",
-    "exportFailed": "Could not share the file"
+    "title": "Daten konnten nicht aktualisiert werden",
+    "body": "MyPrepstock konnte die auf diesem Telefon gespeicherten Daten nicht fertig aktualisieren. Es wurde nichts gelöscht.",
+    "retry": "Erneut versuchen",
+    "export": "Lesbare Daten exportieren",
+    "exportFailed": "Die Datei konnte nicht geteilt werden"
   },
   "newerVersion": {
-    "title": "This data was saved by a newer version",
-    "body": "Update MyPrepstock to open it."
+    "title": "Diese Daten stammen aus einer neueren Version",
+    "body": "Aktualisiere MyPrepstock, um sie zu öffnen."
   },
   "unavailable": {
-    "title": "Your browser is not letting MyPrepstock store data",
-    "body": "This happens in some private browsing windows. Open MyPrepstock in a normal window, or allow this site to store data."
+    "title": "Dein Browser erlaubt MyPrepstock kein Speichern",
+    "body": "Das passiert in manchen privaten Fenstern. Öffne MyPrepstock in einem normalen Fenster oder erlaube dieser Website, Daten zu speichern."
   },
   "restore": {
-    "title": "We found a safety copy",
-    "summary": "From {date} · {products, plural, one {# product} other {# products}}, {batches, plural, one {# batch} other {# batches}}",
-    "body": "Your items were not found on this phone, but an automatic safety copy was.",
-    "restore": "Restore",
-    "startFresh": "Start fresh",
-    "failed": "Could not restore the safety copy. Try again, or start fresh."
+    "title": "Wir haben eine Sicherungskopie gefunden",
+    "summary": "Vom {date} · {products, plural, one {# Produkt} other {# Produkte}}, {batches, plural, one {# Charge} other {# Chargen}}",
+    "body": "Deine Artikel wurden auf diesem Telefon nicht gefunden, aber eine automatische Sicherungskopie.",
+    "restore": "Wiederherstellen",
+    "startFresh": "Neu beginnen",
+    "failed": "Die Sicherungskopie konnte nicht wiederhergestellt werden. Versuche es erneut oder beginne neu."
   }
 }

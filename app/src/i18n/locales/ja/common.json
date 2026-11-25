@@ -1,42 +1,41 @@
 {
-  "_status": "untranslated",
   "appName": "MyPrepstock",
   "nav": {
     "main": {
-      "a11y": "Main navigation"
+      "a11y": "メインナビゲーション"
     },
-    "dashboard": "Dashboard",
-    "inventory": "Inventory",
-    "scan": "Scan",
-    "expiring": "Expiring",
-    "expiringBadge": "{count} to act on",
-    "settings": "Settings",
+    "dashboard": "ホーム",
+    "inventory": "在庫",
+    "scan": "スキャン",
+    "expiring": "期限",
+    "expiringBadge": "要対応{count}件",
+    "settings": "設定",
     "tabShort": {
-      "dashboard": "Dashboard",
-      "inventory": "Inventory",
-      "scan": "Scan",
-      "expiring": "Expiring",
-      "settings": "Settings"
+      "dashboard": "ホーム",
+      "inventory": "在庫",
+      "scan": "スキャン",
+      "expiring": "期限",
+      "settings": "設定"
     }
   },
   "empty": {
-    "nothingYet": "Nothing here yet."
+    "nothingYet": "まだ何もありません。"
   },
   "actions": {
-    "back": "Back",
-    "cancel": "Cancel",
-    "done": "Done",
-    "undo": "Undo"
+    "back": "戻る",
+    "cancel": "キャンセル",
+    "done": "完了",
+    "undo": "元に戻す"
   },
   "status": {
-    "offline": "Offline"
+    "offline": "オフライン"
   },
   "update": {
-    "title": "Update ready",
-    "body": "A new version of MyPrepstock is ready.",
-    "reload": "Reload"
+    "title": "更新の準備ができました",
+    "body": "MyPrepstockの新しいバージョンを利用できます。",
+    "reload": "再読み込み"
   },
   "language": {
-    "untranslated": "(untranslated)"
+    "untranslated": "（未翻訳）"
   }
 }

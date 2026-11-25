@@ -7,6 +7,7 @@ import type { Pet, PetType, UnitSystem } from '../../../domain/types';
 import { useHousehold, usePets, useSettings } from '../../hooks/useInventory';
 import { useRepositories } from '../../hooks/useOperations';
 import { clamp, dailyWaterParts, dailyWaterText, kcalText, massText, parseDailyWater, parseMass } from './amounts';
+import { massParts } from '../../../domain/units';
 import { CommitField, NumberStepper, Segmented, useSerial } from './controls';
 import { PlusGlyph } from './icons';
 import { patchForPetType } from './petDefaults';
@@ -120,7 +121,7 @@ function PetCard({ pet, n, system }: { pet: Pet; n: number; system: UnitSystem }
   const repos = useRepositories();
   const labelId = `pet-type-${pet.id}`;
   const waterShown = dailyWaterParts(pet.waterMlPerDay, system).unit;
-  const foodShown = massText(pet.foodGPerDay, system).split(' ')[1] as 'g' | 'kg' | 'oz' | 'lb';
+  const foodShown = massParts(pet.foodGPerDay, system).unit;
   const types = PET_TYPES.map((value) => ({ value, label: t(`pets.${value}`) }));
 
   return (

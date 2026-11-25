@@ -4,7 +4,7 @@
 import { nextReviewDate } from '../../../domain/kitReview';
 import type { Household, LocalDate, Pet, Settings } from '../../../domain/types';
 import i18n from '../../../i18n';
-import { getFormatLocale } from '../../../i18n/format';
+import { formatList, getFormatLocale } from '../../../i18n/format';
 import { localDateOfInstant } from '../item/format';
 
 /** A translate function for run-time keys (the typed `t` cannot take them). */
@@ -24,10 +24,10 @@ export function householdSummary(
     ['settings:household.cat', count('cat')],
     ['settings:household.otherPet', count('other')],
   ];
-  return parts
-    .filter(([, n]) => n > 0)
-    .map(([key, n]) => t(key, { count: n }))
-    .join(', ');
+  return formatList(
+    parts.filter(([, n]) => n > 0).map(([key, n]) => t(key, { count: n })),
+    'enumeration',
+  );
 }
 
 /** "90, 30 and 7" in the formatting locale ("90, 30 e 7" in pt-PT). */

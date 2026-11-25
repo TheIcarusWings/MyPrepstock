@@ -1,28 +1,27 @@
 {
-  "_status": "untranslated",
   "pt": {
-    "name": "Portugal",
-    "basedOn": "Based on ANEPC guidance.",
-    "disclaimer": "MyPrepstock is not affiliated with ANEPC.",
-    "sourceTitle": "Earthquakes: get prepared and protect yourself (ANEPC leaflet, in Portuguese)"
+    "name": "葡萄牙",
+    "basedOn": "依据 ANEPC 的建议。",
+    "disclaimer": "MyPrepstock 与 ANEPC 没有隶属关系。",
+    "sourceTitle": "地震：做好准备，保护自己（ANEPC 宣传册，葡萄牙语）"
   },
   "custom": {
-    "name": "Other / custom"
+    "name": "其他 / 自定义"
   },
   "essentials": {
-    "water": { "label": "Water" },
-    "food": { "label": "Non-perishable food" },
-    "firstAidKit": { "label": "First-aid kit" },
-    "medication": { "label": "Usual medication" },
-    "hygiene": { "label": "Personal hygiene products" },
-    "clothes": { "label": "Change of clothes" },
-    "radio": { "label": "Radio" },
-    "torch": { "label": "Torch" },
-    "whistle": { "label": "Whistle" },
-    "powerBank": { "label": "Phone power bank" },
-    "contacts": { "label": "Family and friends' contacts" },
-    "documents": { "label": "Copies of important documents" },
-    "cash": { "label": "Cash" },
-    "extinguisher": { "label": "Fire extinguisher" }
+    "water": { "label": "饮用水" },
+    "food": { "label": "不易腐坏的食物" },
+    "firstAidKit": { "label": "急救包" },
+    "medication": { "label": "常用药" },
+    "hygiene": { "label": "个人卫生用品" },
+    "clothes": { "label": "换洗衣物" },
+    "radio": { "label": "收音机" },
+    "torch": { "label": "手电筒" },
+    "whistle": { "label": "哨子" },
+    "powerBank": { "label": "手机充电宝" },
+    "contacts": { "label": "亲友联系方式" },
+    "documents": { "label": "重要证件复印件" },
+    "cash": { "label": "现金" },
+    "extinguisher": { "label": "灭火器" }
   }
 }

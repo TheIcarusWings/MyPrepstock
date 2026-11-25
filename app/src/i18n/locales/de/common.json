@@ -1,42 +1,41 @@
 {
-  "_status": "untranslated",
   "appName": "MyPrepstock",
   "nav": {
     "main": {
-      "a11y": "Main navigation"
+      "a11y": "Hauptnavigation"
     },
-    "dashboard": "Dashboard",
-    "inventory": "Inventory",
-    "scan": "Scan",
-    "expiring": "Expiring",
-    "expiringBadge": "{count} to act on",
-    "settings": "Settings",
+    "dashboard": "Übersicht",
+    "inventory": "Vorrat",
+    "scan": "Scannen",
+    "expiring": "Bald ablaufend",
+    "expiringBadge": "{count} fällig",
+    "settings": "Einstellungen",
     "tabShort": {
-      "dashboard": "Dashboard",
-      "inventory": "Inventory",
-      "scan": "Scan",
-      "expiring": "Expiring",
-      "settings": "Settings"
+      "dashboard": "Übersicht",
+      "inventory": "Vorrat",
+      "scan": "Scannen",
+      "expiring": "Ablauf",
+      "settings": "Optionen"
     }
   },
   "empty": {
-    "nothingYet": "Nothing here yet."
+    "nothingYet": "Noch nichts da."
   },
   "actions": {
-    "back": "Back",
-    "cancel": "Cancel",
-    "done": "Done",
-    "undo": "Undo"
+    "back": "Zurück",
+    "cancel": "Abbrechen",
+    "done": "Fertig",
+    "undo": "Rückgängig"
   },
   "status": {
     "offline": "Offline"
   },
   "update": {
-    "title": "Update ready",
-    "body": "A new version of MyPrepstock is ready.",
-    "reload": "Reload"
+    "title": "Update bereit",
+    "body": "Eine neue Version von MyPrepstock ist bereit.",
+    "reload": "Neu laden"
   },
   "language": {
-    "untranslated": "(untranslated)"
+    "untranslated": "(nicht übersetzt)"
   }
 }

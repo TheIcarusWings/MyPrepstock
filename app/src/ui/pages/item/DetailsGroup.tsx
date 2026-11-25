@@ -4,7 +4,7 @@
 import { useTranslation } from 'react-i18next';
 import { getPreset } from '../../../presets';
 import i18n from '../../../i18n';
-import { formatNumber } from '../../../i18n/format';
+import { formatNumber, unitSymbol } from '../../../i18n/format';
 import type { Location, Settings } from '../../../domain/types';
 import type { OffAttribution } from '../../../services/off/types';
 import { ItemIcon } from './icons';
@@ -111,7 +111,7 @@ export function DetailsGroup({
             <span className="mp-item__v mp-item__num">
               {t('details.energyValue', {
                 kcal: formatNumber(product.kcalPer100 as number, { maximumFractionDigits: 1 }),
-                basis: product.kcalBasis,
+                basis: product.kcalBasis === null ? '' : unitSymbol(product.kcalBasis),
               })}
             </span>
           </div>

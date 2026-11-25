@@ -1,85 +1,93 @@
 {
-  "_status": "untranslated",
   "welcome": {
-    "title": "Know what you have, and how many days it lasts.",
-    "body": "Track your household's emergency supplies, see what to use before it expires, and check your cover against your target.",
-    "noAccount": { "lead": "No account needed.", "rest": "Open it and start." },
-    "offline": { "lead": "Works offline.", "rest": "Everything, every day." },
-    "private": { "lead": "Your inventory stays on this device.", "rest": "Only barcode lookups go online." },
-    "start": "Get started",
-    "footer": "Free and open source. No ads, no analytics."
+    "title": "Wiedz, co masz i na ile dni wystarczy.",
+    "body": "Śledź zapasy awaryjne swojego gospodarstwa domowego, sprawdzaj, co zużyć przed upływem terminu, i porównuj swój zapas z celem.",
+    "noAccount": {
+      "lead": "Konto nie jest potrzebne.",
+      "rest": "Otwórz i zacznij."
+    },
+    "offline": {
+      "lead": "Działa offline.",
+      "rest": "Wszystko, codziennie."
+    },
+    "private": {
+      "lead": "Twoje zapasy zostają na tym urządzeniu.",
+      "rest": "Online są tylko wyszukiwania kodów kreskowych."
+    },
+    "start": "Zaczynamy",
+    "footer": "Darmowa i otwartoźródłowa. Bez reklam, bez analityki."
   },
-  "step": "Step {step} of {total}",
+  "step": "Krok {step} z {total}",
   "household": {
-    "title": "Your household",
-    "intro": "Used to work out how much water and food you need. You can change it at any time.",
-    "continue": "Continue"
+    "title": "Twoje gospodarstwo domowe",
+    "intro": "Na tej podstawie liczymy, ile wody i żywności potrzebujesz. Możesz to zmienić w każdej chwili.",
+    "continue": "Dalej"
   },
   "people": {
-    "title": "People",
+    "title": "Osoby",
     "adults": {
-      "label": "Adults",
-      "detail": "{water} water and {kcal} a day each",
-      "less": "One adult fewer",
-      "more": "One adult more"
+      "label": "Dorośli",
+      "detail": "{water} wody i {kcal} dziennie na osobę",
+      "less": "Jeden dorosły mniej",
+      "more": "Jeden dorosły więcej"
     },
     "children": {
-      "label": "Children",
-      "detail": "{water} water and {kcal} a day each",
-      "less": "One child fewer",
-      "more": "One child more"
+      "label": "Dzieci",
+      "detail": "{water} wody i {kcal} dziennie na dziecko",
+      "less": "Jedno dziecko mniej",
+      "more": "Jedno dziecko więcej"
     }
   },
   "pets": {
-    "title": "Pets",
-    "count": "{count, plural, =0 {No pets} one {# pet} other {# pets}}",
-    "type": "Pet {n}: type",
-    "dog": "Dog",
-    "cat": "Cat",
-    "other": "Other",
-    "water": "Water a day",
-    "food": "Food a day",
-    "add": "Add a pet",
-    "addAnother": "Add another pet",
-    "remove": "Remove pet",
-    "removeA11y": "Remove pet {n}",
-    "footDog": "Typical amounts for a medium dog. Change them to match yours.",
-    "footCat": "Typical amounts for a cat. Change them to match yours.",
-    "footOther": "Enter the amounts for your pet.",
-    "footMixed": "Amounts are pre-filled by type. Change them to match your pets."
+    "title": "Zwierzęta",
+    "count": "{count, plural, =0 {Brak zwierząt} one {# zwierzę} few {# zwierzęta} many {# zwierząt} other {# zwierzęcia}}",
+    "type": "Zwierzę {n}: rodzaj",
+    "dog": "Pies",
+    "cat": "Kot",
+    "other": "Inne",
+    "water": "Woda dziennie",
+    "food": "Karma dziennie",
+    "add": "Dodaj zwierzę",
+    "addAnother": "Dodaj kolejne zwierzę",
+    "remove": "Usuń zwierzę",
+    "removeA11y": "Usuń zwierzę {n}",
+    "footDog": "Typowe ilości dla średniego psa. Zmień je, aby pasowały do Twojego.",
+    "footCat": "Typowe ilości dla kota. Zmień je, aby pasowały do Twojego.",
+    "footOther": "Wpisz ilości dla swojego zwierzęcia.",
+    "footMixed": "Ilości są wstępnie wypełnione według rodzaju. Zmień je, aby pasowały do Twoich zwierząt."
   },
   "target": {
-    "title": "Days to cover",
-    "a11y": "Target days",
-    "days": "{count, plural, one {# day} other {# days}}",
-    "custom": "Custom",
-    "customLabel": "Number of days",
-    "foot": "Three days (72 hours) is the usual minimum. A week gives a comfortable margin.",
-    "anepc": "ANEPC recommends a reserve for at least 2–3 days; many households aim for 7 or more.",
-    "viewSource": "View source",
-    "card": "Your target for {count, plural, one {# day} other {# days}}",
-    "water": "water, at {perDay} a day",
-    "food": "food, at {perDay} a day"
+    "title": "Liczba dni zapasu",
+    "a11y": "Liczba dni celu",
+    "days": "{count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
+    "custom": "Własna",
+    "customLabel": "Liczba dni",
+    "foot": "Trzy dni (72 godziny) to zwykle minimum. Tydzień daje komfortowy margines.",
+    "anepc": "ANEPC zaleca zapas na co najmniej 2–3 dni; wiele gospodarstw domowych celuje w 7 dni lub więcej.",
+    "viewSource": "Zobacz źródło",
+    "card": "Twój cel: {count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
+    "water": "wody, po {perDay} dziennie",
+    "food": "żywności, po {perDay} dziennie"
   },
   "preferences": {
-    "title": "Preferences",
-    "intro": "Your country sets sensible defaults. Every value stays editable.",
-    "countrySection": "Country defaults",
-    "country": "Country",
-    "countrySheet": "Country",
-    "water": "Water per person, per day",
-    "waterA11y": "Water per person per day",
-    "waterLess": "Half a litre less",
-    "waterMore": "Half a litre more",
-    "essentials": "Essentials checklist",
-    "essentialsCount": "{count, plural, one {# item} other {# items}}",
-    "languageSection": "Language and units",
-    "language": "Language",
-    "languageSheet": "Language",
-    "units": "Units",
-    "metric": "Metric",
-    "imperial": "Imperial",
-    "remindersNote": "Reminders are offered later, when you save your first item with an expiry date.",
-    "finish": "Finish setup"
+    "title": "Preferencje",
+    "intro": "Twój kraj ustawia rozsądne wartości domyślne. Każdą z nich można zmienić.",
+    "countrySection": "Ustawienia kraju",
+    "country": "Kraj",
+    "countrySheet": "Kraj",
+    "water": "Woda na osobę dziennie",
+    "waterA11y": "Woda na osobę dziennie",
+    "waterLess": "Pół litra mniej",
+    "waterMore": "Pół litra więcej",
+    "essentials": "Lista podstawowych rzeczy",
+    "essentialsCount": "{count, plural, one {# pozycja} few {# pozycje} many {# pozycji} other {# pozycji}}",
+    "languageSection": "Język i jednostki",
+    "language": "Język",
+    "languageSheet": "Język",
+    "units": "Jednostki",
+    "metric": "Metryczne",
+    "imperial": "Imperialne",
+    "remindersNote": "Przypomnienia zaproponujemy później, gdy zapiszesz pierwszą pozycję z terminem ważności.",
+    "finish": "Zakończ konfigurację"
   }
 }

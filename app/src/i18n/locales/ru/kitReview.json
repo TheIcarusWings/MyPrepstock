@@ -1,66 +1,65 @@
 {
-  "_status": "untranslated",
-  "title": "Kit review",
-  "close": "Close",
-  "saved": "Saved as you go",
-  "subtitle": "{months, plural, =1 {Monthly check} =6 {Six-monthly check} =12 {Yearly check} other {Check every # months}} · started {date}",
+  "title": "Проверка запасов",
+  "close": "Закрыть",
+  "saved": "Сохраняется по ходу",
+  "subtitle": "{months, plural, =1 {Ежемесячная проверка} =6 {Проверка раз в полгода} =12 {Ежегодная проверка} one {Проверка раз в # месяц} few {Проверка раз в # месяца} many {Проверка раз в # месяцев} other {Проверка раз в # месяца}} · начата {date}",
   "progress": {
-    "done": "{done} of {total} checks done",
-    "minutesLeft": "About {minutes} minutes left"
+    "done": "Выполнено проверок: {done} из {total}",
+    "minutesLeft": "Осталось около {minutes} мин."
   },
   "sections": {
-    "places": "Confirm quantities, shelf by shelf",
-    "dates": "Check dates",
-    "supplies": "Water, light and power",
-    "note": "Note for next time"
+    "places": "Подтвердите количество, полка за полкой",
+    "dates": "Проверьте сроки",
+    "supplies": "Вода, свет и электричество",
+    "note": "Заметка на следующий раз"
   },
   "check": {
-    "checked": "{title} checked",
-    "notChecked": "{title} not checked yet",
+    "checked": "{title}: проверено",
+    "notChecked": "{title}: ещё не проверено",
     "loc": {
-      "confirmed": "{count, plural, one {# batch} other {# batches}} confirmed",
-      "toCheck": "{count, plural, one {# batch} other {# batches}} to check",
-      "empty": "Nothing stored here",
-      "removed": "Place removed"
+      "confirmed": "{count, plural, one {# партия подтверждена} few {# партии подтверждены} many {# партий подтверждено} other {# партии подтверждено}}",
+      "toCheck": "{count, plural, one {# партия к проверке} few {# партии к проверке} many {# партий к проверке} other {# партии к проверке}}",
+      "empty": "Здесь ничего не хранится",
+      "removed": "Место удалено"
     },
     "dates": {
-      "title": "Use or replace what is due",
-      "expired": "{count} expired",
-      "within": "{count} within {days} days",
-      "none": "Nothing is due in the next {days} days",
-      "open": "Open the Expiring list"
+      "title": "Используйте или замените то, срок чего подходит",
+      "expired": "Просрочено: {count}",
+      "within": "В ближайшие {days} дн.: {count}",
+      "none": "В ближайшие {days} дн. срок не истекает ни у чего",
+      "open": "Открыть список сроков годности"
     },
     "waterRefill": {
-      "title": "Refill self-filled water",
-      "detail": "{count, plural, one {# container} other {# containers}}, filled {filled} · due {due}",
-      "detailCount": "{count, plural, one {# container} other {# containers}}"
+      "title": "Обновите налитую вами воду",
+      "detail": "{count, plural, one {# ёмкость} few {# ёмкости} many {# ёмкостей} other {# ёмкости}}, налито {filled} · срок: {due}",
+      "detailCount": "{count, plural, one {# ёмкость} few {# ёмкости} many {# ёмкостей} other {# ёмкости}}"
     },
     "lightPower": {
-      "title": "Test torch and spare batteries",
-      "detail": "{items}. Switch on for 10 seconds",
-      "hint": "Switch on for 10 seconds"
+      "title": "Проверьте фонарь и запасные батарейки",
+      "detail": "{items}. Включите на 10 секунд",
+      "hint": "Включите на 10 секунд"
     },
     "essentials": {
-      "title": "Review the essentials checklist",
-      "detail": "{met} of {total}",
-      "missing": "{met} of {total} · missing: {items}",
-      "more": "{items} and {count} more"
+      "title": "Просмотрите список необходимого",
+      "detail": "{met} из {total}",
+      "missing": "{met} из {total} · не хватает: {items}",
+      "more": "{items} и ещё {count}"
     }
   },
   "note": {
-    "label": "Note for next time",
-    "placeholder": "Optional, for example what to buy"
+    "label": "Заметка на следующий раз",
+    "placeholder": "По желанию, например что купить"
   },
   "footer": {
-    "next": "Next review after this one: {date}",
-    "markDone": "Mark review done"
+    "next": "Следующая проверка после этой: {date}",
+    "markDone": "Отметить проверку выполненной"
   },
   "error": {
-    "save": "Could not save. Try again."
+    "save": "Не удалось сохранить. Повторите попытку."
   },
   "done": {
-    "title": "Review done",
-    "completed": "Completed {date}",
-    "next": "Next review: {date}"
+    "title": "Проверка завершена",
+    "completed": "Завершена {date}",
+    "next": "Следующая проверка: {date}"
   }
 }

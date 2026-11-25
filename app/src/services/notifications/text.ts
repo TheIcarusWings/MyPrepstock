@@ -2,7 +2,7 @@
 // Notification text (docs/architecture.md 10.3.1 rule 3): translated when the reminder is scheduled,
 // in the app language; a language change triggers a reconcile, which replaces changed text.
 import i18n, { loadNamespaces } from '../../i18n';
-import { formatNumber } from '../../i18n/format';
+import { countText } from '../../i18n/format';
 import { daysBetween } from '../../domain/dates';
 import type { PlannedReminderDraft } from '../../domain/reminders';
 import { thresholdPosition } from '../../domain/reminders';
@@ -48,9 +48,10 @@ function placeList(language: Language, names: readonly string[]): string {
   }).format(names);
 }
 
-function quantityOf(t: T, product: Product, count: number): string {
-  if (product.unit === 'custom') return `${formatNumber(count)} ${product.unitLabel ?? ''}`.trim();
-  return `${formatNumber(count)} ${t(`units:${product.unit}`, { count })}`;
+function quantityOf(t: T, language: Language, product: Product, count: number): string {
+  const word =
+    product.unit === 'custom' ? (product.unitLabel ?? '').trim() : t(`units:${product.unit}`, { count });
+  return countText(count, word, language);
 }
 
 function locationLabel(t: T, location: Location | undefined): string {
@@ -78,7 +79,7 @@ export function reminderText(
   const first = products.get(productIds[0] ?? '');
   const single = productIds.length === 1 && first !== undefined;
   const count = single ? batches.reduce((n, b) => n + b.quantity, 0) : productIds.length;
-  const quantity = single ? quantityOf(t, first, count) : '';
+  const quantity = single ? quantityOf(t, ctx.language, first, count) : '';
   const place = placeList(ctx.language, [
     ...new Set(batches.map((b) => locationLabel(t, locations.get(b.locationId)))),
   ]);

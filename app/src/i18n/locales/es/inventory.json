@@ -1,68 +1,67 @@
 {
-  "_status": "untranslated",
-  "title": "Inventory",
-  "header": "{products, plural, one {# product} other {# products}} · {batches, plural, one {# batch} other {# batches}} · {locations, plural, one {# location} other {# locations}}",
+  "title": "Inventario",
+  "header": "{products, plural, one {# producto} other {# productos}} · {batches, plural, one {# lote} other {# lotes}} · {locations, plural, one {# ubicación} other {# ubicaciones}}",
   "add": {
-    "a11y": "Add item manually"
+    "a11y": "Añadir artículo manualmente"
   },
   "search": {
-    "placeholder": "Search name or barcode",
-    "a11y": "Search inventory",
-    "clear": "Clear search"
+    "placeholder": "Buscar nombre o código",
+    "a11y": "Buscar en el inventario",
+    "clear": "Borrar búsqueda"
   },
   "filter": {
-    "button": "Filter",
-    "a11y": "{count, plural, =0 {Filter and sort: location, sort order, to complete, checklist items} one {Filter and sort, # filter active} other {Filter and sort, # filters active}}",
-    "title": "Filter and sort",
-    "location": "Location",
-    "allLocations": "All locations",
-    "sort": "Sort",
-    "toComplete": "To complete only",
-    "checklist": "Checklist items only"
+    "button": "Filtrar",
+    "a11y": "{count, plural, =0 {Filtrar y ordenar: ubicación, orden, por completar, artículos de la lista} one {Filtrar y ordenar, # filtro activo} other {Filtrar y ordenar, # filtros activos}}",
+    "title": "Filtrar y ordenar",
+    "location": "Ubicación",
+    "allLocations": "Todas las ubicaciones",
+    "sort": "Orden",
+    "toComplete": "Solo por completar",
+    "checklist": "Solo artículos de la lista"
   },
   "sort": {
-    "name": "Name",
-    "expiry": "Earliest expiry",
-    "added": "Recently added"
+    "name": "Nombre",
+    "expiry": "Caducidad más próxima",
+    "added": "Añadidos recientemente"
   },
   "chips": {
-    "a11y": "Filter by category",
-    "all": "All"
+    "a11y": "Filtrar por categoría",
+    "all": "Todas"
   },
   "group": {
-    "summary": "{count, plural, one {# product} other {# products}}",
-    "summaryWater": "{count, plural, one {# product} other {# products}} · {volume}",
-    "summaryKcal": "{count, plural, one {# product} other {# products}} · {kcal} kcal"
+    "summary": "{count, plural, one {# producto} other {# productos}}",
+    "summaryWater": "{count, plural, one {# producto} other {# productos}} · {volume}",
+    "summaryKcal": "{count, plural, one {# producto} other {# productos}} · {kcal} kcal"
   },
   "row": {
-    "selfFilled": "{name} (self-filled)",
-    "batches": "{count, plural, one {# batch} other {# batches}}",
-    "noKcal": "no kcal",
-    "toComplete": "To complete"
+    "selfFilled": "{name} (llenado en casa)",
+    "batches": "{count, plural, one {# lote} other {# lotes}}",
+    "noKcal": "sin kcal",
+    "toComplete": "Por completar"
   },
   "badge": {
-    "expired": "Expired",
-    "days": "{count, plural, =0 {Today} one {# day} other {# days}}",
-    "noExpiry": "No expiry",
-    "refillOverdue": "Refill overdue",
-    "refillIn": "Refill {count, plural, =0 {today} one {in # day} other {in # days}}",
-    "refillOn": "Refill {month}",
+    "expired": "Caducado",
+    "days": "{count, plural, =0 {Hoy} one {# día} other {# días}}",
+    "noExpiry": "Sin caducidad",
+    "refillOverdue": "Relleno atrasado",
+    "refillIn": "Rellenar {count, plural, =0 {hoy} one {en # día} other {en # días}}",
+    "refillOn": "Rellenar en {month}",
     "a11y": {
-      "expiresIn": "Expires {count, plural, =0 {today} one {in # day} other {in # days}}",
-      "expiresOn": "Expires {month}"
+      "expiresIn": "Caduca {count, plural, =0 {hoy} one {en # día} other {en # días}}",
+      "expiresOn": "Caduca en {month}"
     }
   },
   "empty": {
-    "title": "No items yet",
-    "body": "Scan a barcode and the name fills in for you. Things without a barcode, like a torch or a first-aid kit, are typed in once and remembered.",
-    "scan": "Scan barcode",
-    "add": "Add manually"
+    "title": "Aún no hay artículos",
+    "body": "Escanea un código de barras y el nombre se rellena solo. Lo que no tiene código, como una linterna o un botiquín, se escribe una vez y se recuerda.",
+    "scan": "Escanear código",
+    "add": "Añadir a mano"
   },
   "noResults": {
-    "titleQuery": "No items match \"{query}\"",
-    "titleFilters": "No items match these filters",
-    "filtered": "Filtered to {filters}.",
-    "essentialMissing": "It is on your essentials checklist as missing.",
-    "clear": "Clear search and filters"
+    "titleQuery": "Ningún artículo coincide con \"{query}\"",
+    "titleFilters": "Ningún artículo coincide con estos filtros",
+    "filtered": "Filtrado por {filters}.",
+    "essentialMissing": "Está en tu lista de imprescindibles como pendiente.",
+    "clear": "Borrar búsqueda y filtros"
   }
 }
