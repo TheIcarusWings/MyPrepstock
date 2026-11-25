@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Zapstore listing for MyPrepstock, read by `zsp` v2 and by Zapstore's indexer
+# ("Let Zapstore publish them for you"). See docs/release/zapstore.md and
+# docs/plan/research-2026-11.md section 1. No `pubkey`, `changelog` or `communities`:
+# the zsp docs say they have no effect. No key or secret of any kind belongs in this file.
+
+repository: https://github.com/TheIcarusWings/MyPrepstock
+release_source: https://github.com/TheIcarusWings/MyPrepstock
+
+# One universal, signed APK per GitHub Release, named by .github/workflows/android-release.yml.
+match: 'myprepstock-.*\.apk$'
+release_filter: '^v[0-9]+\.[0-9]+\.[0-9]+$'
+
+name: MyPrepstock
+summary: Household emergency supplies, ready when you need them. Offline, no account.
+description: |
+  MyPrepstock helps you keep your household's emergency supplies ready: water, food,
+  medicine, batteries, fuel, first aid, pet supplies and more.
+
+  - **Readiness at a glance:** see how many days your water and food cover for everyone
+    at home, including pets, and what is still missing.
+  - **Nothing expires unnoticed:** alerts before items expire, a "use oldest first" list,
+    and refill reminders for water containers you fill yourself.
+  - **Fast to add:** scan a barcode, or add items without one. Several batches of the same
+    product can have different expiry dates and storage locations.
+  - **Reminders on the device:** local notifications and a kit review every six months.
+  - **Your data stays yours:** export a backup, import it on another phone, or print an
+    inventory sheet.
+
+  Works offline and needs no account. No analytics, no tracking, and no Google Play
+  Services, so it runs on de-Googled phones. The only network request is an optional
+  product lookup on Open Food Facts (ODbL), which you can turn off.
+
+  Free and open source (GPL-3.0). Available in English and Portuguese.
+license: GPL-3.0-only
+website: https://myprepstock.com
+tags:
+  - preparedness
+  - emergency
+  - inventory
+  - pantry
+  - offline
+  - privacy
+
+# Listing assets from task T23 (English). The APK also carries its own adaptive icon.
+icon: ./docs/release/screenshots/icon-512.png
+images:
+  - ./docs/release/screenshots/android/en/01-dashboard.png
+  - ./docs/release/screenshots/android/en/02-add.png
+  - ./docs/release/screenshots/android/en/03-expiring.png
+  - ./docs/release/screenshots/android/en/04-item.png
+  - ./docs/release/screenshots/android/en/05-kit-review.png
+  - ./docs/release/screenshots/android/en/06-privacy.png
+
+# Keep a Changelog: only the section of the version being published is used.
+release_notes: ./CHANGELOG.md
