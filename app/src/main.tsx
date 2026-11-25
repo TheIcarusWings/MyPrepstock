@@ -20,8 +20,9 @@ import { initI18n, setPseudoLocale } from './i18n';
 import { pwaUpdate, registerPwa } from './services/pwa/update';
 import { createServices } from './services';
 import { detectPlatform } from './services/platform/detect';
-import { getResolvedTheme, initAppearance, subscribeTheme } from './ui/theme/appearance';
+import { initAppearance } from './ui/theme/appearance';
 import { resolveMode, setAppMode } from './ui/theme/mode';
+import { initStatusBar } from './ui/theme/statusBar';
 
 async function bootstrap(): Promise<void> {
   // 1. Appearance from the localStorage mirror (public/theme-init.js already did this before paint).
@@ -29,7 +30,8 @@ async function bootstrap(): Promise<void> {
 
   const flags = parseDevFlags(window.location.search, flagsEnabled());
   const mode = resolveMode(flags.mode, isPlatform('ios'));
-  setupIonicReact({ mode });
+  // Android back is handled in one place (ui/components/AppShell/back.ts), not also by Ionic.
+  setupIonicReact({ mode, hardwareBackButton: false });
   setAppMode(mode);
 
   // 4. i18n: the stored or device language for the first paint; the start-up gate switches to
@@ -39,8 +41,8 @@ async function bootstrap(): Promise<void> {
 
   const platform = flags.platform ?? detectPlatform();
   const services = await createServices(platform, { fake: flags.fake });
-  services.platform.setStatusBarStyle(getResolvedTheme());
-  subscribeTheme(() => services.platform.setStatusBarStyle(getResolvedTheme()));
+  // Status bar per theme; the Scan screen keeps light text (ui/theme/statusBar.ts).
+  initStatusBar(services.platform);
 
   const root = document.getElementById('root');
   if (!root) throw new Error('#root is missing from index.html');

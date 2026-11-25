@@ -136,7 +136,8 @@ describe('Support sheet (iOS tip jar)', () => {
     expect(purchases.calls.purchases).toEqual(['medium']);
     // The transaction was finished (acknowledged) before the thank-you.
     expect(purchases.calls.finished).toEqual(['medium']);
-    expect(platform.calls.haptics).toContain('success');
+    // §10.8.3: a tip is not in the haptics map (StoreKit gives its own feedback).
+    expect(platform.calls.haptics).toEqual([]);
 
     // §10.7 rule 4: nothing stored, nothing unlocked.
     expect(await persistedState()).toEqual(before);

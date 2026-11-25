@@ -19,8 +19,8 @@
 }
 
 .md .mp-dash-toolbar ion-title {
-  font-size: 22px;
-  line-height: 28px;
+  font-size: calc(22 * var(--mp-px));
+  line-height: calc(28 * var(--mp-px));
   font-weight: 400;
   padding-inline: 16px;
 }
@@ -52,8 +52,8 @@
 }
 
 .mp-dash-largetitle ion-title {
-  font-size: 34px;
-  line-height: 41px;
+  font-size: calc(34 * var(--mp-px));
+  line-height: calc(41 * var(--mp-px));
   font-weight: 700;
   letter-spacing: -0.4px;
 }
@@ -61,8 +61,8 @@
 /* ---------------------------------------------------------------- body */
 .mp-dash {
   padding-bottom: 24px;
-  font-size: 17px;
-  line-height: 22px;
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
   color: var(--mp-ink);
 }
 
@@ -81,14 +81,14 @@
 
 .mp-dash__sub {
   padding: 4px 16px 14px;
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   color: var(--mp-ink2);
 }
 
 .md .mp-dash__sub {
   padding: 0 16px 12px;
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
 }
 
 .mp-dash__fab-room {
@@ -153,8 +153,8 @@
 }
 
 .mp-dash .mp-t {
-  font-size: 17px;
-  line-height: 22px;
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
 }
 
 .mp-dash .mp-t--strong {
@@ -163,25 +163,25 @@
 
 .mp-dash .mp-d,
 .mp-dash__d {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   color: var(--mp-ink2);
 }
 
 .mp-dash .mp-d--body {
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
 }
 
 .mp-dash .mp-v {
   flex: none;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   color: var(--mp-ink2);
   white-space: nowrap;
 }
 
 .mp-dash .mp-v--small {
-  font-size: 15px;
+  font-size: calc(15 * var(--mp-px));
 }
 
 .mp-dash .mp-ch {
@@ -203,22 +203,22 @@
 }
 
 .md .mp-dash .mp-t {
-  font-size: 16px;
-  line-height: 24px;
+  font-size: calc(16 * var(--mp-px));
+  line-height: calc(24 * var(--mp-px));
 }
 
 .md .mp-dash .mp-d,
 .md .mp-dash__d {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: calc(14 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
 }
 
 .md .mp-dash .mp-v {
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
 }
 
 .md .mp-dash .mp-v--small {
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
 }
 
 .md .mp-dash .mp-t--strong {
@@ -232,8 +232,8 @@
   justify-content: space-between;
   gap: 12px;
   padding: 22px 32px 8px;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -248,8 +248,8 @@
 
 .md .mp-dash .mp-sec {
   padding: 20px 32px 8px;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: calc(14 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   font-weight: 500;
   letter-spacing: 0.1px;
   text-transform: none;
@@ -273,50 +273,50 @@
 }
 
 .mp-dash__eyebrow {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   font-weight: 600;
   color: var(--mp-ink2);
 }
 
 .mp-dash__headline {
-  font-size: 34px;
-  line-height: 41px;
+  font-size: calc(34 * var(--mp-px));
+  line-height: calc(41 * var(--mp-px));
   font-weight: 700;
   letter-spacing: -0.4px;
   font-variant-numeric: tabular-nums;
 }
 
 .mp-dash__of {
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   color: var(--mp-ink3);
 }
 
 .mp-dash__limiting {
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   color: var(--mp-ink3);
   text-wrap: pretty;
 }
 
 .md .mp-dash__eyebrow {
-  font-size: 12px;
-  line-height: 16px;
+  font-size: calc(12 * var(--mp-px));
+  line-height: calc(16 * var(--mp-px));
   font-weight: 500;
   letter-spacing: 0.5px;
 }
 
 .md .mp-dash__headline {
-  font-size: 32px;
-  line-height: 40px;
+  font-size: calc(32 * var(--mp-px));
+  line-height: calc(40 * var(--mp-px));
   font-weight: 400;
   letter-spacing: 0;
 }
 
 .md .mp-dash__of,
 .md .mp-dash__limiting {
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
 }
 
 .mp-days {
@@ -363,10 +363,12 @@
   background: var(--mp-pine);
   color: var(--mp-onpine);
   font: inherit;
-  font-size: 17px;
-  line-height: 22px;
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
   font-weight: 600;
   text-align: center;
+  overflow-wrap: anywhere;
+  min-width: 0;
   cursor: pointer;
 }
 
@@ -389,14 +391,14 @@
 .md .mp-dash .mp-btn {
   min-height: 48px;
   border-radius: 24px;
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   font-weight: 500;
   letter-spacing: 0.1px;
 }
 
 .mp-dash__error {
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   color: var(--mp-danger);
 }
 
@@ -429,18 +431,18 @@
 
 .mp-cov__name {
   flex: 1;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   font-weight: 600;
 }
 
 .mp-cov__days {
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   font-weight: 600;
 }
 
 .md .mp-cov__name,
 .md .mp-cov__days {
-  font-size: 16px;
+  font-size: calc(16 * var(--mp-px));
   font-weight: 500;
 }
 
@@ -448,8 +450,8 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
 }
 
 .mp-cap__main {
@@ -461,8 +463,8 @@
 }
 
 .md .mp-cap {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: calc(14 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
 }
 
 .md .mp-cap__main {
@@ -476,12 +478,12 @@
   flex: none;
   gap: 4px;
   box-sizing: border-box;
-  height: 24px;
+  min-height: 24px;
   padding: 0 8px 0 6px;
   border: 1px solid transparent;
   border-radius: 7px;
-  font-size: 12px;
-  line-height: 16px;
+  font-size: calc(12 * var(--mp-px));
+  line-height: calc(16 * var(--mp-px));
   font-weight: 600;
   white-space: nowrap;
 }
@@ -539,8 +541,8 @@
 
 .mp-exp__name {
   grid-area: n;
-  font-size: 17px;
-  line-height: 22px;
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
 }
 
 .mp-dash .mp-row--exp > .mp-exp__detail {
@@ -554,12 +556,12 @@
 }
 
 .md .mp-exp__name {
-  font-size: 16px;
-  line-height: 24px;
+  font-size: calc(16 * var(--mp-px));
+  line-height: calc(24 * var(--mp-px));
 }
 
 .md .mp-dash .mp-row--link .mp-t {
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   font-weight: 500;
 }
 

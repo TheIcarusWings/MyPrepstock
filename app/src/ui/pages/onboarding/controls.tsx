@@ -2,6 +2,7 @@
 // Small controls of the onboarding artboards, reused by the Settings editors (§11.5): the − / + stepper,
 // the segmented control, and a text field that commits on blur.
 import { useId, useRef, useState } from 'react';
+import { useOptionalServices } from '../../hooks/useServices';
 import { MinusGlyph, PlusGlyph } from './icons';
 
 /** Runs async steps one after another, so two quick taps on a stepper count as two steps. */
@@ -36,15 +37,21 @@ export function NumberStepper({
   wide?: boolean;
   testId?: string;
 }) {
+  // The haptics map (docs/architecture.md 10.8.3): `selection` on steppers.
+  const platform = useOptionalServices()?.platform;
+  const tap = (action: () => void) => () => {
+    platform?.haptic('selection');
+    action();
+  };
   return (
     <div className="mp-onb-stp" role="group" aria-label={label} data-testid={testId}>
-      <button type="button" aria-label={lessLabel} disabled={lessDisabled} onClick={onLess}>
+      <button type="button" aria-label={lessLabel} disabled={lessDisabled} onClick={tap(onLess)}>
         <MinusGlyph />
       </button>
       <output className={wide ? 'mp-onb-stp__out mp-onb-stp__out--wide' : 'mp-onb-stp__out'}>
         {display}
       </output>
-      <button type="button" aria-label={moreLabel} disabled={moreDisabled} onClick={onMore}>
+      <button type="button" aria-label={moreLabel} disabled={moreDisabled} onClick={tap(onMore)}>
         <PlusGlyph />
       </button>
     </div>

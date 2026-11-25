@@ -70,8 +70,8 @@
 }
 
 .mp-scan--ios .mp-scan__title {
-  font-size: 22px;
-  line-height: 28px;
+  font-size: calc(22 * var(--mp-px));
+  line-height: calc(28 * var(--mp-px));
   font-weight: 700;
 }
 
@@ -84,8 +84,8 @@
 .mp-scan--md .mp-scan__title {
   flex: 1;
   min-width: 0;
-  font-size: 22px;
-  line-height: 28px;
+  font-size: calc(22 * var(--mp-px));
+  line-height: calc(28 * var(--mp-px));
   font-weight: 400;
   padding-left: 4px;
 }
@@ -118,12 +118,12 @@
 }
 
 .mp-scan__chip > span {
-  height: 28px;
+  min-height: 28px;
   padding: 0 11px 0 8px;
   border-radius: 14px;
   background: var(--scan-raised);
   color: var(--scan-ink2);
-  font-size: 13px;
+  font-size: calc(13 * var(--mp-px));
   font-weight: 600;
   display: inline-flex;
   gap: 5px;
@@ -218,25 +218,25 @@
 }
 
 .mp-scan__hint-title {
-  font-size: 17px;
-  line-height: 22px;
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
   font-weight: 600;
 }
 
 .mp-scan__hint-body {
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   color: var(--scan-ink3);
 }
 
 .mp-scan--md .mp-scan__hint-title {
-  font-size: 16px;
-  line-height: 24px;
+  font-size: calc(16 * var(--mp-px));
+  line-height: calc(24 * var(--mp-px));
   font-weight: 500;
 }
 
 .mp-scan--md .mp-scan__hint-body {
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
 }
 
 /* ---------------------------------------------------------------- R2 / R3 */
@@ -265,14 +265,14 @@
 }
 
 .mp-scan__blocked h2 {
-  font-size: 22px;
-  line-height: 28px;
+  font-size: calc(22 * var(--mp-px));
+  line-height: calc(28 * var(--mp-px));
   font-weight: 700;
 }
 
 .mp-scan__blocked p {
-  font-size: 16px;
-  line-height: 23px;
+  font-size: calc(16 * var(--mp-px));
+  line-height: calc(23 * var(--mp-px));
   color: var(--scan-ink3);
   text-wrap: pretty;
 }
@@ -297,8 +297,8 @@
 }
 
 .mp-scan__offline p {
-  font-size: 14px;
-  line-height: 19px;
+  font-size: calc(14 * var(--mp-px));
+  line-height: calc(19 * var(--mp-px));
   color: var(--scan-ink2);
   text-wrap: pretty;
 }
@@ -381,7 +381,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   font-weight: 600;
 }
 
@@ -391,9 +391,9 @@
 }
 
 .mp-scan--ios .mp-scan__row .mp-scan__action {
-  height: 56px;
+  min-height: 56px;
   border-radius: 28px;
-  font-size: 16px;
+  font-size: calc(16 * var(--mp-px));
 }
 
 .mp-scan__action--outline {
@@ -404,12 +404,12 @@
 
 .mp-scan__action--tonal {
   min-height: 40px;
-  height: 40px;
+  min-height: 40px;
   margin: 4px 0;
   border-radius: 20px;
   background: var(--scan-tonal-bg);
   color: var(--scan-tonal-ink);
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   font-weight: 500;
   letter-spacing: 0.1px;
 }
@@ -418,7 +418,7 @@
 .mp-scan--md .mp-scan__action--outline {
   min-height: 40px;
   border-radius: 20px;
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   font-weight: 500;
 }
 
@@ -429,7 +429,7 @@
   background: none;
   padding: 0 12px;
   color: var(--scan-ink2);
-  font-size: 15px;
+  font-size: calc(15 * var(--mp-px));
   font-weight: 500;
 }
 
@@ -443,7 +443,7 @@
 
 .mp-scan--md .mp-scan__link {
   min-height: 48px;
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
 }
 
 /* ---------------------------------------------------------------- manual entry sheet (themed) */
@@ -460,19 +460,19 @@
 }
 
 .mp-manual__label {
-  font-size: 15px;
+  font-size: calc(15 * var(--mp-px));
   font-weight: 600;
 }
 
 .mp-manual__input {
-  height: 52px;
+  min-height: 52px;
   border-radius: var(--mp-radius-control);
   border: 1.5px solid var(--mp-outline);
   background: var(--mp-card);
   color: var(--mp-ink);
   padding: 0 14px;
   font: inherit;
-  font-size: 22px;
+  font-size: calc(22 * var(--mp-px));
   letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
 }
@@ -488,13 +488,13 @@
 
 .mp-manual__help {
   margin: 0;
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   color: var(--mp-ink2);
 }
 
 .mp-manual__error {
   margin: 0;
-  font-size: 15px;
+  font-size: calc(15 * var(--mp-px));
   font-weight: 600;
   color: var(--mp-danger);
 }
@@ -504,7 +504,7 @@
   border: 0;
   border-radius: 12px;
   font: inherit;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   font-weight: 600;
   cursor: pointer;
 }

@@ -172,7 +172,6 @@ function BatchForm({
   const refill = () =>
     run(async () => {
       const groupId = await ops.refill(batch.id, refillCount, today);
-      platform.haptic('success');
       return { message: t('toast.refilled'), groupId };
     });
 

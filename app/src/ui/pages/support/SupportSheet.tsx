@@ -18,6 +18,7 @@ import {
 } from '../../../services/purchases/types';
 import { useServices } from '../../hooks/useServices';
 import './support.css';
+import { useBackClose } from '../../hooks/useBackClose';
 
 /** In memory only: forgotten when the app closes (§10.7 rule 4). */
 let thankedThisSession = false;
@@ -46,7 +47,8 @@ function HeartGlyph({ size }: { size: number }) {
 
 export function SupportSheet({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation('support');
-  const { purchases, platform } = useServices();
+  const { purchases } = useServices();
+  useBackClose(true, onClose);
   const titleId = useId();
   const sheet = useRef<HTMLDivElement>(null);
   const opener = useRef<Element | null>(document.activeElement);
@@ -90,7 +92,6 @@ export function SupportSheet({ onClose }: { onClose: () => void }) {
     setBusy(null);
     if (outcome === 'purchased') {
       thankedThisSession = true;
-      platform.haptic('success');
       setThanks(true);
     } else if (outcome === 'pending' || outcome === 'failed') {
       setNotice(outcome);

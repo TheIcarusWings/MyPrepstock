@@ -800,16 +800,19 @@ describe('Delete all data (E19)', () => {
       fireEvent.click(await screen.findByTestId('delete-yes'));
     });
 
+    // The gate opens Welcome as soon as the settings row is reset; the rest of the wipe (snapshot
+    // files, language, appearance) may finish just after.
     await screen.findByTestId('page-welcome');
     const { repositories } = app.services();
     expect(await repositories.products.list()).toHaveLength(0);
     expect(await repositories.batches.list()).toHaveLength(0);
     expect((await repositories.settings.get()).onboardingCompletedAt).toBeNull();
     expect((await repositories.household.get()).children).toBe(0);
-    expect(await app.files.list()).toEqual([]);
+    await waitFor(async () => expect(await app.files.list()).toEqual([]));
+    await waitFor(() => expect(root.lang).toBe('en'));
     expect(root).not.toHaveClass('theme-dark');
-    expect(root.lang).toBe('en');
-    expect(screen.getByRole('button', { name: 'Get started' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Get started' })).toBeInTheDocument();
+    expect(screen.getAllByTestId('page-welcome')).toHaveLength(1);
   });
 
   it('cancels every pending notification', async () => {
@@ -822,6 +825,6 @@ describe('Delete all data (E19)', () => {
       fireEvent.click(await screen.findByTestId('delete-yes'));
     });
     await screen.findByTestId('page-welcome');
-    expect(app.notifications().pending.size).toBe(0);
+    await waitFor(() => expect(app.notifications().pending.size).toBe(0));
   });
 });

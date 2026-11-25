@@ -12,7 +12,7 @@ import {
   IonToolbar,
   useIonRouter,
 } from '@ionic/react';
-import { useEffect, useId, useRef, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { ROUTES } from '../../../routes';
@@ -22,6 +22,7 @@ import { BackGlyph, ChevronGlyph } from '../onboarding/icons';
 import { SettingsIcon, type SettingsIconName } from './icons';
 import '../onboarding/onboarding.css';
 import './settings.css';
+import { useBackClose } from '../../hooks/useBackClose';
 
 /** Opens a link in the system browser (§10.8 rule 5). */
 export function useOpenExternal(): (url: string) => void {
@@ -49,6 +50,15 @@ export function SettingsFrame({
   const md = getAppMode() === 'md';
   const goBack = () =>
     router.canGoBack() ? router.goBack() : router.push(ROUTES.settings, 'back', 'replace');
+  // iOS large title (T20): once the page's large title has scrolled under the navigation bar, the
+  // bar shows the title, as iOS collapses a large title into the bar.
+  const head = useRef<HTMLDivElement>(null);
+  const [collapsed, setCollapsed] = useState(false);
+  const onScroll = (scrollTop: number) => {
+    const height = head.current?.offsetHeight ?? 0;
+    const next = height > 0 && scrollTop > height - 8;
+    if (next !== collapsed) setCollapsed(next);
+  };
   return (
     <IonPage data-testid={testId} className="mp-onb-page">
       <IonHeader className="ion-no-border" translucent={false}>
@@ -71,12 +81,26 @@ export function SettingsFrame({
               <h1>{title}</h1>
             </IonTitle>
           )}
+          {!md && (
+            <IonTitle
+              className={`mp-set-smalltitle${collapsed ? ' mp-set-smalltitle--on' : ''}`}
+              aria-hidden={!collapsed}
+              data-testid="settings-bar-title"
+              data-shown={collapsed}
+            >
+              {title}
+            </IonTitle>
+          )}
         </IonToolbar>
       </IonHeader>
-      <IonContent className="mp-onb-content">
+      <IonContent
+        className="mp-onb-content"
+        scrollEvents={!md}
+        onIonScroll={md ? undefined : (e) => onScroll(e.detail.scrollTop)}
+      >
         <div className="mp-onb mp-set">
           {!md && (
-            <div className="mp-onb-head mp-set-head">
+            <div className="mp-onb-head mp-set-head" ref={head}>
               <h1 className="mp-onb-title">{title}</h1>
             </div>
           )}
@@ -284,6 +308,7 @@ export function Overlay({
   const titleId = useId();
   const box = useRef<HTMLDivElement>(null);
   const opener = useRef<Element | null>(document.activeElement);
+  useBackClose(true, onClose);
 
   useEffect(() => {
     const first = box.current?.querySelector<HTMLElement>('input, button');

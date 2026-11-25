@@ -118,12 +118,12 @@ describe('native PlatformService', () => {
     expect(resume).toHaveBeenCalledTimes(1);
   });
 
-  it('back button: newest handler first, then history back, then minimise', async () => {
+  it('back button: newest handler first; declined → minimise; no handlers → history back', async () => {
     const p = await createNativePlatform('android');
     const back = vi.spyOn(window.history, 'back').mockImplementation(() => undefined);
     const outer = vi.fn(() => false);
     const top = vi.fn(() => true);
-    p.onBackButton(outer);
+    const offOuter = p.onBackButton(outer);
     const offTop = p.onBackButton(top);
     await flush();
 
@@ -132,13 +132,19 @@ describe('native PlatformService', () => {
     expect(outer).not.toHaveBeenCalled();
     expect(back).not.toHaveBeenCalled();
 
+    // The shell declined (Dashboard root): the app is minimised even with WebView history.
     offTop();
     emit('backButton', { canGoBack: true });
     expect(outer).toHaveBeenCalledTimes(1);
-    expect(back).toHaveBeenCalledTimes(1);
-
-    emit('backButton', { canGoBack: false });
+    expect(back).not.toHaveBeenCalled();
     expect(mocks.minimizeApp).toHaveBeenCalledTimes(1);
+
+    // Start-up screens (no shell yet): the WebView history, else minimise.
+    offOuter();
+    emit('backButton', { canGoBack: true });
+    expect(back).toHaveBeenCalledTimes(1);
+    emit('backButton', { canGoBack: false });
+    expect(mocks.minimizeApp).toHaveBeenCalledTimes(2);
     back.mockRestore();
   });
 

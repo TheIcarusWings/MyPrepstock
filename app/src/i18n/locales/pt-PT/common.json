@@ -9,7 +9,14 @@
     "scan": "Ler código",
     "expiring": "Validades",
     "expiringBadge": "{count} para tratar",
-    "settings": "Definições"
+    "settings": "Definições",
+    "tabShort": {
+      "dashboard": "Painel",
+      "inventory": "Inventário",
+      "scan": "Ler código",
+      "expiring": "Validades",
+      "settings": "Definições"
+    }
   },
   "empty": {
     "nothingYet": "Ainda não há nada aqui."

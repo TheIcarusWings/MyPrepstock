@@ -13,6 +13,8 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- No white flash before the WebView paints (T20): the app background, light or night. -->
+        <item name="android:windowBackground">@color/mp_launch_bg</item>
     </style>
 
 

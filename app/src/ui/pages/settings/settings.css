@@ -27,8 +27,8 @@
 
 .mp-set-p {
   padding: 12px 16px;
-  font-size: 15px;
-  line-height: 21px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(21 * var(--mp-px));
   color: var(--mp-ink3);
   text-wrap: pretty;
 }
@@ -75,18 +75,22 @@
 
 .mp-set-privacy {
   flex: 1;
-  font-size: 15px;
-  line-height: 21px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(21 * var(--mp-px));
   color: var(--mp-ink3);
   text-wrap: pretty;
 }
 
 .mp-set-seg {
   width: 172px;
+  /* Grows with large text (its segments keep whole words, T20); the row then puts it on its own
+     line. */
+  min-width: min-content;
+  max-width: 100%;
 }
 
 .mp-set-seg button {
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
 }
 
 /* When the title and the control do not both fit (other languages, T31), the control moves to its
@@ -165,11 +169,11 @@
 }
 
 .mp-set-pv > span {
-  height: 32px;
+  min-height: 32px;
   padding: 0 12px;
   border-radius: 8px;
   background: var(--mp-bg);
-  font-size: 15px;
+  font-size: calc(15 * var(--mp-px));
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -198,8 +202,8 @@
 
 :root.md .mp-set-bartitle h1 {
   margin: 0;
-  font-size: 22px;
-  line-height: 28px;
+  font-size: calc(22 * var(--mp-px));
+  line-height: calc(28 * var(--mp-px));
   font-weight: 400;
   text-align: left;
   color: var(--mp-ink);
@@ -274,8 +278,8 @@
 }
 
 :root.md .mp-set-privacy {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: calc(14 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
 }
 
 /* Appearance on Material: three outlined chips under the row text (artboard `.ac`). */
@@ -309,7 +313,7 @@
   overflow-wrap: anywhere;
   border-radius: 8px;
   border: 1px solid var(--mp-outline);
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   font-weight: 500;
   display: inline-flex;
   align-items: center;
@@ -342,11 +346,11 @@
 
 .mp-set-textbtn > span {
   flex: 1;
-  height: 40px;
+  min-height: 40px;
   align-self: center;
   border-radius: 20px;
   color: var(--mp-danger);
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   font-weight: 500;
   letter-spacing: 0.1px;
   display: flex;
@@ -362,25 +366,25 @@
 }
 
 .mp-set-field label {
-  font-size: 13px;
+  font-size: calc(13 * var(--mp-px));
   font-weight: 600;
   color: var(--mp-ink2);
 }
 
 .mp-set-field input {
-  height: 44px;
+  min-height: 44px;
   border: 1px solid var(--mp-outline);
   border-radius: var(--mp-radius-control);
   background: var(--mp-card);
   color: var(--mp-ink);
   padding: 0 12px;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
 }
 
 .mp-set-error {
   margin: 0;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   color: var(--mp-danger);
 }
 
@@ -407,7 +411,7 @@
 }
 
 .mp-set-tag {
-  font-size: 13px;
+  font-size: calc(13 * var(--mp-px));
   color: var(--mp-ink2);
 }
 
@@ -417,8 +421,8 @@
 }
 
 .mp-set-overlay .mp-set-body {
-  font-size: 15px;
-  line-height: 21px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(21 * var(--mp-px));
   color: var(--mp-ink2);
   text-align: center;
   text-wrap: pretty;
@@ -461,8 +465,8 @@
 }
 
 .mp-set-lic .mp-onb-t {
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   overflow-wrap: anywhere;
 }
 
@@ -475,7 +479,7 @@
 }
 
 .mp-set-alert h2 {
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   font-weight: 600;
   text-align: center;
 }
@@ -490,4 +494,23 @@
 
 .mp-set-errorline {
   padding: 8px 32px 0;
+}
+
+/* iOS: the bar's title, shown once the large title has scrolled away (T20). */
+.mp-set-smalltitle {
+  font-size: calc(17 * var(--mp-px));
+  font-weight: 600;
+  color: var(--mp-ink);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.mp-set-smalltitle--on {
+  opacity: 1;
+}
+
+/* A top border appears with the title, as on iOS. */
+:root:not(.md) .mp-set-toolbar:has(.mp-set-smalltitle--on) {
+  --border-width: 0 0 0.55px;
+  --border-color: var(--mp-line);
 }

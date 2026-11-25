@@ -84,3 +84,38 @@ build against the products created in App Store Connect. Steps for both are in
 | T10 | pt-PT: the sheet and the system purchase sheet show the Portuguese names | not yet run | n/a | |
 | T11 | Android with `VITE_DONATION_URL` set at build time: "Support MyPrepstock" row opens the page in the system browser; without it: no row | n/a | not yet run | |
 | T12 | Android: no billing in the APK. CI `android` job green (`check-android-deps.mjs` forbids `com.android.billingclient`); `npx cap sync android` lists 7 plugins, none of them `cordova-plugin-purchase` | n/a | not yet run | |
+
+## Native polish (T20)
+
+What a browser could check is automated (`tests/e2e/native-polish.spec.ts`, `large-text.spec.ts`,
+`tab-labels.spec.ts`, `performance.spec.ts`; screenshots in `app/tests/screenshots/t20/`). These
+rows are what only the phones can show. "Light" and "Dark" mean the system appearance with the app
+on System.
+
+| # | Check | Real iPhone | De-Googled Android | Notes |
+|---|---|---|---|---|
+| U1 | Status bar, light theme: dark text on every screen; dark theme: light text | not yet run | not yet run | §12.2; switch the system appearance while the app is open: the bar follows |
+| U2 | Status bar on Scan (tab on iPhone, full-screen page on Android): light text in **both** themes; back on another screen it follows the theme again | not yet run | not yet run | `ui/theme/statusBar.ts` |
+| U3 | Safe areas: nothing under the notch / Dynamic Island, the home indicator or the Android gesture bar; landscape is locked to portrait | not yet run | not yet run | iPhone with a notch and one with a Home button if available |
+| U4 | Splash hand-off, light and dark, cold start: the splash goes straight to the first screen, no white frame and no empty page in between | not yet run | not yet run | Android: `values-night/colors.xml` colours the window and WebView; iOS: check the launch screen colour in Xcode (below) |
+| U5 | Haptics: a light tick on a category, month, day, fill date, location, pack size and on any − / + stepper; a success tap on Saved and on a scanned barcode; a warning on "Yes, delete" (Delete all data, a category, a location) and on removing a batch. Nothing on other taps (Use, Undo, a tip) | not yet run | not yet run | §10.8.3; Android: vibration on touch must be on in system settings |
+| U6 | Keyboard on the add flow's Name step: the field and Continue stay above the keyboard, the question does not jump | not yet run | not yet run | Android uses `adjustResize`; iOS relies on WKWebView and Ionic's keyboard handling (no Keyboard plugin) |
+| U7 | Keyboard on Edit item and Edit batch: the focused field scrolls into view above the keyboard; Save (top bar) stays reachable | not yet run | not yet run | |
+| U8 | Android back, in order: an open sheet closes (filters, Edit item, a row's menu, Delete all data); in the add flow back is the previous step, and from the first step it leaves the flow; on item detail and Settings pages it goes back; on Inventory / Expiring / Settings it goes back through the tabs visited, then to the Dashboard; on the Dashboard it leaves the app (the app is minimised, not closed) | n/a | not yet run | Table: `src/ui/components/AppShell/back.test.ts`; predictive back gesture (Android 14+) too |
+| U9 | Largest text: iOS Settings → Accessibility → Larger Text at the largest non-accessibility size and at AX3; Android font size at maximum (Android 14: 200 %). Dashboard, Inventory, item, Expiring, Settings, Kit review, Scan and every add-flow step: nothing cut off, no number broken over lines | not yet run | not yet run | App text follows Dynamic Type (`-apple-system-body`) and the Android WebView text zoom; the tab bar and toolbar titles keep their size, as in iOS |
+| U10 | Links open in the system browser, not inside the app, and Back returns to the app where it was: About → source code, licences; Preferences → ANEPC source; item → Open Food Facts; Android support link | not yet run | not yet run | §10.8 rule 5 (`window.open`, no in-app browser) |
+| U11 | Cold start to an interactive Dashboard with the sample household (budget: iPhone ≤ 1.5 s; mid-range 2020 Android ≤ 2.5 s). Measure from the icon tap, 3 runs, after a reboot | not yet run | not yet run | Browser, desktop Chromium: 0.7 s; with 4× CPU throttling 1.2 s |
+| U12 | Tab switch ≤ 100 ms (screen recording at 60 fps, tap to the new tab's content) | not yet run | not yet run | Browser: 93 ms; 4× CPU 398 ms, so check on the oldest phone |
+| U13 | Inventory with 500 rows scrolls at 60 fps (Android: GPU rendering profile; iPhone: Instruments, Core Animation FPS) | not yet run | not yet run | Browser, 120 products: 62 fps (longest frame 33 ms); 4× CPU: 35 fps |
+| U14 | Add-flow step transitions feel instant (tap to the next question < 100 ms) | not yet run | not yet run | Browser: 14 ms mean; 4× CPU 49 ms mean, 79 ms max |
+| U15 | Scanner budgets: camera visible ≤ 1 s after opening Scan; first decode of a clear EAN-13 ≤ 1.5 s | not yet run | not yet run | Same as S5 |
+
+### For the owner in Xcode (iOS cannot be built here)
+
+- `ios/App/App/Base.lproj/LaunchScreen.storyboard`: the launch screen background should be the
+  app background in both appearances (light `#EEF1EF`, dark `#0E1412`, e.g. a named colour asset
+  with a dark variant), so the splash hand-off has no flash in dark mode (U4). `capacitor.config.ts`
+  `SplashScreen.backgroundColor` is a single colour (`#EEF1EF`).
+- Info.plist: `UIViewControllerBasedStatusBarAppearance` must stay `YES` for
+  `@capacitor/status-bar` to change the style (U1, U2).
+- Dynamic Type (U9) needs nothing in Xcode: Ionic sets the root font to `-apple-system-body`.

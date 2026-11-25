@@ -1,14 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // The Scan route: a tab on iOS and the PWA (/tabs/scan), a full-screen page from the Android FAB
 // (/scan). docs/architecture.md 10.1, 11.5. The camera runs only while the page is on screen.
-import {
-  IonContent,
-  IonPage,
-  useIonRouter,
-  useIonViewDidEnter,
-  useIonViewWillLeave,
-} from '@ionic/react';
-import { useEffect, useRef, useState } from 'react';
+import { IonContent, IonPage, useIonRouter } from '@ionic/react';
+import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { addBarcodePath, addKindPath, ROUTES } from '../../../routes';
 import { getAppMode } from '../../theme/mode';
@@ -20,15 +14,15 @@ export type { NoBarcodeKind, ScanCallbacks, ScanDetection } from './ScanScreen';
 export function ScanPage(props: ScanCallbacks) {
   const mode = getAppMode();
   const router = useIonRouter();
-  // Mounted means on screen; Ionic keeps tab pages mounted, so its view events refine that.
-  const [viewActive, setViewActive] = useState(true);
-  useIonViewDidEnter(() => setViewActive(true));
-  useIonViewWillLeave(() => setViewActive(false));
-  // The add flow opens over this page (it is not a tab): the camera is released while it is open,
-  // and scanning resumes when the route comes back (docs/architecture.md 10.1 rule 10, 9.1).
+  // The camera runs while the route is Scan. Ionic keeps tab pages mounted, and the add flow opens
+  // over this page, so the route (not mounting) says whether Scan is on screen: the camera is
+  // released while another route shows, and scanning resumes when the route comes back
+  // (docs/architecture.md 10.1 rule 10, 9.1). Ionic's view events (ionViewWillLeave / DidEnter) are
+  // not used: they arrive asynchronously around page transitions, and a late "will leave" during
+  // camera start-up released the camera with no "did enter" to start it again (T20 flake fix).
   const { pathname } = useLocation();
-  const onScanRoute = pathname === ROUTES.scanTab || pathname === ROUTES.scanFull;
-  const active = viewActive && onScanRoute;
+  const active = pathname === ROUTES.scanTab || pathname === ROUTES.scanFull;
+  const onScanRoute = active;
   const resumeScan = useRef<(() => void) | null>(null);
   useEffect(() => {
     if (!onScanRoute) return;

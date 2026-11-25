@@ -28,6 +28,17 @@ ion-tab-button ion-label {
   max-width: 100%;
 }
 
+/* iOS: the outer labels keep 4 px from the screen edges (pt-PT "Definições" touched the right edge,
+   T20). The bar's full width stays with the five buttons, so "Dashboard" still fits at 390 px; the
+   two outer labels are only nudged inwards into their buttons' own 2 px padding. */
+.ios ion-tab-button:first-of-type ion-label {
+  transform: translateX(2px);
+}
+
+.ios ion-tab-button:last-of-type ion-label {
+  transform: translateX(-2px);
+}
+
 .mp-tab-icon {
   position: relative;
   display: inline-flex;
@@ -57,7 +68,7 @@ ion-tab-button ion-label {
 .md ion-tab-button {
   --color: var(--mp-ink3);
   --color-selected: var(--mp-ink);
-  font-size: 12px;
+  font-size: calc(12 * var(--mp-px));
   gap: 4px;
 }
 
@@ -72,6 +83,13 @@ ion-tab-button ion-label {
   color: var(--mp-fabt);
 }
 
+/* md: the pages under the Scan FAB scroll their last lines clear of it (56 px FAB + 16 px gap above
+   the bar + 16 px), so the FAB never covers content at the end of the page (T20). */
+.md .ion-page[data-testid='page-dashboard'] ion-content,
+.md .ion-page[data-testid='page-inventory'] ion-content {
+  --padding-bottom: 88px;
+}
+
 /* md: extended Scan FAB above the navigation bar. */
 .mp-fab {
   position: fixed;
@@ -79,7 +97,7 @@ ion-tab-button ion-label {
   bottom: calc(80px + env(safe-area-inset-bottom) + 16px);
   /* Above Ionic page views, which carry z-index 101. */
   z-index: 1000;
-  height: 56px;
+  min-height: 56px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -89,7 +107,7 @@ ion-tab-button ion-label {
   background: var(--mp-fabb);
   color: var(--mp-fabt);
   font: inherit;
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   font-weight: 500;
   cursor: pointer;
   box-shadow: 0 3px 8px rgba(12, 18, 16, 0.25);
@@ -101,14 +119,14 @@ ion-tab-button ion-label {
   top: -4px;
   left: calc(50% + 5px);
   min-width: 17px;
-  height: 17px;
+  min-height: 17px;
   box-sizing: border-box;
   padding: 0 4px;
   border-radius: 9px;
   background: var(--mp-bxb);
   color: var(--mp-bxt);
-  font-size: 11px;
-  line-height: 17px;
+  font-size: calc(11 * var(--mp-px));
+  line-height: calc(17 * var(--mp-px));
   font-style: normal;
   font-weight: 700;
   text-align: center;

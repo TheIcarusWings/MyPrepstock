@@ -22,9 +22,14 @@ async function createPlatformService(
 ): Promise<PlatformService> {
   if (fake.has('platform')) {
     // The fake reports the capabilities of its target (tests and screenshots of the Android layout).
-    if (platform === 'web') return createFakePlatform({ platform });
-    const { NATIVE_CAPABILITIES } = await import('./platform/platform.native');
-    return createFakePlatform({ platform, capabilities: NATIVE_CAPABILITIES[platform] });
+    const capabilities =
+      platform === 'web'
+        ? undefined
+        : (await import('./platform/platform.native')).NATIVE_CAPABILITIES[platform];
+    const service = createFakePlatform({ platform, capabilities });
+    // Playwright presses the Android back button and reads haptics / status bar calls through this.
+    if (typeof window !== 'undefined') (window as FakePlatformWindow).__mpFakePlatform = service;
+    return service;
   }
   if (platform === 'web') return createWebPlatform();
   const { createNativePlatform } = await import('./platform/platform.native');
@@ -42,6 +47,11 @@ export async function createServices(
     platform: platformService,
     scanner: createScannerService(platformService, fake),
   };
+}
+
+/** Test hook of the fake platform on `window` (only reachable when the `?fake=` flag is enabled). */
+interface FakePlatformWindow {
+  __mpFakePlatform?: ReturnType<typeof createFakePlatform>;
 }
 
 /** Test hooks of the fake scanner on `window` (only reachable when the `?fake=` flag is enabled). */

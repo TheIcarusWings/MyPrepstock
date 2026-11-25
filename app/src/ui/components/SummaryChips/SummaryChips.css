@@ -21,12 +21,13 @@
 }
 
 .mp-chips__label {
-  height: 32px;
+  /* min-height: a chip grows with large text (T20) instead of cutting it. */
+  min-height: 32px;
   padding: 0 12px;
   border-radius: 8px;
   background: var(--mp-fill);
   color: var(--mp-ink3);
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -42,14 +43,14 @@
   min-height: 44px;
   display: inline-flex;
   align-items: center;
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   font-weight: 500;
   color: var(--mp-ink2);
   font-variant-numeric: tabular-nums;
 }
 
 .md .mp-chips__label {
-  height: 32px;
+  min-height: 32px;
   background: none;
   border: 1px solid var(--mp-outline);
   color: var(--mp-ink3);

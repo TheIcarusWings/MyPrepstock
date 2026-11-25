@@ -2,6 +2,10 @@
 // "Delete all data" (error catalogue E19, docs/architecture.md 16): a two-step confirmation (a sheet
 // offering "Export a backup first" and "Delete everything", then a destructive alert "Yes, delete"),
 // then the data operation, the removal of the automatic snapshot files, and the way back to Welcome.
+// That way back is the onboarding gate's alone (AppShell): it follows the stored settings row, which
+// the data operation resets, and redirects to Welcome once. This page never navigates there itself:
+// a second navigation to the same route raced the gate's and could mount two Welcome pages, both
+// hidden (a blank screen).
 // Notifications are cancelled by the scheduler once T17 lands: it reconciles against the empty plan.
 import { useIonRouter } from '@ionic/react';
 import { useState } from 'react';
@@ -18,7 +22,7 @@ type Step = 'closed' | 'sheet' | 'alert';
 
 export function DeleteAllData() {
   const { t } = useTranslation(['settings', 'common']);
-  const { backup, notifications } = useServices();
+  const { backup, notifications, platform } = useServices();
   const ops = useOperations();
   const repos = useRepositories();
   const router = useIonRouter();
@@ -28,6 +32,7 @@ export function DeleteAllData() {
 
   const wipe = async () => {
     if (busy) return;
+    platform.haptic('warning');
     setBusy(true);
     setFailed(false);
     try {
@@ -44,12 +49,12 @@ export function DeleteAllData() {
       } finally {
         backup.start();
       }
-      // The new first-run settings decide the language and the appearance.
+      // The new first-run settings decide the language and the appearance. By now the gate may
+      // already have moved to Welcome and unmounted this page; these are app-wide, so they still apply.
       const fresh = await repos.settings.get();
       setAppearance(fresh.appearance);
       await setLanguage(fresh.language);
       setStep('closed');
-      router.push(ROUTES.welcome, 'root', 'replace');
     } catch {
       setFailed(true);
     } finally {

@@ -15,24 +15,24 @@
 
 .mp-kr-close {
   min-width: 44px;
-  height: 44px;
+  min-height: 44px;
   padding: 0 12px;
   border: 0;
   background: none;
   color: var(--mp-pine);
   font: inherit;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   cursor: pointer;
 }
 
 .md .mp-kr-close {
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   font-weight: 500;
 }
 
 .mp-kr-saved {
   padding-right: 16px;
-  font-size: 13px;
+  font-size: calc(13 * var(--mp-px));
   font-weight: 600;
   color: var(--mp-ink2);
 }
@@ -44,8 +44,8 @@
 
 .mp-kr {
   padding-bottom: 24px;
-  font-size: 17px;
-  line-height: 22px;
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
   color: var(--mp-ink);
 }
 
@@ -81,22 +81,22 @@
 }
 
 .mp-kr-title {
-  font-size: 34px;
-  line-height: 41px;
+  font-size: calc(34 * var(--mp-px));
+  line-height: calc(41 * var(--mp-px));
   font-weight: 700;
   letter-spacing: -0.4px;
 }
 
 .md .mp-kr-title {
-  font-size: 28px;
-  line-height: 36px;
+  font-size: calc(28 * var(--mp-px));
+  line-height: calc(36 * var(--mp-px));
   font-weight: 400;
   letter-spacing: 0;
 }
 
 .mp-kr-sub {
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   color: var(--mp-ink2);
 }
 
@@ -112,8 +112,8 @@
 
 .mp-kr-sec {
   padding: 22px 32px 8px;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -122,16 +122,16 @@
 
 .md .mp-kr-sec {
   padding: 22px 16px 8px;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: calc(14 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   font-weight: 500;
   letter-spacing: 0.1px;
   text-transform: none;
 }
 
 .mp-kr-d {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   color: var(--mp-ink2);
 }
 
@@ -151,7 +151,7 @@
 }
 
 .mp-kr-progress__text {
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   font-weight: 600;
 }
 
@@ -225,8 +225,8 @@
 }
 
 .mp-kr-t {
-  font-size: 17px;
-  line-height: 22px;
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
 }
 
 .mp-kr-ch {
@@ -242,12 +242,12 @@
 .mp-kr-input {
   box-sizing: border-box;
   width: 100%;
-  height: 44px;
+  min-height: 44px;
   padding: 0;
   border: 0;
   outline: none;
   background: none;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   text-align: left;
 }
 
@@ -264,8 +264,8 @@
 
 .mp-kr-error {
   padding: 12px 32px 0;
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   color: var(--mp-danger);
 }
 
@@ -284,8 +284,8 @@
 }
 
 .mp-kr-bar__next {
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   color: var(--mp-ink2);
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -296,13 +296,13 @@
   align-items: center;
   justify-content: center;
   flex: none;
-  height: 50px;
+  min-height: 50px;
   padding: 0 18px;
   border: 0;
   border-radius: 12px;
   background: var(--mp-pine);
   color: var(--mp-onpine);
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   font-weight: 600;
   cursor: pointer;
 }
@@ -317,9 +317,9 @@
 }
 
 .md .mp-kr-btn {
-  height: 48px;
+  min-height: 48px;
   border-radius: 24px;
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   font-weight: 500;
   letter-spacing: 0.1px;
 }

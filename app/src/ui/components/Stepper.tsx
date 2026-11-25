@@ -2,6 +2,7 @@
 // Stepper: the "- 1 +" control of the design kit (`.stp`): two 44 px buttons around a tabular
 // number. It stops at `min` and `max` (E5: the Use stepper stops at the stock). Shared by item
 // detail (amount to use, containers refilled, batch quantity) and later by the add flow.
+import { useOptionalServices } from '../hooks/useServices';
 import './Stepper.css';
 
 export interface StepperProps {
@@ -30,10 +31,14 @@ export function Stepper({
   incrementLabel,
   className,
 }: StepperProps) {
+  const platform = useOptionalServices()?.platform;
   const current = clamp(value, min, max);
   const move = (delta: number) => {
     const next = clamp(current + delta, min, max);
-    if (next !== current) onChange(next);
+    if (next === current) return;
+    // The haptics map (docs/architecture.md 10.8.3): `selection` on steppers.
+    platform?.haptic('selection');
+    onChange(next);
   };
   return (
     <div

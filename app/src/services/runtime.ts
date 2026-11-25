@@ -91,14 +91,17 @@ export const REPOSITORIES: Repositories = {
   kitReviews: kitReviewsRepository,
 };
 
-async function snapshotFiles(
+/** The snapshot files of this target (exported for tests). */
+export async function snapshotFiles(
   base: BaseServices,
   options: StartServicesOptions,
+  clock: Clock,
 ): Promise<SnapshotFiles> {
   if (options.files) return options.files;
   if (options.fake?.has('backup')) {
     const { createFakeSnapshotFiles } = await import('./backup/files.fake');
-    return createFakeSnapshotFiles(() => new Date().toISOString());
+    // File times come from the injected clock, like every other time the services record.
+    return createFakeSnapshotFiles(() => clock.now());
   }
   return createSnapshotFiles(base.platform.platform);
 }
@@ -119,7 +122,7 @@ export async function startServices(
 ): Promise<StartServicesResult> {
   const clock = options.clock ?? systemClock;
   const { platform } = base;
-  const files = await snapshotFiles(base, options);
+  const files = await snapshotFiles(base, options, clock);
   const backup = createBackupService({
     files,
     clock,

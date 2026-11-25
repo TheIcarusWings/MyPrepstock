@@ -14,14 +14,14 @@
 .mp-inv-count {
   margin: 0;
   padding: 4px var(--mp-gutter) 10px;
-  font-size: 15px;
-  line-height: 20px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   color: var(--mp-ink2);
   min-height: 34px;
 }
 
 .md .mp-inv-count {
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   padding-top: 0;
   padding-bottom: 12px;
 }
@@ -63,11 +63,11 @@
 .mp-inv-search input {
   flex: 1;
   min-width: 0;
-  height: 44px;
+  min-height: 44px;
   border: 0;
   background: none;
   font: inherit;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   color: var(--mp-ink);
   outline: none;
   -webkit-appearance: none;
@@ -116,12 +116,12 @@
 }
 
 .mp-inv-chip > span {
-  height: 34px;
+  min-height: 34px;
   padding: 0 14px;
   border-radius: 17px;
   background: var(--mp-card);
   border: 1px solid var(--mp-outline);
-  font-size: 15px;
+  font-size: calc(15 * var(--mp-px));
   font-weight: 500;
   display: inline-flex;
   align-items: center;
@@ -137,12 +137,12 @@
 }
 
 .md .mp-inv-chip > span {
-  height: 32px;
+  min-height: 32px;
   padding: 0 16px;
   border-radius: 8px;
   background: none;
   border-color: var(--mp-mout);
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   color: var(--mp-ink3);
 }
 
@@ -155,12 +155,12 @@
 
 /* The Filter button is taller than a chip, like the search field beside it. */
 .mp-inv-filter {
-  height: 44px;
+  min-height: 44px;
   border-radius: var(--mp-radius-control);
   padding: 0 12px;
   background: var(--mp-card);
   border: 1px solid var(--mp-outline);
-  font-size: 15px;
+  font-size: calc(15 * var(--mp-px));
   font-weight: 500;
   display: inline-flex;
   align-items: center;
@@ -185,14 +185,14 @@
 
 .mp-inv-count-pill {
   min-width: 20px;
-  height: 20px;
+  min-height: 20px;
   padding: 0 6px;
   border-radius: 10px;
   background: var(--mp-pine);
   color: var(--mp-onpine);
-  font-size: 12px;
+  font-size: calc(12 * var(--mp-px));
   font-weight: 700;
-  line-height: 20px;
+  line-height: calc(20 * var(--mp-px));
   text-align: center;
   box-sizing: border-box;
 }
@@ -233,8 +233,8 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -249,8 +249,8 @@
 }
 
 .md .mp-inv-sec {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: calc(14 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   font-weight: 500;
   text-transform: none;
   letter-spacing: 0.1px;
@@ -306,19 +306,15 @@
 
 /* Long names wrap to a third line, then end with an ellipsis (T31: room for translated suffixes). */
 .mp-inv-t {
-  font-size: 17px;
-  line-height: 22px;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  overflow: hidden;
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
+  /* The whole name, however long or large the text (no line clamp: 18.2, T20). */
   overflow-wrap: anywhere;
 }
 
 .md .mp-inv-t {
-  font-size: 16px;
-  line-height: 24px;
+  font-size: calc(16 * var(--mp-px));
+  line-height: calc(24 * var(--mp-px));
 }
 
 .mp-inv-d {
@@ -327,14 +323,14 @@
   align-items: center;
   gap: 2px 6px;
   min-width: 0;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   color: var(--mp-ink2);
 }
 
 .md .mp-inv-d {
-  font-size: 14px;
-  line-height: 20px;
+  font-size: calc(14 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
 }
 
 .mp-inv-dt {
@@ -352,8 +348,8 @@
   border-radius: 7px;
   background: var(--mp-btob);
   color: var(--mp-btot);
-  font-size: 12px;
-  line-height: 20px;
+  font-size: calc(12 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
   font-weight: 600;
 }
 
@@ -384,15 +380,15 @@
 
 .mp-inv-empty-title {
   margin: 8px 0 0;
-  font-size: 22px;
-  line-height: 28px;
+  font-size: calc(22 * var(--mp-px));
+  line-height: calc(28 * var(--mp-px));
   font-weight: 700;
 }
 
 .mp-inv-empty-text {
   margin: 0;
-  font-size: 15px;
-  line-height: 21px;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(21 * var(--mp-px));
   color: var(--mp-ink2);
   text-wrap: pretty;
 }
@@ -406,14 +402,14 @@
 }
 
 .mp-inv-btn {
-  height: 50px;
+  min-height: 50px;
   border: 0;
   border-radius: 12px;
   padding: 0 18px;
   background: var(--mp-pine);
   color: var(--mp-onpine);
   font: inherit;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -434,9 +430,9 @@
 }
 
 .md .mp-inv-btn {
-  height: 48px;
+  min-height: 48px;
   border-radius: 24px;
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   font-weight: 500;
 }
 
@@ -453,16 +449,16 @@
 
 .mp-inv-nr-title {
   margin: 8px 8px 0;
-  font-size: 17px;
-  line-height: 22px;
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 .mp-inv-nr-text {
   margin: 0 8px;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   color: var(--mp-ink2);
 }
 
@@ -478,8 +474,8 @@
 .mp-inv-sheet-sec {
   margin: 0;
   padding: 18px 16px 8px;
-  font-size: 13px;
-  line-height: 18px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -487,7 +483,7 @@
 }
 
 .md .mp-inv-sheet-sec {
-  font-size: 14px;
+  font-size: calc(14 * var(--mp-px));
   font-weight: 500;
   text-transform: none;
   letter-spacing: 0.1px;
@@ -516,7 +512,7 @@
   border-top: 1px solid var(--mp-line);
   background: none;
   font: inherit;
-  font-size: 17px;
+  font-size: calc(17 * var(--mp-px));
   color: var(--mp-ink);
   text-align: left;
   cursor: pointer;
@@ -528,7 +524,7 @@
 
 .md .mp-inv-opt {
   min-height: 56px;
-  font-size: 16px;
+  font-size: calc(16 * var(--mp-px));
 }
 
 .mp-inv-opt--switch {

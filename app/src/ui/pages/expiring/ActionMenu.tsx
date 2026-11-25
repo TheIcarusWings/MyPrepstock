@@ -6,6 +6,7 @@ import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ExpIcon, type ExpIconName } from './icons';
 import type { RowAction } from './model';
+import { useBackClose } from '../../hooks/useBackClose';
 
 export interface RowActions {
   /** Self-filled water: "Replaced" reads Refilled and Donate is hidden. */
@@ -40,6 +41,7 @@ export function ActionMenu({
   const first = useRef<HTMLButtonElement>(null);
   const close = useRef(onClose);
   close.current = onClose;
+  useBackClose(true, onClose);
 
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
