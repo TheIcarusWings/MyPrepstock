@@ -1,10 +1,9 @@
 {
-  "_status": "untranslated",
-  "water": "Water",
-  "food": "Food",
-  "medicine": "Medicine & first aid",
-  "lightPower": "Light & power",
-  "fuelCooking": "Fuel & cooking",
-  "pets": "Pets",
-  "toolsOther": "Tools & other"
+  "water": "Woda",
+  "food": "Żywność",
+  "medicine": "Leki i pierwsza pomoc",
+  "lightPower": "Światło i zasilanie",
+  "fuelCooking": "Paliwo i gotowanie",
+  "pets": "Zwierzęta",
+  "toolsOther": "Narzędzia i inne"
 }

@@ -50,10 +50,10 @@ test('picker, placeholder locale, offline cache, Russian PDF and the Japanese pr
   await expect(radios.nth(0)).toHaveAttribute('aria-checked', 'true');
   await expect(radios.nth(1)).toHaveAccessibleName('Português (Portugal)');
   // Not yet translated (test build marks them).
-  for (const name of ['Polski', 'Русский', '日本語', '简体中文'])
+  for (const name of ['Русский', '日本語', '简体中文'])
     await expect(page.getByRole('radio', { name: `${name} (untranslated)` })).toBeVisible();
   // Translated in T32: no "(untranslated)" mark.
-  for (const name of ['Español', 'Français', 'Italiano', 'Deutsch'])
+  for (const name of ['Español', 'Français', 'Italiano', 'Deutsch', 'Polski'])
     await expect(page.getByRole('radio', { name, exact: true })).toBeVisible();
   await page.getByRole('radio', { name: /^Deutsch/ }).click();
 
