@@ -334,14 +334,6 @@ const pt: typeof en = {
     ],
   },
 
-  looks: {
-    kicker: 'Idiomas e temas',
-    title: 'Em português and in English. Claro e escuro.',
-    lead: 'A aplicação segue o idioma e o aspeto do telemóvel, ou pode escolhê-los. Esta página faz o mesmo: experimente os botões no topo.',
-    captionA: 'English · Light',
-    captionB: 'Português · Escuro',
-  },
-
   faq: {
     kicker: 'Perguntas',
     title: 'Convém saber',

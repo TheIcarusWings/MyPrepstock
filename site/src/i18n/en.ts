@@ -334,14 +334,6 @@ export default {
     ],
   },
 
-  looks: {
-    kicker: 'Languages and themes',
-    title: 'In English e em português. Light and dark.',
-    lead: 'The app follows your phone’s language and appearance, or you can set them yourself. This page does the same: try the switches at the top.',
-    captionA: 'English · Light',
-    captionB: 'Português · Escuro',
-  },
-
   faq: {
     kicker: 'Questions',
     title: 'Good to know',

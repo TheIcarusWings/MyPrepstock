@@ -380,23 +380,12 @@ main{counter-reset:sec}
 .band :focus-visible{outline-color:var(--band-accent)}
 @media (min-width:900px){.open-grid{grid-template-columns:1fr 1fr;gap:72px}}
 
-/* extras + looks */
+/* extras */
 .bento{display:grid;gap:14px}
 .bento .card{padding:26px;display:grid;gap:8px;align-content:start}
 .bento p{color:var(--ink2);font-size:.98rem}
 @media (min-width:640px){.bento{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1080px){.bento{grid-template-columns:repeat(3,1fr)}}
-.looks-grid{display:grid;gap:40px;align-items:center}
-.looks-grid>*{min-width:0}
-.looks-phones{display:flex;justify-content:center;gap:clamp(12px,3vw,28px);position:relative}
-.looks-phones figure{display:grid;gap:14px;justify-items:center}
-.looks-phones figure:nth-child(2){margin-top:48px}
-.looks-phones figcaption{font-size:.84rem;font-weight:600;color:var(--ink2)}
-.looks-phones .phone{--k:.34;--h:700px;--bz:7px}
-@media (min-width:400px){.looks-phones .phone{--k:.4}}
-@media (min-width:480px){.looks-phones .phone{--k:.52;--bz:9px}}
-@media (min-width:900px){.looks-grid{grid-template-columns:.9fr 1.1fr;gap:64px}.looks-phones .phone{--k:.6}}
-
 /* faq */
 .faq-grid{display:grid;gap:32px}
 .faq details{border-top:1px solid var(--line)}

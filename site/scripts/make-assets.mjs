@@ -41,9 +41,9 @@ for (const lang of ['en', 'pt']) {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: 'light', deviceScaleFactor: 1 });
   await page.goto(base + (lang === 'en' ? '/' : '/pt'), { waitUntil: 'networkidle' });
   await page.evaluate((lang) => {
-    const phone = document.querySelector('.looks-phones figure:nth-child(' + (lang === 'en' ? 1 : 2) + ') .phone').cloneNode(true);
-    phone.querySelector('.s').classList.remove('force-dark');
+    const phone = document.querySelector('.hero-phone .phone').cloneNode(true);
     phone.querySelector('.s').classList.add('force-light');
+    phone.querySelector('[data-d="toast"]')?.remove();
     const logo = document.querySelector('.brand').cloneNode(true);
     const copy = lang === 'en'
       ? ['Know how long your stores will last.', 'Inventory, rotation and days of cover. Offline, no account, open source.']
