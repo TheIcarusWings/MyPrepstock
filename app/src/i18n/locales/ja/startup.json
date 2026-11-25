@@ -1,26 +1,25 @@
 {
-  "_status": "untranslated",
   "upgradeFailed": {
-    "title": "Could not update your data",
-    "body": "MyPrepstock could not finish updating the data saved on this phone. Nothing was deleted.",
-    "retry": "Retry",
-    "export": "Export what can be read",
-    "exportFailed": "Could not share the file"
+    "title": "データを更新できませんでした",
+    "body": "MyPrepstockは、このスマートフォンに保存されたデータの更新を完了できませんでした。削除されたものはありません。",
+    "retry": "再試行",
+    "export": "読み取れるデータを書き出す",
+    "exportFailed": "ファイルを共有できませんでした"
   },
   "newerVersion": {
-    "title": "This data was saved by a newer version",
-    "body": "Update MyPrepstock to open it."
+    "title": "このデータは、より新しいバージョンで保存されました",
+    "body": "開くにはMyPrepstockを更新してください。"
   },
   "unavailable": {
-    "title": "Your browser is not letting MyPrepstock store data",
-    "body": "This happens in some private browsing windows. Open MyPrepstock in a normal window, or allow this site to store data."
+    "title": "ブラウザーがMyPrepstockのデータ保存を許可していません",
+    "body": "一部のプライベートブラウズのウィンドウで起こります。通常のウィンドウでMyPrepstockを開くか、このサイトにデータの保存を許可してください。"
   },
   "restore": {
-    "title": "We found a safety copy",
-    "summary": "From {date} · {products, plural, one {# product} other {# products}}, {batches, plural, one {# batch} other {# batches}}",
-    "body": "Your items were not found on this phone, but an automatic safety copy was.",
-    "restore": "Restore",
-    "startFresh": "Start fresh",
-    "failed": "Could not restore the safety copy. Try again, or start fresh."
+    "title": "安全コピーが見つかりました",
+    "summary": "{date}時点・{products, plural, other {#商品}}、{batches, plural, other {#ロット}}",
+    "body": "このスマートフォンにアイテムは見つかりませんでしたが、自動の安全コピーがありました。",
+    "restore": "復元",
+    "startFresh": "新しく始める",
+    "failed": "安全コピーを復元できませんでした。もう一度試すか、新しく始めてください。"
   }
 }

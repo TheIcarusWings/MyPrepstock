@@ -1,29 +1,28 @@
 {
-  "_status": "untranslated",
-  "channel": "Reminders",
+  "channel": "リマインダー",
   "expiry": {
-    "title": "{position, select, first {Plan a replacement: {name}} second {Use soon: {name}} other {Use this week: {name}}}",
-    "titleMany": "{position, select, first {Plan a replacement: {count} items} second {Use soon: {count} items} other {Use this week: {count} items}}",
-    "body": "{quantity} in {place} {count, plural, one {expires} other {expire}} in {days, plural, one {# day} other {# days}}.",
-    "bodyMany": "{names} expire in {days, plural, one {# day} other {# days}}."
+    "title": "{position, select, first {買い替えを計画：{name}} second {早めに使いましょう：{name}} other {今週中に使いましょう：{name}}}",
+    "titleMany": "{position, select, first {買い替えを計画：{count}点} second {早めに使いましょう：{count}点} other {今週中に使いましょう：{count}点}}",
+    "body": "{place}の{quantity}{count, plural, other {}}は、あと{days, plural, other {#日}}で期限です。",
+    "bodyMany": "{names}は、あと{days, plural, other {#日}}で期限です。"
   },
   "refill": {
-    "title": "Refill soon: {name}",
-    "titleMany": "Refill soon: {count} items",
-    "body": "{quantity} in {place} {count, plural, one {is} other {are}} due for a refill in {days, plural, one {# day} other {# days}}.",
-    "bodyMany": "{names} are due for a refill in {days, plural, one {# day} other {# days}}."
+    "title": "もうすぐ入れ替え：{name}",
+    "titleMany": "もうすぐ入れ替え：{count}点",
+    "body": "{place}の{quantity}{count, plural, other {}}は、あと{days, plural, other {#日}}で入れ替え時期です。",
+    "bodyMany": "{names}は、あと{days, plural, other {#日}}で入れ替え時期です。"
   },
   "snooze": {
-    "title": "Reminder: {name}",
-    "expiry": "{quantity} in {place} {when, select, future {{count, plural, one {expires} other {expire}} in {days, plural, one {# day} other {# days}}} today {{count, plural, one {expires} other {expire}} today} other {expired {days, plural, one {# day} other {# days}} ago}}.",
-    "refill": "{quantity} in {place} {when, select, future {{count, plural, one {is} other {are}} due for a refill in {days, plural, one {# day} other {# days}}} today {{count, plural, one {is} other {are}} due for a refill today} other {{count, plural, one {was} other {were}} due for a refill {days, plural, one {# day} other {# days}} ago}}."
+    "title": "リマインダー：{name}",
+    "expiry": "{place}の{quantity}{count, plural, other {}}は、{when, select, future {あと{days, plural, other {#日}}で期限です} today {今日が期限です} other {{days, plural, other {#日}}前に期限が切れました}}。",
+    "refill": "{place}の{quantity}{count, plural, other {}}は、{when, select, future {あと{days, plural, other {#日}}で入れ替え時期です} today {今日が入れ替え時期です} other {入れ替え時期を{days, plural, other {#日}}過ぎています}}。"
   },
   "kit": {
-    "title": "Time for your kit review",
-    "body": "Check quantities, dates, water and batteries. About 10 minutes."
+    "title": "備蓄の点検の時期です",
+    "body": "数量、期限、水、電池を確認しましょう。所要時間は約10分です。"
   },
   "names": {
-    "two": "{first} and {second}",
-    "more": "{first}, {second} and {count} more"
+    "two": "{first}と{second}",
+    "more": "{first}、{second}ほか{count}件"
   }
 }
