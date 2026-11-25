@@ -1,0 +1,34 @@
+---
+// Approved add-flow step: expiry (docs/design/canvas/Add-4-Expiry.dc.html).
+import Icon from './Icon.astro';
+import type { Dict } from '../i18n';
+interface Props { t: Dict }
+const { t } = Astro.props;
+const a = t.app;
+---
+<div class="s" style="--h:844px">
+  <div class="safe"></div>
+  <div class="nav">
+    <span class="nb"><Icon name="back" size={24} /></span>
+    <span class="d" style="font-weight:600">{a.addItem}</span>
+    <span class="nb"><Icon name="close" size={22} /></span>
+  </div>
+  <div class="sum"><span class="sm"><span>{a.productChip}</span></span></div>
+  <p class="q">{a.expiryQ}</p>
+  <p class="qh">{a.expiryHint}</p>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 16px">
+    {a.quick.map(([k, v]) => <span class="qk">{k}<small class="num">{v}</small></span>)}
+  </div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px 2px">
+    <span class="yb"><Icon name="back" size={22} /></span>
+    <span class="num" style="font-size:17px;font-weight:600">2027</span>
+    <span class="yb"><Icon name="chev" size={22} /></span>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0 16px">
+    {a.months.map((m, i) => <span class:list={['mo', { on: i === 10 }]}>{m}</span>)}
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:16px 16px 0">
+    <span class="opt" style="justify-content:center">{a.noExpiry}</span>
+    <span class="opt" style="justify-content:center"><Icon name="calendar" size={20} />{a.exactDate}</span>
+  </div>
+</div>

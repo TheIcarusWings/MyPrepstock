@@ -39,7 +39,7 @@ const KitReviewPage = lazy(() =>
 
 // Settings is a lazy chunk too (it brings the onboarding editors with it): `onboarding` strings load with it.
 const loadSettings = () =>
-  withNamespaces(['settings', 'onboarding', 'reminders'], () => import('../../pages/settings'));
+  withNamespaces(['settings', 'onboarding', 'reminders', 'pdf'], () => import('../../pages/settings'));
 const SettingsPage = lazy(() => loadSettings().then((m) => ({ default: m.SettingsPage })));
 const HouseholdSettingsPage = lazy(() =>
   loadSettings().then((m) => ({ default: m.HouseholdSettingsPage })),
@@ -51,7 +51,15 @@ const CategoriesPage = lazy(() => loadSettings().then((m) => ({ default: m.Categ
 const LocationsPage = lazy(() => loadSettings().then((m) => ({ default: m.LocationsPage })));
 const RemindersPage = lazy(() => loadSettings().then((m) => ({ default: m.RemindersPage })));
 const AboutPage = lazy(() => loadSettings().then((m) => ({ default: m.AboutPage })));
+const PrintPage = lazy(() => loadSettings().then((m) => ({ default: m.PrintPage })));
 const PendingPage = lazy(() => loadSettings().then((m) => ({ default: m.PendingPage })));
+
+// Export and import is its own chunk with its own strings (docs/architecture.md 18.1, 19 T18).
+const ExportImportPage = lazy(() =>
+  withNamespaces(['exportImport', 'settings'], () => import('../../pages/exportImport')).then((m) => ({
+    default: m.ExportImportPage,
+  })),
+);
 
 const lazyRoute = (page: JSX.Element) => () => <Suspense fallback={null}>{page}</Suspense>;
 
@@ -130,18 +138,9 @@ function TabsLayout({ mode }: { mode: 'ios' | 'md' }) {
           <Route exact path={ROUTES.settingsLocations} render={lazyRoute(<LocationsPage />)} />
           <Route exact path={ROUTES.settingsReminders} render={lazyRoute(<RemindersPage />)} />
           <Route exact path={ROUTES.settingsAbout} render={lazyRoute(<AboutPage />)} />
-          {/* Screens of later tasks (Export and import T18, Print T19, tip jar T21): the row leads
-              to a page frame until they land. */}
-          <Route
-            exact
-            path={ROUTES.settingsData}
-            render={lazyRoute(<PendingPage testId="page-data" titleKey="data.export" />)}
-          />
-          <Route
-            exact
-            path={ROUTES.settingsPrint}
-            render={lazyRoute(<PendingPage testId="page-print" titleKey="data.print" />)}
-          />
+          <Route exact path={ROUTES.settingsData} render={lazyRoute(<ExportImportPage />)} />
+          <Route exact path={ROUTES.settingsPrint} render={lazyRoute(<PrintPage />)} />
+          {/* The tip jar (T21) leads to a page frame until it lands. */}
           <Route
             exact
             path={ROUTES.settingsSupport}

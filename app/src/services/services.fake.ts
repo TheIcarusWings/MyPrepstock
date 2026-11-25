@@ -12,9 +12,11 @@ import {
   type FakeNotificationOptions,
 } from './notifications/backend.fake';
 import { createNotificationScheduler, type LocalTime } from './notifications/scheduler';
+import { createLazyExportImport } from './exportImport';
 import { createLazyOff } from './off';
 import { createFakeHttp, type FakeHttp } from './off/off.fake';
 import { createOffDataPorts } from './offPorts';
+import { createPdfService } from './pdf/service';
 import {
   createFakePlatform,
   type FakePlatform,
@@ -53,6 +55,7 @@ export function createFakeServices(
   };
   const files = createFakeSnapshotFiles(() => clock.now());
   const http = createFakeHttp();
+  const backup = createBackupService({ files, clock, appVersion: platform.appVersion, storage: null });
   const { off, lookupQueue } = createLazyOff({
     platform: platform.platform,
     appVersion: platform.appVersion,
@@ -65,10 +68,16 @@ export function createFakeServices(
     scanner: createFakeScanner(options.scanner),
     clock,
     repositories: REPOSITORIES,
-    backup: createBackupService({ files, clock, appVersion: platform.appVersion, storage: null }),
+    backup,
+    exportImport: createLazyExportImport({
+      clock,
+      appVersion: platform.appVersion,
+      suspendBackup: (fn) => backup.suspendWhile(fn),
+    }),
     off,
     lookupQueue,
     notifications: createNotificationScheduler({ backend: notificationBackend, clock, time }),
+    pdf: createPdfService({ clock }),
     files,
     http,
     notificationBackend,

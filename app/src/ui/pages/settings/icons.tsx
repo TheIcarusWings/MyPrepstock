@@ -21,7 +21,11 @@ export type SettingsIconName =
   | 'support'
   | 'external'
   | 'edit'
-  | 'trash';
+  | 'trash'
+  | 'file'
+  | 'sheet'
+  | 'import'
+  | 'warn';
 
 const PATHS: Record<SettingsIconName, ReactNode> = {
   household: (
@@ -100,6 +104,15 @@ const PATHS: Record<SettingsIconName, ReactNode> = {
   ),
   edit: <path d="M4 20h4L19 9a2.1 2.1 0 0 0-3-3L5 17zM14.5 7.5l3 3" />,
   trash: <path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13M10 11v6M14 11v6" />,
+  file: <path d="M6 3h8l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v4h4" />,
+  sheet: (
+    <>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+      <path d="M3.5 9.5h17M3.5 14.5h17M9.5 4.5v15" />
+    </>
+  ),
+  import: <path d="M12 4v11M8 11l4 4 4-4M5 20h14" />,
+  warn: <path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17.2v.1" />,
   external: (
     <path d="M14 5h5v5M19 5l-8 8M11 6H6a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-5" />
   ),

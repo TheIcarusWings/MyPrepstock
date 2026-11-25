@@ -1,0 +1,55 @@
+{
+  "title": "Emergency supplies inventory",
+  "docTitle": "MyPrepstock inventory sheet",
+  "header": {
+    "household": "Household: {household} · Target: {days, plural, one {# day} other {# days}} · Printed {date}",
+    "water": "Water {stock} of {target} L",
+    "food": "Food {stock} of {target} kcal",
+    "daysPart": "({value} days)",
+    "counts": "{products, plural, one {# product} other {# products}}, {batches, plural, one {# batch} other {# batches}}"
+  },
+  "household": {
+    "adults": "{count, plural, one {# adult} other {# adults}}",
+    "children": "{count, plural, one {# child} other {# children}}",
+    "dog": "{count, plural, one {# dog} other {# dogs}}",
+    "cat": "{count, plural, one {# cat} other {# cats}}",
+    "otherPet": "{count, plural, one {# other pet} other {# other pets}}"
+  },
+  "legend": {
+    "expired": "EXPIRED",
+    "soon": "SOON",
+    "expiredText": "past its date.",
+    "soonText": "within {days, plural, one {# day} other {# days}}.",
+    "tick": "Tick the box once you have seen the item and checked the quantity. Correct by hand, then update the app."
+  },
+  "columns": {
+    "item": "Item",
+    "qty": "Qty",
+    "unit": "Unit",
+    "expiry": "Expiry",
+    "status": "Status",
+    "check": "Check"
+  },
+  "row": {
+    "selfFilled": "{name} (self-filled {date})",
+    "noExpiry": "No expiry",
+    "refillBy": "Refill by {date}"
+  },
+  "missing": {
+    "title": "Missing from the essentials checklist",
+    "item": "{label} ({have} of {needed})"
+  },
+  "footer": {
+    "madeWith": "Made with MyPrepstock on this phone.",
+    "off": "Product names from Open Food Facts (ODbL).",
+    "page": "Page {page} of {pages}"
+  },
+  "page": {
+    "intro": "Creates an A4 PDF of everything you have, grouped by storage location, with a box to tick as you check each item. It is made on this phone and needs no connection.",
+    "create": "Create PDF",
+    "working": "Creating the PDF…",
+    "shared": "The PDF was shared.",
+    "saved": "The PDF was saved to your downloads.",
+    "failed": "Could not create the PDF. Try again."
+  }
+}

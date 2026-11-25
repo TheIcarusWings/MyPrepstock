@@ -1,0 +1,48 @@
+---
+import Logo from './Logo.astro';
+import { dicts, path, GITHUB, ISSUES, EMAIL, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dicts[lang];
+const f = t.footer;
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href={path(lang)} aria-label={t.a11y.home}><Logo /><span>MyPrepstock</span></a>
+        <p>{f.tagline}</p>
+        <p class="small">{t.hero.soon}</p>
+      </div>
+      <nav class="foot-cols" aria-label={t.a11y.footerNav}>
+        <div>
+          <h2>{f.project}</h2>
+          <ul>
+            <li><a href={GITHUB} rel="noopener">{f.github}</a></li>
+            <li><a href={`${GITHUB}/blob/main/LICENSE`} rel="noopener">{f.licence}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>{f.help}</h2>
+          <ul>
+            <li><a href={path(lang, 'support')}>{f.support}</a></li>
+            <li><a href={ISSUES} rel="noopener">{f.issues}</a></li>
+            <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>{f.legal}</h2>
+          <ul>
+            <li><a href={path(lang, 'privacy')}>{f.privacy}</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="foot-notes">
+      <p>{f.free}</p>
+      <p set:html={f.off} />
+      <p>{f.marks}</p>
+      <p>© 2026 {f.copyright}</p>
+    </div>
+  </div>
+</footer>

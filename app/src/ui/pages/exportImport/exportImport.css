@@ -1,0 +1,123 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* What only Export & import draws (artboard Export-Import): the pill Export button, the conflict badge,
+   the rule block, messages and the action buttons. Lists, footnotes, the segmented control and the
+   buttons come from onboarding.css / settings.css; the values are the kit's on the --mp- tokens. */
+
+.mp-xi-export {
+  height: 44px;
+  border: 0;
+  background: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  flex: none;
+}
+
+.mp-xi-export > span {
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 17px;
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mp-xi-export svg,
+.mp-xi-badge svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mp-xi-accent {
+  color: var(--mp-pine);
+}
+
+.mp-xi-file {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.mp-xi-count {
+  color: var(--mp-ink);
+  font-weight: 600;
+}
+
+.mp-xi-badge {
+  height: 24px;
+  padding: 0 8px 0 6px;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  background: var(--mp-b7b);
+  color: var(--mp-b7t);
+  border: 1px solid var(--mp-b7l);
+}
+
+.mp-xi-rule {
+  padding: 12px 16px 14px;
+  border-top: 1px solid var(--mp-line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mp-xi-rule__legend {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--mp-ink2);
+}
+
+.mp-xi-rule p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.mp-xi-message {
+  margin: 0;
+  padding: 14px 16px;
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--mp-danger);
+  text-wrap: pretty;
+}
+
+.mp-xi-message--ok {
+  color: var(--mp-ink);
+}
+
+.mp-xi-actions {
+  padding: 16px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mp-xi-actions .mp-onb-btn:disabled {
+  cursor: default;
+}
+
+.mp-xi-actions .mp-onb-btn:disabled > span {
+  opacity: 0.45;
+}
+
+.mp-xi-actions .mp-onb-btn--tonal > span {
+  background: none;
+}
+
+.mp-set-row:disabled {
+  cursor: default;
+}

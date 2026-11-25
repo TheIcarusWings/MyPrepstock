@@ -4,6 +4,7 @@
 // Expiring "Replaced" on the Leite row opens the add flow for that product; Settings > Reminders >
 // "Next review" opens the Kit review; Appearance Dark applies at once. No request leaves localhost.
 import { expect, test, type BrowserContext } from '@playwright/test';
+import { freezeClock } from './clock';
 import { FLAGS, FLAGS_HOST } from './ports';
 
 function recordHosts(context: BrowserContext) {
@@ -24,6 +25,7 @@ test('journey: onboarding (Portugal), Expiring Replaced to the add flow, Reminde
   page.on('pageerror', (error) => problems.push(error.message));
 
   // Onboarding on an empty database, choosing Portugal.
+  await freezeClock(page);
   await page.goto(`${FLAGS}/?fake=off&mode=ios`);
   await expect(page.getByTestId('page-welcome')).toBeVisible();
   await page.getByTestId('get-started').click();

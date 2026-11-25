@@ -24,6 +24,7 @@ import {
 } from '../data/repositories';
 import { startData } from '../data/startup';
 import { createSnapshotFiles } from './backup';
+import { createLazyExportImport } from './exportImport';
 import { createBackupService, type StorageManagerLike } from './backup/snapshot';
 import type { SnapshotFiles } from './backup/types';
 import {
@@ -36,6 +37,7 @@ import type { NotificationBackend } from './notifications/types';
 import { attachQueueTriggers, createLazyOff } from './off';
 import type { OffHttp } from './off/types';
 import { createOffDataPorts } from './offPorts';
+import { createPdfService } from './pdf/service';
 import type { ShareResult } from './platform/types';
 import type { BaseServices, Repositories, Services } from './types';
 
@@ -178,9 +180,15 @@ export async function startServices(
     clock,
     repositories: REPOSITORIES,
     backup,
+    exportImport: createLazyExportImport({
+      clock,
+      appVersion: platform.appVersion,
+      suspendBackup: (fn) => backup.suspendWhile(fn),
+    }),
     off,
     lookupQueue,
     notifications,
+    pdf: createPdfService({ clock }),
   };
 
   return {

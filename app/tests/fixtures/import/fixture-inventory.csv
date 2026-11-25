@@ -1,0 +1,26 @@
+﻿product_name,brand,barcode,category,kind,quantity,unit,volume_ml,mass_g,kcal_per_unit,location,expiry_date,expiry_precision,filled_on,notes,product_id,batch_id,updated_at
+Água 5 L (garrafão),,,water,standard,1,bottle,5000,,,Pantry,2027-08-31,month,,,p_agua5,b_agua5,2026-09-12T10:00:00.000Z
+Água mineral 1.5 L,,5601045300150,water,standard,6,bottle,1500,,,Pantry,2027-03-31,month,,,p_agua15,b_agua15_pantry,2026-03-01T10:00:00.000Z
+Arroz agulha 1 kg,,,food,standard,3,pack,,1000,3500,Pantry,2028-04-30,month,,,p_arroz,b_arroz,2026-09-12T10:00:00.000Z
+Atum em azeite 120 g,,,food,standard,10,can,,120,230,Pantry,2029-09-30,month,,,p_atum,b_atum,2026-09-12T10:00:00.000Z
+Barras de cereais,,,food,standard,6,bar,,,,Pantry,2026-12-15,day,,,p_barras,b_barras,2026-09-12T10:00:00.000Z
+Bolachas Maria 200 g,,,food,standard,1,pack,,200,880,Pantry,2026-11-30,month,,,p_bolachas,b_bolachas_a,2026-09-12T10:00:00.000Z
+Bolachas Maria 200 g,,,food,standard,3,pack,,200,880,Pantry,2027-06-30,month,,,p_bolachas,b_bolachas_b,2026-09-12T10:00:00.000Z
+Esparguete 500 g,,,food,standard,2,pack,,500,1750,Pantry,2026-12-31,month,,,p_esparguete,b_esparguete_a,2026-09-12T10:00:00.000Z
+Esparguete 500 g,,,food,standard,3,pack,,500,1750,Pantry,2028-08-31,month,,,p_esparguete,b_esparguete_b,2026-09-12T10:00:00.000Z
+Grão-de-bico cozido 540 g,,,food,standard,6,jar,,540,465,Pantry,2029-02-28,month,,,p_grao,b_grao,2026-09-12T10:00:00.000Z
+Leite UHT meio-gordo 1 L,,,food,standard,2,carton,1000,,470,Pantry,2026-11-28,day,,,p_leite,b_leite_a,2026-09-12T10:00:00.000Z
+Leite UHT meio-gordo 1 L,,,food,standard,4,carton,1000,,470,Pantry,2027-02-28,month,,,p_leite,b_leite_b,2026-09-12T10:00:00.000Z
+Mel 500 g,,,food,standard,1,jar,,500,,Pantry,,none,,,p_mel,b_mel,2026-09-12T10:00:00.000Z
+Pêssego em calda 820 g,,,food,standard,1,can,,820,600,Pantry,2027-01-31,month,,,p_pessego,b_pessego_a,2026-09-12T10:00:00.000Z
+Pêssego em calda 820 g,,,food,standard,2,can,,820,600,Pantry,2028-09-30,month,,,p_pessego,b_pessego_b,2026-09-12T10:00:00.000Z
+Água mineral 1.5 L,,5601045300150,water,standard,12,bottle,1500,,,Garage,2027-11-30,month,,,p_agua15,b_agua15_garage,2026-09-12T10:00:00.000Z
+Gás para fogareiro 230 g,,,fuelCooking,standard,2,cartridge,,,,Garage,,none,,,p_gas,b_gas,2026-09-12T10:00:00.000Z
+Jerrican 10 L,,,water,waterContainer,2,container,10000,,,Garage,,none,2026-06-12,,p_jerrican,b_jerrican,2026-09-12T10:00:00.000Z
+Ração para cão 3 kg,,,pets,standard,1,bag,,3000,,Garage,2027-02-15,day,,,p_racao,b_racao,2026-09-12T10:00:00.000Z
+Água 0.5 L,,,water,standard,1,bottle,500,,,Go bag,2027-06-30,month,,,p_agua05,b_agua05,2026-09-12T10:00:00.000Z
+Fósforos,,,fuelCooking,standard,3,box,,,,Go bag,,none,,,p_fosforos,b_fosforos,2026-09-12T10:00:00.000Z
+Kit de primeiros socorros,,,medicine,standard,1,kit,,,,Go bag,2027-02-28,month,,,p_kit,b_kit,2026-09-12T10:00:00.000Z
+Lanterna,,,lightPower,standard,1,torch,,,,Go bag,,none,,,p_lanterna,b_lanterna,2026-09-12T10:00:00.000Z
+Pilhas AA,,,lightPower,standard,8,battery,,,,Go bag,2031-12-31,month,,,p_pilhas,b_pilhas,2026-09-12T10:00:00.000Z
+Paracetamol 500 mg,,,medicine,standard,20,tablet,,,,Bathroom,2026-10-31,month,,,p_paracetamol,b_paracetamol,2026-09-12T10:00:00.000Z

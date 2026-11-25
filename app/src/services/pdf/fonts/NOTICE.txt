@@ -1,0 +1,17 @@
+Roboto-Regular-latin.ttf and Roboto-Medium-latin.ttf
+
+Roboto (c) Google, licensed under the Apache License 2.0
+(https://www.apache.org/licenses/LICENSE-2.0), as shipped by pdfmake in
+node_modules/pdfmake/build/fonts/Roboto. Modified: cut down to the characters below, hinting removed.
+They are embedded in the printable inventory sheet (services/pdf/render.ts) and listed in
+Settings > About (scripts/licenses.mjs).
+
+Recipe (fonttools 4.x, pyftsubset), for each of Regular and Medium:
+
+  pyftsubset Roboto-<Weight>.ttf \
+    --unicodes="U+0020-007E,U+00A0-017F,U+2010-2027,U+2030,U+2039-203A,U+20AC,U+2212" \
+    --no-hinting --layout-features='kern,liga' --output-file=Roboto-<Weight>-latin.ttf
+
+That is Basic Latin, Latin-1, Latin Extended-A, general punctuation and the euro sign: Portuguese
+and English with room for other Western European names. src/services/pdf/render.test.ts checks
+that every character the sheet prints has a glyph.

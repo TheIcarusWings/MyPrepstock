@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://myprepstock.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myprepstock.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://myprepstock.com/pt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myprepstock.com/"/>
+  </url>
+  <url>
+    <loc>https://myprepstock.com/pt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myprepstock.com/"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://myprepstock.com/pt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myprepstock.com/"/>
+  </url>
+  <url>
+    <loc>https://myprepstock.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myprepstock.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://myprepstock.com/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myprepstock.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://myprepstock.com/pt/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myprepstock.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://myprepstock.com/pt/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myprepstock.com/privacy"/>
+  </url>
+  <url>
+    <loc>https://myprepstock.com/support</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myprepstock.com/support"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://myprepstock.com/pt/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myprepstock.com/support"/>
+  </url>
+  <url>
+    <loc>https://myprepstock.com/pt/support</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://myprepstock.com/support"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://myprepstock.com/pt/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://myprepstock.com/support"/>
+  </url>
+</urlset>
