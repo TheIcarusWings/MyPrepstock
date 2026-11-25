@@ -5,6 +5,7 @@
 //   - the Offline indicator (O1) only while the browser is offline, and everything still shown;
 //   - no request ever leaves localhost.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { freezeClock } from './clock';
 import { FLAGS, LOCAL_HOSTS } from './ports';
 
 function recordHosts(context: BrowserContext) {
@@ -66,6 +67,7 @@ test('iOS mode: the sample household shows the artboard numbers, nothing leaves 
   const hosts = recordHosts(context);
   const problems = recordProblems(page);
 
+  await freezeClock(page);
   await page.goto(`${FLAGS}/?seed=sample&mode=ios&fake=off`);
   await expect(page.getByTestId('page-dashboard')).toBeVisible();
   await expectArtboardNumbers(page);
@@ -79,6 +81,7 @@ test('iOS mode: the sample household shows the artboard numbers, nothing leaves 
 
 test('Material mode: the same numbers, with the Scan button as a FAB', async ({ page, context }) => {
   const hosts = recordHosts(context);
+  await freezeClock(page);
   await page.goto(`${FLAGS}/?seed=sample&mode=md&fake=off`);
   await expect(page.getByTestId('page-dashboard')).toBeVisible();
   await expectArtboardNumbers(page);
@@ -92,6 +95,7 @@ test('the Offline indicator shows only while offline and the page keeps working'
   page,
   context,
 }) => {
+  await freezeClock(page);
   await page.goto(`${FLAGS}/?seed=sample&mode=ios&fake=off`);
   await expect(page.getByTestId('headline')).toHaveText('Covered for 5 days');
   await expect(page.getByTestId('offline-indicator')).toHaveCount(0);

@@ -3,6 +3,7 @@
 // and Language to Português, the Support row per platform, About with the generated licence list,
 // and Delete all data back to Welcome, with no request to any host but localhost.
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
+import { freezeClock } from './clock';
 import { FLAGS, FLAGS_HOST } from './ports';
 
 // `?seed=sample` reloads the sample household at every start, so each test loads the app once and
@@ -19,6 +20,7 @@ function recordHosts(context: BrowserContext) {
 }
 
 async function openSettings(page: Page, query: string) {
+  await freezeClock(page);
   await page.goto(`${START}&${query}`);
   await expect(page.getByTestId('page-dashboard')).toBeVisible();
   await page.getByTestId('tab-settings').click();

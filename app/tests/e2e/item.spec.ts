@@ -3,6 +3,7 @@
 // azeite from the sample household, Use 1 (10 to 9 cans, 2,300 to 2,070 kcal), then Undo, in iOS and
 // Material mode, with no request to any host but localhost.
 import { expect, test, type BrowserContext } from '@playwright/test';
+import { freezeClock } from './clock';
 import { FLAGS, FLAGS_HOST } from './ports';
 
 function recordHosts(context: BrowserContext) {
@@ -21,6 +22,7 @@ for (const mode of ['ios', 'md'] as const) {
     page.on('pageerror', (error) => problems.push(error.message));
 
     // First load seeds the database; the item page is then opened by its own URL.
+    await freezeClock(page);
     await page.goto(`${FLAGS}/?seed=sample&fake=off&mode=${mode}`);
     await expect(page.getByTestId('page-dashboard')).toBeVisible();
     await page.goto(`${FLAGS}/tabs/inventory/p_atum?fake=off&mode=${mode}`);
@@ -56,6 +58,7 @@ for (const mode of ['ios', 'md'] as const) {
 }
 
 test('item detail: the Undo toast goes away after about 6 seconds', async ({ page }) => {
+  await freezeClock(page);
   await page.goto(`${FLAGS}/?seed=sample&fake=off`);
   await expect(page.getByTestId('page-dashboard')).toBeVisible();
   await page.goto(`${FLAGS}/tabs/inventory/p_atum?fake=off`);
