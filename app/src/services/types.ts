@@ -24,6 +24,7 @@ import type { NotificationScheduler } from './notifications/types';
 import type { ExportImportService } from './exportImport/types';
 import type { LookupQueue, OffClient } from './off/types';
 import type { PdfService } from './pdf/types';
+import type { PurchasesService } from './purchases/types';
 import type { PlatformService } from './platform/types';
 import type { ScannerService } from './scanner/types';
 
@@ -55,6 +56,8 @@ export interface Services extends BaseServices {
   lookupQueue: LookupQueue;
   notifications: NotificationScheduler;
   pdf: PdfService;
+  /** The iOS tip jar (§10.7); `available: false` elsewhere. */
+  purchases: PurchasesService;
 }
 
 export type { Clock } from '../data/clock';
@@ -72,3 +75,10 @@ export type {
 export type { LookupQueue, OffClient } from './off/types';
 export type { NotificationScheduler } from './notifications/types';
 export type { PdfService } from './pdf/types';
+export type {
+  LoadProductsResult,
+  PurchaseOutcome,
+  PurchasesService,
+  TipId,
+  TipProduct,
+} from './purchases/types';

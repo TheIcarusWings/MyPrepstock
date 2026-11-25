@@ -16,6 +16,8 @@ import {
 } from '../../../services/platform/platform.fake';
 import type { FakeNotificationOptions } from '../../../services/notifications/backend.fake';
 import { NATIVE_CAPABILITIES } from '../../../services/platform/platform.native';
+import { createFakePurchases } from '../../../services/purchases/purchases.fake';
+import type { PurchasesService } from '../../../services/purchases/types';
 import { createFakeScanner } from '../../../services/scanner/scanner.fake';
 import type { Services } from '../../../services/types';
 import { testBoot, type TestBoot } from '../../../test/boot';
@@ -50,6 +52,7 @@ function open(
     platform?: FakePlatformOptions;
     onboarded?: boolean;
     notifications?: FakeNotificationOptions;
+    purchases?: PurchasesService;
   } = {},
 ): Opened {
   setAppMode(options.mode ?? 'ios');
@@ -58,6 +61,7 @@ function open(
     onboarded: options.onboarded ?? true,
     seed: options.seed,
     notifications: options.notifications,
+    purchases: options.purchases,
   });
   let started: Services | undefined;
   const capture: Boot = async (base) => {
@@ -263,14 +267,16 @@ describe('Support row (docs/architecture.md 10.7 rules 6 and 7)', () => {
     ).toBeNull();
   });
 
-  it('iOS: the row leads to the tip-jar destination', async () => {
+  it('iOS: the row opens the tip-jar sheet', async () => {
     await openSettings({
       platform: { platform: 'ios', capabilities: NATIVE_CAPABILITIES.ios },
+      purchases: createFakePurchases(),
     });
     const row = screen.getByTestId('row-support');
     expect(row).toHaveTextContent('Leave a tip. The app stays free, with no ads');
     fireEvent.click(row);
-    await screen.findByTestId('page-support');
+    await screen.findByTestId('support-sheet');
+    expect(await screen.findByTestId('support-price-small')).toHaveTextContent('€0.99');
   });
 
   it('Android with VITE_DONATION_URL: an external link that opens in the browser', async () => {

@@ -39,6 +39,8 @@ import { attachQueueTriggers, createLazyOff } from './off';
 import type { OffHttp } from './off/types';
 import { createOffDataPorts } from './offPorts';
 import { createPdfService } from './pdf/service';
+import { createPurchasesService } from './purchases';
+import type { PurchasesService } from './purchases/types';
 import type { ShareResult } from './platform/types';
 import type { BaseServices, Repositories, Services } from './types';
 
@@ -56,6 +58,8 @@ export interface StartServicesOptions {
   /** Tests: the notification backend and the local wall clock the scheduler reads. */
   notificationBackend?: NotificationBackend;
   localTime?: LocalTime;
+  /** Tests: the tip-jar service (the fake). */
+  purchases?: PurchasesService;
   storage?: StorageManagerLike | null;
   /** Another tab opened a newer version of the database (this connection is closed). */
   onVersionChange?: () => void;
@@ -173,7 +177,8 @@ export async function startServices(
   });
 
   const notifications = createNotificationScheduler({
-    backend: options.notificationBackend ?? (await createNotificationBackend(platform, options.fake)),
+    backend:
+      options.notificationBackend ?? (await createNotificationBackend(platform, options.fake)),
     clock,
     time: options.localTime,
   });
@@ -192,6 +197,7 @@ export async function startServices(
     lookupQueue,
     notifications,
     pdf: createPdfService({ clock }),
+    purchases: options.purchases ?? createPurchasesService(platform, options.fake),
   };
 
   return {

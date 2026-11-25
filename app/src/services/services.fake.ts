@@ -22,6 +22,11 @@ import {
   type FakePlatform,
   type FakePlatformOptions,
 } from './platform/platform.fake';
+import {
+  createFakePurchases,
+  type FakePurchases,
+  type FakePurchasesOptions,
+} from './purchases/purchases.fake';
 import { REPOSITORIES } from './runtime';
 import { createFakeScanner, type FakeScannerOptions } from './scanner/scanner.fake';
 import type { Services } from './types';
@@ -31,6 +36,7 @@ export interface FakeServices extends Services {
   files: FakeSnapshotFiles;
   http: FakeHttp;
   notificationBackend: FakeNotificationBackend;
+  purchases: FakePurchases;
 }
 
 export function createFakeServices(
@@ -39,6 +45,7 @@ export function createFakeServices(
     platform?: FakePlatformOptions;
     scanner?: FakeScannerOptions;
     notifications?: FakeNotificationOptions;
+    purchases?: FakePurchasesOptions;
     /** Local wall-clock time; default: the fake clock's instant read as local `YYYY-MM-DDTHH:mm` (UTC). */
     time?: LocalTime;
   } = {},
@@ -55,7 +62,12 @@ export function createFakeServices(
   };
   const files = createFakeSnapshotFiles(() => clock.now());
   const http = createFakeHttp();
-  const backup = createBackupService({ files, clock, appVersion: platform.appVersion, storage: null });
+  const backup = createBackupService({
+    files,
+    clock,
+    appVersion: platform.appVersion,
+    storage: null,
+  });
   const { off, lookupQueue } = createLazyOff({
     platform: platform.platform,
     appVersion: platform.appVersion,
@@ -78,6 +90,10 @@ export function createFakeServices(
     lookupQueue,
     notifications: createNotificationScheduler({ backend: notificationBackend, clock, time }),
     pdf: createPdfService({ clock }),
+    purchases: createFakePurchases({
+      available: platform.capabilities.tips,
+      ...options.purchases,
+    }),
     files,
     http,
     notificationBackend,

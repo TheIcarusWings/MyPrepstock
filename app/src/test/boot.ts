@@ -13,6 +13,7 @@ import {
 } from '../services/notifications/backend.fake';
 import type { LocalTime } from '../services/notifications/scheduler';
 import { createFakeHttp } from '../services/off/off.fake';
+import type { PurchasesService } from '../services/purchases/types';
 import { startServices } from '../services/runtime';
 import { countingIds } from './dataHarness';
 import { createFakeClock, type FakeClock } from './fakeClock';
@@ -41,6 +42,8 @@ export function testBoot(
     seed?: 'sample';
     language?: Language;
     notifications?: FakeNotificationOptions;
+    /** The tip-jar service; default: the composition root's choice for the platform. */
+    purchases?: PurchasesService;
   } = {},
 ): TestBoot {
   let backend: FakeNotificationBackend | undefined;
@@ -63,6 +66,7 @@ export function testBoot(
             ...options.notifications,
           })),
           localTime: fakeLocalTime(clock),
+          purchases: options.purchases,
         });
         if (started.status === 'ok') {
           const { settings } = started.services.repositories;
