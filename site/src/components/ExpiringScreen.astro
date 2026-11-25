@@ -1,0 +1,42 @@
+---
+// Approved Expiring screen (docs/design/canvas/Expiring.dc.html), first four groups.
+import Icon from './Icon.astro';
+import TabBar from './TabBar.astro';
+import type { Dict } from '../i18n';
+interface Props { t: Dict }
+const { t } = Astro.props;
+const a = t.app;
+const r = a.rows;
+const groups = [
+  { title: a.grpExpired, rows: [{ d: r.paracetamol, cls: 'bx', icon: 'expired' }] },
+  { title: a.grp7, rows: [{ d: r.milk, cls: 'b7', icon: 'warn' }, { d: r.biscuits, cls: 'b7', icon: 'warn' }] },
+  { title: a.grp30, rows: [{ d: r.jerrican, cls: 'b30', icon: 'refresh', lead: 'water' }, { d: r.bars, cls: 'b30', icon: 'clock' }] },
+  { title: a.grp90, rows: [{ d: r.pasta, cls: 'b90', icon: 'clock' }, { d: r.peach, cls: 'b90', icon: 'clock' }] },
+];
+---
+<div class="s" style="--h:900px">
+  <div class="safe"></div>
+  <div class="nav" style="justify-content:flex-end"><span class="nb"><Icon name="bell" size={24} /></span></div>
+  <div style="padding:4px 16px 10px;display:flex;flex-direction:column;gap:2px">
+    <p class="lt">{a.expiring}</p>
+    <p class="num" style="font-size:15px;line-height:20px;color:var(--ink2)">{a.expiringSub}</p>
+  </div>
+  <div class="seg" style="margin:0 16px"><span class="on">{a.byUrgency}</span><span>{a.oldestFirst}</span></div>
+  <div style="flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column">
+    {groups.map((g) => (
+      <>
+        <p class="sec" style="padding-top:18px"><span>{g.title}</span><span class="num" style="font-weight:500">{g.rows.length}</span></p>
+        <div class="grp">
+          {g.rows.map((row) => (
+            <div class="row">
+              {row.lead && <span class="ic"><Icon name={row.lead} size={18} /></span>}
+              <span class="g"><span class="t" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{row.d[0]}</span><span class="d">{row.d[1]}</span></span>
+              <span class="xr"><span class:list={['bd', row.cls]}><Icon name={row.icon} size={14} />{row.d[2]}</span><span class="d num">{row.d[3]}</span></span>
+            </div>
+          ))}
+        </div>
+      </>
+    ))}
+  </div>
+  <TabBar t={t} active={3} />
+</div>

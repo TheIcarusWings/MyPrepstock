@@ -1,0 +1,36 @@
+---
+// Approved add-flow step: quantity (docs/design/canvas/Add-5-Quantity.dc.html).
+import Icon from './Icon.astro';
+import type { Dict } from '../i18n';
+interface Props { t: Dict }
+const { t } = Astro.props;
+const a = t.app;
+---
+<div class="s" style="--h:844px">
+  <div class="safe"></div>
+  <div class="nav">
+    <span class="nb"><Icon name="back" size={24} /></span>
+    <span class="d" style="font-weight:600">{a.addItem}</span>
+    <span class="nb"><Icon name="close" size={22} /></span>
+  </div>
+  <div class="sum"><span class="sm"><span>{a.productChip}</span></span><span class="sm"><span class="num">{a.expiryChip}</span></span></div>
+  <p class="q">{a.qtyQ}</p>
+  <p class="qh">{a.qtyHint}</p>
+  <div style="padding:20px 16px 0;display:flex;align-items:center;justify-content:center;gap:28px">
+    <span class="bs"><Icon name="minus" size={26} /></span>
+    <div style="display:flex;flex-direction:column;align-items:center;min-width:96px">
+      <span class="num" style="font-size:72px;line-height:76px;font-weight:700;letter-spacing:-2px">12</span>
+      <span style="font-size:17px;line-height:22px;color:var(--ink3)">{a.bottles}</span>
+    </div>
+    <span class="bs"><Icon name="plus" size={26} /></span>
+  </div>
+  <span style="align-self:center;min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:500;color:var(--pine)">{a.changeUnit}</span>
+  <div style="display:flex;justify-content:center;gap:8px;padding:4px 16px 0">
+    <span class="chip"><span class="num">6</span></span>
+    <span class="chip on"><span class="num">12</span></span>
+    <span class="chip"><span class="num">24</span></span>
+  </div>
+  <p class="num" style="padding:14px 32px 0;text-align:center;font-size:15px;line-height:20px;color:var(--ink3)">{a.qtyNote}</p>
+  <div style="padding:22px 16px 0;display:flex;flex-direction:column"><span class="btn">{a.done}</span></div>
+  <p class="foot" style="text-align:center">{a.usualPlace}</p>
+</div>

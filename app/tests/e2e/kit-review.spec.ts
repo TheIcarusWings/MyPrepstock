@@ -3,6 +3,7 @@
 // canvas sample household loaded by `?seed=sample`: start a review (8 checks), tick 3, leave and come
 // back (state kept), open a check's list, mark it done. No request leaves localhost.
 import { expect, test, type BrowserContext } from '@playwright/test';
+import { freezeClock } from './clock';
 import { FLAGS, FLAGS_HOST } from './ports';
 
 // The design prints dates as "24 May 2027" (en-GB); the device locale decides the order.
@@ -25,6 +26,7 @@ for (const mode of ['ios', 'md'] as const) {
 
     // First load seeds the database (24 Nov 2026 household); the review is opened by its route, as
     // the notification deep link does.
+    await freezeClock(page);
     await page.goto(`${FLAGS}/?seed=sample&fake=off&mode=${mode}`);
     await expect(page.getByTestId('page-dashboard')).toBeVisible();
     await page.goto(`${FLAGS}/kit-review?fake=off&mode=${mode}`);

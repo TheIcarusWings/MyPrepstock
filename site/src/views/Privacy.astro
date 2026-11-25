@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { dicts, path, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dicts[lang];
+const p = t.privacyPage;
+---
+<Base lang={lang} page="privacy" title={p.metaTitle} description={p.metaDescription}>
+  <div class="wrap">
+    <header class="page-head">
+      <p class="kicker">MyPrepstock</p>
+      <h1 class="display">{p.title}</h1>
+      <p class="lead">{p.intro}</p>
+      <p class="muted small">{t.legal.updated}: {t.legal.updatedDate}</p>
+      <p class="draft" role="note"><Icon name="info" size={20} />{t.legal.draft}</p>
+    </header>
+    <div class="prose">
+      <section class="card summary" aria-labelledby="sum-h">
+        <h2 id="sum-h">{p.summaryTitle}</h2>
+        <ul>{p.summary.map((s) => <li><Icon name="check" size={18} sw={2.4} /><span>{s}</span></li>)}</ul>
+      </section>
+      {p.sections.map((s) => (
+        <section>
+          <h2>{s.h}</h2>
+          {s.p.map((para) => <p set:html={para} />)}
+        </section>
+      ))}
+      <a class="back" href={path(lang)}><Icon name="back" size={18} />{t.legal.back}</a>
+    </div>
+  </div>
+</Base>
