@@ -1,4 +1,6 @@
 ---
+// The home page: a cutaway house the visitor can look around and stock (see scripts/house.ts).
+// The go-bag version is at /backpack and the earlier photo version at /photos.
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import Logo from '../components/Logo.astro';
@@ -8,22 +10,32 @@ import ScanScreen from '../components/ScanScreen.astro';
 import ExpiryScreen from '../components/ExpiryScreen.astro';
 import QtyScreen from '../components/QtyScreen.astro';
 import ExpiringScreen from '../components/ExpiringScreen.astro';
+import WhereSwitch from '../components/WhereSwitch.astro';
 import { githubPath } from '../components/icons';
-import { dicts, path, GITHUB, REPO_PUBLIC, type Lang } from '../i18n';
+import '../styles/house.css';
+import { path, GITHUB, REPO_PUBLIC, type Lang } from '../i18n';
+import { houseDict } from '../i18n/house';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const t = dicts[lang];
-const itemIds = ['jerrican', 'water', 'cans', 'buckets', 'stove', 'bag', 'aid', 'radio', 'dog'] as const;
+const t = houseDict(lang);
+const placeIds = ['pantry', 'cellar', 'garage', 'bath', 'hall'] as const;
+const places = {
+  pantry: ['water', 'tins', 'pasta'], cellar: ['jerricans', 'buckets'], garage: ['stove', 'dog'], bath: ['meds', 'pain', 'aid'], hall: ['radio', 'torch'],
+} as const;
+const total = placeIds.reduce((n, id) => n + places[id].length, 0);
 const cfg = {
   lang,
   app: {
     days: t.app.days, day: t.app.day, of: t.app.of, short: t.app.short, added: t.app.added,
-    waterFirst: t.app.waterFirst, foodFirst: t.app.foodFirst, targetMet: t.app.targetMet, metShort: t.app.metShort,
+    waterFirst: t.app.waterFirst, foodFirst: t.app.foodFirst, targetMet: t.app.targetMet, metShort: t.app.metShort, dogDetail: t.app.dogDetailTpl,
   },
   items: t.items,
-  announceAdded: t.hero.announceAdded,
-  announceReset: t.hero.announceReset,
+  places,
+  house: {
+    names: t.hero.places, open: t.hero.announceOpen, closed: t.hero.announceClosed, added: t.hero.announceAdded, reset: t.hero.announceReset,
+    progress: t.hero.progress, done: t.hero.done, label: t.hero.sceneLabel,
+  },
   ready: {
     days: t.ready.days, day: t.ready.day, waterFirst: t.ready.waterFirst, foodFirst: t.ready.foodFirst,
     both: t.ready.both, met: t.ready.met, perDay: t.ready.perDay, target: t.ready.target,
@@ -31,14 +43,14 @@ const cfg = {
   },
   privacy: { on: t.privacy.ledgerOn, off: t.privacy.ledgerOff, lookupOn: t.privacy.lookupOn, lookupOff: t.privacy.lookupOff },
 };
-const gearImg: Record<string, string> = { jerrican: 'jerricans', water: 'water-pack', cans: 'tins', buckets: 'buckets', stove: 'stove', bag: 'go-bag', aid: 'first-aid', radio: 'radio', dog: 'dog-food' };
 const stepScreens = [ScanScreen, ExpiryScreen, QtyScreen];
 const privIcons = ['plane', 'user', 'eyeoff'];
 const extraIcons = ['print', 'box'];
 const platIcons = ['phone', 'phone', 'globe'];
 const gapIcons = ['water', 'food', 'radio'];
 ---
-<Base lang={lang} title={t.meta.title} description={t.meta.description} home>
+<Base lang={lang} script="house" title={t.meta.title} description={t.meta.description} home>
+<div class="hs-page">
   <script type="application/json" id="site-cfg" set:html={JSON.stringify(cfg)} />
 
   <!-- Hero -->
@@ -61,18 +73,21 @@ const gapIcons = ['water', 'food', 'radio'];
       </div>
 
       <div>
-        <div class="gear-hero" data-hero>
-          <ul class="gear-grid" role="group" aria-labelledby="demo-title">
-            {itemIds.map((id, i) => (
-              <li>
-                <button class="gear" type="button" data-item={id} aria-pressed="false">
-                  <img src={`/img/gear/${gearImg[id]}.webp`} width="480" height="480" alt="" loading="eager" decoding="async" fetchpriority={i === 0 ? 'high' : undefined} />
-                  <span class="gear-name">{t.items[id].short}</span>
-                  <span class="box" aria-hidden="true"><Icon name="check" size={13} sw={3} /></span>
-                </button>
-              </li>
-            ))}
-          </ul>
+        <WhereSwitch lang={lang} current="home" />
+        <div class="hero-visual" data-hero>
+          <div class="stage" data-house-zone>
+            <img class="p-light" data-poster="light" src="/img/house-closed-light.webp" width="1120" height="1218" alt={t.hero.houseAlt} fetchpriority="high" decoding="async" />
+            <img class="p-dark" data-poster="dark" src="/img/house-closed-dark.webp" width="1120" height="1218" alt={t.hero.houseAlt} loading="lazy" decoding="async" />
+            <span class="hint-tag" aria-hidden="true"><Icon name="swap" size={16} />{t.hero.hintTag}</span>
+            <div class="views" role="group" aria-label={t.hero.viewLabel} data-views hidden>
+              {([['left', 'back'], ['right', 'chev'], ['in', 'plus'], ['out', 'minus'], ['reset', 'refresh']] as const).map(([cmd, icon]) => (
+                <button type="button" data-view={cmd} aria-label={t.hero.view[cmd]}><Icon name={icon} size={18} /></button>
+              ))}
+            </div>
+            <button class="hback" type="button" data-house-back hidden><Icon name="home" size={16} />{t.hero.back}</button>
+          </div>
+          <div class="stag" data-stag aria-hidden="true"><b data-s="name"></b><span data-s="a"></span><span data-s="b"></span></div>
+          <a class="stag bagtip" data-bagtip href={path(lang, 'backpack')}><b>{t.hero.bagName}</b><span>{t.hero.bagLine}</span><span class="go">{t.hero.bagLink}<Icon name="arrow" size={15} /></span></a>
           <div class="hero-phone" data-hero-phone>
             <Phone h={860} label={`${t.app.dashboard}. ${t.app.overall}.`}><DashScreen t={t} live h={860} /></Phone>
           </div>
@@ -82,13 +97,37 @@ const gapIcons = ['water', 'food', 'radio'];
             <h2 id="demo-title">{t.hero.demoTitle}</h2>
             <p class="muted small">{t.hero.demoHint}</p>
           </div>
+          <div class="pockets" role="group" aria-label={t.hero.placesLabel}>
+            {placeIds.map((id) => (
+              <button class="pchip" type="button" data-place={id} aria-expanded="false" aria-controls={`pl-${id}`}>
+                <Icon name="chev" size={16} sw={2.2} />{t.hero.places[id]}<span class="pcount" aria-hidden="true" data-count={id}>0/{places[id].length}</span>
+              </button>
+            ))}
+            <a class="pchip plink" href={path(lang, 'backpack')}>{t.hero.bagName}<Icon name="arrow" size={16} sw={2.2} /></a>
+          </div>
+          <div class="pk-panels">
+            <p class="pk-empty muted small" data-pk-empty>{t.hero.empty}</p>
+            {placeIds.map((id) => (
+              <div class="demo-chips" id={`pl-${id}`} role="group" aria-label={t.hero.contents.replace('{place}', t.hero.places[id])} data-panel={id} hidden>
+                {places[id].map((item) => (
+                  <button class="dchip" type="button" data-item={item} aria-pressed="false">
+                    <span class="box"><Icon name="check" size={13} sw={3} /></span>{t.items[item].short}
+                  </button>
+                ))}
+              </div>
+            ))}
+          </div>
           <div class="tagcard" data-tag>
             <p class="tag-name" data-t="name">{t.hero.tagEmpty}</p>
             <dl>
-              {t.hero.tagLabels.map((l, i) => <div><dt>{l}</dt><dd data-t={['qty', 'place', 'date', 'counts'][i]}>—</dd></div>)}
+              {t.hero.tagLabels.map((l: string, i: number) => <div><dt>{l}</dt><dd data-t={['qty', 'place', 'date', 'counts'][i]}>—</dd></div>)}
             </dl>
           </div>
-          <p><button class="dreset" type="button" data-reset hidden>{t.hero.reset}</button></p>
+          <div class="demo-foot">
+            <p class="muted small" data-progress>{t.hero.progress.replace('{n}', '0').replace('{total}', String(total))}</p>
+            <button class="dreset" type="button" data-reset hidden>{t.hero.reset}</button>
+          </div>
+          <p class="demo-done" data-done hidden><span data-done-text></span> <a href={path(lang, 'backpack')}>{t.hero.bagLink}</a></p>
           <p class="vh" role="status" aria-live="polite" data-announce></p>
         </div>
       </div>
@@ -390,4 +429,5 @@ const gapIcons = ['water', 'food', 'radio'];
       </div>
     </div>
   </section>
+</div>
 </Base>

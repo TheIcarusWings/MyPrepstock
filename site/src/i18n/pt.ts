@@ -40,6 +40,13 @@ const pt: typeof en = {
     follow: 'Seguir no GitHub',
   },
 
+  where: {
+    label: 'Onde estão as reservas',
+    home: 'Em casa',
+    bag: 'Mochila',
+    note: 'Dois locais, um só inventário: o que está guardado em casa e o que está na mochila junto à porta.',
+  },
+
   hero: {
     eyebrow: 'Inventário para quem se prepara',
     title: 'Saiba quanto tempo duram as suas reservas.',

@@ -3,6 +3,17 @@
 The marketing site for [myprepstock.com](https://myprepstock.com): a landing
 page plus `/privacy` and `/support`, in English and Portuguese (pt-PT under `/pt`).
 
+The landing page exists in three versions that share everything below the hero:
+
+| URL | Hero | Indexed |
+|-----|------|---------|
+| `/`, `/pt` | An interactive cutaway house (`src/views/Home.astro`, `src/scripts/house.ts`) | yes |
+| `/backpack`, `/pt/backpack` | An interactive go-bag (`src/views/Backpack.astro`, `src/scripts/bag.ts`) | no (`noindex`, not in the sitemap) |
+| `/photos`, `/pt/photos` | The earlier photo version (`src/views/Photos.astro`) | no (`noindex`, not in the sitemap) |
+
+The house and the go-bag link to each other through the "At home / Go-bag" switch
+(`src/components/WhereSwitch.astro`). They are two places the same inventory covers, not modes of the app.
+
 - **Stack:** [Astro](https://astro.build) (static output, no client framework), hand-written CSS,
   one small TypeScript file for behaviour, and a procedural [three.js](https://threejs.org)
   scene for the hero, loaded lazily.
@@ -17,7 +28,7 @@ npm ci
 npm run dev          # local development
 npm run build        # static site in dist/
 npm run preview      # serve dist/ the way Vercel does (clean URLs, headers)
-npm run assets       # regenerate hero posters, social images and icons (needs Playwright's Chromium)
+npm run assets       # regenerate the house posters, social images and icons (needs Playwright's Chromium); build before and after
 npm run screenshots  # review screenshots + checks, written to ../docs/site/screenshots/
 ```
 
@@ -31,6 +42,10 @@ output `site/dist`. The app itself is a separate project and is not part of this
 - `src/views/` page bodies, shared by both languages; `src/pages/` only maps URLs to them.
 - `src/components/*Screen.astro` and `src/styles/kit.css`: app mockups, ported from the approved
   design in `docs/design/` (branch `docs/approved-design`). Keep them faithful to it.
-- `src/scripts/scene.ts`: the 3D shelf. It never loads under `prefers-reduced-motion`
-  or Save-Data; the poster images stand in for it.
+- `src/scripts/house.ts` and `src/scripts/bag.ts`: the 3D house and go-bag, built in code. They load on
+  the first interaction and never under `prefers-reduced-motion` or Save-Data; the poster images in
+  `public/img/` stand in, one per openable place, and every room, pocket and item is also a real button.
+- `src/scripts/common.ts`: behaviour shared by the landing pages (theme, calculator, privacy ledger);
+  `site-house.ts` runs the house demo on top of it. `site-backpack.ts` and `site.ts` (photo version)
+  still carry their own copy of the shared part.
 - See `../docs/site/research.md` for the references and `../docs/site/assets.md` for asset sources.
