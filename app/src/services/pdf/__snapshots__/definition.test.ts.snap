@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`inventory sheet definition (en, sample household, 24 Nov 2026) > matches the recorded outline of the whole sheet 1`] = `
+"Emergency supplies inventory
+Household: 2 adults, 1 child, 1 dog · Target: 7 days · Printed 24 Nov 2026
+Water 52.5 of 70 L (5.2 days) · Food 32,480 of 37,800 kcal (6.0 days) · 20 products, 25 batches
+
+Pantry |  |  |  |  | 
+Item | Qty | Unit | Expiry | Status | Check
+Leite UHT meio-gordo 1 L | 2 | cartons | 28 Nov 2026 | SOON | 
+Bolachas Maria 200 g | 1 | pack | 30 Nov 2026 | SOON | 
+Barras de cereais | 6 | bars | 15 Dec 2026 | SOON | 
+Esparguete 500 g | 2 | packs | 31 Dec 2026 |  | 
+Pêssego em calda 820 g | 1 | can | 31 Jan 2027 |  | 
+Leite UHT meio-gordo 1 L | 4 | cartons | 28 Feb 2027 |  | 
+Água mineral 1.5 L | 6 | bottles | 31 Mar 2027 |  | 
+Bolachas Maria 200 g | 3 | packs | 30 Jun 2027 |  | 
+Água 5 L (garrafão) | 1 | bottle | 31 Aug 2027 |  | 
+Arroz agulha 1 kg | 3 | packs | 30 Apr 2028 |  | 
+Esparguete 500 g | 3 | packs | 31 Aug 2028 |  | 
+Pêssego em calda 820 g | 2 | cans | 30 Sep 2028 |  | 
+Grão-de-bico cozido 540 g | 6 | jars | 28 Feb 2029 |  | 
+Atum em azeite 120 g | 10 | cans | 30 Sep 2029 |  | 
+Mel 500 g | 1 | jar | No expiry |  | 
+Garage |  |  |  |  | 
+Item | Qty | Unit | Expiry | Status | Check
+Jerrican 10 L (self-filled 12 Jun 2026) | 2 | containers | Refill by 12 Dec 2026 | SOON | 
+Ração para cão 3 kg | 1 | bag | 15 Feb 2027 |  | 
+Água mineral 1.5 L | 12 | bottles | 30 Nov 2027 |  | 
+Gás para fogareiro 230 g | 2 | cartridges | No expiry |  | 
+Go bag |  |  |  |  | 
+Item | Qty | Unit | Expiry | Status | Check
+Kit de primeiros socorros | 1 | kit | 28 Feb 2027 |  | 
+Água 0.5 L | 1 | bottle | 30 Jun 2027 |  | 
+Pilhas AA | 8 | batteries | 31 Dec 2031 |  | 
+Fósforos | 3 | boxes | No expiry |  | 
+Lanterna | 1 | torch | No expiry |  | 
+Bathroom |  |  |  |  | 
+Item | Qty | Unit | Expiry | Status | Check
+Paracetamol 500 mg | 20 | tablets | 31 Oct 2026 | EXPIRED | 
+Missing from the essentials checklist
+Water · Non-perishable food · Personal hygiene products (0 of 1) · Change of clothes (0 of 3) · Radio (0 of 1) · Whistle (0 of 1) · Phone power bank (0 of 1) · Family and friends' contacts (0 of 1) · Copies of important documents (0 of 1) · Cash (0 of 1) · Fire extinguisher (0 of 1)"
+`;

@@ -35,7 +35,7 @@ const KitReviewPage = lazy(() =>
 
 // Settings is a lazy chunk too (it brings the onboarding editors with it): `onboarding` strings load with it.
 const loadSettings = () =>
-  withNamespaces(['settings', 'onboarding'], () => import('../../pages/settings'));
+  withNamespaces(['settings', 'onboarding', 'pdf'], () => import('../../pages/settings'));
 const SettingsPage = lazy(() => loadSettings().then((m) => ({ default: m.SettingsPage })));
 const HouseholdSettingsPage = lazy(() =>
   loadSettings().then((m) => ({ default: m.HouseholdSettingsPage })),
@@ -47,6 +47,7 @@ const CategoriesPage = lazy(() => loadSettings().then((m) => ({ default: m.Categ
 const LocationsPage = lazy(() => loadSettings().then((m) => ({ default: m.LocationsPage })));
 const RemindersPage = lazy(() => loadSettings().then((m) => ({ default: m.RemindersPage })));
 const AboutPage = lazy(() => loadSettings().then((m) => ({ default: m.AboutPage })));
+const PrintPage = lazy(() => loadSettings().then((m) => ({ default: m.PrintPage })));
 const PendingPage = lazy(() => loadSettings().then((m) => ({ default: m.PendingPage })));
 
 const lazyRoute = (page: JSX.Element) => () => <Suspense fallback={null}>{page}</Suspense>;
@@ -126,7 +127,7 @@ function TabsLayout({ mode }: { mode: 'ios' | 'md' }) {
           <Route exact path={ROUTES.settingsLocations} render={lazyRoute(<LocationsPage />)} />
           <Route exact path={ROUTES.settingsReminders} render={lazyRoute(<RemindersPage />)} />
           <Route exact path={ROUTES.settingsAbout} render={lazyRoute(<AboutPage />)} />
-          {/* Screens of later tasks (Export and import T18, Print T19, tip jar T21): the row leads
+          {/* Screens of later tasks (Export and import T18, tip jar T21): the row leads
               to a page frame until they land. */}
           <Route
             exact
@@ -136,7 +137,7 @@ function TabsLayout({ mode }: { mode: 'ios' | 'md' }) {
           <Route
             exact
             path={ROUTES.settingsPrint}
-            render={lazyRoute(<PendingPage testId="page-print" titleKey="data.print" />)}
+            render={lazyRoute(<PrintPage />)}
           />
           <Route
             exact
