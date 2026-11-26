@@ -68,6 +68,8 @@ So the UI uses the neutral **到期** ("到期日", "N天后到期", "已过期"
 | essentials checklist | 必备物品清单 | |
 | kit review | 储备检查 | The full periodic check; not "应急包" (that is the go bag). |
 | go bag | 应急包 | Location name and illustration. |
+| car kit | 车载应急包 | Bag type "in the car"; not 车载急救包 (first aid only). |
+| at home (Dashboard scope) | 在家 | Segment label; as a filter it means "not in a bag". |
 | first aid | 急救 | Kit: 急救包. Category: 药品与急救. |
 | medication | 常用药 | Checklist item "常用药". |
 | light & power | 照明与电力 | |

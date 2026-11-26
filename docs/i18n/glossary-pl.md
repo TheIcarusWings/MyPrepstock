@@ -62,6 +62,8 @@ Pulpit, Zapasy, Skanuj, Ważność, Opcje. "Ustawienia" (10 characters) was brok
 | 35 | adult / child | dorosły / dziecko | |
 | 36 | pet / dog / cat | zwierzę / pies / kot | pet food: karma |
 | 37 | go bag | plecak ewakuacyjny | |
+| 37a | car kit | zestaw awaryjny do samochodu | Bag type "in the car". Not "apteczka samochodowa" (first aid only) |
+| 37b | at home (Dashboard scope) | W domu | Segment label; as a filter it means "not in a bag" |
 | 38 | torch | latarka | headlamp: latarka czołowa |
 | 39 | power bank | powerbank | |
 | 40 | non-perishable food | żywność o długim terminie ważności | |

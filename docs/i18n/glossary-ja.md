@@ -68,6 +68,8 @@ Medicines have **使用期限**, water bottles carry 賞味期限, batteries and
 | first-aid kit | 救急セット | Category: "常備薬・応急手当". 救急箱 is the home object; 救急セット is the neutral product word. |
 | medication (usual) | 常備薬 | The checklist item and category word. |
 | go bag | 非常持ち出し袋 | The established term; the location name. |
+| car kit | 車載防災セット | Bag type "in the car"; not 車載救急セット (first aid only). |
+| at home (Dashboard scope) | 自宅 | Segment label; as a filter it means "not in a bag". |
 | kit review | 備蓄の点検 | Periodic check; "備蓄の総点検" for the full one. |
 | reminder | リマインダー | "リマインダーを許可". Local notifications = "ローカル通知". |
 | notification | 通知 | |
