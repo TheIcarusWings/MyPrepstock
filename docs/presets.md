@@ -95,6 +95,59 @@ The canvas assumed **3 L per person per day** and an **8-item** checklist. It na
 
 S1 is the only ANEPC document of this kind found on prociv.gov.pt. It is an earthquake leaflet from 2018 (listed as 2019) and still the current one on the site. A newer national kit campaign may exist (the press reports one; S4 is EU-level), but none is published on prociv.gov.pt as of 24 Nov 2026. Re-check yearly.
 
+## Go-bag kit (T35): re-verified 26 Nov 2026
+
+Spec: [`design/go-bag.md`](design/go-bag.md) G 3.5. The bag checklist is `CountryPreset.kit`; its lines share ids and labels with `essentials`.
+
+### Search for a newer or more specific ANEPC source
+
+| # | Source | URL | Date / version | Result |
+|---|---|---|---|---|
+| S1 | "Sismos – Prepare-se e proteja-se" (ANPC with the Associação Portuguesa de Seguradores) | https://prociv.gov.pt/media/ovjbpe1c/sismos-prepare-se-e-proteja-se.pdf | Imprint "Novembro de 2018" | **Re-downloaded 26 Nov 2026: unchanged** (HTTP 200, 186,544 bytes, same as 24 Nov). Still the citizen preparedness leaflet linked from the ANEPC home page ("Sismos - Prepare-se e proteja-se", "Ler mais"). Quotes Q1–Q5 above re-checked against the text. |
+| S2 | ANEPC home, site map, Documentação | https://prociv.gov.pt/pt/home/ , /pt/site-map/ , /pt/documentacao/ | read 26 Nov 2026 | No "kit de emergência", "mochila" or "plano familiar" page. Prevenção e Preparação lists Planeamento de emergência, Avaliação de riscos, Alerta e aviso, Apoio às populações, Programas e projetos (Aldeia Segura Pessoas Seguras, B-PREPARED); none carries a kit list (B-PREPARED and Avisos à população pages read: no kit or extinguisher text). |
+| S5 | ANPC, "Dossier do Clube de Proteção Civil 2017" (subject "Educação para o Risco"; a school programme dossier) | https://prociv.gov.pt/media/2jkad3qf/dossier-do-clube-de-prote%C3%A7%C3%A3o-civil-2017.pdf | PDF created 13 Oct 2017 | Read (text extracted). §6.12 "Plano de Emergência Familiar" lists what a family plan covers, including: "“Kit de Emergência familiar” que deverá obedecer às particularidades da família não esquecendo o amiguinho de estimação." (*a family emergency kit that should suit the family's particular needs, not forgetting the pet*) and "Localização do extintor e da manta corta-fogo." (*where the fire extinguisher and the fire blanket are*). No kit contents list, no quantities. |
+| — | Web search, `site:prociv.gov.pt "kit de emergência"` | — | 26 Nov 2026 | Returns S1 first; the other hits are technical notes (emergency lighting "kits", reception zones) with no household kit list. |
+| — | Secondary sources (not used for any value) | DN, "'Kit' de 72 Horas: uma nova prioridade para as famílias portuguesas"; posters on sgifr.gov.pt (not ANEPC) | — | DN reports that the government is working with ANEPC on whether the kit lists need updating. No updated ANEPC list is published on prociv.gov.pt as of 26 Nov 2026. **Re-check when one appears.** |
+
+**Conclusion:** S1 is still the current official ANEPC kit list. S5 is older, adds no items to the kit, and supports two side points (pets in the family kit; the extinguisher's location in the family plan).
+
+### Kit list: ANEPC (S1 Q3) against the canvas and the home checklist
+
+S1 Q3, verbatim: "No seu kit de emergência, deve incluir: • Estojo de primeiros socorros • Medicação habitual • Água e comida não perecível • Produtos de higiene pessoal • Muda de roupa • Rádio, lanterna e apito • Powerbank para telemóvel • Contacto de familiares e amigos • Cópia de documentos importantes • Dinheiro".
+
+| Item (kit id) | In ANEPC (S1 Q3, verbatim; English) | Canvas go-bag list (11) | Home checklist (`pt.essentials`) | Action |
+|---|---|---|---|---|
+| `firstAidKit` | "Estojo de primeiros socorros" (*first-aid kit*) | First-aid kit | yes | **Keep** |
+| `medication` | "Medicação habitual" (*usual medication*) | Usual medication | yes | **Keep** |
+| water | "Água e comida não perecível" (*water and non-perishable food*) | tracked by the bag's water meter | yes (target line) | **Keep as the meter**, not a kit line |
+| food | same line | tracked by the bag's food meter | yes (target line) | **Keep as the meter**, not a kit line |
+| `hygiene` | "Produtos de higiene pessoal" (*personal hygiene products*) | "Hygiene items" | yes | **Rename** to "Personal hygiene products" |
+| `clothes` | "Muda de roupa" (*change of clothes*) | Change of clothes | yes | **Keep**; 1 per person the bag is for (app default) |
+| `radio` | "Rádio, lanterna e apito" (*radio, torch and whistle*) | "Battery radio" | yes ("Radio") | **Rename** to "Radio" (the source does not say battery) |
+| `torch` | same line | "Torch with spare batteries" | yes | **Rename** to "Torch"; "spare batteries" is not in the source and is **removed** |
+| `whistle` | same line | Whistle | yes | **Keep** |
+| `powerBank` | "Powerbank para telemóvel" (*power bank for the mobile phone*) | Phone power bank | yes | **Keep** |
+| `contacts` | "Contacto de familiares e amigos" (*contacts of family and friends*) | "Emergency contacts" | yes | **Rename** to "Family and friends' contacts" |
+| `documents` | "Cópia de documentos importantes" (*copies of important documents*) | Copies of documents | yes | **Keep** ("Copies of important documents") |
+| `cash` | "Dinheiro" (*money*) | "Cash in small notes and coins" | yes ("Cash") | **Rename** to "Cash"; "small notes and coins" is not in the source and is **removed** |
+| `extinguisher` | Not in the kit. In the home reserve (S1 Q4): "Tenha em casa uma reserva de água e alimentos enlatados, para dois ou três dias, bem como um extintor" (*… as well as a fire extinguisher*); also S5 "Localização do extintor e da manta corta-fogo." | — | yes | **Keep in the home checklist** (owner decision Q21a: it is in the official source). **Not a kit line.** |
+| fire blanket ("manta corta-fogo") | S5 only, as a location to know in the family plan, not as a supply to keep | — | no | **Not added** (no supply instruction in the source); owner may decide |
+
+Result: the kit is **11 lines, all from S1 Q3**, with no MyPrepstock additions; five canvas labels are renamed to the source wording and two invented qualifiers are removed. Nothing is added beyond the source. Labels reuse `presets:essentials.<id>.label` in every locale.
+
+### Quantities
+
+| Figure | ANEPC | MyPrepstock | Match? |
+|---|---|---|---|
+| Water per person per day | **none given** in S1 or S5 | 3 L (app default, §4.3) | Not an ANEPC figure; copy must not say it is |
+| Kit duration | S1 Q1: "nas primeiras horas ou dias" (*in the first hours or days*); home reserve S1 Q4: "para dois ou três dias" (*for two or three days*) | bag default 72 h | Consistent with the upper end of "dois ou três dias" (that phrase is about the home reserve); 72 h is an **app default**, also the EU 72-hour figure (S4, secondary) |
+| Item quantities | none (except "um extintor", home reserve) | 1 per bag; clothes 1 per person of the bag | App defaults |
+| Pets | S5: the family kit should not forget the pet | "Include pets" off by default (owner decision Q19) | Owner's choice; the switch is one tap away in Bag setup |
+
+### `pt.kit` provenance
+
+Each kit line uses the same `official` provenance as its `essentials` entry (S1 Q3 quote); quantities use the `appDefault` notes above, with `clothes` reading "1 per person the bag is for". The kit source link in Bag setup is S1's URL. The custom preset's `kit` is its six linked essentials, all `appDefault`.
+
 ## "Other / custom" preset
 
 `custom.ts`: `countryCode: null`, `source: null`, no disclaimer, 3000 ml, 7 days. Eight neutral items: water, food, first-aid kit, usual medication, torch, radio, hygiene products, copies of documents. All are app defaults, with no official claim.

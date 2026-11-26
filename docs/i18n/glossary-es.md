@@ -42,6 +42,8 @@ Neutral international Spanish, understandable in Spain and Latin America; Spain'
 | pets | mascotas | |
 | location | ubicación | "Lugar habitual" for the usual place. |
 | pantry / go bag | despensa / mochila de emergencia | |
+| car kit | kit de emergencia del coche | Bag type "in the car". Not "botiquín del coche" (first aid only) |
+| at home (Dashboard scope) | En casa | Segment label; as a filter it means "not in a bag" |
 | torch | linterna | |
 | power bank | batería externa | Spain's usual term. |
 | battery (cell) | pila | AA/AAA cells. |

@@ -140,6 +140,11 @@ v1 targets **10 languages**: English, Portuguese (Portugal), Spanish, French, Ge
 | T33 | **Website in the 10 languages** (landing, privacy, support) | Sonnet + Opus review | T32 |
 | T34 | **Store listings per language:** App Store and Zapstore text, plus screenshots. Owner chose all ten languages for the first release. **Text: done** (`docs/release/app-store-metadata/` for all ten, checked by `npm run check:store-metadata`; the `ru` text says nothing about tips; Zapstore stays English because zsp v2 has no localised fields). **Screenshots: pending** until the photos and go-bag features land | Fable (screenshots), Sonnet (text) | T23, T32 |
 
+### Go-bag (owner decisions, 26 Nov 2026)
+| # | Task | Model | Depends on |
+|---|---|---|---|
+| T35 | **Go-bag:** a bag is a flagged location in the one inventory (several allowed; type home or car; own target, default 72 h; own people; "Include pets"; kit checklist from the country preset; `countsTowardHome`). Schema version 2 with migration, bag readiness in whole hours, weight estimate and split advice, Dashboard "At home \| Go-bag" switch, Bag setup, Settings › Locations, Inventory/Expiring scope, onboarding question, kit review, print, export/import and reminder wording. Spec: [`../design/go-bag.md`](../design/go-bag.md) (G 14 is the contract); ANEPC kit verification in [`../presets.md`](../presets.md). Design pass on the canvas first for the additions in G 12. | Fable (design pass), Opus (data, migration, domain, notifications), Sonnet (screens) | T4–T19, T31, T32 |
+
 Notes: Russian-language users can't tip on iOS in Russia (Apple restrictions), and the App Store isn't fully available there; Zapstore is unaffected. Country presets other than Portugal start on the neutral "custom" preset until their official guidance is researched.
 
 ### Order and parallelism
