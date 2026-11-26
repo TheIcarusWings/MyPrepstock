@@ -207,6 +207,17 @@ export async function createNativePlatform(
       return service.shareFile(fileName, html, 'text/html');
     },
 
+    async clearShareCache() {
+      const exists = () =>
+        Filesystem.stat({ path: SHARE_DIR, directory: Directory.Cache }).then(
+          () => true,
+          () => false,
+        );
+      if (!(await exists())) return;
+      await Filesystem.rmdir({ path: SHARE_DIR, directory: Directory.Cache, recursive: true });
+      if (await exists()) throw new Error('The share cache could not be emptied');
+    },
+
     async shareFile(fileName, data, _mimeType): Promise<ShareResult> {
       let uri: string;
       try {

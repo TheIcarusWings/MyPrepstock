@@ -2,7 +2,9 @@
 // No-Google check for the Android build (CLAUDE.md hard rules; docs/architecture.md 19 T3, 10.3.6,
 // 10.4). Exits 1 when:
 //   1. `./gradlew :app:dependencies --configuration releaseRuntimeClasspath` lists any artifact
-//      from a forbidden group (Play Services, Firebase, ML Kit, Play Billing);
+//      from a forbidden group (Play Services, Firebase, ML Kit, Play Billing, Play Core, install
+//      referrer, data transport, ODML), or a local library folder (app/libs, the Cordova plugins'
+//      libs) contains any file;
 //   2. a merged AndroidManifest.xml declares an exact-alarm permission, references Play Services
 //      / Firebase, or lacks the backup attributes of section 10.4.
 //
@@ -23,7 +25,35 @@ export const FORBIDDEN_GROUPS = [
   'com.google.firebase',
   'com.google.mlkit',
   'com.android.billingclient',
+  // Play Core, in-app review, Play Integrity, install referrer, Firebase's transport, on-device ML.
+  'com.google.android.play',
+  'com.android.installreferrer',
+  'com.google.android.datatransport',
+  'com.google.android.odml',
 ];
+
+/**
+ * Folders whose local `.jar` / `.aar` files (`fileTree('libs')`, `flatDir`) never appear in the
+ * dependency report. They must stay empty: a binary there could carry anything.
+ */
+export const LOCAL_LIBRARY_DIRS = ['app/libs', 'capacitor-cordova-android-plugins/libs'];
+
+/** Files in the local library folders of an Android project (relative paths); empty = pass. */
+export function findLocalLibraries(androidDir, dirs = LOCAL_LIBRARY_DIRS) {
+  const found = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir)) {
+      const full = join(dir, entry);
+      if (statSync(full).isDirectory()) walk(full);
+      else found.push(relative(androidDir, full));
+    }
+  };
+  for (const d of dirs) {
+    const dir = join(androidDir, d);
+    if (existsSync(dir)) walk(dir);
+  }
+  return found.sort();
+}
 
 export const FORBIDDEN_PERMISSIONS = [
   'android.permission.SCHEDULE_EXACT_ALARM',
@@ -127,6 +157,9 @@ function gradle(androidDir, args) {
 export function runChecks(androidDir, { initScript } = {}) {
   const extra = initScript ? ['--init-script', resolve(initScript)] : [];
   const problems = [];
+  for (const file of findLocalLibraries(androidDir)) {
+    problems.push(`local library file ${file} (not covered by the dependency report)`);
+  }
 
   const report = gradle(androidDir, [
     ...extra,

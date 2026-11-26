@@ -1,0 +1,1 @@
+prepper,despensa,caducidad,inventario,agua,comida,botiquín,código de barras,rotación,provisiones

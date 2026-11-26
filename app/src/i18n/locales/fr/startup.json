@@ -20,6 +20,10 @@
     "body": "Vos articles sont introuvables sur ce téléphone, mais une copie de sécurité automatique existe.",
     "restore": "Restaurer",
     "startFresh": "Repartir de zéro",
-    "failed": "Impossible de restaurer la copie de sécurité. Réessayez, ou repartez de zéro."
+    "failed": "Impossible de restaurer la copie de sécurité. Réessayez, ou repartez de zéro.",
+    "confirmTitle": "Commencer sans vos articles ?",
+    "confirmBody": "La copie de sécurité sera remplacée dès que vous configurerez à nouveau l’app, et elle ne pourra plus être restaurée.",
+    "confirmYes": "Repartir de zéro quand même",
+    "confirmNo": "Retour"
   }
 }

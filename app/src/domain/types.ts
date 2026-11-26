@@ -343,6 +343,12 @@ export interface NotificationState {
   lastKnownPermission: NotificationPermission;
   /** True when the last plan had more entries than the budget. */
   truncated: boolean;
+  /**
+   * The device time zone and UTC offset the pending notifications were scheduled in
+   * (`<IANA zone>|<offset minutes>`). A change forces a full reschedule (§5.2 rule 6).
+   * Absent in rows written before rc2.
+   */
+  scheduledZone?: string | null;
 }
 
 /* ------------------------------------------------------------------ */

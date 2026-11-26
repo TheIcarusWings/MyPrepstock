@@ -4,17 +4,34 @@
 //   - Everything is scheduled on the device: AlarmManager on Android, UNUserNotificationCenter on
 //     iOS. No FCM, no Play Services, no server.
 //   - Android: inexact alarms only. The manifest removes SCHEDULE_EXACT_ALARM and USE_EXACT_ALARM
-//     (T3) and nothing here asks for them (no `changeExactNotificationSetting`). With
-//     `allowWhileIdle` the plugin falls back to an inexact alarm, which may arrive late in Doze.
+//     (T3) and nothing here asks for them (no `changeExactNotificationSetting`). Since plugin 8.3.0
+//     `isExactNotification` defaults to true, and on API 31+ `schedule()` then opens the system
+//     "Alarms & reminders" screen before scheduling. Every notification therefore sets
+//     `isExactNotification: false`, which schedules an inexact alarm outright (with
+//     `allowWhileIdle` it may still arrive late in Doze). `update()` is never called.
 //   - Android 13+: POST_NOTIFICATIONS is requested only by `requestPermission()`, which the
 //     pre-permission sheet and the Settings switch call; never at start or in onboarding.
 //   - One channel, id `reminders`, default importance, created before the first schedule.
 import type { PermissionState } from '@capacitor/core';
 import type { NotificationPermission } from '../../domain/types';
 import type { Platform } from '../platform/types';
-import type { NotificationBackend, NotificationExtra } from './types';
+import type { NotificationBackend, NotificationExtra, ScheduledItem } from './types';
 
 export const CHANNEL_ID = 'reminders';
+
+/** The plugin payload of one item (exported for the unit test of the no-exact-alarm rule). */
+export function toNativeNotification(item: ScheduledItem, platform: Exclude<Platform, 'web'>) {
+  return {
+    id: item.id,
+    title: item.title,
+    body: item.body,
+    schedule: { at: item.at, allowWhileIdle: true },
+    // §10.3.6 rule 1: never an exact alarm, never the "Alarms & reminders" screen.
+    isExactNotification: false,
+    extra: item.extra,
+    ...(platform === 'android' ? { channelId: CHANNEL_ID } : {}),
+  };
+}
 /** Android `Importance` 3 = default. */
 const IMPORTANCE_DEFAULT = 3;
 
@@ -66,19 +83,15 @@ export async function createNativeNotificationBackend(
       if (items.length === 0) return;
       await ensureChannel();
       await LocalNotifications.schedule({
-        notifications: items.map((item) => ({
-          id: item.id,
-          title: item.title,
-          body: item.body,
-          schedule: { at: item.at, allowWhileIdle: true },
-          extra: item.extra,
-          ...(platform === 'android' ? { channelId: CHANNEL_ID } : {}),
-        })),
+        notifications: items.map((item) => toNativeNotification(item, platform)),
       });
     },
     async cancel(ids) {
       if (ids.length === 0) return;
       await LocalNotifications.cancel({ notifications: ids.map((id) => ({ id })) });
+    },
+    async clearDelivered() {
+      await LocalNotifications.removeAllDeliveredNotifications();
     },
     onAction(cb) {
       // The plugin keeps the tap that launched the app until the first listener is added.

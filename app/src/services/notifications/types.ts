@@ -29,11 +29,19 @@ export interface NotificationBackend {
   getPending(): Promise<Array<{ id: number }>>;
   schedule(items: ScheduledItem[]): Promise<void>;
   cancel(ids: number[]): Promise<void>;
+  /** Removes every notification already shown in the system tray (Delete all data). */
+  clearDelivered(): Promise<void>;
   onAction(cb: (extra: NotificationExtra) => void): () => void;
 }
 
 export type ReconcileReason =
-  'start' | 'resume' | 'dataChange' | 'settingsChange' | 'permissionChange' | 'midnight';
+  | 'start'
+  | 'resume'
+  | 'dataChange'
+  | 'settingsChange'
+  | 'permissionChange'
+  | 'midnight'
+  | 'zoneChange';
 
 /** The example notification the pre-permission sheet shows for the item just saved. */
 export interface NotificationPreview {
@@ -58,7 +66,10 @@ export interface NotificationScheduler {
   markPrePermissionShown(answer: 'allow' | 'notNow'): Promise<void>;
   /** The text of a real reminder for this batch (the pre-permission sheet's example). */
   previewFor(batchId: Id): Promise<NotificationPreview | null>;
-  /** Delete all data: every pending notification is cancelled and the plan cache emptied. */
+  /**
+   * Delete all data: every pending notification is cancelled, every delivered one is removed from
+   * the tray and the plan cache emptied. Rejects when the OS could not be cleared.
+   */
   cancelAll(): Promise<void>;
   /** A tapped notification's route. A tap that arrived before anyone listened is delivered on subscribe. */
   onOpen(cb: (route: string) => void): () => void;

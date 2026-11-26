@@ -31,13 +31,16 @@ the transmitted request in real time." Data processed only on the device is not 
 | Notifications | No. Local notifications scheduled on the device; no push service, no device token. | No |
 | Export file, CSV, printable sheet | Only where the user sends it with the share sheet. A user action to a destination of their choice, not a transfer to us. | No |
 | Tips (In-App Purchase) | Processed by Apple through StoreKit. We receive no personal data, run no receipt server and store nothing. Apple's own processing is covered by Apple, not by this label. | No |
-| **Open Food Facts lookup** (§15 N1) | Yes: the barcode number, the app name and version (User-Agent), and the IP address that any HTTPS request carries. | **No**, see below |
+| **Open Food Facts lookup** (§15 N1) | Yes: the barcode number, the app's language (`lc`) and the list of fields wanted, the app name and version with a generic contact address (User-Agent), and the technical data any HTTPS request carries (IP address, and the HTTP stack's own headers). | **No**, see below |
 
 **Why the Open Food Facts lookup is not collection:**
 
-- **What is sent:** only the barcode number of a product (a public product code, not data about the
-  user) and the app's name and version. No user id, device id, advertising id, account, location or
-  inventory data is sent. There is no cookie and no session.
+- **What is sent:** the barcode number of a product (a public product code, not data about the
+  user), the app's language and the field list of the query, and the app's name and version. No user
+  id, device id, advertising id, account, location or inventory data is sent. There is no cookie and
+  no session.
+- **How often:** once per barcode, then again only after months: a "not found" answer is retried
+  after 30 days, and a found product is refreshed once its cached entry is 180 days old.
 - **Why:** to answer that one request in real time (return the product name, size and nutrition
   values). The response is cached on the device; nothing is sent back.
 - **Who keeps it:** we run no server and receive nothing, so we store nothing. Open Food Facts is an
@@ -47,7 +50,7 @@ the transmitted request in real time." Data processed only on the device is not 
   sent while it is off or while the device is offline.
 
 This matches the research note ([`../plan/research-2026-11.md`](../plan/research-2026-11.md) §7(b)):
-an optional lookup that sends a barcode and the app's User-Agent, with no identifiers and no logging
+an optional lookup that sends a barcode, the app's language and its User-Agent, with no identifiers and no logging
 by us, is "Data Not Collected".
 
 **Caveat:** these answers are only true while §15.1 has a single entry. If analytics, crash

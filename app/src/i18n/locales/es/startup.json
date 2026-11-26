@@ -20,6 +20,10 @@
     "body": "No se encontraron tus artículos en este teléfono, pero sí una copia de seguridad automática.",
     "restore": "Restaurar",
     "startFresh": "Empezar de cero",
-    "failed": "No se pudo restaurar la copia de seguridad. Inténtalo de nuevo o empieza de cero."
+    "failed": "No se pudo restaurar la copia de seguridad. Inténtalo de nuevo o empieza de cero.",
+    "confirmTitle": "¿Empezar sin tus artículos?",
+    "confirmBody": "La copia de seguridad se sustituirá en cuanto vuelvas a configurar la app, y después no se podrá restaurar.",
+    "confirmYes": "Empezar de cero igualmente",
+    "confirmNo": "Volver"
   }
 }

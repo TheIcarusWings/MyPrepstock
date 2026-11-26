@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // The no-Google check (scripts/check-android-deps.mjs) and the committed native configuration
 // (docs/architecture.md 19 T3). The Gradle run itself is exercised by the android CI job.
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import config from '../../../capacitor.config';
@@ -9,6 +10,7 @@ import {
   checkMergedManifest,
   declaredPermissions,
   findForbiddenDependencies,
+  findLocalLibraries,
 } from '../../../scripts/check-android-deps.mjs';
 
 // Paths are relative to app/ (vitest runs from there).
@@ -59,6 +61,36 @@ describe('findForbiddenDependencies', () => {
   it('does not match look-alike groups', () => {
     expect(findForbiddenDependencies('+--- com.google.android.gmsx:thing:1.0')).toEqual([]);
     expect(findForbiddenDependencies('+--- org.com.google.firebase:x:1.0')).toEqual([]);
+  });
+});
+
+describe('the groups and local libraries the review found missing (m12)', () => {
+  it('finds Play Core, install referrer, data transport and ODML', () => {
+    const report = `${CLEAN_REPORT}
++--- com.google.android.play:review:2.0.2
++--- com.android.installreferrer:installreferrer:2.2
++--- com.google.android.datatransport:transport-api:3.2.0
+\\--- com.google.android.odml:image:1.0.0-beta1`;
+    expect(findForbiddenDependencies(report)).toEqual([
+      'com.android.installreferrer:installreferrer',
+      'com.google.android.datatransport:transport-api',
+      'com.google.android.odml:image',
+      'com.google.android.play:review',
+    ]);
+  });
+
+  it('fails on any file in app/libs or the Cordova plugins libs folder', () => {
+    const root = mkdtempSync(join(tmpdir(), 'mp-android-'));
+    expect(findLocalLibraries(root)).toEqual([]);
+    mkdirSync(join(root, 'app/libs'), { recursive: true });
+    expect(findLocalLibraries(root)).toEqual([]);
+    writeFileSync(join(root, 'app/libs/thing.aar'), 'x');
+    mkdirSync(join(root, 'capacitor-cordova-android-plugins/libs/sub'), { recursive: true });
+    writeFileSync(join(root, 'capacitor-cordova-android-plugins/libs/sub/x.jar'), 'x');
+    expect(findLocalLibraries(root)).toEqual([
+      'app/libs/thing.aar',
+      'capacitor-cordova-android-plugins/libs/sub/x.jar',
+    ]);
   });
 });
 

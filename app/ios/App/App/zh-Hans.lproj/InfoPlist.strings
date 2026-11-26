@@ -1,0 +1,3 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* 应用首次请求相机时由 iOS 显示（扫描条形码）。 */
+"NSCameraUsageDescription" = "MyPrepstock 使用相机扫描物资上的条形码。图像只保存在此设备上。";

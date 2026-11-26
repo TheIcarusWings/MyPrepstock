@@ -78,7 +78,9 @@
   },
   "language": {
     "row": "Idioma",
-    "sheet": "Idioma"
+    "sheet": "Idioma",
+    "reviewNote": "Esta tradução ainda não foi revista por um falante nativo. Viu algo errado?",
+    "reviewLink": "Diga-nos."
   },
   "units": {
     "row": "Unidades",
@@ -143,7 +145,7 @@
     "printDetail": "PDF, A4, agrupado por local"
   },
   "privacy": {
-    "text": "O seu inventário fica neste dispositivo. Não há conta nem análises. Só os números dos códigos de barras são enviados para o Open Food Facts, para procurar nomes de produtos.",
+    "text": "O seu inventário fica neste dispositivo. Não há conta nem análises. Para procurar o nome de um produto, a app envia ao Open Food Facts o número do código de barras, o idioma, o nome e a versão da app, e os dados técnicos habituais de um pedido na internet. Nunca o seu inventário.",
     "lookup": "Procurar nomes de produtos online",
     "lookupDetail": "Desligado: cada código novo é nomeado à mão"
   },

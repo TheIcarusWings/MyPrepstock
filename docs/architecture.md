@@ -373,7 +373,7 @@ Shape in `types.ts`. T6 supplies the Portugal values (`waterMlPerPersonPerDay`, 
    - `day`: the user picked an exact day. Shown as "30 Nov 2027" everywhere.
    - `none`: `expiryDate = null`. Shown as "No expiry".
 5. **A batch is expired** when `today > expiryDate`, i.e. `daysLeft < 0`. On the expiry date itself `daysLeft = 0` and the batch is "within 7 days".
-6. **Time-zone changes and travel** do not alter stored dates. `today` follows the device zone, so `daysLeft` can shift by one while travelling; that is correct behaviour. Notifications are scheduled at local wall-clock time and re-planned on resume (§10.3), so they follow the device zone and daylight-saving changes.
+6. **Time-zone changes and travel** do not alter stored dates. `today` follows the device zone, so `daysLeft` can shift by one while travelling; that is correct behaviour. Notifications are scheduled at local wall-clock time and re-planned on resume (§10.3), so they follow the device zone and daylight-saving changes. The scheduler stores the zone and offset it scheduled in and reschedules everything when they change (checked at start, on resume and every minute while the app is open).
 7. **Clock set wrong:** `updatedAt` is forced to increase (§7.2); nothing else depends on instants.
 
 ---
@@ -1148,6 +1148,8 @@ reconcile(reason):
         pending = backend.getPending()
         cancel  pending ids not in wanted                          // includes orphans from older versions
         schedule wanted items that are not pending, or whose contentHash differs from the stored row
+            (contentHash covers title, body, fireAtLocal, the absolute instant and the route)
+        if the device zone or UTC offset differs from notificationState.scheduledZone: schedule all wanted
         store wanted in `reminders` with state 'scheduled'
     else:
         cancel all pending
@@ -1165,6 +1167,7 @@ reconcile(reason):
 | Settings change | thresholds, time of day, intervals, switches, language: immediately |
 | Permission change | after `enableReminders()`, and on resume when `checkPermission()` differs from `lastKnownPermission` |
 | Local midnight | timer while the app is open |
+| Time-zone change | the zone and UTC offset are compared every minute while the app is open and on resume; a change forces a full reschedule |
 | Reboot | the plugin restores its pending alarms after boot on Android (it declares `RECEIVE_BOOT_COMPLETED`); iOS keeps pending requests across reboots. No app code runs at boot; the next app open reconciles. T17 verifies the restore on a real de-Googled device and documents the result. |
 
 #### 10.3.5 Permission flow
@@ -1245,7 +1248,7 @@ else continue
 ```
 
    `findRestorable` picks the newest file that parses, validates (§10.5.4) and has at least one product or a completed onboarding; it tries `latest.json`, then the daily files newest first. `restore` runs `dump.replaceAll(data)` in one transaction, keeps this device's `deviceId`, then triggers a notification reconcile.
-7. **Delete all data** removes every snapshot file, clears every store, and re-seeds.
+7. **Delete all data** stops the snapshot writer and waits for a write in flight, removes every snapshot file and lists the folder again (failing if anything is left), and only then clears every store and re-seeds, with snapshot writes held back throughout (`BackupService.wipe`). It then cancels pending notifications, removes delivered ones and empties the share cache. A failed step is reported with a retry; success is shown only when every step has checked its result.
 
 ### 10.5 Export and import
 
@@ -1344,8 +1347,10 @@ Numbers use `.` and no thousands separators in every language. A text cell that 
 | Batch matched, quantities or dates differ | the side with the later `updatedAt` wins | local kept **and** the imported batch is inserted as a separate batch with a new id (it is not merged, even with an equal merge key: this is the documented "can duplicate stock" case) |
 | Imported live batch with no local match | inserted | inserted |
 | Local batch not in the file | kept | kept |
-| Imported tombstone for a row that is live locally | applied only if its `deletedAt` is later than the local `updatedAt` | ignored |
+| Imported tombstone for a row that is live locally | applied only if its `deletedAt` is later than the local `updatedAt` (for a product: later than the product's and every live batch's `updatedAt`; its live batches are deleted with it) | ignored |
+| Imported live row whose id is a tombstone locally (used up, donated, discarded or deleted here) | stays deleted unless the imported `updatedAt` is later than the local `deletedAt`; then it comes back | inserted |
 
+- A product deleted locally whose id is in the file is classified as a **Conflict** (reason `quantity`, or `both`), not as New. An imported product tombstone that Keep newest would apply is listed as a Conflict too; one it would ignore is not listed. A batch matched to a local tombstone by id is never matched to another batch by merge key.
 - CSV rows have no reliable timestamps when edited by hand; a CSV row without `updated_at` counts as older than local data, so under Keep newest it only adds what is missing.
 - Imported `stockEvents` and `kitReviews` are inserted when their id is not present locally (history is a union). Each batch the import inserts or changes also gets an `import` event.
 - Everything is one transaction through `data/write.ts`; any failure rolls back and shows "Nothing was imported".
@@ -1354,7 +1359,7 @@ Numbers use `.` and no thousands separators in every language. A text cell that 
 
 #### 10.5.4 Validation
 
-Per row: the JSON Schema, then `domain/validation.ts` invariants (§4), then referential checks inside the file (batch → product, product → category, batch → location; a dangling reference is an `invalid` file). Strings are length-checked and control characters are stripped. A file is accepted or rejected as a whole; the error screen names the first problem ("Row 14 of batches: expiry date is not a date").
+Per row: the JSON Schema, then `domain/validation.ts` invariants (§4), then referential checks inside the file (batch → product, product → category, batch → location; a dangling reference is an `invalid` file). Strings are length-checked and control characters are stripped. A file is accepted or rejected as a whole; the error screen names the first problem ("Row 14 of batches: expiry date is not a date"). The cross-row rules are those of the write path, for **live rows only** (a tombstone never conflicts): one live product per barcode, unique live category and location names, live product → live category, live batch → live product and live location, at most one kit review in progress. References that can be repaired safely are repaired instead of rejected: a missing or deleted `usualLocationId` or `settings.lastUsedLocationId` becomes `null`, and a stock event pointing at no product or batch of the file is dropped. Ids match `^[A-Za-z0-9_-]{1,64}$`. Every check is linear in the file size, and the import yields to the UI between steps.
 
 ### 10.6 PDF sheet
 
@@ -1666,7 +1671,7 @@ Rules:
 
 **Locale model** (`domain/languages.ts`, the single source of truth). v1 has ten languages: `en`, `pt-PT`, `es`, `fr`, `de`, `it`, `pl`, `ru`, `ja`, `zh-Hans` (no pt-BR). Each has its code (the stored `Settings.language`), its native name ("Deutsch", "Русский", "日本語", "简体中文", never translated), a BCP 47 tag for `Intl` (`en-GB`, `de-DE`, `zh-Hans-CN` …), a script (`latin`, `cyrillic`, `cjk`) and a direction (all `ltr`; the field exists for a future RTL language). `Language` is derived from the list; the export schema's enum, the settings validation, the picker, detection, fonts and the PDF path all read it.
 
-**Offered languages** (`i18n/languages.ts`). A build offers the languages in `VITE_LANGS` (`en,pt-PT,de` or `all`; default `en,pt-PT`; English is always in). A store build (`vite build` without the test flags) also drops every locale still marked untranslated (§14.5), with a build warning, so production never shows English under another language's name. Until T32 ships real translations, production offers en and pt-PT only. The Vite plugin `scripts/language-packs.ts` computes the list and injects it as `__MP_LANGUAGES__`, with each locale's status as `__MP_LANGUAGE_STATUS__`. A stored language the build does not offer (a backup from a dev build) is kept in settings and shown as English.
+**Offered languages** (`i18n/languages.ts`). A build offers the languages in `VITE_LANGS` (`en,pt-PT,de` or `all`; default all ten, which is what production ships since 25 Nov 2026; English is always in). A store build (`vite build` without the test flags) also drops every locale still marked untranslated (§14.5), with a build warning, so production never shows English under another language's name. All ten are translated, so production offers all ten; `en` and `pt-PT` are bundled and precached (`BUNDLED_LANGUAGES`), the other eight are lazy packs that are not precached. The Vite plugin `scripts/language-packs.ts` computes the list and injects it as `__MP_LANGUAGES__`, with each locale's status as `__MP_LANGUAGE_STATUS__`. A stored language the build does not offer (a backup from a dev build) is kept in settings and shown as English.
 
 **Device language on first run** (`matchLanguage`): the first device locale that maps to an offered language wins, else English. `es-MX` → `es`, `pt-BR` → `pt-PT`, `zh-CN`, `zh-SG` and `zh-Hans-*` → `zh-Hans`; Traditional Chinese (`zh-TW`, `zh-HK`, `zh-Hant-*`) has no match and falls through to the next locale. The country preset is independent (region PT → `pt`, else `custom`, `docs/presets.md`).
 
@@ -1733,7 +1738,9 @@ Other languages use their own CLDR data through `Intl` with the language's tag (
 1. A change that adds an `en` key adds the `pt-PT` key in the same commit, then runs `npm run i18n:placeholders`, which rewrites every placeholder locale from `en`. The parity test (`i18n/parity.test.ts`) compares the files, the key sets and the ICU argument names of every **translated** locale with `en` and fails on any difference; untranslated locales are reported, not failed.
 2. Feature tasks write a careful first pt-PT translation in European Portuguese (the Dashboard-PT artboard is the reference for vocabulary: Painel, Inventário, Ler código, Validades, Definições, Sem ligação, agregado). T22 reviews every string.
 3. **Placeholder locales.** Each new language starts as copies of the `en` files with `"_status": "untranslated"` as their first key (`scripts/placeholder-locales.mjs`). The app runs in that language showing English (never keys); the picker marks it "(untranslated)" in dev and test-flag builds; a store build never offers it. A locale counts as translated when none of its files carries the marker.
-4. **Translating a placeholder locale (T32).** Translate each file of `i18n/locales/<code>/` in place, keeping keys and ICU arguments (plural categories per CLDR: `pl` and `ru` need `one`, `few`, `many`, `other`; `ja` and `zh-Hans` only `other`), and delete the `_status` line of each finished file. **Tab labels** have two keys each: `common:nav.<tab>` is the full name (screen title and the tab's accessible name) and `common:nav.tabShort.<tab>` is the word shown in the tab bar, where five iOS tabs get about 70 px each at 360 px: give a short word when the full name is longer than about 9 Latin characters (German: "Ablaufende Artikel" → "Ablauf", "Einstellungen" → "Optionen"); `tests/e2e/tab-labels.spec.ts` checks one line per label (T20). When no file has it, the parity test checks the locale strictly and a store build with that code in `VITE_LANGS` offers it. Set `VITE_LANGS` in the release build to the languages to ship.
+4. **Translating a placeholder locale (T32).** Translate each file of `i18n/locales/<code>/` in place, keeping keys and ICU arguments (plural categories per CLDR: `pl` and `ru` need `one`, `few`, `many`, `other`; `ja` and `zh-Hans` only `other`), and delete the `_status` line of each finished file. **Tab labels** have two keys each: `common:nav.<tab>` is the full name (screen title and the tab's accessible name) and `common:nav.tabShort.<tab>` is the word shown in the tab bar, where five iOS tabs get about 70 px each at 360 px: give a short word when the full name is longer than about 9 Latin characters (German: "Ablaufende Artikel" → "Ablauf", "Einstellungen" → "Optionen"); `tests/e2e/tab-labels.spec.ts` checks one line per label (T20). When no file has it, the parity test checks the locale strictly and a store build with that code in `VITE_LANGS` offers it. `VITE_LANGS` stays an override (for example `en,pt-PT` for a smaller build); the default is all ten.
+
+**Community review note.** `LANGUAGE_INFO[code].reviewed` is `true` for `en` and `pt-PT` and `false` for the eight machine-translated languages. While the active language is not reviewed, Settings → Language shows, under the list, "This translation hasn't been reviewed by a native speaker yet. Spot something? Tell us." (`settings:language.reviewNote` and `reviewLink`, in all ten locales); the link opens the GitHub issues page through `PlatformService.openExternal`. Set `reviewed: true` when a native review lands and the note disappears for that language.
 5. **Adding an eleventh language.** Add its entry to `LANGUAGE_CODES` and `LANGUAGE_INFO` in `domain/languages.ts` (code, native name, BCP 47 tag, script, direction) and to the written-out list in `services/exportImport/schema.ts` (a compile-time check keeps them equal; then `npm run gen:schema`), add the code to `PACK_LANGUAGES` in `scripts/placeholder-locales.mjs`, run `npm run i18n:placeholders`, and check `languageForTag` maps its device tags. A new script needs its fonts (§14.7). No other code changes. A right-to-left language also needs `dir: 'rtl'` and a layout review.
 
 ### 14.6 Country presets and their texts
@@ -1757,7 +1764,7 @@ Preset **data** (`presets/pt.ts`) holds numbers, ids, the source URL and i18n **
 
 | # | Call | When | Sent | Platforms |
 |---|---|---|---|---|
-| N1 | `GET https://world.openfoodfacts.org/api/v3.6/product/{barcode}.json?fields=…` | a barcode unknown to this device is scanned or typed, or the pending queue drains; only while "Look up product names online" is on | the barcode; the app name and version (User-Agent on native, query parameters on the PWA); the IP address, as with any request | all |
+| N1 | `GET https://world.openfoodfacts.org/api/v3.6/product/{barcode}.json?fields=…` | a barcode unknown to this device is scanned or typed, or the pending queue drains; only while "Look up product names online" is on | the barcode; the app language (`lc`) and the field list; the app name and version (User-Agent with a generic contact address on native, query parameters on the PWA); the IP address and the HTTP stack's own headers (on the PWA the browser's User-Agent, `Accept-Language`, `Origin`), as with any request. A barcode is sent again only after months: "not found" is retried after 30 days, a found entry is refreshed once at 180 days | all |
 
 That is the complete list for the native apps. **There is no N2.**
 
@@ -1873,7 +1880,7 @@ frame-ancestors 'none'
 | E16 | Snapshot | three failed writes | line on Export & import (§10.4.5) |
 | E17 | Tip purchase | `failed` | "The purchase did not go through. You were not charged." |
 | E18 | PWA | new version waiting | toast "Update ready" + Reload (T25) |
-| E19 | Delete all data | — | two-step confirmation: a sheet offering "Export a backup first" and "Delete everything", then a destructive alert "Yes, delete". Runs `operations/deleteAllData`, removes snapshots, cancels notifications, returns to Welcome |
+| E19 | Delete all data | — | two-step confirmation: a sheet offering "Export a backup first" and "Delete everything", then a destructive alert "Yes, delete". Removes the snapshot files first, then runs `operations/deleteAllData`, cancels pending and delivered notifications and empties the share cache (§10.4 rule 7); any failure shows "Could not delete everything. Try again." with the alert still open; returns to Welcome |
 | E20 | Anything unexpected | uncaught error in a page | error boundary: "Something went wrong on this screen" + Reload; the tab bar stays usable. Nothing is reported anywhere |
 
 ---

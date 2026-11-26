@@ -8,7 +8,8 @@
 //     import or restore (rule 4);
 //   - safety: never written for an empty database; atomic writes; failures retried at the next
 //     trigger and surfaced after three in a row (rule 5);
-//   - restore detection and restore (rule 6); Delete all data removes the files (rule 7).
+//   - restore detection and restore (rule 6); Delete all data removes the files first, then the
+//     database, with writes held back and a write in flight awaited (rule 7, `wipe`).
 import { latestChangeSeq } from '../../data/changeLog';
 import type { Clock } from '../../data/clock';
 import { buildExportFile, replaceAll } from '../../data/dump';
@@ -201,6 +202,24 @@ export function createBackupService(deps: BackupDeps): BackupService {
       if (!files.supported) return;
       clearTimers();
       for (const f of await files.list()) await files.remove(f.name);
+      const left = await files.list();
+      if (left.length > 0) throw new Error(`Snapshot files left: ${left.map((f) => f.name).join(', ')}`);
+    },
+
+    async wipe(clearDatabase: () => Promise<void>): Promise<void> {
+      // §10.4 rule 7, E19. No snapshot may be written while the data goes or after it, and no
+      // snapshot may outlive the data: the files go first, then the database.
+      const wasRunning = unsubscribe.length > 0;
+      service.stop();
+      try {
+        await service.suspendWhile(async () => {
+          await service.removeAll();
+          await clearDatabase();
+          await service.removeAll(); // nothing was written in between; checked, not assumed
+        });
+      } finally {
+        if (wasRunning) service.start();
+      }
     },
 
     async preUpgradeCopy(oldVersion: number): Promise<void> {
@@ -227,9 +246,10 @@ export function createBackupService(deps: BackupDeps): BackupService {
     },
 
     async suspendWhile<T>(fn: () => Promise<T>): Promise<T> {
-      await chain; // let a write in progress finish first
+      // Held back first, so no write can start; then a write already running finishes.
       suspended += 1;
       try {
+        await chain;
         return await fn();
       } finally {
         suspended -= 1;

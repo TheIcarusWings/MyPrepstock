@@ -14,7 +14,7 @@ import { initReactI18next } from 'react-i18next';
 import {
   LANGUAGE_CODES,
   LANGUAGE_INFO,
-  SHIPPED_LANGUAGES,
+  BUNDLED_LANGUAGES,
   type Language,
 } from '../domain/languages';
 import { applyScriptFonts, scriptFontUrls } from './fonts';
@@ -48,7 +48,7 @@ export { PSEUDO_LOCALE, pseudoLocalize, setPseudoLocale } from './pseudo';
 /** The languages with bundled, precached files; the others are language packs (i18n/packs.ts). */
 type ShippedLanguage = 'en' | 'pt-PT';
 const isShipped = (language: string): language is ShippedLanguage =>
-  (SHIPPED_LANGUAGES as readonly string[]).includes(language);
+  (BUNDLED_LANGUAGES as readonly string[]).includes(language);
 
 export const DEFAULT_LANGUAGE: Language = 'en';
 export const DEFAULT_NS = 'common';
@@ -227,7 +227,7 @@ function ensureLanguage(language: Language): Promise<void> {
 export function loadNamespaces(namespaces: readonly LazyNamespace[]): Promise<void> {
   for (const ns of namespaces) requested.add(ns);
   return Promise.all([
-    ...namespaces.flatMap((ns) => SHIPPED_LANGUAGES.map((language) => loadOne(language, ns))),
+    ...namespaces.flatMap((ns) => BUNDLED_LANGUAGES.map((language) => loadOne(language, ns))),
     loadPackNamespaces(active, namespaces),
   ]).then(() => undefined);
 }

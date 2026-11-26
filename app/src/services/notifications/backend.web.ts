@@ -12,6 +12,7 @@ export function createWebNotificationBackend(): NotificationBackend {
     getPending: async () => [],
     schedule: async () => undefined,
     cancel: async () => undefined,
+    clearDelivered: async () => undefined,
     onAction: () => () => undefined,
   };
 }

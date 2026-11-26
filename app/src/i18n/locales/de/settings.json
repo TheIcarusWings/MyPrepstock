@@ -78,7 +78,9 @@
   },
   "language": {
     "row": "Sprache",
-    "sheet": "Sprache"
+    "sheet": "Sprache",
+    "reviewNote": "Diese Übersetzung wurde noch nicht von Muttersprachlern geprüft. Etwas aufgefallen?",
+    "reviewLink": "Sag es uns."
   },
   "units": {
     "row": "Einheiten",
@@ -143,7 +145,7 @@
     "printDetail": "PDF, A4, nach Lagerort gruppiert"
   },
   "privacy": {
-    "text": "Dein Vorrat bleibt auf diesem Gerät. Es gibt kein Konto und keine Analyse. Nur Barcode-Nummern gehen an Open Food Facts, um Produktnamen nachzuschlagen.",
+    "text": "Dein Vorrat bleibt auf diesem Gerät. Es gibt kein Konto und keine Analyse. Um einen Produktnamen nachzuschlagen, sendet die App an Open Food Facts die Barcode-Nummer, Sprache, Name und Version der App und die üblichen technischen Daten einer Internetanfrage. Nie deinen Vorrat.",
     "lookup": "Produktnamen online nachschlagen",
     "lookupDetail": "Aus: Jeder neue Barcode wird von Hand benannt"
   },

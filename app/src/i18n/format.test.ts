@@ -37,10 +37,11 @@ describe('formatting locale', () => {
     expect(getFormatLocale('pt-PT', ['en-US'])).toBe('pt-PT');
     expect(getFormatLocale('pt-PT', ['pt-BR'])).toBe('pt-PT');
   });
-  it('detects the app language from the device: pt* is pt-PT, anything else en', () => {
+  it('detects the app language from the device: pt* is pt-PT, an offered one is itself, else en', () => {
     expect(detectLanguage(['pt-BR'])).toBe('pt-PT');
     expect(detectLanguage(['pt'])).toBe('pt-PT');
-    expect(detectLanguage(['fr-FR'])).toBe('en');
+    expect(detectLanguage(['fr-FR'])).toBe('fr');
+    expect(detectLanguage(['nl-NL'])).toBe('en');
     expect(detectLanguage([])).toBe('en');
   });
 });

@@ -28,12 +28,12 @@ answers are in [`app-privacy-answers.md`](app-privacy-answers.md).
 | Signing | `project.pbxproj` (`CODE_SIGN_STYLE`) | Automatic, **no team set** (you choose it in D.4) |
 | Privacy manifest | `App/PrivacyInfo.xcprivacy`, in the App target's Copy Bundle Resources | no tracking, no collected data, one required-reason API (section H) |
 | Encryption | `Info.plist` | `ITSAppUsesNonExemptEncryption = NO` (standard HTTPS only) |
-| Usage strings | `Info.plist`, `en.lproj/` and `pt-PT.lproj/InfoPlist.strings` | camera only, EN and PT (notifications need none) |
-| Languages | `Info.plist` (`CFBundleLocalizations`), project known regions | en, pt-PT (section G) |
+| Usage strings | `Info.plist`, `en.lproj/` and `pt-PT.lproj/InfoPlist.strings` | camera only, all ten languages (notifications need none) |
+| Languages | `Info.plist` (`CFBundleLocalizations`), project known regions | all ten (section G) |
 | App icon, launch screen | `App/Assets.xcassets`, `Base.lproj/LaunchScreen.storyboard` | T23 |
 | Tip products (local test file) | `App/Tips.storekit` | section F |
 | Screenshots | `docs/release/screenshots/ios/{en,pt-PT}/` | 6.9" (1320 × 2868), six per language |
-| Store texts | `docs/release/app-store-metadata/` | EN and PT |
+| Store texts | `docs/release/app-store-metadata/` | all ten languages (T34) |
 
 ## A. Apple account and agreements (once)
 
@@ -89,15 +89,20 @@ answers are in [`app-privacy-answers.md`](app-privacy-answers.md).
 ## C. Store listing (Claude drafts, you paste)
 
 Texts: [`app-store-metadata/`](app-store-metadata/README.md). Paste each file's content into the
-field named in that README. Do it once for English and once for Portuguese (Portugal).
+field named in that README. Do it once per language: ten in all (the folder to App Store Connect
+language mapping is in that README: `en`, `pt-PT`, `es-ES`, `fr-FR`, `de-DE`, `it`, `pl`, `ru`, `ja`,
+`zh-Hans`). In App Store Connect add each language first (language menu at the top right of the
+version page), then paste. The eight translations other than English and Portuguese say "community
+review welcome" in their description. `ru` deliberately does not mention tips (Apple's tip jar may not
+work for users in Russia).
 
-1. **[CLAUDE]** Drafts in EN and PT: name, subtitle, promotional text, description, keywords,
-   What's New, review notes. Limits checked with `npm run check:store-metadata` in `app/`.
+1. **[CLAUDE]** Drafts in all ten languages (review notes in English only): name, subtitle,
+   promotional text, description, keywords, What's New. Limits checked with `npm run check:store-metadata` in `app/`.
 2. **[YOU]** Read the drafts once. Change anything that does not sound like you; then run the check
    again (or ask Claude to).
 3. **[YOU]** On the version page (iOS App → 1.0 Prepare for Submission), for each language:
    - **Screenshots:** iPhone **6.9" Display**: upload the six files of
-     `docs/release/screenshots/ios/en/` (or `pt-PT/`) in file-name order (01 to 06). Smaller iPhone
+     `docs/release/screenshots/ios/en/` (or `pt-PT/`; the other eight languages have no screenshots yet, so use the English set there until they exist) in file-name order (01 to 06). Smaller iPhone
      sizes are scaled from these. No iPad screenshots (iPhone only). Regenerate with
      `npm run store:screenshots` in `app/` if the UI changes.
    - **Promotional Text, Description, Keywords, Support URL, Marketing URL:** from the language's
@@ -105,7 +110,8 @@ field named in that README. Do it once for English and once for Portuguese (Port
    - **What's New:** not shown for a first version; keep `whats-new.txt` for 1.0.1.
 4. **[YOU]** App Information, for each language: **Name** (`name.txt`), **Subtitle**
    (`subtitle.txt`), and **Privacy Policy URL** (`urls.txt`).
-   Check first that the privacy policy (`https://myprepstock.com/privacy` and `/pt/privacy`) and
+   Check first that the privacy policy (`https://myprepstock.com/privacy` and `/pt/privacy`, `/es/privacy`
+   and so on for each language) and
    support pages are live and say what [`app-privacy-answers.md`](app-privacy-answers.md) says.
 5. **[YOU]** **App Privacy:** answer exactly as in
    [`app-privacy-answers.md`](app-privacy-answers.md) section 1 → **"Data Not Collected"**, then
@@ -142,7 +148,7 @@ npx cap open ios       # opens ios/App/App.xcodeproj in Xcode
 ```
 
 1. **[YOU]** Run the commands above. `npm run build` must be the production build (no test flags);
-   it ships English and Portuguese only (section G).
+   it ships all ten languages (section G).
 2. **[YOU]** Wait for Xcode to finish "Resolving Package Graph". If it fails: File → Packages →
    **Reset Package Caches**. If it reports "Missing package product 'CordovaPluginPurchase'", run
    `npx cap sync ios` again.
@@ -277,22 +283,24 @@ connected to Xcode; no Apple account, no sandbox tester, no money.
 
 ## G. Languages
 
-The app ships the languages the production build offers: **English and Portuguese (Portugal)**
-until T32 translates more (`docs/architecture.md` §14.1). iOS must be told the same list:
+The app ships the languages the production build offers: **all ten** (`en`, `pt-PT`, `es`, `fr`,
+`de`, `it`, `pl`, `ru`, `ja`, `zh-Hans`; `docs/architecture.md` §14.1). iOS is told the same list:
 
-- `Info.plist` → `CFBundleLocalizations`: `en`, `pt-PT`.
+- `Info.plist` → `CFBundleLocalizations`: all ten codes.
 - Project → Info → Localizations (`knownRegions` in `project.pbxproj`): English (development
-  language), Base, Portuguese (Portugal).
-- `en.lproj/` and `pt-PT.lproj/InfoPlist.strings`: the camera usage text in each language.
+  language), Base, Portuguese (Portugal), Spanish, French, German, Italian, Polish, Russian,
+  Japanese, Chinese (Simplified).
+- `<code>.lproj/InfoPlist.strings` for each of the ten: the camera usage text in each language.
 
 This list matters beyond the App Store page: iOS picks the app's language from it, and the
 WebView's `navigator.language` (which the app uses to detect the language) follows that choice. A
 language missing here falls back to English on the device even if the web build contains it.
 
-**Adding a language when T32 enables it** **[CLAUDE]**, in one change, for each new code
-(`es`, `fr`, `de`, `it`, `pl`, `ru`, `ja`, `zh-Hans`):
+**Adding a further language** **[CLAUDE]**, in one change, for each new code (items 1 to 5 are done for the ten above;
+item 6, adding the localisations in App Store Connect, is yours):
 
-1. Add the code to `VITE_LANGS` of the release build (§14.5 item 4).
+1. Nothing to set when the code is in `LANGUAGE_CODES`: the `VITE_LANGS` default offers every
+   language that is translated (§14.5 item 4).
 2. Create `app/ios/App/App/<code>.lproj/InfoPlist.strings` with the translated
    `NSCameraUsageDescription` (same key and comment style as the `pt-PT` file).
 3. `project.pbxproj`: add a `PBXFileReference` for it (name `<code>`, path
@@ -300,7 +308,8 @@ language missing here falls back to English on the device even if the web build 
    to `knownRegions` (quoted if it contains a hyphen). In Xcode the same is: Project → Info →
    Localizations → **+**, tick only `InfoPlist.strings`.
 4. `Info.plist` → `CFBundleLocalizations`: add the code.
-5. `docs/release/app-store-metadata/<code>/` with the six text files and `urls.txt`, then
+5. `docs/release/app-store-metadata/<App Store Connect code>/` with the six text files and `urls.txt`
+   (add the code to `REQUIRED_LOCALES` in `app/scripts/check-store-metadata.mjs`), then
    `npm run check:store-metadata`; screenshots in `docs/release/screenshots/ios/<code>/`.
 6. **[YOU]** Add the localisation in App Store Connect (Spanish (Spain), French, German, Italian,
    Polish, Russian, Japanese, Chinese (Simplified)) and paste the texts and screenshots.

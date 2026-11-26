@@ -1,0 +1,1 @@
+Erste Version. Erfasse den Notvorrat deines Haushalts, sieh, für wie viele Tage er reicht, und rotiere Vorräte vor dem Ablauf. Funktioniert offline, ohne Konto.

@@ -132,7 +132,7 @@ describe('Settings: the rows of the artboards', () => {
       'Off: every new barcode is named by hand',
     );
     expect(screen.getByTestId('privacy-text')).toHaveTextContent(
-      'Your inventory stays on this device. There is no account and no analytics. Only barcode numbers are sent to Open Food Facts, to look up product names.',
+      'Your inventory stays on this device. There is no account and no analytics. To look up a product name, the app sends Open Food Facts the barcode number, the app’s language, name and version, and the usual technical data of a web request. Never your inventory.',
     );
     const page = screen.getByTestId('page-settings').textContent ?? '';
     expect(page).not.toMatch(/sync|coming soon|backup, coming/i);
@@ -203,6 +203,39 @@ describe('Appearance, language and units apply at once', () => {
     );
     expect(root.lang).toBe('pt-PT');
     expect((await app.services().repositories.settings.get()).language).toBe('pt-PT');
+  });
+
+  it('shows the community review note for an unreviewed language only, with a link to the issues', async () => {
+    const app = await openSettings();
+    // English is reviewed: no note.
+    clickId('row-language');
+    await screen.findByRole('radio', { name: 'Deutsch' });
+    expect(screen.queryByTestId('language-review-note')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('radio', { name: 'Deutsch' }));
+    await waitFor(() => expect(root.lang).toBe('de'), { timeout: 5000 });
+    // German is not: the note shows, in German, under the list.
+    clickId('row-language');
+    const note = await screen.findByTestId('language-review-note', {}, { timeout: 5000 });
+    expect(note).toHaveTextContent(
+      'Diese Übersetzung wurde noch nicht von Muttersprachlern geprüft.',
+    );
+    fireEvent.click(within(note).getByTestId('language-review-link'));
+    expect(app.platform.calls.opened).toEqual([
+      'https://github.com/TheIcarusWings/MyPrepstock/issues',
+    ]);
+    // Back to a reviewed language: the note is gone.
+    fireEvent.click(screen.getByRole('radio', { name: 'Português (Portugal)' }));
+    await waitFor(() => expect(root.lang).toBe('pt-PT'), { timeout: 5000 });
+    await waitFor(
+      async () => expect((await app.services().repositories.settings.get()).language).toBe('pt-PT'),
+      { timeout: 5000 },
+    );
+    await waitFor(() => expect(screen.getByTestId('row-language')).toHaveTextContent('Português'), {
+      timeout: 5000,
+    });
+    clickId('row-language');
+    await screen.findByRole('radio', { name: 'Deutsch' });
+    expect(screen.queryByTestId('language-review-note')).not.toBeInTheDocument();
   });
 
   it('changes the units at once: the daily needs follow', async () => {
@@ -642,7 +675,10 @@ describe('Reminders (wired to settings and the scheduler)', () => {
     fireEvent.click(screen.getByRole('switch', { name: 'Allow reminders' }));
     await waitFor(() => expect(app.notifications().calls.requests).toBe(1));
     await waitFor(() =>
-      expect(screen.getByRole('switch', { name: 'Allow reminders' })).toHaveAttribute('aria-checked', 'true'),
+      expect(screen.getByRole('switch', { name: 'Allow reminders' })).toHaveAttribute(
+        'aria-checked',
+        'true',
+      ),
     );
     const keys = () => [...app.notifications().pending.values()].map((i) => i.extra.key);
     await waitFor(() => expect(keys()).toContain('exp:2027-03-31:30'));
@@ -670,9 +706,13 @@ describe('Reminders (wired to settings and the scheduler)', () => {
     expect(first).toHaveAttribute('aria-disabled', 'true');
     expect(first).toHaveAttribute('aria-checked', 'true');
     fireEvent.click(first);
-    expect((await app.services().repositories.settings.get()).alertThresholds[0].enabled).toBe(true);
+    expect((await app.services().repositories.settings.get()).alertThresholds[0].enabled).toBe(
+      true,
+    );
     expect(
-      screen.getByRole('switch', { name: 'Full kit review reminder, inactive while notifications are off' }),
+      screen.getByRole('switch', {
+        name: 'Full kit review reminder, inactive while notifications are off',
+      }),
     ).toHaveAttribute('aria-disabled', 'true');
     expect(screen.getByTestId('row-kit-review')).toHaveTextContent('Every 6 months · next');
     expect(screen.getByTestId('denied-foot')).toHaveTextContent(
@@ -816,7 +856,10 @@ describe('Delete all data (E19)', () => {
   });
 
   it('cancels every pending notification', async () => {
-    const app = await openSettings({ seed: 'sample', platform: { platform: 'ios', capabilities: NATIVE_CAPABILITIES.ios } });
+    const app = await openSettings({
+      seed: 'sample',
+      platform: { platform: 'ios', capabilities: NATIVE_CAPABILITIES.ios },
+    });
     await app.services().notifications.enableReminders();
     expect(app.notifications().pending.size).toBeGreaterThan(0);
     clickId('delete-all');
@@ -826,5 +869,32 @@ describe('Delete all data (E19)', () => {
     });
     await screen.findByTestId('page-welcome');
     await waitFor(() => expect(app.notifications().pending.size).toBe(0));
+  });
+
+  it('reports a snapshot file it could not remove, keeps the data, and the retry finishes (M4)', async () => {
+    const app = await openSettings({ seed: 'sample' });
+    await app.services().backup.flush();
+    await app.services().backup.whenIdle();
+    expect(app.files.files.size).toBeGreaterThan(0);
+    app.files.failRemoves = 'EACCES';
+
+    clickId('delete-all');
+    fireEvent.click(await screen.findByTestId('delete-confirm'));
+    await act(async () => {
+      fireEvent.click(await screen.findByTestId('delete-yes'));
+    });
+    const alert = await screen.findByRole('alertdialog', { name: 'Delete everything?' });
+    expect(await within(alert).findByRole('alert')).toHaveTextContent('Could not delete everything. Try again.');
+    // Nothing was cleared: no snapshot can be left behind an empty database.
+    expect((await app.services().repositories.products.list()).length).toBeGreaterThan(0);
+    expect(screen.queryByTestId('page-welcome')).not.toBeInTheDocument();
+
+    app.files.failRemoves = null;
+    await act(async () => {
+      fireEvent.click(within(alert).getByTestId('delete-yes'));
+    });
+    await screen.findByTestId('page-welcome');
+    expect(await app.files.list()).toEqual([]);
+    expect(await app.services().repositories.products.list()).toHaveLength(0);
   });
 });

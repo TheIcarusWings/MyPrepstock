@@ -146,7 +146,7 @@ test('picker, placeholder locale, offline cache, Russian PDF and the Japanese pr
   expect([...hosts].filter((h) => h !== FLAGS_HOST)).toEqual([]);
 });
 
-test('production build: only en and pt-PT are offered, with no untranslated mark', async ({
+test('production build: all ten languages are offered, with no untranslated mark', async ({
   page,
 }) => {
   await page.goto(`${PROD}/`);
@@ -156,10 +156,22 @@ test('production build: only en and pt-PT are offered, with no untranslated mark
   await expect(page.getByTestId('page-preferences')).toBeVisible();
   await page.getByTestId('row-language').click();
   const radios = page.getByRole('dialog').getByRole('radio');
-  await expect(radios).toHaveCount(2);
-  await expect(radios.nth(0)).toHaveAccessibleName('English');
-  await expect(radios.nth(1)).toHaveAccessibleName('Português (Portugal)');
-  // No language pack is fetched by a build that offers none.
+  await expect(radios).toHaveCount(10);
+  const names = [
+    'English',
+    'Português (Portugal)',
+    'Español',
+    'Français',
+    'Deutsch',
+    'Italiano',
+    'Polski',
+    'Русский',
+    '日本語',
+    '简体中文',
+  ];
+  for (const [i, name] of names.entries()) await expect(radios.nth(i)).toHaveAccessibleName(name);
+  await expect(page.getByRole('dialog')).not.toContainText('untranslated');
+  // Language packs are fetched only when a language is chosen, never up front.
   const packs = await page.evaluate(() =>
     performance.getEntriesByType('resource').filter((e) => e.name.includes('/assets/i18n/')),
   );

@@ -15,7 +15,7 @@ TESTING WITHOUT A PHYSICAL BARCODE
 3. Enter the same barcode again: it is recognised from the device, also offline.
 
 NETWORK USE
-The only network request the app makes is the optional Open Food Facts product lookup (world.openfoodfacts.org). It sends only the barcode number and the app's name and version. It can be switched off in Settings > Privacy > "Look up product names online"; while it is off, or while the device is offline, nothing is sent. There is no analytics, advertising, tracking or crash reporting.
+The only network request the app makes is the optional Open Food Facts product lookup (world.openfoodfacts.org). It sends the barcode number, the app's language (the lc parameter) and the list of fields wanted, with a User-Agent giving the app's name and version and a generic contact address, plus the usual technical data of an HTTPS request (such as the IP address). It sends nothing about the user or the inventory. A barcode is looked up again only after months: an answer of "not found" after 30 days, a found product once its cached entry is 180 days old. It can be switched off in Settings > Privacy > "Look up product names online"; while it is off, or while the device is offline, nothing is sent. There is no analytics, advertising, tracking or crash reporting.
 
 NOTIFICATIONS
 Expiry and kit-review reminders are local notifications scheduled on the device. No push service is used. Onboarding never asks for permission: the app explains reminders after the first item with an expiry date is saved, and asks only if you choose to turn them on (also available in Settings > Reminders).

@@ -6,6 +6,7 @@ import {
   LANGUAGE_CODES,
   LANGUAGE_INFO,
   matchLanguage,
+  BUNDLED_LANGUAGES,
   SHIPPED_LANGUAGES,
   type Language,
 } from '../domain/languages';
@@ -20,7 +21,7 @@ const STATUS: Readonly<Partial<Record<Language, LanguageStatus>>> =
   typeof __MP_LANGUAGE_STATUS__ === 'undefined' ? {} : __MP_LANGUAGE_STATUS__;
 
 export function languageStatus(language: Language): LanguageStatus {
-  return STATUS[language] ?? (SHIPPED_LANGUAGES.includes(language) ? 'translated' : 'untranslated');
+  return STATUS[language] ?? (BUNDLED_LANGUAGES.includes(language) ? 'translated' : 'untranslated');
 }
 
 /**
