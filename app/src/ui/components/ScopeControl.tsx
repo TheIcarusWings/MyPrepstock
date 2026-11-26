@@ -8,6 +8,10 @@
 // check on the selected one.
 import { useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { ChoiceSheet } from '../pages/onboarding/ChoiceSheet';
+// The bag picker is the onboarding ChoiceSheet, styled by onboarding.css. Importing it here also
+// loads that sheet with the app shell, before Settings' overrides (settings.css), whatever chunk
+// order a lazy page brings.
+import '../pages/onboarding/onboarding.css';
 import { getAppMode } from '../theme/mode';
 import { Icon, type IconName } from './Icon';
 import './ScopeControl.css';
