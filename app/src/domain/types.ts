@@ -599,6 +599,13 @@ export interface AddFlowState {
   usualLocationId: Id | null;
   usualAnswer: 'yes' | 'notNow' | null;
   result: AddResult | null;
+  /**
+   * Go-bag G 8.5 rule 2: an entry from a bag ("Scan into Car kit", a kit gap row, "Scan next into
+   * Go-bag") starts with this location chosen; the `loc` step is skipped.
+   */
+  presetLocationId: Id | null;
+  /** A kit gap row: the checklist line (`EssentialItem.id`) a new product is linked to. */
+  essentialId: string | null;
 }
 
 export interface AddResult {
@@ -638,6 +645,10 @@ export type AddEvent =
       lastQuantity?: number;
       /** `water`: the translated default name ("Jerrican 10 L"), shown until the user types. */
       defaultName?: string;
+      /** Go-bag G 8.5 rule 2: the location chosen before the flow starts (a bag). */
+      locationId?: Id;
+      /** `manual`: a name, category and checklist line given by a kit gap row. */
+      preset?: { name: string; categoryId: Id; essentialId: string };
     }
   | { type: 'next' }
   | { type: 'back' }

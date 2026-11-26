@@ -616,3 +616,20 @@
   height: 24px;
   background: var(--mp-onpine);
 }
+
+/* ---- go-bag scope (docs/design/go-bag.md G 8.4) ---- */
+.mp-inv-baglink {
+  padding: 0 0 12px;
+}
+
+.mp-inv-bagic {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

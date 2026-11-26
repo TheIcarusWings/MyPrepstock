@@ -37,5 +37,31 @@
   },
   "language": {
     "untranslated": "(untranslated)"
+  },
+  "bag": {
+    "icon": {
+      "a11y": "Bag"
+    },
+    "target": {
+      "hours": "{count} h",
+      "days": "{count, plural, one {# day} other {# days}}"
+    },
+    "type": {
+      "home": "Go-bag at home",
+      "car": "Car kit"
+    },
+    "counted": "Counted at home",
+    "notCounted": "Not counted at home",
+    "moved": "{count, plural, one {Moved # item to the {bag}} other {Moved # items to the {bag}}}"
+  },
+  "scope": {
+    "atHome": "At home",
+    "all": "All",
+    "bags": "Bags",
+    "pick": {
+      "title": "Show"
+    },
+    "a11y": "Show readiness for",
+    "listA11y": "Show items in"
   }
 }

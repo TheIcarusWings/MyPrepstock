@@ -3,10 +3,13 @@
     "name": "Portugal",
     "basedOn": "Based on ANEPC guidance.",
     "disclaimer": "MyPrepstock is not affiliated with ANEPC.",
-    "sourceTitle": "Earthquakes: get prepared and protect yourself (ANEPC leaflet, in Portuguese)"
+    "sourceTitle": "Earthquakes: get prepared and protect yourself (ANEPC leaflet, in Portuguese)",
+    "kitName": "ANEPC kit",
+    "kitBasedOn": "Based on ANEPC's 'kit de emergência'."
   },
   "custom": {
-    "name": "Other / custom"
+    "name": "Other / custom",
+    "kitName": "Basic kit"
   },
   "essentials": {
     "water": { "label": "Water" },

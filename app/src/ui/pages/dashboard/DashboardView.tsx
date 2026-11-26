@@ -69,6 +69,15 @@ export interface DashboardData {
   hasStock: boolean;
   /** In-app reminders that are due (§10.3.7): on the PWA, and while notifications are off. */
   reminders?: readonly InAppReminder[];
+  /**
+   * Go-bag G 3.3: what the bags that count toward home add to each meter ("Includes 3 L in the
+   * Go-bag"). Absent or empty without such a bag: nothing is shown.
+   */
+  meterNotes?: {
+    water: string | null;
+    food: string | null;
+    petFood: Partial<Record<PetType, string | null>>;
+  };
 }
 
 export interface DashboardViewProps {
@@ -86,6 +95,13 @@ export interface DashboardViewProps {
    * and the sections become blocks of a 12-column grid. Unset on the phone: the tree is unchanged.
    */
   desktopTitle?: string;
+  /**
+   * Go-bag G 8.1 item 1: the "At home | <bag>" switch, under the title row on the phone and in the
+   * header's end slot on desktop. Unset while no bag exists: the page is unchanged.
+   */
+  scope?: ReactNode;
+  /** Go-bag G 8.1 item 3: the bag view replaces the home sections while a bag is selected. */
+  bagView?: ReactNode;
 }
 
 /** A block of the desktop grid; on the phone, nothing (the children render as they always did). */
@@ -123,17 +139,24 @@ export function DashboardView(props: DashboardViewProps) {
             </h1>
             {sub}
           </div>
+          {/* desktop-web.md §4.1 rule 2: the header's end slot holds the go-bag switch. */}
+          {props.scope && <div className="mp-desk-head__end">{props.scope}</div>}
         </header>
-        <div className={`mp-dash__grid${data.hasStock ? '' : ' mp-dash__grid--empty'}`}>
-          {data.hasStock ? <Populated {...props} /> : <Empty {...props} />}
-        </div>
+        {props.bagView ? (
+          <div className="mp-dash__grid mp-dash__grid--bag">{props.bagView}</div>
+        ) : (
+          <div className={`mp-dash__grid${data.hasStock ? '' : ' mp-dash__grid--empty'}`}>
+            {data.hasStock ? <Populated {...props} /> : <Empty {...props} />}
+          </div>
+        )}
       </div>
     );
   }
   return (
     <div className="mp-dash" data-testid="dashboard" data-mode={mode}>
       {sub}
-      {data.hasStock ? <Populated {...props} /> : <Empty {...props} />}
+      {props.scope}
+      {props.bagView ?? (data.hasStock ? <Populated {...props} /> : <Empty {...props} />)}
       {md && <div className="mp-dash__fab-room" aria-hidden="true" />}
     </div>
   );
@@ -403,6 +426,11 @@ function CoverageCard(props: DashboardViewProps) {
         <p className="mp-dash__d mp-num" data-testid="arith-water">
           {waterArith}
         </p>
+        {data.meterNotes?.water && (
+          <p className="mp-dash__d mp-num" data-testid="note-water">
+            {data.meterNotes.water}
+          </p>
+        )}
       </div>
 
       <div className="mp-cov" data-testid="cover-food">
@@ -425,6 +453,11 @@ function CoverageCard(props: DashboardViewProps) {
         <p className="mp-dash__d mp-num" data-testid="arith-food">
           {foodArith}
         </p>
+        {data.meterNotes?.food && (
+          <p className="mp-dash__d mp-num" data-testid="note-food">
+            {data.meterNotes.food}
+          </p>
+        )}
       </div>
 
       {readiness.petFood.map(({ petType, cover }) => (
@@ -432,6 +465,7 @@ function CoverageCard(props: DashboardViewProps) {
           key={petType}
           petType={petType}
           cover={cover}
+          note={data.meterNotes?.petFood[petType] ?? null}
           onOpen={() => onNavigate(INVENTORY_ROUTE)}
         />
       ))}
@@ -466,17 +500,21 @@ function CoverHead({ icon, name, cover }: { icon: IconName; name: string; cover:
 function PetFoodRow({
   petType,
   cover,
+  note,
   onOpen,
 }: {
   petType: PetType;
   cover: ResourceCover;
+  /** Go-bag G 3.3: "Includes 500 g in the Go-bag". */
+  note: string | null;
   onOpen: () => void;
 }) {
   const { t } = useTranslation('dashboard');
-  const detail =
+  const base =
     cover.perDay > 0
       ? t('petFood.detail', { stock: formatMass(cover.stock), perDay: formatMass(cover.perDay) })
       : t('petFood.stockOnly', { stock: formatMass(cover.stock) });
+  const detail = note ? `${base} · ${note}` : base;
   return (
     <a
       className="mp-row"

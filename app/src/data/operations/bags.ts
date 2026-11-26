@@ -156,3 +156,16 @@ export function completeOnboarding(options: { keepsGoBag: boolean; goBagName: st
     await write('locations', { id: nextId(), nameKey: null, name: options.goBagName, sortOrder, ...bagFields });
   });
 }
+
+/**
+ * Dismisses the split suggestion of a bag on this device (G 8.9 item 6). `signature` is the bag's
+ * `splitSignature`: the suggestion comes back when it changes. Device-local: no change-log row.
+ */
+export async function dismissBagSplit(bagId: Id, signature: string): Promise<void> {
+  const db = getDb();
+  await db.transaction('rw', db.meta, async () => {
+    const row = await db.meta.get('bagSplitDismissed');
+    const current = (row?.value as Record<Id, string> | undefined) ?? {};
+    await db.meta.put({ key: 'bagSplitDismissed', value: { ...current, [bagId]: signature } });
+  });
+}

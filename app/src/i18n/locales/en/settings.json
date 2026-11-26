@@ -58,7 +58,20 @@
     "deleteBody": "No items are stored there.",
     "deleteAction": "Delete",
     "moveTitle": "Move its {count, plural, one {# batch} other {# batches}} to…",
-    "moveNowhere": "Add another location first, then move its batches there."
+    "moveNowhere": "Add another location first, then move its batches there.",
+    "rowBags": "Locations and go-bags",
+    "detailBags": "{count, plural, one {# location} other {# locations}} · {bags, plural, one {# bag} other {# bags}}",
+    "sub": "Where things are kept. Any location can be a go-bag.",
+    "atHome": "At home",
+    "bags": "Go-bags",
+    "addBag": "Add a bag",
+    "batches": "{count, plural, one {# batch} other {# batches}}",
+    "nothingPacked": "nothing packed yet",
+    "forPeople": "{target} for {count, plural, one {# person} other {# people}}",
+    "keptIn": "kept in {place}",
+    "notCounted": "not counted at home",
+    "footBags": "To turn a location into a bag, open it and switch on 'This is a go-bag'. Its items stay in your one inventory.",
+    "openA11y": "Edit {name}"
   },
   "list": {
     "rename": "Rename",
@@ -197,5 +210,109 @@
     "alertBody": "This cannot be undone. The automatic safety copies on this phone are deleted too.",
     "yes": "Yes, delete",
     "failed": "Could not delete everything. Try again."
+  },
+  "bag": {
+    "title": {
+      "edit": "Edit bag",
+      "new": "New bag",
+      "location": "Edit location",
+      "newLocation": "New location"
+    },
+    "save": "Save",
+    "name": "Name",
+    "keptIn": "Kept in",
+    "keptInPlaceholder": "Optional",
+    "flag": "This is a go-bag",
+    "flagFoot": "A go-bag is a location you can pick up and take. Its items stay in your one inventory, with the same dates and reminders.",
+    "type": {
+      "title": "Type",
+      "a11y": "Bag type",
+      "home": "Go-bag at home",
+      "car": "Car kit",
+      "foot": "A go-bag at home counts toward home cover. A car kit doesn't. You can change that under Home cover."
+    },
+    "people": {
+      "title": "Who it's for",
+      "adults": "Adults",
+      "children": "Children",
+      "inHousehold": "{count} in the household",
+      "adultsA11y": "Adults this bag is for",
+      "childrenA11y": "Children this bag is for",
+      "foot": "Default: everyone in the household. Lower it for a personal bag.",
+      "footPets": "Pets are left out unless you include them.",
+      "count": "{count, plural, one {# person} other {# people}}"
+    },
+    "pets": {
+      "title": "Include pets",
+      "one": "{pet} · adds {water} water and {food} food a day",
+      "many": "{count} pets · adds {water} water and {food} food a day"
+    },
+    "target": {
+      "title": "Target",
+      "a11y": "Bag target",
+      "h24": "24 h",
+      "h72": "72 h",
+      "d7": "7 days",
+      "custom": "Custom",
+      "customLabel": "Hours",
+      "needs": "This bag needs, for {duration}",
+      "water": "water · {terms}",
+      "food": "food · {perDay} kcal × {duration}",
+      "term": "{item} × {amount} × {duration}",
+      "petTerm": "+ {pet} {amount} × {duration}",
+      "petFood": "+ {pet} · {amount} × {duration}",
+      "petsFoot": "With pets included, the bag's readiness is the lowest of water, food and {petFood}.",
+      "petFoodName": "{type, select, dog {dog food} cat {cat food} other {pet food}}",
+      "duration": {
+        "hours": "{count, plural, one {# hour} other {# hours}}",
+        "days": "{count, plural, one {# day} other {# days}}"
+      },
+      "stepperA11y": "Target in hours",
+      "fewer": "12 hours less",
+      "more": "12 hours more"
+    },
+    "checklist": {
+      "title": "Checklist",
+      "row": "Kit checklist",
+      "preset": "{source} · {count}",
+      "none": "No checklist",
+      "viewSource": "View source"
+    },
+    "home": {
+      "title": "Home cover",
+      "switch": "Count this bag's food and water in home cover",
+      "footOnDefault": "On, the default for a go-bag at home: its {water} and {kcal} also count toward the {days}-day home target, and its kit items tick the home checklist. Turn it off for a bag kept in the car or at work.",
+      "footOn": "On: its {water} and {kcal} also count toward the {days}-day home target, and its kit items tick the home checklist. Turn it off for a bag kept in the car or at work.",
+      "footOffDefault": "Off, the default for a car kit: its food, water and kit items count only for this bag, because the car may not be at home when you need them. Turn it on if the car is always parked at home.",
+      "footOff": "Off: its food, water and kit items count only for this bag, because the car may not be at home when you need them. Turn it on if the car is always parked at home."
+    },
+    "weight": {
+      "title": "Weight",
+      "full": "About {mass} with water filled to target",
+      "packed": "About {mass} packed now",
+      "unknown": "{count, plural, one {# item has no weight} other {# items have no weight}}",
+      "foot": "An estimate: water at 1 kg a litre, plus the weights on your items."
+    },
+    "stop": "Stop using as a go-bag",
+    "stopFoot": "Its items stay where they are, as a normal location.",
+    "stopConfirm": {
+      "title": "Stop using “{name}” as a go-bag?",
+      "body": "Its items stay where they are, as a normal location. Switch “This is a go-bag” back on to restore its settings.",
+      "action": "Stop using"
+    },
+    "delete": "Delete location",
+    "move": {
+      "title": "Move items from home",
+      "into": "Into {bag}",
+      "button": "{count, plural, =0 {Move items} one {Move # item} other {Move # items}}",
+      "none": "Nothing at home to move.",
+      "a11y": "{name}: how many to move",
+      "fewer": "One fewer: {name}",
+      "more": "One more: {name}"
+    },
+    "error": {
+      "people": "A bag is for at least one person.",
+      "save": "Could not save. Try again."
+    }
   }
 }

@@ -6,7 +6,9 @@
     "water": "Water {stock} of {target} L",
     "food": "Food {stock} of {target} kcal",
     "daysPart": "({value} days)",
-    "counts": "{products, plural, one {# product} other {# products}}, {batches, plural, one {# batch} other {# batches}}"
+    "counts": "{products, plural, one {# product} other {# products}}, {batches, plural, one {# batch} other {# batches}}",
+    "bag": "{bag}: {covered} of {target} · Water {water} · Food {food} · Kit {met} of {total}",
+    "bagNoKit": "{bag}: {covered} of {target} · Water {water} · Food {food}"
   },
   "household": {
     "adults": "{count, plural, one {# adult} other {# adults}}",
@@ -57,5 +59,12 @@
     "printOpened": "The print dialog opened. Choose “Save as PDF” to keep a file.",
     "htmlShared": "The sheet was shared as a web page. Open it in a browser to print it or save it as a PDF.",
     "htmlSaved": "The sheet was saved to your downloads as a web page. Open it to print it or save it as a PDF."
+  },
+  "table": {
+    "bagHeading": "{bag} (bag)",
+    "bagPlace": "{heading} · {place}"
+  },
+  "bag": {
+    "missing": "Missing from the {bag} kit: {items}"
   }
 }

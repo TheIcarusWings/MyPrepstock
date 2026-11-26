@@ -130,3 +130,9 @@ export async function isDatabaseEmpty(): Promise<boolean> {
     return (await db.products.filter((p) => p.deletedAt === null).count()) === 0;
   });
 }
+
+/** The split suggestions dismissed on this device: bag id → signature (go-bag G 8.9 item 6). */
+export async function bagSplitDismissed(): Promise<Record<Id, string>> {
+  const row = await getDb().meta.get('bagSplitDismissed');
+  return (row?.value as Record<Id, string> | undefined) ?? {};
+}

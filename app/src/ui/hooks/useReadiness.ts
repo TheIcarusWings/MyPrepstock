@@ -18,8 +18,10 @@ import {
   homeContribution,
   homeCountedBatches,
   liveBags,
+  scopeBatches,
   type BagContribution,
   type BagReadiness,
+  type ListScope,
 } from '../../domain/bag';
 import { gapList, type GapRow } from '../../domain/readiness';
 import { essentialsCounts, essentialsStatus } from '../../domain/essentials';
@@ -39,7 +41,9 @@ import type {
   Product,
   Readiness,
 } from '../../domain/types';
+import { bagSplitDismissed } from '../../data/queries';
 import { getPreset } from '../../presets';
+import { useLive } from './useLive';
 import { useInventory } from './useInventory';
 import { useToday } from './useToday';
 
@@ -161,4 +165,26 @@ export function useDueList(): DueList | undefined {
       nextAfter: nextAfter(infos).flatMap((i) => byBatch.get(i.batchId) ?? []),
     };
   }, [inventory, today]);
+}
+
+/** Split suggestions dismissed on this device (bag id → signature). */
+export function useBagSplitDismissed(): Record<string, string> | undefined {
+  return useLive(() => bagSplitDismissed(), []);
+}
+
+/**
+ * The due list narrowed to a list scope (go-bag G 8.4 rule 3): sections, counts and "Next after
+ * that" follow the scope. The tab badge keeps counting every batch (it reads `useDueList`).
+ */
+export function scopeDueList(due: DueList, scope: ListScope, locations: readonly Location[]): DueList {
+  if (scope.kind === 'all') return due;
+  const keep = new Set(scopeBatches(scope, due.entries.map((e) => e.batch), locations).map((b) => b.id));
+  const entries = due.entries.filter((e) => keep.has(e.batch.id));
+  const byBatch = new Map(entries.map((e) => [e.batch.id, e]));
+  const infos = entries.map((e) => e.info);
+  return {
+    entries,
+    summary: expiringSummary(infos),
+    nextAfter: nextAfter(infos).flatMap((i) => byBatch.get(i.batchId) ?? []),
+  };
 }

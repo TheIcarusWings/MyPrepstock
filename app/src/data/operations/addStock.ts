@@ -35,6 +35,8 @@ export interface AddStockInput {
   expiry: ExpiryAnswer;
   quantity: number;
   locationId: Id;
+  /** A kit gap row: the checklist line a new product is linked to (go-bag G 8.1 item 3). */
+  essentialId?: string | null;
 }
 
 export type AddStockResult = AddResult & { groupId: Id };
@@ -54,6 +56,7 @@ export function addStockInputFromFlow(state: AddFlowState): AddStockInput {
     expiry: state.expiry,
     quantity: state.quantity,
     locationId: state.locationId,
+    essentialId: state.essentialId,
   };
 }
 
@@ -90,7 +93,7 @@ async function createProduct(input: AddStockInput): Promise<Product> {
     needsDetails: 0 as const,
     suggestionState: 'none' as const,
     petType: null,
-    essentialId: null,
+    essentialId: input.essentialId ?? null,
     notes: null,
   };
   if (input.kind === 'water') {

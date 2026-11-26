@@ -23,6 +23,11 @@ export interface Filters {
   toComplete: boolean;
   /** Only products linked to an essentials checklist line (`?view=checklist`). */
   checklist: boolean;
+  /**
+   * Only products with no usable weight (`?filter=noWeight`, the bag's "4 items have no weight",
+   * go-bag G 8.9 item 5): not water with a volume, and no `massG`.
+   */
+  noWeight: boolean;
   sort: SortKey;
 }
 
@@ -32,6 +37,7 @@ export const DEFAULT_FILTERS: Filters = {
   locationId: null,
   toComplete: false,
   checklist: false,
+  noWeight: false,
   sort: 'expiry',
 };
 
@@ -46,6 +52,7 @@ export function filtersFromQuery(search: string, current: Filters): Filters | nu
   const params = new URLSearchParams(search);
   const base = { ...DEFAULT_FILTERS, sort: current.sort };
   if (params.get('filter') === 'notCounted') return { ...base, toComplete: true };
+  if (params.get('filter') === 'noWeight') return { ...base, noWeight: true };
   if (params.get('view') === 'checklist') return { ...base, checklist: true };
   // Kit review (T13): one location's batches, or one category.
   const locationId = params.get('location');
@@ -56,7 +63,7 @@ export function filtersFromQuery(search: string, current: Filters): Filters | nu
 
 /** The number on the Filter button: the filters in the sheet (location, to complete), not the sort. */
 export function activeFilterCount(f: Filters): number {
-  return (f.locationId !== null ? 1 : 0) + (f.toComplete ? 1 : 0) + (f.checklist ? 1 : 0);
+  return (f.locationId !== null ? 1 : 0) + (f.toComplete ? 1 : 0) + (f.checklist ? 1 : 0) + (f.noWeight ? 1 : 0);
 }
 
 /** Anything that narrows the list: search, category chip or a sheet filter. */
@@ -140,8 +147,15 @@ export function filterRows(rows: readonly InventoryRow[], f: Filters): Inventory
       (f.categoryId === null || r.product.categoryId === f.categoryId) &&
       (!f.toComplete || r.toComplete) &&
       (!f.checklist || r.product.essentialId !== null) &&
+      (!f.noWeight || hasNoWeight(r)) &&
       words.every((w) => r.searchText.includes(w)),
   );
+}
+
+/** Go-bag G 3.6 rule 1: neither a water volume nor a mass, so the weight estimate leaves it out. */
+export function hasNoWeight(row: Pick<InventoryRow, 'product' | 'category'>): boolean {
+  const water = row.category?.role === 'water' && row.product.volumeMl !== null;
+  return !water && row.product.massG === null;
 }
 
 export function sortRows(

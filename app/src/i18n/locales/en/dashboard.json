@@ -121,5 +121,98 @@
     "checklist": "Start from the recommended checklist",
     "byHand": "Or add an item by hand",
     "saveFailed": "Could not save. Free some space and try again."
+  },
+  "scope": {
+    "addBag": {
+      "a11y": "Add a bag"
+    }
+  },
+  "meter": {
+    "includesBag": {
+      "water": "Includes {amount} in the {bag}",
+      "food": "Includes {amount} kcal in the {bag}",
+      "petFood": "Includes {amount} in the {bag}"
+    },
+    "includesBags": {
+      "water": "Includes {amount} in {count} bags",
+      "food": "Includes {amount} kcal in {count} bags",
+      "petFood": "Includes {amount} in {count} bags"
+    }
+  },
+  "bag": {
+    "edit": "Edit bag",
+    "keptIn": "Kept in {place}",
+    "forPeople": "for {people}",
+    "readinessLabel": "Bag readiness",
+    "a11y": "{bag} readiness",
+    "headline": {
+      "hours": "Covered for {hours, plural, one {# hour} other {# hours}}",
+      "days": "Covered for {days, plural, one {# day} other {# days}}"
+    },
+    "ofTarget": {
+      "hours": "of the {target}-hour target",
+      "days": "of the {target}-day target"
+    },
+    "meterA11y": {
+      "hours": "{covered} of {target} hours covered",
+      "days": "{covered} of {target} days covered"
+    },
+    "alsoLasts": {
+      "hours": "{name} would last {hours, plural, one {# hour} other {# hours}}.",
+      "days": "{name} would last {days, plural, one {# day} other {# days}}."
+    },
+    "inThisBag": "In this bag",
+    "row": {
+      "hours": "{value, plural, one {# hour} other {# hours}}",
+      "days": "{value} days"
+    },
+    "arith": {
+      "term": "{item} × {amount} × {duration}",
+      "total": "{terms} = {total}",
+      "food": "{perDay} kcal a day × {duration} = {total} kcal",
+      "duration": {
+        "hours": "{count, plural, one {# hour} other {# hours}}",
+        "days": "{count, plural, one {# day} other {# days}}"
+      }
+    },
+    "petFoodOf": "{stock} of {target}",
+    "weight": {
+      "title": "Weight",
+      "full": "About {mass}",
+      "sub": "With water filled to target. About {mass} packed now.",
+      "unknown": "{count, plural, one {# item has no weight} other {# items have no weight}}",
+      "split": "That's about {mass} for each adult. One bag per person would be easier to carry.",
+      "addBag": "Add another bag",
+      "dismiss": "Dismiss this suggestion",
+      "a11y": "Suggestion"
+    },
+    "countsAtHome": "This bag's {water} and {kcal} also count in home cover.",
+    "notCountedAtHome": "Not counted at home: this kit's food, water and kit items count only for the {bag}.",
+    "kit": {
+      "title": "Kit checklist",
+      "count": "{met} of {total}",
+      "missing": "Missing",
+      "missingEach": "Missing · one for each person",
+      "partial": "{have} of {needed}",
+      "partialEach": "{have} of {needed} · one for each person",
+      "more": "{count} more missing",
+      "packed": "Packed: {items}. Water and food are tracked by the meters above.",
+      "nonePacked": "Water and food are tracked by the meters above.",
+      "allPacked": "Everything on the kit checklist is packed."
+    },
+    "expiring": {
+      "title": "Expiring in this bag",
+      "seeAll": "{count, plural, one {See the # item in this bag} other {See all # items in this bag}}"
+    },
+    "empty": {
+      "title": "Nothing packed yet",
+      "sub": {
+        "hours": "0 of {target} hours covered",
+        "days": "0 of {target} days covered"
+      },
+      "scanInto": "Scan into {bag}",
+      "move": "Move items from home",
+      "pack": "Pack from the checklist"
+    }
   }
 }

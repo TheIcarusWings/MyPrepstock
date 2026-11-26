@@ -877,3 +877,21 @@
   color: var(--mp-pined);
   font-size: calc(15 * var(--mp-px));
 }
+
+/* ---- go-bag (docs/design/go-bag.md G 8.5) ---- */
+.mp-add__opt--bag > svg {
+  flex: none;
+  color: var(--mp-pine);
+}
+
+.mp-add__bagic {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

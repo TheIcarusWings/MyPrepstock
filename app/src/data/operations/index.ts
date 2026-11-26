@@ -21,6 +21,7 @@ export {
 } from './stock';
 export {
   completeOnboarding,
+  dismissBagSplit,
   moveUnits,
   saveLocation,
   setBagFlag,

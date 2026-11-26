@@ -15,7 +15,11 @@ import { UndoToast } from '../../components/UndoToast';
 import { ImageSlot } from '../../illustrations/ImageSlot';
 import { useInventory, useSettings } from '../../hooks/useInventory';
 import { useLayout } from '../../hooks/useLayout';
-import { useDueList, type DueEntry } from '../../hooks/useReadiness';
+import { scopeDueList, useBags, useDueList, type DueEntry } from '../../hooks/useReadiness';
+import { isBagLocation, scopeParam } from '../../../domain/bag';
+import { Icon } from '../../components/Icon';
+import { ScopeControl } from '../../components/ScopeControl';
+import { applyScopeQuery, useListScope } from '../../hooks/useScope';
 import { displayName, volumeText } from '../../pages/inventory/names';
 import { actionsFor } from '../../pages/expiring/ActionMenu';
 import { badgeText, buildSections, nextDueDate, productTotals, type OrderMode, type RowAction, type Section } from '../../pages/expiring/model';
@@ -45,9 +49,19 @@ export default function ExpiringDesk() {
   const history = useHistory();
   const location = useLocation();
   const layout = useLayout();
-  const due = useDueList();
+  const allDue = useDueList();
   const settings = useSettings();
   const inventory = useInventory();
+  // Go-bag G 8.4: the scope narrows the sections; a pane whose batch leaves the scope closes (below).
+  const bags = useBags();
+  useEffect(() => {
+    applyScopeQuery('expiring', location.search);
+  }, [location.search]);
+  const [scope, setScope] = useListScope('expiring', inventory?.locations);
+  const due = useMemo(
+    () => (allDue && inventory ? scopeDueList(allDue, scope, inventory.locations) : allDue),
+    [allDue, inventory, scope],
+  );
   const keys = useShortcutsEnabled();
   const [order, setOrder] = useState<OrderMode>('urgency');
   const [focusId, setFocusId] = useState<Id | null>(null);
@@ -101,7 +115,8 @@ export default function ExpiringDesk() {
       ? t('row.ofTotal', { quantity: formatNumber(e.batch.quantity), total: unit(e, total) })
       : unit(e, e.batch.quantity);
   };
-  const detail = (e: DueEntry) => [amount(e), place(e)].filter(Boolean).join(' · ');
+  const inBagTag = (e: DueEntry) => scope.kind === 'all' && isBagLocation(e.location);
+  const detail = (e: DueEntry) => [amount(e), inBagTag(e) ? '' : place(e)].filter(Boolean).join(' · ');
   const dateText = (e: DueEntry) => {
     const { info, batch } = e;
     if (info.kind === 'refill' && batch.filledOn !== null) return t('row.filled', { date: formatDate(batch.filledOn), months });
@@ -299,7 +314,15 @@ export default function ExpiringDesk() {
           >
             {rowName(e)}
           </a>
-          <span className="mp-tbl__sub mp-num">{detail(e)}</span>
+          <span className="mp-tbl__sub mp-num">
+            {detail(e)}
+            {inBagTag(e) && (
+              <span className="mp-exp-bagtag" aria-label={t('row.bagTag.a11y', { bag: place(e) })} data-testid="expiring-bag-tag">
+                <Icon name="bag" size={13} />
+                <span aria-hidden="true">{place(e)}</span>
+              </span>
+            )}
+          </span>
         </td>
         <td className="mp-tbl__c-date">
           <span className="mp-tbl__date mp-num">{dateText(e)}</span>
@@ -425,6 +448,23 @@ export default function ExpiringDesk() {
                 </p>
               )}
             </div>
+            {(bags?.length ?? 0) > 0 && bags && (
+              <ScopeControl
+                testId="expiring-scope"
+                className="mp-scope-row--desk"
+                label={tc('scope.listA11y')}
+                fixed={[
+                  { value: 'all', label: tc('scope.all') },
+                  { value: 'home', label: tc('scope.atHome') },
+                ]}
+                bags={bags.map((b) => ({ value: scopeParam({ kind: 'bag', bagId: b.id }), label: displayName('locations', b) }))}
+                value={scopeParam(scope)}
+                onChange={(v) => setScope(v.startsWith('bag:') ? { kind: 'bag', bagId: v.slice(4) } : v === 'home' ? { kind: 'home' } : { kind: 'all' })}
+                moreLabel={tc('scope.bags')}
+                pickTitle={tc('scope.pick.title')}
+                cancelLabel={tc('actions.cancel')}
+              />
+            )}
             {hasBatches && (
               <div className="mp-desk-seg" role="group" aria-label={t('order.a11y')}>
                 {(['urgency', 'oldest'] as const).map((o) => (

@@ -22,7 +22,12 @@ export type IconName =
   | 'clipboard'
   | 'paw'
   | 'toolbox'
-  | 'bag';
+  | 'bag'
+  | 'house'
+  | 'car'
+  | 'weight'
+  | 'moveIn'
+  | 'pencil';
 
 const PATHS: Record<IconName, ReactNode> = {
   dashboard: (
@@ -122,13 +127,20 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="M9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18" />
     </>
   ),
+  // The canvas bag glyph (row "Home and go-bag"): the go-bag icon everywhere (docs/design/go-bag.md G 8).
   bag: (
     <>
-      <path d="M8 8V6a4 4 0 0 1 8 0v2" />
-      <rect x="5" y="8" width="14" height="13" rx="3" />
-      <path d="M9 14h6" />
+      <path d="M9 6V5a3 3 0 0 1 6 0v1M9 21v-5h6v5M5 12h14" />
+      <rect x="5" y="6" width="14" height="15" rx="3.5" />
     </>
   ),
+  house: <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
+  car: (
+    <path d="M5 11l1.6-4.2a2 2 0 0 1 1.9-1.3h7a2 2 0 0 1 1.9 1.3L19 11M4 17v-4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4M4 17h16M6.5 17v2M17.5 17v2M7.5 14h.1M16.5 14h.1" />
+  ),
+  weight: <path d="M9.5 7a2.5 2.5 0 1 1 5 0M7 7h10l2.5 13h-15z" />,
+  moveIn: <path d="M5 12h14M13 6l6 6-6 6" />,
+  pencil: <path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4" />,
 };
 
 export interface IconProps {

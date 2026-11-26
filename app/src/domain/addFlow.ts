@@ -37,13 +37,21 @@ export function initialAddFlowState(): AddFlowState {
     usualLocationId: null,
     usualAnswer: null,
     result: null,
+    presetLocationId: null,
+    essentialId: null,
   };
 }
 
 /** `order(kind)` of section 9.2. `day` is a sub-step of `exp` and is not in the order. */
 export function stepOrder(
-  state: Pick<AddFlowState, 'kind' | 'usualLocationId' | 'categoryHint'>,
+  state: Pick<AddFlowState, 'kind' | 'usualLocationId' | 'categoryHint'> & Partial<Pick<AddFlowState, 'presetLocationId'>>,
 ): AddStep[] {
+  const order = baseOrder(state);
+  // Go-bag G 8.5 rule 2: a location chosen before the flow started is not asked again.
+  return state.presetLocationId ? order.filter((s) => s !== 'loc') : order;
+}
+
+function baseOrder(state: Pick<AddFlowState, 'kind' | 'usualLocationId' | 'categoryHint'>): AddStep[] {
   switch (state.kind) {
     case 'known':
       return state.usualLocationId === null
@@ -57,7 +65,8 @@ export function stepOrder(
     case 'online':
       return ['nf', 'name', 'cat', 'exp', 'qty', 'loc', 'saved'];
     case 'manual':
-      return ['name', 'cat', 'exp', 'qty', 'loc', 'saved'];
+      // A kit gap row gives the category with the name.
+      return state.categoryHint === null ? ['name', 'cat', 'exp', 'qty', 'loc', 'saved'] : ['name', 'exp', 'qty', 'loc', 'saved'];
     case 'water':
       return ['name', 'exp', 'qty', 'loc', 'saved'];
     default:
@@ -101,8 +110,20 @@ function begin(event: Extract<AddEvent, { type: 'start' }>): AddFlowState {
       state.categoryId = WATER_CATEGORY_ID;
       state.name = event.defaultName ?? '';
       break;
+    case 'manual':
+      if (event.preset) {
+        state.name = event.preset.name;
+        state.categoryId = event.preset.categoryId;
+        state.categoryHint = event.preset.categoryId;
+        state.essentialId = event.preset.essentialId;
+      }
+      break;
     default:
       break;
+  }
+  if (event.locationId) {
+    state.locationId = event.locationId;
+    state.presetLocationId = event.locationId;
   }
   state.step = stepOrder(state)[0] ?? 'scan';
   return state;

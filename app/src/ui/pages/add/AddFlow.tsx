@@ -13,6 +13,7 @@ import {
   type AddFlowCtx,
 } from '../../../domain/addFlow';
 import type { AddEvent, AddFlowState, AddResult, Barcode, Id, Product } from '../../../domain/types';
+import { getPreset } from '../../../presets';
 import { formatQuantity } from '../../../i18n/format';
 import { SummaryChips, type SummaryChipItem } from '../../components/SummaryChips';
 import { useCategories, useLocations, useSettings } from '../../hooks/useInventory';
@@ -40,10 +41,16 @@ import {
 } from './steps';
 import './add.css';
 
+/** Go-bag G 8.5 rule 2: a bag chosen before the flow starts, and a kit gap row's checklist line. */
+interface EntryPreset {
+  locationId?: Id;
+  essentialId?: string;
+}
+
 export type AddEntry =
-  | { type: 'barcode'; barcode: Barcode }
-  | { type: 'product'; productId: Id }
-  | { type: 'kind'; kind: 'item' | 'water' };
+  | ({ type: 'barcode'; barcode: Barcode } & EntryPreset)
+  | ({ type: 'product'; productId: Id } & EntryPreset)
+  | ({ type: 'kind'; kind: 'item' | 'water' } & EntryPreset);
 
 export interface AddFlowProps {
   entry: AddEntry;
@@ -51,12 +58,12 @@ export interface AddFlowProps {
   onLeave(): void;
   /** "Done" on Saved. */
   onClose(): void;
-  /** "Scan next" on Saved. */
-  onScanNext(): void;
+  /** "Scan next" on Saved; with a bag ("Scan next into Go-bag") the next flow keeps it. */
+  onScanNext(locationId?: Id): void;
 }
 
 const entryKey = (entry: AddEntry): string =>
-  entry.type === 'barcode' ? `b:${entry.barcode}` : entry.type === 'product' ? `p:${entry.productId}` : `k:${entry.kind}`;
+  `${entry.type === 'barcode' ? `b:${entry.barcode}` : entry.type === 'product' ? `p:${entry.productId}` : `k:${entry.kind}`}|${entry.locationId ?? ''}|${entry.essentialId ?? ''}`;
 
 const OFF_PRODUCT_URL = 'https://world.openfoodfacts.org/product/';
 
@@ -74,6 +81,7 @@ const SELECTION_EVENTS: ReadonlySet<AddEvent['type']> = new Set<AddEvent['type']
 
 export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
   const { t } = useTranslation('add');
+  const { t: tp } = useTranslation('presets');
   const { t: tc } = useTranslation();
   const { off, lookupQueue, platform, notifications } = useServices();
   const repositories = useRepositories();
@@ -129,18 +137,42 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
     const key = entryKey(entry);
     if (started.current === key) return;
     started.current = key;
+    // Go-bag G 8.5 rule 2: a live location given by the entry is chosen before the first step.
+    const presetLocation = async (): Promise<{ locationId?: Id }> => {
+      if (!entry.locationId) return {};
+      const loc = await repositories.locations.getLive(entry.locationId);
+      return loc ? { locationId: loc.id } : {};
+    };
     const begin = (event: AddEvent) => {
       if (!mounted.current) return;
       dispatch(event);
       setPhase('ready');
     };
     void (async () => {
+      const where = await presetLocation();
       if (entry.type === 'kind') {
-        begin(
-          entry.kind === 'water'
-            ? { type: 'start', kind: 'water', defaultName: waterDefault() }
-            : { type: 'start', kind: 'manual' },
-        );
+        if (entry.kind === 'water') {
+          begin({ type: 'start', kind: 'water', defaultName: waterDefault(), ...where });
+          return;
+        }
+        // A kit gap row: the product linked to that line if there is exactly one, else a new one
+        // named after the line, in its category and linked to it.
+        if (entry.essentialId) {
+          const settingsRow = await repositories.settings.get();
+          const preset = getPreset(settingsRow.countryPresetId);
+          const item = [...preset.kit, ...preset.essentials].find((e) => e.id === entry.essentialId);
+          const linked = (await repositories.products.list()).filter((p) => p.essentialId === entry.essentialId);
+          if (linked.length === 1 && linked[0]) {
+            begin({ ...(await knownStart(linked[0], linked[0].barcode)), ...where });
+            return;
+          }
+          if (item) {
+            const name = (tp as unknown as (k: string) => string)(item.labelKey);
+            begin({ type: 'start', kind: 'manual', preset: { name, categoryId: item.categoryId, essentialId: item.id }, ...where });
+            return;
+          }
+        }
+        begin({ type: 'start', kind: 'manual', ...where });
         return;
       }
       if (entry.type === 'product') {
@@ -149,7 +181,7 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
           if (mounted.current) onLeave();
           return;
         }
-        begin(await knownStart(product, product.barcode));
+        begin({ ...(await knownStart(product, product.barcode)), ...where });
         return;
       }
       const resolved = await off.resolveBarcode(entry.barcode);
@@ -159,17 +191,17 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
           onLeave();
           return;
         case 'known':
-          begin(await knownStart(resolved.product, entry.barcode));
+          begin({ ...(await knownStart(resolved.product, entry.barcode)), ...where });
           return;
         case 'foundNew':
-          begin({ type: 'start', kind: 'foundNew', barcode: entry.barcode, cache: resolved.cache });
+          begin({ type: 'start', kind: 'foundNew', barcode: entry.barcode, cache: resolved.cache, ...where });
           return;
         default:
-          begin({ type: 'start', kind: resolved.kind, barcode: entry.barcode });
+          begin({ type: 'start', kind: resolved.kind, barcode: entry.barcode, ...where });
       }
     })();
 
-    async function knownStart(product: Product, barcode: Barcode | null): Promise<AddEvent> {
+    async function knownStart(product: Product, barcode: Barcode | null): Promise<Extract<AddEvent, { type: 'start' }>> {
       const events = await repositories.stockEvents.listByProduct(product.id);
       const last = events.find((e) => e.type === 'add');
       return {
@@ -180,7 +212,7 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
         ...(last ? { lastQuantity: Math.abs(last.quantityDelta) } : {}),
       };
     }
-  }, [entry, off, repositories, onLeave, waterDefault]);
+  }, [entry, off, repositories, onLeave, waterDefault, tp]);
 
   /* ---------------------------------------------------------------- restart and back leave the flow */
   useEffect(() => {

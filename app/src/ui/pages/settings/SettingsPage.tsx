@@ -151,7 +151,7 @@ export function SettingsPage({ only, title: onlyTitle, extra }: SettingsPageProp
           />
           <Row
             icon="locations"
-            title={t('settings:locations.row')}
+            title={t(locations.some((l) => l.isBag) ? 'settings:locations.rowBags' : 'settings:locations.row')}
             value={t('settings:locations.detail', { count: locations.length })}
             testId="row-locations"
             onClick={go(ROUTES.settingsLocations)}

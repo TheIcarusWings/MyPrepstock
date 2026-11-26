@@ -1,0 +1,180 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* The Dashboard's bag view (docs/design/go-bag.md G 8.1, G 8.9; artboards 29, 30, 35, 72). */
+
+.mp-dash-textbtn {
+  min-height: var(--mp-target);
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--mp-pine);
+  font: inherit;
+  font-size: calc(17 * var(--mp-px));
+  cursor: pointer;
+}
+
+.mp-bag__hero {
+  gap: 14px;
+}
+
+.mp-bag__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mp-bag__head .mp-g {
+  flex: 1;
+}
+
+.mp-bag__name {
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.mp-bag__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mp-bag__type {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+  font-size: calc(12 * var(--mp-px));
+  line-height: calc(16 * var(--mp-px));
+  font-weight: 600;
+}
+
+.mp-dash .mp-bag__foot {
+  padding: 8px 32px 0;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
+  color: var(--mp-ink2);
+  text-wrap: pretty;
+}
+
+.mp-dash .mp-bag__wl {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  margin: -6px 0;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
+  font-weight: 500;
+  color: var(--mp-pine);
+  text-decoration: none;
+}
+
+/* The split suggestion: neutral fill and an info icon, never a warning colour (G 3.6 rule 4). */
+.mp-bag__adv {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0 2px 12px;
+  border-radius: 10px;
+  background: var(--mp-fill);
+  color: var(--mp-ink3);
+}
+
+.mp-bag__adv > svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.mp-bag__adv-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mp-dash .mp-bag__adv p {
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
+  text-wrap: pretty;
+}
+
+.mp-dash .mp-bag__adv a {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: calc(15 * var(--mp-px));
+  font-weight: 600;
+  color: var(--mp-pine);
+  text-decoration: none;
+}
+
+.mp-bag__adv button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-top: -10px;
+  border: 0;
+  background: none;
+  color: var(--mp-ink2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mp-dash .mp-bag__miss {
+  background: var(--mp-fill);
+  color: var(--mp-ink2);
+}
+
+.mp-dash .mp-bag__more {
+  font: inherit;
+}
+
+.mp-bag__edit {
+  flex: none;
+}
+
+/* ---------------------------------------------------------------- desktop (desktop-web.md §4.1) */
+:root[data-layout] .mp-desk-head__end {
+  flex: 0 1 auto;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+:root[data-layout] .mp-dash__grid--bag > .mp-dash__blk {
+  display: flex;
+  flex-direction: column;
+}
+
+:root[data-layout] .mp-dash__grid--bag .mp-bag__foot {
+  padding: 8px 4px 0;
+}
+
+:root[data-layout='wide'] .mp-dash__blk--bag-hero,
+:root[data-layout='wide'] .mp-dash__blk--bag-kit {
+  grid-column: span 5;
+}
+
+:root[data-layout='wide'] .mp-dash__blk--bag-in,
+:root[data-layout='wide'] .mp-dash__blk--bag-exp {
+  grid-column: span 7;
+}
+
+:root[data-layout='expanded'] .mp-dash__grid--bag > .mp-dash__blk {
+  grid-column: span 6;
+}
+
+:root[data-layout] .mp-dash__grid--bag .mp-dash__start {
+  margin: 20px 0 0;
+  padding: 0;
+}
