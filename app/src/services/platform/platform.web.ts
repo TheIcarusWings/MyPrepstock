@@ -169,6 +169,9 @@ export function createWebPlatform(
     },
 
     shareFile: shareOrDownload,
+    async clearShareCache() {
+      // The web shares or downloads from memory: there is no cache to empty.
+    },
     async printHtml(html) {
       return printInPage(html);
     },

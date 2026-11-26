@@ -423,7 +423,16 @@ export function createNotificationScheduler(options: SchedulerOptions): Notifica
       return built ? { title: built.item.title, body: built.item.body } : null;
     },
     async cancelAll() {
-      await cancelPending();
+      // A reconcile already running could schedule again after this: let it finish first.
+      while (running) await running;
+      if (backend.supportsSystemNotifications) {
+        // Delete all data (E19, M4): nothing pending and nothing in the tray may outlive the data.
+        // Failures are not swallowed here: the caller reports them and offers a retry.
+        const pending = await backend.getPending();
+        if (pending.length > 0) await backend.cancel(pending.map((p) => p.id));
+        if ((await backend.getPending()).length > 0) throw new Error('Notifications are still pending');
+        await backend.clearDelivered();
+      }
       await remindersRepository.replaceAll([]);
     },
     onOpen(cb) {

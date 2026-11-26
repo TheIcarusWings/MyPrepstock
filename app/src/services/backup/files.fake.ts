@@ -7,6 +7,8 @@ export interface FakeSnapshotFiles extends SnapshotFiles {
   readonly files: Map<string, { text: string; modifiedAt: string }>;
   /** When set, writeAtomic rejects with this message. */
   failWrites: string | null;
+  /** When set, remove rejects with this message (and the file stays). */
+  failRemoves: string | null;
   writes: string[];
 }
 
@@ -16,6 +18,7 @@ export function createFakeSnapshotFiles(now: () => string = () => new Date(0).to
     supported: true,
     files,
     failWrites: null,
+    failRemoves: null,
     writes: [],
     async list(): Promise<SnapshotFileInfo[]> {
       return [...files.entries()].map(([name, f]) => ({ name, size: f.text.length, modifiedAt: f.modifiedAt }));
@@ -33,6 +36,7 @@ export function createFakeSnapshotFiles(now: () => string = () => new Date(0).to
       fake.writes.push(name);
     },
     async remove(name) {
+      if (fake.failRemoves) throw new Error(fake.failRemoves);
       files.delete(name);
     },
   };

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // "Delete all data" (error catalogue E19, docs/architecture.md 16): a two-step confirmation (a sheet
 // offering "Export a backup first" and "Delete everything", then a destructive alert "Yes, delete"),
-// then the data operation, the removal of the automatic snapshot files, and the way back to Welcome.
+// then `deleteEverything` (snapshot files, database, notifications, share cache, in that order, each
+// checked; a failure is shown with a retry), and the way back to Welcome.
 // That way back is the onboarding gate's alone (AppShell): it follows the stored settings row, which
 // the data operation resets, and redirects to Welcome once. This page never navigates there itself:
 // a second navigation to the same route raced the gate's and could mount two Welcome pages, both
 // hidden (a blank screen).
-// Notifications are cancelled by the scheduler once T17 lands: it reconciles against the empty plan.
 import { useIonRouter } from '@ionic/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -16,6 +16,7 @@ import { useOperations, useRepositories } from '../../hooks/useOperations';
 import { useServices } from '../../hooks/useServices';
 import { setAppearance } from '../../theme/appearance';
 import { getAppMode } from '../../theme/mode';
+import { deleteEverything } from './deleteEverything';
 import { DialogButton, Group, Overlay, Row } from './parts';
 
 type Step = 'closed' | 'sheet' | 'alert';
@@ -36,19 +37,14 @@ export function DeleteAllData() {
     setBusy(true);
     setFailed(false);
     try {
-      // No snapshot may be written while the data goes, or after it: stop the writer, wait for a
-      // write already running, clear the database, remove every snapshot file, then listen again
-      // (the writer never writes an empty database, §10.4 rule 5).
-      backup.stop();
-      try {
-        await backup.whenIdle();
-        await ops.deleteAllData({ languages: ENABLED_LANGUAGES });
-        await backup.removeAll();
-        // E19: no reminder may outlive the data it was about.
-        await notifications.cancelAll();
-      } finally {
-        backup.start();
-      }
+      // Snapshot files first, then the database, then notifications and the share cache; each
+      // step checks its result, so success is shown only when nothing is left (M4).
+      await deleteEverything({
+        backup,
+        notifications,
+        platform,
+        deleteData: () => ops.deleteAllData({ languages: ENABLED_LANGUAGES }),
+      });
       // The new first-run settings decide the language and the appearance. By now the gate may
       // already have moved to Welcome and unmounted this page; these are app-wide, so they still apply.
       const fresh = await repos.settings.get();

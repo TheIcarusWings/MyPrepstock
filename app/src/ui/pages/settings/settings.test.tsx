@@ -827,4 +827,31 @@ describe('Delete all data (E19)', () => {
     await screen.findByTestId('page-welcome');
     await waitFor(() => expect(app.notifications().pending.size).toBe(0));
   });
+
+  it('reports a snapshot file it could not remove, keeps the data, and the retry finishes (M4)', async () => {
+    const app = await openSettings({ seed: 'sample' });
+    await app.services().backup.flush();
+    await app.services().backup.whenIdle();
+    expect(app.files.files.size).toBeGreaterThan(0);
+    app.files.failRemoves = 'EACCES';
+
+    clickId('delete-all');
+    fireEvent.click(await screen.findByTestId('delete-confirm'));
+    await act(async () => {
+      fireEvent.click(await screen.findByTestId('delete-yes'));
+    });
+    const alert = await screen.findByRole('alertdialog', { name: 'Delete everything?' });
+    expect(await within(alert).findByRole('alert')).toHaveTextContent('Could not delete everything. Try again.');
+    // Nothing was cleared: no snapshot can be left behind an empty database.
+    expect((await app.services().repositories.products.list()).length).toBeGreaterThan(0);
+    expect(screen.queryByTestId('page-welcome')).not.toBeInTheDocument();
+
+    app.files.failRemoves = null;
+    await act(async () => {
+      fireEvent.click(within(alert).getByTestId('delete-yes'));
+    });
+    await screen.findByTestId('page-welcome');
+    expect(await app.files.list()).toEqual([]);
+    expect(await app.services().repositories.products.list()).toHaveLength(0);
+  });
 });
