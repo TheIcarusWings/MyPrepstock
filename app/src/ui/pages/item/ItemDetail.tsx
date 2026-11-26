@@ -3,7 +3,7 @@
 // product, its batches in use order and its History live (11.1), and writes only through the
 // operations (11.3): "Use 1 bottle" is `useStock`, Undo is `undo`. Render it inside an IonPage.
 import { IonButton, IonButtons, IonContent, IonHeader, IonToolbar } from '@ionic/react';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatNumber } from '../../../i18n/format';
 import type { Batch, Id } from '../../../domain/types';
@@ -33,6 +33,21 @@ export interface ItemDetailProps {
   /** Opens the add flow as `known` for this product (routes.ts `addBatchPath`). */
   onAddBatch(productId: Id): void;
   onOpenProduct(productId: Id): void;
+  /**
+   * The desktop detail pane (docs/design/desktop-web.md §4.2 rule 5): Close instead of Back, the
+   * title is an `<h2>` that takes focus, and the keyboard shortcuts reach Edit and Use.
+   */
+  pane?: {
+    closeLabel: string;
+    headingRef?: Ref<HTMLHeadingElement>;
+    actionsRef?: Ref<ItemDetailActions>;
+  };
+}
+
+/** What the desktop shortcuts `E` and `U` do on the open item. */
+export interface ItemDetailActions {
+  edit(): void;
+  useOne(): void;
 }
 
 interface ToastState {
@@ -44,7 +59,7 @@ interface ToastState {
   was: WasValues | null;
 }
 
-export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: ItemDetailProps) {
+export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, pane }: ItemDetailProps) {
   const { t } = useTranslation('item');
   const { t: tc } = useTranslation();
   const mode = getAppMode();
@@ -88,7 +103,40 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
     [product, order, inventory, category, today],
   );
 
-  const header = (
+  // Desktop shortcuts (E, U): the latest `use` is read through a ref, so the handle stays stable.
+  const useLatest = useRef<() => void>(() => undefined);
+  useImperativeHandle(
+    pane?.actionsRef,
+    () => ({
+      edit: () => setEditOpen(true),
+      useOne: () => useLatest.current(),
+    }),
+    [],
+  );
+
+  const header = pane ? (
+    <IonHeader className={`mp-item__header mp-item__header--${mode} mp-item__header--pane`} translucent={false}>
+      <IonToolbar>
+        {product && (
+          <IonButtons slot="start">
+            <IonButton
+              onClick={() => setEditOpen(true)}
+              aria-label={t('header.edit.a11y')}
+              data-testid="item-edit"
+            >
+              {t('header.edit.label')}
+              <kbd className="mp-key" aria-hidden="true">E</kbd>
+            </IonButton>
+          </IonButtons>
+        )}
+        <IonButtons slot="end">
+          <IonButton onClick={onBack} aria-label={pane.closeLabel} data-testid="item-close">
+            <ItemIcon name="close" size={22} />
+          </IonButton>
+        </IonButtons>
+      </IonToolbar>
+    </IonHeader>
+  ) : (
     <IonHeader className={`mp-item__header mp-item__header--${mode}`} translucent={false}>
       <IonToolbar>
         <IonButtons slot="start">
@@ -173,6 +221,23 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
     }
   };
 
+  useLatest.current = () => {
+    setAmount(1);
+    void (async () => {
+      if (busy || model.total < 1) return;
+      const was: WasValues = { total: model.total, counted: model.counted };
+      setBusy(true);
+      try {
+        const groupId = await ops.useStock(p.id, 1);
+        showToast({ message: t('toast.used', { quantity: formatNumber(1), name: p.name }), groupId, was });
+      } catch {
+        fail();
+      } finally {
+        setBusy(false);
+      }
+    })();
+  };
+
   const undo = async (groupId: Id) => {
     try {
       const result = await ops.undo(groupId);
@@ -195,7 +260,13 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
       <IonContent className="mp-item__content" data-testid="item-content">
         <div className={`mp-item mp-item--${mode}`}>
           <div className="mp-item__titles">
-            <h1 className="mp-item__title">{p.name}</h1>
+            {pane ? (
+              <h2 className="mp-item__title" tabIndex={-1} ref={pane.headingRef} data-testid="pane-heading">
+                {p.name}
+              </h2>
+            ) : (
+              <h1 className="mp-item__title">{p.name}</h1>
+            )}
             <p className="mp-item__subtitle">{subtitleParts.join(' · ')}</p>
           </div>
 

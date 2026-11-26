@@ -1,0 +1,83 @@
+{
+  "nav": {
+    "add": "Scannen oder Artikel hinzufügen",
+    "shortcuts": "Tastenkürzel",
+    "skip": "Zum Inhalt springen",
+    "offline": "Offline. Alles funktioniert."
+  },
+  "shortcuts": {
+    "title": "Tastenkürzel",
+    "anywhere": "Überall",
+    "inList": "In einer Liste",
+    "onItem": "Bei einem ausgewählten Artikel",
+    "add": "Artikel scannen oder hinzufügen",
+    "search": "Vorrat durchsuchen",
+    "sections": "Übersicht, Vorrat, Bald ablaufend, Einstellungen",
+    "help": "Diese Liste zeigen",
+    "escape": "Dialog oder Detailbereich schließen",
+    "move": "Nach unten oder oben",
+    "moveArrows": "Dasselbe mit den Pfeiltasten",
+    "open": "Ausgewählte Zeile öffnen",
+    "use": "1 aus der ältesten Charge verbrauchen",
+    "replaced": "Ersetzt oder erneuert (nur Bald ablaufend)",
+    "edit": "Ändern",
+    "undo": "Letzte Änderung rückgängig machen",
+    "pause": "Kürzel mit einer Taste ruhen, während du in ein Feld tippst.",
+    "switch": "Tastenkürzel",
+    "switchDetail": "Einzelne Tasten wie N, / und 1 bis 4"
+  },
+  "dialog": {
+    "close": "Schließen",
+    "escHint": "Schließen"
+  },
+  "pane": {
+    "close": "Details schließen",
+    "item": "Artikeldetails",
+    "batch": "Chargendetails",
+    "shown": "{name}, Details angezeigt",
+    "gone": "Dieser Artikel ist nicht mehr in deinem Vorrat"
+  },
+  "table": {
+    "item": "Artikel",
+    "category": "Kategorie",
+    "quantity": "Menge",
+    "location": "Lagerort",
+    "expiry": "Frühestes Ablaufdatum",
+    "status": "Status",
+    "date": "Datum",
+    "places": "{count, plural, one {# Ort} other {# Orte}}",
+    "group": "Nach Kategorie gruppieren"
+  },
+  "expiring": {
+    "table": "Chargen mit Handlungsbedarf",
+    "hint": "Zeig auf eine Zeile für Verbraucht und Ersetzt, oder wähle sie aus und drücke U oder R.",
+    "thisBatch": "Diese Charge",
+    "batches": "{category} · {count, plural, one {# Charge} other {# Chargen}} · {total} insgesamt",
+    "expires": "Läuft am {date} ab",
+    "expired": "Am {date} abgelaufen",
+    "noDate": "Ohne Datum",
+    "other": "{count, plural, one {Weitere Charge} other {Weitere Chargen}}",
+    "open": "Im Vorrat öffnen",
+    "undoNote": "Jede Aktion lässt sich ein paar Sekunden lang rückgängig machen.",
+    "reminders": "Erinnerungen"
+  },
+  "settings": {
+    "a11y": "Bereiche der Einstellungen",
+    "general": "Sprache, Region und Anzeige",
+    "privacy": "Datenschutz und Info"
+  },
+  "add": {
+    "title": "Artikel hinzufügen",
+    "barcodeTitle": "Barcode eintippen oder einfügen",
+    "barcodeHelp": "Die Ziffern unter den Strichen: 8 bis 14 Zahlen. Ein USB-Barcodescanner funktioniert hier auch: Er tippt die Nummer und drückt für dich Enter.",
+    "lookUp": "Nachschlagen",
+    "cameraTitle": "Oder halte ihn vor die Kamera",
+    "cameraOn": "Kamera einschalten",
+    "cameraOff": "Kamera ausschalten",
+    "cameraNote": "Er wird automatisch gelesen und füllt die Nummer aus. Die Kamera bleibt aus, bis du sie einschaltest, und das Bild verlässt nie diesen Computer.",
+    "cameraStarting": "Kamera wird gestartet …",
+    "preview": "Kameravorschau",
+    "noCamera": "Keine Kamera gefunden. Tippe die Nummer ein oder nutze einen USB-Barcodescanner.",
+    "footer": "Nur die Barcode-Nummer wird an Open Food Facts gesendet, um den Produktnamen zu finden. Bereits hinzugefügte Produkte werden ohne Verbindung ausgefüllt."
+  }
+}

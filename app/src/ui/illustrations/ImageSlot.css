@@ -53,3 +53,15 @@
 .mp-slot--row {
   border-radius: 8px;
 }
+
+/* The 4:5 portrait frame of the desktop Welcome hero (docs/design/desktop-web.md §4.7): the square
+   cut-out stands on the floor of a taller panel. */
+.mp-slot--portrait {
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  object-position: 50% 100%;
+  border-radius: 20px;
+}

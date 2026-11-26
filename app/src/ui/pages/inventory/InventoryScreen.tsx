@@ -17,7 +17,7 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
-import { inventoryItemPath, ROUTES } from '../../../routes';
+import { inventoryItemPath, resolveOverlayPath, ROUTES } from '../../../routes';
 import { formatNumber, formatQuantity } from '../../../i18n/format';
 import { unitKcal } from '../../../domain/product';
 import { normalize } from './model';
@@ -212,8 +212,9 @@ export default function InventoryScreen() {
     [locations, inventory],
   );
 
-  const addManually = () => router.push(ROUTES.add);
-  const scan = () => router.push(mode === 'ios' ? ROUTES.scanTab : ROUTES.scanFull);
+  // On the desktop layout these open the add dialog over this page (routes.ts resolveOverlayPath).
+  const addManually = () => router.push(resolveOverlayPath(ROUTES.add));
+  const scan = () => router.push(resolveOverlayPath(mode === 'ios' ? ROUTES.scanTab : ROUTES.scanFull));
   const clearAll = () => setFilters((f) => ({ ...DEFAULT_FILTERS, sort: f.sort }));
 
   const rowDetail = (row: InventoryRow): string => {

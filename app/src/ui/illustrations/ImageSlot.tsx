@@ -26,6 +26,13 @@ export interface ImageSlotProps {
    * instead of the illustration's own. `false`: always the drawing. `row` never shows a photograph.
    */
   photo?: boolean | PhotoId;
+  /**
+   * `portrait`: the photograph in a taller 4:5 frame that fills its container's width (the desktop
+   * Welcome hero, docs/design/desktop-web.md §4.7, owner decision 10). The square cut-out keeps its
+   * whole picture, sitting on the floor of the panel (`object-fit: contain`, bottom), so no new
+   * image is needed. Only with a photograph.
+   */
+  frame?: 'portrait';
 }
 
 const BOX: Record<ImageSlotSize, { width: number | string; height: number; icon: number }> = {
@@ -50,7 +57,7 @@ export function slotPhoto(
   return ILLUSTRATIONS[id].photo;
 }
 
-export function ImageSlot({ id, size, decorative, photo }: ImageSlotProps) {
+export function ImageSlot({ id, size, decorative, photo, frame }: ImageSlotProps) {
   const { t } = useTranslation('illustrations');
   const theme = useResolvedTheme();
   const entry = ILLUSTRATIONS[id];
@@ -63,6 +70,23 @@ export function ImageSlot({ id, size, decorative, photo }: ImageSlotProps) {
     : (entry.altKey as IllustrationId);
   const label = isDecorative ? undefined : t(altKey);
   const style = { width: box.width, height: box.height };
+
+  if (photoId && frame === 'portrait') {
+    return (
+      <img
+        className={`mp-slot mp-slot--${size} mp-slot--photo mp-slot--portrait`}
+        src={PHOTOS[photoId].src}
+        srcSet={PHOTOS[photoId].srcSet}
+        sizes="(min-width: 1280px) 480px, 40vw"
+        alt={isDecorative ? '' : (label ?? '')}
+        {...(isDecorative ? { 'aria-hidden': true } : {})}
+        width={480}
+        height={600}
+        decoding="async"
+        data-photo={photoId}
+      />
+    );
+  }
 
   if (photoId) {
     // One transparent WebP for both themes; the panel is the element's CSS background. The box is

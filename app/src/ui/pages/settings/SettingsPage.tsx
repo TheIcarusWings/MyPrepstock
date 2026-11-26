@@ -3,7 +3,7 @@
 // list, with Appearance, Language, Units, the country preset and the lookup switch applied at once.
 // Every other row opens a sub-page. There is no sync row (placeholder features are a review risk).
 import { useIonRouter } from '@ionic/react';
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LANGUAGE_INFO, needsCommunityReview } from '../../../domain/languages';
 import type { Appearance, Language, UnitSystem } from '../../../domain/types';
@@ -44,7 +44,20 @@ const SupportSheet = lazy(() =>
 );
 const APPEARANCES: readonly Appearance[] = ['system', 'light', 'dark'];
 
-export function SettingsPage() {
+/**
+ * The desktop web layout (docs/design/desktop-web.md §4.5 rule 2) shows the rows that are inline on
+ * the phone's Settings root under two detail routes: `general` (Region and display, plus the
+ * desktop-only `extra` rows) and `privacy` (Privacy, About and Delete all data). Unset: the root.
+ */
+export interface SettingsPageProps {
+  only?: 'general' | 'privacy';
+  /** The title of the `only` page. */
+  title?: string;
+  /** Rows appended to the `general` page (the keyboard shortcuts switch). */
+  extra?: ReactNode;
+}
+
+export function SettingsPage({ only, title: onlyTitle, extra }: SettingsPageProps = {}) {
   const { t } = useTranslation(['settings', 'onboarding', 'presets', 'common']);
   const settings = useSettings();
   const household = useHousehold();
@@ -60,11 +73,15 @@ export function SettingsPage() {
   const md = getAppMode() === 'md';
   const go = (path: string) => () => router.push(path, 'forward');
 
+  const show = (part: 'root' | 'general' | 'privacy') => only === undefined || only === part;
+  const testId = only === undefined ? 'page-settings' : `page-settings-${only}`;
+  const pageTitle = only === undefined ? t('settings:title') : (onlyTitle ?? t('settings:title'));
+
   const ready =
     settings && household && pets && categories && locations && lastReview !== undefined;
   if (!ready)
     return (
-      <SettingsFrame testId="page-settings" title={t('settings:title')}>
+      <SettingsFrame testId={testId} title={pageTitle}>
         {null}
       </SettingsFrame>
     );
@@ -90,7 +107,9 @@ export function SettingsPage() {
   };
 
   return (
-    <SettingsFrame testId="page-settings" title={t('settings:title')}>
+    <SettingsFrame testId={testId} title={pageTitle}>
+      {show('root') && (
+        <>
       <Section title={t('settings:sections.household')}>
         <Group>
           <Row
@@ -139,7 +158,10 @@ export function SettingsPage() {
           />
         </Group>
       </Section>
+        </>
+      )}
 
+      {show('general') && (
       <Section title={t('settings:sections.region')}>
         <Group>
           <Row
@@ -253,7 +275,11 @@ export function SettingsPage() {
           </Foot>
         )}
       </Section>
+      )}
+      {only === 'general' && extra}
 
+      {show('root') && (
+        <>
       <Section title={t('settings:sections.reminders')}>
         <Group>
           <Row
@@ -297,7 +323,11 @@ export function SettingsPage() {
           />
         </Group>
       </Section>
+        </>
+      )}
 
+      {show('privacy') && (
+        <>
       <Section title={t('settings:sections.privacy')}>
         <Group>
           <div className="mp-onb-row mp-onb-row--static mp-set-row mp-set-row--top">
@@ -376,6 +406,8 @@ export function SettingsPage() {
 
       <DeleteAllData />
       {!md && <Foot center>{t('settings:delete.foot')}</Foot>}
+        </>
+      )}
 
       {sheet === 'country' && (
         <ChoiceSheet

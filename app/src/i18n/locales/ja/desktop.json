@@ -1,0 +1,83 @@
+{
+  "nav": {
+    "add": "スキャン・追加",
+    "shortcuts": "キーボードショートカット",
+    "skip": "本文へ移動",
+    "offline": "オフライン。すべて使えます。"
+  },
+  "shortcuts": {
+    "title": "キーボードショートカット",
+    "anywhere": "どこでも",
+    "inList": "リスト内",
+    "onItem": "選択中の品目",
+    "add": "品目をスキャン・追加",
+    "search": "在庫を検索",
+    "sections": "ホーム、在庫、期限、設定",
+    "help": "この一覧を表示",
+    "escape": "ダイアログまたは詳細パネルを閉じる",
+    "move": "下へ・上へ移動",
+    "moveArrows": "矢印キーでも同じ",
+    "open": "選択した行を開く",
+    "use": "いちばん古いロットから1つ使用",
+    "replaced": "買い替え・入れ替え（期限のみ）",
+    "edit": "編集",
+    "undo": "最後の変更を取り消す",
+    "pause": "入力欄で文字を入力している間は、1キーのショートカットは止まります。",
+    "switch": "キーボードショートカット",
+    "switchDetail": "N、/、1〜4 などの単独キー"
+  },
+  "dialog": {
+    "close": "閉じる",
+    "escHint": "閉じる"
+  },
+  "pane": {
+    "close": "詳細を閉じる",
+    "item": "品目の詳細",
+    "batch": "ロットの詳細",
+    "shown": "{name}の詳細を表示しました",
+    "gone": "その品目は在庫にありません"
+  },
+  "table": {
+    "item": "品目",
+    "category": "カテゴリ",
+    "quantity": "数量",
+    "location": "保管場所",
+    "expiry": "最も近い期限",
+    "status": "状態",
+    "date": "日付",
+    "places": "{count, plural, other {#か所}}",
+    "group": "カテゴリ別に表示"
+  },
+  "expiring": {
+    "table": "対応が必要なロット",
+    "hint": "行にポインターを合わせると「使用」と「買い替え」が出ます。行を選んで U か R を押すこともできます。",
+    "thisBatch": "このロット",
+    "batches": "{category} · {count, plural, other {#ロット}} · 合計 {total}",
+    "expires": "期限 {date}",
+    "expired": "{date} に期限切れ",
+    "noDate": "日付なし",
+    "other": "{count, plural, other {ほかのロット}}",
+    "open": "在庫で開く",
+    "undoNote": "どの操作も数秒間は取り消せます。",
+    "reminders": "リマインダー"
+  },
+  "settings": {
+    "a11y": "設定のセクション",
+    "general": "言語・地域・表示",
+    "privacy": "プライバシーと情報"
+  },
+  "add": {
+    "title": "品目を追加",
+    "barcodeTitle": "バーコードを入力または貼り付け",
+    "barcodeHelp": "バーの下の数字（8〜14桁）。USBバーコードリーダーも使えます。番号を入力してEnterを押してくれます。",
+    "lookUp": "検索",
+    "cameraTitle": "またはカメラにかざす",
+    "cameraOn": "カメラをオン",
+    "cameraOff": "カメラをオフ",
+    "cameraNote": "自動で読み取って番号を入力します。オンにするまでカメラはオフのままで、映像がこのコンピューターの外に出ることはありません。",
+    "cameraStarting": "カメラを起動しています…",
+    "preview": "カメラのプレビュー",
+    "noCamera": "カメラが見つかりません。番号を入力するか、USBバーコードリーダーを使ってください。",
+    "footer": "商品名を調べるために Open Food Facts に送るのはバーコード番号だけです。以前に追加した商品は接続なしで入力されます。"
+  }
+}

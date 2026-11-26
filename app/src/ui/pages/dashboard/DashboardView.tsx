@@ -3,6 +3,7 @@
 // Dashboard-PT, Dashboard-Android). Everything it prints is computed by the caller from the domain
 // read models and passed in; it keeps no state and reads no data, so the same view renders the
 // populated screen, the empty state (S1), "target met" (S2) and "nothing expires" (S3).
+import { Fragment, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { GapRow } from '../../../domain/readiness';
 import { meterFill } from '../../../domain/readiness';
@@ -80,6 +81,17 @@ export interface DashboardViewProps {
   checklist: 'idle' | 'working' | 'failed';
   /** ✕ on an in-app reminder. */
   onDismissReminder?: (key: string) => void;
+  /**
+   * The desktop web layout (docs/design/desktop-web.md §4.1): the page title moves into the content
+   * and the sections become blocks of a 12-column grid. Unset on the phone: the tree is unchanged.
+   */
+  desktopTitle?: string;
+}
+
+/** A block of the desktop grid; on the phone, nothing (the children render as they always did). */
+function Blk({ on, name, children }: { on: boolean; name: string; children: ReactNode }) {
+  if (!on) return <Fragment>{children}</Fragment>;
+  return <div className={`mp-dash__blk mp-dash__blk--${name}`}>{children}</div>;
 }
 
 export function DashboardView(props: DashboardViewProps) {
@@ -96,11 +108,31 @@ export function DashboardView(props: DashboardViewProps) {
     ...petLine,
   ].filter((part): part is string => part !== null);
 
+  const sub = (
+    <p className="mp-dash__sub" data-testid="dashboard-household">
+      {t('household.summary', { household: formatList(people, 'enumeration'), days })}
+    </p>
+  );
+  if (props.desktopTitle !== undefined) {
+    return (
+      <div className="mp-dash mp-dash--desk" data-testid="dashboard" data-mode={mode}>
+        <header className="mp-desk-head">
+          <div className="mp-desk-head__titles">
+            <h1 className="mp-desk-head__title" tabIndex={-1} data-desk-heading>
+              {props.desktopTitle}
+            </h1>
+            {sub}
+          </div>
+        </header>
+        <div className={`mp-dash__grid${data.hasStock ? '' : ' mp-dash__grid--empty'}`}>
+          {data.hasStock ? <Populated {...props} /> : <Empty {...props} />}
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="mp-dash" data-testid="dashboard" data-mode={mode}>
-      <p className="mp-dash__sub" data-testid="dashboard-household">
-        {t('household.summary', { household: formatList(people, 'enumeration'), days })}
-      </p>
+      {sub}
       {data.hasStock ? <Populated {...props} /> : <Empty {...props} />}
       {md && <div className="mp-dash__fab-room" aria-hidden="true" />}
     </div>
@@ -119,6 +151,7 @@ function Populated(props: DashboardViewProps) {
   const headline = readiness.coverDays === null ? 0 : Math.floor(readiness.coverDays);
   const limiting = limitingView(readiness);
 
+  const desk = props.desktopTitle !== undefined;
   return (
     <>
       <section className="mp-grp mp-dash__ready" aria-label={t('readiness.label')}>
@@ -137,7 +170,7 @@ function Populated(props: DashboardViewProps) {
         {limiting && <LimitingLine view={limiting} />}
       </section>
 
-      {mode === 'ios' && (
+      {mode === 'ios' && !desk && (
         <div className="mp-dash__actions">
           <a
             className="mp-btn"
@@ -160,14 +193,22 @@ function Populated(props: DashboardViewProps) {
         </div>
       )}
 
-      <RemindersArea {...props} />
+      <Blk on={desk} name="reminders">
+        <RemindersArea {...props} />
+      </Blk>
 
-      <h2 className="mp-sec">{t('coverage.heading')}</h2>
-      <CoverageCard {...props} />
+      <Blk on={desk} name="coverage">
+        <h2 className="mp-sec">{t('coverage.heading')}</h2>
+        <CoverageCard {...props} />
+      </Blk>
 
-      <GapCard {...props} />
+      <Blk on={desk} name="gaps">
+        <GapCard {...props} />
+      </Blk>
 
-      <ExpiringCard {...props} />
+      <Blk on={desk} name="expiring">
+        <ExpiringCard {...props} />
+      </Blk>
     </>
   );
 }
@@ -704,10 +745,11 @@ function ExpiringRow({
 /* Empty state (S1)                                                    */
 /* ------------------------------------------------------------------ */
 
-function Empty({ data, mode, onNavigate, onStartChecklist, checklist }: DashboardViewProps) {
+function Empty({ data, mode, onNavigate, onStartChecklist, checklist, desktopTitle }: DashboardViewProps) {
   const { t } = useTranslation('dashboard');
   const { readiness, settings } = data;
   const days = settings.targetDays;
+  const desk = desktopTitle !== undefined;
 
   return (
     <>
@@ -728,6 +770,7 @@ function Empty({ data, mode, onNavigate, onStartChecklist, checklist }: Dashboar
         <p className="mp-dash__limiting">{t('empty.body')}</p>
       </section>
 
+      <Blk on={desk} name="side">
       <div className="mp-grp mp-dash__targets" data-testid="empty-targets">
         <div className="mp-row mp-row--static">
           <span className="mp-ic">
@@ -783,6 +826,7 @@ function Empty({ data, mode, onNavigate, onStartChecklist, checklist }: Dashboar
           </p>
         )}
       </div>
+      </Blk>
     </>
   );
 }

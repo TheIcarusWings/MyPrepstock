@@ -12,7 +12,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Settings } from '../../../domain/types';
 import { formatDate, formatTime } from '../../../i18n/format';
-import { ROUTES } from '../../../routes';
+import { resolveOverlayPath, ROUTES } from '../../../routes';
 import { useSettings } from '../../hooks/useInventory';
 import { useLastCompletedKitReview } from '../../hooks/useKitReview';
 import { useRepositories } from '../../hooks/useOperations';
@@ -311,7 +311,7 @@ export function RemindersPage() {
                 value={reviewDate ? formatDate(reviewDate) : undefined}
                 valueRight
                 testId="row-kit-next"
-                onClick={() => router.push(ROUTES.kitReview, 'forward')}
+                onClick={() => router.push(resolveOverlayPath(ROUTES.kitReview), 'forward')}
               />
             </Group>
           </Section>

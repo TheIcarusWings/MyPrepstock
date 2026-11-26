@@ -1,0 +1,83 @@
+{
+  "nav": {
+    "add": "Escanear o añadir artículo",
+    "shortcuts": "Atajos de teclado",
+    "skip": "Saltar al contenido",
+    "offline": "Sin conexión. Todo funciona."
+  },
+  "shortcuts": {
+    "title": "Atajos de teclado",
+    "anywhere": "En cualquier pantalla",
+    "inList": "En una lista",
+    "onItem": "En un artículo seleccionado",
+    "add": "Escanear o añadir un artículo",
+    "search": "Buscar en el inventario",
+    "sections": "Resumen, Inventario, Caducidades, Ajustes",
+    "help": "Mostrar esta lista",
+    "escape": "Cerrar un diálogo o el panel de detalle",
+    "move": "Bajar o subir",
+    "moveArrows": "Lo mismo, con las flechas",
+    "open": "Abrir la fila seleccionada",
+    "use": "Usar 1 del lote más antiguo",
+    "replaced": "Repuesto o rellenado (solo en Caducidades)",
+    "edit": "Editar",
+    "undo": "Deshacer el último cambio",
+    "pause": "Los atajos de una tecla se pausan mientras escribes en un campo.",
+    "switch": "Atajos de teclado",
+    "switchDetail": "Teclas sueltas como N, / y del 1 al 4"
+  },
+  "dialog": {
+    "close": "Cerrar",
+    "escHint": "Cerrar"
+  },
+  "pane": {
+    "close": "Cerrar detalle",
+    "item": "Detalle del artículo",
+    "batch": "Detalle del lote",
+    "shown": "{name}, detalle abierto",
+    "gone": "Ese artículo ya no está en tu inventario"
+  },
+  "table": {
+    "item": "Artículo",
+    "category": "Categoría",
+    "quantity": "Cantidad",
+    "location": "Ubicación",
+    "expiry": "Caducidad más próxima",
+    "status": "Estado",
+    "date": "Fecha",
+    "places": "{count, plural, one {# ubicación} other {# ubicaciones}}",
+    "group": "Agrupar por categoría"
+  },
+  "expiring": {
+    "table": "Lotes que atender",
+    "hint": "Pasa el puntero por una fila para Usado y Repuesto, o selecciónala y pulsa U o R.",
+    "thisBatch": "Este lote",
+    "batches": "{category} · {count, plural, one {# lote} other {# lotes}} · {total} en total",
+    "expires": "Caduca el {date}",
+    "expired": "Caducó el {date}",
+    "noDate": "Sin fecha",
+    "other": "{count, plural, one {Otro lote} other {Otros lotes}}",
+    "open": "Abrir en Inventario",
+    "undoNote": "Cada acción se puede deshacer durante unos segundos.",
+    "reminders": "Recordatorios"
+  },
+  "settings": {
+    "a11y": "Secciones de ajustes",
+    "general": "Idioma, región y pantalla",
+    "privacy": "Privacidad y acerca de"
+  },
+  "add": {
+    "title": "Añadir un artículo",
+    "barcodeTitle": "Escribe o pega el código de barras",
+    "barcodeHelp": "Los dígitos bajo las barras: de 8 a 14 números. Un lector de códigos USB también funciona aquí: escribe el número y pulsa Intro por ti.",
+    "lookUp": "Buscar",
+    "cameraTitle": "O acércalo a la cámara",
+    "cameraOn": "Encender la cámara",
+    "cameraOff": "Apagar la cámara",
+    "cameraNote": "Se lee automáticamente y rellena el número. La cámara sigue apagada hasta que la enciendes, y la imagen nunca sale de este ordenador.",
+    "cameraStarting": "Encendiendo la cámara…",
+    "preview": "Vista previa de la cámara",
+    "noCamera": "No se ha encontrado ninguna cámara. Escribe el número o usa un lector de códigos USB.",
+    "footer": "Solo se envía el número del código de barras a Open Food Facts para buscar el nombre del producto. Los productos que ya añadiste se rellenan sin conexión."
+  }
+}
