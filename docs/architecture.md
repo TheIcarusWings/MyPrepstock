@@ -1248,7 +1248,7 @@ else continue
 ```
 
    `findRestorable` picks the newest file that parses, validates (§10.5.4) and has at least one product or a completed onboarding; it tries `latest.json`, then the daily files newest first. `restore` runs `dump.replaceAll(data)` in one transaction, keeps this device's `deviceId`, then triggers a notification reconcile.
-7. **Delete all data** removes every snapshot file, clears every store, and re-seeds.
+7. **Delete all data** stops the snapshot writer and waits for a write in flight, removes every snapshot file and lists the folder again (failing if anything is left), and only then clears every store and re-seeds, with snapshot writes held back throughout (`BackupService.wipe`). It then cancels pending notifications, removes delivered ones and empties the share cache. A failed step is reported with a retry; success is shown only when every step has checked its result.
 
 ### 10.5 Export and import
 
@@ -1347,8 +1347,10 @@ Numbers use `.` and no thousands separators in every language. A text cell that 
 | Batch matched, quantities or dates differ | the side with the later `updatedAt` wins | local kept **and** the imported batch is inserted as a separate batch with a new id (it is not merged, even with an equal merge key: this is the documented "can duplicate stock" case) |
 | Imported live batch with no local match | inserted | inserted |
 | Local batch not in the file | kept | kept |
-| Imported tombstone for a row that is live locally | applied only if its `deletedAt` is later than the local `updatedAt` | ignored |
+| Imported tombstone for a row that is live locally | applied only if its `deletedAt` is later than the local `updatedAt` (for a product: later than the product's and every live batch's `updatedAt`; its live batches are deleted with it) | ignored |
+| Imported live row whose id is a tombstone locally (used up, donated, discarded or deleted here) | stays deleted unless the imported `updatedAt` is later than the local `deletedAt`; then it comes back | inserted |
 
+- A product deleted locally whose id is in the file is classified as a **Conflict** (reason `quantity`, or `both`), not as New. An imported product tombstone that Keep newest would apply is listed as a Conflict too; one it would ignore is not listed. A batch matched to a local tombstone by id is never matched to another batch by merge key.
 - CSV rows have no reliable timestamps when edited by hand; a CSV row without `updated_at` counts as older than local data, so under Keep newest it only adds what is missing.
 - Imported `stockEvents` and `kitReviews` are inserted when their id is not present locally (history is a union). Each batch the import inserts or changes also gets an `import` event.
 - Everything is one transaction through `data/write.ts`; any failure rolls back and shows "Nothing was imported".
@@ -1357,7 +1359,7 @@ Numbers use `.` and no thousands separators in every language. A text cell that 
 
 #### 10.5.4 Validation
 
-Per row: the JSON Schema, then `domain/validation.ts` invariants (§4), then referential checks inside the file (batch → product, product → category, batch → location; a dangling reference is an `invalid` file). Strings are length-checked and control characters are stripped. A file is accepted or rejected as a whole; the error screen names the first problem ("Row 14 of batches: expiry date is not a date").
+Per row: the JSON Schema, then `domain/validation.ts` invariants (§4), then referential checks inside the file (batch → product, product → category, batch → location; a dangling reference is an `invalid` file). Strings are length-checked and control characters are stripped. A file is accepted or rejected as a whole; the error screen names the first problem ("Row 14 of batches: expiry date is not a date"). The cross-row rules are those of the write path, for **live rows only** (a tombstone never conflicts): one live product per barcode, unique live category and location names, live product → live category, live batch → live product and live location, at most one kit review in progress. References that can be repaired safely are repaired instead of rejected: a missing or deleted `usualLocationId` or `settings.lastUsedLocationId` becomes `null`, and a stock event pointing at no product or batch of the file is dropped. Ids match `^[A-Za-z0-9_-]{1,64}$`. Every check is linear in the file size, and the import yields to the UI between steps.
 
 ### 10.6 PDF sheet
 
@@ -1845,7 +1847,7 @@ frame-ancestors 'none'
 | E16 | Snapshot | three failed writes | line on Export & import (§10.4.5) |
 | E17 | Tip purchase | `failed` | "The purchase did not go through. You were not charged." |
 | E18 | PWA | new version waiting | toast "Update ready" + Reload (T25) |
-| E19 | Delete all data | — | two-step confirmation: a sheet offering "Export a backup first" and "Delete everything", then a destructive alert "Yes, delete". Runs `operations/deleteAllData`, removes snapshots, cancels notifications, returns to Welcome |
+| E19 | Delete all data | — | two-step confirmation: a sheet offering "Export a backup first" and "Delete everything", then a destructive alert "Yes, delete". Removes the snapshot files first, then runs `operations/deleteAllData`, cancels pending and delivered notifications and empties the share cache (§10.4 rule 7); any failure shows "Could not delete everything. Try again." with the alert still open; returns to Welcome |
 | E20 | Anything unexpected | uncaught error in a page | error boundary: "Something went wrong on this screen" + Reload; the tab bar stays usable. Nothing is reported anywhere |
 
 ---
