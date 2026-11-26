@@ -21,7 +21,8 @@ const BUNDLED_EXTRAS = [
 ];
 
 /**
- * The hero photographs (src/ui/illustrations/photo-assets, docs/architecture.md 13.6). They are
+ * The photographs: hero moments and tiles, goBag included (src/ui/illustrations/photo-assets,
+ * docs/architecture.md 13.6). They are
  * generated third-party assets, not GPL: see NOTICE.txt in that folder. The link is the record of
  * the prompts.
  */

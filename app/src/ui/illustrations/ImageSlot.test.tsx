@@ -83,7 +83,14 @@ describe('ImageSlot', () => {
   });
 
   it('reserves the box for every size', () => {
-    const sizes = { hero: '240px', empty: '160px', tile: '72px', row: '40px' } as const;
+    const sizes = {
+      hero: '240px',
+      empty: '160px',
+      tileL: '96px',
+      tile: '72px',
+      tileS: '56px',
+      row: '40px',
+    } as const;
     for (const [size, height] of Object.entries(sizes)) {
       const { container, unmount } = render(
         <ImageSlot id="toolbox" size={size as keyof typeof sizes} />,
@@ -148,6 +155,7 @@ describe('hero photographs (section 13.6)', () => {
     expect(PHOTO_IDS.sort()).toEqual(
       [
         'welcome',
+        'goBag',
         'water',
         'riceBucket',
         'clipboard',
@@ -165,6 +173,7 @@ describe('hero photographs (section 13.6)', () => {
       expect(PHOTOS[id].src).not.toMatch(/^(data:|https?:)/);
       expect(PHOTOS[id].srcSet).toMatch(/ 320w/);
     }
+    expect(PHOTOS.goBag.srcSet).toMatch(/^[^,]*goBag-320[^,]* 320w$/);
     expect(PHOTOS.welcome.srcSet).toMatch(/ 320w, .* 640w$/);
     expect(PHOTOS.water.srcSet).toMatch(/ 320w, .* 480w$/);
   });
@@ -232,5 +241,84 @@ describe('hero photographs (section 13.6)', () => {
         name: 'Uma mochila de emergência pronta ao lado de jerricans de água empilhados e de um kit de primeiros socorros',
       }),
     ).toBeInTheDocument();
+  });
+
+  it('goBag resolves to its own photograph, not the Welcome scene, when asked for', () => {
+    expect(slotPhoto('goBag', 'hero')).toBe('welcome');
+    expect(slotPhoto('goBag', 'tile')).toBeNull();
+    expect(slotPhoto('goBag', 'tile', 'goBag')).toBe('goBag');
+    expect(slotPhoto('goBag', 'empty', 'goBag')).toBe('goBag');
+    expect(PHOTOS.goBag.src).toMatch(/goBag-320.*\.webp/);
+  });
+
+  it('has an alt text for every photograph in en and pt-PT', async () => {
+    for (const lng of ['en', 'pt-PT'] as const) {
+      await setLanguage(lng);
+      for (const id of PHOTO_IDS) {
+        // `id` may be a scene (welcome, water): any slot id works, the photograph is named by `photo`.
+        const { container, unmount } = render(
+          <ImageSlot id="clipboard" size="empty" photo={id} decorative={false} />,
+        );
+        const alt = container.querySelector('img')!.getAttribute('alt');
+        expect(alt, `${lng} ${id}`).toBeTruthy();
+        expect(alt, `${lng} ${id}`).not.toBe(PHOTOS[id].altKey);
+        unmount();
+      }
+    }
+  });
+});
+
+describe('photo tiles (docs/design/photo-tiles.md)', () => {
+  const EDGES = { tileS: 56, tile: 72, tileL: 96 } as const;
+
+  it.each(Object.entries(EDGES))('%s renders a %i px photograph box, only on request', (size, edge) => {
+    const tileSize = size as keyof typeof EDGES;
+    const { container, unmount } = render(<ImageSlot id="cans" size={tileSize} photo decorative />);
+    const img = container.querySelector('img')!;
+    expect(img).toHaveAttribute('data-photo', 'cans');
+    expect(img).toHaveAttribute('width', String(edge));
+    expect(img).toHaveAttribute('height', String(edge));
+    expect(img).toHaveAttribute('sizes', `${edge}px`);
+    expect(img).toHaveAttribute('loading', 'lazy');
+    expect(img).toHaveStyle({ width: `${edge}px`, height: `${edge}px` });
+    unmount();
+    // Without `photo` the drawing stays.
+    const plain = render(<ImageSlot id="cans" size={tileSize} />);
+    expect(plain.container.querySelector('img')).not.toHaveAttribute('data-photo');
+    expect(plain.container.querySelector('img')).toHaveStyle({ width: `${edge}px` });
+  });
+
+  it('is decorative: alt="" and aria-hidden', () => {
+    const { container } = render(<ImageSlot id="bottledWater" size="tileS" photo decorative />);
+    const img = container.querySelector('img')!;
+    expect(img).toHaveAttribute('alt', '');
+    expect(img).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('never shows a photograph in a row', () => {
+    const { container } = render(<ImageSlot id="cans" size="row" photo decorative />);
+    expect(container.querySelector('img')).not.toHaveAttribute('data-photo');
+  });
+
+  it('falls back to the drawing at the same size when the id has no photograph', () => {
+    for (const [size, edge] of Object.entries(EDGES)) {
+      const { container, unmount } = render(
+        <ImageSlot id="toolbox" size={size as keyof typeof EDGES} photo decorative />,
+      );
+      const img = container.querySelector('img')!;
+      expect(img).not.toHaveAttribute('data-photo');
+      expect(img.getAttribute('src')).toMatch(/toolbox-(light|dark)/);
+      expect(img).toHaveStyle({ width: `${edge}px`, height: `${edge}px` });
+      unmount();
+    }
+  });
+
+  it('shows the fallback icon tile at the tile sizes when the drawing is missing too', () => {
+    withoutAssets('toolbox');
+    const { unmount } = render(<ImageSlot id="toolbox" size="tileS" photo decorative />);
+    expect(screen.getByTestId('image-slot-fallback')).toHaveStyle({ width: '56px', height: '56px' });
+    unmount();
+    render(<ImageSlot id="toolbox" size="tileL" photo decorative />);
+    expect(screen.getByTestId('image-slot-fallback')).toHaveStyle({ width: '96px', height: '96px' });
   });
 });

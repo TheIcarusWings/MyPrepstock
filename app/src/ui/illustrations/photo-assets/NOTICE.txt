@@ -1,5 +1,5 @@
-Hero photographs: generated third-party assets (not GPL)
-=========================================================
+Photographs: generated third-party assets (not GPL)
+==========================================
 
 Files: every *.webp in this folder.
 
@@ -19,6 +19,7 @@ Which original each file comes from, and what was done to it (scripts/gen-photos
 removed with rembg, models isnet-general-use and u2net; build-time only, nothing of rembg ships):
 
   welcome-*       go-bag.png, jerricans.png and first-aid.png, cut out and composed into one scene
+  goBag-*         go-bag.png, cut out and placed alone (the packed backpack, for the go-bag card)
   water-*         jerricans.png and water-pack.png, cut out and composed into one scene
   riceBucket-*    buckets.png; the rear bucket's outline was recovered from the original's edges
   clipboard-*     clipboard.png

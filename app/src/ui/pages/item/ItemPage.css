@@ -66,8 +66,18 @@
 }
 
 /* ---------------------------------------------------------------- title and tiles */
-.mp-item__titles {
+/* Photo tile (docs/design/photo-tiles.md): the tile at the left, centred on the name and the
+   category line. The tile never shrinks; the name wraps beside it. */
+.mp-item__head {
   padding: 6px 16px 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mp-item__titles {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 4px;

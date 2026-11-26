@@ -82,6 +82,39 @@ const tile = (name: 'quantity' | 'counted' | 'expiry') => within(screen.getByTes
 const liveBatches = async (productId: string) =>
   (await services.repositories.batches.list()).filter((b) => b.productId === productId);
 
+describe('header photo tile (docs/design/photo-tiles.md)', () => {
+  const photo = () => document.querySelector('.mp-item__head img[data-photo]');
+
+  it('shows a decorative 72 px photograph of the category beside the name', async () => {
+    open('p_atum');
+    await screen.findByRole('heading', { name: 'Atum em azeite 120 g' });
+    expect(photo()).toHaveAttribute('data-photo', 'cans');
+    expect(photo()).toHaveAttribute('alt', '');
+    expect(photo()).toHaveAttribute('aria-hidden', 'true');
+    expect(photo()).toHaveAttribute('width', '72');
+  });
+
+  it('a self-filled container shows the jerricans; a pane shows the 96 px tile', async () => {
+    const { unmount } = open('p_jerrican');
+    await screen.findByRole('heading', { name: 'Jerrican 10 L' });
+    expect(photo()).toHaveAttribute('data-photo', 'waterTank');
+    unmount();
+    render(
+      <ServicesProvider services={services}>
+        <ItemDetail
+          productId="p_jerrican"
+          onBack={onBack}
+          onAddBatch={onAddBatch}
+          onOpenProduct={onOpenProduct}
+          pane={{ closeLabel: 'Close' }}
+        />
+      </ServicesProvider>,
+    );
+    await screen.findByTestId('pane-heading');
+    expect(photo()).toHaveAttribute('width', '96');
+  });
+});
+
 describe('tiles (§8.2)', () => {
   it('Água mineral: 18 bottles, 27 L and 2.7 days of water, Mar 2027', async () => {
     open('p_agua15');

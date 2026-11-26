@@ -11,7 +11,7 @@ Output: app/src/ui/illustrations/photo-assets/<photo>-<width>.webp (widths: SIZE
 Needs:  pip install rembg onnxruntime pillow numpy scipy     (build-time only; nothing from here
         ships, and CI does not run it: the WebP files are committed and checked by
         `npm run check:illustrations`)
-Run:    python3 app/scripts/gen-photos.py [--preview DIR]
+Run:    python3 app/scripts/gen-photos.py [--preview DIR] [--only name,name]
 
 What it repairs, compared with the website cut-outs (site/scripts/cut-gear.py):
   buckets    the rear bucket's white body was lost against the grey backdrop; its outline is
@@ -232,6 +232,9 @@ def build():
             (trimmed(cut("headlamp")), dict(height=0.42, cx=0.5, base=0.74, lying=True))
         ),
         "firstAidKit": scene((first_aid, dict(height=0.46, cx=0.5, base=0.78, lying=True))),
+        # Go-bag card and empty state (go-bag feature): the bag alone, from the same original as the
+        # Welcome scene. ILLUSTRATIONS.goBag keeps the `welcome` photograph; screens ask for this one.
+        "goBag": scene((go_bag, dict(height=0.80, cx=0.5, base=0.885))),
         "bottledWater": scene((water, dict(height=0.66, cx=0.5, base=BASE))),
         "waterTank": scene((jerricans, dict(height=0.72, cx=0.5, base=BASE))),
         "cans": scene((trimmed(top_tin()), dict(height=0.56, cx=0.5, base=0.84))),
@@ -247,7 +250,10 @@ def main():
         preview.mkdir(parents=True, exist_ok=True)
     OUT.mkdir(parents=True, exist_ok=True)
     total = 0
+    only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None
     for name, canvas in build().items():
+        if only and name not in only:
+            continue
         if preview:
             canvas.save(preview / f"{name}.png")
         for size in SIZES.get(name, DEFAULT_SIZES):

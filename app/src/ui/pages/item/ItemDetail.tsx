@@ -7,6 +7,8 @@ import { useCallback, useImperativeHandle, useMemo, useRef, useState, type Ref }
 import { useTranslation } from 'react-i18next';
 import { formatNumber } from '../../../i18n/format';
 import type { Batch, Id } from '../../../domain/types';
+import { ImageSlot } from '../../illustrations/ImageSlot';
+import { productIllustration } from '../../illustrations/registry';
 import { UndoToast } from '../../components/UndoToast';
 import { useInventory } from '../../hooks/useInventory';
 import { useOperations } from '../../hooks/useOperations';
@@ -271,15 +273,23 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, pane 
       {header}
       <IonContent className="mp-item__content" data-testid="item-content">
         <div className={`mp-item mp-item--${mode}`}>
-          <div className="mp-item__titles">
-            {pane ? (
-              <h2 className="mp-item__title" tabIndex={-1} ref={pane.headingRef} data-testid="pane-heading">
-                {p.name}
-              </h2>
-            ) : (
-              <h1 className="mp-item__title">{p.name}</h1>
-            )}
-            <p className="mp-item__subtitle">{subtitleParts.join(' · ')}</p>
+          <div className="mp-item__head">
+            <ImageSlot
+              id={productIllustration(p, model.category)}
+              size={pane ? 'tileL' : 'tile'}
+              photo
+              decorative
+            />
+            <div className="mp-item__titles">
+              {pane ? (
+                <h2 className="mp-item__title" tabIndex={-1} ref={pane.headingRef} data-testid="pane-heading">
+                  {p.name}
+                </h2>
+              ) : (
+                <h1 className="mp-item__title">{p.name}</h1>
+              )}
+              <p className="mp-item__subtitle">{subtitleParts.join(' · ')}</p>
+            </div>
           </div>
 
           <ItemTiles model={model} system={system} was={toast?.was ?? null} onFix={fix} />

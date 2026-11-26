@@ -1573,7 +1573,7 @@ System fonts are the design: San Francisco on iOS, Roboto on Android. Inter (SIL
 
 ## 13. Illustrations
 
-Illustrations are delivered by task T30 (SVG, light and dark variants, bundled). Until then every slot renders a neutral category icon, so screens are built now and T30 only adds assets. No 3D, no remote images. Photographs appear only at the hero moments of §13.6 (owner decision, 25 Nov 2026); lists, category placeholders and small icons keep the flat SVG drawings.
+Illustrations are delivered by task T30 (SVG, light and dark variants, bundled). Until then every slot renders a neutral category icon, so screens are built now and T30 only adds assets. No 3D, no remote images. Photographs appear as tiles where they aid recognition and at the hero moments of §13.6 (owner decisions, 25 and 26 Nov 2026); never in rows, chips or buttons, which keep the flat SVG drawings and line icons.
 
 ### 13.1 Registry (`ui/illustrations/registry.ts`)
 
@@ -1588,7 +1588,7 @@ export interface IllustrationEntry {
   decorative: boolean;
   /** Fallback icon name from the app's icon set. */
   fallbackIcon: IconName;
-  /** The photograph shown in place of the drawing at the hero sizes (§13.6), or null. */
+  /** The photograph shown in place of the drawing at the hero sizes, and at the tile sizes on request (§13.6), or null. */
   photo: PhotoId | null;
 }
 export const ILLUSTRATIONS: Record<IllustrationId, IllustrationEntry>;
@@ -1602,12 +1602,12 @@ export const PHOTOS: Record<PhotoId, PhotoEntry>; // { src, srcSet, altKey }
 ```ts
 export interface ImageSlotProps {
   id: IllustrationId;
-  /** hero ≈ 240 px tall · empty ≈ 160 px · tile = 72 px square · row = 40 px square */
-  size: 'hero' | 'empty' | 'tile' | 'row';
+  /** hero ≈ 240 px tall · empty ≈ 160 px · tileL = 96 px · tile = 72 px · tileS = 56 px · row = 40 px (all square) */
+  size: 'hero' | 'empty' | 'tileL' | 'tile' | 'tileS' | 'row';
   /** Overrides the registry's decorative flag for this use. */
   decorative?: boolean;
   /** Photograph variant (§13.6): unset = the id's own photograph at hero and empty only;
-   *  true = also at tile; a PhotoId = that photograph; false = always the drawing. Never at row. */
+   *  true = also at the tile sizes; a PhotoId = that photograph; false = always the drawing. Never at row. */
   photo?: boolean | PhotoId;
 }
 ```
@@ -1616,7 +1616,7 @@ Contract:
 
 1. Picks `light` or `dark` from the resolved theme (§12.2). The Scan sheets always use `dark`.
 2. If the asset for the theme is `null`, renders the **fallback**: a rounded tile (`--mp-pinet` background, `--mp-pined` icon) with `fallbackIcon`, at the same outer size. Layout never shifts when T30's assets arrive.
-3. Reserves its box (fixed `width` / `height` or `aspect-ratio`) before the image loads; `loading="lazy"` for `row` and `tile`.
+3. Reserves its box (fixed `width` / `height` or `aspect-ratio`) before the image loads; `loading="lazy"` for `row` and the tile sizes.
 4. Accessibility: decorative → `alt=""` and `aria-hidden`; otherwise `alt = t(altKey)`.
 5. SVGs are loaded as `<img>` files (not inlined), so they are cached by the service worker and cannot run scripts.
 
@@ -1631,8 +1631,11 @@ Contract:
 | Expiring, empty ("Nothing to act on") | centre | `cans` (photo `clipboard`) | empty | yes |
 | Kit review header | beside the progress | `clipboard` (photo `firstAidKit`) | tile | yes |
 | Add flow, Saved | in place of the tick circle's background art | category illustration of the saved product (its photo when it has one) | tile | yes |
-| Add flow, Found sheet | the 72 px product tile | category illustration | tile | yes |
-| Item detail header, inventory rows (optional) | product placeholder | category illustration | tile / row | yes |
+| Add flow, Found sheet | the 72 px product tile | category illustration (photo) | tile | yes |
+| Dashboard, Water and Food cards | beside the name and the amount | `bottledWater`, `cans` (photo) | tileS | yes |
+| Inventory, category group headers | before the category name; only in the plain grouped list (not while searching, not sorted by date added, not with one category selected) | the category's illustration (photo) | tileS | yes |
+| Item detail header (the desktop detail pane header) | before the name | `productIllustration` (photo) | tile (tileL in the pane) | yes |
+| Inventory rows | product placeholder | category illustration (drawing, never a photograph) | row | yes |
 | Essentials checklist rows | leading art | `EssentialItem.illustrationId` or category | row | yes |
 
 ### 13.4 Category → placeholder mapping
@@ -1643,9 +1646,16 @@ Stored on the category (`Category.illustrationId`, §4.4): water → `bottledWat
 
 All illustration assets together ≤ **300 KB** uncompressed on disk (both themes), each file ≤ 30 KB, SVG optimised with SVGO, no embedded raster images or fonts, no external references. CI checks this with `npm run check:illustrations` (`app/scripts/check-illustrations.mjs`), which also rejects scripts, text, CSS styling, a missing `viewBox` and a missing theme variant. The files are generated by `app/scripts/gen-illustrations.mjs` (one drawing per id, one palette per theme) and are emitted as separate hashed files, never inlined, so the service worker precaches them.
 
-### 13.6 Hero photographs
+### 13.6 Photographs
 
-Owner decision, 25 Nov 2026: the gear photographs made for the website are used in the app at its **hero moments only**: the Welcome hero, the empty states (Dashboard, Inventory, Expiring, Inventory no-results), the Kit review header and the add flow's Saved confirmation. Everywhere else (lists, category placeholders, the Found sheet, item detail, checklist rows, anything at 40 px) the flat SVG drawings stay, because a photograph that small turns muddy.
+Owner decisions, 25 and 26 Nov 2026 (`docs/design/photo-tiles.md`): the gear photographs made for the website are used in the app as **photos as tiles where they aid recognition; never in rows, chips or buttons**. Two kinds of place:
+
+- **Hero moments**, the photograph is the default: the Welcome hero, the empty states (Dashboard, Inventory, Expiring), the Kit review header and the add flow's Saved confirmation, plus Inventory no-results.
+- **Tiles of 56 to 96 px**, the photograph is opt-in (`photo`): the Dashboard Water and Food cards and the Inventory category group headers (`tileS`, 56 px), the item detail header, the Found sheet and Saved (`tile`, 72 px) and the desktop detail pane header (`tileL`, 96 px). Every tile is decorative (`alt=""`): the name is always in text beside it. The 320 px file serves all three tile sizes at 3x.
+
+Never a photograph: rows (Inventory, Expiring, checklist, Settings, the desktop table), category chips, tab bar, sidebar and every button. They keep the flat drawings and line icons. A category without a photograph (`toolbox`: Tools & other and every custom category) shows its drawing in the tile, at the same size.
+
+The Water card shows `bottledWater` and the Food card the single tin, `cans`. `goBag` is the packed backpack alone, for the go-bag card and its empty state (`photo="goBag"`: the registry keeps `welcome` as the Welcome hero's photograph of the `goBag` id).
 
 | Photo id | Shows | Used at |
 |---|---|---|
@@ -1655,15 +1665,16 @@ Owner decision, 25 Nov 2026: the gear photographs made for the website are used 
 | `clipboard` | a blank checklist on a clipboard | Expiring, empty |
 | `headlamp` | a headlamp | Inventory, no results |
 | `firstAidKit` | the first aid kit | Kit review header; Saved (medicine) |
-| `bottledWater`, `waterTank`, `cans`, `stove`, `petFood` | water pack, jerricans, one tin, the stove, a pet food bag | Saved, by the product's illustration id |
+| `goBag` | the packed go-bag alone | Go-bag card and empty state (`photo="goBag"`) |
+| `bottledWater`, `waterTank`, `cans`, `stove`, `petFood` | water pack, jerricans, one tin, the stove, a pet food bag | Saved, and the tiles (Dashboard cards, group headers, item detail, Found sheet), by the product's illustration id |
 
-Saved shows the photograph of the product's illustration id; ids without one (`batteries`, `radio`, `waterFilter`, `toolbox`) keep their drawing there.
+Saved and the tiles show the photograph of the product's illustration id; ids without one (`batteries`, `radio`, `waterFilter`, `toolbox`) keep their drawing there.
 
 Rules:
 
-1. **Files.** `ui/illustrations/photo-assets/<photo>-<width>.webp`: transparent square cut-outs with a baked contact shadow, built by `app/scripts/gen-photos.py` from `docs/site/gear-originals/`. Every photograph has a 320 px file; the three empty-state photographs add 480 px and the Welcome hero 640 px. One file serves both themes.
+1. **Files.** `ui/illustrations/photo-assets/<photo>-<width>.webp`: transparent square cut-outs with a baked contact shadow, built by `app/scripts/gen-photos.py` from `docs/site/gear-originals/`. Every photograph has a 320 px file (`goBag` is cut by `gen-photos.py` from `go-bag.png`, the same original as the Welcome scene); the three empty-state photographs add 480 px and the Welcome hero 640 px. One file serves both themes.
 2. **Frame.** The panel is CSS on the `<img>` (`.mp-slot--photo`): the same rounded square as the drawings (15 % corner, `#DBEAE4` light, `#1F3D35` dark), with a soft light behind the object so the pine-green gear separates from the dark panel. No text, logos or faces in any image.
-3. **Markup.** `<img>` with `src` (320), `srcset` in `w` units, `sizes` equal to the slot edge (240, 160 or 72 px), `width` and `height` set, `decoding="async"`, and `loading="lazy"` for tiles. The photograph is a square as tall as the slot, so the layout is the same as with the drawing.
+3. **Markup.** `<img>` with `src` (320), `srcset` in `w` units, `sizes` equal to the slot edge (240, 160, 96, 72 or 56 px), `width` and `height` set, `decoding="async"`, and `loading="lazy"` for the tile sizes. The photograph is a square as tall as the slot, so the layout is the same as with the drawing.
 4. **Offline.** The files are Vite assets (hashed, never inlined, never remote) and are in the PWA precache; nothing is fetched from the network. `tests/e2e/photos.spec.ts` checks it.
 5. **Budget.** All photograph files together ≤ **300 KB**, each ≤ 60 KB; `npm run check:illustrations` checks names, sizes and the budget. The PWA precache budget was raised to 4.5 MB for them (§18.1).
 6. **Licence.** The photographs are AI-generated, so they are not GPL: they are **generated third-party assets**. The record (tool, date, prompt source, the owner-confirmed terms, the processing of each file) is `ui/illustrations/photo-assets/NOTICE.txt`; Settings > About lists them with the third-party licences (`scripts/licenses.mjs`). A new image needs the same record before it ships.

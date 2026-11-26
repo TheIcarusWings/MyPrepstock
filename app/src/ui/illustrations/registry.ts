@@ -4,7 +4,7 @@
 // checked by scripts/check-illustrations.mjs). An id without a file keeps `null` and ImageSlot
 // renders its fallback icon. Ids may be added but must not be renamed.
 //
-// Photographs (section 13.6) are a second, optional variant used only at the hero moments. They live
+// Photographs (section 13.6) are a second, optional variant used at the hero moments and as tiles. They live
 // in ./photo-assets as <photo>-<width>.webp (built by scripts/gen-photos.py from the generated
 // originals; provenance in ./photo-assets/NOTICE.txt). One transparent file serves both themes: the
 // panel behind it is CSS.
@@ -21,7 +21,7 @@ export interface IllustrationEntry {
   decorative: boolean;
   /** Fallback icon name from the app's icon set. */
   fallbackIcon: IconName;
-  /** The photograph shown in place of the drawing at the hero sizes, or null when there is none. */
+  /** The photograph shown in place of the drawing at the hero sizes (and at tile sizes on request), or null when there is none. */
   photo: PhotoId | null;
 }
 
@@ -31,6 +31,7 @@ export type PhotoId =
   | 'water'
   | Extract<
       IllustrationId,
+      | 'goBag'
       | 'riceBucket'
       | 'clipboard'
       | 'headlamp'
@@ -86,6 +87,7 @@ function photo(id: PhotoId, altKey: IllustrationAltKey): PhotoEntry {
 
 export const PHOTOS: Record<PhotoId, PhotoEntry> = {
   welcome: photo('welcome', 'photoWelcome'),
+  goBag: photo('goBag', 'goBag'),
   water: photo('water', 'photoWater'),
   riceBucket: photo('riceBucket', 'photoRiceBucket'),
   clipboard: photo('clipboard', 'clipboard'),

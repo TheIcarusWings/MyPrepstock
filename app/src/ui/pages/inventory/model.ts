@@ -236,13 +236,13 @@ export function groupRows(
 
 /** The flat list the screen renders: a header per group, then its rows. */
 export type ListItem =
-  | { kind: 'header'; key: string; group: Group }
+  | { kind: 'header'; key: string; group: Group; tile: boolean }
   | { kind: 'row'; key: string; row: InventoryRow; first: boolean; last: boolean };
 
-export function flatten(groups: readonly Group[]): ListItem[] {
+export function flatten(groups: readonly Group[], tile = false): ListItem[] {
   const items: ListItem[] = [];
   for (const group of groups) {
-    items.push({ kind: 'header', key: `h:${group.category.id}`, group });
+    items.push({ kind: 'header', key: `h:${group.category.id}`, group, tile });
     group.rows.forEach((row, i) => {
       items.push({
         kind: 'row',
@@ -256,7 +256,19 @@ export function flatten(groups: readonly Group[]): ListItem[] {
   return items;
 }
 
+/**
+ * Whether the group headers carry a category photo tile (docs/design/photo-tiles.md section 2): only
+ * in the plain grouped list. Hidden while searching, when the list is sorted by date added (the
+ * order then runs through time, not through the categories) and when one category is selected (the
+ * chip already names it).
+ */
+export function showGroupTiles(f: Pick<Filters, 'query' | 'sort' | 'categoryId'>): boolean {
+  return f.query.trim() === '' && f.sort !== 'added' && f.categoryId === null;
+}
+
 /** Rows above this count are windowed (§19 T9). */
 export const VIRTUALISE_ABOVE = 100;
 export const HEADER_HEIGHT = 44;
+/** A header with its 56 px photo tile: 16 above, 56, 8 below (the list measures the real height). */
+export const HEADER_HEIGHT_TILE = 80;
 export const ROW_HEIGHT = { ios: 60, md: 64 } as const;

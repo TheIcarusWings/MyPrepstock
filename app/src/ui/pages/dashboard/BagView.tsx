@@ -24,12 +24,8 @@ import { DashboardIcon } from './DashboardIcons';
 import { formatMass } from './format';
 import { waterTerms } from './model';
 
-/**
- * The go-bag photograph of the approved photo-tile spec (the bag card at 72 px, the empty bag at
- * 160 px). Until the `goBag` photo asset lands (branch photo-tiles), the slots show the bundled
- * go-bag drawing; set this to the photo id then.
- */
-const BAG_PHOTO: false = false;
+/** The go-bag photograph of the photo-tile spec (PR #52): the bag card at 72 px, the empty bag at 160 px. */
+const BAG_PHOTO = 'goBag' as const;
 
 export interface BagViewData {
   bag: LiveBag;

@@ -429,10 +429,28 @@
   gap: 12px;
 }
 
-.mp-cov__name {
+.mp-cov__txt {
+  display: flex;
   flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mp-cov__name {
   font-size: calc(17 * var(--mp-px));
   font-weight: 600;
+}
+
+/* Photo tile (docs/design/photo-tiles.md): the amount sits under the name, beside the tile. */
+.mp-cov__amount {
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
+  font-weight: 600;
+}
+
+.md .mp-cov__amount {
+  font-size: calc(14 * var(--mp-px));
+  font-weight: 500;
 }
 
 .mp-cov__days {
@@ -448,14 +466,11 @@
 
 .mp-cap {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: 12px;
   font-size: calc(13 * var(--mp-px));
   line-height: calc(18 * var(--mp-px));
-}
-
-.mp-cap__main {
-  font-weight: 600;
 }
 
 .mp-cap__rest {
@@ -467,8 +482,13 @@
   line-height: calc(20 * var(--mp-px));
 }
 
-.md .mp-cap__main {
-  font-weight: 500;
+.mp-cap > .mp-dash__d {
+  min-width: 0;
+  margin: 0;
+}
+
+.mp-cap__rest {
+  flex: none;
 }
 
 /* ---------------------------------------------------------------- badges */
