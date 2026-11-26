@@ -91,7 +91,12 @@
       "food": "{category} · {kcal} kcal cada uno",
       "petFood": "{category} · {mass} cada uno",
       "checklist": "Lista de imprescindibles",
-      "notCounted": "Aún sin contar"
+      "notCounted": "Aún sin contar",
+      "add": {
+        "mass": "Añade el peso para contarlo",
+        "volume": "Añade el volumen para contarlo",
+        "kcal": "Añade las kcal para contarlo"
+      }
     },
     "size": "Tamaño",
     "energy": "Energía",
@@ -226,6 +231,10 @@
       "kcalBasis": "Elige por 100 g o por 100 ml.",
       "notes": "Usa hasta 2.000 caracteres.",
       "generic": "Revisa este campo."
+    },
+    "needsSize": {
+      "mass": "Para contarlo, añade arriba el peso de uno, o bien la energía de uno.",
+      "volume": "Para contarlo, añade arriba el volumen de uno, o bien la energía de uno."
     }
   }
 }

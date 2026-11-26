@@ -128,3 +128,18 @@ export function parseVolumeInput(text: string): number | null {
 export function parseMassInput(text: string): number | null {
   return parseWithUnits(text, 'g', 'kg');
 }
+
+/**
+ * Parses a typed number with either decimal mark ("5,9", "5.9", "389"), with or without a trailing
+ * "kcal" (any shipped language's symbol). Spaces between digit groups ("1 500") are ignored.
+ * Anything else, a thousands dot ("1.500,5") included, is `null`.
+ */
+export function parseDecimalInput(text: string, unit: 'kcal' | null = null): number | null {
+  const match = /^(\d+(?:[.,]\d+)?)\s*(\p{L}*)$/u.exec(
+    text.normalize('NFKC').trim().replace(/(\d)[\s\u00a0\u202f]+(?=\d)/g, '$1'),
+  );
+  if (!match) return null;
+  const symbol = canonicalUnit(match[2] as string);
+  if (symbol !== '' && symbol !== unit) return null;
+  return Number((match[1] as string).replace(',', '.'));
+}

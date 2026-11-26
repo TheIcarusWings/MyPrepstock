@@ -17,7 +17,8 @@ import { getAppMode } from '../../theme/mode';
 import { BatchList } from './BatchList';
 import { BatchSheet, type BatchOutcome } from './BatchSheet';
 import { DetailsGroup } from './DetailsGroup';
-import { EditProductSheet } from './EditProductSheet';
+import { EditProductSheet, type EditFocus } from './EditProductSheet';
+import type { MissingDetail } from '../../../domain/product';
 import { categoryName, unitName } from './format';
 import { HistoryGroup } from './HistoryGroup';
 import { ItemIcon } from './icons';
@@ -59,6 +60,8 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<ToastState | null>(null);
   const [editOpen, setEditOpen] = useState(false);
+  /** The field Edit opens on when it was opened from "Not counted". */
+  const [editFocus, setEditFocus] = useState<EditFocus | null>(null);
   // The batch being edited, as it was when its row was tapped: the sheet keeps its values even if
   // the batch changes underneath it.
   const [editing, setEditing] = useState<Batch | null>(null);
@@ -100,7 +103,10 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
         {product && (
           <IonButtons slot="end">
             <IonButton
-              onClick={() => setEditOpen(true)}
+              onClick={() => {
+                setEditFocus(null);
+                setEditOpen(true);
+              }}
               aria-label={t('header.edit.a11y')}
               data-testid="item-edit"
             >
@@ -183,6 +189,12 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
     }
   };
 
+  const FOCUS: Record<MissingDetail, EditFocus> = { mass: 'massG', volume: 'volumeMl', kcal: 'kcalPerUnit' };
+  const fix = (missing: MissingDetail) => {
+    setEditFocus(FOCUS[missing]);
+    setEditOpen(true);
+  };
+
   const onBatchDone = (outcome: BatchOutcome) => {
     setEditing(null);
     if (outcome.message !== '')
@@ -199,7 +211,7 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
             <p className="mp-item__subtitle">{subtitleParts.join(' · ')}</p>
           </div>
 
-          <ItemTiles model={model} system={system} was={toast?.was ?? null} />
+          <ItemTiles model={model} system={system} was={toast?.was ?? null} onFix={fix} />
 
           {p.suggestionState === 'available' && <SuggestionCard product={p} system={system} />}
 
@@ -229,6 +241,7 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
             locations={locations}
             attribution={off.attribution}
             onOpenAttribution={(url) => void platform.openExternal(url)}
+            onFix={fix}
           />
 
           <HistoryGroup events={product.events} product={p} locations={locations} />
@@ -252,6 +265,7 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
         locations={locations}
         products={products}
         settings={settings}
+        focus={editFocus}
         onClose={() => setEditOpen(false)}
         onSaved={() => setEditOpen(false)}
         onOpenProduct={(id) => {

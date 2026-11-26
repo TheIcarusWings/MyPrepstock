@@ -7,6 +7,7 @@ import {
   formatMass,
   formatVolume,
   massParts,
+  parseDecimalInput,
   parseMassInput,
   parseVolumeInput,
   roundHalfUp,
@@ -103,5 +104,27 @@ describe('§5.1 units: localised input', () => {
     expect(parseMassInput('2リットル')).toBeNull();
     expect(canonicalUnit('ККАЛ')).toBe('kcal');
     expect(canonicalUnit('ｍｌ')).toBe('ml');
+  });
+});
+
+describe('parseDecimalInput: either decimal mark (an iPhone keypad in pt-PT types ",")', () => {
+  it.each([
+    ['389', 389],
+    ['389,5', 389.5],
+    ['389.5', 389.5],
+    [' 5,9 ', 5.9],
+    ['1 500', 1500],
+    ['1 500,5', 1500.5],
+    ['389 kcal', 389],
+    ['389ккал', 389],
+  ])('%j → %d', (text, value) => {
+    expect(parseDecimalInput(text, 'kcal')).toBe(value);
+  });
+  it.each(['', 'lots', '1.500,5', '5,,9', '-3', '389 g', '1e3'])('%j → null', (text) => {
+    expect(parseDecimalInput(text, 'kcal')).toBeNull();
+  });
+  it('a unit is refused unless asked for', () => {
+    expect(parseDecimalInput('389 kcal')).toBeNull();
+    expect(parseDecimalInput('5,9')).toBe(5.9);
   });
 });

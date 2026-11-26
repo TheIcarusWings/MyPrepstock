@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { checkDigitFor, hasValidCheckDigit, isAcceptableScan, normaliseBarcode } from '../../../src/domain/barcode';
 import { allChecksDone, buildCheckIds, latestCompletedOn, nextReviewDate, reviewProgress } from '../../../src/domain/kitReview';
-import { UNKNOWN_PRODUCT_DEFAULTS, missingDetails, needsDetailsFlag, unitKcal } from '../../../src/domain/product';
+import { UNKNOWN_PRODUCT_DEFAULTS, missingDetails, missingPiece, needsDetailsFlag, unitKcal } from '../../../src/domain/product';
 import type { KitReview } from '../../../src/domain/types';
 import { sampleBatches, sampleCategories, sampleLocations, sampleProducts } from '../../fixtures/sample-household';
 
@@ -56,6 +56,25 @@ describe('§8.10 missingDetails', () => {
   });
   it('§8.9 unknown-product defaults', () => {
     expect(UNKNOWN_PRODUCT_DEFAULTS).toMatchObject({ unit: 'unit', source: 'manual', volumeMl: null, massG: null, kcalPerUnit: null, kcalPer100: null });
+  });
+});
+
+describe('§8.10 missingPiece: what "Not counted" asks for', () => {
+  const food = { role: 'food' } as const;
+  const tostas = { kcalPerUnit: null, kcalPer100: 389, kcalBasis: 'g' as const, massG: null, volumeMl: null };
+  it('kcal per 100 g and no weight: the weight is missing, not the kcal', () => {
+    expect(missingPiece(tostas, food)).toBe('mass');
+    expect(missingPiece({ ...tostas, massG: 250 }, food)).toBeNull();
+    expect(missingPiece({ ...tostas, kcalPerUnit: 973 }, food)).toBeNull();
+  });
+  it('kcal per 100 ml and no volume: the volume', () => {
+    expect(missingPiece({ ...tostas, kcalBasis: 'ml' }, food)).toBe('volume');
+  });
+  it('no kcal at all: the kcal; other roles as missingDetails', () => {
+    expect(missingPiece(product('p_mel'), catOf('p_mel'))).toBe('kcal');
+    expect(missingPiece({ ...product('p_agua15'), volumeMl: null }, catOf('p_agua15'))).toBe('volume');
+    expect(missingPiece({ ...product('p_racao'), massG: null }, catOf('p_racao'))).toBe('mass');
+    expect(missingPiece(product('p_kit'), catOf('p_kit'))).toBeNull();
   });
 });
 
