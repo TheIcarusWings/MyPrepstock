@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   BUDGETS,
   check,
+  desktopChunks,
   initialScripts,
   measure,
   precacheUrls,
@@ -83,11 +84,23 @@ describe('bundle budget', () => {
     expect(rows.find((r) => r.name.startsWith('PWA precache'))?.ok).toBe(false);
   });
 
-  it('uses the budgets of section 18.1', () => {
+  it('measures the desktop layout chunk on its own, and fails it above 25 KB gzip', () => {
+    expect(desktopChunks(['desktopLayout-AbC_1.js', 'desktop-x.js', 'index.js', 'desktopLayout-a.css'])).toEqual([
+      'desktopLayout-AbC_1.js',
+    ]);
+    const dist = fakeDist({ jsBytes: 1000, fontBytes: 1000 });
+    writeFileSync(join(dist, 'assets', 'desktopLayout-abc.js'), noise(BUDGETS.desktopChunkGzip + 1024));
+    const row = check(dist).find((r) => r.name.startsWith('Desktop layout chunk'));
+    expect(row?.ok).toBe(false);
+    expect(measure(dist).initialJsGzip).toBeLessThan(2 * 1024);
+  });
+
+  it('uses the budgets of section 18.1 and the desktop spec', () => {
     expect(BUDGETS).toEqual({
       initialJsGzip: 350 * 1024,
       fonts: 120 * 1024,
       precache: 4608 * 1024,
+      desktopChunkGzip: 25 * 1024,
     });
   });
 });

@@ -13,15 +13,14 @@ import {
   IonToolbar,
   useIonRouter,
 } from '@ionic/react';
-import { Fragment, useCallback, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Id } from '../../../domain/types';
 import { formatDate, formatNumber, formatQuantity } from '../../../i18n/format';
-import { addBatchPath, inventoryItemPath, ROUTES } from '../../../routes';
+import { inventoryItemPath, ROUTES } from '../../../routes';
 import { UndoToast } from '../../components/UndoToast';
 import { ImageSlot } from '../../illustrations/ImageSlot';
 import { useSettings } from '../../hooks/useInventory';
-import { useOperations } from '../../hooks/useOperations';
 import { useDueList, type DueEntry } from '../../hooks/useReadiness';
 import { getAppMode } from '../../theme/mode';
 import { displayName, volumeText } from '../inventory/names';
@@ -33,42 +32,26 @@ import {
   nextDueDate,
   productTotals,
   type OrderMode,
-  type RowAction,
   type Section,
 } from './model';
+import { useExpiringActions, type UndoTarget } from './useExpiringActions';
 import './expiring.css';
-
-/** What Undo does for the toast that is up; `null` = a plain notice. */
-type UndoTarget =
-  | { kind: 'group'; groupId: Id }
-  | { kind: 'snooze'; batchId: Id; previousSnoozedUntil: string | null };
-
-interface ToastState {
-  id: number;
-  message: string;
-  undo: UndoTarget | null;
-}
 
 export default function ExpiringScreen() {
   const { t } = useTranslation('expiring');
   const { t: tc } = useTranslation();
   const mode = getAppMode();
   const router = useIonRouter();
-  const ops = useOperations();
   const due = useDueList();
   const settings = useSettings();
 
   const [order, setOrder] = useState<OrderMode>('urgency');
   const [revealed, setRevealed] = useState<Id | null>(null);
   const [menu, setMenu] = useState<Id | null>(null);
-  const [toast, setToast] = useState<ToastState | null>(null);
-  const toastSeq = useRef(0);
-  const busy = useRef(false);
-
-  const showToast = useCallback((message: string, undo: UndoTarget | null) => {
-    toastSeq.current += 1;
-    setToast({ id: toastSeq.current, message, undo });
-  }, []);
+  const { toast, setToast, act, undo } = useExpiringActions(() => {
+    setMenu(null);
+    setRevealed(null);
+  });
 
   const thresholds = settings?.alertThresholds;
   const sections = useMemo(
@@ -85,62 +68,6 @@ export default function ExpiringScreen() {
     entry.product.kind === 'waterContainer'
       ? t('row.selfFilled', { name: entry.product.name })
       : entry.product.name;
-
-  const act = useCallback(
-    async (entry: DueEntry, action: RowAction) => {
-      if (busy.current) return;
-      busy.current = true;
-      setMenu(null);
-      setRevealed(null);
-      const { batch, product } = entry;
-      const quantity = formatNumber(batch.quantity);
-      const name = product.name;
-      try {
-        const result = await ops.expiringAction(batch.id, action);
-        const undo: UndoTarget =
-          result.kind === 'group'
-            ? { kind: 'group', groupId: result.groupId }
-            : {
-                kind: 'snooze',
-                batchId: result.batchId,
-                previousSnoozedUntil: result.previousSnoozedUntil,
-              };
-        const message =
-          action === 'used'
-            ? t('toast.used', { quantity, name })
-            : action === 'replaced'
-              ? t('toast.replaced', { quantity, name })
-              : action === 'donate'
-                ? t('toast.donated', { quantity, name })
-                : action === 'refilled'
-                  ? t('toast.refilled', { name })
-                  : t('toast.snoozed', { name });
-        showToast(message, undo);
-        // Replaced: the add flow opens for the same product so the new stock gets its date.
-        if (action === 'replaced') router.push(addBatchPath(product.id));
-      } catch {
-        showToast(t('toast.failed'), null);
-      } finally {
-        busy.current = false;
-      }
-    },
-    [ops, router, showToast, t],
-  );
-
-  const undo = async (target: UndoTarget) => {
-    setToast(null);
-    try {
-      if (target.kind === 'group') {
-        const result = await ops.undo(target.groupId);
-        if (!result.ok) showToast(t('toast.undoFailed'), null); // E6
-      } else {
-        const ok = await ops.undoSnooze(target.batchId, target.previousSnoozedUntil);
-        if (!ok) showToast(t('toast.undoFailed'), null);
-      }
-    } catch {
-      showToast(t('toast.undoFailed'), null);
-    }
-  };
 
   const open = useCallback((path: string) => router.push(path), [router]);
   const system = settings?.unitSystem ?? 'metric';

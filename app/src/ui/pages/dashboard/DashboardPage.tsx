@@ -7,11 +7,12 @@ import { IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar, useIo
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getPreset } from '../../../presets';
-import { ROUTES } from '../../../routes';
+import { resolveOverlayPath, ROUTES } from '../../../routes';
 import { OfflineIndicator } from '../../components/OfflineIndicator';
 import { useCounts, useInventory } from '../../hooks/useInventory';
 import { useRepositories } from '../../hooks/useOperations';
 import { useDueList, useGapList, useReadiness } from '../../hooks/useReadiness';
+import { useLayout } from '../../hooks/useLayout';
 import { useInAppReminders } from '../../hooks/useReminders';
 import { useServices } from '../../hooks/useServices';
 import { useToday } from '../../hooks/useToday';
@@ -40,6 +41,7 @@ export function DashboardPage() {
   const dueReminders = useInAppReminders();
   const today = useToday();
   const { notifications } = useServices();
+  const desktop = useLayout() !== 'compact';
   const [checklist, setChecklist] = useState<'idle' | 'working' | 'failed'>('idle');
 
   const data: DashboardData | undefined = useMemo(
@@ -70,8 +72,12 @@ export function DashboardPage() {
   );
   // A row that leads to another tab switches tabs, as the tab bar does: no page transition. A
   // forward push into another tab's stack left the Dashboard half slid in on the way back.
+  // On desktop the add flow, scan and kit review are dialogs over this page (resolveOverlayPath).
   const onNavigate = useCallback(
-    (path: string) => router.push(path, path.startsWith(`${ROUTES.tabs}/`) ? 'none' : 'forward'),
+    (to: string) => {
+      const path = resolveOverlayPath(to);
+      router.push(path, path.startsWith(`${ROUTES.tabs}/`) ? 'none' : 'forward');
+    },
     [router],
   );
 
@@ -108,6 +114,28 @@ export function DashboardPage() {
     <OfflineIndicator label={td('offline.a11y')} iconSize={mode === 'md' ? 18 : 15} />
   );
 
+  const view = data && (
+    <DashboardView
+      data={data}
+      mode={mode}
+      essentialLabel={essentialLabel}
+      onNavigate={onNavigate}
+      onStartChecklist={() => void onStartChecklist()}
+      checklist={checklist}
+      onDismissReminder={(key) => void notifications.dismissInApp(key).catch(() => undefined)}
+      desktopTitle={desktop ? title : undefined}
+    />
+  );
+
+  if (desktop) {
+    // docs/design/desktop-web.md §3.6, §4.1: the title is in the content; the sidebar adds items.
+    return (
+      <IonPage data-testid="page-dashboard" className="mp-desk-page">
+        <IonContent>{view}</IonContent>
+      </IonPage>
+    );
+  }
+
   return (
     <IonPage data-testid="page-dashboard">
       <IonHeader translucent className="mp-dash-header ion-no-border">
@@ -132,17 +160,7 @@ export function DashboardPage() {
             </IonToolbar>
           </IonHeader>
         )}
-        {data && (
-          <DashboardView
-            data={data}
-            mode={mode}
-            essentialLabel={essentialLabel}
-            onNavigate={onNavigate}
-            onStartChecklist={() => void onStartChecklist()}
-            checklist={checklist}
-            onDismissReminder={(key) => void notifications.dismissInApp(key).catch(() => undefined)}
-          />
-        )}
+        {view}
       </IonContent>
     </IonPage>
   );

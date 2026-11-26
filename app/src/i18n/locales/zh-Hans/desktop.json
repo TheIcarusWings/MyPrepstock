@@ -1,0 +1,83 @@
+{
+  "nav": {
+    "add": "扫描或添加物品",
+    "shortcuts": "键盘快捷键",
+    "skip": "跳到内容",
+    "offline": "离线。一切照常可用。"
+  },
+  "shortcuts": {
+    "title": "键盘快捷键",
+    "anywhere": "任何位置",
+    "inList": "在列表中",
+    "onItem": "选中物品时",
+    "add": "扫描或添加物品",
+    "search": "搜索库存",
+    "sections": "概览、库存、即将到期、设置",
+    "help": "显示此列表",
+    "escape": "关闭对话框或详情面板",
+    "move": "向下或向上移动",
+    "moveArrows": "也可以用方向键",
+    "open": "打开选中的行",
+    "use": "从最旧的批次使用 1 个",
+    "replaced": "已换新或已换水（仅“即将到期”页）",
+    "edit": "编辑",
+    "undo": "撤销上一次更改",
+    "pause": "在输入框中输入时，单键快捷键会暂停。",
+    "switch": "键盘快捷键",
+    "switchDetail": "单个按键，如 N、/ 和 1 到 4"
+  },
+  "dialog": {
+    "close": "关闭",
+    "escHint": "关闭"
+  },
+  "pane": {
+    "close": "关闭详情",
+    "item": "物品详情",
+    "batch": "批次详情",
+    "shown": "已显示{name}的详情",
+    "gone": "该物品已不在你的库存中"
+  },
+  "table": {
+    "item": "物品",
+    "category": "类别",
+    "quantity": "数量",
+    "location": "位置",
+    "expiry": "最早到期",
+    "status": "状态",
+    "date": "日期",
+    "places": "{count, plural, other {#个位置}}",
+    "group": "按类别分组"
+  },
+  "expiring": {
+    "table": "需要处理的批次",
+    "hint": "将指针移到某一行即可看到“已使用”和“已换新”，或选中该行后按 U 或 R。",
+    "thisBatch": "此批次",
+    "batches": "{category} · {count, plural, other {#个批次}} · 共 {total}",
+    "expires": "{date}到期",
+    "expired": "{date}已过期",
+    "noDate": "无日期",
+    "other": "{count, plural, other {其他批次}}",
+    "open": "在库存中打开",
+    "undoNote": "每个操作都可以在几秒内撤销。",
+    "reminders": "提醒"
+  },
+  "settings": {
+    "a11y": "设置分区",
+    "general": "语言、地区与显示",
+    "privacy": "隐私与关于"
+  },
+  "add": {
+    "title": "添加物品",
+    "barcodeTitle": "输入或粘贴条码",
+    "barcodeHelp": "条码下方的数字，共8到14位。USB 条码扫描枪也可以在这里使用：它会替你输入号码并按回车。",
+    "lookUp": "查找",
+    "cameraTitle": "或者对准摄像头",
+    "cameraOn": "打开摄像头",
+    "cameraOff": "关闭摄像头",
+    "cameraNote": "条码会被自动读取并填入号码。在你打开之前摄像头一直关闭，画面也绝不会离开这台电脑。",
+    "cameraStarting": "正在启动摄像头…",
+    "preview": "摄像头预览",
+    "noCamera": "未找到摄像头。请输入号码，或使用 USB 条码扫描枪。",
+    "footer": "只有条码号码会发送到 Open Food Facts 以查找商品名称。你以前添加过的商品无需联网即可填入。"
+  }
+}

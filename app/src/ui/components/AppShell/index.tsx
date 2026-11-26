@@ -14,9 +14,9 @@ import {
 } from '@ionic/react';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Redirect, Route, useHistory, useLocation } from 'react-router-dom';
+import { Redirect, Route, useHistory, useLocation, useParams } from 'react-router-dom';
 import { withNamespaces } from '../../../i18n';
-import { ROUTES } from '../../../routes';
+import { inventoryItemPath, resolveOverlayPath, ROUTES, setOverlayHost } from '../../../routes';
 import { DashboardPage } from '../../pages/dashboard/DashboardPage';
 import { ExpiringPage } from '../../pages/expiring/ExpiringPage';
 import { InventoryPage } from '../../pages/inventory/InventoryPage';
@@ -24,11 +24,13 @@ import { ScanPage } from '../../pages/scan/ScanPage';
 import { useSettings } from '../../hooks/useInventory';
 import { useServices } from '../../hooks/useServices';
 import { useDueList } from '../../hooks/useReadiness';
+import { isMasterDetail, isNativeBuild, LayoutProvider, useLayout, type Layout } from '../../hooks/useLayout';
 import { getAppMode } from '../../theme/mode';
 import { Icon, type IconName } from '../Icon';
 import { decideBack, topIonicOverlay } from './back';
 import { ScanStatusBar } from './statusBar';
 import './AppShell.css';
+import '../../theme/layout.css';
 
 // Item detail is a lazy chunk (docs/architecture.md 18.1: initial JS budget).
 const ItemPage = lazy(() =>
@@ -70,6 +72,32 @@ const ExportImportPage = lazy(() =>
 );
 
 const lazyRoute = (page: JSX.Element) => () => <Suspense fallback={null}>{page}</Suspense>;
+
+// The desktop web layout (docs/design/desktop-web.md §12 rule 2): one lazy chunk with its own
+// strings, requested only while the layout is not compact on the web. Phones and native builds
+// never load it.
+const loadDesktop = () =>
+  withNamespaces(['desktop', 'inventory', 'expiring'], () => import('../../desktop/desktopLayout'));
+const DesktopChrome = lazy(() => loadDesktop().then((m) => ({ default: m.DesktopChrome })));
+const InventoryDesk = lazy(() => loadDesktop().then((m) => ({ default: m.InventoryDesk })));
+const ExpiringDesk = lazy(() => loadDesktop().then((m) => ({ default: m.ExpiringDesk })));
+const SettingsDesk = lazy(() =>
+  withNamespaces(['settings', 'onboarding', 'reminders', 'pdf'], loadDesktop).then((m) => ({
+    default: m.SettingsDesk,
+  })),
+);
+
+/**
+ * `/tabs/expiring/:batchId` is a desktop selection (§5.1). On the phone layout it opens the item of
+ * that batch, or the Expiring list when the batch is gone.
+ */
+function ExpiringBatchRedirect() {
+  const { batchId } = useParams<{ batchId: string }>();
+  const due = useDueList();
+  if (!due) return null;
+  const entry = due.entries.find((e) => e.batch.id === batchId);
+  return <Redirect to={entry ? inventoryItemPath(entry.product.id) : ROUTES.expiring} />;
+}
 
 interface TabSpec {
   tab: string;
@@ -123,44 +151,102 @@ function ScanFab() {
   );
 }
 
-function TabsLayout({ mode }: { mode: 'ios' | 'md' }) {
+/**
+ * The tab routes of the phone layout (also `medium` on the web), as today. Ionic's outlet walks its
+ * children with `React.Children`, so the routes are an array without `false` holes. On the web,
+ * `desktop` turns the Scan tab into the add dialog and two desktop-only URLs redirect (§5.1).
+ */
+function stackRoutes(desktop: boolean, web: boolean): JSX.Element[] {
+  const routes = [
+    <Route key="dashboard" exact path={ROUTES.dashboard} component={DashboardPage} />,
+    <Route key="inventory" exact path={ROUTES.inventory} component={InventoryPage} />,
+    <Route
+      key="item"
+      exact
+      path={ROUTES.inventoryItem}
+      render={() => (
+        <Suspense fallback={null}>
+          <ItemPage />
+        </Suspense>
+      )}
+    />,
+    desktop ? (
+      <Route
+        key="scan"
+        exact
+        path={ROUTES.scanTab}
+        render={() => <Redirect to={resolveOverlayPath(ROUTES.scanTab)} />}
+      />
+    ) : (
+      <Route key="scan" exact path={ROUTES.scanTab} component={ScanPage} />
+    ),
+    <Route key="expiring" exact path={ROUTES.expiring} component={ExpiringPage} />,
+    <Route key="settings" exact path={ROUTES.settings} render={lazyRoute(<SettingsPage />)} />,
+    <Route
+      key="household"
+      exact
+      path={ROUTES.settingsHousehold}
+      render={lazyRoute(<HouseholdSettingsPage />)}
+    />,
+    <Route key="targets" exact path={ROUTES.settingsTargets} render={lazyRoute(<TargetsSettingsPage />)} />,
+    <Route key="categories" exact path={ROUTES.settingsCategories} render={lazyRoute(<CategoriesPage />)} />,
+    <Route key="locations" exact path={ROUTES.settingsLocations} render={lazyRoute(<LocationsPage />)} />,
+    <Route key="reminders" exact path={ROUTES.settingsReminders} render={lazyRoute(<RemindersPage />)} />,
+    <Route key="about" exact path={ROUTES.settingsAbout} render={lazyRoute(<AboutPage />)} />,
+    <Route key="data" exact path={ROUTES.settingsData} render={lazyRoute(<ExportImportPage />)} />,
+    <Route key="print" exact path={ROUTES.settingsPrint} render={lazyRoute(<PrintPage />)} />,
+  ];
+  if (web) {
+    routes.push(
+      <Route key="batch" exact path={ROUTES.expiringBatch} component={ExpiringBatchRedirect} />,
+      <Route key="general" exact path={ROUTES.settingsGeneral} render={() => <Redirect to={ROUTES.settings} />} />,
+      <Route key="privacy" exact path={ROUTES.settingsPrivacy} render={() => <Redirect to={ROUTES.settings} />} />,
+    );
+  }
+  routes.push(<Redirect key="tabs" exact from={ROUTES.tabs} to={ROUTES.home} />);
+  return routes;
+}
+
+/**
+ * The master–detail routes (`expanded`, `wide`; §5.2 rule 1): one page per screen, matched without
+ * a parameter, so a new selection keeps the same page (and its table and scroll position) mounted.
+ */
+function splitRoutes(): JSX.Element[] {
+  return [
+    <Route key="dashboard" exact path={ROUTES.dashboard} component={DashboardPage} />,
+    <Route key="inventory" path={ROUTES.inventory} render={lazyRoute(<InventoryDesk />)} />,
+    <Route
+      key="scan"
+      exact
+      path={ROUTES.scanTab}
+      render={() => <Redirect to={resolveOverlayPath(ROUTES.scanTab)} />}
+    />,
+    <Route key="expiring" path={ROUTES.expiring} render={lazyRoute(<ExpiringDesk />)} />,
+    <Route key="settings" path={ROUTES.settings} render={lazyRoute(<SettingsDesk />)} />,
+    <Redirect key="tabs" exact from={ROUTES.tabs} to={ROUTES.home} />,
+  ];
+}
+
+function TabsLayout({ mode, layout, web }: { mode: 'ios' | 'md'; layout: Layout; web: boolean }) {
   const { t } = useTranslation();
   // Tab badge of Expiring: expired + within the smallest threshold, unsnoozed; hidden at 0 (§8.4).
   const badge = useDueList()?.summary.badge ?? 0;
   // md has no Scan destination: it is the FAB.
   const tabs = mode === 'ios' ? TABS : TABS.filter((tab) => tab.tab !== 'scan');
+  // The desktop web layout (docs/design/desktop-web.md); never on a native build (useLayout).
+  const desktop = layout !== 'compact';
+  const split = isMasterDetail(layout);
   return (
     <>
-      <IonTabs>
-        <IonRouterOutlet>
-          <Route exact path={ROUTES.dashboard} component={DashboardPage} />
-          <Route exact path={ROUTES.inventory} component={InventoryPage} />
-          <Route
-            exact
-            path={ROUTES.inventoryItem}
-            render={() => (
-              <Suspense fallback={null}>
-                <ItemPage />
-              </Suspense>
-            )}
-          />
-          <Route exact path={ROUTES.scanTab} component={ScanPage} />
-          <Route exact path={ROUTES.expiring} component={ExpiringPage} />
-          <Route exact path={ROUTES.settings} render={lazyRoute(<SettingsPage />)} />
-          <Route
-            exact
-            path={ROUTES.settingsHousehold}
-            render={lazyRoute(<HouseholdSettingsPage />)}
-          />
-          <Route exact path={ROUTES.settingsTargets} render={lazyRoute(<TargetsSettingsPage />)} />
-          <Route exact path={ROUTES.settingsCategories} render={lazyRoute(<CategoriesPage />)} />
-          <Route exact path={ROUTES.settingsLocations} render={lazyRoute(<LocationsPage />)} />
-          <Route exact path={ROUTES.settingsReminders} render={lazyRoute(<RemindersPage />)} />
-          <Route exact path={ROUTES.settingsAbout} render={lazyRoute(<AboutPage />)} />
-          <Route exact path={ROUTES.settingsData} render={lazyRoute(<ExportImportPage />)} />
-          <Route exact path={ROUTES.settingsPrint} render={lazyRoute(<PrintPage />)} />
-          <Redirect exact from={ROUTES.tabs} to={ROUTES.home} />
-        </IonRouterOutlet>
+      {desktop && (
+        <Suspense fallback={null}>
+          <DesktopChrome layout={layout} badge={badge} />
+        </Suspense>
+      )}
+      {/* Crossing 1024 px swaps the route set (§5.2 rule 1): the outlet is remounted, and the
+          pages restore their state from the URL. */}
+      <IonTabs key={split ? 'split' : 'stack'} className="mp-tabs">
+        <IonRouterOutlet>{split ? splitRoutes() : stackRoutes(desktop, web)}</IonRouterOutlet>
         <IonTabBar
           slot="bottom"
           aria-label={t('nav.main.a11y')}
@@ -192,9 +278,28 @@ function TabsLayout({ mode }: { mode: 'ios' | 'md' }) {
           ))}
         </IonTabBar>
       </IonTabs>
-      {mode === 'md' && <ScanFab />}
+      {mode === 'md' && !desktop && <ScanFab />}
     </>
   );
+}
+
+/**
+ * On the desktop web layout the add flow, scan and kit review are dialogs over the current tab path
+ * (§5.2 rule 4): routes.ts resolves their paths against the last tab path seen here.
+ */
+function OverlayHost({ desktop }: { desktop: boolean }) {
+  const location = useLocation();
+  const last = useRef<{ pathname: string; search: string }>({ pathname: ROUTES.home, search: '' });
+  const { pathname, search } = location;
+  useEffect(() => {
+    if (pathname.startsWith(`${ROUTES.tabs}/`) && pathname !== ROUTES.scanTab) last.current = { pathname, search };
+  }, [pathname, search]);
+  useEffect(() => {
+    if (!desktop) return undefined;
+    setOverlayHost(() => last.current);
+    return () => setOverlayHost(null);
+  }, [desktop]);
+  return null;
 }
 
 /**
@@ -206,7 +311,7 @@ function NotificationRoutes({ enabled }: { enabled: boolean }) {
   const history = useHistory();
   useEffect(() => {
     if (!enabled) return undefined;
-    return notifications.onOpen((route) => history.push(route));
+    return notifications.onOpen((route) => history.push(resolveOverlayPath(route)));
   }, [enabled, notifications, history]);
   return null;
 }
@@ -257,7 +362,19 @@ function BackButton() {
  * mount two Welcome pages in the outlet).
  */
 export function AppShell({ home = ROUTES.home }: { home?: string }) {
+  return (
+    <LayoutProvider>
+      <Shell home={home} />
+    </LayoutProvider>
+  );
+}
+
+function Shell({ home }: { home: string }) {
   const mode = getAppMode();
+  const { platform } = useServices();
+  const web = !isNativeBuild(platform.platform);
+  const layout = useLayout();
+  const desktop = layout !== 'compact';
   const settings = useSettings();
   // Set by Finish before the live settings query has delivered the completed row.
   const [finished, setFinished] = useState(false);
@@ -283,11 +400,12 @@ export function AppShell({ home = ROUTES.home }: { home?: string }) {
       <BackButton />
       <ScanStatusBar />
       <NotificationRoutes enabled={completed} />
+      {web && <OverlayHost desktop={desktop} />}
       <IonRouterOutlet>
         <Route
           path={ROUTES.tabs}
           render={gated(() => (
-            <TabsLayout mode={mode} />
+            <TabsLayout mode={mode} layout={layout} web={web} />
           ))}
         />
         <Route exact path={ROUTES.welcome} render={onboarding(<WelcomePage />)} />
@@ -300,26 +418,42 @@ export function AppShell({ home = ROUTES.home }: { home?: string }) {
         <Route
           exact
           path={ROUTES.scanFull}
-          render={gated(() => (mode === 'md' ? <ScanPage /> : <Redirect to={ROUTES.scanTab} />))}
+          render={gated(() =>
+            desktop ? (
+              <Redirect to={resolveOverlayPath(ROUTES.scanFull)} />
+            ) : mode === 'md' ? (
+              <ScanPage />
+            ) : (
+              <Redirect to={ROUTES.scanTab} />
+            ),
+          )}
         />
         {/* The add flow: a page over the current tab (docs/architecture.md 11.5). */}
         <Route
           exact
           path={ROUTES.add}
-          render={gated(() => (
-            <Suspense fallback={null}>
-              <AddPage />
-            </Suspense>
-          ))}
+          render={gated(() =>
+            desktop ? (
+              <Redirect to={resolveOverlayPath(`${ROUTES.add}${window.location.search}`)} />
+            ) : (
+              <Suspense fallback={null}>
+                <AddPage />
+              </Suspense>
+            ),
+          )}
         />
         <Route
           exact
           path={ROUTES.kitReview}
-          render={gated(() => (
-            <Suspense fallback={null}>
-              <KitReviewPage />
-            </Suspense>
-          ))}
+          render={gated(() =>
+            desktop ? (
+              <Redirect to={resolveOverlayPath(ROUTES.kitReview)} />
+            ) : (
+              <Suspense fallback={null}>
+                <KitReviewPage />
+              </Suspense>
+            ),
+          )}
         />
         <Route exact path="/" render={() => <Redirect to={home} />} />
       </IonRouterOutlet>

@@ -1,5 +1,12 @@
 // SPDX-License-Identifier: GPL-3.0-only
-export const BUDGETS: { initialJsGzip: number; fonts: number; precache: number };
+export interface Budgets {
+  initialJsGzip: number;
+  fonts: number;
+  precache: number;
+  desktopChunkGzip: number;
+}
+export const BUDGETS: Budgets;
+export function desktopChunks(files: string[]): string[];
 export function initialScripts(html: string): string[];
 export function precacheUrls(swSource: string): string[];
 export function measure(distDir: string): {
@@ -7,8 +14,9 @@ export function measure(distDir: string): {
   fonts: number;
   precache: number;
   precacheEntries: number;
+  desktopChunkGzip: number;
 };
 export function check(
   distDir: string,
-  budgets?: { initialJsGzip: number; fonts: number; precache: number },
+  budgets?: Budgets,
 ): { name: string; value: number; limit: number; ok: boolean }[];

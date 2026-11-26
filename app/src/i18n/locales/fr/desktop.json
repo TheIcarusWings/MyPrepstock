@@ -1,0 +1,83 @@
+{
+  "nav": {
+    "add": "Scanner ou ajouter un article",
+    "shortcuts": "Raccourcis clavier",
+    "skip": "Aller au contenu",
+    "offline": "Hors ligne. Tout fonctionne."
+  },
+  "shortcuts": {
+    "title": "Raccourcis clavier",
+    "anywhere": "Partout",
+    "inList": "Dans une liste",
+    "onItem": "Sur un article sélectionné",
+    "add": "Scanner ou ajouter un article",
+    "search": "Rechercher dans l’inventaire",
+    "sections": "Accueil, Inventaire, Dates limites, Réglages",
+    "help": "Afficher cette liste",
+    "escape": "Fermer une fenêtre ou le volet de détail",
+    "move": "Descendre ou monter",
+    "moveArrows": "Pareil, avec les flèches",
+    "open": "Ouvrir la ligne sélectionnée",
+    "use": "Utiliser 1 du lot le plus ancien",
+    "replaced": "Remplacé ou renouvelé (Dates limites uniquement)",
+    "edit": "Modifier",
+    "undo": "Annuler la dernière modification",
+    "pause": "Les raccourcis d’une seule touche s’interrompent pendant que vous tapez dans un champ.",
+    "switch": "Raccourcis clavier",
+    "switchDetail": "Touches seules comme N, / et 1 à 4"
+  },
+  "dialog": {
+    "close": "Fermer",
+    "escHint": "Fermer"
+  },
+  "pane": {
+    "close": "Fermer le détail",
+    "item": "Détail de l’article",
+    "batch": "Détail du lot",
+    "shown": "{name}, détail affiché",
+    "gone": "Cet article n’est plus dans votre inventaire"
+  },
+  "table": {
+    "item": "Article",
+    "category": "Catégorie",
+    "quantity": "Quantité",
+    "location": "Lieu",
+    "expiry": "Péremption la plus proche",
+    "status": "État",
+    "date": "Date",
+    "places": "{count, plural, one {# lieu} other {# lieux}}",
+    "group": "Grouper par catégorie"
+  },
+  "expiring": {
+    "table": "Lots à traiter",
+    "hint": "Survolez une ligne pour Utilisé et Remplacé, ou sélectionnez-la et appuyez sur U ou R.",
+    "thisBatch": "Ce lot",
+    "batches": "{category} · {count, plural, one {# lot} other {# lots}} · {total} au total",
+    "expires": "Périme le {date}",
+    "expired": "Périmé le {date}",
+    "noDate": "Sans date",
+    "other": "{count, plural, one {Autre lot} other {Autres lots}}",
+    "open": "Ouvrir dans l’inventaire",
+    "undoNote": "Chaque action peut être annulée pendant quelques secondes.",
+    "reminders": "Rappels"
+  },
+  "settings": {
+    "a11y": "Sections des réglages",
+    "general": "Langue, région et affichage",
+    "privacy": "Confidentialité et à propos"
+  },
+  "add": {
+    "title": "Ajouter un article",
+    "barcodeTitle": "Tapez ou collez le code-barres",
+    "barcodeHelp": "Les chiffres sous les barres : de 8 à 14 chiffres. Une douchette USB fonctionne aussi ici : elle tape le numéro et appuie sur Entrée pour vous.",
+    "lookUp": "Rechercher",
+    "cameraTitle": "Ou présentez-le à la caméra",
+    "cameraOn": "Allumer la caméra",
+    "cameraOff": "Éteindre la caméra",
+    "cameraNote": "Il est lu automatiquement et remplit le numéro. La caméra reste éteinte tant que vous ne l’allumez pas, et l’image ne quitte jamais cet ordinateur.",
+    "cameraStarting": "Démarrage de la caméra…",
+    "preview": "Aperçu de la caméra",
+    "noCamera": "Aucune caméra trouvée. Tapez le numéro ou utilisez une douchette USB.",
+    "footer": "Seul le numéro du code-barres est envoyé à Open Food Facts pour trouver le nom du produit. Les produits déjà ajoutés se remplissent sans connexion."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "nav": {
+    "add": "Ler ou adicionar artigo",
+    "shortcuts": "Atalhos de teclado",
+    "skip": "Saltar para o conteúdo",
+    "offline": "Sem ligação. Tudo funciona."
+  },
+  "shortcuts": {
+    "title": "Atalhos de teclado",
+    "anywhere": "Em qualquer ecrã",
+    "inList": "Numa lista",
+    "onItem": "Num artigo selecionado",
+    "add": "Ler ou adicionar um artigo",
+    "search": "Pesquisar no inventário",
+    "sections": "Painel, Inventário, Validades, Definições",
+    "help": "Mostrar esta lista",
+    "escape": "Fechar uma janela ou o painel de detalhe",
+    "move": "Descer ou subir",
+    "moveArrows": "O mesmo, com as setas",
+    "open": "Abrir a linha selecionada",
+    "use": "Usar 1 do lote mais antigo",
+    "replaced": "Substituído ou reenchido (só em Validades)",
+    "edit": "Editar",
+    "undo": "Anular a última alteração",
+    "pause": "Os atalhos de uma tecla param enquanto escreve num campo.",
+    "switch": "Atalhos de teclado",
+    "switchDetail": "Teclas únicas como N, / e 1 a 4"
+  },
+  "dialog": {
+    "close": "Fechar",
+    "escHint": "Fechar"
+  },
+  "pane": {
+    "close": "Fechar detalhe",
+    "item": "Detalhe do artigo",
+    "batch": "Detalhe do lote",
+    "shown": "{name}, detalhe aberto",
+    "gone": "Esse artigo já não está no seu inventário"
+  },
+  "table": {
+    "item": "Artigo",
+    "category": "Categoria",
+    "quantity": "Quantidade",
+    "location": "Local",
+    "expiry": "Validade mais próxima",
+    "status": "Estado",
+    "date": "Data",
+    "places": "{count, plural, one {# local} other {# locais}}",
+    "group": "Agrupar por categoria"
+  },
+  "expiring": {
+    "table": "Lotes a tratar",
+    "hint": "Aponte para uma linha para Usado e Substituído, ou selecione-a e prima U ou R.",
+    "thisBatch": "Este lote",
+    "batches": "{category} · {count, plural, one {# lote} other {# lotes}} · {total} no total",
+    "expires": "Expira a {date}",
+    "expired": "Expirou a {date}",
+    "noDate": "Sem data",
+    "other": "{count, plural, one {Outro lote} other {Outros lotes}}",
+    "open": "Abrir no Inventário",
+    "undoNote": "Cada ação pode ser anulada durante alguns segundos.",
+    "reminders": "Lembretes"
+  },
+  "settings": {
+    "a11y": "Secções das definições",
+    "general": "Idioma, região e visualização",
+    "privacy": "Privacidade e acerca"
+  },
+  "add": {
+    "title": "Adicionar um artigo",
+    "barcodeTitle": "Escreva ou cole o código de barras",
+    "barcodeHelp": "Os algarismos por baixo das barras: 8 a 14 números. Um leitor de códigos USB também funciona aqui: escreve o número e prime Enter por si.",
+    "lookUp": "Procurar",
+    "cameraTitle": "Ou mostre-o à câmara",
+    "cameraOn": "Ligar a câmara",
+    "cameraOff": "Desligar a câmara",
+    "cameraNote": "É lido automaticamente e preenche o número. A câmara fica desligada até a ligar, e a imagem nunca sai deste computador.",
+    "cameraStarting": "A ligar a câmara…",
+    "preview": "Pré-visualização da câmara",
+    "noCamera": "Nenhuma câmara encontrada. Escreva o número ou use um leitor de códigos USB.",
+    "footer": "Só o número do código de barras é enviado ao Open Food Facts para obter o nome do produto. Os produtos que já adicionou preenchem-se sem ligação."
+  }
+}

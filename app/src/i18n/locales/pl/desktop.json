@@ -1,0 +1,83 @@
+{
+  "nav": {
+    "add": "Skanuj lub dodaj produkt",
+    "shortcuts": "Skróty klawiszowe",
+    "skip": "Przejdź do treści",
+    "offline": "Offline. Wszystko działa."
+  },
+  "shortcuts": {
+    "title": "Skróty klawiszowe",
+    "anywhere": "Wszędzie",
+    "inList": "Na liście",
+    "onItem": "Na zaznaczonym produkcie",
+    "add": "Zeskanuj lub dodaj produkt",
+    "search": "Szukaj w zapasach",
+    "sections": "Pulpit, Zapasy, Terminy ważności, Ustawienia",
+    "help": "Pokaż tę listę",
+    "escape": "Zamknij okno lub panel szczegółów",
+    "move": "W dół lub w górę",
+    "moveArrows": "To samo strzałkami",
+    "open": "Otwórz zaznaczony wiersz",
+    "use": "Zużyj 1 z najstarszej partii",
+    "replaced": "Zastąpione lub wymienione (tylko Terminy ważności)",
+    "edit": "Edytuj",
+    "undo": "Cofnij ostatnią zmianę",
+    "pause": "Skróty jednym klawiszem wstrzymują się, gdy piszesz w polu.",
+    "switch": "Skróty klawiszowe",
+    "switchDetail": "Pojedyncze klawisze, takie jak N, / i 1–4"
+  },
+  "dialog": {
+    "close": "Zamknij",
+    "escHint": "Zamknij"
+  },
+  "pane": {
+    "close": "Zamknij szczegóły",
+    "item": "Szczegóły produktu",
+    "batch": "Szczegóły partii",
+    "shown": "{name}, szczegóły otwarte",
+    "gone": "Tego produktu nie ma już w twoich zapasach"
+  },
+  "table": {
+    "item": "Produkt",
+    "category": "Kategoria",
+    "quantity": "Ilość",
+    "location": "Miejsce",
+    "expiry": "Najwcześniejszy termin",
+    "status": "Stan",
+    "date": "Data",
+    "places": "{count, plural, one {# miejsce} few {# miejsca} many {# miejsc} other {# miejsca}}",
+    "group": "Grupuj według kategorii"
+  },
+  "expiring": {
+    "table": "Partie do załatwienia",
+    "hint": "Wskaż wiersz, aby zobaczyć Zużyte i Zastąpione, albo zaznacz go i naciśnij U lub R.",
+    "thisBatch": "Ta partia",
+    "batches": "{category} · {count, plural, one {# partia} few {# partie} many {# partii} other {# partii}} · łącznie {total}",
+    "expires": "Termin: {date}",
+    "expired": "Termin minął {date}",
+    "noDate": "Bez daty",
+    "other": "{count, plural, one {Inna partia} other {Inne partie}}",
+    "open": "Otwórz w zapasach",
+    "undoNote": "Każdą czynność można cofnąć przez kilka sekund.",
+    "reminders": "Przypomnienia"
+  },
+  "settings": {
+    "a11y": "Sekcje ustawień",
+    "general": "Język, region i wygląd",
+    "privacy": "Prywatność i informacje"
+  },
+  "add": {
+    "title": "Dodaj produkt",
+    "barcodeTitle": "Wpisz lub wklej kod kreskowy",
+    "barcodeHelp": "Cyfry pod kreskami: od 8 do 14 cyfr. Czytnik kodów USB też tu działa: wpisuje numer i naciska za ciebie Enter.",
+    "lookUp": "Wyszukaj",
+    "cameraTitle": "Albo pokaż go kamerze",
+    "cameraOn": "Włącz kamerę",
+    "cameraOff": "Wyłącz kamerę",
+    "cameraNote": "Kod jest odczytywany automatycznie i wpisuje numer. Kamera pozostaje wyłączona, dopóki jej nie włączysz, a obraz nigdy nie opuszcza tego komputera.",
+    "cameraStarting": "Uruchamianie kamery…",
+    "preview": "Podgląd z kamery",
+    "noCamera": "Nie znaleziono kamery. Wpisz numer albo użyj czytnika kodów USB.",
+    "footer": "Do Open Food Facts wysyłany jest tylko numer kodu kreskowego, aby znaleźć nazwę produktu. Produkty dodane wcześniej uzupełniają się bez połączenia."
+  }
+}

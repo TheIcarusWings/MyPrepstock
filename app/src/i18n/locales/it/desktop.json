@@ -1,0 +1,83 @@
+{
+  "nav": {
+    "add": "Scansiona o aggiungi articolo",
+    "shortcuts": "Scorciatoie da tastiera",
+    "skip": "Vai al contenuto",
+    "offline": "Offline. Funziona tutto."
+  },
+  "shortcuts": {
+    "title": "Scorciatoie da tastiera",
+    "anywhere": "Ovunque",
+    "inList": "In un elenco",
+    "onItem": "Su un articolo selezionato",
+    "add": "Scansiona o aggiungi un articolo",
+    "search": "Cerca nell’inventario",
+    "sections": "Panoramica, Inventario, In scadenza, Impostazioni",
+    "help": "Mostra questo elenco",
+    "escape": "Chiudi una finestra o il pannello dei dettagli",
+    "move": "Scendi o sali",
+    "moveArrows": "Lo stesso, con le frecce",
+    "open": "Apri la riga selezionata",
+    "use": "Usa 1 dal lotto più vecchio",
+    "replaced": "Sostituito o ricambiato (solo In scadenza)",
+    "edit": "Modifica",
+    "undo": "Annulla l’ultima modifica",
+    "pause": "Le scorciatoie a un tasto si fermano mentre scrivi in un campo.",
+    "switch": "Scorciatoie da tastiera",
+    "switchDetail": "Tasti singoli come N, / e da 1 a 4"
+  },
+  "dialog": {
+    "close": "Chiudi",
+    "escHint": "Chiudi"
+  },
+  "pane": {
+    "close": "Chiudi dettagli",
+    "item": "Dettagli dell’articolo",
+    "batch": "Dettagli del lotto",
+    "shown": "{name}, dettagli aperti",
+    "gone": "Quell’articolo non è più nel tuo inventario"
+  },
+  "table": {
+    "item": "Articolo",
+    "category": "Categoria",
+    "quantity": "Quantità",
+    "location": "Posizione",
+    "expiry": "Scadenza più vicina",
+    "status": "Stato",
+    "date": "Data",
+    "places": "{count, plural, one {# posizione} other {# posizioni}}",
+    "group": "Raggruppa per categoria"
+  },
+  "expiring": {
+    "table": "Lotti da gestire",
+    "hint": "Passa il puntatore su una riga per Usato e Sostituito, oppure selezionala e premi U o R.",
+    "thisBatch": "Questo lotto",
+    "batches": "{category} · {count, plural, one {# lotto} other {# lotti}} · {total} in totale",
+    "expires": "Scade il {date}",
+    "expired": "Scaduto il {date}",
+    "noDate": "Senza data",
+    "other": "{count, plural, one {Altro lotto} other {Altri lotti}}",
+    "open": "Apri nell’inventario",
+    "undoNote": "Ogni azione si può annullare per qualche secondo.",
+    "reminders": "Promemoria"
+  },
+  "settings": {
+    "a11y": "Sezioni delle impostazioni",
+    "general": "Lingua, regione e schermo",
+    "privacy": "Privacy e informazioni"
+  },
+  "add": {
+    "title": "Aggiungi un articolo",
+    "barcodeTitle": "Digita o incolla il codice a barre",
+    "barcodeHelp": "Le cifre sotto le barre: da 8 a 14 numeri. Funziona anche un lettore di codici USB: digita il numero e preme Invio per te.",
+    "lookUp": "Cerca",
+    "cameraTitle": "Oppure mostralo alla fotocamera",
+    "cameraOn": "Accendi la fotocamera",
+    "cameraOff": "Spegni la fotocamera",
+    "cameraNote": "Viene letto automaticamente e compila il numero. La fotocamera resta spenta finché non la accendi, e l’immagine non lascia mai questo computer.",
+    "cameraStarting": "Avvio della fotocamera…",
+    "preview": "Anteprima della fotocamera",
+    "noCamera": "Nessuna fotocamera trovata. Digita il numero o usa un lettore di codici USB.",
+    "footer": "Solo il numero del codice a barre viene inviato a Open Food Facts per trovare il nome del prodotto. I prodotti già aggiunti si compilano anche senza connessione."
+  }
+}

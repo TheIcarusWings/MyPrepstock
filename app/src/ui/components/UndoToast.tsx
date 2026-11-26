@@ -3,11 +3,48 @@
 // 4.8, 11.3, 16.4 E6). It lives for `duration` (6 s) and is gone; the Undo button runs `onAction`.
 // Render it inside an IonPage, after the IonContent: it is positioned at the bottom of the page,
 // which is just above the tab bar. Give it a new `key` for each message so the timer starts over.
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { createPortal } from 'react-dom';
+import { useLayout } from '../hooks/useLayout';
 import { getAppMode } from '../theme/mode';
 import './UndoToast.css';
 
 export const UNDO_TOAST_MS = 6000;
+
+/**
+ * Desktop web layout (docs/design/desktop-web.md §4.6 rule 5): one toast on screen at a time, in one
+ * host (`#mp-toast-host`, rendered by the desktop chrome outside the pages). Pages and panes stay
+ * mounted side by side there, so a newer toast dismisses the one before it (its action stays done;
+ * only its Undo goes), and no page-transition copy of a page can carry a second toast. The phone
+ * shows one page at a time and keeps the toast inside its page, unchanged.
+ */
+export const TOAST_HOST_ID = 'mp-toast-host';
+
+const hostListeners = new Set<() => void>();
+/** The desktop chrome tells toasts when its host element appears or goes. */
+export function toastHostChanged(): void {
+  hostListeners.forEach((l) => l());
+}
+function subscribeHost(listener: () => void): () => void {
+  hostListeners.add(listener);
+  return () => {
+    hostListeners.delete(listener);
+  };
+}
+const getHost = () => (typeof document === 'undefined' ? null : document.getElementById(TOAST_HOST_ID));
+const shown = new Set<{ dismiss: () => void }>();
+
+/** Registers a desktop toast and dismisses every earlier one. Exported for tests. */
+export function claimToastSlot(entry: { dismiss: () => void }): () => void {
+  for (const other of [...shown]) {
+    shown.delete(other);
+    other.dismiss();
+  }
+  shown.add(entry);
+  return () => {
+    shown.delete(entry);
+  };
+}
 
 export interface UndoToastProps {
   message: string;
@@ -35,7 +72,11 @@ export function UndoToast({
     return () => clearTimeout(timer);
   }, [duration]);
 
-  return (
+  const single = useLayout() !== 'compact';
+  useEffect(() => (single ? claimToastSlot({ dismiss: () => dismiss.current() }) : undefined), [single]);
+  const host = useSyncExternalStore(subscribeHost, getHost, () => null);
+
+  const toast = (
     <div className={`mp-toast-host mp-toast-host--${mode}`}>
       <div className={`mp-toast mp-toast--${mode}`} role="status" data-testid="undo-toast">
         {mode === 'ios' && (
@@ -52,4 +93,5 @@ export function UndoToast({
       </div>
     </div>
   );
+  return single && host ? createPortal(toast, host) : toast;
 }
