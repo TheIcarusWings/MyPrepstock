@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
 # MyPrepstock: desktop web layout (design spec)
 
-Status: **design, pending owner approval**, 26 Nov 2026. Nothing here is built yet. Request: "the app is basically only mobile optimized. If a user is accessing it via web desktop it should be well optimized."
+Status: **approved by the owner on 26 Nov 2026** and built on the `desktop-web` branch (decisions in §14). Request: "the app is basically only mobile optimized. If a user is accessing it via web desktop it should be well optimized."
 
 - **Visuals:** the "Desktop web" row of the canvas, https://claude.ai/artifact/Uu8PcFz7djYTs8wFDxzErQ (artboards 37 to 46; shared styles in `desktop.css`). The canvas is the source of truth for looks; this document is the source of truth for behaviour.
 - **What users get today:** `docs/design/desktop/before/` (production build, 1440×900, 1280×800, 1024×768, scale 2). The phone layout is stretched to the full width: full-width cards and a 1,950 px wide button, the bottom navigation bar, a floating Scan button, a full-screen add flow with one field across the whole screen, and item detail as a full-screen push.
@@ -270,6 +270,21 @@ Each step is shippable and leaves phones untouched.
 Judgment-heavy parts (routing in step 3 and 4, focus management) should go to the stronger model per `CLAUDE.md`; steps 1, 2 and 5 are well-scoped.
 
 ## 14. Open questions for the owner
+
+**All resolved by the owner on 26 Nov 2026:**
+
+1. **Direction:** approved.
+2. **Webcam:** off by default on desktop. The typed or pasted barcode field has focus first; the user turns the webcam on (the choice is remembered per browser, `mp.desktopCamera`).
+3. **Controls:** desktop keeps today's Material-style Ionic controls (`mode` unchanged).
+4. **Android tablets in the native app:** keep the phone layout for v1. The desktop layout is web/PWA only: `useLayout()` returns `compact` on every native build (platform service or `Capacitor.isNativePlatform()`).
+5. **iPad in Safari:** gets the desktop layout by width.
+6. **Shortcuts:** single keys approved, with the off switch in Settings (Language, region and display) and in the shortcuts dialog. They never fire while focus is in an input, textarea, select or contenteditable, or while a dialog that takes text is open.
+7. **Precache:** raise only if needed (up to about 4.2 MB was OK'd; the current limit is 4608 KB). Desktop-only code is one lazy chunk; initial JS stays ≤ 350 KB gzip. No raise was needed.
+8. **Go-bag scope control:** comes later with the go-bag feature. The dashed pending slot is left out of the shipped UI (no placeholder features, App Store guideline 4.2).
+9. **Inventory default:** grouped by category, like the phone. Sorting by expiry, name, quantity or location is one click on a column header, and the sort is remembered per device with the other per-browser preferences (`mp.inventorySort`, next to `mp.shortcuts`); a "Group by category" toggle returns to the grouped view.
+10. **Welcome hero:** a 4:5 frame of the existing welcome photograph through `object-fit` / `object-position` (`ImageSlot frame="portrait"`); no new image file.
+
+The questions as they were asked:
 
 1. **Approve the direction?** Sidebar at 1280 and up, rail from 768 to 1279, master–detail from 1024, dialogs instead of full-screen flows.
 2. **Webcam off by default** on desktop, with typing first (recommended: a camera light turning on unasked reads as intrusive, and many desktops have no camera). Or start the camera as soon as the dialog opens, as the phone does?
