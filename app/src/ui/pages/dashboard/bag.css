@@ -160,13 +160,14 @@
   padding: 8px 4px 0;
 }
 
-:root[data-layout='wide'] .mp-dash__blk--bag-hero,
-:root[data-layout='wide'] .mp-dash__blk--bag-kit {
+/* Specific enough to beat layout.css's `.mp-dash__grid > *` span 12, whichever loads last. */
+:root[data-layout='wide'] .mp-dash__grid--bag > .mp-dash__blk--bag-hero,
+:root[data-layout='wide'] .mp-dash__grid--bag > .mp-dash__blk--bag-kit {
   grid-column: span 5;
 }
 
-:root[data-layout='wide'] .mp-dash__blk--bag-in,
-:root[data-layout='wide'] .mp-dash__blk--bag-exp {
+:root[data-layout='wide'] .mp-dash__grid--bag > .mp-dash__blk--bag-in,
+:root[data-layout='wide'] .mp-dash__grid--bag > .mp-dash__blk--bag-exp {
   grid-column: span 7;
 }
 
@@ -177,4 +178,17 @@
 :root[data-layout] .mp-dash__grid--bag .mp-dash__start {
   margin: 20px 0 0;
   padding: 0;
+}
+
+/* The shared expiry badge takes the row's badge cell and stays on one line. */
+.mp-dash .mp-row--exp > .mp-bd {
+  grid-area: b;
+  white-space: nowrap;
+}
+
+/* The weight block's icon sits where the coverage rows have their 56 px photo tile. */
+.mp-dash .mp-bag__wic {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
 }

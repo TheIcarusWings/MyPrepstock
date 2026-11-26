@@ -179,7 +179,7 @@ export function DashboardPage() {
 
   const title = t('nav.dashboard');
   const selectedBag = bag ?? null;
-  const editBag = () => selectedBag && router.push(locationEditPath(selectedBag.bag.id));
+  const editBag = () => selectedBag && router.push(`${locationEditPath(selectedBag.bag.id)}?from=dashboard`, 'none');
   const addButton = selectedBag ? (
     mode === 'md' ? (
       <button type="button" className="mp-dash-iconbtn" aria-label={td('bag.edit')} data-testid="nav-edit-bag" onClick={editBag}>
@@ -224,7 +224,7 @@ export function DashboardPage() {
             className="mp-scope-add"
             aria-label={td('scope.addBag.a11y')}
             data-testid="scope-add-bag"
-            onClick={() => router.push(NEW_BAG_PATH)}
+            onClick={() => router.push(`${NEW_BAG_PATH}&from=dashboard`, 'none')}
           >
             <DashboardIcon name="plus" size={22} />
           </button>
@@ -252,7 +252,7 @@ export function DashboardPage() {
           onNavigate={onNavigate}
           paths={{
             scanInto: scanPath(mode, { location: selectedBag.bag.id }),
-            newBag: NEW_BAG_PATH,
+            newBag: `${NEW_BAG_PATH}&from=dashboard`,
             noWeight: `${ROUTES.inventory}?scope=bag:${selectedBag.bag.id}&filter=noWeight`,
             inventory: `${ROUTES.inventory}?scope=bag:${selectedBag.bag.id}`,
             kitLine: (essentialId) => addKindPath('item', { location: selectedBag.bag.id, essential: essentialId }),

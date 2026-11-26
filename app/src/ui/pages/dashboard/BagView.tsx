@@ -9,7 +9,7 @@ import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { BagReadiness, HoursCover } from '../../../domain/bag';
 import { bagDays } from '../../../domain/bag';
-import type { EssentialStatus, LiveBag, Pet, PetType, Product, Settings } from '../../../domain/types';
+import type { EssentialStatus, IllustrationId, LiveBag, Pet, PetType, Product, Settings } from '../../../domain/types';
 import { formatDate, formatKcal, formatList, formatNumber, formatQuantity, formatVolume, joinSentences } from '../../../i18n/format';
 import { inventoryItemPath } from '../../../routes';
 import { coverInUnit, formatWeight, targetInUnit } from '../../components/bagText';
@@ -226,8 +226,9 @@ function Limiting({ readiness }: { readiness: BagReadiness }) {
 
 /* ------------------------------------------------------------------ in this bag */
 
+/** One resource of the bag, laid out like the home Coverage rows (photo tile, amount under the name). */
 function CoverRow({
-  icon,
+  photo,
   name,
   cover,
   unit,
@@ -237,7 +238,7 @@ function CoverRow({
   testId,
   meterLabel,
 }: {
-  icon: IconName;
+  photo: IllustrationId;
   name: string;
   cover: HoursCover;
   unit: BagReadiness['unit'];
@@ -251,18 +252,18 @@ function CoverRow({
   return (
     <div className="mp-cov" data-testid={testId}>
       <div className="mp-cov__head">
-        <span className="mp-ic">
-          <Icon name={icon} size={18} />
+        <ImageSlot id={photo} size="tileS" photo decorative />
+        <span className="mp-cov__txt">
+          <span className="mp-cov__name">{name}</span>
+          <span className="mp-num mp-cov__amount">{of}</span>
         </span>
-        <span className="mp-cov__name">{name}</span>
         <span className="mp-num mp-cov__days">{rowValue(t, cover, unit)}</span>
       </div>
       <Meter value={cover.target === 0 ? 0 : Math.min(1, cover.stock / cover.target)} label={meterLabel} />
       <div className="mp-cap">
-        <span className="mp-num mp-cap__main">{of}</span>
+        <p className="mp-dash__d mp-num">{arith}</p>
         <span className="mp-num mp-cap__rest">{cover.met ? t('coverage.met') : short}</span>
       </div>
-      <p className="mp-dash__d mp-num">{arith}</p>
     </div>
   );
 }
@@ -295,7 +296,7 @@ function InThisBag(props: BagViewProps) {
       <h2 className="mp-sec">{t('bag.inThisBag')}</h2>
       <div className="mp-grp" data-testid="bag-in">
         <CoverRow
-          icon="water"
+          photo="bottledWater"
           name={t('coverage.water')}
           cover={water}
           unit={unit}
@@ -309,7 +310,7 @@ function InThisBag(props: BagViewProps) {
           })}
         />
         <CoverRow
-          icon="tank"
+          photo="cans"
           name={t('coverage.food')}
           cover={food}
           unit={unit}
@@ -322,7 +323,7 @@ function InThisBag(props: BagViewProps) {
         {readiness.petFood.map(({ petType, cover }) => (
           <CoverRow
             key={petType}
-            icon="paw"
+            photo="petFood"
             name={t('petFood.name', { type: petType })}
             cover={cover}
             unit={unit}
@@ -338,10 +339,12 @@ function InThisBag(props: BagViewProps) {
         ))}
         <div className="mp-cov" data-testid="bag-weight">
           <div className="mp-cov__head">
-            <span className="mp-ic">
-              <Icon name="weight" size={18} />
+            <span className="mp-ic mp-bag__wic">
+              <Icon name="weight" size={22} />
             </span>
-            <span className="mp-cov__name">{t('bag.weight.title')}</span>
+            <span className="mp-cov__txt">
+              <span className="mp-cov__name">{t('bag.weight.title')}</span>
+            </span>
             <span className="mp-num mp-cov__days" data-testid="bag-weight-full">
               {t('bag.weight.full', { mass: formatWeight(weight.fullG) })}
             </span>

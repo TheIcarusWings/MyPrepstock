@@ -187,7 +187,15 @@ function LocationEditor({ id, search }: { id: string; search: string }) {
     });
   }, [draft, inventory, household, isNew, location, wantsBag]);
 
-  const leave = () => (router.canGoBack() ? router.goBack() : router.push(ROUTES.settingsLocations, 'back', 'replace'));
+  // Opened from the Dashboard (Edit bag, Add a bag): back to it as a tab switch. Going back across
+  // tabs left the Dashboard page marked aria-hidden.
+  const fromDashboard = new URLSearchParams(search).get('from') === 'dashboard';
+  const leave = () => {
+    if (fromDashboard && router.canGoBack()) router.goBack();
+    else if (fromDashboard) router.push(ROUTES.dashboard, 'none');
+    else if (router.canGoBack()) router.goBack();
+    else router.push(ROUTES.settingsLocations, 'back', 'replace');
+  };
 
   const preset = inventory ? getPreset(inventory.settings.countryPresetId) : null;
   const petsLive = (inventory?.pets ?? []).filter((p) => p.deletedAt === null);
