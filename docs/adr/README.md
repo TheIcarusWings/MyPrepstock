@@ -12,3 +12,4 @@ Short records of the decisions behind [`docs/architecture.md`](../architecture.m
 | [0006](0006-notification-scheduling.md) | Plan everything, schedule the soonest 60, reconcile often | Accepted |
 | [0007](0007-export-format.md) | One versioned JSON format for export, snapshot and restore; CSV for spreadsheets | Accepted |
 | [0008](0008-stack-refinements.md) | Refinements to the confirmed stack (no deviations) | Accepted |
+| [0009](0009-label-ocr.md) | Reading energy and net quantity from a label photo on the device: tesseract.js in the WebView, Apple Vision on iOS later | Proposed; owner decisions pending |
