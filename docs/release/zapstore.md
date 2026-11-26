@@ -15,7 +15,12 @@ Sources: `zapstore/zsp` v2.0.1 (tagged 2 Nov 2026) README and SKILL.md. Details 
 
    Back it up **offline in two places**, together with the passwords. Never put it in the repository (no `.jks` or `.keystore` file is ever committed).
 3. **[YOU]** Choose how release APKs get signed:
-   - **Option A (recommended, simpler):** CI signs. Add four **GitHub Actions repository secrets** yourself in the repo's Settings → Secrets and variables → Actions → New repository secret. Claude never sees the values.
+   - **Option A (recommended, simpler):** CI signs. First create a **GitHub environment named `release`**: the repo's Settings → Environments → New environment → `release`. Give it protection rules:
+     - **Deployment branches and tags:** "Selected branches and tags", add the tag rule `v*` (so only release tags can use it; dry runs on branches never see the secrets and build unsigned).
+     - **Required reviewers:** yourself, so every release job waits for your approval before it can read the key.
+     - Optionally **Prevent self-review** off (you are the only maintainer).
+
+     Then add the four secrets **inside that environment** (Settings → Environments → `release` → Environment secrets → Add secret), **not** as repository secrets. If you added them as repository secrets earlier, delete those. Claude never sees the values.
 
      | Secret | Value |
      |---|---|
@@ -25,14 +30,16 @@ Sources: `zapstore/zsp` v2.0.1 (tagged 2 Nov 2026) README and SKILL.md. Details 
      | `ANDROID_KEY_PASSWORD` | the key password (the same as the store password if you did not set a separate one) |
 
      Set **all four or none**: with only some of them the workflow stops with an error.
-   - **Option B:** add no secrets. CI builds an **unsigned** release APK and creates the GitHub Release as a **draft**; you sign the APK locally and publish the draft (step 9b).
+
+     Optionally add the public SHA-256 digest of your release certificate as the **repository variable** `ANDROID_CERT_SHA256` (Settings → Secrets and variables → Actions → Variables; get it with `keytool -list -v -keystore myprepstock-release.jks` or `apksigner verify --print-certs <signed apk>`). It is not a secret. When it is set, a release signed with any other certificate fails, so a wrong keystore can never ship an update users cannot install.
+   - **Option B:** add no secrets. CI builds an **unsigned** release APK and creates the GitHub Release as a **draft**; you sign the APK locally and publish the draft (step 12).
 4. **[YOU]** Nostr signer: in **Amber** (or `hotbox`), create a NIP-46 bunker connection for `zsp` and copy its `bunker://…` URL. Your nsec stays in Amber.
 5. **[YOU]** Install `zsp` on your computer: download a binary from https://github.com/zapstore/zsp/releases, or run `go install github.com/zapstore/zsp/v2/cmd/zsp@latest`.
 
 ## B. Prepared in the repo (task T26)
 6. **[CLAUDE]** [`zapstore.yaml`](../../zapstore.yaml) at the repository root (no `pubkey`, `changelog` or `communities`, which the zsp docs say have no effect, and no key of any kind):
    - `repository` and `release_source`: `https://github.com/TheIcarusWings/MyPrepstock` (Zapstore reads its GitHub Releases)
-   - `match: 'myprepstock-.*\.apk$'` and `release_filter: '^v[0-9]+\.[0-9]+\.[0-9]+$'`
+   - `match: '^myprepstock-[0-9]+\.[0-9]+\.[0-9]+\.apk$'` (anchored: the `-unsigned.apk` of option B never matches) and `release_filter: '^v[0-9]+\.[0-9]+\.[0-9]+$'`
    - `name`, `summary`, `description` (English), `license: GPL-3.0-only`, `website: https://myprepstock.com`, `tags`
    - `icon: ./docs/release/screenshots/icon-512.png` (512 × 512, opaque, full bleed, from T23). The APK's own adaptive icon has a non-solid foreground (the mark on transparency over a pine background layer); `npm run check:icons` in `app/` verifies it.
    - `images`: the six English Android screenshots from T23 (1080 × 2400), in this order: `docs/release/screenshots/android/en/01-dashboard.png`, `02-add.png`, `03-expiring.png`, `04-item.png`, `05-kit-review.png`, `06-privacy.png`. The Portuguese set has the same names under `android/pt-PT/`. Regenerate with `npm run store:screenshots` in `app/` (see `app/resources/README.md`); more languages come in T34.
@@ -55,13 +62,13 @@ Sources: `zapstore/zsp` v2.0.1 (tagged 2 Nov 2026) README and SKILL.md. Details 
    9. in a separate job that alone has `contents: write`, creates the **GitHub Release** for the tag with the APK, the checksum file and the changelog section, using `gh release create` and the built-in `GITHUB_TOKEN`. Option A: the release is published, and Zapstore picks it up. Option B: the release is a **draft**, which Zapstore cannot see.
 
    No Nostr key or `zsp` runs in CI.
-10. **[CLAUDE]** **Dry run** (to test the pipeline on any branch without releasing): on GitHub, open Actions → **android-release** → **Run workflow**, pick the branch, leave **"Dry run"** ticked, and run it. Every step up to the checksum runs (signed if the secrets are set), the files are kept as the workflow artifact `android-release` for 7 days, and no GitHub Release is created. On a branch the notes fall back to the `[Unreleased]` section. With the GitHub CLI: `gh workflow run android-release.yml --ref <branch>`.
+10. **[CLAUDE]** **Dry run** (to test the pipeline on any branch without releasing): on GitHub, open Actions → **android-release** → **Run workflow**, pick the branch, leave **"Dry run"** ticked, and run it. Every step up to the checksum runs (unsigned on a branch: the signing secrets live in the `release` environment, which only `v*` tags can use), the files are kept as the workflow artifact `android-release` for 7 days, and no GitHub Release is created. On a branch the notes fall back to the `[Unreleased]` section. With the GitHub CLI: `gh workflow run android-release.yml --ref <branch>`.
 
 ## C. First publish (by hand, once)
-11. **[YOU]** Optionally, run the dry run of step 10 first and check the job summary says **signed** (option A).
+11. **[YOU]** Optionally, run the dry run of step 10 first. It builds unsigned on a branch; the first tag run shows whether signing works (the job waits for your approval of the `release` environment, then the summary says **signed**). A release tag must point at a commit on `main`, or the workflow stops.
 12. **[YOU]** Release: in `CHANGELOG.md` rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD` (Claude can prepare this in the release PR, together with the version bump and `npm run version:apply`). Merge the PR, then push the tag yourself:
     `git tag vX.Y.Z && git push origin vX.Y.Z` (or approve Claude pushing it). Wait for the **android-release** workflow to finish and the GitHub Release to appear with `myprepstock-X.Y.Z.apk` and its `.sha256`.
-    - **Option B only:** the release is a draft. Download `myprepstock-X.Y.Z-unsigned.apk`, sign it on your computer (`hotbox sign <apk>`, or `apksigner sign --ks myprepstock-release.jks <apk>`), rename it `myprepstock-X.Y.Z.apk`, upload it to the draft, **delete the unsigned asset and the old `.sha256`** (upload a new checksum if you like), then press **Publish release**.
+    - **Option B only:** the release is a draft. Download `myprepstock-X.Y.Z-unsigned.apk`, sign it on your computer (`hotbox sign <apk>`, or `apksigner sign --ks myprepstock-release.jks <apk>`), rename it `myprepstock-X.Y.Z.apk`, upload it to the draft, **delete the unsigned asset and the old `.sha256`** (upload a new checksum if you like), then **edit the release notes**: remove the "Unsigned build" banner at the top and replace the file name and SHA-256 on the last line with those of the signed `myprepstock-X.Y.Z.apk` (`sha256sum myprepstock-X.Y.Z.apk`). Only then press **Publish release**.
 13. **[YOU]** In the repo folder on your computer, run `zsp` with no arguments to start the wizard:
     - Release source: this GitHub repo (it reads `zapstore.yaml`).
     - **C1 certificate proof** (links the APK signing certificate to your npub, valid for 2 years): the wizard asks for your keystore, or uses hotbox, to sign the proof. Do this yourself; do not give Claude the keystore, passwords, nsec or `.env`.

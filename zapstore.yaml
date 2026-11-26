@@ -8,7 +8,8 @@ repository: https://github.com/TheIcarusWings/MyPrepstock
 release_source: https://github.com/TheIcarusWings/MyPrepstock
 
 # One universal, signed APK per GitHub Release, named by .github/workflows/android-release.yml.
-match: 'myprepstock-.*\.apk$'
+# Anchored, so the option B file `myprepstock-X.Y.Z-unsigned.apk` never matches.
+match: '^myprepstock-[0-9]+\.[0-9]+\.[0-9]+\.apk$'
 release_filter: '^v[0-9]+\.[0-9]+\.[0-9]+$'
 
 name: MyPrepstock
