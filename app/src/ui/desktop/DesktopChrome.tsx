@@ -3,9 +3,10 @@
 // the sidebar or rail, the add and kit review dialogs, the shortcuts dialog and the one keydown
 // listener. Rendered by AppShell's TabsLayout only while the layout is not compact, on the web.
 import { useIonRouter } from '@ionic/react';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 import { addDialogPath, ROUTES } from '../../routes';
+import { TOAST_HOST_ID, toastHostChanged } from '../components/UndoToast';
 import type { Layout } from '../hooks/useLayout';
 import { useShortcuts } from '../shortcuts/useShortcuts';
 import { AddDialog, KitReviewDialog } from './dialogs';
@@ -68,8 +69,17 @@ export function DesktopChrome({ layout, badge }: { layout: Exclude<Layout, 'comp
     },
   });
 
+  const inTabs = location.pathname.startsWith(`${ROUTES.tabs}/`);
+  // The one toast host of the desktop layout (UndoToast): toasts move into it once it is there.
+  useEffect(() => {
+    toastHostChanged();
+    return () => {
+      window.setTimeout(toastHostChanged, 0);
+    };
+  }, [inTabs]);
+
   // Onboarding (after "Delete all data") is outside the tabs: no sidebar there.
-  if (!location.pathname.startsWith(`${ROUTES.tabs}/`)) return null;
+  if (!inTabs) return null;
 
   return (
     <>
@@ -84,6 +94,7 @@ export function DesktopChrome({ layout, badge }: { layout: Exclude<Layout, 'comp
       <AddDialog />
       <KitReviewDialog />
       <ShortcutsDialog open={help} onClose={closeHelp} />
+      <div id={TOAST_HOST_ID} className="mp-desk-toasts" />
     </>
   );
 }

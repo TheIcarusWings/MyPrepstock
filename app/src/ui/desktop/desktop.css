@@ -1529,9 +1529,18 @@
   gap: 4px;
 }
 
-/* The Undo toast sits bottom-left of the content area, max 420 px (§4.6 rule 5). */
-:root[data-layout] .mp-desk-page .mp-toast-host {
-  left: 0;
-  right: auto;
-  max-width: 420px;
+/* The one Undo toast sits bottom-left of the content area, max 420 px (§4.6 rule 5), above the
+   pages and below dialogs. */
+:root[data-layout] .mp-desk-toasts {
+  position: fixed;
+  left: calc(var(--mp-nav-w) + var(--mp-desk-gutter) - 12px);
+  bottom: 16px;
+  z-index: 103;
+  width: min(420px, calc(100vw - var(--mp-nav-w) - 32px));
+  pointer-events: none;
+}
+
+:root[data-layout] .mp-desk-toasts .mp-toast-host {
+  position: static;
+  padding: 0;
 }

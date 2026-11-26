@@ -159,6 +159,7 @@ test('master–detail: a URL per selection, Back and Forward, reload, Close, unk
 
   // An unknown id: the list, a notice, and the bare URL.
   await page.goto(`${FLAGS}/tabs/inventory/p_nope?${SAMPLE}`);
+  await expect(page.getByTestId('undo-toast')).toHaveCount(1);
   await expect(page.getByTestId('undo-toast')).toContainText('That item is no longer in your inventory');
   await expect(page).toHaveURL(/\/tabs\/inventory(\?[^#]*)?$/);
 
@@ -361,6 +362,17 @@ test('Expiring: row actions reachable with the keyboard, the batch pane and its 
   await expect(page.getByTestId('detail-pane')).toBeVisible();
   await expect(page.getByTestId('pane-used')).toBeVisible();
   await page.getByTestId('pane-used').click();
+  // Exactly one toast, the action's own: the pane closes quietly (no "no longer here" notice).
+  await expect(page.getByTestId('undo-toast')).toHaveCount(1);
+  await expect(page.getByTestId('undo-toast')).toContainText('Used');
+  await expect(page.getByTestId('undo-toast')).not.toContainText('no longer');
+  // A second action replaces the toast; the first stays done.
+  const rows = page.getByTestId('expiring-table').getByTestId('expiring-row');
+  const before = await rows.count();
+  await rows.first().hover();
+  await rows.first().getByTestId('row-used').click();
+  await expect(rows).toHaveCount(before - 1);
+  await expect(page.getByTestId('undo-toast')).toHaveCount(1);
   await expect(page.getByTestId('undo-toast')).toContainText('Used');
   await expect(page).toHaveURL(/\/tabs\/expiring(\?[^#]*)?$/);
   // On the phone layout, a batch URL opens its item.

@@ -54,7 +54,8 @@ export default function ExpiringDesk() {
   const [menu, setMenu] = useState<Id | null>(null);
   const [gone, setGone] = useState(0);
   const [announce, setAnnounce] = useState('');
-  const actedOn = useRef<Id | null>(null);
+  /** Batches this page has seen in the data: one that disappears was used up, not a stale link. */
+  const seen = useRef(new Set<Id>());
   const tbody = useRef<HTMLTableSectionElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const { toast, setToast, act, undo } = useExpiringActions(() => setMenu(null));
@@ -71,11 +72,13 @@ export default function ExpiringDesk() {
   const ids = useMemo(() => sections.flatMap((s) => s.entries.map((e) => e.batch.id)), [sections]);
   const entry = selected ? entryById.get(selected) : undefined;
 
-  // §5.2 rule 3: an unknown batch shows the list and a notice; one this page just used up goes quietly.
+  // §5.2 rule 3: an unknown batch (stale link) shows the list and a notice. A batch that was here
+  // and is gone (used, donated, replaced, here or in another view) closes quietly: the action's own
+  // toast says what happened, and there is only ever one toast.
   useEffect(() => {
+    if (entry) seen.current.add(entry.batch.id);
     if (selected === null || !due || entry) return;
-    if (actedOn.current !== selected) setGone((n) => n + 1);
-    actedOn.current = null;
+    if (!seen.current.has(selected)) setGone((n) => n + 1);
     history.replace(BASE);
   }, [selected, due, entry, history]);
 
@@ -163,7 +166,6 @@ export default function ExpiringDesk() {
 
   const run = useCallback(
     (e: DueEntry, action: RowAction) => {
-      if (action !== 'snooze' && action !== 'refilled') actedOn.current = e.batch.id;
       void act(e, action);
     },
     [act],

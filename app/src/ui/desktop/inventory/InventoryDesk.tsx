@@ -113,9 +113,12 @@ export default function InventoryDesk() {
 
   // §5.2 rule 3: an unknown id (deleted item, stale link) shows the list and a notice.
   const known = inventory ? inventory.products.some((p) => p.id === selected && p.deletedAt === null) : true;
+  // An item that was here and is gone (deleted from the pane) closes quietly.
+  const seen = useRef(new Set<string>());
   useEffect(() => {
+    if (selected !== null && inventory && known) seen.current.add(selected);
     if (selected !== null && inventory && !known) {
-      setGone((n) => n + 1);
+      if (!seen.current.has(selected)) setGone((n) => n + 1);
       history.replace(BASE);
     }
   }, [selected, inventory, known, history]);
