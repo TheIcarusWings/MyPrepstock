@@ -262,7 +262,7 @@ const es: typeof en = {
       { title: 'Sin rastreo', body: 'Sin analítica, sin SDK de publicidad, sin informes de fallos que llamen a casa. Lo mismo vale para este sitio web.' },
     ],
     ledgerTitle: 'Qué sale de tu dispositivo',
-    ledgerOn: 'Una petición, y solo para un código de barras que este teléfono no ha visto. El número va a Open Food Facts, y tu dirección IP va con él. El inventario no.',
+    ledgerOn: 'Una petición, para un código de barras que este teléfono no ha visto (repetida solo al cabo de meses). El número y el idioma de la app van a Open Food Facts, con tu dirección IP y los datos técnicos habituales de una petición web. El inventario, no.',
     ledgerOff: 'Nada en absoluto.',
     rows: [
       ['Tu inventario y las cantidades', 'Se queda en el dispositivo'],
@@ -272,7 +272,7 @@ const es: typeof en = {
       ['Copia de seguridad automática', 'En el almacenamiento privado de la app. En iPhone forma parte de tu propia copia del dispositivo, si usas una'],
     ],
     lookupRow: 'Número de código de barras',
-    lookupOn: 'Se envía a Open Food Facts, con tu dirección IP y un identificador genérico de la app, para encontrar el nombre del producto',
+    lookupOn: 'Se envía a Open Food Facts con el idioma, el nombre y la versión de la app, tu dirección IP y los datos técnicos habituales de una petición web, para encontrar el nombre del producto',
     lookupOff: 'No se envía. Ponle nombre a los productos a mano',
     switchLabel: 'Búsqueda de productos',
     switchHint: 'El mismo interruptor está en los ajustes de la app.',
@@ -325,7 +325,7 @@ const es: typeof en = {
       },
       {
         q: '¿Qué datos salen de mi teléfono?',
-        a: 'El código de barras de un producto que este teléfono no ha visto, enviado a Open Food Facts junto con tu dirección IP y un identificador genérico de la app. Puedes desactivarlo y escribir el nombre. El inventario, las cantidades y los lugares no van en esa petición. En iPhone, tu propia copia de seguridad del dispositivo aún puede incluir los datos de la app si tienes la copia activada.',
+        a: 'El código de barras de un producto que este teléfono no ha visto, enviado a Open Food Facts con el idioma, el nombre y la versión de la app, tu dirección IP y los datos técnicos habituales de una petición web. Puedes desactivarlo y escribir el nombre. El inventario, las cantidades y los lugares no van en esa petición. En iPhone, tu propia copia de seguridad del dispositivo aún puede incluir los datos de la app si tienes la copia activada.',
       },
       {
         q: '¿Hay sincronización o copia de seguridad en la nube?',
@@ -392,7 +392,7 @@ const es: typeof en = {
     summary: [
       'La app guarda tu inventario en tu dispositivo. No hay cuenta ni servidor nuestro.',
       'No hay analítica, anuncios ni rastreadores en la app ni en este sitio web.',
-      'Los únicos datos que puede enviar la app son un número de código de barras, a Open Food Facts, y puedes desactivarlo.',
+      'La única búsqueda que hace la app envía a Open Food Facts un número de código de barras, el idioma, el nombre y la versión de la app y los datos técnicos habituales de una petición web, y puedes desactivarla.',
       'Este sitio web no instala cookies.',
     ],
     sections: [
@@ -417,9 +417,10 @@ const es: typeof en = {
       {
         h: 'Búsqueda de códigos de barras (opcional)',
         p: [
-          `Esta es la única petición de red que hace la app. Cuando escaneas un código de barras que la app no había visto, le pide a <a href="${OFF}" rel="noopener">Open Food Facts</a> el nombre del producto. Esa petición contiene el número del código de barras y, como cualquier petición de internet, tu dirección IP y un identificador genérico de la app llegan a sus servidores. No contiene nada sobre ti, tu hogar ni tu inventario.`,
-          'Los resultados se guardan en tu dispositivo, de modo que el mismo producto no se busca dos veces.',
+          `Aparte de cargar los propios archivos de la app web (consulta «La app web» más abajo), esta es la única petición de red que hace la app. Cuando escaneas un código de barras que la app no había visto, le pide a <a href="${OFF}" rel="noopener">Open Food Facts</a> el nombre del producto. Esa petición contiene el número del código de barras, el idioma, el nombre y la versión de la app y la lista de datos del producto que se piden (en las apps para teléfono, el nombre y la versión van en un identificador que también indica una dirección de contacto genérica). Como cualquier petición de internet, tu dirección IP y los datos técnicos habituales llegan a sus servidores; en la app web incluyen el identificador de tu navegador y tus idiomas preferidos. No contiene nada sobre tu hogar ni tu inventario.`,
+          'Los resultados se guardan en tu dispositivo, de modo que el mismo producto no se vuelve a buscar durante meses: un código que Open Food Facts no conocía se intenta de nuevo a los 30 días, y un producto conocido se actualiza cuando sus datos guardados tienen 180 días.',
           'Puedes desactivar la búsqueda de productos en los ajustes de la app. El escaneo sigue funcionando y los productos nuevos les pones nombre a mano.',
+          '<strong>La app web.</strong> Si usas MyPrepstock en un navegador, sus archivos se cargan desde app.myprepstock.com, alojado en Vercel Inc. Como cualquier servicio de alojamiento, Vercel recibe los datos técnicos de esas peticiones, como tu dirección IP, el tipo de navegador y la hora, y guarda registros del servidor por seguridad y fiabilidad. Tu inventario nunca está en ellos. Las apps para teléfono no cargan nada de Vercel.',
           'Open Food Facts es un proyecto independiente sin ánimo de lucro. Su tratamiento de las peticiones se describe en su <a href="https://world.openfoodfacts.org/privacy" rel="noopener">política de privacidad</a>.',
         ],
       },

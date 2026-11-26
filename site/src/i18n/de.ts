@@ -262,7 +262,7 @@ const de: typeof en = {
       { title: 'Kein Tracking', body: 'Keine Analyse, keine Werbe-SDKs, keine Absturzberichte, die nach Hause telefonieren. Dasselbe gilt für diese Website.' },
     ],
     ledgerTitle: 'Was dein Gerät verlässt',
-    ledgerOn: 'Eine Anfrage, und nur für einen Barcode, den dieses Telefon noch nicht kennt. Die Nummer geht an Open Food Facts, und deine IP-Adresse geht mit. Das Inventar nicht.',
+    ledgerOn: 'Eine Anfrage, für einen Barcode, den dieses Telefon noch nicht kennt (wiederholt erst nach Monaten). Die Nummer und die Sprache der App gehen an Open Food Facts, mit deiner IP-Adresse und den üblichen technischen Daten einer Internetanfrage. Das Inventar nicht.',
     ledgerOff: 'Gar nichts.',
     rows: [
       ['Dein Inventar und die Mengen', 'Bleibt auf dem Gerät'],
@@ -272,7 +272,7 @@ const de: typeof en = {
       ['Automatische Sicherungskopie', 'Im privaten Speicher der App. Auf dem iPhone ist sie Teil deines eigenen Geräte-Backups, falls du eines nutzt'],
     ],
     lookupRow: 'Barcode-Nummer',
-    lookupOn: 'An Open Food Facts gesendet, mit deiner IP-Adresse und einer allgemeinen App-Kennung, um den Produktnamen zu finden',
+    lookupOn: 'An Open Food Facts gesendet, mit Sprache, Name und Version der App, deiner IP-Adresse und den üblichen technischen Daten einer Internetanfrage, um den Produktnamen zu finden',
     lookupOff: 'Nicht gesendet. Benenne Produkte von Hand',
     switchLabel: 'Produktsuche',
     switchHint: 'Derselbe Schalter ist in den Einstellungen der App.',
@@ -325,7 +325,7 @@ const de: typeof en = {
       },
       {
         q: 'Welche Daten verlassen mein Telefon?',
-        a: 'Der Barcode eines Produkts, das dieses Telefon noch nicht kennt, wird zusammen mit deiner IP-Adresse und einer allgemeinen App-Kennung an Open Food Facts gesendet. Du kannst das ausschalten und den Namen eintippen. Inventar, Mengen und Lagerorte sind nicht Teil dieser Anfrage. Auf dem iPhone kann dein eigenes Geräte-Backup die Daten der App trotzdem enthalten, wenn du das Backup eingeschaltet hast.',
+        a: 'Der Barcode eines Produkts, das dieses Telefon noch nicht kennt, wird mit Sprache, Name und Version der App, deiner IP-Adresse und den üblichen technischen Daten einer Internetanfrage an Open Food Facts gesendet. Du kannst das ausschalten und den Namen eintippen. Inventar, Mengen und Lagerorte sind nicht Teil dieser Anfrage. Auf dem iPhone kann dein eigenes Geräte-Backup die Daten der App trotzdem enthalten, wenn du das Backup eingeschaltet hast.',
       },
       {
         q: 'Gibt es Cloud-Sync oder -Backup?',
@@ -392,7 +392,7 @@ const de: typeof en = {
     summary: [
       'Die App speichert dein Inventar auf deinem Gerät. Es gibt kein Konto und keinen Server von uns.',
       'In der App und auf dieser Website gibt es keine Analyse, keine Werbung und keine Tracker.',
-      'Die einzigen Daten, die die App senden kann, sind eine Barcode-Nummer an Open Food Facts, und das kannst du ausschalten.',
+      'Die einzige Suche, die die App stellt, sendet eine Barcode-Nummer, Sprache, Name und Version der App und die üblichen technischen Daten einer Internetanfrage an Open Food Facts, und du kannst sie ausschalten.',
       'Diese Website setzt keine Cookies.',
     ],
     sections: [
@@ -417,9 +417,10 @@ const de: typeof en = {
       {
         h: 'Barcode-Suche (optional)',
         p: [
-          `Das ist die einzige Netzwerkanfrage, die die App stellt. Wenn du einen Barcode scannst, den die App noch nicht kennt, fragt sie <a href="${OFF}" rel="noopener">Open Food Facts</a> nach dem Namen des Produkts. Diese Anfrage enthält die Barcode-Nummer, und wie bei jeder Internetanfrage erreichen deine IP-Adresse und eine allgemeine App-Kennung deren Server. Sie enthält nichts über dich, deinen Haushalt oder dein Inventar.`,
-          'Ergebnisse werden auf deinem Gerät gespeichert, damit dasselbe Produkt nicht zweimal nachgeschlagen wird.',
+          `Abgesehen vom Laden der eigenen Dateien der Web-App (siehe „Die Web-App“ unten) ist das die einzige Netzwerkanfrage, die die App stellt. Wenn du einen Barcode scannst, den die App noch nicht kennt, fragt sie <a href="${OFF}" rel="noopener">Open Food Facts</a> nach dem Namen des Produkts. Diese Anfrage enthält die Barcode-Nummer, Sprache, Name und Version der App und die Liste der gewünschten Produktangaben (in den Telefon-Apps stehen Name und Version in einer Kennung, die auch eine allgemeine Kontaktadresse nennt). Wie bei jeder Internetanfrage erreichen deine IP-Adresse und die üblichen technischen Daten deren Server; in der Web-App gehören dazu die Kennung deines Browsers und deine bevorzugten Sprachen. Sie enthält nichts über deinen Haushalt oder dein Inventar.`,
+          'Ergebnisse werden auf deinem Gerät gespeichert, daher wird dasselbe Produkt monatelang nicht erneut gesucht: Ein Barcode, den Open Food Facts nicht kannte, wird nach 30 Tagen erneut versucht, und ein bekanntes Produkt wird aktualisiert, wenn seine gespeicherten Angaben 180 Tage alt sind.',
           'Du kannst die Produktsuche in den Einstellungen der App ausschalten. Das Scannen funktioniert weiterhin, und neue Produkte benennst du von Hand.',
+          '<strong>Die Web-App.</strong> Wenn du MyPrepstock im Browser nutzt, werden ihre Dateien von app.myprepstock.com geladen, das bei Vercel Inc. gehostet wird. Wie jeder Webhoster erhält Vercel die technischen Daten dieser Anfragen, etwa deine IP-Adresse, den Browsertyp und die Uhrzeit, und speichert Serverprotokolle für Sicherheit und Zuverlässigkeit. Dein Inventar ist nie darin enthalten. Die Telefon-Apps laden nichts von Vercel.',
           'Open Food Facts ist ein unabhängiges, gemeinnütziges Projekt. Der Umgang mit Anfragen ist in seiner <a href="https://world.openfoodfacts.org/privacy" rel="noopener">Datenschutzerklärung</a> beschrieben.',
         ],
       },

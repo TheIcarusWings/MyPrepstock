@@ -275,7 +275,7 @@ const fr: typeof en = typo({
       { title: 'Aucun suivi', body: 'Pas d’analyse, pas de SDK publicitaire, pas de rapport de plantage qui rappelle la maison. Il en va de même pour ce site.' },
     ],
     ledgerTitle: 'Ce qui quitte votre appareil',
-    ledgerOn: 'Une seule requête, et seulement pour un code-barres que ce téléphone n’a pas encore vu. Le numéro part chez Open Food Facts, et votre adresse IP avec lui. Pas l’inventaire.',
+    ledgerOn: 'Une seule requête, pour un code-barres que ce téléphone n’a pas encore vu (répétée seulement après des mois). Le numéro et la langue de l’application partent vers Open Food Facts, avec votre adresse IP et les données techniques habituelles d’une requête web. L’inventaire, non.',
     ledgerOff: 'Rien du tout.',
     rows: [
       ['Votre inventaire et les quantités', 'Reste sur l’appareil'],
@@ -285,7 +285,7 @@ const fr: typeof en = typo({
       ['Copie de sécurité automatique', 'Dans le stockage privé de l’application. Sur iPhone, elle fait partie de votre propre sauvegarde d’appareil, si vous en utilisez une'],
     ],
     lookupRow: 'Numéro de code-barres',
-    lookupOn: 'Envoyé à Open Food Facts, avec votre adresse IP et un identifiant d’application générique, pour trouver le nom du produit',
+    lookupOn: 'Envoyé à Open Food Facts avec la langue, le nom et la version de l’application, votre adresse IP et les données techniques habituelles d’une requête web, pour trouver le nom du produit',
     lookupOff: 'Non envoyé. Nommez les produits à la main',
     switchLabel: 'Recherche de produit',
     switchHint: 'Le même interrupteur se trouve dans les réglages de l’application.',
@@ -338,7 +338,7 @@ const fr: typeof en = typo({
       },
       {
         q: 'Quelles données quittent mon téléphone ?',
-        a: 'Le code-barres d’un produit que ce téléphone n’a pas encore vu, envoyé à Open Food Facts avec votre adresse IP et un identifiant d’application générique. Vous pouvez le désactiver et saisir le nom. L’inventaire, les quantités et les lieux ne font pas partie de cette requête. Sur iPhone, votre propre sauvegarde d’appareil peut quand même inclure les données de l’application si vous avez activé la sauvegarde.',
+        a: 'Le code-barres d’un produit que ce téléphone n’a pas encore vu, envoyé à Open Food Facts avec la langue, le nom et la version de l’application, votre adresse IP et les données techniques habituelles d’une requête web. Vous pouvez le désactiver et saisir le nom. L’inventaire, les quantités et les lieux ne font pas partie de cette requête. Sur iPhone, votre propre sauvegarde d’appareil peut quand même inclure les données de l’application si vous avez activé la sauvegarde.',
       },
       {
         q: 'Y a-t-il une synchronisation ou une sauvegarde cloud ?',
@@ -405,7 +405,7 @@ const fr: typeof en = typo({
     summary: [
       'L’application stocke votre inventaire sur votre appareil. Il n’y a ni compte ni serveur de notre part.',
       'Il n’y a ni analyse, ni publicité, ni traceur dans l’application ou sur ce site.',
-      'La seule donnée que l’application peut envoyer est un numéro de code-barres, à Open Food Facts, et vous pouvez le désactiver.',
+      'La seule recherche que fait l’application envoie à Open Food Facts un numéro de code-barres, la langue, le nom et la version de l’application et les données techniques habituelles d’une requête web, et vous pouvez la désactiver.',
       'Ce site ne dépose aucun cookie.',
     ],
     sections: [
@@ -430,9 +430,10 @@ const fr: typeof en = typo({
       {
         h: 'Recherche de code-barres (facultative)',
         p: [
-          `C’est la seule requête réseau que fait l’application. Lorsque vous scannez un code-barres que l’application n’a pas encore vu, elle demande à <a href="${OFF}" rel="noopener">Open Food Facts</a> le nom du produit. Cette requête contient le numéro du code-barres et, comme toute requête internet, votre adresse IP et un identifiant d’application générique parviennent à leurs serveurs. Elle ne contient rien sur vous, votre foyer ou votre inventaire.`,
-          'Les résultats sont enregistrés sur votre appareil, de sorte que le même produit n’est pas recherché deux fois.',
+          `Hormis le chargement des fichiers de l’application web elle-même (voir « L’application web » ci-dessous), c’est la seule requête réseau que fait l’application. Lorsque vous scannez un code-barres que l’application n’a pas encore vu, elle demande à <a href="${OFF}" rel="noopener">Open Food Facts</a> le nom du produit. Cette requête contient le numéro du code-barres, la langue, le nom et la version de l’application et la liste des informations produit demandées (dans les applications pour téléphone, le nom et la version figurent dans un identifiant qui indique aussi une adresse de contact générique). Comme toute requête internet, votre adresse IP et les données techniques habituelles parviennent à leurs serveurs ; dans l’application web, elles comprennent l’identifiant de votre navigateur et vos langues préférées. Elle ne contient rien sur votre foyer ou votre inventaire.`,
+          'Les résultats sont enregistrés sur votre appareil, de sorte que le même produit n’est pas recherché à nouveau pendant des mois : un code-barres qu’Open Food Facts ne connaissait pas est réessayé après 30 jours, et un produit connu est actualisé quand ses informations enregistrées ont 180 jours.',
           'Vous pouvez désactiver la recherche de produits dans les réglages de l’application. Le scan fonctionne toujours, et vous nommez les nouveaux produits à la main.',
+          '<strong>L’application web.</strong> Si vous utilisez MyPrepstock dans un navigateur, ses fichiers sont chargés depuis app.myprepstock.com, hébergé par Vercel Inc. Comme tout hébergeur, Vercel reçoit les données techniques de ces requêtes, comme votre adresse IP, le type de navigateur et l’heure, et conserve des journaux serveur pour la sécurité et la fiabilité. Votre inventaire n’y figure jamais. Les applications pour téléphone ne chargent rien depuis Vercel.',
           'Open Food Facts est un projet indépendant à but non lucratif. Sa façon de traiter les requêtes est décrite dans sa <a href="https://world.openfoodfacts.org/privacy" rel="noopener">politique de confidentialité</a>.',
         ],
       },
