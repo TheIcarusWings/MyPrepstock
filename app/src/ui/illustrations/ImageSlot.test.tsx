@@ -5,8 +5,8 @@ import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import type { IllustrationId } from '../../domain/types';
 import { initI18n, setLanguage } from '../../i18n';
 import { applyAppearance } from '../theme/appearance';
-import { ImageSlot } from './ImageSlot';
-import { ILLUSTRATIONS, productIllustration } from './registry';
+import { ImageSlot, slotPhoto } from './ImageSlot';
+import { ILLUSTRATIONS, PHOTOS, productIllustration, type PhotoId } from './registry';
 
 const IDS = Object.keys(ILLUSTRATIONS) as IllustrationId[];
 const DELIVERED = Object.fromEntries(
@@ -89,6 +89,7 @@ describe('ImageSlot', () => {
         <ImageSlot id="toolbox" size={size as keyof typeof sizes} />,
       );
       expect(container.querySelector('img')).toHaveStyle({ height });
+      expect(container.querySelector('img')).not.toHaveAttribute('data-photo');
       unmount();
     }
     withoutAssets('toolbox');
@@ -100,7 +101,8 @@ describe('ImageSlot', () => {
   });
 
   it('gives a non-decorative slot an accessible name from the illustrations namespace', async () => {
-    render(<ImageSlot id="goBag" size="hero" />); // goBag is the one non-decorative registry entry
+    // goBag is the one non-decorative registry entry; `photo={false}` keeps the drawing.
+    render(<ImageSlot id="goBag" size="hero" photo={false} />);
     expect(screen.getByRole('img', { name: 'A packed go bag' })).toBeInTheDocument();
     await act(async () => {
       await setLanguage('pt-PT');
@@ -136,5 +138,99 @@ describe('ImageSlot', () => {
     applyAppearance('dark');
     render(<ImageSlot id="cans" size="tile" />);
     expect(screen.getByTestId('image-slot-fallback')).toBeInTheDocument();
+  });
+});
+
+describe('hero photographs (section 13.6)', () => {
+  const PHOTO_IDS = Object.keys(PHOTOS) as PhotoId[];
+
+  it('every photograph is bundled as WebP files, the 320 px one first', () => {
+    expect(PHOTO_IDS.sort()).toEqual(
+      [
+        'welcome',
+        'water',
+        'riceBucket',
+        'clipboard',
+        'headlamp',
+        'firstAidKit',
+        'bottledWater',
+        'waterTank',
+        'cans',
+        'stove',
+        'petFood',
+      ].sort(),
+    );
+    for (const id of PHOTO_IDS) {
+      expect(PHOTOS[id].src).toMatch(new RegExp(`${id}-320.*\\.webp`));
+      expect(PHOTOS[id].src).not.toMatch(/^(data:|https?:)/);
+      expect(PHOTOS[id].srcSet).toMatch(/ 320w/);
+    }
+    expect(PHOTOS.welcome.srcSet).toMatch(/ 320w, .* 640w$/);
+    expect(PHOTOS.water.srcSet).toMatch(/ 320w, .* 480w$/);
+  });
+
+  it('shows a photograph at hero and empty, at tile only on request, and never in a row', () => {
+    expect(slotPhoto('goBag', 'hero')).toBe('welcome');
+    expect(slotPhoto('riceBucket', 'empty')).toBe('riceBucket');
+    expect(slotPhoto('firstAidKit', 'tile')).toBeNull();
+    expect(slotPhoto('firstAidKit', 'tile', true)).toBe('firstAidKit');
+    expect(slotPhoto('clipboard', 'tile', 'headlamp')).toBe('headlamp');
+    expect(slotPhoto('cans', 'empty', 'clipboard')).toBe('clipboard');
+    expect(slotPhoto('firstAidKit', 'row', true)).toBeNull();
+    expect(slotPhoto('firstAidKit', 'row', 'firstAidKit')).toBeNull();
+    expect(slotPhoto('goBag', 'hero', false)).toBeNull();
+    // No photograph for this id: the drawing stays, whatever the size.
+    expect(slotPhoto('toolbox', 'empty')).toBeNull();
+    expect(slotPhoto('toolbox', 'tile', true)).toBeNull();
+  });
+
+  it('renders a square, sized, async-decoded responsive <img> with no layout shift', () => {
+    const { container } = render(<ImageSlot id="goBag" size="hero" />);
+    const img = container.querySelector('img')!;
+    expect(img).toHaveAttribute('data-photo', 'welcome');
+    expect(img).toHaveAttribute('src', PHOTOS.welcome.src);
+    expect(img).toHaveAttribute('srcset', PHOTOS.welcome.srcSet);
+    expect(img).toHaveAttribute('sizes', '240px');
+    expect(img).toHaveAttribute('width', '240');
+    expect(img).toHaveAttribute('height', '240');
+    expect(img).toHaveAttribute('decoding', 'async');
+    expect(img).not.toHaveAttribute('loading');
+    expect(img).toHaveStyle({ width: '240px', height: '240px' });
+    expect(img).toHaveClass('mp-slot--photo');
+  });
+
+  it('is one file for both themes', () => {
+    applyAppearance('light');
+    const { container } = render(<ImageSlot id="riceBucket" size="empty" />);
+    const light = container.querySelector('img')!.getAttribute('src');
+    act(() => applyAppearance('dark'));
+    expect(container.querySelector('img')).toHaveAttribute('src', light);
+  });
+
+  it('a photo tile is lazy and keeps the 72 px box', () => {
+    const { container } = render(<ImageSlot id="cans" size="tile" decorative photo />);
+    const img = container.querySelector('img')!;
+    expect(img).toHaveAttribute('data-photo', 'cans');
+    expect(img).toHaveAttribute('loading', 'lazy');
+    expect(img).toHaveAttribute('sizes', '72px');
+    expect(img).toHaveAttribute('alt', '');
+    expect(img).toHaveStyle({ width: '72px', height: '72px' });
+  });
+
+  it('names the Welcome photograph for assistive technology, in the chosen language', async () => {
+    render(<ImageSlot id="goBag" size="hero" />);
+    expect(
+      screen.getByRole('img', {
+        name: 'A packed go bag beside stacked water jerricans and a first aid kit',
+      }),
+    ).toBeInTheDocument();
+    await act(async () => {
+      await setLanguage('pt-PT');
+    });
+    expect(
+      screen.getByRole('img', {
+        name: 'Uma mochila de emergência pronta ao lado de jerricans de água empilhados e de um kit de primeiros socorros',
+      }),
+    ).toBeInTheDocument();
   });
 });

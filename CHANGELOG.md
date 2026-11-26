@@ -28,6 +28,8 @@ First version of MyPrepstock: household emergency supplies, offline, with no acc
   Open Food Facts that is cached and works offline afterwards.
 - Export and import (JSON backup and CSV) and a printable inventory sheet (PDF).
 - English and Portuguese (Portugal), with light and dark themes.
+- Photographs of the gear on the Welcome screen, the empty states, the kit review and the
+  "Added" confirmation. They are bundled with the app and work offline.
 - Installable web app (PWA) at app.myprepstock.com.
 
 ### Privacy

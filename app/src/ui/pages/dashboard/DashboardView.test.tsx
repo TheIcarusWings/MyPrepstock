@@ -435,9 +435,10 @@ describe('S1: nothing added yet', () => {
     expect(text(byId('empty-checklist'))).toBe('Start from the recommended checklist');
     expect(text(byId('empty-add'))).toBe('Or add an item by hand');
     expect(screen.queryByTestId('coverage')).toBeNull();
-    // §13.3: the clipboard slot.
+    // §13.3, §13.6: the slot shows the `water` photograph.
     const art = byId('empty-readiness').querySelector('img.mp-slot--empty');
-    expect(art?.getAttribute('src')).toMatch(/clipboard-(light|dark).*\.svg/);
+    expect(art?.getAttribute('src')).toMatch(/water-320.*\.webp/);
+    expect(art).toHaveAttribute('data-photo', 'water');
   });
 
   it('the checklist button runs the handler and is disabled while it works', () => {

@@ -11,3 +11,15 @@ export function checkIllustrations(
   total: number;
   largest: { name: string; size: number } | null;
 };
+export const PHOTO_LIMITS: { file: number; total: number };
+export function webpSize(buf: Buffer): { width: number; height: number } | null;
+export function checkPhotos(
+  dir: string,
+  limits?: { file: number; total: number },
+): {
+  errors: string[];
+  count: number;
+  photos: number;
+  total: number;
+  largest: { name: string; size: number } | null;
+};

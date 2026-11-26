@@ -12,5 +12,9 @@
   "waterFilter": "净水器",
   "clipboard": "清单",
   "petFood": "宠物粮",
-  "toolbox": "工具箱"
+  "toolbox": "工具箱",
+  "photoWelcome": "已收拾好的应急包，旁边是叠放的储水桶和急救包",
+  "photoWater": "叠放的储水桶和一提瓶装水",
+  "photoWaterTank": "叠放的储水桶",
+  "photoRiceBucket": "两个密封的食品储存桶"
 }

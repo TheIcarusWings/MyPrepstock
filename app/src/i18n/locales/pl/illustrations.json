@@ -12,5 +12,9 @@
   "waterFilter": "Filtr do wody",
   "clipboard": "Lista kontrolna",
   "petFood": "Karma dla zwierząt",
-  "toolbox": "Skrzynka z narzędziami"
+  "toolbox": "Skrzynka z narzędziami",
+  "photoWelcome": "Spakowany plecak ewakuacyjny obok ustawionych jeden na drugim kanistrów z wodą i apteczki",
+  "photoWater": "Ustawione jeden na drugim kanistry z wodą i zgrzewka butelek z wodą",
+  "photoWaterTank": "Ustawione jeden na drugim kanistry z wodą",
+  "photoRiceBucket": "Dwa zamknięte wiadra na żywność"
 }

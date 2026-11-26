@@ -712,7 +712,7 @@ function Empty({ data, mode, onNavigate, onStartChecklist, checklist }: Dashboar
   return (
     <>
       <section className="mp-grp mp-dash__ready" aria-label={t('readiness.label')} data-testid="empty-readiness">
-        <ImageSlot id="clipboard" size="empty" />
+        <ImageSlot id="clipboard" size="empty" photo="water" />
         <div className="mp-dash__hl">
           <span className="mp-dash__eyebrow">{t('readiness.label')}</span>
           <span className="mp-dash__headline" data-testid="headline">

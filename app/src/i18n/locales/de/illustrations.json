@@ -12,5 +12,9 @@
   "waterFilter": "Ein Wasserfilter",
   "clipboard": "Eine Checkliste",
   "petFood": "Tierfutter",
-  "toolbox": "Ein Werkzeugkasten"
+  "toolbox": "Ein Werkzeugkasten",
+  "photoWelcome": "Ein gepackter Notfallrucksack neben gestapelten Wasserkanistern und einem Erste-Hilfe-Set",
+  "photoWater": "Gestapelte Wasserkanister und ein Sechserpack Wasserflaschen",
+  "photoWaterTank": "Gestapelte Wasserkanister",
+  "photoRiceBucket": "Zwei verschlossene Vorratseimer"
 }
