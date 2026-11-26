@@ -94,6 +94,10 @@ describe('known product (8.6, 9.7)', () => {
     open({ type: 'barcode', barcode: AGUA });
     await tid('found-next');
     const sheet = screen.getByTestId('add-sheet');
+    const photo = sheet.querySelector('.mp-add__tile img');
+    expect(photo).toHaveAttribute('data-photo', 'bottledWater'); // Product found: a 72 px photograph
+    expect(photo).toHaveAttribute('width', '72');
+    expect(photo).toHaveAttribute('alt', '');
     expect(within(sheet).getByText('Recognised from this phone · works offline')).toBeInTheDocument();
     expect(within(sheet).getByText('You have 2 batches · 18 bottles')).toBeInTheDocument();
     expect(

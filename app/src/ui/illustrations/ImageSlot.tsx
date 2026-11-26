@@ -3,8 +3,8 @@
 // theme, or, while an asset is `null` (until T30), a neutral tile with the fallback icon at the same
 // outer size, so the layout never shifts when the assets arrive.
 // At the hero moments (section 13.6) it renders a bundled photograph instead: always at the `hero`
-// and `empty` sizes when the illustration has one, at `tile` only where the screen asks for it, and
-// never at `row`, where a photograph turns muddy.
+// and `empty` sizes when the illustration has one, at the tile sizes (`tileS`, `tile`, `tileL`) only
+// where the screen asks for it, and never at `row`, where a photograph turns muddy.
 import { useTranslation } from 'react-i18next';
 import type { IllustrationId } from '../../domain/types';
 import { Icon } from '../components/Icon';
@@ -12,17 +12,17 @@ import { useResolvedTheme } from '../hooks/useResolvedTheme';
 import { ILLUSTRATIONS, PHOTOS, type IllustrationAltKey, type PhotoId } from './registry';
 import './ImageSlot.css';
 
-export type ImageSlotSize = 'hero' | 'empty' | 'tile' | 'row';
+export type ImageSlotSize = 'hero' | 'empty' | 'tileL' | 'tile' | 'tileS' | 'row';
 
 export interface ImageSlotProps {
   id: IllustrationId;
-  /** hero ≈ 240 px tall · empty ≈ 160 px · tile = 72 px square · row = 40 px square */
+  /** hero ≈ 240 px tall · empty ≈ 160 px · tileL = 96 px · tile = 72 px · tileS = 56 px · row = 40 px (all square) */
   size: ImageSlotSize;
   /** Overrides the registry's decorative flag for this use. */
   decorative?: boolean;
   /**
    * The photograph variant (section 13.6). Unset: the illustration's own photograph at `hero` and
-   * `empty`, the drawing at `tile` and `row`. `true`: also at `tile`. A `PhotoId`: that photograph
+   * `empty`, the drawing at the tile sizes and `row`. `true`: also at the tile sizes. A `PhotoId`: that photograph
    * instead of the illustration's own. `false`: always the drawing. `row` never shows a photograph.
    */
   photo?: boolean | PhotoId;
@@ -38,12 +38,23 @@ export interface ImageSlotProps {
 const BOX: Record<ImageSlotSize, { width: number | string; height: number; icon: number }> = {
   hero: { width: '100%', height: 240, icon: 96 },
   empty: { width: '100%', height: 160, icon: 72 },
+  tileL: { width: 96, height: 96, icon: 44 },
   tile: { width: 72, height: 72, icon: 32 },
+  tileS: { width: 56, height: 56, icon: 26 },
   row: { width: 40, height: 40, icon: 22 },
 };
 
 /** Rendered edge of a photograph, px: it is square, as tall as the slot. */
-const PHOTO_EDGE: Record<ImageSlotSize, number> = { hero: 240, empty: 160, tile: 72, row: 40 };
+const PHOTO_EDGE: Record<ImageSlotSize, number> = {
+  hero: 240,
+  empty: 160,
+  tileL: 96,
+  tile: 72,
+  tileS: 56,
+  row: 40,
+};
+
+const isTile = (size: ImageSlotSize) => size === 'tileL' || size === 'tile' || size === 'tileS';
 
 /** The photograph a slot shows, or null for the drawing. */
 export function slotPhoto(
@@ -53,7 +64,7 @@ export function slotPhoto(
 ): PhotoId | null {
   if (size === 'row' || photo === false) return null;
   if (typeof photo === 'string') return photo;
-  if (size === 'tile' && photo !== true) return null;
+  if (isTile(size) && photo !== true) return null;
   return ILLUSTRATIONS[id].photo;
 }
 
@@ -103,7 +114,7 @@ export function ImageSlot({ id, size, decorative, photo, frame }: ImageSlotProps
         {...(isDecorative ? { 'aria-hidden': true } : {})}
         width={edge}
         height={edge}
-        loading={size === 'tile' ? 'lazy' : undefined}
+        loading={isTile(size) ? 'lazy' : undefined}
         decoding="async"
         data-photo={photoId}
       />
@@ -132,7 +143,7 @@ export function ImageSlot({ id, size, decorative, photo, frame }: ImageSlotProps
       {...(isDecorative ? { 'aria-hidden': true } : {})}
       width={typeof box.width === 'number' ? box.width : undefined}
       height={box.height}
-      loading={size === 'row' || size === 'tile' ? 'lazy' : undefined}
+      loading={size === 'row' || isTile(size) ? 'lazy' : undefined}
       decoding="async"
     />
   );

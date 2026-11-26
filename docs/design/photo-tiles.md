@@ -1,6 +1,6 @@
 # Photo tiles (pending approval)
 
-Status: design proposal, 26 Nov 2026. Nothing here is built yet.
+Status: approved by the owner on 26 Nov 2026 (decisions at the end) and built, except the go-bag card and its empty state, which come with the go-bag feature and use the `goBag` photograph added here.
 
 Owner decision, 26 Nov 2026: "let's use the photos in bigger tiles when they make
 sense. check if we need any new photos."

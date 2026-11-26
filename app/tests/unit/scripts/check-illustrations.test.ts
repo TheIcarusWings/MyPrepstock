@@ -105,7 +105,7 @@ describe('check-illustrations: photographs (13.6)', () => {
   it('the delivered set passes and is within 300 KB', () => {
     const result = checkPhotos(photos);
     expect(result.errors).toEqual([]);
-    expect(result.photos).toBe(11);
+    expect(result.photos).toBe(12);
     expect(result.total).toBeLessThanOrEqual(300 * 1024);
   });
 
