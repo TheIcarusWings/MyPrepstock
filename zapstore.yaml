@@ -8,7 +8,8 @@ repository: https://github.com/TheIcarusWings/MyPrepstock
 release_source: https://github.com/TheIcarusWings/MyPrepstock
 
 # One universal, signed APK per GitHub Release, named by .github/workflows/android-release.yml.
-match: 'myprepstock-.*\.apk$'
+# Anchored, so the option B file `myprepstock-X.Y.Z-unsigned.apk` never matches.
+match: '^myprepstock-[0-9]+\.[0-9]+\.[0-9]+\.apk$'
 release_filter: '^v[0-9]+\.[0-9]+\.[0-9]+$'
 
 name: MyPrepstock
@@ -29,7 +30,8 @@ description: |
 
   Works offline and needs no account. No analytics, no tracking, and no Google Play
   Services, so it runs on de-Googled phones. The only network request is an optional
-  product lookup on Open Food Facts (ODbL), which you can turn off.
+  product lookup on Open Food Facts (ODbL): the barcode number, the app's language, name and
+  version, and the usual technical data of a web request. You can turn it off.
 
   Free and open source (GPL-3.0). Available in English and Portuguese.
 license: GPL-3.0-only

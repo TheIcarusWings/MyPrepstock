@@ -145,7 +145,7 @@
     "printDetail": "PDF, A4, pogrupowany według miejsc"
   },
   "privacy": {
-    "text": "Twoje zapasy zostają na tym urządzeniu. Nie ma konta ani analityki. Do Open Food Facts wysyłane są wyłącznie numery kodów kreskowych, aby wyszukać nazwy produktów.",
+    "text": "Twoje zapasy zostają na tym urządzeniu. Nie ma konta ani analityki. Aby wyszukać nazwę produktu, aplikacja wysyła do Open Food Facts numer kodu kreskowego, język, nazwę i wersję aplikacji oraz zwykłe dane techniczne żądania internetowego. Nigdy Twoich zapasów.",
     "lookup": "Wyszukuj nazwy produktów online",
     "lookupDetail": "Wyłączone: każdy nowy kod kreskowy nazywasz ręcznie"
   },

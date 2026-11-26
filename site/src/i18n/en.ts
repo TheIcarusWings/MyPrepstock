@@ -260,7 +260,7 @@ export default {
       { title: 'No tracking', body: 'No analytics, no advertising SDKs, no crash reporters phoning home. The same goes for this website.' },
     ],
     ledgerTitle: 'What leaves your device',
-    ledgerOn: 'One request, and only for a barcode this phone has not seen. The number goes to Open Food Facts, and your IP address goes with it. The inventory does not.',
+    ledgerOn: 'One request, for a barcode this phone has not seen (repeated only after months). The number and the app’s language go to Open Food Facts, with your IP address and the usual technical data of a web request. The inventory does not.',
     ledgerOff: 'Nothing at all.',
     rows: [
       ['Your inventory and quantities', 'Stays on the device'],
@@ -270,7 +270,7 @@ export default {
       ['Automatic safety copy', 'In the app’s private storage. On iPhone it is part of your own device backup, if you use one'],
     ],
     lookupRow: 'Barcode number',
-    lookupOn: 'Sent to Open Food Facts, with your IP address and a generic app identifier, to find the product name',
+    lookupOn: 'Sent to Open Food Facts with the app’s language, name and version, your IP address and the usual technical data of a web request, to find the product name',
     lookupOff: 'Not sent. Name products by hand',
     switchLabel: 'Product lookup',
     switchHint: 'The same switch is in the app’s settings.',
@@ -323,7 +323,7 @@ export default {
       },
       {
         q: 'What data leaves my phone?',
-        a: 'The barcode of a product this phone has not seen, sent to Open Food Facts along with your IP address and a generic app identifier. You can turn that off and type the name. The inventory, quantities and locations are not in that request. On iPhone, your own device backup can still include the app’s data if you have backup switched on.',
+        a: 'The barcode of a product this phone has not seen, sent to Open Food Facts with the app’s language, name and version, your IP address and the usual technical data of a web request. You can turn that off and type the name. The inventory, quantities and locations are not in that request. On iPhone, your own device backup can still include the app’s data if you have backup switched on.',
       },
       {
         q: 'Is there cloud sync or backup?',
@@ -390,7 +390,7 @@ export default {
     summary: [
       'The app stores your inventory on your device. There is no account and no server of ours.',
       'There are no analytics, adverts or trackers in the app or on this website.',
-      'The only data the app can send is a barcode number, to Open Food Facts, and you can turn that off.',
+      'The only lookup the app makes sends a barcode number, the app’s language, name and version and the usual technical data of a web request to Open Food Facts, and you can turn it off.',
       'This website sets no cookies.',
     ],
     sections: [
@@ -415,9 +415,10 @@ export default {
       {
         h: 'Barcode lookup (optional)',
         p: [
-          `This is the only network request the app makes. When you scan a barcode the app has not seen before, it asks <a href="${OFF}" rel="noopener">Open Food Facts</a> for the product’s name. That request contains the barcode number and, as with any internet request, your IP address and a generic app identifier reach their servers. It contains nothing about you, your household or your inventory.`,
-          'Results are saved on your device, so the same product is not looked up twice.',
+          `Apart from loading the web app’s own files (see “The web app” below), this is the only network request the app makes. When you scan a barcode the app has not seen before, it asks <a href="${OFF}" rel="noopener">Open Food Facts</a> for the product’s name. That request contains the barcode number, the app’s language, name and version, and the list of product details wanted (in the phone apps the name and version travel in an identifier that also gives a generic contact address). As with any internet request, your IP address and the usual technical data of a web request reach their servers; in the web app these include your browser’s own identifier and preferred languages. It contains nothing about your household or your inventory.`,
+          'Results are saved on your device, so the same product is not looked up again for months: a barcode Open Food Facts did not know is tried again after 30 days, and a known product is refreshed once its saved details are 180 days old.',
           'You can turn product lookup off in the app’s settings. Scanning still works, and you name new products by hand.',
+          '<strong>The web app.</strong> If you use MyPrepstock in a browser, its files are loaded from app.myprepstock.com, which is hosted by Vercel Inc. Like any web host, Vercel receives the technical data of those requests, such as your IP address, browser type and the time, and keeps server logs for security and reliability. Your inventory is never in them. The phone apps load nothing from Vercel.',
           'Open Food Facts is an independent non-profit project. Its handling of requests is described in its <a href="https://world.openfoodfacts.org/privacy" rel="noopener">privacy policy</a>.',
         ],
       },

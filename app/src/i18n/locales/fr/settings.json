@@ -145,7 +145,7 @@
     "printDetail": "PDF, A4, regroupé par lieu"
   },
   "privacy": {
-    "text": "Votre inventaire reste sur cet appareil. Il n’y a ni compte ni outil d’analyse. Seuls les numéros de code-barres sont envoyés à Open Food Facts, pour rechercher les noms de produits.",
+    "text": "Votre inventaire reste sur cet appareil. Il n’y a ni compte ni outil d’analyse. Pour rechercher le nom d’un produit, l’app envoie à Open Food Facts le numéro du code-barres, la langue, le nom et la version de l’app, et les données techniques habituelles d’une requête web. Jamais votre inventaire.",
     "lookup": "Rechercher les noms de produits en ligne",
     "lookupDetail": "Désactivé : chaque nouveau code-barres est nommé à la main"
   },

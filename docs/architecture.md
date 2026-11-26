@@ -373,7 +373,7 @@ Shape in `types.ts`. T6 supplies the Portugal values (`waterMlPerPersonPerDay`, 
    - `day`: the user picked an exact day. Shown as "30 Nov 2027" everywhere.
    - `none`: `expiryDate = null`. Shown as "No expiry".
 5. **A batch is expired** when `today > expiryDate`, i.e. `daysLeft < 0`. On the expiry date itself `daysLeft = 0` and the batch is "within 7 days".
-6. **Time-zone changes and travel** do not alter stored dates. `today` follows the device zone, so `daysLeft` can shift by one while travelling; that is correct behaviour. Notifications are scheduled at local wall-clock time and re-planned on resume (§10.3), so they follow the device zone and daylight-saving changes.
+6. **Time-zone changes and travel** do not alter stored dates. `today` follows the device zone, so `daysLeft` can shift by one while travelling; that is correct behaviour. Notifications are scheduled at local wall-clock time and re-planned on resume (§10.3), so they follow the device zone and daylight-saving changes. The scheduler stores the zone and offset it scheduled in and reschedules everything when they change (checked at start, on resume and every minute while the app is open).
 7. **Clock set wrong:** `updatedAt` is forced to increase (§7.2); nothing else depends on instants.
 
 ---
@@ -1148,6 +1148,8 @@ reconcile(reason):
         pending = backend.getPending()
         cancel  pending ids not in wanted                          // includes orphans from older versions
         schedule wanted items that are not pending, or whose contentHash differs from the stored row
+            (contentHash covers title, body, fireAtLocal, the absolute instant and the route)
+        if the device zone or UTC offset differs from notificationState.scheduledZone: schedule all wanted
         store wanted in `reminders` with state 'scheduled'
     else:
         cancel all pending
@@ -1165,6 +1167,7 @@ reconcile(reason):
 | Settings change | thresholds, time of day, intervals, switches, language: immediately |
 | Permission change | after `enableReminders()`, and on resume when `checkPermission()` differs from `lastKnownPermission` |
 | Local midnight | timer while the app is open |
+| Time-zone change | the zone and UTC offset are compared every minute while the app is open and on resume; a change forces a full reschedule |
 | Reboot | the plugin restores its pending alarms after boot on Android (it declares `RECEIVE_BOOT_COMPLETED`); iOS keeps pending requests across reboots. No app code runs at boot; the next app open reconciles. T17 verifies the restore on a real de-Googled device and documents the result. |
 
 #### 10.3.5 Permission flow
@@ -1245,7 +1248,7 @@ else continue
 ```
 
    `findRestorable` picks the newest file that parses, validates (§10.5.4) and has at least one product or a completed onboarding; it tries `latest.json`, then the daily files newest first. `restore` runs `dump.replaceAll(data)` in one transaction, keeps this device's `deviceId`, then triggers a notification reconcile.
-7. **Delete all data** removes every snapshot file, clears every store, and re-seeds.
+7. **Delete all data** stops the snapshot writer and waits for a write in flight, removes every snapshot file and lists the folder again (failing if anything is left), and only then clears every store and re-seeds, with snapshot writes held back throughout (`BackupService.wipe`). It then cancels pending notifications, removes delivered ones and empties the share cache. A failed step is reported with a retry; success is shown only when every step has checked its result.
 
 ### 10.5 Export and import
 
@@ -1344,8 +1347,10 @@ Numbers use `.` and no thousands separators in every language. A text cell that 
 | Batch matched, quantities or dates differ | the side with the later `updatedAt` wins | local kept **and** the imported batch is inserted as a separate batch with a new id (it is not merged, even with an equal merge key: this is the documented "can duplicate stock" case) |
 | Imported live batch with no local match | inserted | inserted |
 | Local batch not in the file | kept | kept |
-| Imported tombstone for a row that is live locally | applied only if its `deletedAt` is later than the local `updatedAt` | ignored |
+| Imported tombstone for a row that is live locally | applied only if its `deletedAt` is later than the local `updatedAt` (for a product: later than the product's and every live batch's `updatedAt`; its live batches are deleted with it) | ignored |
+| Imported live row whose id is a tombstone locally (used up, donated, discarded or deleted here) | stays deleted unless the imported `updatedAt` is later than the local `deletedAt`; then it comes back | inserted |
 
+- A product deleted locally whose id is in the file is classified as a **Conflict** (reason `quantity`, or `both`), not as New. An imported product tombstone that Keep newest would apply is listed as a Conflict too; one it would ignore is not listed. A batch matched to a local tombstone by id is never matched to another batch by merge key.
 - CSV rows have no reliable timestamps when edited by hand; a CSV row without `updated_at` counts as older than local data, so under Keep newest it only adds what is missing.
 - Imported `stockEvents` and `kitReviews` are inserted when their id is not present locally (history is a union). Each batch the import inserts or changes also gets an `import` event.
 - Everything is one transaction through `data/write.ts`; any failure rolls back and shows "Nothing was imported".
@@ -1354,7 +1359,7 @@ Numbers use `.` and no thousands separators in every language. A text cell that 
 
 #### 10.5.4 Validation
 
-Per row: the JSON Schema, then `domain/validation.ts` invariants (§4), then referential checks inside the file (batch → product, product → category, batch → location; a dangling reference is an `invalid` file). Strings are length-checked and control characters are stripped. A file is accepted or rejected as a whole; the error screen names the first problem ("Row 14 of batches: expiry date is not a date").
+Per row: the JSON Schema, then `domain/validation.ts` invariants (§4), then referential checks inside the file (batch → product, product → category, batch → location; a dangling reference is an `invalid` file). Strings are length-checked and control characters are stripped. A file is accepted or rejected as a whole; the error screen names the first problem ("Row 14 of batches: expiry date is not a date"). The cross-row rules are those of the write path, for **live rows only** (a tombstone never conflicts): one live product per barcode, unique live category and location names, live product → live category, live batch → live product and live location, at most one kit review in progress. References that can be repaired safely are repaired instead of rejected: a missing or deleted `usualLocationId` or `settings.lastUsedLocationId` becomes `null`, and a stock event pointing at no product or batch of the file is dropped. Ids match `^[A-Za-z0-9_-]{1,64}$`. Every check is linear in the file size, and the import yields to the UI between steps.
 
 ### 10.6 PDF sheet
 
@@ -1728,7 +1733,7 @@ Preset **data** (`presets/pt.ts`) holds numbers, ids, the source URL and i18n **
 
 | # | Call | When | Sent | Platforms |
 |---|---|---|---|---|
-| N1 | `GET https://world.openfoodfacts.org/api/v3.6/product/{barcode}.json?fields=…` | a barcode unknown to this device is scanned or typed, or the pending queue drains; only while "Look up product names online" is on | the barcode; the app name and version (User-Agent on native, query parameters on the PWA); the IP address, as with any request | all |
+| N1 | `GET https://world.openfoodfacts.org/api/v3.6/product/{barcode}.json?fields=…` | a barcode unknown to this device is scanned or typed, or the pending queue drains; only while "Look up product names online" is on | the barcode; the app language (`lc`) and the field list; the app name and version (User-Agent with a generic contact address on native, query parameters on the PWA); the IP address and the HTTP stack's own headers (on the PWA the browser's User-Agent, `Accept-Language`, `Origin`), as with any request. A barcode is sent again only after months: "not found" is retried after 30 days, a found entry is refreshed once at 180 days | all |
 
 That is the complete list for the native apps. **There is no N2.**
 
@@ -1844,7 +1849,7 @@ frame-ancestors 'none'
 | E16 | Snapshot | three failed writes | line on Export & import (§10.4.5) |
 | E17 | Tip purchase | `failed` | "The purchase did not go through. You were not charged." |
 | E18 | PWA | new version waiting | toast "Update ready" + Reload (T25) |
-| E19 | Delete all data | — | two-step confirmation: a sheet offering "Export a backup first" and "Delete everything", then a destructive alert "Yes, delete". Runs `operations/deleteAllData`, removes snapshots, cancels notifications, returns to Welcome |
+| E19 | Delete all data | — | two-step confirmation: a sheet offering "Export a backup first" and "Delete everything", then a destructive alert "Yes, delete". Removes the snapshot files first, then runs `operations/deleteAllData`, cancels pending and delivered notifications and empties the share cache (§10.4 rule 7); any failure shows "Could not delete everything. Try again." with the alert still open; returns to Welcome |
 | E20 | Anything unexpected | uncaught error in a page | error boundary: "Something went wrong on this screen" + Reload; the tab bar stays usable. Nothing is reported anywhere |
 
 ---

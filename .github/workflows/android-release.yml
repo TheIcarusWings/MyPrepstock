@@ -6,15 +6,23 @@
 # ("Let Zapstore publish them for you"). No Nostr key is used here.
 #
 # Signing:
-#   option A  the owner added the four ANDROID_* repository secrets: the APK is signed by Gradle
-#             and checked with apksigner; the GitHub Release is published.
+#   option A  the owner added the four ANDROID_* secrets to the GitHub environment `release`
+#             (docs/release/zapstore.md): the APK is signed by Gradle and checked with apksigner;
+#             the GitHub Release is published. Only runs on a v* tag use that environment, so only
+#             they can read the secrets; the environment's protection rules (tags v*, the owner as
+#             required reviewer) apply before the job starts.
 #   option B  no secrets: the APK is built unsigned, named myprepstock-X.Y.Z-unsigned.apk, and the
 #             GitHub Release is created as a DRAFT (Zapstore cannot see drafts). The owner signs it
 #             locally, uploads myprepstock-X.Y.Z.apk, deletes the unsigned asset and publishes.
 #
 # Dry run: Actions > android-release > Run workflow, on any branch, with "dry_run" ticked (the
-# default). It runs every step up to and including the signed or unsigned APK and its checksum,
-# uploads them as a workflow artifact for 7 days, and creates no GitHub Release.
+# default). It runs every step up to and including the APK and its checksum, uploads them as a
+# workflow artifact for 7 days, and creates no GitHub Release. On a branch it has no environment,
+# so it never sees the signing secrets and builds unsigned.
+#
+# A release must be built from a commit on main (the tag commit is checked to be an ancestor of
+# origin/main). If the repository variable ANDROID_CERT_SHA256 is set (the public SHA-256 digest
+# of the release certificate), a signed APK with another certificate fails the build.
 name: android-release
 
 on:
@@ -43,13 +51,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # The signing secrets live in the `release` environment, used by tag runs only (m10).
+    environment: ${{ startsWith(github.ref, 'refs/tags/v') && 'release' || '' }}
     outputs:
       version: ${{ steps.version.outputs.version }}
       signed: ${{ steps.signing.outputs.signed }}
       publish: ${{ steps.mode.outputs.publish }}
     steps:
       # Full history and tags: the version check compares against every earlier v*.*.* tag.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
 
@@ -68,13 +78,13 @@ jobs:
           echo "publish=$publish" >> "$GITHUB_OUTPUT"
           echo "Publish a GitHub Release: $publish (event $EVENT, ref $REF)"
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
           cache-dependency-path: app/package-lock.json
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
         with:
           distribution: temurin
           java-version: 21
@@ -91,6 +101,16 @@ jobs:
 
       - name: Install
         run: npm ci
+
+      # A release is built from reviewed code: the tag commit must be on main.
+      - name: Tag commit is on main
+        if: steps.mode.outputs.publish == 'true'
+        working-directory: .
+        run: |
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || {
+            echo "::error title=Not on main::The tag commit $GITHUB_SHA is not an ancestor of origin/main."
+            exit 1
+          }
 
       - name: Version check
         id: version
@@ -196,15 +216,23 @@ jobs:
         if: steps.signing.outputs.signed == 'true'
         env:
           NAME: ${{ steps.apk.outputs.name }}
+          EXPECTED: ${{ vars.ANDROID_CERT_SHA256 }}
         run: |
           set -o pipefail
           apksigner="$ANDROID_HOME/build-tools/35.0.0/apksigner"
           "$apksigner" verify --print-certs "$RUNNER_TEMP/release/$NAME" > "$RUNNER_TEMP/certs.txt"
           signers=$(grep -c '^Signer #[0-9]* certificate DN' "$RUNNER_TEMP/certs.txt" || true)
           grep -E '^Signer #[0-9]+ certificate SHA-256 digest' "$RUNNER_TEMP/certs.txt"
+          digest=$(grep -E '^Signer #1 certificate SHA-256 digest' "$RUNNER_TEMP/certs.txt" | sed 's/.*: *//' | tr -d ': ' | tr 'A-F' 'a-f' || true)
           rm -f "$RUNNER_TEMP/certs.txt"
           if [[ "$signers" != 1 ]]; then
             echo "::error::Expected exactly one signer, found $signers."
+            exit 1
+          fi
+          # A release signed with another key could not be installed over the previous version.
+          expected=$(printf '%s' "$EXPECTED" | tr -d ': ' | tr 'A-F' 'a-f' || true)
+          if [[ -n "$expected" && "$digest" != "$expected" ]]; then
+            echo "::error title=Wrong signing certificate::The APK certificate does not match ANDROID_CERT_SHA256."
             exit 1
           fi
 
@@ -248,7 +276,7 @@ jobs:
           ls -l
 
       - name: Upload the release files
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: android-release
           path: ${{ runner.temp }}/release/
@@ -263,7 +291,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: android-release
           path: release

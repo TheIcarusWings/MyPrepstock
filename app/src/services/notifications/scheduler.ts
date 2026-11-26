@@ -6,7 +6,8 @@
 //     plan       = planReminders(data)                    (domain/reminders.ts, pure)
 //     system mode (native, granted, remindersEnabled):
 //       wanted = selectForBudget(plan)                    (kit review + the soonest, at most 60)
-//       cancel pending ids not wanted; schedule wanted ids not pending or whose text changed
+//       cancel pending ids not wanted; schedule wanted ids not pending or whose text or instant
+//       changed; everything, when the device time zone or UTC offset changed (M1)
 //       store wanted as 'scheduled'
 //     in-app mode (PWA, denied, not allowed yet, switched off):
 //       cancel everything pending; store plan + the reminders due now as 'inApp'
@@ -59,6 +60,22 @@ export interface LocalTime {
   localDateOf(instant: string): LocalDate;
   /** The Date of a local wall-clock `YYYY-MM-DDTHH:mm`. */
   toDate(local: string): Date;
+  /**
+   * The device's time zone and current UTC offset, e.g. `Europe/Lisbon|0`. When it differs from
+   * the one the pending notifications were scheduled in, everything is rescheduled (M1).
+   */
+  zone?(): string;
+}
+
+/** `<IANA zone>|<UTC offset in minutes>` of the device now. */
+export function deviceZone(): string {
+  let name = '';
+  try {
+    name = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  } catch {
+    /* no Intl zone data: the offset alone still detects a move */
+  }
+  return `${name}|${new Date().getTimezoneOffset()}`;
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -78,6 +95,7 @@ export const deviceLocalTime: LocalTime = {
     const [hh, mm] = time.split(':').map(Number) as [number, number];
     return new Date(y, m - 1, d, hh, mm, 0, 0);
   },
+  zone: deviceZone,
 };
 
 export interface SchedulerOptions {
@@ -101,8 +119,12 @@ export function routeOf(
   return ROUTES.expiring;
 }
 
-const hashOf = (title: string, body: string, fireAtLocal: string, route: string) =>
-  fnv1a32(`${title}\n${body}\n${fireAtLocal}\n${route}`).toString(16).padStart(8, '0');
+// The absolute instant is part of the hash: the same `fireAtLocal` in another zone (or with other
+// offset rules) is another notification and must be rescheduled (M1).
+const hashOf = (title: string, body: string, fireAtLocal: string, at: Date, route: string) =>
+  fnv1a32(`${title}\n${body}\n${fireAtLocal}\n${at.getTime()}\n${route}`)
+    .toString(16)
+    .padStart(8, '0');
 
 interface Built {
   draft: PlannedReminderDraft;
@@ -183,18 +205,19 @@ export function createNotificationScheduler(options: SchedulerOptions): Notifica
       const { title, body } = reminderText(draft, ctx);
       const route = routeOf(draft, snapshot);
       const id = ids.get(draft.key) ?? 1;
+      const at = time.toDate(draft.fireAtLocal);
       return {
         draft,
         row: {
           ...draft,
           notificationId: id,
-          contentHash: hashOf(title, body, draft.fireAtLocal, route),
+          contentHash: hashOf(title, body, draft.fireAtLocal, at, route),
         },
         item: {
           id,
           title,
           body,
-          at: time.toDate(draft.fireAtLocal),
+          at,
           extra: { key: draft.key, route },
         },
       };
@@ -219,6 +242,9 @@ export function createNotificationScheduler(options: SchedulerOptions): Notifica
     const plan = planReminders(input);
     const stored = await remindersRepository.list();
     const storedByKey = new Map(stored.map((r) => [r.key, r]));
+    const zone = time.zone?.() ?? null;
+    // The device moved to another zone (or offset) since the last reconcile: reschedule everything.
+    const zoneChanged = zone !== null && ((await readState()).scheduledZone ?? null) !== zone;
     const system =
       backend.supportsSystemNotifications &&
       permission === 'granted' &&
@@ -241,6 +267,7 @@ export function createNotificationScheduler(options: SchedulerOptions): Notifica
       const changed = wanted.filter((w) => {
         const before = storedByKey.get(w.draft.key);
         return (
+          zoneChanged ||
           !pending.has(w.item.id) ||
           before === undefined ||
           before.state !== 'scheduled' ||
@@ -283,7 +310,12 @@ export function createNotificationScheduler(options: SchedulerOptions): Notifica
       ...dismissed.filter((r) => !keys.has(r.key)),
     ];
     await remindersRepository.replaceAll(final);
-    await writeState({ lastReconciledAt: clock.now(), lastKnownPermission: permission, truncated });
+    await writeState({
+      lastReconciledAt: clock.now(),
+      lastKnownPermission: permission,
+      truncated,
+      scheduledZone: zone,
+    });
   }
 
   function reconcile(reason: ReconcileReason): Promise<void> {
@@ -391,7 +423,16 @@ export function createNotificationScheduler(options: SchedulerOptions): Notifica
       return built ? { title: built.item.title, body: built.item.body } : null;
     },
     async cancelAll() {
-      await cancelPending();
+      // A reconcile already running could schedule again after this: let it finish first.
+      while (running) await running;
+      if (backend.supportsSystemNotifications) {
+        // Delete all data (E19, M4): nothing pending and nothing in the tray may outlive the data.
+        // Failures are not swallowed here: the caller reports them and offers a retry.
+        const pending = await backend.getPending();
+        if (pending.length > 0) await backend.cancel(pending.map((p) => p.id));
+        if ((await backend.getPending()).length > 0) throw new Error('Notifications are still pending');
+        await backend.clearDelivered();
+      }
       await remindersRepository.replaceAll([]);
     },
     onOpen(cb) {

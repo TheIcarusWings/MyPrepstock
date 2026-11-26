@@ -83,6 +83,30 @@ export function RestoreScreen({
   const { t } = useTranslation('startup');
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  // m8: once onboarding is done the safety copy is overwritten, so "Start fresh" asks first.
+  const [confirming, setConfirming] = useState(false);
+  if (confirming) {
+    return (
+      <IonPage data-testid="startup-restore-confirm">
+        <IonContent>
+          <main className="mp-startup" role="alertdialog" aria-labelledby="mp-fresh-title">
+            <h1 className="mp-startup__title" id="mp-fresh-title">
+              {t('restore.confirmTitle')}
+            </h1>
+            <p className="mp-startup__body">{t('restore.confirmBody')}</p>
+            <div className="mp-startup__actions">
+              <IonButton expand="block" color="danger" data-testid="start-fresh-yes" onClick={onStartFresh}>
+                {t('restore.confirmYes')}
+              </IonButton>
+              <IonButton expand="block" fill="outline" onClick={() => setConfirming(false)}>
+                {t('restore.confirmNo')}
+              </IonButton>
+            </div>
+          </main>
+        </IonContent>
+      </IonPage>
+    );
+  }
   return (
     <IonPage data-testid="startup-restore">
       <IonContent>
@@ -105,7 +129,13 @@ export function RestoreScreen({
             >
               {t('restore.restore')}
             </IonButton>
-            <IonButton expand="block" fill="outline" disabled={busy} onClick={onStartFresh}>
+            <IonButton
+              expand="block"
+              fill="outline"
+              disabled={busy}
+              data-testid="start-fresh"
+              onClick={() => setConfirming(true)}
+            >
               {t('restore.startFresh')}
             </IonButton>
             {failed && (

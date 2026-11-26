@@ -25,7 +25,7 @@ OS SEUS DADOS, O SEU FICHEIRO
 
 PRIVADA DE RAIZ
 • Sem conta, sem anúncios, sem análises, sem rastreio.
-• A única coisa que a app envia é o número de um código de barras ao Open Food Facts, e só enquanto a pesquisa estiver ligada.
+• O único pedido que a app faz é uma pesquisa de produto no Open Food Facts, e só enquanto estiver ligada: o número do código de barras, o idioma, o nome e a versão da app, e os dados técnicos habituais de um pedido na internet. Nunca o seu inventário.
 
 Disponível em inglês, português (Portugal), espanhol, francês, alemão, italiano, polaco, russo, japonês e chinês simplificado. As traduções além do inglês e do português ainda não foram revistas por falantes nativos; correções são bem-vindas.
 

@@ -41,8 +41,14 @@ export interface BackupService {
   /** Start-up check: is the database empty while a usable snapshot exists? */
   findRestorable(): Promise<RestorableSnapshot | null>;
   restore(file: string): Promise<void>;
-  /** Part of "Delete all data". */
+  /** Removes every snapshot file; rejects when one could not be removed (it lists again to check). */
   removeAll(): Promise<void>;
+  /**
+   * Delete all data (E19, M4): stops the writer, waits for a write in flight, removes every snapshot
+   * file and checks none is left, and only then runs `clearDatabase`, with snapshot writes held back
+   * throughout. Rejects, with the database untouched, when a file could not be removed.
+   */
+  wipe(clearDatabase: () => Promise<void>): Promise<void>;
   /** Copy the newest snapshot to `pre-upgrade-v<oldVersion>.json` (§6.2 rule 4); newest 2 kept. */
   preUpgradeCopy(oldVersion: number): Promise<void>;
   /** PWA: navigator.storage.persist(); result stored in meta.storagePersisted. */

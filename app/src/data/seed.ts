@@ -113,6 +113,7 @@ export const DEFAULT_NOTIFICATION_STATE: MetaValues['notificationState'] = {
   lastReconciledAt: null,
   lastKnownPermission: 'prompt',
   truncated: false,
+  scheduledZone: null,
 };
 
 export const DEFAULT_SNAPSHOT_META: MetaValues['snapshot'] = {

@@ -145,7 +145,7 @@
     "printDetail": "PDF, A4, agrupado por ubicación"
   },
   "privacy": {
-    "text": "Tu inventario se queda en este dispositivo. No hay cuenta ni analíticas. Solo se envían números de código de barras a Open Food Facts, para buscar nombres de productos.",
+    "text": "Tu inventario se queda en este dispositivo. No hay cuenta ni analíticas. Para buscar el nombre de un producto, la app envía a Open Food Facts el número del código de barras, el idioma, el nombre y la versión de la app, y los datos técnicos habituales de una petición web. Nunca tu inventario.",
     "lookup": "Buscar nombres de productos en línea",
     "lookupDetail": "Desactivado: cada código nuevo se nombra a mano"
   },

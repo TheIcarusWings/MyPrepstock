@@ -20,6 +20,10 @@
     "body": "I tuoi articoli non sono stati trovati su questo telefono, ma esiste una copia di sicurezza automatica.",
     "restore": "Ripristina",
     "startFresh": "Ricomincia da zero",
-    "failed": "Impossibile ripristinare la copia di sicurezza. Riprova, oppure ricomincia da zero."
+    "failed": "Impossibile ripristinare la copia di sicurezza. Riprova, oppure ricomincia da zero.",
+    "confirmTitle": "Iniziare senza i tuoi articoli?",
+    "confirmBody": "La copia di sicurezza verrà sostituita non appena configurerai di nuovo l’app, e poi non potrà più essere ripristinata.",
+    "confirmYes": "Ricomincia da zero comunque",
+    "confirmNo": "Indietro"
   }
 }

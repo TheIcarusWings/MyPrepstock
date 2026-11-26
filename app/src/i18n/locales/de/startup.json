@@ -20,6 +20,10 @@
     "body": "Deine Artikel wurden auf diesem Telefon nicht gefunden, aber eine automatische Sicherungskopie.",
     "restore": "Wiederherstellen",
     "startFresh": "Neu beginnen",
-    "failed": "Die Sicherungskopie konnte nicht wiederhergestellt werden. Versuche es erneut oder beginne neu."
+    "failed": "Die Sicherungskopie konnte nicht wiederhergestellt werden. Versuche es erneut oder beginne neu.",
+    "confirmTitle": "Ohne deine Artikel beginnen?",
+    "confirmBody": "Die Sicherungskopie wird ersetzt, sobald du die App neu einrichtest, und kann danach nicht mehr wiederhergestellt werden.",
+    "confirmYes": "Trotzdem neu beginnen",
+    "confirmNo": "Zurück"
   }
 }

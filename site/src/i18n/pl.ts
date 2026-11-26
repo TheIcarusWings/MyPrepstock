@@ -262,7 +262,7 @@ const pl: typeof en = {
       { title: 'Bez śledzenia', body: 'Bez analityki, reklamowych SDK i raportów o awariach, które „dzwonią do domu”. To samo dotyczy tej strony.' },
     ],
     ledgerTitle: 'Co opuszcza Twoje urządzenie',
-    ledgerOn: 'Jedno zapytanie, i tylko o kod kreskowy, którego ten telefon jeszcze nie widział. Numer trafia do Open Food Facts, a razem z nim Twój adres IP. Spis nie.',
+    ledgerOn: 'Jedno zapytanie, o kod kreskowy, którego ten telefon jeszcze nie widział (ponawiane dopiero po miesiącach). Numer i język aplikacji trafiają do Open Food Facts, razem z Twoim adresem IP i zwykłymi danymi technicznymi zapytania internetowego. Spis nie.',
     ledgerOff: 'Absolutnie nic.',
     rows: [
       ['Twój spis i ilości', 'Zostaje na urządzeniu'],
@@ -272,7 +272,7 @@ const pl: typeof en = {
       ['Automatyczna kopia bezpieczeństwa', 'W prywatnej pamięci aplikacji. Na iPhonie jest częścią Twojej własnej kopii zapasowej urządzenia, jeśli z niej korzystasz'],
     ],
     lookupRow: 'Numer kodu kreskowego',
-    lookupOn: 'Wysyłany do Open Food Facts, z Twoim adresem IP i ogólnym identyfikatorem aplikacji, aby znaleźć nazwę produktu',
+    lookupOn: 'Wysyłany do Open Food Facts z językiem, nazwą i wersją aplikacji, Twoim adresem IP i zwykłymi danymi technicznymi zapytania internetowego, aby znaleźć nazwę produktu',
     lookupOff: 'Nie wysyłany. Nazywaj produkty ręcznie',
     switchLabel: 'Wyszukiwanie produktów',
     switchHint: 'Ten sam przełącznik jest w ustawieniach aplikacji.',
@@ -325,7 +325,7 @@ const pl: typeof en = {
       },
       {
         q: 'Jakie dane opuszczają mój telefon?',
-        a: 'Kod kreskowy produktu, którego ten telefon jeszcze nie widział, wysyłany do Open Food Facts wraz z Twoim adresem IP i ogólnym identyfikatorem aplikacji. Możesz to wyłączyć i wpisać nazwę. Spis, ilości i miejsca nie są częścią tego zapytania. Na iPhonie Twoja własna kopia zapasowa urządzenia może nadal zawierać dane aplikacji, jeśli masz włączoną kopię.',
+        a: 'Kod kreskowy produktu, którego ten telefon jeszcze nie widział, wysyłany do Open Food Facts z językiem, nazwą i wersją aplikacji, Twoim adresem IP i zwykłymi danymi technicznymi zapytania internetowego. Możesz to wyłączyć i wpisać nazwę. Spis, ilości i miejsca nie są częścią tego zapytania. Na iPhonie Twoja własna kopia zapasowa urządzenia może nadal zawierać dane aplikacji, jeśli masz włączoną kopię.',
       },
       {
         q: 'Czy jest synchronizacja lub kopia w chmurze?',
@@ -392,7 +392,7 @@ const pl: typeof en = {
     summary: [
       'Aplikacja przechowuje Twój spis na Twoim urządzeniu. Nie ma konta ani naszego serwera.',
       'W aplikacji ani na tej stronie nie ma analityki, reklam ani trackerów.',
-      'Jedyne dane, jakie aplikacja może wysłać, to numer kodu kreskowego do Open Food Facts, i możesz to wyłączyć.',
+      'Jedyne wyszukiwanie, jakie wykonuje aplikacja, wysyła do Open Food Facts numer kodu kreskowego, język, nazwę i wersję aplikacji oraz zwykłe dane techniczne zapytania internetowego, i możesz je wyłączyć.',
       'Ta strona nie ustawia plików cookie.',
     ],
     sections: [
@@ -417,9 +417,10 @@ const pl: typeof en = {
       {
         h: 'Wyszukiwanie kodu kreskowego (opcjonalne)',
         p: [
-          `To jedyne zapytanie sieciowe, jakie wykonuje aplikacja. Gdy zeskanujesz kod kreskowy, którego aplikacja jeszcze nie widziała, pyta <a href="${OFF}" rel="noopener">Open Food Facts</a> o nazwę produktu. To zapytanie zawiera numer kodu kreskowego i, jak każde zapytanie internetowe, Twój adres IP oraz ogólny identyfikator aplikacji docierają do ich serwerów. Nie zawiera niczego o Tobie, Twoim gospodarstwie domowym ani Twoim spisie.`,
-          'Wyniki są zapisywane na Twoim urządzeniu, więc ten sam produkt nie jest wyszukiwany dwa razy.',
+          `Poza wczytywaniem własnych plików aplikacji webowej (zobacz „Aplikacja webowa” poniżej) to jedyne zapytanie sieciowe, jakie wykonuje aplikacja. Gdy zeskanujesz kod kreskowy, którego aplikacja jeszcze nie widziała, pyta <a href="${OFF}" rel="noopener">Open Food Facts</a> o nazwę produktu. To zapytanie zawiera numer kodu kreskowego, język, nazwę i wersję aplikacji oraz listę żądanych danych produktu (w aplikacjach na telefon nazwa i wersja są w identyfikatorze, który podaje też ogólny adres kontaktowy). Jak każde zapytanie internetowe, Twój adres IP i zwykłe dane techniczne docierają do ich serwerów; w aplikacji webowej obejmują one identyfikator Twojej przeglądarki i preferowane języki. Nie zawiera niczego o Twoim gospodarstwie domowym ani Twoim spisie.`,
+          'Wyniki są zapisywane na Twoim urządzeniu, więc ten sam produkt nie jest wyszukiwany ponownie przez miesiące: kod kreskowy, którego Open Food Facts nie znał, jest sprawdzany znowu po 30 dniach, a znany produkt jest odświeżany, gdy zapisane dane mają 180 dni.',
           'Możesz wyłączyć wyszukiwanie produktów w ustawieniach aplikacji. Skanowanie nadal działa, a nowe produkty nazywasz ręcznie.',
+          '<strong>Aplikacja webowa.</strong> Jeśli używasz MyPrepstock w przeglądarce, jej pliki są wczytywane z app.myprepstock.com, hostowanej przez Vercel Inc. Jak każdy dostawca hostingu, Vercel otrzymuje dane techniczne tych zapytań, takie jak Twój adres IP, typ przeglądarki i godzina, oraz przechowuje logi serwera ze względów bezpieczeństwa i niezawodności. Twojego spisu nigdy w nich nie ma. Aplikacje na telefon nie wczytują niczego z Vercel.',
           'Open Food Facts to niezależny projekt non-profit. Sposób, w jaki obsługuje zapytania, opisuje jego <a href="https://world.openfoodfacts.org/privacy" rel="noopener">polityka prywatności</a>.',
         ],
       },

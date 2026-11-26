@@ -20,6 +20,10 @@
     "body": "Nie znaleziono Twoich pozycji na tym telefonie, ale jest automatyczna kopia bezpieczeństwa.",
     "restore": "Przywróć",
     "startFresh": "Zacznij od zera",
-    "failed": "Nie udało się przywrócić kopii. Spróbuj ponownie albo zacznij od zera."
+    "failed": "Nie udało się przywrócić kopii. Spróbuj ponownie albo zacznij od zera.",
+    "confirmTitle": "Zacząć bez Twoich pozycji?",
+    "confirmBody": "Kopia bezpieczeństwa zostanie zastąpiona, gdy tylko ponownie skonfigurujesz aplikację, i potem nie będzie można jej przywrócić.",
+    "confirmYes": "Mimo to zacznij od zera",
+    "confirmNo": "Wróć"
   }
 }
