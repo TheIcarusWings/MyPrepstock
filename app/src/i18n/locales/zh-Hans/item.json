@@ -91,7 +91,12 @@
       "food": "{category} · 每份 {kcal} kcal",
       "petFood": "{category} · 每份{mass}",
       "checklist": "必备物品清单",
-      "notCounted": "尚未计入"
+      "notCounted": "尚未计入",
+      "add": {
+        "mass": "填写重量以计入",
+        "volume": "填写容量以计入",
+        "kcal": "填写 kcal 以计入"
+      }
     },
     "size": "规格",
     "energy": "热量",
@@ -226,6 +231,10 @@
       "kcalBasis": "请选择每100 g 或每100 ml。",
       "notes": "最多2,000个字符。",
       "generic": "请检查此项。"
+    },
+    "needsSize": {
+      "mass": "如需计入，请在上方填写单个重量，或填写单个热量。",
+      "volume": "如需计入，请在上方填写单个容量，或填写单个热量。"
     }
   }
 }

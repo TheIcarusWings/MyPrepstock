@@ -2,6 +2,7 @@
 // Details, the Open Food Facts line and Notes (artboard Item-Detail). A row that does not apply is
 // not drawn: no energy row for water, no barcode row without a barcode, no notes group without notes.
 import { useTranslation } from 'react-i18next';
+import type { MissingDetail } from '../../../domain/product';
 import { getPreset } from '../../../presets';
 import i18n from '../../../i18n';
 import { formatNumber, unitSymbol } from '../../../i18n/format';
@@ -25,12 +26,15 @@ export function DetailsGroup({
   locations,
   attribution,
   onOpenAttribution,
+  onFix,
 }: {
   model: ItemModel;
   settings: Settings;
   locations: readonly Location[];
   attribution: OffAttribution;
   onOpenAttribution(url: string): void;
+  /** A row under it, "Add the weight to count it", opens Edit on that field. */
+  onFix?(missing: MissingDetail): void;
 }) {
   const { t } = useTranslation('item');
   const { product, category, role, perUnit } = model;
@@ -99,6 +103,16 @@ export function DetailsGroup({
           <span className="mp-item__t mp-item__grow">{t('details.countsToward')}</span>
           <span className="mp-item__v mp-item__num">{countsToward}</span>
         </div>
+        {perUnit === null && model.missing !== null && onFix && (
+          <button
+            type="button"
+            className="mp-item__row mp-item__row--action"
+            data-testid="counts-fix"
+            onClick={() => onFix(model.missing as MissingDetail)}
+          >
+            <span className="mp-item__t">{t(`details.counts.add.${model.missing}`)}</span>
+          </button>
+        )}
         {size !== null && (
           <div className="mp-item__row mp-item__row--static">
             <span className="mp-item__t mp-item__grow">{t('details.size')}</span>

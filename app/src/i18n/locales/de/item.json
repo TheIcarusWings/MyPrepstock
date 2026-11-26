@@ -91,7 +91,12 @@
       "food": "{category} · je {kcal} kcal",
       "petFood": "{category} · je {mass}",
       "checklist": "Basis-Checkliste",
-      "notCounted": "Noch nicht eingerechnet"
+      "notCounted": "Noch nicht eingerechnet",
+      "add": {
+        "mass": "Gewicht ergänzen, damit es eingerechnet wird",
+        "volume": "Volumen ergänzen, damit es eingerechnet wird",
+        "kcal": "kcal ergänzen, damit es eingerechnet wird"
+      }
     },
     "size": "Größe",
     "energy": "Energie",
@@ -226,6 +231,10 @@
       "kcalBasis": "Wähle pro 100 g oder pro 100 ml.",
       "notes": "Höchstens 2.000 Zeichen.",
       "generic": "Prüfe dieses Feld."
+    },
+    "needsSize": {
+      "mass": "Damit es eingerechnet wird, oben das Gewicht von einem ergänzen – oder stattdessen die Energie von einem.",
+      "volume": "Damit es eingerechnet wird, oben das Volumen von einem ergänzen – oder stattdessen die Energie von einem."
     }
   }
 }

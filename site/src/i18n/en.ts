@@ -39,6 +39,14 @@ export default {
     follow: 'Follow on GitHub',
   },
 
+  // The switch between the two landing pages: the same inventory, seen at home or in the go-bag.
+  where: {
+    label: 'Where the supplies are',
+    home: 'At home',
+    bag: 'Go-bag',
+    note: 'Two places, one inventory: what is stored at home and what is packed in the bag by the door.',
+  },
+
   hero: {
     eyebrow: 'Inventory for preparedness',
     title: 'Know how long your stores will last.',

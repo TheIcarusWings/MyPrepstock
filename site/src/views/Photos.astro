@@ -1,0 +1,395 @@
+---
+// The photo version of the landing page, kept at /photos (noindex, not in the sitemap).
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import Phone from '../components/Phone.astro';
+import DashScreen from '../components/DashScreen.astro';
+import ScanScreen from '../components/ScanScreen.astro';
+import ExpiryScreen from '../components/ExpiryScreen.astro';
+import QtyScreen from '../components/QtyScreen.astro';
+import ExpiringScreen from '../components/ExpiringScreen.astro';
+import { githubPath } from '../components/icons';
+import { dicts, path, GITHUB, REPO_PUBLIC, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = dicts[lang];
+const itemIds = ['jerrican', 'water', 'cans', 'buckets', 'stove', 'bag', 'aid', 'radio', 'dog'] as const;
+const cfg = {
+  lang,
+  sp: t.sp,
+  app: {
+    days: t.app.days, day: t.app.day, dayForms: t.app.dayForms, of: t.app.of, shortFmt: t.app.shortFmt, added: t.app.added,
+    waterFirst: t.app.waterFirst, foodFirst: t.app.foodFirst, targetMet: t.app.targetMet, metShort: t.app.metShort,
+  },
+  items: t.items,
+  announceAdded: t.hero.announceAdded,
+  announceReset: t.hero.announceReset,
+  ready: {
+    days: t.ready.days, day: t.ready.day, dayForms: t.ready.dayForms, waterFirst: t.ready.waterFirst, foodFirst: t.ready.foodFirst,
+    both: t.ready.both, met: t.ready.met, perDayFmt: t.ready.perDayFmt, target: t.ready.target,
+    shortByFmt: t.ready.shortByFmt, surplus: t.ready.surplus, tankLabel: t.ready.tankLabel,
+  },
+  privacy: { on: t.privacy.ledgerOn, off: t.privacy.ledgerOff, lookupOn: t.privacy.lookupOn, lookupOff: t.privacy.lookupOff },
+};
+const gearImg: Record<string, string> = { jerrican: 'jerricans', water: 'water-pack', cans: 'tins', buckets: 'buckets', stove: 'stove', bag: 'go-bag', aid: 'first-aid', radio: 'radio', dog: 'dog-food' };
+const stepScreens = [ScanScreen, ExpiryScreen, QtyScreen];
+const privIcons = ['plane', 'user', 'eyeoff'];
+const extraIcons = ['print', 'box'];
+const platIcons = ['phone', 'phone', 'globe'];
+const gapIcons = ['water', 'food', 'radio'];
+---
+<Base lang={lang} page="photos" title={t.meta.title} description={t.meta.description} home noindex>
+  <script type="application/json" id="site-cfg" set:html={JSON.stringify(cfg)} />
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 class="display" id="hero-title">{t.hero.title}</h1>
+        <p class="lead">{t.hero.lead}</p>
+        <div class="hero-cta">
+          {REPO_PUBLIC && (
+          <a class="btn-p" href={GITHUB} rel="noopener">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d={githubPath} /></svg>{t.hero.cta}
+          </a>
+          )}
+          <a class={REPO_PUBLIC ? 'btn-s' : 'btn-p'} href="#how">{t.hero.cta2}<Icon name="down" size={18} /></a>
+          {!REPO_PUBLIC && <a class="btn-s" href="#readiness">{t.ready.calcTitle}</a>}
+        </div>
+        <p class="soon"><Icon name="clock" size={18} />{t.hero.soon}</p>
+      </div>
+
+      <div>
+        <div class="gear-hero" data-hero>
+          <ul class="gear-grid" role="group" aria-labelledby="demo-title">
+            {itemIds.map((id, i) => (
+              <li>
+                <button class="gear" type="button" data-item={id} aria-pressed="false">
+                  <img src={`/img/gear/${gearImg[id]}.webp`} width="480" height="480" alt="" loading="eager" decoding="async" fetchpriority={i === 0 ? 'high' : undefined} />
+                  <span class="gear-name">{t.items[id].short}</span>
+                  <span class="box" aria-hidden="true"><Icon name="check" size={13} sw={3} /></span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div class="hero-phone" data-hero-phone>
+            <Phone h={860} label={`${t.app.dashboard}. ${t.app.overall}.`}><DashScreen t={t} live h={860} /></Phone>
+          </div>
+        </div>
+        <div class="demo">
+          <div class="demo-head">
+            <h2 id="demo-title">{t.hero.demoTitle}</h2>
+            <p class="muted small">{t.hero.demoHint}</p>
+          </div>
+          <div class="tagcard" data-tag>
+            <p class="tag-name" data-t="name">{t.hero.tagEmpty}</p>
+            <dl>
+              {t.hero.tagLabels.map((l, i) => <div><dt>{l}</dt><dd data-t={['qty', 'place', 'date', 'counts'][i]}>—</dd></div>)}
+            </dl>
+          </div>
+          <p><button class="dreset" type="button" data-reset hidden>{t.hero.reset}</button></p>
+          <p class="vh" role="status" aria-live="polite" data-announce></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Readiness -->
+  <section class="section band" id="readiness" aria-labelledby="ready-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 class="display" id="ready-title">{t.ready.title}</h2>
+        <p class="lead">{t.ready.lead}</p>
+      </div>
+      <div class="ready-grid">
+        <div class="ready-main">
+          <div class="counter" data-counter>
+            <p class="counter-label">{t.ready.coveredFor}</p>
+            <p class="counter-num"><output data-c="num" aria-live="off">24</output><span data-c="unit">{t.ready.dayForms.many}</span></p>
+            <div class="progress" aria-hidden="true"><i data-c="bar"></i></div>
+            <p class="counter-target" data-c="target">{t.ready.target.replace('{n}', '30')}</p>
+            <p class="counter-note" data-c="note" aria-live="polite">{t.ready.waterFirst}</p>
+          </div>
+          <div class="tank" data-c="tank" role="img" aria-label={t.ready.tankLabel.replace('{pct}', '80')}>
+            <svg viewBox="0 0 200 250" aria-hidden="true">
+              <defs><clipPath id="tank-clip"><rect x="22" y="40" width="156" height="186" rx="16" /></clipPath></defs>
+              <rect class="tank-cap" x="78" y="20" width="44" height="22" rx="5" />
+              <rect class="tank-body" x="22" y="40" width="156" height="186" rx="16" />
+              <g clip-path="url(#tank-clip)"><rect class="tank-water" data-c="water" x="22" y="40" width="156" height="186" /></g>
+              <g class="tank-ribs"><path d="M22 86h156M22 133h156M22 180h156" /></g>
+              <g class="tank-marks"><path d="M178 86h10M178 133h10M178 180h10M178 44h10" /></g>
+              <rect class="tank-tap" x="88" y="226" width="24" height="10" rx="3" />
+              <rect class="tank-outline" x="22" y="40" width="156" height="186" rx="16" />
+            </svg>
+            <p class="tank-read"><b data-c="tankv">240 L</b><span data-c="tankt">/ 300 L</span></p>
+          </div>
+        </div>
+        <div class="calc" data-calc>
+          <div>
+            <h3 id="calc-title">{t.ready.calcTitle}</h3>
+            <p class="calc-hint">{t.ready.calcHint}</p>
+          </div>
+          <fieldset class="targets">
+            <legend class="vh">{t.ready.targetLabel}</legend>
+            {t.ready.targets.map(([v, label]) => (
+              <label><input type="radio" name="target" value={v} checked={v === '30'} /><span>{label}</span></label>
+            ))}
+          </fieldset>
+          <div class="steppers" role="group" aria-labelledby="calc-title">
+            {([['adults', t.ready.adults, 2, 1], ['children', t.ready.children, 1, 0], ['dogs', t.ready.dogs, 1, 0]] as const).map(([key, label, val, min]) => (
+              <div class="stepper" data-stepper={key} data-min={min} data-max="8">
+                <span class="lab" id={`st-${key}`}>{label}</span>
+                <span class="ctl">
+                  <button type="button" data-dec aria-label={t.ready.fewer.replace('{label}', label)}><Icon name="minus" size={20} /></button>
+                  <output aria-labelledby={`st-${key}`}>{val}</output>
+                  <button type="button" data-inc aria-label={t.ready.more.replace('{label}', label)}><Icon name="plus" size={20} /></button>
+                </span>
+              </div>
+            ))}
+          </div>
+          <div class="sliders">
+            <label class="slider"><span><span>{t.ready.waterStored}</span><b data-m="wv"></b></span><input type="range" min="0" max="1500" step="10" value="240" data-range="water" /></label>
+            <label class="slider"><span><span>{t.ready.foodStored}</span><b data-m="fv"></b></span><input type="range" min="0" max="800000" step="5000" value="260000" data-range="food" /></label>
+          </div>
+          <div class="meters" aria-live="polite">
+            <div class="meter">
+              <div class="meter-top"><span>{t.ready.water}</span><span data-m="wd"></span></div>
+              <div class="meter-track"><i data-m="wb"></i></div>
+              <small data-m="ws"></small>
+            </div>
+            <div class="meter">
+              <div class="meter-top"><span>{t.ready.food}</span><span data-m="fd"></span></div>
+              <div class="meter-track"><i data-m="fb"></i></div>
+              <small data-m="fs"></small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ready-foot">
+        <div class="gaps" data-reveal>
+          <h3 class="vh">{t.ready.gapsTitle}</h3>
+          {t.ready.gaps.map(([a, b], i) => (
+            <div class="gap"><span class="gi"><Icon name={gapIcons[i]} size={18} /></span><div><b>{a}</b><span>{b}</span></div></div>
+          ))}
+        </div>
+        <p class="defaults" data-reveal>{t.ready.defaults}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section class="section" id="problem" aria-labelledby="problem-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 class="display" id="problem-title">{t.problem.title}</h2>
+        <p class="lead">{t.problem.lead}</p>
+      </div>
+      <div class="problem-grid">
+        <ul class="points">
+          {t.problem.points.map((p, i) => (
+            <li class="point" data-reveal style={`--d:${i * 90}ms`}>
+              <h3>{p.title}</h3>
+              <p>{p.body}</p>
+            </li>
+          ))}
+        </ul>
+        <figure class="rackfig" data-reveal>
+          <img src="/img/gear/rack-hero.webp" width="1248" height="832" alt={t.problem.rackAlt} loading="lazy" decoding="async" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how" aria-labelledby="how-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 class="display" id="how-title">{t.how.title}</h2>
+        <p class="lead">{t.how.lead}</p>
+      </div>
+      <ol class="steps" data-steps>
+        {t.how.steps.map((s, i) => {
+          const Screen = stepScreens[i];
+          return (
+            <li class:list={['step', { active: i === 0 }]} data-step>
+              <div class="step-text">
+                <span class="step-n" aria-hidden="true">{s.n}</span>
+                <h3><span class="vh">{t.how.stepLabel} {s.n}: </span>{s.title}</h3>
+                <p>{s.body}</p>
+                <p class="step-note"><Icon name="info" size={18} />{s.note}</p>
+              </div>
+              <div class="step-screen"><Phone><Screen t={t} /></Phone></div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Rotation and reminders -->
+  <section class="section" id="rotation" aria-labelledby="rot-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 class="display" id="rot-title">{t.rotate.title}</h2>
+        <p class="lead">{t.rotate.lead}</p>
+      </div>
+      <div class="rot-grid">
+        <div>
+          <div class="ladder">
+            <h3>{t.rotate.ladderTitle}</h3>
+            {t.rotate.ladder.map((r, i) => (
+              <div class="rung" data-reveal style={`--d:${i * 90}ms`}>
+                <span class:list={['badge', r.cls]}><Icon name={r.cls === 'bx' ? 'expired' : r.cls === 'b7' ? 'warn' : 'clock'} size={15} />{r.badge}</span>
+                <p>{r.title}</p>
+              </div>
+            ))}
+          </div>
+          <div class="notif" data-reveal role="img" aria-label={`${t.rotate.notifApp}: ${t.rotate.notifTitle}. ${t.rotate.notifBody}`}>
+            <span class="ni"><Logo size={38} /></span>
+            <span class="nh"><span>{t.rotate.notifApp}</span><span class="num">{t.rotate.notifTime}</span></span>
+            <b>{t.rotate.notifTitle}</b>
+            <p>{t.rotate.notifBody}</p>
+          </div>
+        </div>
+        <div class="rot-phone" data-reveal>
+          <Phone h={900} label={`${t.app.expiring}. ${t.app.expiringSub}.`}><ExpiringScreen t={t} /></Phone>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <section class="section" id="privacy" aria-labelledby="priv-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 class="display" id="priv-title">{t.privacy.title}</h2>
+        <p class="lead">{t.privacy.lead}</p>
+      </div>
+      <div class="priv-grid">
+        <ul class="priv-cards">
+          {t.privacy.cards.map((c, i) => (
+            <li class="card" data-reveal style={`--d:${i * 90}ms`}>
+              <span class="cicon"><Icon name={privIcons[i]} size={22} /></span>
+              <h3>{c.title}</h3>
+              <p>{c.body}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="card ledger" data-reveal data-ledger>
+          <div class="ledger-head">
+            <div>
+              <h3>{t.privacy.ledgerTitle}</h3>
+              <p class="ledger-state" data-l="state" aria-live="polite">{t.privacy.ledgerOn}</p>
+            </div>
+            <div class="switch">
+              <span id="lk-label">{t.privacy.switchLabel}</span>
+              <button type="button" role="switch" aria-checked="true" aria-labelledby="lk-label" data-l="switch"><span></span></button>
+            </div>
+          </div>
+          <dl>
+            {t.privacy.rows.map(([a, b]) => (
+              <div class="lrow"><dt>{a}</dt><dd><Icon name="lock" size={16} />{b}</dd></div>
+            ))}
+            <div class="lrow out" data-l="row"><dt>{t.privacy.lookupRow}</dt><dd><span data-l="val">{t.privacy.lookupOn}</span></dd></div>
+          </dl>
+          <div class="ledger-foot">
+            <span>{t.privacy.switchHint}</span>
+            <a href={path(lang, 'privacy')}>{t.privacy.more}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open source -->
+  <section class="section band" id="open" aria-labelledby="open-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 class="display" id="open-title">{t.open.title}</h2>
+        <p class="lead">{t.open.lead}</p>
+      </div>
+      <div class="open-grid">
+        <div>
+          <ul class="open-points">
+            {t.open.points.map((p) => <li data-reveal><b>{p.title}</b><span>{p.body}</span></li>)}
+          </ul>
+          <div class="hero-cta" style="margin-top:28px">
+            {REPO_PUBLIC && (
+            <a class="btn-p" href={GITHUB} rel="noopener">
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d={githubPath} /></svg>{t.open.cta}
+            </a>
+            )}
+          </div>
+        </div>
+        <div class="platforms">
+          <h3 class="vh">{t.open.platformsTitle}</h3>
+          {t.open.platforms.map((p, i) => (
+            <div class="platform" data-reveal style={`--d:${i * 90}ms`}>
+              <span class="pi"><Icon name={platIcons[i]} size={22} /></span>
+              <div><b>{p.name}</b><span>{p.where}</span></div>
+              <em>{p.status}</em>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Extras -->
+  <section class="section" id="more" aria-labelledby="more-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2 class="display" id="more-title">{t.extras.title}</h2>
+      </div>
+      <ul class="bento">
+        {t.extras.items.map((c, i) => (
+          <li class="card" data-reveal style={`--d:${i * 70}ms`}>
+            <span class="cicon"><Icon name={extraIcons[i]} size={22} /></span>
+            <h3>{c.title}</h3>
+            <p>{c.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+    <div class="wrap faq-grid">
+      <div class="sec-head" data-reveal>
+        <h2 class="display" id="faq-title">{t.faq.title}</h2>
+      </div>
+      <div class="faq">
+        {t.faq.items.map((f) => (
+          <details>
+            <summary>{f.q}<span class="pm" aria-hidden="true"><Icon name="plus" size={18} /></span></summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final call to action -->
+  <section class="section final" aria-labelledby="final-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="card band" data-reveal>
+        <div class="rings" aria-hidden="true"></div>
+        <Logo size={56} />
+        <h2 class="display" id="final-title">{t.final.title}</h2>
+        <p class="lead">{t.final.lead}</p>
+        <div class="hero-cta">
+          {REPO_PUBLIC && (
+          <a class="btn-p" href={GITHUB} rel="noopener">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d={githubPath} /></svg>{t.final.cta}
+          </a>
+          )}
+          <a class={REPO_PUBLIC ? 'btn-s' : 'btn-p'} href={path(lang, 'support')}>{t.final.cta2}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

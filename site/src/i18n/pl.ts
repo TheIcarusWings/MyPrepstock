@@ -41,6 +41,13 @@ const pl: typeof en = {
     follow: 'Obserwuj na GitHubie',
   },
 
+  where: {
+    label: 'Gdzie są zapasy',
+    home: 'W domu',
+    bag: 'Plecak',
+    note: 'Dwa miejsca, jeden spis: to, co jest przechowywane w domu, i to, co jest spakowane w plecaku przy drzwiach.',
+  },
+
   hero: {
     eyebrow: 'Spis zapasów dla przygotowanych',
     title: 'Sprawdź, na jak długo wystarczą Twoje zapasy.',

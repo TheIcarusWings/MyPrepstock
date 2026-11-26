@@ -1,4 +1,5 @@
-// Generates the site's own image assets from the built site (run `npm run build` first):
+// Generates the site's own image assets from the built site (run `npm run build` first, and again afterwards):
+//   public/img/house-{closed,pantry,cellar,garage,bath,hall}-{light,dark}.webp   hero posters: stills of the 3D house
 //   public/og-{en,pt}.png               1200x630 social images
 //   public/favicon.ico, apple-touch-icon.png, icon-192.png, icon-512.png
 // Uses the Chromium that Playwright provides. Nothing is downloaded.
@@ -14,6 +15,24 @@ const dist = (f) => fileURLToPath(new URL('../dist/' + f, import.meta.url));
 const PORT = 4388, base = `http://127.0.0.1:${PORT}`;
 const server = await start(PORT);
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+
+// 1. hero posters: the 3D house, held still, one per place and theme. They stand in for the scene
+//    until it loads, and replace it under prefers-reduced-motion and Save-Data.
+for (const theme of ['light', 'dark']) {
+  for (const pose of ['closed', 'pantry', 'cellar', 'garage', 'bath', 'hall']) {
+    const page = await browser.newPage({ viewport: { width: 620, height: 900 }, colorScheme: theme, deviceScaleFactor: 2 });
+    await page.goto(`${base}/?poster${pose === 'closed' ? '' : '=' + pose}`, { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => window.__sceneReady, null, { timeout: 60000 });
+    await page.addStyleTag({ content: 'html,body,.hero,.stage{background:none!important}.hero-glow,.site-header{display:none!important}.stage{box-shadow:none!important;border-radius:0!important}.stage>:not(canvas){display:none!important}' });
+    await page.waitForTimeout(700);
+    const png = await page.locator('[data-house-zone]').screenshot({ omitBackground: true });
+    const name = `img/house-${pose}-${theme}.webp`;
+    await sharp(png).resize(1120, 1218, { fit: 'fill' }).webp({ quality: 80, alphaQuality: 90, effort: 6 }).toFile(pub(name));
+    await copyFile(pub(name), dist(name)); // so the social images below can use it without a rebuild
+    console.log('wrote', name);
+    await page.close();
+  }
+}
 
 // 2. social images, composed from the site's own type, poster and app mockup
 for (const lang of ['en', 'pt']) {
@@ -32,8 +51,8 @@ for (const lang of ['en', 'pt']) {
       <div style="position:absolute;right:-180px;top:-260px;width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,#CFE3DB,transparent 70%)"></div>
       <div style="position:absolute;left:72px;top:64px" id="og-logo"></div>
       <h1 class="display" style="position:absolute;left:72px;top:${lang === 'en' ? 180 : 170}px;width:520px;font-size:${lang === 'en' ? 72 : 66}px;line-height:1.04">${copy[0]}</h1>
-      <p style="position:absolute;left:72px;bottom:66px;width:560px;font-size:26px;line-height:1.35;color:#46534E;font-weight:500">${copy[1]}</p>
-      <img src="/img/gear/rack-hero.webp" style="position:absolute;left:520px;top:70px;width:560px;border-radius:18px">
+      <p style="position:absolute;z-index:1;left:72px;bottom:60px;width:430px;font-size:26px;line-height:1.35;color:#46534E;font-weight:500">${copy[1]}</p>
+      <img src="/img/house-closed-light.webp" style="position:absolute;left:478px;top:52px;width:470px">
       <div id="og-phone" style="position:absolute;right:56px;top:150px"></div></div>`;
     document.body.style.margin = '0';
     document.getElementById('og-logo').append(logo);

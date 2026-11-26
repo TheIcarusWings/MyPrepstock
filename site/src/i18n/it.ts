@@ -41,6 +41,13 @@ const it: typeof en = {
     follow: 'Segui su GitHub',
   },
 
+  where: {
+    label: 'Dove sono le scorte',
+    home: 'A casa',
+    bag: 'Zaino',
+    note: 'Due luoghi, un solo inventario: ciò che è riposto in casa e ciò che è nello zaino accanto alla porta.',
+  },
+
   hero: {
     eyebrow: 'Inventario per la preparazione',
     title: 'Scopri quanto dureranno le tue scorte.',

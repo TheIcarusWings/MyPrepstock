@@ -1,0 +1,15 @@
+---
+// Links the two landing pages: the house (/) and the go-bag (/backpack). Plain links, not a mode of the app.
+import Icon from './Icon.astro';
+import { dicts, path, type Lang } from '../i18n';
+interface Props { lang: Lang; current: 'home' | 'bag' }
+const { lang, current } = Astro.props;
+const w = dicts[lang].where;
+---
+<div class="where">
+  <nav class="where-switch" aria-label={w.label}>
+    <a href={path(lang)} aria-current={current === 'home' ? 'page' : undefined}><Icon name="home" size={18} />{w.home}</a>
+    <a href={path(lang, 'backpack')} aria-current={current === 'bag' ? 'page' : undefined}><Icon name="box" size={18} />{w.bag}</a>
+  </nav>
+  <p class="muted small">{w.note}</p>
+</div>

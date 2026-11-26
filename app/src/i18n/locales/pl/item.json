@@ -91,7 +91,12 @@
       "food": "{category} · {kcal} kcal na sztukę",
       "petFood": "{category} · {mass} na sztukę",
       "checklist": "Lista podstawowych rzeczy",
-      "notCounted": "Jeszcze niewliczane"
+      "notCounted": "Jeszcze niewliczane",
+      "add": {
+        "mass": "Dodaj wagę, aby to wliczyć",
+        "volume": "Dodaj objętość, aby to wliczyć",
+        "kcal": "Dodaj kcal, aby to wliczyć"
+      }
     },
     "size": "Rozmiar",
     "energy": "Energia",
@@ -226,6 +231,10 @@
       "kcalBasis": "Wybierz: na 100 g lub na 100 ml.",
       "notes": "Użyj maksymalnie 2000 znaków.",
       "generic": "Sprawdź to pole."
+    },
+    "needsSize": {
+      "mass": "Aby to wliczyć, dodaj powyżej wagę jednej sztuki albo energię jednej sztuki.",
+      "volume": "Aby to wliczyć, dodaj powyżej objętość jednej sztuki albo energię jednej sztuki."
     }
   }
 }
