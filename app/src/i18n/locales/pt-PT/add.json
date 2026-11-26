@@ -110,7 +110,8 @@
     "usual": "Sítio habitual",
     "new": "Novo sítio",
     "newLabel": "Nome do novo sítio",
-    "newAdd": "Adicionar"
+    "newAdd": "Adicionar",
+    "bagTag": "Mochila · {target}"
   },
   "saved": {
     "title": "Adicionado",
@@ -164,7 +165,24 @@
       "kept": "{location} continua a ser o sítio habitual."
     },
     "scanNext": "Ler o seguinte",
-    "done": "Concluído"
+    "done": "Concluído",
+    "bag": {
+      "title": "Adicionado a {bag}",
+      "cover": {
+        "hours": "{bag}: {before} → {after} horas de {target}",
+        "days": "{bag}: {before} → {after} dias de {target}"
+      },
+      "water": "Água {before} → {after} de {target} ({hours} h).",
+      "food": "Comida {before} → {after} de {target} kcal ({hours} h).",
+      "limitNow": "{name} é agora o limite, com {hours} h",
+      "limitStill": "{name} continua a ser o limite"
+    },
+    "home": {
+      "water": "Água em casa: {before} → {after} dias",
+      "food": "Comida em casa: {before} → {after} dias",
+      "bagCounts": "{amounts}. {bag} conta na cobertura de casa"
+    },
+    "scanNextInto": "Ler o próximo para {bag}"
   },
   "details": {
     "title": "Adicionar detalhes",

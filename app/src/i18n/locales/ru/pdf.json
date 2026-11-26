@@ -6,7 +6,9 @@
     "water": "Вода: {stock} из {target} л",
     "food": "Еда: {stock} из {target} ккал",
     "daysPart": "({value} дн.)",
-    "counts": "{products, plural, one {# товар} few {# товара} many {# товаров} other {# товара}}, {batches, plural, one {# партия} few {# партии} many {# партий} other {# партии}}"
+    "counts": "{products, plural, one {# товар} few {# товара} many {# товаров} other {# товара}}, {batches, plural, one {# партия} few {# партии} many {# партий} other {# партии}}",
+    "bag": "{bag}: {covered} из {target} · Вода {water} · Еда {food} · Снаряжение {met} из {total}",
+    "bagNoKit": "{bag}: {covered} из {target} · Вода {water} · Еда {food}"
   },
   "household": {
     "adults": "{count, plural, one {# взрослый} few {# взрослых} many {# взрослых} other {# взрослого}}",
@@ -57,5 +59,16 @@
     "printOpened": "Открыто окно печати. Чтобы получить файл, выберите «Сохранить как PDF».",
     "htmlShared": "Лист отправлен как веб-страница. Откройте её в браузере, чтобы распечатать или сохранить как PDF.",
     "htmlSaved": "Лист сохранён в загрузки как веб-страница. Откройте её, чтобы распечатать или сохранить как PDF."
+  },
+  "table": {
+    "bagHeading": "{bag} (чемоданчик)",
+    "bagPlace": "{heading} · {place}"
+  },
+  "bag": {
+    "missing": "Не хватает в «{bag}»: {items}",
+    "hours": "{count, plural, one {# час} few {# часа} many {# часов} other {# часа}}",
+    "days": "{count, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+    "water": "{stock} из {target} л",
+    "food": "{stock} из {target} ккал"
   }
 }

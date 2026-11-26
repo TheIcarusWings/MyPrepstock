@@ -58,7 +58,20 @@
     "deleteBody": "Dort sind keine Artikel gelagert.",
     "deleteAction": "Löschen",
     "moveTitle": "{count, plural, one {# Charge} other {# Chargen}} verschieben nach…",
-    "moveNowhere": "Lege zuerst einen weiteren Lagerort an und verschiebe die Chargen dorthin."
+    "moveNowhere": "Lege zuerst einen weiteren Lagerort an und verschiebe die Chargen dorthin.",
+    "rowBags": "Orte und Notfallrucksäcke",
+    "detailBags": "{count, plural, one {# Ort} other {# Orte}} · {bags, plural, one {# Rucksack} other {# Rucksäcke}}",
+    "sub": "Wo Dinge aufbewahrt werden. Jeder Ort kann ein Notfallrucksack sein.",
+    "atHome": "Zu Hause",
+    "bags": "Notfallrucksäcke",
+    "addBag": "Rucksack hinzufügen",
+    "batches": "{count, plural, one {# Charge} other {# Chargen}}",
+    "nothingPacked": "noch nichts gepackt",
+    "forPeople": "{target} für {count, plural, one {# Person} other {# Personen}}",
+    "keptIn": "aufbewahrt: {place}",
+    "notCounted": "zählt nicht zu Hause",
+    "footBags": "Um einen Ort zum Rucksack zu machen, öffnen Sie ihn und schalten „Das ist ein Notfallrucksack“ ein. Die Artikel bleiben in Ihrem einen Bestand.",
+    "openA11y": "{name} bearbeiten"
   },
   "list": {
     "rename": "Umbenennen",
@@ -197,5 +210,110 @@
     "alertBody": "Das lässt sich nicht rückgängig machen. Die automatischen Sicherungskopien auf diesem Telefon werden ebenfalls gelöscht.",
     "yes": "Ja, löschen",
     "failed": "Es konnte nicht alles gelöscht werden. Versuche es erneut."
+  },
+  "bag": {
+    "title": {
+      "edit": "Rucksack bearbeiten",
+      "new": "Neuer Rucksack",
+      "location": "Ort bearbeiten",
+      "newLocation": "Neuer Ort"
+    },
+    "save": "Sichern",
+    "name": "Name",
+    "keptIn": "Aufbewahrt",
+    "keptInPlaceholder": "Optional",
+    "flag": "Das ist ein Notfallrucksack",
+    "flagFoot": "Ein Notfallrucksack ist ein Ort, den Sie mitnehmen können. Die Artikel bleiben in Ihrem einen Bestand, mit denselben Daten und Erinnerungen.",
+    "type": {
+      "title": "Art",
+      "a11y": "Art des Rucksacks",
+      "home": "Notfallrucksack zu Hause",
+      "car": "Notfallset fürs Auto",
+      "foot": "Ein Notfallrucksack zu Hause zählt zum Vorrat zu Hause, ein Notfallset fürs Auto nicht. Das lässt sich unter „Vorrat zu Hause“ ändern."
+    },
+    "people": {
+      "title": "Für wen",
+      "adults": "Erwachsene",
+      "children": "Kinder",
+      "count": "{count, plural, one {# Person} other {# Personen}}",
+      "inHousehold": "{count} im Haushalt",
+      "adultsA11y": "Erwachsene, für die dieser Rucksack ist",
+      "childrenA11y": "Kinder, für die dieser Rucksack ist",
+      "foot": "Standard: der ganze Haushalt. Für einen persönlichen Rucksack verringern.",
+      "footPets": "Haustiere zählen nur mit, wenn Sie sie einschließen."
+    },
+    "pets": {
+      "title": "Haustiere einschließen",
+      "one": "{pet} · plus {water} Wasser und {food} Futter pro Tag",
+      "many": "{count} Haustiere · plus {water} Wasser und {food} Futter pro Tag"
+    },
+    "target": {
+      "title": "Ziel",
+      "a11y": "Ziel des Rucksacks",
+      "h24": "24 Std.",
+      "h72": "72 Std.",
+      "d7": "7 Tage",
+      "custom": "Eigenes",
+      "customLabel": "Stunden",
+      "needs": "Dieser Rucksack braucht für {duration}",
+      "water": "Wasser · {terms}",
+      "food": "Essen · {perDay} kcal × {duration}",
+      "term": "{item} × {amount} × {duration}",
+      "petTerm": "+ {pet} {amount} × {duration}",
+      "petFood": "+ {pet} · {amount} × {duration}",
+      "petsFoot": "Mit Haustieren ist der Vorrat im Rucksack der niedrigste Wert aus Wasser, Essen und {petFood}.",
+      "petFoodName": "{type, select, dog {Hundefutter} cat {Katzenfutter} other {Tierfutter}}",
+      "duration": {
+        "hours": "{count, plural, one {# Stunde} other {# Stunden}}",
+        "days": "{count, plural, one {# Tag} other {# Tage}}"
+      },
+      "stepperA11y": "Ziel in Stunden",
+      "fewer": "12 Stunden weniger",
+      "more": "12 Stunden mehr"
+    },
+    "checklist": {
+      "title": "Checkliste",
+      "row": "Checkliste für den Rucksack",
+      "preset": "{source} · {count}",
+      "none": "Keine Checkliste",
+      "viewSource": "Quelle ansehen"
+    },
+    "home": {
+      "title": "Vorrat zu Hause",
+      "switch": "Essen und Wasser dieses Rucksacks zum Vorrat zu Hause zählen",
+      "footOnDefault": "Ein, der Standard für einen Notfallrucksack zu Hause: {water} und {kcal} zählen auch zum Ziel von {days} Tagen zu Hause, und die Ausrüstung hakt die Checkliste zu Hause ab. Für einen Rucksack im Auto oder bei der Arbeit ausschalten.",
+      "footOn": "Ein: {water} und {kcal} zählen auch zum Ziel von {days} Tagen zu Hause, und die Ausrüstung hakt die Checkliste zu Hause ab. Für einen Rucksack im Auto oder bei der Arbeit ausschalten.",
+      "footOffDefault": "Aus, der Standard für ein Notfallset fürs Auto: Essen, Wasser und Ausrüstung zählen nur für diesen Rucksack, denn das Auto ist vielleicht nicht zu Hause, wenn Sie sie brauchen. Einschalten, wenn das Auto immer zu Hause steht.",
+      "footOff": "Aus: Essen, Wasser und Ausrüstung zählen nur für diesen Rucksack, denn das Auto ist vielleicht nicht zu Hause, wenn Sie sie brauchen. Einschalten, wenn das Auto immer zu Hause steht."
+    },
+    "weight": {
+      "title": "Gewicht",
+      "full": "Etwa {mass} mit Wasser bis zum Ziel",
+      "packed": "Jetzt etwa {mass} gepackt",
+      "unknown": "{count, plural, one {# Artikel ohne Gewicht} other {# Artikel ohne Gewicht}}",
+      "foot": "Eine Schätzung: Wasser mit 1 kg pro Liter, dazu die Gewichte Ihrer Artikel."
+    },
+    "stop": "Nicht mehr als Rucksack verwenden",
+    "stopFoot": "Die Artikel bleiben, wo sie sind, an einem normalen Ort.",
+    "stopConfirm": {
+      "title": "„{name}“ nicht mehr als Rucksack verwenden?",
+      "body": "Die Artikel bleiben, wo sie sind, an einem normalen Ort. Schalten Sie „Das ist ein Notfallrucksack“ wieder ein, um die Einstellungen zurückzuholen.",
+      "action": "Nicht mehr verwenden"
+    },
+    "delete": "Ort löschen",
+    "move": {
+      "title": "Artikel von zu Hause verschieben",
+      "into": "Nach „{bag}“",
+      "button": "{count, plural, =0 {Artikel verschieben} one {# Artikel verschieben} other {# Artikel verschieben}}",
+      "none": "Zu Hause gibt es nichts zu verschieben.",
+      "a11y": "{name}: wie viele verschieben",
+      "fewer": "Eins weniger: {name}",
+      "more": "Eins mehr: {name}",
+      "titleToBag": "In einen Rucksack verschieben"
+    },
+    "error": {
+      "people": "Ein Rucksack ist für mindestens eine Person.",
+      "save": "Speichern fehlgeschlagen. Bitte erneut versuchen."
+    }
   }
 }

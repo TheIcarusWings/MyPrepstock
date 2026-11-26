@@ -89,5 +89,11 @@
     "imperial": "Imperialne",
     "remindersNote": "Przypomnienia zaproponujemy później, gdy zapiszesz pierwszą pozycję z terminem ważności.",
     "finish": "Zakończ konfigurację"
+  },
+  "prefs": {
+    "goBag": {
+      "label": "Masz plecak ewakuacyjny?",
+      "sub": "Dodaje Plecak ewakuacyjny z celem 72 godzin i listą wyposażenia."
+    }
   }
 }

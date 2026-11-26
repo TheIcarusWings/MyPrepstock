@@ -391,7 +391,9 @@ describe('Preferences: country, water, language, units', () => {
       screen.getByText('Reminders are offered later, when you save your first item with an expiry date.'),
     ).toBeInTheDocument();
     expect(screen.queryByText(/allow notifications/i)).toBeNull();
-    expect(screen.queryByRole('switch')).toBeNull();
+    // The only switch is the optional "Do you keep a go-bag?" (go-bag G 8.7), off.
+    expect(screen.getAllByRole('switch').map((n) => n.getAttribute('data-testid'))).toEqual(['switch-gobag']);
+    expect(screen.getByTestId('switch-gobag')).toHaveAttribute('aria-checked', 'false');
     expect((await app.services().repositories.settings.get()).remindersEnabled).toBe(false);
   });
 });

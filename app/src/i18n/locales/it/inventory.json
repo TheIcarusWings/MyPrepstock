@@ -17,7 +17,8 @@
     "allLocations": "Tutte le posizioni",
     "sort": "Ordine",
     "toComplete": "Solo da completare",
-    "checklist": "Solo voci della lista"
+    "checklist": "Solo voci della lista",
+    "noWeight": "Senza peso"
   },
   "sort": {
     "name": "Nome",
@@ -37,7 +38,8 @@
     "selfFilled": "{name} (riempito da te)",
     "batches": "{count, plural, one {# lotto} other {# lotti}}",
     "noKcal": "senza kcal",
-    "toComplete": "Da completare"
+    "toComplete": "Da completare",
+    "batchesHere": "{here} lotti su {total}"
   },
   "badge": {
     "expired": "Scaduto",
@@ -63,5 +65,13 @@
     "filtered": "Filtrato per {filters}.",
     "essentialMissing": "Nella tua lista degli elementi essenziali risulta mancante.",
     "clear": "Cancella ricerca e filtri"
+  },
+  "scope": {
+    "bagLinkHours": "{bag}: {covered} ore su {target}",
+    "bagLinkDays": "{bag}: {covered} giorni su {target}",
+    "bagLinkSub": "Lista del kit {met} su {total} · {counted}",
+    "bagLinkSubNoKit": "{counted}",
+    "countsAtHome": "conta nella copertura di casa",
+    "notCountedAtHome": "non conta a casa"
   }
 }

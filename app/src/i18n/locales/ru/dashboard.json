@@ -121,5 +121,98 @@
     "checklist": "Начать с рекомендуемого списка",
     "byHand": "Или добавьте товар вручную",
     "saveFailed": "Не удалось сохранить. Освободите место и повторите попытку."
+  },
+  "scope": {
+    "addBag": {
+      "a11y": "Добавить чемоданчик"
+    }
+  },
+  "meter": {
+    "includesBag": {
+      "water": "Включая {amount} в «{bag}»",
+      "food": "Включая {amount} ккал в «{bag}»",
+      "petFood": "Включая {amount} в «{bag}»"
+    },
+    "includesBags": {
+      "water": "Включая {amount} в чемоданчиках ({count})",
+      "food": "Включая {amount} ккал в чемоданчиках ({count})",
+      "petFood": "Включая {amount} в чемоданчиках ({count})"
+    }
+  },
+  "bag": {
+    "edit": "Изменить",
+    "keptIn": "Хранится: {place}",
+    "forPeople": "на {people}",
+    "readinessLabel": "Готовность чемоданчика",
+    "a11y": "Готовность: {bag}",
+    "headline": {
+      "hours": "Хватит на {hours, plural, one {# час} few {# часа} many {# часов} other {# часа}}",
+      "days": "Хватит на {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}"
+    },
+    "ofTarget": {
+      "hours": "из цели в {target} ч",
+      "days": "из цели в {target} дн."
+    },
+    "meterA11y": {
+      "hours": "Покрыто {covered} из {target} ч",
+      "days": "Покрыто {covered} из {target} дн."
+    },
+    "alsoLasts": {
+      "hours": "{name} хватит на {hours, plural, one {# час} few {# часа} many {# часов} other {# часа}}.",
+      "days": "{name} хватит на {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}."
+    },
+    "inThisBag": "В этом чемоданчике",
+    "row": {
+      "hours": "{value, plural, one {# час} few {# часа} many {# часов} other {# часа}}",
+      "days": "{value} дня"
+    },
+    "arith": {
+      "term": "{item} × {amount} × {duration}",
+      "total": "{terms} = {total}",
+      "food": "{perDay} ккал в день × {duration} = {total} ккал",
+      "duration": {
+        "hours": "{count, plural, one {# час} few {# часа} many {# часов} other {# часа}}",
+        "days": "{count, plural, one {# день} few {# дня} many {# дней} other {# дня}}"
+      }
+    },
+    "petFoodOf": "{stock} из {target}",
+    "weight": {
+      "title": "Вес",
+      "full": "Около {mass}",
+      "sub": "С водой до цели. Сейчас уложено около {mass}.",
+      "unknown": "{count, plural, one {# предмет без веса} few {# предмета без веса} many {# предметов без веса} other {# предмета без веса}}",
+      "split": "Это около {mass} на взрослого. По чемоданчику на человека нести было бы легче.",
+      "addBag": "Добавить ещё чемоданчик",
+      "dismiss": "Скрыть совет",
+      "a11y": "Совет"
+    },
+    "countsAtHome": "{water} и {kcal} из этого чемоданчика учитываются и в запасе дома.",
+    "notCountedAtHome": "Не учитывается дома: еда, вода и снаряжение этого набора учитываются только для «{bag}».",
+    "kit": {
+      "title": "Список снаряжения",
+      "count": "{met} из {total}",
+      "missing": "Нет",
+      "missingEach": "Нет · по одному на человека",
+      "partial": "{have} из {needed}",
+      "partialEach": "{have} из {needed} · по одному на человека",
+      "more": "Не хватает ещё: {count}",
+      "packed": "Уложено: {items}. Воду и еду показывают шкалы выше.",
+      "nonePacked": "Воду и еду показывают шкалы выше.",
+      "allPacked": "Всё из списка снаряжения уложено."
+    },
+    "expiring": {
+      "title": "Истекает в этом чемоданчике",
+      "seeAll": "{count, plural, one {Все предметы в этом чемоданчике: #} few {Все предметы в этом чемоданчике: #} many {Все предметы в этом чемоданчике: #} other {Все предметы в этом чемоданчике: #}}"
+    },
+    "empty": {
+      "title": "Пока ничего не уложено",
+      "sub": {
+        "hours": "Покрыто 0 из {target} ч",
+        "days": "Покрыто 0 из {target} дн."
+      },
+      "scanInto": "Сканировать в «{bag}»",
+      "move": "Переложить из дома",
+      "pack": "Собрать по списку"
+    }
   }
 }

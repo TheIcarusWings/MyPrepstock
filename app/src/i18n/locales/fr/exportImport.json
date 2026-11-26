@@ -63,7 +63,8 @@
       "nothing": "Rien à importer",
       "restore": "Restaurer cette sauvegarde",
       "importing": "Import en cours…"
-    }
+    },
+    "bagSettings": "Les réglages du sac « {bag} » viennent du fichier."
   },
   "result": {
     "done": "Importés : {added} nouveaux et {updated} mis à jour.",

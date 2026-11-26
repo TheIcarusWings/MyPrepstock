@@ -63,7 +63,8 @@
       "nothing": "読み込むものがありません",
       "restore": "このバックアップから復元",
       "importing": "読み込んでいます…"
-    }
+    },
+    "bagSettings": "「{bag}」の設定はファイルの内容になります。"
   },
   "result": {
     "done": "新規{added}件、更新{updated}件を読み込みました。",

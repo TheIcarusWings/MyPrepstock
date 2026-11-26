@@ -308,7 +308,8 @@
       "none": "Nothing at home to move.",
       "a11y": "{name}: how many to move",
       "fewer": "One fewer: {name}",
-      "more": "One more: {name}"
+      "more": "One more: {name}",
+      "titleToBag": "Move to a bag"
     },
     "error": {
       "people": "A bag is for at least one person.",

@@ -63,7 +63,8 @@
       "nothing": "Nada que importar",
       "restore": "Restaurar desde esta copia",
       "importing": "Importando…"
-    }
+    },
+    "bagSettings": "Los ajustes de la mochila {bag} vienen del archivo."
   },
   "result": {
     "done": "Importados {added} nuevos y {updated} actualizados.",

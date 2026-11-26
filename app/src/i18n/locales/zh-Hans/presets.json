@@ -3,10 +3,13 @@
     "name": "葡萄牙",
     "basedOn": "依据 ANEPC 的建议。",
     "disclaimer": "MyPrepstock 与 ANEPC 没有隶属关系。",
-    "sourceTitle": "地震：做好准备，保护自己（ANEPC 宣传册，葡萄牙语）"
+    "sourceTitle": "地震：做好准备，保护自己（ANEPC 宣传册，葡萄牙语）",
+    "kitName": "ANEPC装备",
+    "kitBasedOn": "依据ANEPC的“kit de emergência”。"
   },
   "custom": {
-    "name": "其他 / 自定义"
+    "name": "其他 / 自定义",
+    "kitName": "基本装备"
   },
   "essentials": {
     "water": { "label": "饮用水" },

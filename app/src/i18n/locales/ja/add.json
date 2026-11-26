@@ -110,7 +110,8 @@
     "usual": "いつもの場所",
     "new": "新しい場所",
     "newLabel": "新しい場所の名前",
-    "newAdd": "追加"
+    "newAdd": "追加",
+    "bagTag": "持ち出し袋・{target}"
   },
   "saved": {
     "title": "追加しました",
@@ -164,7 +165,24 @@
       "kept": "いつもの場所は{location}のままです。"
     },
     "scanNext": "次をスキャン",
-    "done": "完了"
+    "done": "完了",
+    "bag": {
+      "title": "「{bag}」に追加しました",
+      "cover": {
+        "hours": "{bag}：{before} → {after}時間（目標{target}時間）",
+        "days": "{bag}：{before} → {after}日（目標{target}日）"
+      },
+      "water": "水 {before} → {after}（{target}中、{hours}時間分）。",
+      "food": "食料 {before} → {after}（{target} kcal中、{hours}時間分）。",
+      "limitNow": "今は{name}が先に尽きます（{hours}時間）",
+      "limitStill": "{name}が引き続き先に尽きます"
+    },
+    "home": {
+      "water": "自宅の水：{before} → {after}日分",
+      "food": "自宅の食料：{before} → {after}日分",
+      "bagCounts": "{amounts}。「{bag}」は自宅の備えに含まれます"
+    },
+    "scanNextInto": "次も「{bag}」にスキャン"
   },
   "details": {
     "title": "詳細を追加",

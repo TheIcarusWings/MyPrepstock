@@ -236,5 +236,11 @@
       "mass": "Per conteggiarlo, aggiungi qui sopra il peso di uno, oppure l’energia di uno.",
       "volume": "Per conteggiarlo, aggiungi qui sopra il volume di uno, oppure l’energia di uno."
     }
+  },
+  "batch": {
+    "moveToBag": "Sposta in uno zaino…",
+    "inBag": {
+      "a11y": "In uno zaino"
+    }
   }
 }

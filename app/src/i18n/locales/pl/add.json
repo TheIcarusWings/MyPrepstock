@@ -110,7 +110,8 @@
     "usual": "Zwykłe miejsce",
     "new": "Nowe miejsce",
     "newLabel": "Nazwa nowego miejsca",
-    "newAdd": "Dodaj"
+    "newAdd": "Dodaj",
+    "bagTag": "Plecak · {target}"
   },
   "saved": {
     "title": "Dodano",
@@ -164,7 +165,24 @@
       "kept": "{location} pozostaje zwykłym miejscem."
     },
     "scanNext": "Skanuj następny",
-    "done": "Gotowe"
+    "done": "Gotowe",
+    "bag": {
+      "title": "Dodano do: {bag}",
+      "cover": {
+        "hours": "{bag}: {before} → {after} z {target} godz.",
+        "days": "{bag}: {before} → {after} z {target} dni"
+      },
+      "water": "Woda {before} → {after} z {target} ({hours} h).",
+      "food": "Jedzenie {before} → {after} z {target} kcal ({hours} h).",
+      "limitNow": "Teraz ogranicza {name}, przy {hours} h",
+      "limitStill": "Nadal ogranicza {name}"
+    },
+    "home": {
+      "water": "Woda w domu: {before} → {after} dnia",
+      "food": "Jedzenie w domu: {before} → {after} dnia",
+      "bagCounts": "{amounts}. {bag} liczy się do zapasu w domu"
+    },
+    "scanNextInto": "Skanuj kolejny do: {bag}"
   },
   "details": {
     "title": "Dodaj szczegóły",

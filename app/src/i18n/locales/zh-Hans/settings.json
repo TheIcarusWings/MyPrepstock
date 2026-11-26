@@ -58,7 +58,20 @@
     "deleteBody": "那里没有存放任何物品。",
     "deleteAction": "删除",
     "moveTitle": "把其中的{count, plural, other {#个批次}}移到…",
-    "moveNowhere": "请先添加另一个位置，再把批次移过去。"
+    "moveNowhere": "请先添加另一个位置，再把批次移过去。",
+    "rowBags": "存放位置和应急包",
+    "detailBags": "{count, plural, other {#个位置}} · {bags, plural, other {#个应急包}}",
+    "sub": "物品存放的地方。任何位置都可以设为应急包。",
+    "atHome": "在家",
+    "bags": "应急包",
+    "addBag": "添加应急包",
+    "batches": "{count, plural, other {#批}}",
+    "nothingPacked": "还没有装任何东西",
+    "forPeople": "{count, plural, other {#人}}{target}",
+    "keptIn": "存放于：{place}",
+    "notCounted": "不计入家中",
+    "footBags": "要把一个位置设为应急包，打开它并开启“这是应急包”。其中的物品仍在同一份库存中。",
+    "openA11y": "编辑{name}"
   },
   "list": {
     "rename": "重命名",
@@ -197,5 +210,110 @@
     "alertBody": "此操作无法撤销。这部手机上的自动安全副本也会一并删除。",
     "yes": "是，删除",
     "failed": "无法全部删除，请重试。"
+  },
+  "bag": {
+    "title": {
+      "edit": "编辑应急包",
+      "new": "新应急包",
+      "location": "编辑位置",
+      "newLocation": "新位置"
+    },
+    "save": "保存",
+    "name": "名称",
+    "keptIn": "存放于",
+    "keptInPlaceholder": "可选",
+    "flag": "这是应急包",
+    "flagFoot": "应急包是可以拿起就走的存放位置。其中的物品仍在同一份库存中，到期日和提醒不变。",
+    "type": {
+      "title": "类型",
+      "a11y": "应急包类型",
+      "home": "家中应急包",
+      "car": "车载应急包",
+      "foot": "家中应急包计入家中储备，车载应急包不计入。可在“家中储备”中更改。"
+    },
+    "people": {
+      "title": "供谁使用",
+      "adults": "成人",
+      "children": "儿童",
+      "count": "{count, plural, other {#人}}",
+      "inHousehold": "家中{count}人",
+      "adultsA11y": "此包供多少成人使用",
+      "childrenA11y": "此包供多少儿童使用",
+      "foot": "默认：全家人。个人用的包可以减少人数。",
+      "footPets": "除非您选择包含，否则不计算宠物。"
+    },
+    "pets": {
+      "title": "包含宠物",
+      "one": "{pet} · 每天增加{water}水和{food}食物",
+      "many": "{count}只宠物 · 每天增加{water}水和{food}食物"
+    },
+    "target": {
+      "title": "目标",
+      "a11y": "应急包目标",
+      "h24": "24小时",
+      "h72": "72小时",
+      "d7": "7天",
+      "custom": "自定义",
+      "customLabel": "小时",
+      "needs": "此包{duration}所需",
+      "water": "水 · {terms}",
+      "food": "食物 · {perDay}千卡 × {duration}",
+      "term": "{item} × {amount} × {duration}",
+      "petTerm": "+ {pet} {amount} × {duration}",
+      "petFood": "+ {pet} · {amount} × {duration}",
+      "petsFoot": "包含宠物后，应急包的储备取水、食物和{petFood}中最少的一项。",
+      "petFoodName": "{type, select, dog {狗粮} cat {猫粮} other {宠物食品}}",
+      "duration": {
+        "hours": "{count, plural, other {#小时}}",
+        "days": "{count, plural, other {#天}}"
+      },
+      "stepperA11y": "目标（小时）",
+      "fewer": "减少12小时",
+      "more": "增加12小时"
+    },
+    "checklist": {
+      "title": "清单",
+      "row": "装备清单",
+      "preset": "{source} · {count}",
+      "none": "不使用清单",
+      "viewSource": "查看来源"
+    },
+    "home": {
+      "title": "家中储备",
+      "switch": "把此包的食物和水计入家中储备",
+      "footOnDefault": "开启（家中应急包的默认设置）：其中的{water}和{kcal}也计入家中{days}天的目标，装备也会勾选家中清单。放在车里或单位的包请关闭。",
+      "footOn": "开启：其中的{water}和{kcal}也计入家中{days}天的目标，装备也会勾选家中清单。放在车里或单位的包请关闭。",
+      "footOffDefault": "关闭（车载应急包的默认设置）：其中的食物、水和装备只计入此包，因为需要时车不一定在家。如果车总是停在家里，可以开启。",
+      "footOff": "关闭：其中的食物、水和装备只计入此包，因为需要时车不一定在家。如果车总是停在家里，可以开启。"
+    },
+    "weight": {
+      "title": "重量",
+      "full": "水装满到目标时约{mass}",
+      "packed": "目前已装约{mass}",
+      "unknown": "{count, plural, other {#件物品没有重量}}",
+      "foot": "估算：水按每升1千克，加上物品登记的重量。"
+    },
+    "stop": "不再用作应急包",
+    "stopFoot": "其中的物品原地不动，作为普通位置。",
+    "stopConfirm": {
+      "title": "不再把“{name}”用作应急包？",
+      "body": "其中的物品原地不动，作为普通位置。重新开启“这是应急包”即可恢复设置。",
+      "action": "不再使用"
+    },
+    "delete": "删除位置",
+    "move": {
+      "title": "从家中移入物品",
+      "into": "移到“{bag}”",
+      "button": "{count, plural, =0 {移入物品} other {移入#件物品}}",
+      "none": "家中没有可移入的物品。",
+      "a11y": "{name}：移入数量",
+      "fewer": "减少一件：{name}",
+      "more": "增加一件：{name}",
+      "titleToBag": "移到应急包"
+    },
+    "error": {
+      "people": "应急包至少供一人使用。",
+      "save": "无法保存，请重试。"
+    }
   }
 }

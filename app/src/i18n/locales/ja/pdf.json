@@ -6,7 +6,9 @@
     "water": "水 {stock}／{target}L",
     "food": "食料 {stock}／{target}kcal",
     "daysPart": "（{value}日分）",
-    "counts": "{products, plural, other {#商品}}、{batches, plural, other {#ロット}}"
+    "counts": "{products, plural, other {#商品}}、{batches, plural, other {#ロット}}",
+    "bag": "{bag}：{target}中{covered}・水 {water}・食料 {food}・装備 {total}中{met}",
+    "bagNoKit": "{bag}：{target}中{covered}・水 {water}・食料 {food}"
   },
   "household": {
     "adults": "{count, plural, other {大人#人}}",
@@ -57,5 +59,16 @@
     "printOpened": "印刷ダイアログが開きました。ファイルとして残すには「PDFとして保存」を選んでください。",
     "htmlShared": "表をWebページとして共有しました。ブラウザーで開いて、印刷するかPDFとして保存してください。",
     "htmlSaved": "表をWebページとしてダウンロードフォルダに保存しました。開いて、印刷するかPDFとして保存してください。"
+  },
+  "table": {
+    "bagHeading": "{bag}（持ち出し袋）",
+    "bagPlace": "{heading}・{place}"
+  },
+  "bag": {
+    "missing": "「{bag}」に足りないもの：{items}",
+    "hours": "{count, plural, other {#時間}}",
+    "days": "{count, plural, other {#日}}",
+    "water": "{target} L中{stock}",
+    "food": "{target} kcal中{stock}"
   }
 }

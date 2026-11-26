@@ -63,7 +63,8 @@
       "nothing": "Nichts zu importieren",
       "restore": "Aus dieser Sicherung wiederherstellen",
       "importing": "Wird importiert…"
-    }
+    },
+    "bagSettings": "Die Einstellungen von „{bag}“ kommen aus der Datei."
   },
   "result": {
     "done": "{added} neue und {updated} aktualisierte importiert.",

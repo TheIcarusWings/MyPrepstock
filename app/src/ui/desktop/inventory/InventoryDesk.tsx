@@ -118,7 +118,12 @@ export default function InventoryDesk() {
     if (!inventory) return [];
     const batches = scope.kind === 'all' ? inventory.batches : scopeBatches(scope, inventory.batches, inventory.locations);
     let built = buildRows({ ...inventory, batches, today }, filters.locationId);
-    if (scope.kind === 'bag') built = built.filter((r) => r.stocked);
+    // In a scope, a product shows only with a batch there; a placeholder (no batch anywhere) is
+    // at home, never in a bag.
+    if (scope.kind !== 'all') {
+      const stockedSomewhere = new Set(inventory.batches.filter((b) => b.deletedAt === null && b.quantity >= 1).map((b) => b.productId));
+      built = built.filter((r) => r.stocked || (scope.kind === 'home' && !stockedSomewhere.has(r.product.id)));
+    }
     const rows = filterRows(built, filters);
     return tableItems({ rows, categories: inventory.categories, today, sort, collator, locationLabel });
   }, [inventory, today, filters, sort, collator, locationLabel, scope]);

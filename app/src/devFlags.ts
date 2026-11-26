@@ -10,8 +10,11 @@ export interface DevFlags {
   mode: AppMode | undefined;
   /** `?fake=platform,scanner,off` selects fake service implementations. */
   fake: ReadonlySet<string>;
-  /** `?seed=sample` loads the canvas sample household (Appendix A) at start-up (src/devSeed.ts). */
-  seed: 'sample' | undefined;
+  /**
+   * `?seed=sample` loads the canvas sample household (Appendix A) at start-up (src/devSeed.ts);
+   * `?seed=bag` the go-bag fixture (docs/design/go-bag.md Appendix B).
+   */
+  seed: 'sample' | 'bag' | undefined;
   /** `?platform=ios|android|web` with `?fake=platform`: the fake platform reports that target. */
   platform: Platform | undefined;
   /** `?pseudo=1` shows every string in the en-XA pseudo-locale (i18n/pseudo.ts). */
@@ -36,7 +39,8 @@ export function parseDevFlags(search: string, enabled: boolean): DevFlags {
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean);
-  const seed = params.get('seed') === 'sample' ? 'sample' : undefined;
+  const seedParam = params.get('seed');
+  const seed = seedParam === 'sample' || seedParam === 'bag' ? seedParam : undefined;
   const platform = params.get('platform');
   const lang = params.get('lang');
   return {

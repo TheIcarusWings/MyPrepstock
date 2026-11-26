@@ -17,7 +17,8 @@
     "allLocations": "所有位置",
     "sort": "排序",
     "toComplete": "仅显示待补全",
-    "checklist": "仅显示清单物品"
+    "checklist": "仅显示清单物品",
+    "noWeight": "没有重量"
   },
   "sort": {
     "name": "名称",
@@ -37,7 +38,8 @@
     "selfFilled": "{name}（自装）",
     "batches": "{count, plural, other {#个批次}}",
     "noKcal": "无 kcal",
-    "toComplete": "待补全"
+    "toComplete": "待补全",
+    "batchesHere": "{here}/{total}批"
   },
   "badge": {
     "expired": "已过期",
@@ -63,5 +65,13 @@
     "filtered": "已筛选：{filters}。",
     "essentialMissing": "它在你的必备物品清单中被标为缺少。",
     "clear": "清除搜索和筛选"
+  },
+  "scope": {
+    "bagLinkHours": "{bag}：{covered}/{target}小时",
+    "bagLinkDays": "{bag}：{covered}/{target}天",
+    "bagLinkSub": "装备清单{met}/{total} · {counted}",
+    "bagLinkSubNoKit": "{counted}",
+    "countsAtHome": "计入家中储备",
+    "notCountedAtHome": "不计入家中"
   }
 }

@@ -20,7 +20,10 @@
   "row": {
     "selfFilled": "{name} (maison)",
     "ofTotal": "{quantity} sur {total}",
-    "filled": "Rempli le {date} · à renouveler tous les {months, plural, one {# mois} other {# mois}}"
+    "filled": "Rempli le {date} · à renouveler tous les {months, plural, one {# mois} other {# mois}}",
+    "bagTag": {
+      "a11y": "Dans « {bag} »"
+    }
   },
   "badge": {
     "daysAgo": "{count, plural, one {il y a # j} other {il y a # j}}",

@@ -44,6 +44,12 @@
       "detail": "{met} de {total}",
       "missing": "{met} de {total} · faltan: {items}",
       "more": "{items} y {count} más"
+    },
+    "bag": {
+      "sub": "Kit {met} de {total} · {covered} · {count, plural, one {# para renovar} other {# para renovar}}",
+      "subNoKit": "{covered} · {count, plural, one {# para renovar} other {# para renovar}}",
+      "hours": "{covered} de {target} horas",
+      "days": "{covered} de {target} días"
     }
   },
   "note": {

@@ -141,10 +141,15 @@ interface Draft {
 }
 
 export function LocationEditPage({ id: idProp }: { id?: string }) {
-  const { t } = useTranslation(['settings', 'common', 'onboarding', 'presets']);
-  const router = useIonRouter();
   const { pathname, search } = useLocation();
   const id = idProp ?? decodeURIComponent(pathname.split('/')[4] ?? 'new');
+  // Ionic may keep the page mounted between two locations: a new id starts a new draft.
+  return <LocationEditor key={`${id}${search}`} id={id} search={search} />;
+}
+
+function LocationEditor({ id, search }: { id: string; search: string }) {
+  const { t } = useTranslation(['settings', 'common', 'onboarding', 'presets']);
+  const router = useIonRouter();
   const isNew = id === 'new';
   const wantsBag = new URLSearchParams(search).get('bag') === '1';
   const inventory = useInventory();

@@ -17,7 +17,8 @@
     "allLocations": "すべての場所",
     "sort": "並び順",
     "toComplete": "要入力のみ",
-    "checklist": "チェックリスト項目のみ"
+    "checklist": "チェックリスト項目のみ",
+    "noWeight": "重さ未登録"
   },
   "sort": {
     "name": "名前順",
@@ -37,7 +38,8 @@
     "selfFilled": "{name}（汲み置き）",
     "batches": "{count, plural, other {#ロット}}",
     "noKcal": "kcalなし",
-    "toComplete": "要入力"
+    "toComplete": "要入力",
+    "batchesHere": "{total}ロット中{here}"
   },
   "badge": {
     "expired": "期限切れ",
@@ -63,5 +65,13 @@
     "filtered": "絞り込み条件：{filters}。",
     "essentialMissing": "必須アイテムのチェックリストで不足している項目です。",
     "clear": "検索と絞り込みを解除"
+  },
+  "scope": {
+    "bagLinkHours": "{bag}：{target}時間中{covered}時間分",
+    "bagLinkDays": "{bag}：{target}日中{covered}日分",
+    "bagLinkSub": "装備チェックリスト {total}中{met}・{counted}",
+    "bagLinkSubNoKit": "{counted}",
+    "countsAtHome": "自宅の備えに含める",
+    "notCountedAtHome": "自宅に含めない"
   }
 }

@@ -58,7 +58,20 @@
     "deleteBody": "No hay artículos guardados ahí.",
     "deleteAction": "Eliminar",
     "moveTitle": "Mover {count, plural, one {su # lote} other {sus # lotes}} a…",
-    "moveNowhere": "Añade primero otra ubicación y luego mueve ahí sus lotes."
+    "moveNowhere": "Añade primero otra ubicación y luego mueve ahí sus lotes.",
+    "rowBags": "Ubicaciones y mochilas",
+    "detailBags": "{count, plural, one {# ubicación} other {# ubicaciones}} · {bags, plural, one {# mochila} other {# mochilas}}",
+    "sub": "Dónde se guardan las cosas. Cualquier ubicación puede ser una mochila de emergencia.",
+    "atHome": "En casa",
+    "bags": "Mochilas de emergencia",
+    "addBag": "Añadir una mochila",
+    "batches": "{count, plural, one {# lote} other {# lotes}}",
+    "nothingPacked": "aún no hay nada guardado",
+    "forPeople": "{target} para {count, plural, one {# persona} other {# personas}}",
+    "keptIn": "guardada en: {place}",
+    "notCounted": "no cuenta en casa",
+    "footBags": "Para convertir una ubicación en mochila, ábrela y activa «Es una mochila de emergencia». Sus artículos siguen en tu único inventario.",
+    "openA11y": "Editar {name}"
   },
   "list": {
     "rename": "Renombrar",
@@ -197,5 +210,110 @@
     "alertBody": "No se puede deshacer. También se borran las copias de seguridad automáticas de este teléfono.",
     "yes": "Sí, borrar",
     "failed": "No se pudo borrar todo. Inténtalo de nuevo."
+  },
+  "bag": {
+    "title": {
+      "edit": "Editar mochila",
+      "new": "Nueva mochila",
+      "location": "Editar ubicación",
+      "newLocation": "Nueva ubicación"
+    },
+    "save": "Guardar",
+    "name": "Nombre",
+    "keptIn": "Guardada en",
+    "keptInPlaceholder": "Opcional",
+    "flag": "Es una mochila de emergencia",
+    "flagFoot": "Una mochila de emergencia es una ubicación que puedes coger y llevarte. Sus artículos siguen en tu único inventario, con las mismas fechas y recordatorios.",
+    "type": {
+      "title": "Tipo",
+      "a11y": "Tipo de mochila",
+      "home": "Mochila en casa",
+      "car": "Kit del coche",
+      "foot": "Una mochila en casa cuenta para la cobertura de casa. Un kit del coche no. Puedes cambiarlo en Cobertura de casa."
+    },
+    "people": {
+      "title": "Para quién es",
+      "adults": "Adultos",
+      "children": "Niños",
+      "count": "{count, plural, one {# persona} other {# personas}}",
+      "inHousehold": "{count} en el hogar",
+      "adultsA11y": "Adultos para los que es esta mochila",
+      "childrenA11y": "Niños para los que es esta mochila",
+      "foot": "Por defecto: todo el hogar. Redúcelo para una mochila personal.",
+      "footPets": "Las mascotas quedan fuera salvo que las incluyas."
+    },
+    "pets": {
+      "title": "Incluir mascotas",
+      "one": "{pet} · añade {water} de agua y {food} de comida al día",
+      "many": "{count} mascotas · añaden {water} de agua y {food} de comida al día"
+    },
+    "target": {
+      "title": "Objetivo",
+      "a11y": "Objetivo de la mochila",
+      "h24": "24 h",
+      "h72": "72 h",
+      "d7": "7 días",
+      "custom": "Otro",
+      "customLabel": "Horas",
+      "needs": "Esta mochila necesita, para {duration}",
+      "water": "agua · {terms}",
+      "food": "comida · {perDay} kcal × {duration}",
+      "term": "{item} × {amount} × {duration}",
+      "petTerm": "+ {pet} {amount} × {duration}",
+      "petFood": "+ {pet} · {amount} × {duration}",
+      "petsFoot": "Con las mascotas incluidas, la preparación de la mochila es la más baja entre agua, comida y {petFood}.",
+      "petFoodName": "{type, select, dog {comida del perro} cat {comida del gato} other {comida de mascotas}}",
+      "duration": {
+        "hours": "{count, plural, one {# hora} other {# horas}}",
+        "days": "{count, plural, one {# día} other {# días}}"
+      },
+      "stepperA11y": "Objetivo en horas",
+      "fewer": "12 horas menos",
+      "more": "12 horas más"
+    },
+    "checklist": {
+      "title": "Lista",
+      "row": "Lista del kit",
+      "preset": "{source} · {count}",
+      "none": "Sin lista",
+      "viewSource": "Ver la fuente"
+    },
+    "home": {
+      "title": "Cobertura de casa",
+      "switch": "Contar la comida y el agua de esta mochila en la cobertura de casa",
+      "footOnDefault": "Activado, lo habitual en una mochila en casa: sus {water} y {kcal} también cuentan para el objetivo de {days} días en casa, y sus artículos del kit marcan la lista de casa. Desactívalo para una mochila guardada en el coche o en el trabajo.",
+      "footOn": "Activado: sus {water} y {kcal} también cuentan para el objetivo de {days} días en casa, y sus artículos del kit marcan la lista de casa. Desactívalo para una mochila guardada en el coche o en el trabajo.",
+      "footOffDefault": "Desactivado, lo habitual en un kit del coche: su comida, agua y artículos del kit cuentan solo para esta mochila, porque puede que el coche no esté en casa cuando los necesites. Actívalo si el coche siempre está aparcado en casa.",
+      "footOff": "Desactivado: su comida, agua y artículos del kit cuentan solo para esta mochila, porque puede que el coche no esté en casa cuando los necesites. Actívalo si el coche siempre está aparcado en casa."
+    },
+    "weight": {
+      "title": "Peso",
+      "full": "Unos {mass} con el agua completa hasta el objetivo",
+      "packed": "Unos {mass} guardados ahora",
+      "unknown": "{count, plural, one {# artículo sin peso} other {# artículos sin peso}}",
+      "foot": "Una estimación: el agua a 1 kg por litro, más los pesos de tus artículos."
+    },
+    "stop": "Dejar de usar como mochila",
+    "stopFoot": "Sus artículos se quedan donde están, en una ubicación normal.",
+    "stopConfirm": {
+      "title": "¿Dejar de usar «{name}» como mochila?",
+      "body": "Sus artículos se quedan donde están, en una ubicación normal. Vuelve a activar «Es una mochila de emergencia» para recuperar sus ajustes.",
+      "action": "Dejar de usar"
+    },
+    "delete": "Eliminar ubicación",
+    "move": {
+      "title": "Mover artículos de casa",
+      "into": "A {bag}",
+      "button": "{count, plural, =0 {Mover artículos} one {Mover # artículo} other {Mover # artículos}}",
+      "none": "No hay nada en casa que mover.",
+      "a11y": "{name}: cuántos mover",
+      "fewer": "Uno menos: {name}",
+      "more": "Uno más: {name}",
+      "titleToBag": "Mover a una mochila"
+    },
+    "error": {
+      "people": "Una mochila es para al menos una persona.",
+      "save": "No se ha podido guardar. Inténtalo de nuevo."
+    }
   }
 }

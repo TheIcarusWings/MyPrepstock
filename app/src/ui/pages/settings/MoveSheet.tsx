@@ -76,7 +76,7 @@ export function MoveSheet({ bagId, preselectBatchId, onClose, onMoved }: MoveShe
   };
 
   return (
-    <Overlay title={t('settings:bag.move.title')} onClose={onClose} testId="move-sheet">
+    <Overlay title={t(preselectBatchId ? 'settings:bag.move.titleToBag' : 'settings:bag.move.title')} onClose={onClose} testId="move-sheet">
       {model && model.bags.length > 1 && (
         <div className="mp-onb-grp mp-move__bags" role="radiogroup" aria-label={t('settings:bag.move.into', { bag: '' }).trim()}>
           {model.bags.map((b) => (

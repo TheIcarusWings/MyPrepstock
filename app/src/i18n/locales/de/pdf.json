@@ -6,7 +6,9 @@
     "water": "Wasser {stock} von {target} L",
     "food": "Lebensmittel {stock} von {target} kcal",
     "daysPart": "({value} Tage)",
-    "counts": "{products, plural, one {# Produkt} other {# Produkte}}, {batches, plural, one {# Charge} other {# Chargen}}"
+    "counts": "{products, plural, one {# Produkt} other {# Produkte}}, {batches, plural, one {# Charge} other {# Chargen}}",
+    "bag": "{bag}: {covered} von {target} · Wasser {water} · Essen {food} · Checkliste {met} von {total}",
+    "bagNoKit": "{bag}: {covered} von {target} · Wasser {water} · Essen {food}"
   },
   "household": {
     "adults": "{count, plural, one {# Erwachsener} other {# Erwachsene}}",
@@ -57,5 +59,16 @@
     "printOpened": "Der Druckdialog wurde geöffnet. Wähle „Als PDF speichern“, um eine Datei zu behalten.",
     "htmlShared": "Das Blatt wurde als Webseite geteilt. Öffne sie in einem Browser, um sie zu drucken oder als PDF zu speichern.",
     "htmlSaved": "Das Blatt wurde als Webseite in deinen Downloads gespeichert. Öffne sie, um sie zu drucken oder als PDF zu speichern."
+  },
+  "table": {
+    "bagHeading": "{bag} (Rucksack)",
+    "bagPlace": "{heading} · {place}"
+  },
+  "bag": {
+    "missing": "Fehlt in „{bag}“: {items}",
+    "hours": "{count, plural, one {# Stunde} other {# Stunden}}",
+    "days": "{count, plural, one {# Tag} other {# Tagen}}",
+    "water": "{stock} von {target} L",
+    "food": "{stock} von {target} kcal"
   }
 }

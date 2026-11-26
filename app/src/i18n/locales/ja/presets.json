@@ -3,10 +3,13 @@
     "name": "ポルトガル",
     "basedOn": "ANEPCのガイダンスに基づいています。",
     "disclaimer": "MyPrepstockはANEPCとは関係のないアプリです。",
-    "sourceTitle": "地震：備えと身の守り方（ANEPCのリーフレット、ポルトガル語）"
+    "sourceTitle": "地震：備えと身の守り方（ANEPCのリーフレット、ポルトガル語）",
+    "kitName": "ANEPCの装備",
+    "kitBasedOn": "ANEPCの「kit de emergência」に基づきます。"
   },
   "custom": {
-    "name": "その他・カスタム"
+    "name": "その他・カスタム",
+    "kitName": "基本の装備"
   },
   "essentials": {
     "water": {

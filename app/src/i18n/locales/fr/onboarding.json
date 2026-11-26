@@ -80,5 +80,11 @@
     "imperial": "Impériales",
     "remindersNote": "Les rappels sont proposés plus tard, quand vous enregistrez votre premier article avec une date de péremption.",
     "finish": "Terminer la configuration"
+  },
+  "prefs": {
+    "goBag": {
+      "label": "Avez-vous un sac d’urgence ?",
+      "sub": "Ajoute un Sac d’urgence avec un objectif de 72 heures et la liste du kit."
+    }
   }
 }

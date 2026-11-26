@@ -236,5 +236,11 @@
       "mass": "Para contar, indique acima o peso de cada, ou então a energia de cada.",
       "volume": "Para contar, indique acima o volume de cada, ou então a energia de cada."
     }
+  },
+  "batch": {
+    "moveToBag": "Mover para uma mochila…",
+    "inBag": {
+      "a11y": "Numa mochila"
+    }
   }
 }

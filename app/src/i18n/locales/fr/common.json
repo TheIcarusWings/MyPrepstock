@@ -37,5 +37,31 @@
   },
   "language": {
     "untranslated": "(non traduit)"
+  },
+  "bag": {
+    "icon": {
+      "a11y": "Sac"
+    },
+    "target": {
+      "hours": "{count} h",
+      "days": "{count, plural, one {# jour} other {# jours}}"
+    },
+    "type": {
+      "home": "Sac d’urgence à la maison",
+      "car": "Kit d’urgence pour la voiture"
+    },
+    "counted": "Compté à la maison",
+    "notCounted": "Non compté à la maison",
+    "moved": "{count, plural, one {# article déplacé vers « {bag} »} other {# articles déplacés vers « {bag} »}}"
+  },
+  "scope": {
+    "atHome": "À la maison",
+    "all": "Tout",
+    "bags": "Sacs",
+    "pick": {
+      "title": "Afficher"
+    },
+    "a11y": "Afficher la préparation de",
+    "listA11y": "Afficher les articles de"
   }
 }

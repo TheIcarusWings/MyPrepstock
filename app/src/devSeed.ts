@@ -14,6 +14,7 @@ import {
   sampleProducts,
   sampleSettings,
 } from '../tests/fixtures/sample-household';
+import { sampleBagExportData } from '../tests/fixtures/sample-household-bag';
 
 /**
  * The fixture as export data, onboarding completed (12 Sep 2026). The canvas household is
@@ -36,7 +37,10 @@ export function sampleData(): ExportData {
   });
 }
 
-/** Replaces every synced store with the sample household (the device id and meta are kept). */
-export async function loadSampleHousehold(): Promise<void> {
-  await replaceAll(sampleData());
+/**
+ * Replaces every synced store with the sample household (the device id and meta are kept); `bag`
+ * loads the go-bag fixture (docs/design/go-bag.md Appendix B) instead.
+ */
+export async function loadSampleHousehold(which: 'sample' | 'bag' = 'sample'): Promise<void> {
+  await replaceAll(which === 'bag' ? sampleBagExportData() : sampleData());
 }

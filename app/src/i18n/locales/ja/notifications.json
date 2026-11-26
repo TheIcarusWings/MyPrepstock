@@ -24,5 +24,11 @@
   "names": {
     "two": "{first}と{second}",
     "more": "{first}、{second}ほか{count}件"
+  },
+  "group": {
+    "inBag": "{count, plural, other {うち#点は}}{bag, select, multiple {持ち出し袋の中です} other {「{bag}」の中です}}。"
+  },
+  "kitReview": {
+    "bodyWithBags": "{count, plural, =1 {数量・期限・水・電池と「{bag}」を確認しましょう。約10分です。} other {数量・期限・水・電池と#個の持ち出し袋を確認しましょう。約10分です。}}"
   }
 }

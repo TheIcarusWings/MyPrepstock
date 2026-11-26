@@ -10,7 +10,7 @@
 import type { Content, ContentTable, TableCell, TDocumentDefinitions } from 'pdfmake/interfaces';
 import { dueInfo } from '../../domain/expiry';
 import { essentialsStatus } from '../../domain/essentials';
-import { computeReadiness } from '../../domain/readiness';
+import { bagUnit, computeBagReadiness, computeHomeReadiness, homeCountedBatches, liveBags } from '../../domain/bag';
 import type {
   Batch,
   DueInfo,
@@ -90,6 +90,13 @@ function locationName(t: Translate, location: Pick<Location, 'name' | 'nameKey'>
   return location.name ?? t(`locations:${location.nameKey ?? ''}`);
 }
 
+/** "Pantry"; a bag: "Go-bag (bag) · Hall, by the front door" (G 9 rule 2). */
+function tableHeading(t: Translate, location: Location): string {
+  if (!location.isBag || location.deletedAt !== null) return locationName(t, location);
+  const heading = t('pdf:table.bagHeading', { bag: locationName(t, location) });
+  return location.keptIn ? t('pdf:table.bagPlace', { heading, place: location.keptIn }) : heading;
+}
+
 function unitName(t: Translate, product: Pick<Product, 'unit' | 'unitLabel'>, count: number): string {
   if (product.unit === 'custom') return product.unitLabel ?? '';
   return t(`units:${product.unit}`, { count });
@@ -155,7 +162,8 @@ export function groupRows(input: SheetInput): LocationGroup[] {
 export function headerLines(input: SheetInput): { household: string; cover: string } {
   const t = translator(input.language);
   const { snapshot, today } = input;
-  const readiness = computeReadiness({ ...snapshot, today });
+  // Go-bag G 9 rule 1: line 2 uses home-counted figures.
+  const readiness = computeHomeReadiness({ ...snapshot, today });
   const liveBatches = snapshot.batches.filter((b) => b.deletedAt === null && b.quantity >= 1);
   const stocked = new Set(liveBatches.map((b) => b.productId));
   const products = snapshot.products.filter((p) => stocked.has(p.id)).length;
@@ -200,12 +208,12 @@ export function headerLines(input: SheetInput): { household: string; cover: stri
 export function missingEssentials(input: SheetInput): string[] {
   const t = translator(input.language);
   const { snapshot, today } = input;
-  const readiness = computeReadiness({ ...snapshot, today });
+  const readiness = computeHomeReadiness({ ...snapshot, today });
   const statuses: EssentialStatus[] = essentialsStatus(
     getPreset(snapshot.settings.countryPresetId).essentials,
     snapshot.household,
     snapshot.products,
-    snapshot.batches,
+    homeCountedBatches(snapshot.batches, snapshot.locations),
     readiness,
   );
   return statuses
@@ -216,6 +224,37 @@ export function missingEssentials(input: SheetInput): string[] {
         ? t('pdf:missing.item', { label, have: formatNumber(s.have), needed: formatNumber(s.needed) })
         : label;
     });
+}
+
+/**
+ * Go-bag G 9: one header line per live bag ("Go-bag: 8 of 72 hours · Water 3 of 27 L · Food 2,700
+ * of 16,200 kcal · Kit 3 of 11") and, after the tables, its missing kit lines.
+ */
+export function bagLines(input: SheetInput): { header: string; missing: string | null }[] {
+  const t = translator(input.language);
+  const { snapshot, today } = input;
+  const kit = getPreset(snapshot.settings.countryPresetId).kit;
+  const litres = (ml: number) => formatNumber(ml / 1000, { maximumFractionDigits: 1 });
+  return liveBags(snapshot.locations).map((bag) => {
+    const r = computeBagReadiness(bag, { ...snapshot, kit, today });
+    const unit = bagUnit(r.targetHours);
+    const covered = unit === 'days' ? Math.floor((r.coverHours ?? 0) / 24) : (r.coverHours ?? 0);
+    const target = unit === 'days' ? r.targetHours / 24 : r.targetHours;
+    const values = {
+      bag: locationName(t, bag),
+      covered: formatNumber(covered),
+      target: t(unit === 'days' ? 'pdf:bag.days' : 'pdf:bag.hours', { count: target }),
+      water: t('pdf:bag.water', { stock: litres(r.water.stock), target: litres(r.water.target) }),
+      food: t('pdf:bag.food', { stock: formatNumber(r.food.stock), target: formatNumber(r.food.target) }),
+    };
+    const header = r.kit
+      ? t('pdf:header.bag', { ...values, met: formatNumber(r.kit.met), total: formatNumber(r.kit.total) })
+      : t('pdf:header.bagNoKit', values);
+    const gaps = (r.kit?.statuses ?? [])
+      .filter((st) => !st.met)
+      .map((st) => t('pdf:missing.item', { label: t(`presets:${st.item.labelKey}`), have: formatNumber(st.have), needed: formatNumber(st.needed) }));
+    return { header, missing: gaps.length > 0 ? t('pdf:bag.missing', { bag: values.bag, items: gaps.join(' · ') }) : null };
+  });
 }
 
 const bold = (text: string) => ({ text, bold: true });
@@ -258,7 +297,7 @@ function dataRow(t: Translate, row: SheetRow): TableCell[] {
  */
 function locationTable(t: Translate, group: LocationGroup): ContentTable {
   const heading: TableCell[] = [
-    { text: locationName(t, group.location), style: 'h2', colSpan: 6 },
+    { text: tableHeading(t, group.location), style: 'h2', colSpan: 6 },
     ...Array.from({ length: 5 }, (): TableCell => ({ text: '' })),
   ];
   return {
@@ -320,11 +359,13 @@ export function buildInventoryDefinition(input: SheetInput): TDocumentDefinition
   const lines = headerLines(input);
   const missing = missingEssentials(input);
   const groups = groupRows(input);
+  const bags = bagLines(input);
 
   const content: Content[] = [
     { text: t('pdf:title'), style: 'h1' },
     { text: lines.household, margin: [0, 8, 0, 0] },
     { text: lines.cover, margin: [0, 4, 0, 0] },
+    ...bags.map((b): Content => ({ text: b.header, margin: [0, 4, 0, 0] })),
     legend(t, input),
   ];
   for (const group of groups) {
@@ -334,6 +375,7 @@ export function buildInventoryDefinition(input: SheetInput): TDocumentDefinition
     content.push({ text: t('pdf:missing.title'), style: 'h2', margin: [0, 18, 0, 4] });
     content.push({ text: missing.join(' · ') });
   }
+  for (const b of bags) if (b.missing) content.push({ text: b.missing, margin: [0, 8, 0, 0] });
 
   return {
     pageSize: 'A4',

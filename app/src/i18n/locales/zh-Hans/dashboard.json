@@ -121,5 +121,98 @@
     "checklist": "从推荐清单开始",
     "byHand": "或手动添加物品",
     "saveFailed": "无法保存。请释放一些存储空间后重试。"
+  },
+  "scope": {
+    "addBag": {
+      "a11y": "添加应急包"
+    }
+  },
+  "meter": {
+    "includesBag": {
+      "water": "含“{bag}”中的{amount}",
+      "food": "含“{bag}”中的{amount}千卡",
+      "petFood": "含“{bag}”中的{amount}"
+    },
+    "includesBags": {
+      "water": "含{count}个应急包中的{amount}",
+      "food": "含{count}个应急包中的{amount}千卡",
+      "petFood": "含{count}个应急包中的{amount}"
+    }
+  },
+  "bag": {
+    "edit": "编辑应急包",
+    "keptIn": "存放于：{place}",
+    "forPeople": "供{people}使用",
+    "readinessLabel": "应急包储备",
+    "a11y": "“{bag}”的储备",
+    "headline": {
+      "hours": "可支撑{hours, plural, other {#小时}}",
+      "days": "可支撑{days, plural, other {#天}}"
+    },
+    "ofTarget": {
+      "hours": "目标{target}小时",
+      "days": "目标{target}天"
+    },
+    "meterA11y": {
+      "hours": "已覆盖{covered}/{target}小时",
+      "days": "已覆盖{covered}/{target}天"
+    },
+    "alsoLasts": {
+      "hours": "{name}可支撑{hours, plural, other {#小时}}。",
+      "days": "{name}可支撑{days, plural, other {#天}}。"
+    },
+    "inThisBag": "包内物品",
+    "row": {
+      "hours": "{value, plural, other {#小时}}",
+      "days": "{value}天"
+    },
+    "arith": {
+      "term": "{item} × {amount} × {duration}",
+      "total": "{terms} = {total}",
+      "food": "每天{perDay}千卡 × {duration} = {total}千卡",
+      "duration": {
+        "hours": "{count, plural, other {#小时}}",
+        "days": "{count, plural, other {#天}}"
+      }
+    },
+    "petFoodOf": "{stock}/{target}",
+    "weight": {
+      "title": "重量",
+      "full": "约{mass}",
+      "sub": "按水装满到目标计算。目前已装约{mass}。",
+      "unknown": "{count, plural, other {#件物品没有重量}}",
+      "split": "每位成人约{mass}。每人一个包会更容易携带。",
+      "addBag": "再添加一个包",
+      "dismiss": "关闭此建议",
+      "a11y": "建议"
+    },
+    "countsAtHome": "此包中的{water}和{kcal}也计入家中储备。",
+    "notCountedAtHome": "不计入家中：此包的食物、水和装备只计入“{bag}”。",
+    "kit": {
+      "title": "装备清单",
+      "count": "{met}/{total}",
+      "missing": "缺少",
+      "missingEach": "缺少 · 每人一份",
+      "partial": "{have}/{needed}",
+      "partialEach": "{have}/{needed} · 每人一份",
+      "more": "还缺{count}项",
+      "packed": "已装：{items}。水和食物见上方的进度条。",
+      "nonePacked": "水和食物见上方的进度条。",
+      "allPacked": "装备清单上的物品都已装好。"
+    },
+    "expiring": {
+      "title": "此包中即将到期",
+      "seeAll": "{count, plural, other {查看此包中的全部#件物品}}"
+    },
+    "empty": {
+      "title": "还没有装任何东西",
+      "sub": {
+        "hours": "已覆盖0/{target}小时",
+        "days": "已覆盖0/{target}天"
+      },
+      "scanInto": "扫描到“{bag}”",
+      "move": "从家中移入物品",
+      "pack": "按清单装包"
+    }
   }
 }

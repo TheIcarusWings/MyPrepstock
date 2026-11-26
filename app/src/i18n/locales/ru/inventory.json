@@ -17,7 +17,8 @@
     "allLocations": "Все места",
     "sort": "Сортировка",
     "toComplete": "Только то, что нужно дополнить",
-    "checklist": "Только пункты списка"
+    "checklist": "Только пункты списка",
+    "noWeight": "Без веса"
   },
   "sort": {
     "name": "По названию",
@@ -37,7 +38,8 @@
     "selfFilled": "{name} (налито вами)",
     "batches": "{count, plural, one {# партия} few {# партии} many {# партий} other {# партии}}",
     "noKcal": "нет ккал",
-    "toComplete": "Дополнить"
+    "toComplete": "Дополнить",
+    "batchesHere": "{here} из {total} партий"
   },
   "badge": {
     "expired": "Просрочено",
@@ -63,5 +65,13 @@
     "filtered": "Фильтры: {filters}.",
     "essentialMissing": "Этого не хватает по вашему списку необходимого.",
     "clear": "Сбросить поиск и фильтры"
+  },
+  "scope": {
+    "bagLinkHours": "{bag}: {covered} из {target} ч",
+    "bagLinkDays": "{bag}: {covered} из {target} дн.",
+    "bagLinkSub": "Список снаряжения {met} из {total} · {counted}",
+    "bagLinkSubNoKit": "{counted}",
+    "countsAtHome": "учитывается в запасе дома",
+    "notCountedAtHome": "не учитывается дома"
   }
 }

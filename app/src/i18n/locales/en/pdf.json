@@ -65,6 +65,10 @@
     "bagPlace": "{heading} · {place}"
   },
   "bag": {
-    "missing": "Missing from the {bag} kit: {items}"
+    "missing": "Missing from the {bag} kit: {items}",
+    "hours": "{count, plural, one {# hour} other {# hours}}",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "water": "{stock} of {target} L",
+    "food": "{stock} of {target} kcal"
   }
 }

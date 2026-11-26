@@ -63,7 +63,8 @@
       "nothing": "Nada para importar",
       "restore": "Restaurar a partir desta cópia",
       "importing": "A importar…"
-    }
+    },
+    "bagSettings": "As definições da mochila {bag} vêm do ficheiro."
   },
   "result": {
     "done": "Importados {added, plural, one {# novo} other {# novos}} e {updated, plural, one {# atualizado} other {# atualizados}}.",

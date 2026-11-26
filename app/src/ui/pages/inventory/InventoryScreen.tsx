@@ -219,8 +219,12 @@ export default function InventoryScreen() {
     if (!inventory) return null;
     const batches = scoped ? scopeBatches(scope, inventory.batches, inventory.locations) : inventory.batches;
     let rows = buildRows({ ...inventory, batches, today }, filters.locationId);
-    // A bag holds no placeholders (they have no batch anywhere).
-    if (scope.kind === 'bag') rows = rows.filter((r) => r.stocked);
+    // In a scope, a product shows only with a batch there; a placeholder (no batch anywhere) is
+    // at home, never in a bag.
+    if (scope.kind !== 'all') {
+      const stockedSomewhere = new Set(inventory.batches.filter((b) => b.deletedAt === null && b.quantity >= 1).map((b) => b.productId));
+      rows = rows.filter((r) => r.stocked || (scope.kind === 'home' && !stockedSomewhere.has(r.product.id)));
+    }
     const shown = sortRows(filterRows(rows, filters), filters.sort, collator);
     const groups = groupRows(shown, inventory.categories, today);
     return { groups, items: flatten(groups, showGroupTiles(filters)), shown: shown.length, batches };

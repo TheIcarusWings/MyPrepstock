@@ -30,6 +30,7 @@ export function BatchSheet({
   today,
   onClose,
   onDone,
+  onMoveToBag,
 }: {
   /** `null` = closed. */
   batch: Batch | null;
@@ -38,6 +39,8 @@ export function BatchSheet({
   today: LocalDate;
   onClose(): void;
   onDone(outcome: BatchOutcome): void;
+  /** Go-bag G 8.6: "Move to a bag…" (only while a bag exists). */
+  onMoveToBag?: (batchId: Id) => void;
 }) {
   const { t } = useTranslation('item');
   const { t: tc } = useTranslation();
@@ -67,6 +70,18 @@ export function BatchSheet({
             today={today}
             onDone={onDone}
           />
+        )}
+        {batch && onMoveToBag && locations.some((l) => l.isBag && l.id !== batch.locationId) && (
+          <div className="mp-item__movebag">
+            <button
+              type="button"
+              className="mp-item__btn mp-item__btn--tonal"
+              data-testid="batch-move-to-bag"
+              onClick={() => onMoveToBag(batch.id)}
+            >
+              {t('batch.moveToBag')}
+            </button>
+          </div>
         )}
       </IonContent>
     </IonModal>
