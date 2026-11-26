@@ -532,7 +532,7 @@ export function createHouse(o: HouseOptions): HouseApi | null {
   // ---- places: what a tap on each room means, how the view frames it, and a marker to show it can be opened
   const PLACES: PlaceId[] = ['pantry', 'cellar', 'garage', 'bath', 'hall'];
   type Frame = { c: Vector3; w: number; h: number; yaw: number; pitch: number };
-  const HOME: Frame = { c: V(-0.42, 2.2, 0), w: 9.5, h: 9.9, yaw: -0.3, pitch: 0.2 };
+  const HOME: Frame = { c: V(-0.3, 2.25, 0), w: 8.8, h: 9.1, yaw: -0.3, pitch: 0.2 };
   const FOCUS: Record<PlaceId, Frame> = {
     pantry: { c: V(1.3, 1.02, -0.2), w: 2.9, h: 2.5, yaw: -0.2, pitch: 0.16 },
     cellar: { c: V(1.85, -1.1, -0.2), w: 3.1, h: 2.3, yaw: -0.16, pitch: 0.2 },
