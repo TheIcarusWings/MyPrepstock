@@ -2,7 +2,7 @@
 // The numbers of the item detail screen, computed from live rows with `domain/` (docs/architecture.md
 // 8.2, 8.4, 8.5). No React, no formatting: the components turn these into text.
 import { dueInfo } from '../../../domain/expiry';
-import { unitKcal } from '../../../domain/product';
+import { missingPiece, unitKcal, type MissingDetail } from '../../../domain/product';
 import { dailyNeeds, daysOfCover, isCountable } from '../../../domain/readiness';
 import { planUse } from '../../../domain/stock';
 import type {
@@ -48,6 +48,8 @@ export interface ItemModel {
   /** Days of cover of this product alone; `null` when the daily need is 0 or there is no amount. */
   days: number | null;
   earliest: Earliest | null;
+  /** What to add so the product counts (§8.10): the size when only kcal per 100 g/ml is known. */
+  missing: MissingDetail | null;
 }
 
 export interface ItemModelInput {
@@ -116,7 +118,8 @@ export function buildItemModel(input: ItemModelInput): ItemModel {
       ? { date: first.due.dueDate, kind: first.due.kind, precision: first.batch.expiryPrecision }
       : null;
 
-  return { product, category, role, rows, total, perUnit, counted, days, earliest };
+  const missing = role === 'other' ? null : missingPiece(product, category);
+  return { product, category, role, rows, total, perUnit, counted, days, earliest, missing };
 }
 
 /** The batches a "Use n" takes from, oldest first (§8.5), with the units taken from each. */

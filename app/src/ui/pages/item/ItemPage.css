@@ -110,6 +110,20 @@
   min-width: 0;
 }
 
+/* "Not counted": a tile that opens Edit on the missing field. */
+.mp-item__tile--fix {
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mp-item__tile--fix span {
+  color: var(--mp-pine);
+  text-decoration: underline;
+}
+
 .mp-item__tiles[data-count='3'] > .mp-item__tile:last-child {
   flex: 1.2 1 calc(115 * var(--mp-px));
 }

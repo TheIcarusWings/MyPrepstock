@@ -28,6 +28,24 @@ export function missingDetails(
   return [];
 }
 
+/**
+ * The one detail the user should add so the product counts, for the "Not counted" hint (§8.10).
+ * For food it is the size, not the kcal, when kcal per 100 g/ml is known but the matching weight or
+ * volume is not (e.g. 389 kcal per 100 g and no weight). `null` when nothing is missing.
+ */
+export function missingPiece(
+  p: Pick<Product, 'kcalPerUnit' | 'kcalPer100' | 'kcalBasis' | 'massG' | 'volumeMl'>,
+  category: Pick<Category, 'role'>,
+): MissingDetail | null {
+  const missing = missingDetails(p, category)[0];
+  if (missing !== 'kcal') return missing ?? null;
+  if (p.kcalPerUnit === null && p.kcalPer100 !== null) {
+    if (p.kcalBasis === 'g' && p.massG === null) return 'mass';
+    if (p.kcalBasis === 'ml' && p.volumeMl === null) return 'volume';
+  }
+  return 'kcal';
+}
+
 export function needsDetailsFlag(
   p: Pick<Product, 'kcalPerUnit' | 'kcalPer100' | 'kcalBasis' | 'massG' | 'volumeMl'>,
   category: Pick<Category, 'role'>,
