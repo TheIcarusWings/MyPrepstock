@@ -82,7 +82,7 @@ export function nextUpdatedAt(
 const TEXT_FIELDS: Partial<Record<SyncedTable, Record<string, boolean>>> = {
   pets: { name: true },
   categories: { name: true },
-  locations: { name: true },
+  locations: { name: true, keptIn: true },
   products: { name: false, brand: true, unitLabel: true, notes: true },
   kitReviews: { note: true },
 };

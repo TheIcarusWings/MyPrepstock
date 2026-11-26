@@ -152,6 +152,21 @@ export const EXPORT_SCHEMA: JsonSchema = {
       nameKey: textOrNull(40),
       name: textOrNull(40),
       sortOrder: int(0),
+      // Schema version 2: the go-bag fields (docs/design/go-bag.md G 2.1), all required.
+      isBag: { type: 'boolean' },
+      bagType: oneOf('home', 'car'),
+      keptIn: textOrNull(60),
+      targetHours: int(1, 720),
+      // null = the whole household; the object rules apply only to an object.
+      people: {
+        type: ['object', 'null'],
+        additionalProperties: false,
+        required: ['adults', 'children'],
+        properties: { adults: int(0, 20), children: int(0, 20) },
+      },
+      includePets: { type: 'boolean' },
+      countsTowardHome: { type: 'boolean' },
+      checklist: oneOf('preset', 'none'),
     }),
     row_products: row({
       ...sync,

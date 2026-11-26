@@ -6,6 +6,7 @@
 import {
   DEFAULT_SETTINGS,
   HOUSEHOLD_ID,
+  LOCATION_BAG_DEFAULTS,
   SETTINGS_ID,
   type Category,
   type CategoryRole,
@@ -56,7 +57,9 @@ export function seedCategories(): Category[] {
 }
 
 export function seedLocations(): Location[] {
-  return LOCATION_SEED.map(([id, nameKey], sortOrder) => ({ ...seedStamps(id), nameKey, name: null, sortOrder }));
+  // Schema version 2: every location carries the bag fields; none is a bag until onboarding
+  // ("Do you keep a go-bag?") or Settings flags one (go-bag G 2.3 rule 5).
+  return LOCATION_SEED.map(([id, nameKey], sortOrder) => ({ ...seedStamps(id), nameKey, name: null, sortOrder, ...LOCATION_BAG_DEFAULTS }));
 }
 
 export interface SeedOptions {

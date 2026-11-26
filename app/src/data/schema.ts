@@ -32,7 +32,12 @@ import type {
 } from '../domain/types';
 
 export const DB_NAME = 'myprepstock';
-export const SCHEMA_VERSION = 1;
+/**
+ * Version history (docs/architecture.md 6.2): 1 = first schema; 2 = go-bags (T35, the bag fields on
+ * every location, docs/design/go-bag.md G 2.3). The next feature that changes stored rows (the label
+ * check) takes 3.
+ */
+export const SCHEMA_VERSION = 2;
 
 /** Row type of every store. */
 export interface StoreRows {
@@ -71,6 +76,12 @@ export const STORES_V1 = {
   reminders: 'key, notificationId, fireAtLocal',
   meta: 'key',
 } as const satisfies Record<StoreName, string>;
+
+/**
+ * Schema version 2 (go-bags): the same stores and indexes as version 1. `isBag` is filtered in
+ * memory over a handful of location rows, so no index is added; the upgrade only lifts rows.
+ */
+export const STORES_V2 = { ...STORES_V1 } as const satisfies Record<StoreName, string>;
 
 /**
  * Stores whose rows carry SyncFields. Every write to them appends a ChangeLogEntry in the same

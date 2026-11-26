@@ -130,6 +130,22 @@ export interface LocationContext {
 export function validateLocation(l: Location, ctx: LocationContext = {}): void {
   if ((l.nameKey === null) === (l.name === null)) fail('name', 'exactly one of nameKey and name');
   if (l.name !== null) text('name', l.name, 1, 40);
+  // Go-bag fields (schema version 2, docs/design/go-bag.md G 2.1): required on every location.
+  if (typeof l.isBag !== 'boolean') fail('isBag', 'boolean');
+  if (l.bagType !== 'home' && l.bagType !== 'car') fail('bagType', 'home or car');
+  if (l.keptIn === undefined) fail('keptIn', 'required');
+  optText('keptIn', l.keptIn, 60);
+  int('targetHours', l.targetHours, 1, 720);
+  if (l.people === undefined) fail('people', 'required');
+  if (l.people !== null) {
+    if (typeof l.people !== 'object') fail('people', 'object or null');
+    int('people.adults', l.people.adults, 0, 20);
+    int('people.children', l.people.children, 0, 20);
+    if (l.people.adults + l.people.children < 1) fail('people', 'adults + children >= 1');
+  }
+  if (typeof l.includePets !== 'boolean') fail('includePets', 'boolean');
+  if (typeof l.countsTowardHome !== 'boolean') fail('countsTowardHome', 'boolean');
+  if (l.checklist !== 'preset' && l.checklist !== 'none') fail('checklist', 'preset or none');
   if (l.deletedAt === null && ctx.others?.some((o) => o.id !== l.id && o.deletedAt === null && sameName(o.name, l.name))) {
     fail('name', 'unique');
   }

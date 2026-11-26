@@ -16,6 +16,7 @@ import type {
   Product,
   UnitId,
 } from '../../domain/types';
+import { LOCATION_BAG_DEFAULTS } from '../../domain/types';
 import { ValidationError, validateBatch, validateProduct } from '../../domain/validation';
 import { guardFormula, parseCsv, unguardFormula, writeCsv } from './csv';
 import type { ImportError, ImportErrorDetail } from './types';
@@ -206,6 +207,8 @@ export function parseInventoryCsv(text: string, ctx: CsvImportContext): CsvImpor
       nameKey: null,
       name: value,
       sortOrder: liveLocations.length + createdLocations.size,
+      // G 6 rule 3: CSV import creates unknown locations as plain locations.
+      ...LOCATION_BAG_DEFAULTS,
     };
     createdLocations.set(key, created);
     out.locations.push(created);

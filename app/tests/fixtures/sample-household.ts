@@ -7,6 +7,7 @@
 import {
   DEFAULT_SETTINGS,
   HOUSEHOLD_ID,
+  LOCATION_BAG_DEFAULTS,
   PET_DEFAULTS,
   SETTINGS_ID,
   type Batch,
@@ -63,6 +64,7 @@ const loc = (id: string, nameKey: string, sortOrder: number): Location => ({
   nameKey,
   name: null,
   sortOrder,
+  ...LOCATION_BAG_DEFAULTS,
 });
 
 export const sampleLocations: Location[] = [
