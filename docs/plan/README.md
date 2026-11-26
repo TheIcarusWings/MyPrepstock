@@ -131,12 +131,12 @@ for this.
 | T29 | **Final review** of risky areas: data durability and migrations, notification scheduling, import/merge, release and signing pipeline, privacy claims vs actual network calls | Fable | T28 |
 
 ### Languages (owner decision, 25 Nov 2026)
-v1 targets **10 languages**: English, Portuguese (Portugal), Spanish, French, German, Italian, Polish, Russian, Japanese, Chinese (Simplified). Brazilian Portuguese is not planned.
+v1 targets **10 languages**: English, Portuguese (Portugal), Spanish, French, German, Italian, Polish, Russian, Japanese, Chinese (Simplified). Brazilian Portuguese is not planned. **All 10 are enabled in production builds** (the `VITE_LANGS` default); the eight machine-translated ones carry the community review note.
 
 | # | Task | Model | Depends on |
 |---|---|---|---|
 | T31 | **Language infrastructure:** 10-locale support, CLDR plural rules (pl, ru), Intl formatting per locale, fonts loaded per script (Latin and Cyrillic subsets of Inter; CJK uses system fonts), PDF fonts for Cyrillic, a CJK print fallback via the system print dialog, a language picker, and CI checks for missing keys and text overflow (pseudo-locale and German-length stress test) | Opus | merged app |
-| T32 | **Translations:** es, fr, de, it, pl, ru, ja, zh-Hans. Sonnet translates each language from `en` with a glossary of safety terms; Opus reviews each one. Marked "community review welcome" until a native speaker checks it | Sonnet + Opus | T31, T20, T21 (strings stable) |
+| T32 | **Translations:** es, fr, de, it, pl, ru, ja, zh-Hans. Sonnet translates each language from `en` with a glossary of safety terms; Opus reviews each one. Marked "community review welcome" until a native speaker checks it (`reviewed` flag in `domain/languages.ts`; Settings → Language shows the note) | Sonnet + Opus | T31, T20, T21 (strings stable) |
 | T33 | **Website in the 10 languages** (landing, privacy, support) | Sonnet + Opus review | T32 |
 | T34 | **Store listings per language:** App Store and Zapstore text, plus screenshots. Owner chooses which languages for the first release | Fable (screenshots), Sonnet (text) | T23, T32 |
 

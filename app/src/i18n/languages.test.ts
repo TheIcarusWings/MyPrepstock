@@ -2,6 +2,7 @@
 // T31 language infrastructure (docs/architecture.md 14): the locale model, device-language
 // detection, CLDR plurals through i18next-icu, per-locale formatting, the language packs and the
 // en-XA pseudo-locale.
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createInstance } from 'i18next';
 import ICU from 'i18next-icu';
@@ -12,7 +13,8 @@ import {
   languageForTag,
   matchLanguage,
   parseLanguageList,
-  SHIPPED_LANGUAGES,
+  BUNDLED_LANGUAGES,
+  needsCommunityReview,
 } from '../domain/languages';
 import { localeNamespaces, localeStatus, offeredLanguages } from '../../scripts/language-packs.ts';
 import i18n, { ENABLED_LANGUAGES, initI18n, languageChoices, setLanguage } from './index';
@@ -85,19 +87,20 @@ describe('locale model', () => {
     expect(matchLanguage(['nl-NL'], all)).toBe('en');
     expect(matchLanguage([], all)).toBe('en');
     // A build that offers only en and pt-PT never picks a pack language.
-    expect(matchLanguage(['de-DE'], SHIPPED_LANGUAGES)).toBe('en');
+    expect(matchLanguage(['de-DE'], BUNDLED_LANGUAGES)).toBe('en');
   });
 
-  it('parses VITE_LANGS: default en and pt-PT, "all", a list (English always in)', () => {
-    expect(parseLanguageList(undefined)).toEqual(['en', 'pt-PT']);
-    expect(parseLanguageList('')).toEqual(['en', 'pt-PT']);
+  it('parses VITE_LANGS: default all ten, "all", a list (English always in)', () => {
+    expect(parseLanguageList(undefined)).toEqual([...LANGUAGE_CODES]);
+    expect(parseLanguageList('')).toEqual([...LANGUAGE_CODES]);
+    expect(parseLanguageList('en,pt-PT')).toEqual(['en', 'pt-PT']);
     expect(parseLanguageList('all')).toEqual([...LANGUAGE_CODES]);
     expect(parseLanguageList('de, pt-PT, xx')).toEqual(['en', 'pt-PT', 'de']);
   });
 
   it('store builds drop untranslated languages; dev and test-flag builds keep them', () => {
     const status = Object.fromEntries(
-      LANGUAGE_CODES.map((l) => [l, SHIPPED_LANGUAGES.includes(l) ? 'translated' : 'untranslated']),
+      LANGUAGE_CODES.map((l) => [l, BUNDLED_LANGUAGES.includes(l) ? 'translated' : 'untranslated']),
     ) as Parameters<typeof offeredLanguages>[1];
     expect(offeredLanguages('all', status, true)).toEqual({
       offered: ['en', 'pt-PT'],
@@ -106,9 +109,38 @@ describe('locale model', () => {
     expect(offeredLanguages('en,de', status, false).offered).toEqual(['en', 'de']);
   });
 
-  it('this (test) build offers en and pt-PT by default, by native name', () => {
-    expect(ENABLED_LANGUAGES).toEqual(['en', 'pt-PT']);
-    expect(languageChoices().map((c) => c.nativeName)).toEqual(['English', 'Português (Portugal)']);
+  it('this (test) build offers all ten languages by default, by native name', () => {
+    expect(ENABLED_LANGUAGES).toEqual([...LANGUAGE_CODES]);
+    expect(languageChoices().map((c) => c.nativeName)).toEqual([
+      'English',
+      'Português (Portugal)',
+      'Español',
+      'Français',
+      'Deutsch',
+      'Italiano',
+      'Polski',
+      'Русский',
+      '日本語',
+      '简体中文',
+    ]);
+  });
+
+  it('the community review note is for the unreviewed languages only', () => {
+    expect(needsCommunityReview('en')).toBe(false);
+    expect(needsCommunityReview('pt-PT')).toBe(false);
+    for (const code of LANGUAGE_CODES.filter((c) => c !== 'en' && c !== 'pt-PT'))
+      expect(needsCommunityReview(code), code).toBe(true);
+    expect(LANGUAGE_CODES.filter(needsCommunityReview)).toHaveLength(8);
+  });
+
+  it('every locale words the review note and its link', async () => {
+    for (const code of LANGUAGE_CODES) {
+      const settings = JSON.parse(readFileSync(join(LOCALES, code, 'settings.json'), 'utf-8')) as {
+        language: { reviewNote: string; reviewLink: string };
+      };
+      expect(settings.language.reviewNote.length, code).toBeGreaterThan(10);
+      expect(settings.language.reviewLink.length, code).toBeGreaterThan(1);
+    }
   });
 });
 

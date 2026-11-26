@@ -78,7 +78,9 @@
   },
   "language": {
     "row": "Idioma",
-    "sheet": "Idioma"
+    "sheet": "Idioma",
+    "reviewNote": "Esta tradução ainda não foi revista por um falante nativo. Viu algo errado?",
+    "reviewLink": "Diga-nos."
   },
   "units": {
     "row": "Unidades",

@@ -3,7 +3,7 @@
 // (`.sheet`, `.grab`) so it is the same in iOS and Material modes and needs nothing but this file.
 // Dialog behaviour: focus moves to the selected option, Tab stays inside, Escape and the dimmed
 // background close it, and focus returns to the row that opened it.
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { CheckGlyph } from './icons';
 import { useBackClose } from '../../hooks/useBackClose';
@@ -20,6 +20,7 @@ export function ChoiceSheet({
   cancelLabel,
   choices,
   selected,
+  footer,
   onChoose,
   onClose,
 }: {
@@ -27,6 +28,8 @@ export function ChoiceSheet({
   cancelLabel: string;
   choices: readonly Choice[];
   selected: string;
+  /** A note under the list (Language: the community review note). */
+  footer?: ReactNode;
   onChoose: (value: string) => void;
   onClose: () => void;
 }) {
@@ -99,6 +102,7 @@ export function ChoiceSheet({
             </button>
           ))}
         </div>
+        {footer}
         <button type="button" className="mp-onb-btn mp-onb-btn--tonal" onClick={onClose}>
           <span>{cancelLabel}</span>
         </button>

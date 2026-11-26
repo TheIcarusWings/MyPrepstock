@@ -1,0 +1,3 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* アプリが初めてカメラを要求したときに iOS が表示します（バーコードの読み取り）。 */
+"NSCameraUsageDescription" = "MyPrepstockは、備蓄品のバーコードを読み取るためにカメラを使用します。画像はこのデバイスから外に出ません。";
