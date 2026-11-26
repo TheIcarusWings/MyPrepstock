@@ -28,8 +28,8 @@ answers are in [`app-privacy-answers.md`](app-privacy-answers.md).
 | Signing | `project.pbxproj` (`CODE_SIGN_STYLE`) | Automatic, **no team set** (you choose it in D.4) |
 | Privacy manifest | `App/PrivacyInfo.xcprivacy`, in the App target's Copy Bundle Resources | no tracking, no collected data, one required-reason API (section H) |
 | Encryption | `Info.plist` | `ITSAppUsesNonExemptEncryption = NO` (standard HTTPS only) |
-| Usage strings | `Info.plist`, `en.lproj/` and `pt-PT.lproj/InfoPlist.strings` | camera only, EN and PT (notifications need none) |
-| Languages | `Info.plist` (`CFBundleLocalizations`), project known regions | en, pt-PT (section G) |
+| Usage strings | `Info.plist`, `en.lproj/` and `pt-PT.lproj/InfoPlist.strings` | camera only, all ten languages (notifications need none) |
+| Languages | `Info.plist` (`CFBundleLocalizations`), project known regions | all ten (section G) |
 | App icon, launch screen | `App/Assets.xcassets`, `Base.lproj/LaunchScreen.storyboard` | T23 |
 | Tip products (local test file) | `App/Tips.storekit` | section F |
 | Screenshots | `docs/release/screenshots/ios/{en,pt-PT}/` | 6.9" (1320 × 2868), six per language |
@@ -142,7 +142,7 @@ npx cap open ios       # opens ios/App/App.xcodeproj in Xcode
 ```
 
 1. **[YOU]** Run the commands above. `npm run build` must be the production build (no test flags);
-   it ships English and Portuguese only (section G).
+   it ships all ten languages (section G).
 2. **[YOU]** Wait for Xcode to finish "Resolving Package Graph". If it fails: File → Packages →
    **Reset Package Caches**. If it reports "Missing package product 'CordovaPluginPurchase'", run
    `npx cap sync ios` again.
@@ -277,22 +277,24 @@ connected to Xcode; no Apple account, no sandbox tester, no money.
 
 ## G. Languages
 
-The app ships the languages the production build offers: **English and Portuguese (Portugal)**
-until T32 translates more (`docs/architecture.md` §14.1). iOS must be told the same list:
+The app ships the languages the production build offers: **all ten** (`en`, `pt-PT`, `es`, `fr`,
+`de`, `it`, `pl`, `ru`, `ja`, `zh-Hans`; `docs/architecture.md` §14.1). iOS is told the same list:
 
-- `Info.plist` → `CFBundleLocalizations`: `en`, `pt-PT`.
+- `Info.plist` → `CFBundleLocalizations`: all ten codes.
 - Project → Info → Localizations (`knownRegions` in `project.pbxproj`): English (development
-  language), Base, Portuguese (Portugal).
-- `en.lproj/` and `pt-PT.lproj/InfoPlist.strings`: the camera usage text in each language.
+  language), Base, Portuguese (Portugal), Spanish, French, German, Italian, Polish, Russian,
+  Japanese, Chinese (Simplified).
+- `<code>.lproj/InfoPlist.strings` for each of the ten: the camera usage text in each language.
 
 This list matters beyond the App Store page: iOS picks the app's language from it, and the
 WebView's `navigator.language` (which the app uses to detect the language) follows that choice. A
 language missing here falls back to English on the device even if the web build contains it.
 
-**Adding a language when T32 enables it** **[CLAUDE]**, in one change, for each new code
-(`es`, `fr`, `de`, `it`, `pl`, `ru`, `ja`, `zh-Hans`):
+**Adding a further language** **[CLAUDE]**, in one change, for each new code (items 1 to 4 are done for the ten above;
+items 5 and 6, the store listings, are open for the eight until T34):
 
-1. Add the code to `VITE_LANGS` of the release build (§14.5 item 4).
+1. Nothing to set when the code is in `LANGUAGE_CODES`: the `VITE_LANGS` default offers every
+   language that is translated (§14.5 item 4).
 2. Create `app/ios/App/App/<code>.lproj/InfoPlist.strings` with the translated
    `NSCameraUsageDescription` (same key and comment style as the `pt-PT` file).
 3. `project.pbxproj`: add a `PBXFileReference` for it (name `<code>`, path

@@ -514,3 +514,20 @@
   --border-width: 0 0 0.55px;
   --border-color: var(--mp-line);
 }
+
+/* Language sheet: the community review note under the list. */
+.mp-set-review {
+  margin: 0;
+  padding: 0 8px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
+  color: var(--mp-ink2);
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.mp-set-review a {
+  color: var(--mp-pine);
+  font-weight: 600;
+  text-decoration: underline;
+}
