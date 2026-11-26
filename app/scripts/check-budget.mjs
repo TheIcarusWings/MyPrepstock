@@ -3,7 +3,8 @@
 // budget is exceeded.
 //   - Initial JS (gzip): every script and modulepreload referenced by dist/index.html, <= 350 KB
 //   - Fonts: dist/fonts/*.woff2, <= 120 KB
-//   - PWA precache total: every file listed in the generated service worker, <= 4 MB
+//   - PWA precache total: every file listed in the generated service worker, <= 4.5 MB (4608 KB;
+//     raised from 4 MB on 25 Nov 2026 for the hero photographs, section 13.6)
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -13,7 +14,7 @@ const KB = 1024;
 export const BUDGETS = {
   initialJsGzip: 350 * KB,
   fonts: 120 * KB,
-  precache: 4 * 1024 * KB,
+  precache: 4608 * KB,
 };
 
 /** Paths of the JS files the HTML loads up front (scripts and modulepreloads). */

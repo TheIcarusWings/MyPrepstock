@@ -1,6 +1,8 @@
-// Strings for the house version of the landing page (/ and /pt). They override the hero demo copy
+// Strings for the house version of the landing page (/ in each language). They override the hero demo copy
 // and the item list of en.ts / pt.ts; everything else on the page uses the shared strings.
 import { dicts, type Lang } from './index';
+import { more } from './house-more';
+import { more as bagMore } from './backpack-more';
 
 const over = {
   en: {
@@ -94,6 +96,10 @@ const over = {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function houseDict(lang: Lang): any {
   const d = dicts[lang];
-  const o = over[lang];
-  return { ...d, hero: { ...d.hero, ...o.hero }, app: { ...d.app, ...o.app }, items: o.items };
+  if (lang === 'en' || lang === 'pt') {
+    const o = over[lang];
+    return { ...d, hero: { ...d.hero, ...o.hero }, app: { ...d.app, ...o.app }, items: o.items };
+  }
+  const m = more[lang];
+  return { ...d, hero: { ...d.hero, ...m.hero }, app: { ...d.app, dogDetailTpl: bagMore[lang].dogDetailTpl }, items: m.items };
 }

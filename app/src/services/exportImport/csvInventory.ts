@@ -41,8 +41,6 @@ export const CSV_HEADER = [
   'updated_at',
 ] as const;
 
-/** Text columns get the formula guard; numbers, dates and ids do not. */
-const TEXT_COLUMNS = new Set<string>(['product_name', 'brand', 'category', 'unit', 'location', 'notes']);
 
 const fold = (s: string): string => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const EPOCH = '1970-01-01T00:00:00.000Z';
@@ -95,7 +93,9 @@ export function buildInventoryCsv(data: ImportData, locationLabel: (l: Location)
       batch_id: batch.id,
       updated_at: batch.updatedAt,
     };
-    return CSV_HEADER.map((h) => (TEXT_COLUMNS.has(h) ? guardFormula(values[h]) : values[h]));
+    // Every cell gets the formula guard (m2): ids come from files too. Numbers and dates never start
+    // with a trigger character, so the guard leaves them as they are.
+    return CSV_HEADER.map((h) => guardFormula(values[h]));
   });
   return writeCsv([[...CSV_HEADER], ...cells]);
 }

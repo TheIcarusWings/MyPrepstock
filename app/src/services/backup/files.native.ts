@@ -35,7 +35,16 @@ export async function createNativeSnapshotFiles(): Promise<SnapshotFiles> {
       await Filesystem.rename({ from: tmp, to: path(name), directory: Directory.Data, toDirectory: Directory.Data });
     },
     async remove(name) {
-      await Filesystem.deleteFile({ path: path(name), directory: Directory.Data }).catch(() => undefined);
+      try {
+        await Filesystem.deleteFile({ path: path(name), directory: Directory.Data });
+      } catch (error) {
+        // Only "it is not there" is fine; any other failure is reported (Delete all data, M4).
+        const gone = await Filesystem.stat({ path: path(name), directory: Directory.Data }).then(
+          () => false,
+          () => true,
+        );
+        if (!gone) throw error;
+      }
     },
   };
 }

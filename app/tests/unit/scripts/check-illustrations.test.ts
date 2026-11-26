@@ -5,7 +5,12 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { checkIllustrations, svgProblems } from '../../../scripts/check-illustrations.mjs';
+import {
+  checkIllustrations,
+  checkPhotos,
+  svgProblems,
+  webpSize,
+} from '../../../scripts/check-illustrations.mjs';
 
 const assets = join(process.cwd(), 'src/ui/illustrations/assets');
 const SQUARE = '<path fill="#0f5c4d" d="M0 0h8v8H0z"/>';
@@ -75,5 +80,58 @@ describe('check-illustrations', () => {
       total: 120,
     });
     expect(errors.filter((e) => e.includes('over'))).toHaveLength(3);
+  });
+});
+
+describe('check-illustrations: photographs (13.6)', () => {
+  const photos = join(process.cwd(), 'src/ui/illustrations/photo-assets');
+
+  /** A VP8X header of the given size: enough for the size check. */
+  function webp(width: number, height = width, bytes = 64) {
+    const buf = Buffer.alloc(Math.max(bytes, 30));
+    buf.write('RIFF', 0, 'latin1');
+    buf.write('WEBP', 8, 'latin1');
+    buf.write('VP8X', 12, 'latin1');
+    buf.writeUIntLE(width - 1, 24, 3);
+    buf.writeUIntLE(height - 1, 27, 3);
+    return buf;
+  }
+  function photoFolder(files: Record<string, Buffer | string>) {
+    dir = mkdtempSync(join(tmpdir(), 'mp-photos-'));
+    for (const [name, data] of Object.entries(files)) writeFileSync(join(dir, name), data);
+    return dir;
+  }
+
+  it('the delivered set passes and is within 300 KB', () => {
+    const result = checkPhotos(photos);
+    expect(result.errors).toEqual([]);
+    expect(result.photos).toBe(11);
+    expect(result.total).toBeLessThanOrEqual(300 * 1024);
+  });
+
+  it('reads the size of a WebP header and rejects other files', () => {
+    expect(webpSize(webp(320))).toEqual({ width: 320, height: 320 });
+    expect(webpSize(Buffer.from('not an image, just some text that is long enough'))).toBeNull();
+  });
+
+  it('accepts a named, square set with its notice', () => {
+    const d = photoFolder({ 'a-320.webp': webp(320), 'a-640.webp': webp(640), 'NOTICE.txt': 'x' });
+    expect(checkPhotos(d).errors).toEqual([]);
+  });
+
+  it('rejects a wrong name, a wrong size, a missing 320, a missing notice and an over-budget set', () => {
+    const d = photoFolder({
+      'a-640.webp': webp(640),
+      'b-320.webp': webp(320, 200),
+      'c-320.webp': webp(320, 320, 2000),
+      'photo.png': 'x',
+    });
+    const errors = checkPhotos(d, { file: 1000, total: 1500 }).errors.join('\n');
+    expect(errors).toContain('photo.png: must be named <photo>-<width>.webp');
+    expect(errors).toContain('b-320.webp: is 320 x 200, not a 320 px square');
+    expect(errors).toContain('a: the 320 px file is missing');
+    expect(errors).toContain('c-320.webp: 2.0 KB, over');
+    expect(errors).toContain('NOTICE.txt');
+    expect(errors).toContain('set: ');
   });
 });

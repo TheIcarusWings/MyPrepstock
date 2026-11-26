@@ -1,85 +1,93 @@
 {
-  "_status": "untranslated",
   "welcome": {
-    "title": "Know what you have, and how many days it lasts.",
-    "body": "Track your household's emergency supplies, see what to use before it expires, and check your cover against your target.",
-    "noAccount": { "lead": "No account needed.", "rest": "Open it and start." },
-    "offline": { "lead": "Works offline.", "rest": "Everything, every day." },
-    "private": { "lead": "Your inventory stays on this device.", "rest": "Only barcode lookups go online." },
-    "start": "Get started",
-    "footer": "Free and open source. No ads, no analytics."
+    "title": "Знайте, что у вас есть и на сколько дней этого хватит.",
+    "body": "Ведите учёт аварийных запасов вашей семьи, смотрите, что нужно использовать до конца срока годности, и сверяйте свой запас с целью.",
+    "noAccount": {
+      "lead": "Аккаунт не нужен.",
+      "rest": "Откройте и начинайте."
+    },
+    "offline": {
+      "lead": "Работает офлайн.",
+      "rest": "Всё и каждый день."
+    },
+    "private": {
+      "lead": "Ваши запасы остаются на этом устройстве.",
+      "rest": "В интернет уходят только поиски штрихкодов."
+    },
+    "start": "Начать",
+    "footer": "Бесплатно, с открытым исходным кодом. Без рекламы и аналитики."
   },
-  "step": "Step {step} of {total}",
+  "step": "Шаг {step} из {total}",
   "household": {
-    "title": "Your household",
-    "intro": "Used to work out how much water and food you need. You can change it at any time.",
-    "continue": "Continue"
+    "title": "Ваша семья",
+    "intro": "Нужна, чтобы рассчитать, сколько воды и еды вам требуется. Изменить можно в любой момент.",
+    "continue": "Далее"
   },
   "people": {
-    "title": "People",
+    "title": "Люди",
     "adults": {
-      "label": "Adults",
-      "detail": "{water} water and {kcal} a day each",
-      "less": "One adult fewer",
-      "more": "One adult more"
+      "label": "Взрослые",
+      "detail": "{water} воды и {kcal} в день на каждого",
+      "less": "На одного взрослого меньше",
+      "more": "На одного взрослого больше"
     },
     "children": {
-      "label": "Children",
-      "detail": "{water} water and {kcal} a day each",
-      "less": "One child fewer",
-      "more": "One child more"
+      "label": "Дети",
+      "detail": "{water} воды и {kcal} в день на каждого",
+      "less": "На одного ребёнка меньше",
+      "more": "На одного ребёнка больше"
     }
   },
   "pets": {
-    "title": "Pets",
-    "count": "{count, plural, =0 {No pets} one {# pet} other {# pets}}",
-    "type": "Pet {n}: type",
-    "dog": "Dog",
-    "cat": "Cat",
-    "other": "Other",
-    "water": "Water a day",
-    "food": "Food a day",
-    "add": "Add a pet",
-    "addAnother": "Add another pet",
-    "remove": "Remove pet",
-    "removeA11y": "Remove pet {n}",
-    "footDog": "Typical amounts for a medium dog. Change them to match yours.",
-    "footCat": "Typical amounts for a cat. Change them to match yours.",
-    "footOther": "Enter the amounts for your pet.",
-    "footMixed": "Amounts are pre-filled by type. Change them to match your pets."
+    "title": "Питомцы",
+    "count": "{count, plural, =0 {Нет питомцев} one {# питомец} few {# питомца} many {# питомцев} other {# питомца}}",
+    "type": "Питомец {n}: тип",
+    "dog": "Собака",
+    "cat": "Кошка",
+    "other": "Другое",
+    "water": "Воды в день",
+    "food": "Корма в день",
+    "add": "Добавить питомца",
+    "addAnother": "Добавить ещё питомца",
+    "remove": "Удалить питомца",
+    "removeA11y": "Удалить питомца {n}",
+    "footDog": "Типичные нормы для собаки среднего размера. Измените их под своего питомца.",
+    "footCat": "Типичные нормы для кошки. Измените их под свою.",
+    "footOther": "Укажите нормы для вашего питомца.",
+    "footMixed": "Нормы заполнены по типу питомца. Измените их под своих питомцев."
   },
   "target": {
-    "title": "Days to cover",
-    "a11y": "Target days",
-    "days": "{count, plural, one {# day} other {# days}}",
-    "custom": "Custom",
-    "customLabel": "Number of days",
-    "foot": "Three days (72 hours) is the usual minimum. A week gives a comfortable margin.",
-    "anepc": "ANEPC recommends a reserve for at least 2–3 days; many households aim for 7 or more.",
-    "viewSource": "View source",
-    "card": "Your target for {count, plural, one {# day} other {# days}}",
-    "water": "water, at {perDay} a day",
-    "food": "food, at {perDay} a day"
+    "title": "Цель в днях",
+    "a11y": "Цель в днях",
+    "days": "{count, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+    "custom": "Другое",
+    "customLabel": "Количество дней",
+    "foot": "Три дня (72 часа) — обычный минимум. Неделя даёт комфортный запас.",
+    "anepc": "ANEPC рекомендует иметь запас минимум на 2–3 дня; многие семьи рассчитывают на 7 дней и больше.",
+    "viewSource": "Открыть источник",
+    "card": "Ваша цель на {count, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+    "water": "воды, по {perDay} в день",
+    "food": "еды, по {perDay} в день"
   },
   "preferences": {
-    "title": "Preferences",
-    "intro": "Your country sets sensible defaults. Every value stays editable.",
-    "countrySection": "Country defaults",
-    "country": "Country",
-    "countrySheet": "Country",
-    "water": "Water per person, per day",
-    "waterA11y": "Water per person per day",
-    "waterLess": "Half a litre less",
-    "waterMore": "Half a litre more",
-    "essentials": "Essentials checklist",
-    "essentialsCount": "{count, plural, one {# item} other {# items}}",
-    "languageSection": "Language and units",
-    "language": "Language",
-    "languageSheet": "Language",
-    "units": "Units",
-    "metric": "Metric",
-    "imperial": "Imperial",
-    "remindersNote": "Reminders are offered later, when you save your first item with an expiry date.",
-    "finish": "Finish setup"
+    "title": "Предпочтения",
+    "intro": "Страна задаёт разумные значения по умолчанию. Любое значение можно изменить.",
+    "countrySection": "Значения для страны",
+    "country": "Страна",
+    "countrySheet": "Страна",
+    "water": "Воды на человека в день",
+    "waterA11y": "Воды на человека в день",
+    "waterLess": "На поллитра меньше",
+    "waterMore": "На поллитра больше",
+    "essentials": "Список необходимого",
+    "essentialsCount": "{count, plural, one {# пункт} few {# пункта} many {# пунктов} other {# пункта}}",
+    "languageSection": "Язык и единицы",
+    "language": "Язык",
+    "languageSheet": "Язык",
+    "units": "Единицы",
+    "metric": "Метрические",
+    "imperial": "Имперские",
+    "remindersNote": "Напоминания предложим позже, когда вы сохраните первый товар со сроком годности.",
+    "finish": "Завершить настройку"
   }
 }

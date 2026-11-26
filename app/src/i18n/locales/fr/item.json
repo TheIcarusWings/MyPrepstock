@@ -1,232 +1,231 @@
 {
-  "_status": "untranslated",
   "header": {
     "back": {
-      "label": "Inventory",
-      "a11y": "Back to Inventory"
+      "label": "Inventaire",
+      "a11y": "Retour à l’inventaire"
     },
     "edit": {
-      "label": "Edit",
-      "a11y": "Edit item"
+      "label": "Modifier",
+      "a11y": "Modifier l’article"
     }
   },
   "notFound": {
-    "title": "This item is not here any more",
-    "body": "It may have been deleted.",
-    "action": "Back to Inventory"
+    "title": "Cet article n’existe plus",
+    "body": "Il a peut-être été supprimé.",
+    "action": "Retour à l’inventaire"
   },
   "subtitle": {
-    "sealed": "sealed {unit}",
-    "kcalEach": "{kcal} kcal each"
+    "sealed": "{unit} scellé",
+    "kcalEach": "{kcal} kcal l’unité"
   },
   "tiles": {
-    "quantityWas": "{unit}, was {before}",
+    "quantityWas": "{unit}, avant {before}",
     "water": {
-      "days": "{days} days of water",
-      "none": "counted as water",
-      "was": "{days} days, was {before}"
+      "days": "{days} jours d’eau",
+      "none": "compté comme eau",
+      "was": "{days} jours, avant {before}"
     },
     "food": {
-      "days": "kcal · {days} days of food",
-      "none": "kcal counted",
-      "was": "kcal, was {before}"
+      "days": "kcal · {days} jours de nourriture",
+      "none": "kcal comptées",
+      "was": "kcal, avant {before}"
     },
     "petFood": {
-      "days": "{days} days of pet food",
-      "none": "counted as pet food",
-      "was": "{days} days, was {before}"
+      "days": "{days} jours de nourriture pour animaux",
+      "none": "compté comme nourriture pour animaux",
+      "was": "{days} jours, avant {before}"
     },
     "notCounted": {
-      "value": "Not counted",
-      "volume": "add the volume in Edit",
-      "kcal": "add the kcal in Edit",
-      "mass": "add the weight in Edit"
+      "value": "Non compté",
+      "volume": "ajoutez le volume dans Modifier",
+      "kcal": "ajoutez les kcal dans Modifier",
+      "mass": "ajoutez le poids dans Modifier"
     },
     "expiry": {
-      "label": "earliest expiry",
-      "refill": "earliest refill by",
-      "none": "No expiry"
+      "label": "péremption la plus proche",
+      "refill": "renouvellement au plus tard le",
+      "none": "Sans péremption"
     }
   },
   "use": {
     "group": {
-      "a11y": "Use from stock"
+      "a11y": "Utiliser du stock"
     },
     "stepper": {
-      "a11y": "Amount to use",
-      "less": "One fewer",
-      "more": "One more"
+      "a11y": "Quantité à utiliser",
+      "less": "Un de moins",
+      "more": "Un de plus"
     },
-    "button": "Use {quantity}",
+    "button": "Utiliser {quantity}",
     "helper": {
-      "expires": "Taken from the oldest batch first: {location}, expires {date}.",
-      "refill": "Taken from the oldest batch first: {location}, refill by {date}.",
-      "plain": "Taken from the oldest batch first: {location}.",
-      "many": "Taken from the oldest batches first: {list}.",
-      "part": "{quantity} from {location}"
+      "expires": "Prélevé d’abord sur le lot le plus ancien : {location}, périme le {date}.",
+      "refill": "Prélevé d’abord sur le lot le plus ancien : {location}, à renouveler avant le {date}.",
+      "plain": "Prélevé d’abord sur le lot le plus ancien : {location}.",
+      "many": "Prélevé d’abord sur les lots les plus anciens : {list}.",
+      "part": "{quantity} dans {location}"
     }
   },
   "batches": {
-    "title": "Batches · {count}",
-    "useFirst": "Use first",
-    "add": "Add batch",
+    "title": "Lots · {count}",
+    "useFirst": "À utiliser en premier",
+    "add": "Ajouter un lot",
     "edit": {
-      "a11y": "Edit batch: {summary}"
+      "a11y": "Modifier le lot : {summary}"
     },
-    "expires": "Expires {date}",
-    "expired": "Expired {date}",
-    "noExpiry": "No expiry",
-    "refillBy": "Refill by {date}",
-    "filledOn": "Filled {date}",
+    "expires": "Expire le {date}",
+    "expired": "Périmé le {date}",
+    "noExpiry": "Sans péremption",
+    "refillBy": "À renouveler avant le {date}",
+    "filledOn": "Rempli le {date}",
     "line": "{date} · {relative}",
-    "in": "{days, plural, =0 {today} one {in # day} other {in # days}}",
-    "ago": "{days, plural, one {# day ago} other {# days ago}}"
+    "in": "{days, plural, =0 {aujourd’hui} one {dans # jour} other {dans # jours}}",
+    "ago": "{days, plural, one {il y a # jour} other {il y a # jours}}"
   },
   "details": {
-    "title": "Details",
-    "barcode": "Barcode",
-    "brand": "Brand",
-    "countsToward": "Counts toward",
+    "title": "Détails",
+    "barcode": "Code-barres",
+    "brand": "Marque",
+    "countsToward": "Rôle",
     "counts": {
-      "water": "{category} · {volume} each",
-      "food": "{category} · {kcal} kcal each",
-      "petFood": "{category} · {mass} each",
-      "checklist": "Essentials checklist",
-      "notCounted": "Not counted yet"
+      "water": "{category} · {volume} l’unité",
+      "food": "{category} · {kcal} kcal l’unité",
+      "petFood": "{category} · {mass} l’unité",
+      "checklist": "Liste des indispensables",
+      "notCounted": "Pas encore compté"
     },
-    "size": "Size",
-    "energy": "Energy",
-    "energyValue": "{kcal} kcal per 100 {basis}",
-    "usualPlace": "Usual place",
-    "checklistItem": "Checklist item",
-    "expiryRule": "Expiry rule",
+    "size": "Contenance",
+    "energy": "Énergie",
+    "energyValue": "{kcal} kcal pour 100 {basis}",
+    "usualPlace": "Lieu habituel",
+    "checklistItem": "Article de la liste",
+    "expiryRule": "Règle de péremption",
     "rule": {
-      "sealed": "Sealed water uses the date on the label",
-      "selfFilled": "Self-filled water: refill {months, plural, one {# month} other {# months}} after filling"
+      "sealed": "L’eau scellée suit la date de l’étiquette",
+      "selfFilled": "Eau remplie par vos soins : à renouveler {months, plural, one {# mois} other {# mois}} après le remplissage"
     }
   },
   "off": {
-    "attribution": "Product name from {source}, saved on this device."
+    "attribution": "Nom du produit issu de {source}, enregistré sur cet appareil."
   },
   "notes": {
     "title": "Notes"
   },
   "history": {
-    "title": "History",
-    "added": "Added {quantity}",
-    "used": "Used {quantity}",
-    "replaced": "Replaced {quantity}",
-    "donated": "Donated {quantity}",
-    "discarded": "Removed {quantity}",
-    "refilled": "Refilled {quantity}",
-    "moved": "Moved {quantity}",
-    "adjusted": "Quantity corrected",
-    "imported": "Imported {quantity}",
+    "title": "Historique",
+    "added": "Ajouté : {quantity}",
+    "used": "Utilisé : {quantity}",
+    "replaced": "Remplacé : {quantity}",
+    "donated": "Donné : {quantity}",
+    "discarded": "Retiré : {quantity}",
+    "refilled": "Renouvelé : {quantity}",
+    "moved": "Déplacé : {quantity}",
+    "adjusted": "Quantité corrigée",
+    "imported": "Importé : {quantity}",
     "sub": {
-      "expires": "{location} · expires {date}",
-      "noExpiry": "{location} · no expiry",
-      "filled": "{location} · filled {date}",
-      "from": "From the {location} batch",
-      "moved": "From {from} to {location}",
+      "expires": "{location} · périme le {date}",
+      "noExpiry": "{location} · sans péremption",
+      "filled": "{location} · rempli le {date}",
+      "from": "Depuis le lot ({location})",
+      "moved": "De {from} vers {location}",
       "adjusted": "{location} · {before} → {after}"
     }
   },
   "suggestion": {
-    "title": "Details found for this barcode",
-    "body": "Tick what to fill in. Your own entries stay as they are unless you tick them.",
-    "name": "Name",
-    "brand": "Brand",
-    "size": "Size",
-    "energy": "Energy",
-    "use": "Use these",
-    "dismiss": "Dismiss"
+    "title": "Détails trouvés pour ce code-barres",
+    "body": "Cochez ce qu’il faut remplir. Vos propres saisies restent telles quelles, sauf si vous les cochez.",
+    "name": "Nom",
+    "brand": "Marque",
+    "size": "Contenance",
+    "energy": "Énergie",
+    "use": "Utiliser ces détails",
+    "dismiss": "Ignorer"
   },
   "toast": {
-    "used": "Used {quantity} × {name}",
-    "undoFailed": "Could not undo. The item changed.",
-    "edited": "Batch updated",
-    "merged": "Merged into your {location} batch",
-    "moved": "Moved to {location}",
-    "refilled": "Marked as refilled today",
-    "removed": "Removed the {location} batch",
-    "saveFailed": "Could not save. Free some space and try again."
+    "used": "Utilisé : {quantity} × {name}",
+    "undoFailed": "Impossible d’annuler. L’article a changé.",
+    "edited": "Lot mis à jour",
+    "merged": "Fusionné avec le lot existant ({location})",
+    "moved": "Déplacé vers {location}",
+    "refilled": "Marqué comme renouvelé aujourd’hui",
+    "removed": "Lot supprimé ({location})",
+    "saveFailed": "Enregistrement impossible. Libérez de l’espace et réessayez."
   },
   "batchSheet": {
-    "title": "Edit batch",
-    "save": "Save",
-    "quantity": "Quantity",
-    "expiry": "Expiry",
+    "title": "Modifier le lot",
+    "save": "Enregistrer",
+    "quantity": "Quantité",
+    "expiry": "Péremption",
     "expiryMode": {
-      "month": "Month",
-      "day": "Exact date",
-      "none": "No expiry"
+      "month": "Mois",
+      "day": "Date exacte",
+      "none": "Sans péremption"
     },
-    "filledOn": "Filled on",
-    "location": "Location",
+    "filledOn": "Rempli le",
+    "location": "Lieu",
     "refill": {
-      "title": "Refill",
-      "count": "Containers refilled",
-      "action": "Refilled today"
+      "title": "Renouvellement",
+      "count": "Récipients renouvelés",
+      "action": "Renouvelé aujourd’hui"
     },
     "remove": {
-      "action": "Remove batch",
-      "confirm": "Remove this batch? Its {quantity} will leave your stock.",
-      "yes": "Remove",
-      "keep": "Keep"
+      "action": "Supprimer le lot",
+      "confirm": "Supprimer ce lot ? Ses {quantity} sortiront de votre stock.",
+      "yes": "Supprimer",
+      "keep": "Conserver"
     },
     "error": {
-      "quantity": "Enter a whole number, 1 or more.",
-      "date": "Pick a valid date.",
-      "future": "The fill date cannot be in the future."
+      "quantity": "Saisissez un nombre entier, 1 ou plus.",
+      "date": "Choisissez une date valide.",
+      "future": "La date de remplissage ne peut pas être dans le futur."
     }
   },
   "editSheet": {
-    "title": "Edit item",
-    "save": "Save",
-    "name": "Name",
-    "brand": "Brand",
-    "barcode": "Barcode",
-    "category": "Category",
+    "title": "Modifier l’article",
+    "save": "Enregistrer",
+    "name": "Nom",
+    "brand": "Marque",
+    "barcode": "Code-barres",
+    "category": "Catégorie",
     "kind": "Type",
     "kindValue": {
-      "standard": "Standard item",
-      "waterContainer": "Self-filled water container"
+      "standard": "Article standard",
+      "waterContainer": "Récipient d’eau rempli par vos soins"
     },
-    "unit": "Counted in",
-    "unitLabel": "Unit name",
-    "volume": "Volume of one",
-    "volumeHint": "For example 1.5 L or 500 ml",
-    "mass": "Weight of one",
-    "massHint": "For example 120 g or 1 kg",
-    "kcalPerUnit": "Energy of one (kcal)",
-    "kcalPer100": "Energy per 100 g or 100 ml (kcal)",
-    "kcalBasis": "Per 100",
-    "usualPlace": "Usual place",
-    "noUsualPlace": "Ask each time",
-    "petType": "Pet food for",
-    "petTypeAny": "Any pet",
+    "unit": "Compté en",
+    "unitLabel": "Nom de l’unité",
+    "volume": "Volume d’une unité",
+    "volumeHint": "Par exemple 1,5 L ou 500 ml",
+    "mass": "Poids d’une unité",
+    "massHint": "Par exemple 120 g ou 1 kg",
+    "kcalPerUnit": "Énergie d’une unité (kcal)",
+    "kcalPer100": "Énergie pour 100 g ou 100 ml (kcal)",
+    "kcalBasis": "Pour 100",
+    "usualPlace": "Lieu habituel",
+    "noUsualPlace": "Demander à chaque fois",
+    "petType": "Nourriture pour",
+    "petTypeAny": "Tout animal",
     "pet": {
-      "dog": "Dogs",
-      "cat": "Cats",
-      "other": "Other pets"
+      "dog": "Chiens",
+      "cat": "Chats",
+      "other": "Autres animaux"
     },
-    "checklistItem": "Checklist item",
-    "noChecklistItem": "None",
+    "checklistItem": "Article de la liste",
+    "noChecklistItem": "Aucun",
     "notes": "Notes",
     "error": {
-      "name": "Enter a name of up to 120 characters.",
-      "brand": "Use up to 80 characters.",
-      "barcode": "Use 8 to 14 digits.",
-      "barcodeUsed": "This barcode belongs to {name}",
-      "barcodeUsedLink": "Open {name}",
-      "unitLabel": "Name the unit, up to 20 characters.",
-      "volumeMl": "Enter a size from 1 ml to 1,000 L, like 1.5 L.",
-      "massG": "Enter a weight from 1 g to 1,000 kg, like 250 g.",
-      "kcalPerUnit": "Enter whole kcal from 0 to 100,000.",
-      "kcalPer100": "Enter kcal from 0 to 900.",
-      "kcalBasis": "Choose per 100 g or per 100 ml.",
-      "notes": "Use up to 2,000 characters.",
-      "generic": "Check this field."
+      "name": "Saisissez un nom de 120 caractères au maximum.",
+      "brand": "Utilisez 80 caractères au maximum.",
+      "barcode": "Utilisez de 8 à 14 chiffres.",
+      "barcodeUsed": "Ce code-barres appartient à {name}",
+      "barcodeUsedLink": "Ouvrir {name}",
+      "unitLabel": "Nommez l’unité, 20 caractères au maximum.",
+      "volumeMl": "Saisissez une contenance de 1 ml à 1 000 L, par exemple 1,5 L.",
+      "massG": "Saisissez un poids de 1 g à 1 000 kg, par exemple 250 g.",
+      "kcalPerUnit": "Saisissez des kcal entières, de 0 à 100 000.",
+      "kcalPer100": "Saisissez des kcal de 0 à 900.",
+      "kcalBasis": "Choisissez pour 100 g ou pour 100 ml.",
+      "notes": "Utilisez 2 000 caractères au maximum.",
+      "generic": "Vérifiez ce champ."
     }
   }
 }

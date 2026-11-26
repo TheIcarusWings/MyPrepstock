@@ -18,17 +18,18 @@ const t = dicts[lang];
 const itemIds = ['jerrican', 'water', 'cans', 'buckets', 'stove', 'bag', 'aid', 'radio', 'dog'] as const;
 const cfg = {
   lang,
+  sp: t.sp,
   app: {
-    days: t.app.days, day: t.app.day, of: t.app.of, short: t.app.short, added: t.app.added,
+    days: t.app.days, day: t.app.day, dayForms: t.app.dayForms, of: t.app.of, shortFmt: t.app.shortFmt, added: t.app.added,
     waterFirst: t.app.waterFirst, foodFirst: t.app.foodFirst, targetMet: t.app.targetMet, metShort: t.app.metShort,
   },
   items: t.items,
   announceAdded: t.hero.announceAdded,
   announceReset: t.hero.announceReset,
   ready: {
-    days: t.ready.days, day: t.ready.day, waterFirst: t.ready.waterFirst, foodFirst: t.ready.foodFirst,
-    both: t.ready.both, met: t.ready.met, perDay: t.ready.perDay, target: t.ready.target,
-    shortBy: t.ready.shortBy, surplus: t.ready.surplus, tankLabel: t.ready.tankLabel,
+    days: t.ready.days, day: t.ready.day, dayForms: t.ready.dayForms, waterFirst: t.ready.waterFirst, foodFirst: t.ready.foodFirst,
+    both: t.ready.both, met: t.ready.met, perDayFmt: t.ready.perDayFmt, target: t.ready.target,
+    shortByFmt: t.ready.shortByFmt, surplus: t.ready.surplus, tankLabel: t.ready.tankLabel,
   },
   privacy: { on: t.privacy.ledgerOn, off: t.privacy.ledgerOff, lookupOn: t.privacy.lookupOn, lookupOff: t.privacy.lookupOff },
 };
@@ -107,7 +108,7 @@ const gapIcons = ['water', 'food', 'radio'];
         <div class="ready-main">
           <div class="counter" data-counter>
             <p class="counter-label">{t.ready.coveredFor}</p>
-            <p class="counter-num"><output data-c="num" aria-live="off">24</output><span data-c="unit">{t.ready.days}</span></p>
+            <p class="counter-num"><output data-c="num" aria-live="off">24</output><span data-c="unit">{t.ready.dayForms.many}</span></p>
             <div class="progress" aria-hidden="true"><i data-c="bar"></i></div>
             <p class="counter-target" data-c="target">{t.ready.target.replace('{n}', '30')}</p>
             <p class="counter-note" data-c="note" aria-live="polite">{t.ready.waterFirst}</p>

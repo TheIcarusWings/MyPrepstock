@@ -1,26 +1,29 @@
 {
-  "_status": "untranslated",
   "upgradeFailed": {
-    "title": "Could not update your data",
-    "body": "MyPrepstock could not finish updating the data saved on this phone. Nothing was deleted.",
-    "retry": "Retry",
-    "export": "Export what can be read",
-    "exportFailed": "Could not share the file"
+    "title": "No se pudieron actualizar tus datos",
+    "body": "MyPrepstock no pudo terminar de actualizar los datos guardados en este teléfono. No se ha borrado nada.",
+    "retry": "Reintentar",
+    "export": "Exportar lo que se pueda leer",
+    "exportFailed": "No se pudo compartir el archivo"
   },
   "newerVersion": {
-    "title": "This data was saved by a newer version",
-    "body": "Update MyPrepstock to open it."
+    "title": "Estos datos los guardó una versión más reciente",
+    "body": "Actualiza MyPrepstock para abrirlos."
   },
   "unavailable": {
-    "title": "Your browser is not letting MyPrepstock store data",
-    "body": "This happens in some private browsing windows. Open MyPrepstock in a normal window, or allow this site to store data."
+    "title": "Tu navegador no deja que MyPrepstock guarde datos",
+    "body": "Esto ocurre en algunas ventanas de navegación privada. Abre MyPrepstock en una ventana normal o permite que este sitio guarde datos."
   },
   "restore": {
-    "title": "We found a safety copy",
-    "summary": "From {date} · {products, plural, one {# product} other {# products}}, {batches, plural, one {# batch} other {# batches}}",
-    "body": "Your items were not found on this phone, but an automatic safety copy was.",
-    "restore": "Restore",
-    "startFresh": "Start fresh",
-    "failed": "Could not restore the safety copy. Try again, or start fresh."
+    "title": "Hemos encontrado una copia de seguridad",
+    "summary": "Del {date} · {products, plural, one {# producto} other {# productos}}, {batches, plural, one {# lote} other {# lotes}}",
+    "body": "No se encontraron tus artículos en este teléfono, pero sí una copia de seguridad automática.",
+    "restore": "Restaurar",
+    "startFresh": "Empezar de cero",
+    "failed": "No se pudo restaurar la copia de seguridad. Inténtalo de nuevo o empieza de cero.",
+    "confirmTitle": "¿Empezar sin tus artículos?",
+    "confirmBody": "La copia de seguridad se sustituirá en cuanto vuelvas a configurar la app, y después no se podrá restaurar.",
+    "confirmYes": "Empezar de cero igualmente",
+    "confirmNo": "Volver"
   }
 }

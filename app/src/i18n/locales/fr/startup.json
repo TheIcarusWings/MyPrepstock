@@ -1,26 +1,29 @@
 {
-  "_status": "untranslated",
   "upgradeFailed": {
-    "title": "Could not update your data",
-    "body": "MyPrepstock could not finish updating the data saved on this phone. Nothing was deleted.",
-    "retry": "Retry",
-    "export": "Export what can be read",
-    "exportFailed": "Could not share the file"
+    "title": "Impossible de mettre à jour vos données",
+    "body": "MyPrepstock n’a pas pu terminer la mise à jour des données enregistrées sur ce téléphone. Rien n’a été supprimé.",
+    "retry": "Réessayer",
+    "export": "Exporter ce qui est lisible",
+    "exportFailed": "Impossible de partager le fichier"
   },
   "newerVersion": {
-    "title": "This data was saved by a newer version",
-    "body": "Update MyPrepstock to open it."
+    "title": "Ces données ont été enregistrées par une version plus récente",
+    "body": "Mettez MyPrepstock à jour pour les ouvrir."
   },
   "unavailable": {
-    "title": "Your browser is not letting MyPrepstock store data",
-    "body": "This happens in some private browsing windows. Open MyPrepstock in a normal window, or allow this site to store data."
+    "title": "Votre navigateur ne permet pas à MyPrepstock d’enregistrer des données",
+    "body": "Cela arrive dans certaines fenêtres de navigation privée. Ouvrez MyPrepstock dans une fenêtre normale, ou autorisez ce site à enregistrer des données."
   },
   "restore": {
-    "title": "We found a safety copy",
-    "summary": "From {date} · {products, plural, one {# product} other {# products}}, {batches, plural, one {# batch} other {# batches}}",
-    "body": "Your items were not found on this phone, but an automatic safety copy was.",
-    "restore": "Restore",
-    "startFresh": "Start fresh",
-    "failed": "Could not restore the safety copy. Try again, or start fresh."
+    "title": "Une copie de sécurité a été trouvée",
+    "summary": "Du {date} · {products, plural, one {# produit} other {# produits}}, {batches, plural, one {# lot} other {# lots}}",
+    "body": "Vos articles sont introuvables sur ce téléphone, mais une copie de sécurité automatique existe.",
+    "restore": "Restaurer",
+    "startFresh": "Repartir de zéro",
+    "failed": "Impossible de restaurer la copie de sécurité. Réessayez, ou repartez de zéro.",
+    "confirmTitle": "Commencer sans vos articles ?",
+    "confirmBody": "La copie de sécurité sera remplacée dès que vous configurerez à nouveau l’app, et elle ne pourra plus être restaurée.",
+    "confirmYes": "Repartir de zéro quand même",
+    "confirmNo": "Retour"
   }
 }

@@ -1,232 +1,231 @@
 {
-  "_status": "untranslated",
   "header": {
     "back": {
-      "label": "Inventory",
-      "a11y": "Back to Inventory"
+      "label": "在庫",
+      "a11y": "在庫に戻る"
     },
     "edit": {
-      "label": "Edit",
-      "a11y": "Edit item"
+      "label": "編集",
+      "a11y": "アイテムを編集"
     }
   },
   "notFound": {
-    "title": "This item is not here any more",
-    "body": "It may have been deleted.",
-    "action": "Back to Inventory"
+    "title": "このアイテムはもうありません",
+    "body": "削除された可能性があります。",
+    "action": "在庫に戻る"
   },
   "subtitle": {
-    "sealed": "sealed {unit}",
-    "kcalEach": "{kcal} kcal each"
+    "sealed": "未開封・単位：{unit}",
+    "kcalEach": "1個あたり{kcal}kcal"
   },
   "tiles": {
-    "quantityWas": "{unit}, was {before}",
+    "quantityWas": "{unit}、変更前：{before}",
     "water": {
-      "days": "{days} days of water",
-      "none": "counted as water",
-      "was": "{days} days, was {before}"
+      "days": "水{days}日分",
+      "none": "水として集計",
+      "was": "{days}日分、変更前：{before}"
     },
     "food": {
-      "days": "kcal · {days} days of food",
-      "none": "kcal counted",
-      "was": "kcal, was {before}"
+      "days": "kcal・食料{days}日分",
+      "none": "kcalを集計",
+      "was": "kcal、変更前：{before}"
     },
     "petFood": {
-      "days": "{days} days of pet food",
-      "none": "counted as pet food",
-      "was": "{days} days, was {before}"
+      "days": "ペットフード{days}日分",
+      "none": "ペットフードとして集計",
+      "was": "{days}日分、変更前：{before}"
     },
     "notCounted": {
-      "value": "Not counted",
-      "volume": "add the volume in Edit",
-      "kcal": "add the kcal in Edit",
-      "mass": "add the weight in Edit"
+      "value": "未集計",
+      "volume": "「編集」で容量を追加",
+      "kcal": "「編集」でkcalを追加",
+      "mass": "「編集」で重さを追加"
     },
     "expiry": {
-      "label": "earliest expiry",
-      "refill": "earliest refill by",
-      "none": "No expiry"
+      "label": "最も早い期限",
+      "refill": "最も早い入れ替え期限",
+      "none": "期限なし"
     }
   },
   "use": {
     "group": {
-      "a11y": "Use from stock"
+      "a11y": "在庫から使う"
     },
     "stepper": {
-      "a11y": "Amount to use",
-      "less": "One fewer",
-      "more": "One more"
+      "a11y": "使う数量",
+      "less": "1つ減らす",
+      "more": "1つ増やす"
     },
-    "button": "Use {quantity}",
+    "button": "{quantity}を使う",
     "helper": {
-      "expires": "Taken from the oldest batch first: {location}, expires {date}.",
-      "refill": "Taken from the oldest batch first: {location}, refill by {date}.",
-      "plain": "Taken from the oldest batch first: {location}.",
-      "many": "Taken from the oldest batches first: {list}.",
-      "part": "{quantity} from {location}"
+      "expires": "古いロットから使います：{location}、期限{date}。",
+      "refill": "古いロットから使います：{location}、入れ替え期限{date}。",
+      "plain": "古いロットから使います：{location}。",
+      "many": "古いロットから順に使います：{list}。",
+      "part": "{location}から{quantity}"
     }
   },
   "batches": {
-    "title": "Batches · {count}",
-    "useFirst": "Use first",
-    "add": "Add batch",
+    "title": "ロット・{count}",
+    "useFirst": "先に使う",
+    "add": "ロットを追加",
     "edit": {
-      "a11y": "Edit batch: {summary}"
+      "a11y": "ロットを編集：{summary}"
     },
-    "expires": "Expires {date}",
-    "expired": "Expired {date}",
-    "noExpiry": "No expiry",
-    "refillBy": "Refill by {date}",
-    "filledOn": "Filled {date}",
-    "line": "{date} · {relative}",
-    "in": "{days, plural, =0 {today} one {in # day} other {in # days}}",
-    "ago": "{days, plural, one {# day ago} other {# days ago}}"
+    "expires": "期限：{date}",
+    "expired": "期限切れ：{date}",
+    "noExpiry": "期限なし",
+    "refillBy": "入れ替え期限：{date}",
+    "filledOn": "{date}に汲み置き",
+    "line": "{date}・{relative}",
+    "in": "{days, plural, =0 {今日} other {あと#日}}",
+    "ago": "{days, plural, other {#日前}}"
   },
   "details": {
-    "title": "Details",
-    "barcode": "Barcode",
-    "brand": "Brand",
-    "countsToward": "Counts toward",
+    "title": "詳細",
+    "barcode": "バーコード",
+    "brand": "ブランド",
+    "countsToward": "集計先",
     "counts": {
-      "water": "{category} · {volume} each",
-      "food": "{category} · {kcal} kcal each",
-      "petFood": "{category} · {mass} each",
-      "checklist": "Essentials checklist",
-      "notCounted": "Not counted yet"
+      "water": "{category}・1個あたり{volume}",
+      "food": "{category}・1個あたり{kcal}kcal",
+      "petFood": "{category}・1個あたり{mass}",
+      "checklist": "必須アイテムのチェックリスト",
+      "notCounted": "まだ集計されていません"
     },
-    "size": "Size",
-    "energy": "Energy",
-    "energyValue": "{kcal} kcal per 100 {basis}",
-    "usualPlace": "Usual place",
-    "checklistItem": "Checklist item",
-    "expiryRule": "Expiry rule",
+    "size": "サイズ",
+    "energy": "エネルギー",
+    "energyValue": "100{basis}あたり{kcal}kcal",
+    "usualPlace": "いつもの場所",
+    "checklistItem": "チェックリスト項目",
+    "expiryRule": "期限のルール",
     "rule": {
-      "sealed": "Sealed water uses the date on the label",
-      "selfFilled": "Self-filled water: refill {months, plural, one {# month} other {# months}} after filling"
+      "sealed": "未開封の水は、ラベルの日付に従います",
+      "selfFilled": "汲み置きの水：汲んでから{months, plural, other {#か月}}後に入れ替え"
     }
   },
   "off": {
-    "attribution": "Product name from {source}, saved on this device."
+    "attribution": "商品名の出典：{source}。この端末に保存されています。"
   },
   "notes": {
-    "title": "Notes"
+    "title": "メモ"
   },
   "history": {
-    "title": "History",
-    "added": "Added {quantity}",
-    "used": "Used {quantity}",
-    "replaced": "Replaced {quantity}",
-    "donated": "Donated {quantity}",
-    "discarded": "Removed {quantity}",
-    "refilled": "Refilled {quantity}",
-    "moved": "Moved {quantity}",
-    "adjusted": "Quantity corrected",
-    "imported": "Imported {quantity}",
+    "title": "履歴",
+    "added": "{quantity}を追加",
+    "used": "{quantity}を使用",
+    "replaced": "{quantity}を買い替え",
+    "donated": "{quantity}を寄付",
+    "discarded": "{quantity}を削除",
+    "refilled": "{quantity}を入れ替え",
+    "moved": "{quantity}を移動",
+    "adjusted": "数量を修正",
+    "imported": "{quantity}を読み込み",
     "sub": {
-      "expires": "{location} · expires {date}",
-      "noExpiry": "{location} · no expiry",
-      "filled": "{location} · filled {date}",
-      "from": "From the {location} batch",
-      "moved": "From {from} to {location}",
-      "adjusted": "{location} · {before} → {after}"
+      "expires": "{location}・期限{date}",
+      "noExpiry": "{location}・期限なし",
+      "filled": "{location}・{date}に汲み置き",
+      "from": "{location}のロットから",
+      "moved": "{from}から{location}へ",
+      "adjusted": "{location}・{before} → {after}"
     }
   },
   "suggestion": {
-    "title": "Details found for this barcode",
-    "body": "Tick what to fill in. Your own entries stay as they are unless you tick them.",
-    "name": "Name",
-    "brand": "Brand",
-    "size": "Size",
-    "energy": "Energy",
-    "use": "Use these",
-    "dismiss": "Dismiss"
+    "title": "このバーコードの詳細が見つかりました",
+    "body": "反映する項目にチェックを入れてください。ご自身で入力した内容は、チェックしない限りそのままです。",
+    "name": "名前",
+    "brand": "ブランド",
+    "size": "サイズ",
+    "energy": "エネルギー",
+    "use": "反映する",
+    "dismiss": "閉じる"
   },
   "toast": {
-    "used": "Used {quantity} × {name}",
-    "undoFailed": "Could not undo. The item changed.",
-    "edited": "Batch updated",
-    "merged": "Merged into your {location} batch",
-    "moved": "Moved to {location}",
-    "refilled": "Marked as refilled today",
-    "removed": "Removed the {location} batch",
-    "saveFailed": "Could not save. Free some space and try again."
+    "used": "{quantity} × {name}を使いました",
+    "undoFailed": "元に戻せませんでした。アイテムが変更されています。",
+    "edited": "ロットを更新しました",
+    "merged": "{location}のロットにまとめました",
+    "moved": "{location}へ移動しました",
+    "refilled": "今日入れ替えたものとして記録しました",
+    "removed": "{location}のロットを削除しました",
+    "saveFailed": "保存できませんでした。空き容量を確保してから、もう一度お試しください。"
   },
   "batchSheet": {
-    "title": "Edit batch",
-    "save": "Save",
-    "quantity": "Quantity",
-    "expiry": "Expiry",
+    "title": "ロットを編集",
+    "save": "保存",
+    "quantity": "数量",
+    "expiry": "期限",
     "expiryMode": {
-      "month": "Month",
-      "day": "Exact date",
-      "none": "No expiry"
+      "month": "月",
+      "day": "日付を指定",
+      "none": "期限なし"
     },
-    "filledOn": "Filled on",
-    "location": "Location",
+    "filledOn": "汲んだ日",
+    "location": "保管場所",
     "refill": {
-      "title": "Refill",
-      "count": "Containers refilled",
-      "action": "Refilled today"
+      "title": "入れ替え",
+      "count": "入れ替えた容器の数",
+      "action": "今日入れ替えた"
     },
     "remove": {
-      "action": "Remove batch",
-      "confirm": "Remove this batch? Its {quantity} will leave your stock.",
-      "yes": "Remove",
-      "keep": "Keep"
+      "action": "ロットを削除",
+      "confirm": "このロットを削除しますか？{quantity}が在庫から外れます。",
+      "yes": "削除",
+      "keep": "残す"
     },
     "error": {
-      "quantity": "Enter a whole number, 1 or more.",
-      "date": "Pick a valid date.",
-      "future": "The fill date cannot be in the future."
+      "quantity": "1以上の整数を入力してください。",
+      "date": "有効な日付を選んでください。",
+      "future": "汲んだ日を未来の日付にはできません。"
     }
   },
   "editSheet": {
-    "title": "Edit item",
-    "save": "Save",
-    "name": "Name",
-    "brand": "Brand",
-    "barcode": "Barcode",
-    "category": "Category",
-    "kind": "Type",
+    "title": "アイテムを編集",
+    "save": "保存",
+    "name": "名前",
+    "brand": "ブランド",
+    "barcode": "バーコード",
+    "category": "カテゴリ",
+    "kind": "種類",
     "kindValue": {
-      "standard": "Standard item",
-      "waterContainer": "Self-filled water container"
+      "standard": "通常のアイテム",
+      "waterContainer": "汲み置き用の水の容器"
     },
-    "unit": "Counted in",
-    "unitLabel": "Unit name",
-    "volume": "Volume of one",
-    "volumeHint": "For example 1.5 L or 500 ml",
-    "mass": "Weight of one",
-    "massHint": "For example 120 g or 1 kg",
-    "kcalPerUnit": "Energy of one (kcal)",
-    "kcalPer100": "Energy per 100 g or 100 ml (kcal)",
-    "kcalBasis": "Per 100",
-    "usualPlace": "Usual place",
-    "noUsualPlace": "Ask each time",
-    "petType": "Pet food for",
-    "petTypeAny": "Any pet",
+    "unit": "数える単位",
+    "unitLabel": "単位の名前",
+    "volume": "1個あたりの容量",
+    "volumeHint": "例：1.5L、500ml",
+    "mass": "1個あたりの重さ",
+    "massHint": "例：120g、1kg",
+    "kcalPerUnit": "1個あたりのエネルギー（kcal）",
+    "kcalPer100": "100gまたは100mlあたりのエネルギー（kcal）",
+    "kcalBasis": "100あたり",
+    "usualPlace": "いつもの場所",
+    "noUsualPlace": "毎回確認する",
+    "petType": "対象のペット",
+    "petTypeAny": "どのペットでも",
     "pet": {
-      "dog": "Dogs",
-      "cat": "Cats",
-      "other": "Other pets"
+      "dog": "犬",
+      "cat": "猫",
+      "other": "その他のペット"
     },
-    "checklistItem": "Checklist item",
-    "noChecklistItem": "None",
-    "notes": "Notes",
+    "checklistItem": "チェックリスト項目",
+    "noChecklistItem": "なし",
+    "notes": "メモ",
     "error": {
-      "name": "Enter a name of up to 120 characters.",
-      "brand": "Use up to 80 characters.",
-      "barcode": "Use 8 to 14 digits.",
-      "barcodeUsed": "This barcode belongs to {name}",
-      "barcodeUsedLink": "Open {name}",
-      "unitLabel": "Name the unit, up to 20 characters.",
-      "volumeMl": "Enter a size from 1 ml to 1,000 L, like 1.5 L.",
-      "massG": "Enter a weight from 1 g to 1,000 kg, like 250 g.",
-      "kcalPerUnit": "Enter whole kcal from 0 to 100,000.",
-      "kcalPer100": "Enter kcal from 0 to 900.",
-      "kcalBasis": "Choose per 100 g or per 100 ml.",
-      "notes": "Use up to 2,000 characters.",
-      "generic": "Check this field."
+      "name": "120文字以内で名前を入力してください。",
+      "brand": "80文字以内で入力してください。",
+      "barcode": "8〜14桁の数字を入力してください。",
+      "barcodeUsed": "このバーコードは{name}に使われています",
+      "barcodeUsedLink": "{name}を開く",
+      "unitLabel": "20文字以内で単位の名前を付けてください。",
+      "volumeMl": "1mlから1,000Lまでの大きさを入力してください（例：1.5L）。",
+      "massG": "1gから1,000kgまでの重さを入力してください（例：250g）。",
+      "kcalPerUnit": "0から100,000までの整数でkcalを入力してください。",
+      "kcalPer100": "0から900までのkcalを入力してください。",
+      "kcalBasis": "100gあたりか100mlあたりかを選んでください。",
+      "notes": "2,000文字以内で入力してください。",
+      "generic": "この項目を確認してください。"
     }
   }
 }

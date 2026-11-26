@@ -32,35 +32,109 @@ export interface LanguageInfo {
   script: Script;
   /** Text direction. Every v1 language is left to right; kept for a future RTL language. */
   dir: 'ltr' | 'rtl';
+  /**
+   * True once a native speaker has reviewed the translation. Until then Settings → Language shows
+   * a "community review welcome" note while the language is active. Set it when a review lands.
+   */
+  reviewed: boolean;
 }
 
 export const LANGUAGE_INFO: Readonly<Record<Language, LanguageInfo>> = {
-  en: { code: 'en', nativeName: 'English', bcp47: 'en-GB', script: 'latin', dir: 'ltr' },
+  en: {
+    code: 'en',
+    nativeName: 'English',
+    bcp47: 'en-GB',
+    script: 'latin',
+    dir: 'ltr',
+    reviewed: true,
+  },
   'pt-PT': {
     code: 'pt-PT',
     nativeName: 'Português (Portugal)',
     bcp47: 'pt-PT',
     script: 'latin',
     dir: 'ltr',
+    reviewed: true,
   },
-  es: { code: 'es', nativeName: 'Español', bcp47: 'es-ES', script: 'latin', dir: 'ltr' },
-  fr: { code: 'fr', nativeName: 'Français', bcp47: 'fr-FR', script: 'latin', dir: 'ltr' },
-  de: { code: 'de', nativeName: 'Deutsch', bcp47: 'de-DE', script: 'latin', dir: 'ltr' },
-  it: { code: 'it', nativeName: 'Italiano', bcp47: 'it-IT', script: 'latin', dir: 'ltr' },
-  pl: { code: 'pl', nativeName: 'Polski', bcp47: 'pl-PL', script: 'latin', dir: 'ltr' },
-  ru: { code: 'ru', nativeName: 'Русский', bcp47: 'ru-RU', script: 'cyrillic', dir: 'ltr' },
-  ja: { code: 'ja', nativeName: '日本語', bcp47: 'ja-JP', script: 'cjk', dir: 'ltr' },
+  es: {
+    code: 'es',
+    nativeName: 'Español',
+    bcp47: 'es-ES',
+    script: 'latin',
+    dir: 'ltr',
+    reviewed: false,
+  },
+  fr: {
+    code: 'fr',
+    nativeName: 'Français',
+    bcp47: 'fr-FR',
+    script: 'latin',
+    dir: 'ltr',
+    reviewed: false,
+  },
+  de: {
+    code: 'de',
+    nativeName: 'Deutsch',
+    bcp47: 'de-DE',
+    script: 'latin',
+    dir: 'ltr',
+    reviewed: false,
+  },
+  it: {
+    code: 'it',
+    nativeName: 'Italiano',
+    bcp47: 'it-IT',
+    script: 'latin',
+    dir: 'ltr',
+    reviewed: false,
+  },
+  pl: {
+    code: 'pl',
+    nativeName: 'Polski',
+    bcp47: 'pl-PL',
+    script: 'latin',
+    dir: 'ltr',
+    reviewed: false,
+  },
+  ru: {
+    code: 'ru',
+    nativeName: 'Русский',
+    bcp47: 'ru-RU',
+    script: 'cyrillic',
+    dir: 'ltr',
+    reviewed: false,
+  },
+  ja: {
+    code: 'ja',
+    nativeName: '日本語',
+    bcp47: 'ja-JP',
+    script: 'cjk',
+    dir: 'ltr',
+    reviewed: false,
+  },
   'zh-Hans': {
     code: 'zh-Hans',
     nativeName: '简体中文',
     bcp47: 'zh-Hans-CN',
     script: 'cjk',
     dir: 'ltr',
+    reviewed: false,
   },
 };
 
-/** The languages a build offers when nothing else is configured: the two with real translations. */
-export const SHIPPED_LANGUAGES: readonly Language[] = ['en', 'pt-PT'];
+/** The languages whose files are bundled with the app shell and precached; the rest are lazy packs. */
+export const BUNDLED_LANGUAGES: readonly Language[] = ['en', 'pt-PT'];
+
+/**
+ * The languages a build offers when `VITE_LANGS` is not set: all ten (owner decision, 25 Nov 2026).
+ * A production build still drops any locale marked untranslated (scripts/language-packs.ts).
+ */
+export const SHIPPED_LANGUAGES: readonly Language[] = LANGUAGE_CODES;
+
+/** Whether the "community review welcome" note shows for a language (not yet reviewed). */
+export function needsCommunityReview(language: Language): boolean {
+  return !LANGUAGE_INFO[language].reviewed;
+}
 
 export function isLanguageCode(value: unknown): value is Language {
   return typeof value === 'string' && (LANGUAGE_CODES as readonly string[]).includes(value);
@@ -102,7 +176,7 @@ export function matchLanguage(
 
 /**
  * Parses a `VITE_LANGS` value ("en,pt-PT,de" or "all") into the languages a build offers, in
- * `LANGUAGE_CODES` order. English is always included; unknown codes are ignored; empty → shipped.
+ * `LANGUAGE_CODES` order. English is always included; unknown codes are ignored; empty → the default (all ten).
  */
 export function parseLanguageList(spec: string | undefined): Language[] {
   const raw = (spec ?? '').trim();

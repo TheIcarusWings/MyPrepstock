@@ -72,3 +72,9 @@ MyPrepstock is free software, licensed under the
 [additional permission](LICENSE-APPSTORE-EXCEPTION.md) that allows
 distribution through app stores such as the Apple App Store, as long as the
 source stays freely available.
+
+The gear photographs in the app and on the website are AI-generated images.
+They are not GPL: they are recorded as generated third-party assets, with the
+tool, date, prompts and terms, in
+[`app/src/ui/illustrations/photo-assets/NOTICE.txt`](app/src/ui/illustrations/photo-assets/NOTICE.txt)
+and [`docs/site/gear-originals/SOURCES.md`](docs/site/gear-originals/SOURCES.md).

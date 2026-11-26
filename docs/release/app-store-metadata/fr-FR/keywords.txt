@@ -1,0 +1,1 @@
+prepper,garde-manger,péremption,inventaire,eau,nourriture,pharmacie,code-barres,stock,provisions

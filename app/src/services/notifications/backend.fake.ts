@@ -17,12 +17,17 @@ export interface FakeNotificationOptions {
 export interface FakeNotificationBackend extends NotificationBackend {
   /** Pending notifications by id. */
   readonly pending: Map<number, ScheduledItem>;
+  /** Notifications shown in the tray (a test moves pending ones here with `deliver`). */
+  readonly delivered: Map<number, ScheduledItem>;
   readonly calls: {
     scheduled: number[][];
     cancelled: number[][];
     requests: number;
+    clearedDelivered: number;
   };
   setPermission(permission: NotificationPermission): void;
+  /** Simulates the OS showing a pending notification. */
+  deliver(id: number): void;
   /** Simulates the user tapping a notification. */
   tap(extra: NotificationExtra): void;
 }
@@ -36,10 +41,17 @@ export function createFakeNotificationBackend(
     : 'unsupported';
   const pending = new Map<number, ScheduledItem>();
   const listeners = new Set<(extra: NotificationExtra) => void>();
-  const calls: FakeNotificationBackend['calls'] = { scheduled: [], cancelled: [], requests: 0 };
+  const delivered = new Map<number, ScheduledItem>();
+  const calls: FakeNotificationBackend['calls'] = {
+    scheduled: [],
+    cancelled: [],
+    requests: 0,
+    clearedDelivered: 0,
+  };
   return {
     supportsSystemNotifications: supports,
     pending,
+    delivered,
     calls,
     async checkPermission() {
       return permission;
@@ -62,6 +74,16 @@ export function createFakeNotificationBackend(
     async cancel(ids) {
       calls.cancelled.push([...ids]);
       for (const id of ids) pending.delete(id);
+    },
+    async clearDelivered() {
+      calls.clearedDelivered += 1;
+      delivered.clear();
+    },
+    deliver(id) {
+      const item = pending.get(id);
+      if (!item) return;
+      pending.delete(id);
+      delivered.set(id, item);
     },
     onAction(cb) {
       listeners.add(cb);

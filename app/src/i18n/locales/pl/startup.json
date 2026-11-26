@@ -1,26 +1,29 @@
 {
-  "_status": "untranslated",
   "upgradeFailed": {
-    "title": "Could not update your data",
-    "body": "MyPrepstock could not finish updating the data saved on this phone. Nothing was deleted.",
-    "retry": "Retry",
-    "export": "Export what can be read",
-    "exportFailed": "Could not share the file"
+    "title": "Nie udało się zaktualizować danych",
+    "body": "MyPrepstock nie dokończył aktualizacji danych zapisanych na tym telefonie. Nic nie zostało usunięte.",
+    "retry": "Spróbuj ponownie",
+    "export": "Eksportuj to, co da się odczytać",
+    "exportFailed": "Nie udało się udostępnić pliku"
   },
   "newerVersion": {
-    "title": "This data was saved by a newer version",
-    "body": "Update MyPrepstock to open it."
+    "title": "Te dane zapisała nowsza wersja",
+    "body": "Zaktualizuj MyPrepstock, aby je otworzyć."
   },
   "unavailable": {
-    "title": "Your browser is not letting MyPrepstock store data",
-    "body": "This happens in some private browsing windows. Open MyPrepstock in a normal window, or allow this site to store data."
+    "title": "Przeglądarka nie pozwala MyPrepstock zapisywać danych",
+    "body": "Tak bywa w niektórych oknach prywatnych. Otwórz MyPrepstock w zwykłym oknie albo zezwól tej stronie na zapisywanie danych."
   },
   "restore": {
-    "title": "We found a safety copy",
-    "summary": "From {date} · {products, plural, one {# product} other {# products}}, {batches, plural, one {# batch} other {# batches}}",
-    "body": "Your items were not found on this phone, but an automatic safety copy was.",
-    "restore": "Restore",
-    "startFresh": "Start fresh",
-    "failed": "Could not restore the safety copy. Try again, or start fresh."
+    "title": "Znaleziono kopię bezpieczeństwa",
+    "summary": "Z dnia {date} · {products, plural, one {# produkt} few {# produkty} many {# produktów} other {# produktu}}, {batches, plural, one {# partia} few {# partie} many {# partii} other {# partii}}",
+    "body": "Nie znaleziono Twoich pozycji na tym telefonie, ale jest automatyczna kopia bezpieczeństwa.",
+    "restore": "Przywróć",
+    "startFresh": "Zacznij od zera",
+    "failed": "Nie udało się przywrócić kopii. Spróbuj ponownie albo zacznij od zera.",
+    "confirmTitle": "Zacząć bez Twoich pozycji?",
+    "confirmBody": "Kopia bezpieczeństwa zostanie zastąpiona, gdy tylko ponownie skonfigurujesz aplikację, i potem nie będzie można jej przywrócić.",
+    "confirmYes": "Mimo to zacznij od zera",
+    "confirmNo": "Wróć"
   }
 }

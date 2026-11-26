@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // The top-ups of docs/architecture.md 10.3.4: app start, resume, data change (debounced 2 s),
-// settings change (immediately), local midnight and the reminder time while the app is open.
+// settings change (immediately), local midnight and the reminder time while the app is open, and a
+// time-zone change (checked on resume and every minute while the app is open; M1).
 // Reboot needs no code: the plugin restores its alarms on Android and iOS keeps pending requests;
 // the next app open reconciles. Returns a stop function.
 import { observe } from '../../data/live';
@@ -43,12 +44,23 @@ export function msUntilNextTick(
   return Math.max(1000, next - now + 1000);
 }
 
+/** How often the open app checks for a time-zone change. */
+export const ZONE_CHECK_MS = 60_000;
+
 export function attachNotificationTriggers(
   platform: Pick<PlatformService, 'onResume'>,
   scheduler: NotificationScheduler,
   time: LocalTime = deviceLocalTime,
 ): () => void {
   const stops: Array<() => void> = [];
+  let zone = time.zone?.() ?? null;
+  // A zone change also moves midnight and the reminder time: re-plan and re-arm the timer.
+  const checkZone = (): boolean => {
+    const now = time.zone?.() ?? null;
+    if (now === zone) return false;
+    zone = now;
+    return true;
+  };
   let timer: ReturnType<typeof setTimeout> | null = null;
   let notificationTime = '09:00';
   const arm = () => {
@@ -69,10 +81,21 @@ export function attachNotificationTriggers(
   stops.push(
     platform.onResume(() => {
       // The permission may have changed in the system settings: the reconcile reads it again.
+      // The scheduler itself compares the zone with the one it scheduled in.
+      checkZone();
       void scheduler.reconcile('resume');
       arm();
     }),
   );
+
+  if (time.zone) {
+    const minute = setInterval(() => {
+      if (!checkZone()) return;
+      void scheduler.reconcile('zoneChange');
+      arm();
+    }, ZONE_CHECK_MS);
+    stops.push(() => clearInterval(minute));
+  }
 
   // Data: batches, products, kit reviews. The first value is the state at start (already planned).
   let first = true;

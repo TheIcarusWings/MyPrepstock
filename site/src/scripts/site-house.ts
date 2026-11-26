@@ -1,6 +1,6 @@
 // Home page behaviour: the shared parts come from common.ts; this file runs the house demo.
 // The 3D scene is a separate chunk loaded on first interaction, never under reduced motion or Save-Data.
-import { $, $$, cfg, currentTheme, f1, fi, fl, reduce, themeHooks } from './common';
+import { $, $$, cfg, currentTheme, dayWord, f1, fi, fl, reduce, SP, themeHooks, tpl } from './common';
 import type { HouseApi, PlaceId } from './house';
 
 // Places open one at a time; logging what is stored there updates the dashboard.
@@ -46,19 +46,19 @@ if (hero && cfg) {
     const t = totals();
     const days = Math.floor(Math.min(t.wd, t.fd) + 1e-9);
     d('days').textContent = String(days);
-    d('unit').textContent = days === 1 ? a.day : a.days;
+    d('unit').textContent = dayWord(days, a);
     $$('i', d('bar')).forEach((el, i) => el.classList.toggle('f', i < days));
     d('note').textContent = Math.min(t.wd, t.fd) >= TARGET ? a.targetMet
       : t.wd <= t.fd ? a.waterFirst.replace('{n}', fl(Math.floor(t.fd * 10 + 1e-9) / 10))
       : a.foodFirst.replace('{n}', fl(Math.floor(t.wd * 10 + 1e-9) / 10));
-    d('wd').textContent = `${f1(t.wd)} ${a.days}`;
-    d('fd').textContent = `${f1(t.fd)} ${a.days}`;
+    d('wd').textContent = `${f1(t.wd)}${SP}${a.days}`;
+    d('fd').textContent = `${f1(t.fd)}${SP}${a.days}`;
     (d('wm') as HTMLElement).style.width = Math.min(100, (t.l / NEED_L) * 100) + '%';
     (d('fm') as HTMLElement).style.width = Math.min(100, (t.kcal / NEED_KCAL) * 100) + '%';
     d('wv').textContent = `${fl(t.l)} L ${a.of} ${NEED_L} L`;
-    d('ws').textContent = t.l >= NEED_L ? a.metShort : `${fl(NEED_L - t.l)} L ${a.short}`;
+    d('ws').textContent = t.l >= NEED_L ? a.metShort : tpl(a.shortFmt, 'amount', `${fl(NEED_L - t.l)} L`);
     d('fv').textContent = `${fi(t.kcal)} ${a.of} ${fi(NEED_KCAL)} kcal`;
-    d('fs').textContent = t.kcal >= NEED_KCAL ? a.metShort : `${fi(NEED_KCAL - t.kcal)} kcal ${a.short}`;
+    d('fs').textContent = t.kcal >= NEED_KCAL ? a.metShort : tpl(a.shortFmt, 'amount', `${fi(NEED_KCAL - t.kcal)} kcal`);
     d('dog').textContent = String(Math.round(t.kg / 0.25));
     d('dogd').textContent = a.dogDetail.replace('{kg}', fl(t.kg));
     d('ess').textContent = `${t.ess} ${a.of} 8`;

@@ -1,62 +1,61 @@
 {
-  "_status": "untranslated",
-  "title": "Emergency supplies inventory",
-  "docTitle": "MyPrepstock inventory sheet",
+  "title": "Spis zapasów awaryjnych",
+  "docTitle": "Arkusz spisu MyPrepstock",
   "header": {
-    "household": "Household: {household} · Target: {days, plural, one {# day} other {# days}} · Printed {date}",
-    "water": "Water {stock} of {target} L",
-    "food": "Food {stock} of {target} kcal",
-    "daysPart": "({value} days)",
-    "counts": "{products, plural, one {# product} other {# products}}, {batches, plural, one {# batch} other {# batches}}"
+    "household": "Gospodarstwo domowe: {household} · Cel: {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} · Wydrukowano {date}",
+    "water": "Woda {stock} z {target} L",
+    "food": "Żywność {stock} z {target} kcal",
+    "daysPart": "({value} dni)",
+    "counts": "{products, plural, one {# produkt} few {# produkty} many {# produktów} other {# produktu}}, {batches, plural, one {# partia} few {# partie} many {# partii} other {# partii}}"
   },
   "household": {
-    "adults": "{count, plural, one {# adult} other {# adults}}",
-    "children": "{count, plural, one {# child} other {# children}}",
-    "dog": "{count, plural, one {# dog} other {# dogs}}",
-    "cat": "{count, plural, one {# cat} other {# cats}}",
-    "otherPet": "{count, plural, one {# other pet} other {# other pets}}"
+    "adults": "{count, plural, one {# dorosły} few {# dorosłych} many {# dorosłych} other {# dorosłego}}",
+    "children": "{count, plural, one {# dziecko} few {# dzieci} many {# dzieci} other {# dziecka}}",
+    "dog": "{count, plural, one {# pies} few {# psy} many {# psów} other {# psa}}",
+    "cat": "{count, plural, one {# kot} few {# koty} many {# kotów} other {# kota}}",
+    "otherPet": "{count, plural, one {# inne zwierzę} few {# inne zwierzęta} many {# innych zwierząt} other {# innego zwierzęcia}}"
   },
   "legend": {
-    "expired": "EXPIRED",
-    "soon": "SOON",
-    "expiredText": "past its date.",
-    "soonText": "within {days, plural, one {# day} other {# days}}.",
-    "tick": "Tick the box once you have seen the item and checked the quantity. Correct by hand, then update the app."
+    "expired": "PO TERMINIE",
+    "soon": "WKRÓTCE",
+    "expiredText": "termin ważności minął.",
+    "soonText": "w ciągu {days, plural, one {# dnia} few {# dni} many {# dni} other {# dnia}}.",
+    "tick": "Zaznacz pole, gdy zobaczysz pozycję i sprawdzisz ilość. Popraw odręcznie, a potem zaktualizuj aplikację."
   },
   "columns": {
-    "item": "Item",
-    "qty": "Qty",
-    "unit": "Unit",
-    "expiry": "Expiry",
+    "item": "Pozycja",
+    "qty": "Ilość",
+    "unit": "Jedn.",
+    "expiry": "Ważność",
     "status": "Status",
-    "check": "Check"
+    "check": "Sprawdź"
   },
   "row": {
-    "selfFilled": "{name} (self-filled {date})",
-    "noExpiry": "No expiry",
-    "refillBy": "Refill by {date}"
+    "selfFilled": "{name} (napełniono samodzielnie {date})",
+    "noExpiry": "Bez terminu",
+    "refillBy": "Wymiana do {date}"
   },
   "missing": {
-    "title": "Missing from the essentials checklist",
-    "item": "{label} ({have} of {needed})"
+    "title": "Brakuje na liście podstawowych rzeczy",
+    "item": "{label} ({have} z {needed})"
   },
   "footer": {
-    "madeWith": "Made with MyPrepstock on this phone.",
-    "off": "Product names from Open Food Facts (ODbL).",
-    "page": "Page {page} of {pages}"
+    "madeWith": "Wykonano w MyPrepstock na tym telefonie.",
+    "off": "Nazwy produktów z Open Food Facts (ODbL).",
+    "page": "Strona {page} z {pages}"
   },
   "page": {
-    "intro": "Creates an A4 PDF of everything you have, grouped by storage location, with a box to tick as you check each item. It is made on this phone and needs no connection.",
-    "create": "Create PDF",
-    "working": "Creating the PDF…",
-    "shared": "The PDF was shared.",
-    "saved": "The PDF was saved to your downloads.",
-    "failed": "Could not create the PDF. Try again.",
-    "introPrint": "Prepares an A4 sheet of everything you have, grouped by storage location, with a box to tick as you check each item. Print it, or save it as a PDF from the print dialog. It is made on this phone and needs no connection.",
-    "print": "Print or save as PDF",
-    "printing": "Preparing the sheet…",
-    "printOpened": "The print dialog opened. Choose “Save as PDF” to keep a file.",
-    "htmlShared": "The sheet was shared as a web page. Open it in a browser to print it or save it as a PDF.",
-    "htmlSaved": "The sheet was saved to your downloads as a web page. Open it to print it or save it as a PDF."
+    "intro": "Tworzy PDF w formacie A4 ze wszystkim, co masz, pogrupowany według miejsc przechowywania, z polem do zaznaczania przy sprawdzaniu każdej pozycji. Powstaje na tym telefonie i nie wymaga połączenia.",
+    "create": "Utwórz PDF",
+    "working": "Tworzenie PDF…",
+    "shared": "PDF został udostępniony.",
+    "saved": "PDF został zapisany w pobranych.",
+    "failed": "Nie udało się utworzyć PDF. Spróbuj ponownie.",
+    "introPrint": "Przygotowuje arkusz A4 ze wszystkim, co masz, pogrupowany według miejsc przechowywania, z polem do zaznaczania przy sprawdzaniu każdej pozycji. Wydrukuj go albo zapisz jako PDF w oknie drukowania. Powstaje na tym telefonie i nie wymaga połączenia.",
+    "print": "Drukuj lub zapisz jako PDF",
+    "printing": "Przygotowywanie arkusza…",
+    "printOpened": "Otwarto okno drukowania. Wybierz „Zapisz jako PDF”, aby zachować plik.",
+    "htmlShared": "Arkusz został udostępniony jako strona internetowa. Otwórz go w przeglądarce, aby wydrukować lub zapisać jako PDF.",
+    "htmlSaved": "Arkusz został zapisany w pobranych jako strona internetowa. Otwórz go, aby wydrukować lub zapisać jako PDF."
   }
 }

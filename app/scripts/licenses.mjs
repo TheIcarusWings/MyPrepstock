@@ -20,6 +20,18 @@ const BUNDLED_EXTRAS = [
   },
 ];
 
+/**
+ * The hero photographs (src/ui/illustrations/photo-assets, docs/architecture.md 13.6). They are
+ * generated third-party assets, not GPL: see NOTICE.txt in that folder. The link is the record of
+ * the prompts.
+ */
+const GENERATED_PHOTOS = {
+  name: 'Gear photographs (AI-generated with the Grok CLI image_gen tool, 25 Nov 2026)',
+  version: '',
+  license: 'Generated third-party asset, not GPL; commercial use under the tool\u2019s terms',
+  url: 'https://github.com/TheIcarusWings/MyPrepstock/blob/main/docs/site/gear-originals/SOURCES.md',
+};
+
 /** Listed only while the app depends on `pdfmake`, whose `vfs_fonts` the inventory PDF embeds. */
 const PDF_FONT = {
   name: 'Roboto (PDF sheet font, from pdfmake: latin and cyrillic cuts)',
@@ -104,7 +116,8 @@ export function collectLicenses(appRoot = root) {
     for (const dep of Object.keys(next)) visit(dep, dir);
   };
   for (const dep of Object.keys(app.dependencies ?? {})) visit(dep, appRoot);
-  const extras = app.dependencies?.pdfmake ? [...BUNDLED_EXTRAS, PDF_FONT] : BUNDLED_EXTRAS;
+  const bundled = [...BUNDLED_EXTRAS, GENERATED_PHOTOS];
+  const extras = app.dependencies?.pdfmake ? [...bundled, PDF_FONT] : bundled;
   const list = [...seen.values(), ...extras];
   return list.sort((a, b) => a.name.localeCompare(b.name) || a.version.localeCompare(b.version));
 }

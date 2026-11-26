@@ -1,57 +1,56 @@
 {
-  "_status": "untranslated",
-  "title": "Expiring",
-  "header": "{count, plural, one {# batch to act on} other {# batches to act on}} in the next {days} days",
+  "title": "Сроки годности",
+  "header": "{count, plural, one {# партия требует действий} few {# партии требуют действий} many {# партий требуют действий} other {# партии требуют действий}} в ближайшие {days} дн.",
   "reminders": {
-    "a11y": "Reminder settings"
+    "a11y": "Настройки напоминаний"
   },
   "order": {
-    "a11y": "List order",
-    "urgency": "By urgency",
-    "oldest": "Use oldest first"
+    "a11y": "Порядок списка",
+    "urgency": "По срочности",
+    "oldest": "Сначала самое старое"
   },
   "section": {
-    "expired": "Expired",
-    "within": "Within {days, plural, one {# day} other {# days}}",
-    "later": "Next after that",
-    "oldest": "All batches, oldest first"
+    "expired": "Просрочено",
+    "within": "В течение {days, plural, one {# дня} few {# дней} many {# дней} other {# дня}}",
+    "later": "Позже",
+    "oldest": "Все партии, сначала самые старые"
   },
-  "hint": "Swipe a row left, or press and hold it: Used, Replaced, and under More, Donate or Remind me in 7 days.",
-  "foot": "Sealed bottled water follows the date on the label. Self-filled containers follow your refill interval.",
+  "hint": "Смахните строку влево или нажмите на неё и удерживайте: «Использовано», «Заменено», а в разделе «Ещё» — «Пожертвовать» или «Напомнить через 7 дней».",
+  "foot": "Для воды в закрытых бутылках действует дата на этикетке. Для налитых вами ёмкостей — ваш интервал обновления.",
   "row": {
-    "selfFilled": "{name} (self-filled)",
-    "ofTotal": "{quantity} of {total}",
-    "filled": "Filled {date} · refill every {months, plural, one {# month} other {# months}}"
+    "selfFilled": "{name} (налито вами)",
+    "ofTotal": "{quantity} из {total}",
+    "filled": "Налито {date} · обновлять раз в {months, plural, one {# месяц} few {# месяца} many {# месяцев} other {# месяца}}"
   },
   "badge": {
-    "daysAgo": "{count, plural, one {# day ago} other {# days ago}}",
-    "days": "{count, plural, =0 {Today} one {# day} other {# days}}",
-    "refill": "Refill {count, plural, =0 {today} one {# day} other {# days}}"
+    "daysAgo": "{count, plural, one {# день назад} few {# дня назад} many {# дней назад} other {# дня назад}}",
+    "days": "{count, plural, =0 {Сегодня} one {# день} few {# дня} many {# дней} other {# дня}}",
+    "refill": "Обновить {count, plural, =0 {сегодня} one {через # день} few {через # дня} many {через # дней} other {через # дня}}"
   },
   "actions": {
-    "used": "Used",
-    "replaced": "Replaced",
-    "refilled": "Refilled",
-    "more": "More",
-    "donate": "Donate",
-    "snooze": "Remind me in 7 days",
-    "cancel": "Cancel",
-    "group": "Quick actions for {name}",
-    "moreA11y": "More: Donate, Remind me in 7 days",
-    "moreA11ySnooze": "More: Remind me in 7 days",
-    "menu": "Actions for {name}"
+    "used": "Использовано",
+    "replaced": "Заменено",
+    "refilled": "Обновлено",
+    "more": "Ещё",
+    "donate": "Пожертвовать",
+    "snooze": "Напомнить через 7 дней",
+    "cancel": "Отмена",
+    "group": "Быстрые действия: {name}",
+    "moreA11y": "Ещё: «Пожертвовать», «Напомнить через 7 дней»",
+    "moreA11ySnooze": "Ещё: «Напомнить через 7 дней»",
+    "menu": "Действия: {name}"
   },
   "toast": {
-    "used": "Used {quantity} × {name}",
-    "replaced": "Replaced {quantity} × {name}",
-    "donated": "Donated {quantity} × {name}",
-    "refilled": "Refilled {name}",
-    "snoozed": "Reminder for {name} in 7 days",
-    "failed": "Could not save. Free some space and try again.",
-    "undoFailed": "Could not undo. The item changed."
+    "used": "Использовано: {quantity} × {name}",
+    "replaced": "Заменено: {quantity} × {name}",
+    "donated": "Пожертвовано: {quantity} × {name}",
+    "refilled": "Вода обновлена: {name}",
+    "snoozed": "Напомним о «{name}» через 7 дней",
+    "failed": "Не удалось сохранить. Освободите место и повторите попытку.",
+    "undoFailed": "Не удалось отменить: товар изменился."
   },
   "empty": {
-    "title": "Nothing to act on",
-    "next": "Next due {date}"
+    "title": "Действий не требуется",
+    "next": "Следующий срок: {date}"
   }
 }

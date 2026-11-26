@@ -1,103 +1,102 @@
 {
-  "_status": "untranslated",
-  "title": "Export & import",
+  "title": "导出与导入",
   "export": {
-    "section": "Export",
+    "section": "导出",
     "backup": {
-      "title": "Backup file",
-      "detail": "Everything, ready to restore · JSON",
-      "action": "Export",
-      "a11y": "Export backup file"
+      "title": "备份文件",
+      "detail": "包含全部数据，可用于恢复 · JSON",
+      "action": "导出",
+      "a11y": "导出备份文件"
     },
     "csv": {
-      "title": "Spreadsheet",
-      "detail": "One row per batch · CSV",
-      "action": "Export",
-      "a11y": "Export spreadsheet"
+      "title": "电子表格",
+      "detail": "每个批次一行 · CSV",
+      "action": "导出",
+      "a11y": "导出电子表格"
     },
-    "lastBackup": "Last backup {date}, {ago}. Export opens the share sheet, so you choose where the file goes.",
-    "noBackup": "No backup yet. Export opens the share sheet, so you choose where the file goes.",
-    "ago": "{days, plural, =0 {today} =1 {yesterday} other {# days ago}}",
-    "safetyCopyFailed": "Automatic safety copy failed. Export a backup.",
-    "shareFailed": "Could not share the file",
-    "retry": "Retry"
+    "lastBackup": "上次备份：{date}，{ago}。导出会打开系统分享面板，由你选择文件的去向。",
+    "noBackup": "还没有备份。导出会打开系统分享面板，由你选择文件的去向。",
+    "ago": "{days, plural, =0 {今天} =1 {昨天} other {#天前}}",
+    "safetyCopyFailed": "自动安全副本创建失败。请导出一份备份。",
+    "shareFailed": "无法分享文件",
+    "retry": "重试"
   },
   "import": {
-    "section": "Import",
-    "choose": "Choose a file",
-    "chooseAnother": "Choose another file",
-    "chooseDetail": "A MyPrepstock backup (.json) or a CSV",
-    "reading": "Reading the file…"
+    "section": "导入",
+    "choose": "选择文件",
+    "chooseAnother": "选择其他文件",
+    "chooseDetail": "MyPrepstock 备份文件（.json）或 CSV 文件",
+    "reading": "正在读取文件…"
   },
   "preview": {
-    "section": "Preview before importing",
-    "createdLine": "Created {date} · {count, plural, one {# product} other {# products}}",
-    "csvLine": "Spreadsheet · {count, plural, one {# product} other {# products}}",
-    "unchanged": "Unchanged",
-    "unchangedDetail": "Same as on this phone; left alone",
-    "new": "New",
-    "conflicts": "Conflicts",
-    "conflictsDetail": "{names}: {reason}",
-    "conflictsCount": "{count, plural, one {# conflict} other {# conflicts}}",
-    "more": "{names} and {count} more",
+    "section": "导入前预览",
+    "createdLine": "创建于{date} · {count, plural, other {#件商品}}",
+    "csvLine": "电子表格 · {count, plural, other {#件商品}}",
+    "unchanged": "无变化",
+    "unchangedDetail": "与这部手机上的相同，保持不动",
+    "new": "新增",
+    "conflicts": "冲突",
+    "conflictsDetail": "{names}：{reason}",
+    "conflictsCount": "{count, plural, other {#处冲突}}",
+    "more": "{names}等，另有{count}项",
     "reason": {
-      "quantity": "quantities differ",
-      "details": "details differ",
-      "both": "quantities and details differ",
-      "mixed": "they differ from this phone"
+      "quantity": "数量不一致",
+      "details": "详细信息不一致",
+      "both": "数量和详细信息都不一致",
+      "mixed": "与这部手机上的内容不一致"
     },
     "rule": {
-      "legend": "For the {count, plural, one {# conflict} other {# conflicts}}",
-      "group": "Conflict rule",
-      "keepNewest": "Keep newest",
-      "keepBoth": "Keep both",
-      "help": "Keep newest uses whichever version was edited last. Keep both adds the imported one as a separate batch.",
-      "helpBoth": "This can count the same stock twice."
+      "legend": "针对这{count, plural, other {#处冲突}}",
+      "group": "冲突处理规则",
+      "keepNewest": "保留最新",
+      "keepBoth": "两者都保留",
+      "help": "“保留最新”会采用最后编辑的版本。“两者都保留”会把导入的内容作为单独的批次添加。",
+      "helpBoth": "这样可能会把同一份库存算两次。"
     },
-    "foot": "Nothing on this phone changes until you tap Import.",
-    "footKept": "Household and settings on this phone are kept.",
-    "footRestore": "This phone has no inventory yet, so household and settings in the file are restored too.",
+    "foot": "在你点按“导入”之前，这部手机上的内容不会有任何变化。",
+    "footKept": "这部手机上的家庭信息和设置将保持不变。",
+    "footRestore": "这部手机还没有库存，所以文件中的家庭信息和设置也会一并恢复。",
     "button": {
-      "both": "Import {added} new and {updated} updated",
-      "added": "Import {added} new",
-      "updated": "Import {updated} updated",
-      "nothing": "Nothing to import",
-      "restore": "Restore from this backup",
-      "importing": "Importing…"
+      "both": "导入{added}项新增、{updated}项更新",
+      "added": "导入{added}项新增",
+      "updated": "导入{updated}项更新",
+      "nothing": "没有可导入的内容",
+      "restore": "从此备份恢复",
+      "importing": "正在导入…"
     }
   },
   "result": {
-    "done": "Imported {added} new and {updated} updated.",
-    "restored": "Backup restored.",
-    "unchanged": "Nothing needed to change."
+    "done": "已导入{added}项新增、{updated}项更新。",
+    "restored": "备份已恢复。",
+    "unchanged": "无需任何更改。"
   },
   "error": {
-    "notJsonOrCsv": "This is not a MyPrepstock backup (.json) or a CSV file.",
-    "notMyPrepstock": "This file was not made by MyPrepstock.",
-    "newerVersion": "This file was made by a newer version of MyPrepstock. Update the app to import it.",
-    "invalid": "This file is damaged or incomplete.",
-    "invalidRow": "Row {row} of {table} is not valid.",
-    "invalidDate": "Row {row} of {table}: {field} is not a date.",
-    "invalidNumber": "Row {row} of {table}: {field} is not a whole number in the allowed range.",
-    "invalidMissing": "Row {row} of {table}: {field} is missing.",
-    "invalidReference": "Row {row} of {table}: {field} points to something that is not in the file.",
-    "invalidOther": "Row {row} of {table}: {field} is not valid.",
-    "empty": "There is nothing to import in this file.",
-    "tooLarge": "This file is too large to import. The limit is 20 MB.",
-    "nothingChanged": "Nothing on this phone was changed.",
-    "applyFailed": "Nothing was imported.",
-    "retry": "Retry"
+    "notJsonOrCsv": "这不是 MyPrepstock 备份文件（.json）或 CSV 文件。",
+    "notMyPrepstock": "此文件不是由 MyPrepstock 生成的。",
+    "newerVersion": "此文件由更新版本的 MyPrepstock 生成。请先更新应用再导入。",
+    "invalid": "此文件已损坏或内容不完整。",
+    "invalidRow": "{table}的第{row}行无效。",
+    "invalidDate": "{table}的第{row}行：{field}不是有效日期。",
+    "invalidNumber": "{table}的第{row}行：{field}不是允许范围内的整数。",
+    "invalidMissing": "{table}的第{row}行：缺少{field}。",
+    "invalidReference": "{table}的第{row}行：{field}指向了文件中不存在的内容。",
+    "invalidOther": "{table}的第{row}行：{field}无效。",
+    "empty": "此文件中没有可导入的内容。",
+    "tooLarge": "此文件太大，无法导入。上限为 20 MB。",
+    "nothingChanged": "这部手机上的内容没有任何更改。",
+    "applyFailed": "没有导入任何内容。",
+    "retry": "重试"
   },
   "table": {
-    "household": "household",
-    "pets": "pets",
-    "settings": "settings",
-    "categories": "categories",
-    "locations": "locations",
-    "products": "products",
-    "batches": "batches",
-    "stockEvents": "history",
-    "kitReviews": "kit reviews",
-    "csv": "the spreadsheet"
+    "household": "家庭",
+    "pets": "宠物",
+    "settings": "设置",
+    "categories": "分类",
+    "locations": "存放位置",
+    "products": "商品",
+    "batches": "批次",
+    "stockEvents": "历史记录",
+    "kitReviews": "储备检查",
+    "csv": "电子表格"
   }
 }

@@ -10,7 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { allChecksDone, buildCheckIds, nextReviewDate, reviewProgress } from '../../../domain/kitReview';
 import type { Id, KitReview } from '../../../domain/types';
 import i18n from '../../../i18n';
-import { formatDate } from '../../../i18n/format';
+import { formatDate, formatList } from '../../../i18n/format';
 import { ImageSlot } from '../../illustrations/ImageSlot';
 import { Meter } from '../../components/Meter';
 import { useInventory } from '../../hooks/useInventory';
@@ -300,14 +300,14 @@ function Checklist(props: ChecklistProps) {
           .map((p) => (p.quantity > 1 ? `${p.name} (${p.quantity})` : p.name));
         return {
           title: t('check.lightPower.title'),
-          detail: names.length > 0 ? t('check.lightPower.detail', { items: names.join(', ') }) : t('check.lightPower.hint'),
+          detail: names.length > 0 ? t('check.lightPower.detail', { items: formatList(names, 'enumeration') }) : t('check.lightPower.hint'),
         };
       }
       case 'essentials': {
         const { met, total, missing } = facts.essentials;
         // Lower case, as the artboard prints them in the middle of a sentence.
         const labels = missing.map((m) => props.essentialLabel(m.item.labelKey).toLocaleLowerCase(i18n.language));
-        const shown = labels.slice(0, 2).join(', ');
+        const shown = formatList(labels.slice(0, 2), 'enumeration');
         const items = labels.length > 2 ? t('check.essentials.more', { items: shown, count: labels.length - 2 }) : shown;
         return {
           title: t('check.essentials.title'),
@@ -330,7 +330,7 @@ function Checklist(props: ChecklistProps) {
       </div>
 
       <section className="mp-kr-grp mp-kr-progress" aria-label={t('title')}>
-        <ImageSlot id="clipboard" size="tile" />
+        <ImageSlot id="clipboard" size="tile" photo="firstAidKit" />
         <div className="mp-kr-progress__body">
           <div className="mp-kr-progress__line">
             <span className="mp-kr-num mp-kr-progress__text" data-testid="kit-review-progress">

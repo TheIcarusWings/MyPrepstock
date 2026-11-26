@@ -1,2 +1,8 @@
 # Local agent worktrees (temporary, never commit)
 .claude/worktrees/
+
+# Signing material and signer secrets never belong in the repository (CLAUDE.md, docs/release/zapstore.md)
+*.jks
+*.keystore
+*.p12
+.env

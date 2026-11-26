@@ -1,32 +1,31 @@
 {
-  "_status": "untranslated",
   "ask": {
-    "title": "Want a reminder before this expires?",
-    "titleRefill": "Want a reminder before this needs a refill?",
-    "body": "You just saved your first item with a date. MyPrepstock can tell you when it is time to use or replace it.",
+    "title": "期限の前にリマインダーを受け取りますか？",
+    "titleRefill": "入れ替えの前にリマインダーを受け取りますか？",
+    "body": "期限付きの最初のアイテムを保存しました。MyPrepstockは、使うか買い替える時期をお知らせできます。",
     "app": "MyPrepstock",
-    "example": "Example",
-    "exampleA11y": "Example notification: {title} {body}",
-    "thresholds": "{times} days before an item expires",
-    "kitReview": "{count, plural, one {Every month, to review your kit} other {Every # months, to review your kit}}",
-    "nothingElse": "Nothing else. Created on this phone, no server",
-    "allow": "Allow reminders",
-    "notNow": "Not now",
-    "confirmIos": "iOS asks you to confirm next. You can change this in Settings.",
-    "confirmAndroid": "Android asks you to confirm next. You can change this in Settings."
+    "example": "例",
+    "exampleA11y": "通知の例：{title} {body}",
+    "thresholds": "アイテムの期限の{times}日前",
+    "kitReview": "{count, plural, =1 {毎月、備蓄の点検をお知らせ} other {#か月ごとに、備蓄の点検をお知らせ}}",
+    "nothingElse": "ほかには何もありません。通知はこのスマートフォンで作られ、サーバーは使いません",
+    "allow": "リマインダーを許可",
+    "notNow": "今はしない",
+    "confirmIos": "このあとiOSが確認を求めます。変更は「設定」からできます。",
+    "confirmAndroid": "このあとAndroidが確認を求めます。変更は「設定」からできます。"
   },
   "denied": {
-    "a11y": "Notifications are off",
-    "title": "Notifications are off for MyPrepstock",
-    "bodyIos": "Reminders cannot reach you until notifications are allowed in iOS Settings. Your choices below are kept.",
-    "bodyAndroid": "Reminders cannot reach you until notifications are allowed in Android settings. Your choices below are kept.",
-    "openSettings": "Open Settings",
-    "inactiveA11y": "{name}, inactive while notifications are off",
-    "kitDetail": "Every {count, plural, one {# month} other {# months}} · next {date}",
-    "kitDetailNoDate": "Every {count, plural, one {# month} other {# months}}",
-    "foot": "Expiry badges, the Expiring tab and the kit review still work without notifications."
+    "a11y": "通知はオフです",
+    "title": "MyPrepstockの通知がオフです",
+    "bodyIos": "iOSの設定で通知を許可するまで、リマインダーは届きません。以下の選択内容は保持されます。",
+    "bodyAndroid": "Androidの設定で通知を許可するまで、リマインダーは届きません。以下の選択内容は保持されます。",
+    "openSettings": "設定を開く",
+    "inactiveA11y": "{name}、通知がオフのため無効",
+    "kitDetail": "{count, plural, other {#か月}}ごと・次回{date}",
+    "kitDetailNoDate": "{count, plural, other {#か月}}ごと",
+    "foot": "期限バッジ、期限タブ、備蓄の点検は、通知がなくても使えます。"
   },
   "enable": {
-    "denied": "Notifications are off for MyPrepstock. You can allow them in the system settings."
+    "denied": "MyPrepstockの通知がオフです。システムの設定で許可できます。"
   }
 }

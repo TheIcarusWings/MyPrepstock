@@ -42,7 +42,7 @@ export interface ImportCounts {
 export type MergeWrite =
   | { table: 'categories'; record: Category; op: 'put' }
   | { table: 'locations'; record: Location; op: 'put' }
-  | { table: 'products'; record: Product; op: 'put' }
+  | { table: 'products'; record: Product; op: 'put' | 'delete' }
   | { table: 'batches'; record: Batch; op: 'put' | 'delete' }
   | { table: 'stockEvents'; record: StockEvent; op: 'put' }
   | { table: 'kitReviews'; record: KitReview; op: 'put' };
@@ -107,23 +107,30 @@ interface IdMaps {
   newLocations: Location[];
 }
 
-function sameLabel(a: { name: string | null; nameKey: string | null }, b: { name: string | null; nameKey: string | null }) {
-  if (a.name !== null && b.name !== null) return fold(a.name) === fold(b.name);
-  return a.nameKey !== null && b.nameKey !== null && a.nameKey === b.nameKey;
-}
-
 /** I3: categories and locations match by id, else by name ignoring case, else they are created. */
 function mapNamed<T extends Category | Location>(
   file: readonly T[],
   local: readonly T[],
   needed: ReadonlySet<Id>,
 ): { map: Map<Id, Id>; created: T[] } {
-  const liveLocal = local.filter((r) => r.deletedAt === null);
+  // Indexed once (a large file must not be quadratic, m6); the first local row of a label wins.
+  const byId = new Map<Id, T>();
+  const byName = new Map<string, T>();
+  const byKey = new Map<string, T>();
+  for (const l of local) {
+    if (l.deletedAt !== null) continue;
+    byId.set(l.id, l);
+    if (l.name !== null && !byName.has(fold(l.name))) byName.set(fold(l.name), l);
+    if (l.nameKey !== null && !byKey.has(l.nameKey)) byKey.set(l.nameKey, l);
+  }
+  const byLabel = (row: T): T | undefined =>
+    (row.name !== null ? byName.get(fold(row.name)) : undefined) ??
+    (row.nameKey !== null ? byKey.get(row.nameKey) : undefined);
   const map = new Map<Id, Id>();
   const created: T[] = [];
   for (const row of file) {
     if (row.deletedAt !== null && !needed.has(row.id)) continue;
-    const match = liveLocal.find((l) => l.id === row.id) ?? liveLocal.find((l) => sameLabel(l, row));
+    const match = byId.get(row.id) ?? byLabel(row);
     if (match) {
       map.set(row.id, match.id);
       continue;
@@ -152,6 +159,11 @@ function mapNamedRows(source: ImportData, local: ImportData): IdMaps {
 interface BatchPair {
   imported: Batch;
   local: Batch | null;
+  /**
+   * The same batch (by id) is a tombstone here: it was used up, donated or discarded on this phone.
+   * Under Keep newest it comes back only if the imported row is later than the local deletion (M2).
+   */
+  localTombstone: Batch | null;
 }
 
 interface ProductEntry {
@@ -159,6 +171,13 @@ interface ProductEntry {
   /** The imported product with its references already pointing at this phone's rows. */
   mapped: Product;
   local: Product | null;
+  /**
+   * The same product (by id) was deleted on this phone and nothing live matches it. Under Keep newest
+   * it comes back only if the imported row is later than the local deletion (M2, m7).
+   */
+  deletedLocal: Product | null;
+  /** The file deletes this live local product, later than every local edit of it (m7). */
+  deletes: boolean;
   pairs: BatchPair[];
   /** Imported tombstoned batches of this product, matched by id to a live local batch. */
   tombstones: Array<{ imported: Batch; local: Batch }>;
@@ -200,42 +219,89 @@ function batchDiffers(imported: Batch, local: Batch, locationId: Id): boolean {
   );
 }
 
+const later = (a: IsoInstant, b: IsoInstant) => Date.parse(a) > Date.parse(b);
+
+function groupBy<T>(rows: readonly T[], key: (row: T) => Id): Map<Id, T[]> {
+  const out = new Map<Id, T[]>();
+  for (const row of rows) {
+    const k = key(row);
+    const list = out.get(k);
+    if (list) list.push(row);
+    else out.set(k, [row]);
+  }
+  return out;
+}
+
 function classify(source: ImportSource, local: ImportData): Classified {
   const maps = mapNamedRows(source.data, local);
   const liveLocalProducts = local.products.filter((p) => p.deletedAt === null);
   const byId = new Map(liveLocalProducts.map((p) => [p.id, p]));
   const byBarcode = new Map(liveLocalProducts.flatMap((p) => (p.barcode === null ? [] : [[p.barcode, p] as const])));
   const byName = new Map(liveLocalProducts.map((p) => [`${fold(p.name)}|${p.categoryId}`, p]));
-  const localLiveBatches = new Map<Id, Batch[]>();
-  for (const b of local.batches) {
-    if (b.deletedAt !== null) continue;
-    const list = localLiveBatches.get(b.productId) ?? [];
-    list.push(b);
-    localLiveBatches.set(b.productId, list);
-  }
+  const deletedLocalProducts = new Map(
+    local.products.filter((p) => p.deletedAt !== null).map((p) => [p.id, p]),
+  );
+  const localLiveBatches = groupBy(
+    local.batches.filter((b) => b.deletedAt === null),
+    (b) => b.productId,
+  );
+  const localTombstonedBatches = new Map(
+    local.batches.filter((b) => b.deletedAt !== null).map((b) => [b.id, b]),
+  );
+  const fileBatchesByProduct = groupBy(source.data.batches, (b) => b.productId);
 
   const entries: ProductEntry[] = [];
   for (const imported of source.data.products) {
-    if (imported.deletedAt !== null) continue;
+    if (imported.deletedAt !== null) {
+      // m7: an imported product tombstone deletes the live local product with its id, under Keep
+      // newest, only when the deletion is later than every local edit of the product and its stock.
+      const lp = byId.get(imported.id);
+      if (!lp) continue;
+      const deletedAt = imported.deletedAt;
+      const stock = localLiveBatches.get(lp.id) ?? [];
+      if (!later(deletedAt, lp.updatedAt) || stock.some((b) => !later(deletedAt, b.updatedAt))) continue;
+      entries.push({
+        imported,
+        mapped: mapProduct(imported, maps),
+        local: lp,
+        deletedLocal: null,
+        deletes: true,
+        pairs: [],
+        tombstones: [],
+        localOnly: stock,
+        detailsDiffer: false,
+        quantitiesDiffer: true,
+        klass: 'conflict',
+      });
+      continue;
+    }
     const mapped = mapProduct(imported, maps);
     const lp =
       byId.get(imported.id) ??
       (imported.barcode === null ? undefined : byBarcode.get(imported.barcode)) ??
       byName.get(`${fold(imported.name)}|${mapped.categoryId}`) ??
       null;
-    const fileBatches = source.data.batches.filter((b) => b.productId === imported.id);
+    const fileBatches = fileBatchesByProduct.get(imported.id) ?? [];
     const liveFile = fileBatches.filter((b) => b.deletedAt === null);
     if (!lp) {
+      const deletedLocal = deletedLocalProducts.get(imported.id) ?? null;
       entries.push({
         imported,
         mapped,
         local: null,
-        pairs: liveFile.map((b) => ({ imported: b, local: null })),
+        deletedLocal,
+        deletes: false,
+        pairs: liveFile.map((b) => ({
+          imported: b,
+          local: null,
+          localTombstone: localTombstonedBatches.get(b.id) ?? null,
+        })),
         tombstones: [],
         localOnly: [],
-        detailsDiffer: false,
-        quantitiesDiffer: false,
-        klass: 'new',
+        detailsDiffer: deletedLocal !== null && !productFieldsEqual(source.kind, deletedLocal, mapped),
+        quantitiesDiffer: deletedLocal !== null,
+        // Deleted on this phone: a conflict the rule decides, not "New" (m7).
+        klass: deletedLocal === null ? 'new' : 'conflict',
       });
       continue;
     }
@@ -243,14 +309,19 @@ function classify(source: ImportSource, local: ImportData): Classified {
     const candidates = localLiveBatches.get(lp.id) ?? [];
     const claimed = new Set<Id>();
     const pairs: BatchPair[] = [];
-    // Ids first, then the merge key (§8.6) after mapping ids.
+    // Ids first (a live batch, else a local tombstone of the same batch), then the merge key (§8.6)
+    // after mapping ids.
     for (const b of liveFile) {
       const found = candidates.find((c) => !claimed.has(c.id) && c.id === b.id);
       if (found) claimed.add(found.id);
-      pairs.push({ imported: b, local: found ?? null });
+      pairs.push({
+        imported: b,
+        local: found ?? null,
+        localTombstone: found ? null : (localTombstonedBatches.get(b.id) ?? null),
+      });
     }
     for (const pair of pairs) {
-      if (pair.local) continue;
+      if (pair.local || pair.localTombstone) continue;
       const key = {
         productId: lp.id,
         expiryDate: pair.imported.expiryDate,
@@ -282,6 +353,8 @@ function classify(source: ImportSource, local: ImportData): Classified {
       imported,
       mapped,
       local: lp,
+      deletedLocal: null,
+      deletes: false,
       pairs,
       tombstones,
       localOnly,
@@ -311,13 +384,14 @@ export function classifyImport(
     restoresSettings: source.kind === 'json' && isEmptyDevice(local),
   };
   for (const e of entries) {
+    const here = e.local ?? e.deletedLocal;
     if (e.klass === 'new') preview.added.push({ name: e.imported.name });
-    else if (e.local === null) continue;
-    else if (e.klass === 'unchanged') preview.unchanged.push({ productId: e.local.id, name: e.local.name });
+    else if (here === null) continue;
+    else if (e.klass === 'unchanged') preview.unchanged.push({ productId: here.id, name: here.name });
     else
       preview.conflicts.push({
-        productId: e.local.id,
-        name: e.local.name,
+        productId: here.id,
+        name: here.name,
         reason: e.detailsDiffer && e.quantitiesDiffer ? 'both' : e.detailsDiffer ? 'details' : 'quantity',
       });
   }
@@ -377,7 +451,48 @@ export function buildImportPlan(
     local.products.filter((p) => p.deletedAt === null && p.barcode !== null).map((p) => [p.barcode as string, p.id]),
   );
 
+  const tombstoneWrites: MergeWrite[] = [];
+  /** M2: under Keep newest a batch deleted here later than the imported row stays deleted. */
+  const localDeletionWins = (pair: BatchPair): boolean =>
+    rule === 'keepNewest' &&
+    pair.localTombstone !== null &&
+    !later(pair.imported.updatedAt, pair.localTombstone.deletedAt as IsoInstant);
+
   for (const e of entries) {
+    if (e.deletes) {
+      // m7: Keep newest applies the imported product tombstone (classify checked it is the latest
+      // change of the product and its stock); Keep both ignores it, like a batch tombstone.
+      const lp = e.local as Product;
+      if (rule !== 'keepNewest') {
+        counts.skipped += 1;
+        continue;
+      }
+      for (const b of e.localOnly) {
+        tombstoneWrites.push({ table: 'batches', record: { ...b, quantity: 0 }, op: 'delete' });
+      }
+      tombstoneWrites.push({ table: 'products', record: lp, op: 'delete' });
+      counts.updated += 1;
+      continue;
+    }
+    if (e.deletedLocal !== null) {
+      // Deleted on this phone. Keep newest: it comes back only if the file's row is later than the
+      // local deletion, and then only with the batches that are later than theirs. Keep both: inserted.
+      const gone = e.deletedLocal;
+      if (rule === 'keepNewest' && !later(e.imported.updatedAt, gone.deletedAt as IsoInstant)) {
+        counts.skipped += 1;
+        continue;
+      }
+      productIdOf.set(e.imported.id, gone.id);
+      productWrites.push({ table: 'products', record: { ...e.mapped, id: gone.id, deletedAt: null }, op: 'put' });
+      for (const pair of e.pairs) {
+        if (localDeletionWins(pair)) continue;
+        const row = insertBatch(pair.imported, gone.id, true);
+        batchIdOf.set(pair.imported.id, row.id);
+        batchWrites.push({ table: 'batches', record: row, op: 'put' });
+      }
+      counts.updated += 1;
+      continue;
+    }
     if (e.klass === 'new') {
       productIdOf.set(e.imported.id, e.imported.id);
       productWrites.push({ table: 'products', record: { ...e.mapped, deletedAt: null }, op: 'put' });
@@ -411,8 +526,10 @@ export function buildImportPlan(
 
     for (const pair of e.pairs) {
       const target = pair.local;
+      if (!target && localDeletionWins(pair)) continue;
       if (!target) {
-        // Imported live batch with no local match: inserted under both rules.
+        // Imported live batch with no local match: inserted under both rules (a batch deleted here
+        // comes back only when the imported row is later than the deletion, or under Keep both).
         const row = insertBatch(pair.imported, lp.id, true);
         batchIdOf.set(pair.imported.id, row.id);
         batchWrites.push({ table: 'batches', record: row, op: 'put' });
@@ -492,7 +609,7 @@ export function buildImportPlan(
 
   return {
     mode: 'merge',
-    writes: [...writes, ...productWrites, ...batchWrites, ...eventWrites, ...reviewWrites],
+    writes: [...writes, ...productWrites, ...batchWrites, ...tombstoneWrites, ...eventWrites, ...reviewWrites],
     counts,
   };
 }

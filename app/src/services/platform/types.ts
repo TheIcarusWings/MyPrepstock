@@ -44,6 +44,11 @@ export interface PlatformService {
    * print plugin would be needed for a direct print dialog).
    */
   printHtml(html: string, fileName: string): Promise<PrintResult>;
+  /**
+   * Empties the share cache (native: `Directory.Cache/share/`, the last exported backup or PDF).
+   * Delete all data; rejects when something is left. Nothing to do on the web.
+   */
+  clearShareCache(): Promise<void>;
   openExternal(url: string): Promise<void>;
   openAppSettings(): Promise<void>;
   // chrome

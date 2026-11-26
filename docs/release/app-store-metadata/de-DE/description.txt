@@ -1,0 +1,34 @@
+MyPrepstock hilft dir, den Notvorrat deines Haushalts in Ordnung zu halten: Lebensmittel, Wasser, Medizin, Batterien, Erste Hilfe, Tierbedarf und alles, was du für schlechte Tage bereithältst.
+
+Alles bleibt auf deinem Handy. Es gibt kein Konto zu erstellen und nichts, wobei du dich anmelden müsstest. Die App funktioniert vollständig offline, sie ist also da, wenn das Netz es nicht ist.
+
+BEHALTE DEN ÜBERBLICK
+• Sag der App, wer bei dir wohnt, Haustiere eingeschlossen, und für wie viele Tage du vorbereitet sein willst.
+• Die Übersicht zeigt, für wie viele Tage dein Wasser und dein Essen reichen und was bis zu deinem Ziel fehlt.
+• Die Tagesmengen beginnen mit Standardwerten der App, die du an deinen Haushalt anpassen kannst.
+
+SCHNELL ERFASSEN
+• Scanne den Barcode einer Packung mit der Kamera oder tippe die Nummer ein.
+• Produkte, die du schon gescannt hast, werden von deinem Handy ausgefüllt, auch offline.
+• Bei einem neuen Barcode kann die App den Produktnamen in Open Food Facts nachschlagen, einer freien, offenen Datenbank. Du kannst das in den Einstellungen abschalten.
+• Lege mehrere Chargen desselben Produkts mit unterschiedlichen Ablaufdaten an, an den Orten, wo du sie lagerst.
+• Wasserbehälter, die du selbst befüllst, haben ihre eigenen Erneuerungsdaten.
+
+ROTIERE VOR DEM ABLAUF
+• Die Liste „Ablauf“ zeigt, was bald ansteht, und beim Verbrauchen eines Artikels kommt die älteste Charge zuerst dran.
+• Erinnerungen sind lokale Benachrichtigungen, die auf deinem Handy geplant werden. Es ist kein Push-Dienst beteiligt.
+• Ein regelmäßiger Vorratscheck führt dich Schritt für Schritt durch die Kontrolle deiner Vorräte.
+
+DEINE DATEN, DEINE DATEI
+• Exportiere eine Sicherungsdatei oder eine Tabelle (CSV) und bewahre sie auf, wo du möchtest.
+• Drucke eine Inventarliste (PDF) aus und leg sie zu deinen Vorräten.
+
+PRIVAT VON GRUND AUF
+• Kein Konto, keine Werbung, keine Analyse, kein Tracking.
+• Die einzige Anfrage der App ist eine Produktsuche bei Open Food Facts, und nur solange sie eingeschaltet ist: die Barcode-Nummer, die Sprache, Name und Version der App sowie die üblichen technischen Daten einer Webanfrage. Niemals dein Inventar.
+
+Verfügbar auf Englisch, Portugiesisch (Portugal), Spanisch, Französisch, Deutsch, Italienisch, Polnisch, Russisch, Japanisch und Chinesisch (vereinfacht). Die Übersetzungen außer Englisch und Portugiesisch wurden noch nicht von Muttersprachlern geprüft; Korrekturen sind willkommen.
+
+MyPrepstock ist freie Software (GPL-3.0). Alle Funktionen sind kostenlos. Wenn dir die App nützt, kannst du in der App ein freiwilliges Trinkgeld geben; es schaltet nichts frei.
+
+Produktdaten von Open Food Facts, verfügbar unter der Open Database License (ODbL).

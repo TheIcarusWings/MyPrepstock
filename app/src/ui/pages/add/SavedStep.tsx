@@ -12,7 +12,13 @@ import type {
   Settings,
 } from '../../../domain/types';
 import { refillBy } from '../../../domain/water';
-import { formatDate, formatDays, formatNumber, formatQuantity, formatVolume } from '../../../i18n/format';
+import {
+  formatDate,
+  formatDays,
+  formatKcal,
+  formatQuantity,
+  formatVolume,
+} from '../../../i18n/format';
 import type { ProductWithBatches } from '../../hooks/useProduct';
 import { ImageSlot } from '../../illustrations/ImageSlot';
 import { productIllustration } from '../../illustrations/registry';
@@ -34,7 +40,7 @@ export interface SavedStepProps {
   onDone: () => void;
 }
 
-const kcalText = (kcal: number) => `${formatNumber(Math.round(kcal))} kcal`;
+const kcalText = formatKcal;
 
 export function SavedStep(props: SavedStepProps) {
   const { state, result, product, locations, category, settings, readiness, today } = props;
@@ -139,7 +145,7 @@ export function SavedStep(props: SavedStepProps) {
     <div className="mp-add__saved" data-testid="add-saved">
       <div className="mp-add__done">
         <span className="mp-add__art" data-testid="saved-art" data-illustration={art}>
-          <ImageSlot id={art} size="tile" decorative />
+          <ImageSlot id={art} size="tile" decorative photo />
           <span className="mp-add__check" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24">
               <path d="m5 12.5 4.5 4.5L19 7.5" />

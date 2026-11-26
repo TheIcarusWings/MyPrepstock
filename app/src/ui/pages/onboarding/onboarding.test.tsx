@@ -84,7 +84,7 @@ describe('Welcome', () => {
     expect(screen.getByText('No account needed.')).toBeInTheDocument();
     expect(screen.getByText('Works offline.')).toBeInTheDocument();
     expect(screen.getByText(/Only barcode lookups go online/)).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'A packed go bag' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /^A packed go bag beside stacked water jerricans/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Get started' }));
     await screen.findByTestId('page-household');
   });

@@ -1,0 +1,1 @@
+prepper,vorrat,haltbarkeit,inventar,wasser,lebensmittel,barcode,erste hilfe,vorratshaltung,mhd,kit

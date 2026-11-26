@@ -20,6 +20,10 @@
     "body": "Your items were not found on this phone, but an automatic safety copy was.",
     "restore": "Restore",
     "startFresh": "Start fresh",
-    "failed": "Could not restore the safety copy. Try again, or start fresh."
+    "failed": "Could not restore the safety copy. Try again, or start fresh.",
+    "confirmTitle": "Start without your items?",
+    "confirmBody": "The safety copy will be replaced as soon as you set up the app again, and it cannot be restored afterwards.",
+    "confirmYes": "Start fresh anyway",
+    "confirmNo": "Go back"
   }
 }

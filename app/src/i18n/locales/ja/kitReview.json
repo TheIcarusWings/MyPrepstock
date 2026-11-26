@@ -1,66 +1,65 @@
 {
-  "_status": "untranslated",
-  "title": "Kit review",
-  "close": "Close",
-  "saved": "Saved as you go",
-  "subtitle": "{months, plural, =1 {Monthly check} =6 {Six-monthly check} =12 {Yearly check} other {Check every # months}} · started {date}",
+  "title": "備蓄の点検",
+  "close": "閉じる",
+  "saved": "自動で保存されます",
+  "subtitle": "{months, plural, =1 {毎月の点検} =6 {半年ごとの点検} =12 {年1回の点検} other {#か月ごとの点検}}・開始：{date}",
   "progress": {
-    "done": "{done} of {total} checks done",
-    "minutesLeft": "About {minutes} minutes left"
+    "done": "{total}項目中{done}項目を確認済み",
+    "minutesLeft": "残り約{minutes}分"
   },
   "sections": {
-    "places": "Confirm quantities, shelf by shelf",
-    "dates": "Check dates",
-    "supplies": "Water, light and power",
-    "note": "Note for next time"
+    "places": "数量の確認（棚ごと）",
+    "dates": "期限の確認",
+    "supplies": "水・照明・電源",
+    "note": "次回へのメモ"
   },
   "check": {
-    "checked": "{title} checked",
-    "notChecked": "{title} not checked yet",
+    "checked": "{title}：確認済み",
+    "notChecked": "{title}：未確認",
     "loc": {
-      "confirmed": "{count, plural, one {# batch} other {# batches}} confirmed",
-      "toCheck": "{count, plural, one {# batch} other {# batches}} to check",
-      "empty": "Nothing stored here",
-      "removed": "Place removed"
+      "confirmed": "{count, plural, other {#ロット}}を確認済み",
+      "toCheck": "{count, plural, other {#ロット}}が未確認",
+      "empty": "何も保管されていません",
+      "removed": "場所は削除されました"
     },
     "dates": {
-      "title": "Use or replace what is due",
-      "expired": "{count} expired",
-      "within": "{count} within {days} days",
-      "none": "Nothing is due in the next {days} days",
-      "open": "Open the Expiring list"
+      "title": "期限が来るものを使うか入れ替える",
+      "expired": "期限切れ{count}件",
+      "within": "{days}日以内に期限：{count}件",
+      "none": "今後{days}日間に期限を迎えるものはありません",
+      "open": "期限の一覧を開く"
     },
     "waterRefill": {
-      "title": "Refill self-filled water",
-      "detail": "{count, plural, one {# container} other {# containers}}, filled {filled} · due {due}",
-      "detailCount": "{count, plural, one {# container} other {# containers}}"
+      "title": "汲み置きの水を入れ替える",
+      "detail": "{count, plural, other {#個}}の容器、{filled}に汲み置き・入れ替え期限：{due}",
+      "detailCount": "{count, plural, other {#個}}の容器"
     },
     "lightPower": {
-      "title": "Test torch and spare batteries",
-      "detail": "{items}. Switch on for 10 seconds",
-      "hint": "Switch on for 10 seconds"
+      "title": "懐中電灯と予備の電池を試す",
+      "detail": "{items}。10秒間点灯してみましょう",
+      "hint": "10秒間点灯してみましょう"
     },
     "essentials": {
-      "title": "Review the essentials checklist",
-      "detail": "{met} of {total}",
-      "missing": "{met} of {total} · missing: {items}",
-      "more": "{items} and {count} more"
+      "title": "必須アイテムのチェックリストを見直す",
+      "detail": "{met} / {total}",
+      "missing": "{met} / {total}・不足：{items}",
+      "more": "{items}ほか{count}件"
     }
   },
   "note": {
-    "label": "Note for next time",
-    "placeholder": "Optional, for example what to buy"
+    "label": "次回へのメモ",
+    "placeholder": "任意（例：買うもの）"
   },
   "footer": {
-    "next": "Next review after this one: {date}",
-    "markDone": "Mark review done"
+    "next": "この次の点検：{date}",
+    "markDone": "点検を完了"
   },
   "error": {
-    "save": "Could not save. Try again."
+    "save": "保存できませんでした。もう一度お試しください。"
   },
   "done": {
-    "title": "Review done",
-    "completed": "Completed {date}",
-    "next": "Next review: {date}"
+    "title": "点検が完了しました",
+    "completed": "完了日：{date}",
+    "next": "次回の点検：{date}"
   }
 }

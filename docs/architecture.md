@@ -373,7 +373,7 @@ Shape in `types.ts`. T6 supplies the Portugal values (`waterMlPerPersonPerDay`, 
    - `day`: the user picked an exact day. Shown as "30 Nov 2027" everywhere.
    - `none`: `expiryDate = null`. Shown as "No expiry".
 5. **A batch is expired** when `today > expiryDate`, i.e. `daysLeft < 0`. On the expiry date itself `daysLeft = 0` and the batch is "within 7 days".
-6. **Time-zone changes and travel** do not alter stored dates. `today` follows the device zone, so `daysLeft` can shift by one while travelling; that is correct behaviour. Notifications are scheduled at local wall-clock time and re-planned on resume (§10.3), so they follow the device zone and daylight-saving changes.
+6. **Time-zone changes and travel** do not alter stored dates. `today` follows the device zone, so `daysLeft` can shift by one while travelling; that is correct behaviour. Notifications are scheduled at local wall-clock time and re-planned on resume (§10.3), so they follow the device zone and daylight-saving changes. The scheduler stores the zone and offset it scheduled in and reschedules everything when they change (checked at start, on resume and every minute while the app is open).
 7. **Clock set wrong:** `updatedAt` is forced to increase (§7.2); nothing else depends on instants.
 
 ---
@@ -1148,6 +1148,8 @@ reconcile(reason):
         pending = backend.getPending()
         cancel  pending ids not in wanted                          // includes orphans from older versions
         schedule wanted items that are not pending, or whose contentHash differs from the stored row
+            (contentHash covers title, body, fireAtLocal, the absolute instant and the route)
+        if the device zone or UTC offset differs from notificationState.scheduledZone: schedule all wanted
         store wanted in `reminders` with state 'scheduled'
     else:
         cancel all pending
@@ -1165,6 +1167,7 @@ reconcile(reason):
 | Settings change | thresholds, time of day, intervals, switches, language: immediately |
 | Permission change | after `enableReminders()`, and on resume when `checkPermission()` differs from `lastKnownPermission` |
 | Local midnight | timer while the app is open |
+| Time-zone change | the zone and UTC offset are compared every minute while the app is open and on resume; a change forces a full reschedule |
 | Reboot | the plugin restores its pending alarms after boot on Android (it declares `RECEIVE_BOOT_COMPLETED`); iOS keeps pending requests across reboots. No app code runs at boot; the next app open reconciles. T17 verifies the restore on a real de-Googled device and documents the result. |
 
 #### 10.3.5 Permission flow
@@ -1245,7 +1248,7 @@ else continue
 ```
 
    `findRestorable` picks the newest file that parses, validates (§10.5.4) and has at least one product or a completed onboarding; it tries `latest.json`, then the daily files newest first. `restore` runs `dump.replaceAll(data)` in one transaction, keeps this device's `deviceId`, then triggers a notification reconcile.
-7. **Delete all data** removes every snapshot file, clears every store, and re-seeds.
+7. **Delete all data** stops the snapshot writer and waits for a write in flight, removes every snapshot file and lists the folder again (failing if anything is left), and only then clears every store and re-seeds, with snapshot writes held back throughout (`BackupService.wipe`). It then cancels pending notifications, removes delivered ones and empties the share cache. A failed step is reported with a retry; success is shown only when every step has checked its result.
 
 ### 10.5 Export and import
 
@@ -1344,8 +1347,10 @@ Numbers use `.` and no thousands separators in every language. A text cell that 
 | Batch matched, quantities or dates differ | the side with the later `updatedAt` wins | local kept **and** the imported batch is inserted as a separate batch with a new id (it is not merged, even with an equal merge key: this is the documented "can duplicate stock" case) |
 | Imported live batch with no local match | inserted | inserted |
 | Local batch not in the file | kept | kept |
-| Imported tombstone for a row that is live locally | applied only if its `deletedAt` is later than the local `updatedAt` | ignored |
+| Imported tombstone for a row that is live locally | applied only if its `deletedAt` is later than the local `updatedAt` (for a product: later than the product's and every live batch's `updatedAt`; its live batches are deleted with it) | ignored |
+| Imported live row whose id is a tombstone locally (used up, donated, discarded or deleted here) | stays deleted unless the imported `updatedAt` is later than the local `deletedAt`; then it comes back | inserted |
 
+- A product deleted locally whose id is in the file is classified as a **Conflict** (reason `quantity`, or `both`), not as New. An imported product tombstone that Keep newest would apply is listed as a Conflict too; one it would ignore is not listed. A batch matched to a local tombstone by id is never matched to another batch by merge key.
 - CSV rows have no reliable timestamps when edited by hand; a CSV row without `updated_at` counts as older than local data, so under Keep newest it only adds what is missing.
 - Imported `stockEvents` and `kitReviews` are inserted when their id is not present locally (history is a union). Each batch the import inserts or changes also gets an `import` event.
 - Everything is one transaction through `data/write.ts`; any failure rolls back and shows "Nothing was imported".
@@ -1354,7 +1359,7 @@ Numbers use `.` and no thousands separators in every language. A text cell that 
 
 #### 10.5.4 Validation
 
-Per row: the JSON Schema, then `domain/validation.ts` invariants (§4), then referential checks inside the file (batch → product, product → category, batch → location; a dangling reference is an `invalid` file). Strings are length-checked and control characters are stripped. A file is accepted or rejected as a whole; the error screen names the first problem ("Row 14 of batches: expiry date is not a date").
+Per row: the JSON Schema, then `domain/validation.ts` invariants (§4), then referential checks inside the file (batch → product, product → category, batch → location; a dangling reference is an `invalid` file). Strings are length-checked and control characters are stripped. A file is accepted or rejected as a whole; the error screen names the first problem ("Row 14 of batches: expiry date is not a date"). The cross-row rules are those of the write path, for **live rows only** (a tombstone never conflicts): one live product per barcode, unique live category and location names, live product → live category, live batch → live product and live location, at most one kit review in progress. References that can be repaired safely are repaired instead of rejected: a missing or deleted `usualLocationId` or `settings.lastUsedLocationId` becomes `null`, and a stock event pointing at no product or batch of the file is dropped. Ids match `^[A-Za-z0-9_-]{1,64}$`. Every check is linear in the file size, and the import yields to the UI between steps.
 
 ### 10.6 PDF sheet
 
@@ -1561,7 +1566,7 @@ System fonts are the design: San Francisco on iOS, Roboto on Android. Inter (SIL
 
 ## 13. Illustrations
 
-Illustrations are delivered by task T30 (SVG, light and dark variants, bundled). Until then every slot renders a neutral category icon, so screens are built now and T30 only adds assets. No 3D, no photographs, no remote images.
+Illustrations are delivered by task T30 (SVG, light and dark variants, bundled). Until then every slot renders a neutral category icon, so screens are built now and T30 only adds assets. No 3D, no remote images. Photographs appear only at the hero moments of §13.6 (owner decision, 25 Nov 2026); lists, category placeholders and small icons keep the flat SVG drawings.
 
 ### 13.1 Registry (`ui/illustrations/registry.ts`)
 
@@ -1576,8 +1581,11 @@ export interface IllustrationEntry {
   decorative: boolean;
   /** Fallback icon name from the app's icon set. */
   fallbackIcon: IconName;
+  /** The photograph shown in place of the drawing at the hero sizes (§13.6), or null. */
+  photo: PhotoId | null;
 }
 export const ILLUSTRATIONS: Record<IllustrationId, IllustrationEntry>;
+export const PHOTOS: Record<PhotoId, PhotoEntry>; // { src, srcSet, altKey }
 ```
 
 `IllustrationId` (in `types.ts`): `goBag`, `waterTank`, `bottledWater`, `cans`, `riceBucket`, `firstAidKit`, `batteries`, `headlamp`, `radio`, `stove`, `waterFilter`, `clipboard`, `petFood`, `toolbox`. T30 may add ids; it must not rename these.
@@ -1591,6 +1599,9 @@ export interface ImageSlotProps {
   size: 'hero' | 'empty' | 'tile' | 'row';
   /** Overrides the registry's decorative flag for this use. */
   decorative?: boolean;
+  /** Photograph variant (§13.6): unset = the id's own photograph at hero and empty only;
+   *  true = also at tile; a PhotoId = that photograph; false = always the drawing. Never at row. */
+  photo?: boolean | PhotoId;
 }
 ```
 
@@ -1606,13 +1617,13 @@ Contract:
 
 | Screen | Slot | Id | Size | Decorative |
 |---|---|---|---|---|
-| Welcome hero | above the headline | `goBag` | hero | no |
-| Dashboard, empty | in the readiness card | `clipboard` | empty | yes |
-| Inventory, empty | above "No items yet" | `riceBucket` | empty | yes |
-| Inventory, no results | inset card | `clipboard` | tile | yes |
-| Expiring, empty ("Nothing to act on") | centre | `cans` | empty | yes |
-| Kit review header | beside the progress | `clipboard` | tile | yes |
-| Add flow, Saved | in place of the tick circle's background art | category illustration of the saved product | tile | yes |
+| Welcome hero | above the headline | `goBag` (photo `welcome`) | hero | no |
+| Dashboard, empty | in the readiness card | `clipboard` (photo `water`) | empty | yes |
+| Inventory, empty | above "No items yet" | `riceBucket` (photo `riceBucket`) | empty | yes |
+| Inventory, no results | inset card | `clipboard` (photo `headlamp`) | tile | yes |
+| Expiring, empty ("Nothing to act on") | centre | `cans` (photo `clipboard`) | empty | yes |
+| Kit review header | beside the progress | `clipboard` (photo `firstAidKit`) | tile | yes |
+| Add flow, Saved | in place of the tick circle's background art | category illustration of the saved product (its photo when it has one) | tile | yes |
 | Add flow, Found sheet | the 72 px product tile | category illustration | tile | yes |
 | Item detail header, inventory rows (optional) | product placeholder | category illustration | tile / row | yes |
 | Essentials checklist rows | leading art | `EssentialItem.illustrationId` or category | row | yes |
@@ -1625,6 +1636,31 @@ Stored on the category (`Category.illustrationId`, §4.4): water → `bottledWat
 
 All illustration assets together ≤ **300 KB** uncompressed on disk (both themes), each file ≤ 30 KB, SVG optimised with SVGO, no embedded raster images or fonts, no external references. CI checks this with `npm run check:illustrations` (`app/scripts/check-illustrations.mjs`), which also rejects scripts, text, CSS styling, a missing `viewBox` and a missing theme variant. The files are generated by `app/scripts/gen-illustrations.mjs` (one drawing per id, one palette per theme) and are emitted as separate hashed files, never inlined, so the service worker precaches them.
 
+### 13.6 Hero photographs
+
+Owner decision, 25 Nov 2026: the gear photographs made for the website are used in the app at its **hero moments only**: the Welcome hero, the empty states (Dashboard, Inventory, Expiring, Inventory no-results), the Kit review header and the add flow's Saved confirmation. Everywhere else (lists, category placeholders, the Found sheet, item detail, checklist rows, anything at 40 px) the flat SVG drawings stay, because a photograph that small turns muddy.
+
+| Photo id | Shows | Used at |
+|---|---|---|
+| `welcome` | go bag, with stacked jerricans behind and the first aid kit in front | Welcome hero (not decorative: alt `photoWelcome`) |
+| `water` | stacked jerricans and a pack of bottled water | Dashboard, empty |
+| `riceBucket` | two sealed food buckets | Inventory, empty |
+| `clipboard` | a blank checklist on a clipboard | Expiring, empty |
+| `headlamp` | a headlamp | Inventory, no results |
+| `firstAidKit` | the first aid kit | Kit review header; Saved (medicine) |
+| `bottledWater`, `waterTank`, `cans`, `stove`, `petFood` | water pack, jerricans, one tin, the stove, a pet food bag | Saved, by the product's illustration id |
+
+Saved shows the photograph of the product's illustration id; ids without one (`batteries`, `radio`, `waterFilter`, `toolbox`) keep their drawing there.
+
+Rules:
+
+1. **Files.** `ui/illustrations/photo-assets/<photo>-<width>.webp`: transparent square cut-outs with a baked contact shadow, built by `app/scripts/gen-photos.py` from `docs/site/gear-originals/`. Every photograph has a 320 px file; the three empty-state photographs add 480 px and the Welcome hero 640 px. One file serves both themes.
+2. **Frame.** The panel is CSS on the `<img>` (`.mp-slot--photo`): the same rounded square as the drawings (15 % corner, `#DBEAE4` light, `#1F3D35` dark), with a soft light behind the object so the pine-green gear separates from the dark panel. No text, logos or faces in any image.
+3. **Markup.** `<img>` with `src` (320), `srcset` in `w` units, `sizes` equal to the slot edge (240, 160 or 72 px), `width` and `height` set, `decoding="async"`, and `loading="lazy"` for tiles. The photograph is a square as tall as the slot, so the layout is the same as with the drawing.
+4. **Offline.** The files are Vite assets (hashed, never inlined, never remote) and are in the PWA precache; nothing is fetched from the network. `tests/e2e/photos.spec.ts` checks it.
+5. **Budget.** All photograph files together ≤ **300 KB**, each ≤ 60 KB; `npm run check:illustrations` checks names, sizes and the budget. The PWA precache budget was raised to 4.5 MB for them (§18.1).
+6. **Licence.** The photographs are AI-generated, so they are not GPL: they are **generated third-party assets**. The record (tool, date, prompt source, the owner-confirmed terms, the processing of each file) is `ui/illustrations/photo-assets/NOTICE.txt`; Settings > About lists them with the third-party licences (`scripts/licenses.mjs`). A new image needs the same record before it ships.
+
 ---
 
 ## 14. i18n
@@ -1635,7 +1671,7 @@ All illustration assets together ≤ **300 KB** uncompressed on disk (both theme
 
 **Locale model** (`domain/languages.ts`, the single source of truth). v1 has ten languages: `en`, `pt-PT`, `es`, `fr`, `de`, `it`, `pl`, `ru`, `ja`, `zh-Hans` (no pt-BR). Each has its code (the stored `Settings.language`), its native name ("Deutsch", "Русский", "日本語", "简体中文", never translated), a BCP 47 tag for `Intl` (`en-GB`, `de-DE`, `zh-Hans-CN` …), a script (`latin`, `cyrillic`, `cjk`) and a direction (all `ltr`; the field exists for a future RTL language). `Language` is derived from the list; the export schema's enum, the settings validation, the picker, detection, fonts and the PDF path all read it.
 
-**Offered languages** (`i18n/languages.ts`). A build offers the languages in `VITE_LANGS` (`en,pt-PT,de` or `all`; default `en,pt-PT`; English is always in). A store build (`vite build` without the test flags) also drops every locale still marked untranslated (§14.5), with a build warning, so production never shows English under another language's name. Until T32 ships real translations, production offers en and pt-PT only. The Vite plugin `scripts/language-packs.ts` computes the list and injects it as `__MP_LANGUAGES__`, with each locale's status as `__MP_LANGUAGE_STATUS__`. A stored language the build does not offer (a backup from a dev build) is kept in settings and shown as English.
+**Offered languages** (`i18n/languages.ts`). A build offers the languages in `VITE_LANGS` (`en,pt-PT,de` or `all`; default all ten, which is what production ships since 25 Nov 2026; English is always in). A store build (`vite build` without the test flags) also drops every locale still marked untranslated (§14.5), with a build warning, so production never shows English under another language's name. All ten are translated, so production offers all ten; `en` and `pt-PT` are bundled and precached (`BUNDLED_LANGUAGES`), the other eight are lazy packs that are not precached. The Vite plugin `scripts/language-packs.ts` computes the list and injects it as `__MP_LANGUAGES__`, with each locale's status as `__MP_LANGUAGE_STATUS__`. A stored language the build does not offer (a backup from a dev build) is kept in settings and shown as English.
 
 **Device language on first run** (`matchLanguage`): the first device locale that maps to an offered language wins, else English. `es-MX` → `es`, `pt-BR` → `pt-PT`, `zh-CN`, `zh-SG` and `zh-Hans-*` → `zh-Hans`; Traditional Chinese (`zh-TW`, `zh-HK`, `zh-Hant-*`) has no match and falls through to the next locale. The country preset is independent (region PT → `pt`, else `custom`, `docs/presets.md`).
 
@@ -1691,13 +1727,20 @@ Other languages use their own CLDR data through `Intl` with the language's tag (
 - Numbers use `useGrouping: 'always'` so pt-PT four-digit numbers are grouped ("5 320", as on the Dashboard-PT artboard). On engines that ignore the option (iOS < 15.4) "5320" is acceptable.
 - `LocalDate` values are formatted with `timeZone: 'UTC'` on a `Date.UTC` value, so the printed day never shifts.
 - Relative phrases ("24 days ago", "in 127 days") are ICU plural messages fed by `daysLeft`, not `Intl.RelativeTimeFormat`, so wording matches the design.
+- Lists, sentences, counters and unit symbols are never joined by hand in screens or services:
+  - `formatList(parts, 'and' | 'enumeration', language?)` uses `Intl.ListFormat` (`conjunction`) with the language's own tag: "Water, food and pet food" (en-GB, never a serial comma), "水、食料" (ja), "水和食物" (zh); `enumeration` joins with the list's middle separator and no conjunction: "2 adults, 1 child", "大人2人、子ども1人".
+  - `joinSentences(parts, language?)` puts one space between sentences, none in ja and zh-Hans or after a CJK full stop; `sentenceSpace()` is that gap before a link.
+  - `formatQuantity` / `countText` write a counter straight after the number in ja and zh-Hans ("12本", "12瓶"); every other language keeps the space ("12 bottles").
+  - `unitSymbol`, `formatVolume`, `formatMass`, `formatKcal` show the international symbols (L, ml, g, kg, kcal) except in Russian (л, мл, г, кг, ккал). Input parsing (`domain/units.ts`) accepts the Latin symbols and the localised ones of every shipped language (л, мл, г, кг; リットル, ミリリットル, グラム, キロ, キログラム; 升, 毫升, 克, 千克, 公斤), any case, full-width forms and the decimal comma. Storage stays canonical ml and g.
 
 ### 14.5 Adding strings, and adding a language
 
 1. A change that adds an `en` key adds the `pt-PT` key in the same commit, then runs `npm run i18n:placeholders`, which rewrites every placeholder locale from `en`. The parity test (`i18n/parity.test.ts`) compares the files, the key sets and the ICU argument names of every **translated** locale with `en` and fails on any difference; untranslated locales are reported, not failed.
 2. Feature tasks write a careful first pt-PT translation in European Portuguese (the Dashboard-PT artboard is the reference for vocabulary: Painel, Inventário, Ler código, Validades, Definições, Sem ligação, agregado). T22 reviews every string.
 3. **Placeholder locales.** Each new language starts as copies of the `en` files with `"_status": "untranslated"` as their first key (`scripts/placeholder-locales.mjs`). The app runs in that language showing English (never keys); the picker marks it "(untranslated)" in dev and test-flag builds; a store build never offers it. A locale counts as translated when none of its files carries the marker.
-4. **Translating a placeholder locale (T32).** Translate each file of `i18n/locales/<code>/` in place, keeping keys and ICU arguments (plural categories per CLDR: `pl` and `ru` need `one`, `few`, `many`, `other`; `ja` and `zh-Hans` only `other`), and delete the `_status` line of each finished file. **Tab labels** have two keys each: `common:nav.<tab>` is the full name (screen title and the tab's accessible name) and `common:nav.tabShort.<tab>` is the word shown in the tab bar, where five iOS tabs get about 70 px each at 360 px: give a short word when the full name is longer than about 9 Latin characters (German: "Ablaufende Artikel" → "Ablauf", "Einstellungen" → "Optionen"); `tests/e2e/tab-labels.spec.ts` checks one line per label (T20). When no file has it, the parity test checks the locale strictly and a store build with that code in `VITE_LANGS` offers it. Set `VITE_LANGS` in the release build to the languages to ship.
+4. **Translating a placeholder locale (T32).** Translate each file of `i18n/locales/<code>/` in place, keeping keys and ICU arguments (plural categories per CLDR: `pl` and `ru` need `one`, `few`, `many`, `other`; `ja` and `zh-Hans` only `other`), and delete the `_status` line of each finished file. **Tab labels** have two keys each: `common:nav.<tab>` is the full name (screen title and the tab's accessible name) and `common:nav.tabShort.<tab>` is the word shown in the tab bar, where five iOS tabs get about 70 px each at 360 px: give a short word when the full name is longer than about 9 Latin characters (German: "Ablaufende Artikel" → "Ablauf", "Einstellungen" → "Optionen"); `tests/e2e/tab-labels.spec.ts` checks one line per label (T20). When no file has it, the parity test checks the locale strictly and a store build with that code in `VITE_LANGS` offers it. `VITE_LANGS` stays an override (for example `en,pt-PT` for a smaller build); the default is all ten.
+
+**Community review note.** `LANGUAGE_INFO[code].reviewed` is `true` for `en` and `pt-PT` and `false` for the eight machine-translated languages. While the active language is not reviewed, Settings → Language shows, under the list, "This translation hasn't been reviewed by a native speaker yet. Spot something? Tell us." (`settings:language.reviewNote` and `reviewLink`, in all ten locales); the link opens the GitHub issues page through `PlatformService.openExternal`. Set `reviewed: true` when a native review lands and the note disappears for that language.
 5. **Adding an eleventh language.** Add its entry to `LANGUAGE_CODES` and `LANGUAGE_INFO` in `domain/languages.ts` (code, native name, BCP 47 tag, script, direction) and to the written-out list in `services/exportImport/schema.ts` (a compile-time check keeps them equal; then `npm run gen:schema`), add the code to `PACK_LANGUAGES` in `scripts/placeholder-locales.mjs`, run `npm run i18n:placeholders`, and check `languageForTag` maps its device tags. A new script needs its fonts (§14.7). No other code changes. A right-to-left language also needs `dir: 'rtl'` and a layout review.
 
 ### 14.6 Country presets and their texts
@@ -1721,7 +1764,7 @@ Preset **data** (`presets/pt.ts`) holds numbers, ids, the source URL and i18n **
 
 | # | Call | When | Sent | Platforms |
 |---|---|---|---|---|
-| N1 | `GET https://world.openfoodfacts.org/api/v3.6/product/{barcode}.json?fields=…` | a barcode unknown to this device is scanned or typed, or the pending queue drains; only while "Look up product names online" is on | the barcode; the app name and version (User-Agent on native, query parameters on the PWA); the IP address, as with any request | all |
+| N1 | `GET https://world.openfoodfacts.org/api/v3.6/product/{barcode}.json?fields=…` | a barcode unknown to this device is scanned or typed, or the pending queue drains; only while "Look up product names online" is on | the barcode; the app language (`lc`) and the field list; the app name and version (User-Agent with a generic contact address on native, query parameters on the PWA); the IP address and the HTTP stack's own headers (on the PWA the browser's User-Agent, `Accept-Language`, `Origin`), as with any request. A barcode is sent again only after months: "not found" is retried after 30 days, a found entry is refreshed once at 180 days | all |
 
 That is the complete list for the native apps. **There is no N2.**
 
@@ -1837,7 +1880,7 @@ frame-ancestors 'none'
 | E16 | Snapshot | three failed writes | line on Export & import (§10.4.5) |
 | E17 | Tip purchase | `failed` | "The purchase did not go through. You were not charged." |
 | E18 | PWA | new version waiting | toast "Update ready" + Reload (T25) |
-| E19 | Delete all data | — | two-step confirmation: a sheet offering "Export a backup first" and "Delete everything", then a destructive alert "Yes, delete". Runs `operations/deleteAllData`, removes snapshots, cancels notifications, returns to Welcome |
+| E19 | Delete all data | — | two-step confirmation: a sheet offering "Export a backup first" and "Delete everything", then a destructive alert "Yes, delete". Removes the snapshot files first, then runs `operations/deleteAllData`, cancels pending and delivered notifications and empties the share cache (§10.4 rule 7); any failure shows "Could not delete everything. Try again." with the alert still open; returns to Welcome |
 | E20 | Anything unexpected | uncaught error in a page | error boundary: "Something went wrong on this screen" + Reload; the tab bar stays usable. Nothing is reported anywhere |
 
 ---
@@ -1899,7 +1942,8 @@ frame-ancestors 'none'
 | Lazy chunk: pdfmake + fonts | loaded only when a PDF is built |
 | Illustrations | ≤ 300 KB total (§13.5) |
 | Fonts (Inter variable: latin, latin-ext and the lazy Cyrillic cut) | ≤ 120 KB (T31: 80 KB) |
-| PWA precache total | ≤ 4 MB |
+| PWA precache total | ≤ 4.5 MB (4608 KB; raised from 4 MB on 25 Nov 2026 for the hero photographs, §13.6) |
+| Hero photographs | ≤ 300 KB total (§13.6) |
 | Cold start to interactive Dashboard, mid-range 2020 Android | ≤ 2.5 s |
 | Cold start, iPhone from the last five years | ≤ 1.5 s |
 | Tab switch | ≤ 100 ms |

@@ -1,103 +1,102 @@
 {
-  "_status": "untranslated",
-  "title": "Export & import",
+  "title": "Экспорт и импорт",
   "export": {
-    "section": "Export",
+    "section": "Экспорт",
     "backup": {
-      "title": "Backup file",
-      "detail": "Everything, ready to restore · JSON",
-      "action": "Export",
-      "a11y": "Export backup file"
+      "title": "Файл резервной копии",
+      "detail": "Всё, готово к восстановлению · JSON",
+      "action": "Экспорт",
+      "a11y": "Экспортировать файл резервной копии"
     },
     "csv": {
-      "title": "Spreadsheet",
-      "detail": "One row per batch · CSV",
-      "action": "Export",
-      "a11y": "Export spreadsheet"
+      "title": "Таблица",
+      "detail": "Одна строка на партию · CSV",
+      "action": "Экспорт",
+      "a11y": "Экспортировать таблицу"
     },
-    "lastBackup": "Last backup {date}, {ago}. Export opens the share sheet, so you choose where the file goes.",
-    "noBackup": "No backup yet. Export opens the share sheet, so you choose where the file goes.",
-    "ago": "{days, plural, =0 {today} =1 {yesterday} other {# days ago}}",
-    "safetyCopyFailed": "Automatic safety copy failed. Export a backup.",
-    "shareFailed": "Could not share the file",
-    "retry": "Retry"
+    "lastBackup": "Последняя резервная копия: {date}, {ago}. Экспорт открывает меню «Поделиться», так что вы сами выбираете, куда сохранить файл.",
+    "noBackup": "Резервной копии пока нет. Экспорт открывает меню «Поделиться», так что вы сами выбираете, куда сохранить файл.",
+    "ago": "{days, plural, =0 {сегодня} =1 {вчера} one {# день назад} few {# дня назад} many {# дней назад} other {# дня назад}}",
+    "safetyCopyFailed": "Не удалось создать автоматическую страховочную копию. Экспортируйте резервную копию.",
+    "shareFailed": "Не удалось отправить файл",
+    "retry": "Повторить"
   },
   "import": {
-    "section": "Import",
-    "choose": "Choose a file",
-    "chooseAnother": "Choose another file",
-    "chooseDetail": "A MyPrepstock backup (.json) or a CSV",
-    "reading": "Reading the file…"
+    "section": "Импорт",
+    "choose": "Выбрать файл",
+    "chooseAnother": "Выбрать другой файл",
+    "chooseDetail": "Резервная копия MyPrepstock (.json) или CSV",
+    "reading": "Читаем файл…"
   },
   "preview": {
-    "section": "Preview before importing",
-    "createdLine": "Created {date} · {count, plural, one {# product} other {# products}}",
-    "csvLine": "Spreadsheet · {count, plural, one {# product} other {# products}}",
-    "unchanged": "Unchanged",
-    "unchangedDetail": "Same as on this phone; left alone",
-    "new": "New",
-    "conflicts": "Conflicts",
+    "section": "Предпросмотр перед импортом",
+    "createdLine": "Создано {date} · {count, plural, one {# товар} few {# товара} many {# товаров} other {# товара}}",
+    "csvLine": "Таблица · {count, plural, one {# товар} few {# товара} many {# товаров} other {# товара}}",
+    "unchanged": "Без изменений",
+    "unchangedDetail": "Совпадает с данными на этом телефоне; не затрагивается",
+    "new": "Новые",
+    "conflicts": "Конфликты",
     "conflictsDetail": "{names}: {reason}",
-    "conflictsCount": "{count, plural, one {# conflict} other {# conflicts}}",
-    "more": "{names} and {count} more",
+    "conflictsCount": "{count, plural, one {# конфликт} few {# конфликта} many {# конфликтов} other {# конфликта}}",
+    "more": "{names} и ещё {count}",
     "reason": {
-      "quantity": "quantities differ",
-      "details": "details differ",
-      "both": "quantities and details differ",
-      "mixed": "they differ from this phone"
+      "quantity": "различается количество",
+      "details": "различаются подробности",
+      "both": "различаются количество и подробности",
+      "mixed": "отличаются от данных на этом телефоне"
     },
     "rule": {
-      "legend": "For the {count, plural, one {# conflict} other {# conflicts}}",
-      "group": "Conflict rule",
-      "keepNewest": "Keep newest",
-      "keepBoth": "Keep both",
-      "help": "Keep newest uses whichever version was edited last. Keep both adds the imported one as a separate batch.",
-      "helpBoth": "This can count the same stock twice."
+      "legend": "Для {count, plural, one {# конфликта} few {# конфликтов} many {# конфликтов} other {# конфликта}}",
+      "group": "Правило для конфликтов",
+      "keepNewest": "Оставить новое",
+      "keepBoth": "Оставить оба",
+      "help": "«Оставить новое» берёт версию, изменённую последней. «Оставить оба» добавляет импортируемую версию отдельной партией.",
+      "helpBoth": "Из-за этого одни и те же запасы могут посчитаться дважды."
     },
-    "foot": "Nothing on this phone changes until you tap Import.",
-    "footKept": "Household and settings on this phone are kept.",
-    "footRestore": "This phone has no inventory yet, so household and settings in the file are restored too.",
+    "foot": "На этом телефоне ничего не изменится, пока вы не нажмёте «Импортировать».",
+    "footKept": "Семья и настройки на этом телефоне сохраняются.",
+    "footRestore": "На этом телефоне пока нет запасов, поэтому семья и настройки из файла тоже восстанавливаются.",
     "button": {
-      "both": "Import {added} new and {updated} updated",
-      "added": "Import {added} new",
-      "updated": "Import {updated} updated",
-      "nothing": "Nothing to import",
-      "restore": "Restore from this backup",
-      "importing": "Importing…"
+      "both": "Импортировать: {added} новых, {updated} обновлённых",
+      "added": "Импортировать новых: {added}",
+      "updated": "Импортировать обновлённых: {updated}",
+      "nothing": "Нечего импортировать",
+      "restore": "Восстановить из этой копии",
+      "importing": "Импортируем…"
     }
   },
   "result": {
-    "done": "Imported {added} new and {updated} updated.",
-    "restored": "Backup restored.",
-    "unchanged": "Nothing needed to change."
+    "done": "Импортировано: {added} новых, {updated} обновлённых.",
+    "restored": "Резервная копия восстановлена.",
+    "unchanged": "Ничего менять не потребовалось."
   },
   "error": {
-    "notJsonOrCsv": "This is not a MyPrepstock backup (.json) or a CSV file.",
-    "notMyPrepstock": "This file was not made by MyPrepstock.",
-    "newerVersion": "This file was made by a newer version of MyPrepstock. Update the app to import it.",
-    "invalid": "This file is damaged or incomplete.",
-    "invalidRow": "Row {row} of {table} is not valid.",
-    "invalidDate": "Row {row} of {table}: {field} is not a date.",
-    "invalidNumber": "Row {row} of {table}: {field} is not a whole number in the allowed range.",
-    "invalidMissing": "Row {row} of {table}: {field} is missing.",
-    "invalidReference": "Row {row} of {table}: {field} points to something that is not in the file.",
-    "invalidOther": "Row {row} of {table}: {field} is not valid.",
-    "empty": "There is nothing to import in this file.",
-    "tooLarge": "This file is too large to import. The limit is 20 MB.",
-    "nothingChanged": "Nothing on this phone was changed.",
-    "applyFailed": "Nothing was imported.",
-    "retry": "Retry"
+    "notJsonOrCsv": "Это не резервная копия MyPrepstock (.json) и не файл CSV.",
+    "notMyPrepstock": "Этот файл создан не в MyPrepstock.",
+    "newerVersion": "Этот файл создан в более новой версии MyPrepstock. Обновите приложение, чтобы импортировать его.",
+    "invalid": "Файл повреждён или неполон.",
+    "invalidRow": "Строка {row} ({table}) некорректна.",
+    "invalidDate": "Строка {row} ({table}): значение «{field}» не является датой.",
+    "invalidNumber": "Строка {row} ({table}): значение «{field}» не является целым числом в допустимом диапазоне.",
+    "invalidMissing": "Строка {row} ({table}): не указано значение «{field}».",
+    "invalidReference": "Строка {row} ({table}): «{field}» указывает на то, чего нет в файле.",
+    "invalidOther": "Строка {row} ({table}): значение «{field}» некорректно.",
+    "empty": "В этом файле нечего импортировать.",
+    "tooLarge": "Файл слишком большой для импорта. Предел — 20 МБ.",
+    "nothingChanged": "На этом телефоне ничего не изменилось.",
+    "applyFailed": "Ничего не импортировано.",
+    "retry": "Повторить"
   },
   "table": {
-    "household": "household",
-    "pets": "pets",
-    "settings": "settings",
-    "categories": "categories",
-    "locations": "locations",
-    "products": "products",
-    "batches": "batches",
-    "stockEvents": "history",
-    "kitReviews": "kit reviews",
-    "csv": "the spreadsheet"
+    "household": "семья",
+    "pets": "питомцы",
+    "settings": "настройки",
+    "categories": "категории",
+    "locations": "места хранения",
+    "products": "товары",
+    "batches": "партии",
+    "stockEvents": "история",
+    "kitReviews": "проверки запасов",
+    "csv": "таблица"
   }
 }

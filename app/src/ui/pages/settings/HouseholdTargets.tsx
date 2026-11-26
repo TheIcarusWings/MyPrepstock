@@ -31,7 +31,7 @@ export function HouseholdSettingsPage() {
 export function parseKcal(text: string): number | null {
   const cleaned = text
     .trim()
-    .replace(/\s*kcal$/i, '')
+    .replace(/\s*(kcal|ккал|キロカロリー|千卡|大卡)$/iu, '')
     .replace(/[\s.,]/g, '');
   return /^\d{1,5}$/.test(cleaned) ? Number(cleaned) : null;
 }

@@ -2,11 +2,14 @@
 // ImageSlot: docs/architecture.md section 13.2. Renders the bundled illustration for the resolved
 // theme, or, while an asset is `null` (until T30), a neutral tile with the fallback icon at the same
 // outer size, so the layout never shifts when the assets arrive.
+// At the hero moments (section 13.6) it renders a bundled photograph instead: always at the `hero`
+// and `empty` sizes when the illustration has one, at `tile` only where the screen asks for it, and
+// never at `row`, where a photograph turns muddy.
 import { useTranslation } from 'react-i18next';
 import type { IllustrationId } from '../../domain/types';
 import { Icon } from '../components/Icon';
 import { useResolvedTheme } from '../hooks/useResolvedTheme';
-import { ILLUSTRATIONS } from './registry';
+import { ILLUSTRATIONS, PHOTOS, type IllustrationAltKey, type PhotoId } from './registry';
 import './ImageSlot.css';
 
 export type ImageSlotSize = 'hero' | 'empty' | 'tile' | 'row';
@@ -17,6 +20,12 @@ export interface ImageSlotProps {
   size: ImageSlotSize;
   /** Overrides the registry's decorative flag for this use. */
   decorative?: boolean;
+  /**
+   * The photograph variant (section 13.6). Unset: the illustration's own photograph at `hero` and
+   * `empty`, the drawing at `tile` and `row`. `true`: also at `tile`. A `PhotoId`: that photograph
+   * instead of the illustration's own. `false`: always the drawing. `row` never shows a photograph.
+   */
+  photo?: boolean | PhotoId;
 }
 
 const BOX: Record<ImageSlotSize, { width: number | string; height: number; icon: number }> = {
@@ -26,15 +35,56 @@ const BOX: Record<ImageSlotSize, { width: number | string; height: number; icon:
   row: { width: 40, height: 40, icon: 22 },
 };
 
-export function ImageSlot({ id, size, decorative }: ImageSlotProps) {
+/** Rendered edge of a photograph, px: it is square, as tall as the slot. */
+const PHOTO_EDGE: Record<ImageSlotSize, number> = { hero: 240, empty: 160, tile: 72, row: 40 };
+
+/** The photograph a slot shows, or null for the drawing. */
+export function slotPhoto(
+  id: IllustrationId,
+  size: ImageSlotSize,
+  photo?: boolean | PhotoId,
+): PhotoId | null {
+  if (size === 'row' || photo === false) return null;
+  if (typeof photo === 'string') return photo;
+  if (size === 'tile' && photo !== true) return null;
+  return ILLUSTRATIONS[id].photo;
+}
+
+export function ImageSlot({ id, size, decorative, photo }: ImageSlotProps) {
   const { t } = useTranslation('illustrations');
   const theme = useResolvedTheme();
   const entry = ILLUSTRATIONS[id];
   const box = BOX[size];
   const src = theme === 'dark' ? entry.dark : entry.light;
   const isDecorative = decorative ?? entry.decorative;
-  const label = isDecorative ? undefined : t(entry.altKey as IllustrationId);
+  const photoId = slotPhoto(id, size, photo);
+  const altKey: IllustrationAltKey = photoId
+    ? PHOTOS[photoId].altKey
+    : (entry.altKey as IllustrationId);
+  const label = isDecorative ? undefined : t(altKey);
   const style = { width: box.width, height: box.height };
+
+  if (photoId) {
+    // One transparent WebP for both themes; the panel is the element's CSS background. The box is
+    // reserved by width/height, so nothing shifts while it decodes.
+    const edge = PHOTO_EDGE[size];
+    return (
+      <img
+        className={`mp-slot mp-slot--${size} mp-slot--photo`}
+        style={{ width: edge, height: edge }}
+        src={PHOTOS[photoId].src}
+        srcSet={PHOTOS[photoId].srcSet}
+        sizes={`${edge}px`}
+        alt={isDecorative ? '' : (label ?? '')}
+        {...(isDecorative ? { 'aria-hidden': true } : {})}
+        width={edge}
+        height={edge}
+        loading={size === 'tile' ? 'lazy' : undefined}
+        decoding="async"
+        data-photo={photoId}
+      />
+    );
+  }
 
   if (src === null) {
     return (

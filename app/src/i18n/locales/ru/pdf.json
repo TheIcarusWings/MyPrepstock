@@ -1,62 +1,61 @@
 {
-  "_status": "untranslated",
-  "title": "Emergency supplies inventory",
-  "docTitle": "MyPrepstock inventory sheet",
+  "title": "Опись аварийных запасов",
+  "docTitle": "Опись запасов MyPrepstock",
   "header": {
-    "household": "Household: {household} · Target: {days, plural, one {# day} other {# days}} · Printed {date}",
-    "water": "Water {stock} of {target} L",
-    "food": "Food {stock} of {target} kcal",
-    "daysPart": "({value} days)",
-    "counts": "{products, plural, one {# product} other {# products}}, {batches, plural, one {# batch} other {# batches}}"
+    "household": "Семья: {household} · Цель: {days, plural, one {# день} few {# дня} many {# дней} other {# дня}} · Распечатано {date}",
+    "water": "Вода: {stock} из {target} л",
+    "food": "Еда: {stock} из {target} ккал",
+    "daysPart": "({value} дн.)",
+    "counts": "{products, plural, one {# товар} few {# товара} many {# товаров} other {# товара}}, {batches, plural, one {# партия} few {# партии} many {# партий} other {# партии}}"
   },
   "household": {
-    "adults": "{count, plural, one {# adult} other {# adults}}",
-    "children": "{count, plural, one {# child} other {# children}}",
-    "dog": "{count, plural, one {# dog} other {# dogs}}",
-    "cat": "{count, plural, one {# cat} other {# cats}}",
-    "otherPet": "{count, plural, one {# other pet} other {# other pets}}"
+    "adults": "{count, plural, one {# взрослый} few {# взрослых} many {# взрослых} other {# взрослого}}",
+    "children": "{count, plural, one {# ребёнок} few {# ребёнка} many {# детей} other {# ребёнка}}",
+    "dog": "{count, plural, one {# собака} few {# собаки} many {# собак} other {# собаки}}",
+    "cat": "{count, plural, one {# кошка} few {# кошки} many {# кошек} other {# кошки}}",
+    "otherPet": "{count, plural, one {# другой питомец} few {# других питомца} many {# других питомцев} other {# другого питомца}}"
   },
   "legend": {
-    "expired": "EXPIRED",
-    "soon": "SOON",
-    "expiredText": "past its date.",
-    "soonText": "within {days, plural, one {# day} other {# days}}.",
-    "tick": "Tick the box once you have seen the item and checked the quantity. Correct by hand, then update the app."
+    "expired": "ПРОСРОЧЕНО",
+    "soon": "СКОРО",
+    "expiredText": "срок годности истёк.",
+    "soonText": "в течение {days, plural, one {# дня} few {# дней} many {# дней} other {# дня}}.",
+    "tick": "Поставьте галочку, когда увидите товар и проверите количество. Исправляйте от руки, затем обновите данные в приложении."
   },
   "columns": {
-    "item": "Item",
-    "qty": "Qty",
-    "unit": "Unit",
-    "expiry": "Expiry",
-    "status": "Status",
-    "check": "Check"
+    "item": "Товар",
+    "qty": "Кол.",
+    "unit": "Ед.",
+    "expiry": "Срок",
+    "status": "Статус",
+    "check": "Есть"
   },
   "row": {
-    "selfFilled": "{name} (self-filled {date})",
-    "noExpiry": "No expiry",
-    "refillBy": "Refill by {date}"
+    "selfFilled": "{name} (налито вами {date})",
+    "noExpiry": "Без срока",
+    "refillBy": "Обновить до {date}"
   },
   "missing": {
-    "title": "Missing from the essentials checklist",
-    "item": "{label} ({have} of {needed})"
+    "title": "Не хватает по списку необходимого",
+    "item": "{label} ({have} из {needed})"
   },
   "footer": {
-    "madeWith": "Made with MyPrepstock on this phone.",
-    "off": "Product names from Open Food Facts (ODbL).",
-    "page": "Page {page} of {pages}"
+    "madeWith": "Создано в MyPrepstock на этом телефоне.",
+    "off": "Названия товаров — Open Food Facts (ODbL).",
+    "page": "Страница {page} из {pages}"
   },
   "page": {
-    "intro": "Creates an A4 PDF of everything you have, grouped by storage location, with a box to tick as you check each item. It is made on this phone and needs no connection.",
-    "create": "Create PDF",
-    "working": "Creating the PDF…",
-    "shared": "The PDF was shared.",
-    "saved": "The PDF was saved to your downloads.",
-    "failed": "Could not create the PDF. Try again.",
-    "introPrint": "Prepares an A4 sheet of everything you have, grouped by storage location, with a box to tick as you check each item. Print it, or save it as a PDF from the print dialog. It is made on this phone and needs no connection.",
-    "print": "Print or save as PDF",
-    "printing": "Preparing the sheet…",
-    "printOpened": "The print dialog opened. Choose “Save as PDF” to keep a file.",
-    "htmlShared": "The sheet was shared as a web page. Open it in a browser to print it or save it as a PDF.",
-    "htmlSaved": "The sheet was saved to your downloads as a web page. Open it to print it or save it as a PDF."
+    "intro": "Создаёт PDF формата A4 со всем, что у вас есть, по местам хранения, с полем для отметки при проверке каждого товара. Файл создаётся на этом телефоне и не требует подключения.",
+    "create": "Создать PDF",
+    "working": "Создаём PDF…",
+    "shared": "PDF отправлен.",
+    "saved": "PDF сохранён в загрузки.",
+    "failed": "Не удалось создать PDF. Повторите попытку.",
+    "introPrint": "Готовит лист формата A4 со всем, что у вас есть, по местам хранения, с полем для отметки при проверке каждого товара. Распечатайте его или сохраните как PDF в окне печати. Лист готовится на этом телефоне и не требует подключения.",
+    "print": "Печать или сохранение в PDF",
+    "printing": "Готовим лист…",
+    "printOpened": "Открыто окно печати. Чтобы получить файл, выберите «Сохранить как PDF».",
+    "htmlShared": "Лист отправлен как веб-страница. Откройте её в браузере, чтобы распечатать или сохранить как PDF.",
+    "htmlSaved": "Лист сохранён в загрузки как веб-страница. Откройте её, чтобы распечатать или сохранить как PDF."
   }
 }

@@ -1,0 +1,34 @@
+MyPrepstock vous aide à garder en ordre les réserves d’urgence de votre foyer : nourriture, eau, médicaments, piles, premiers secours, fournitures pour les animaux et tout ce que vous gardez pour un mauvais jour.
+
+Tout reste sur votre téléphone. Aucun compte à créer, aucune connexion. L’application fonctionne entièrement hors ligne : elle est là quand le réseau n’y est pas.
+
+FAITES LE POINT
+• Indiquez qui vit chez vous, animaux compris, et pour combien de jours vous voulez être prêt.
+• L’accueil montre l’autonomie en eau et en nourriture, en jours, et ce qu’il manque pour atteindre votre objectif.
+• Les quantités quotidiennes partent de valeurs par défaut de l’application, que vous pouvez adapter à votre foyer.
+
+AJOUTEZ VOS RÉSERVES VITE
+• Scannez le code-barres d’un emballage avec l’appareil photo, ou saisissez le numéro.
+• Les produits déjà scannés se remplissent depuis votre téléphone, même hors ligne.
+• Pour un nouveau code-barres, l’application peut chercher le nom du produit dans Open Food Facts, une base de données libre et ouverte. Vous pouvez désactiver cette option dans les Réglages.
+• Gardez plusieurs lots d’un même produit avec des dates de péremption différentes, aux endroits où vous les rangez.
+• Les bidons d’eau que vous remplissez vous-même ont leurs propres dates de renouvellement.
+
+FAITES TOURNER AVANT LA PÉREMPTION
+• La liste des Dates limites montre ce qui approche, et quand vous utilisez un article, le lot le plus ancien part en premier.
+• Les rappels sont des notifications locales programmées sur votre téléphone. Aucun service de notifications push n’intervient.
+• Un contrôle régulier du kit vous guide pas à pas pour vérifier vos réserves.
+
+VOS DONNÉES, VOTRE FICHIER
+• Exportez une sauvegarde ou un tableur (CSV) et gardez-les où vous voulez.
+• Imprimez une fiche d’inventaire (PDF) à ranger avec vos réserves.
+
+PRIVÉ PAR CONCEPTION
+• Pas de compte, pas de publicité, pas d’analyse, pas de pistage.
+• La seule requête de l’application est une recherche de produit sur Open Food Facts, et seulement tant qu’elle est activée : le numéro du code-barres, la langue, le nom et la version de l’application, et les données techniques habituelles d’une requête web. Jamais votre inventaire.
+
+Disponible en anglais, portugais (Portugal), espagnol, français, allemand, italien, polonais, russe, japonais et chinois simplifié. Les traductions autres que l’anglais et le portugais n’ont pas encore été relues par des locuteurs natifs ; les corrections sont les bienvenues.
+
+MyPrepstock est un logiciel libre (GPL-3.0). Toutes les fonctions sont gratuites. Si l’application vous est utile, vous pouvez laisser un pourboire facultatif ; il ne débloque rien.
+
+Données produits d’Open Food Facts, disponibles sous la licence Open Database License (ODbL).

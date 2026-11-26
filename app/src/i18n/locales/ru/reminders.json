@@ -1,32 +1,31 @@
 {
-  "_status": "untranslated",
   "ask": {
-    "title": "Want a reminder before this expires?",
-    "titleRefill": "Want a reminder before this needs a refill?",
-    "body": "You just saved your first item with a date. MyPrepstock can tell you when it is time to use or replace it.",
+    "title": "Напомнить, когда срок годности подойдёт к концу?",
+    "titleRefill": "Напомнить, когда воду пора будет обновить?",
+    "body": "Вы только что сохранили первый товар с датой. MyPrepstock подскажет, когда пора использовать его или заменить.",
     "app": "MyPrepstock",
-    "example": "Example",
-    "exampleA11y": "Example notification: {title} {body}",
-    "thresholds": "{times} days before an item expires",
-    "kitReview": "{count, plural, one {Every month, to review your kit} other {Every # months, to review your kit}}",
-    "nothingElse": "Nothing else. Created on this phone, no server",
-    "allow": "Allow reminders",
-    "notNow": "Not now",
-    "confirmIos": "iOS asks you to confirm next. You can change this in Settings.",
-    "confirmAndroid": "Android asks you to confirm next. You can change this in Settings."
+    "example": "Пример",
+    "exampleA11y": "Пример уведомления: {title} {body}",
+    "thresholds": "За {times} дн. до истечения срока годности",
+    "kitReview": "{count, plural, one {Раз в # месяц — проверка ваших запасов} few {Раз в # месяца — проверка ваших запасов} many {Раз в # месяцев — проверка ваших запасов} other {Раз в # месяца — проверка ваших запасов}}",
+    "nothingElse": "Больше ничего. Создаётся на этом телефоне, без сервера",
+    "allow": "Разрешить напоминания",
+    "notNow": "Не сейчас",
+    "confirmIos": "Далее iOS попросит подтвердить. Это можно изменить в настройках.",
+    "confirmAndroid": "Далее Android попросит подтвердить. Это можно изменить в настройках."
   },
   "denied": {
-    "a11y": "Notifications are off",
-    "title": "Notifications are off for MyPrepstock",
-    "bodyIos": "Reminders cannot reach you until notifications are allowed in iOS Settings. Your choices below are kept.",
-    "bodyAndroid": "Reminders cannot reach you until notifications are allowed in Android settings. Your choices below are kept.",
-    "openSettings": "Open Settings",
-    "inactiveA11y": "{name}, inactive while notifications are off",
-    "kitDetail": "Every {count, plural, one {# month} other {# months}} · next {date}",
-    "kitDetailNoDate": "Every {count, plural, one {# month} other {# months}}",
-    "foot": "Expiry badges, the Expiring tab and the kit review still work without notifications."
+    "a11y": "Уведомления выключены",
+    "title": "Уведомления для MyPrepstock выключены",
+    "bodyIos": "Напоминания не дойдут до вас, пока вы не разрешите уведомления в настройках iOS. Ваш выбор ниже сохранён.",
+    "bodyAndroid": "Напоминания не дойдут до вас, пока вы не разрешите уведомления в настройках Android. Ваш выбор ниже сохранён.",
+    "openSettings": "Открыть настройки",
+    "inactiveA11y": "{name}: неактивно, пока уведомления выключены",
+    "kitDetail": "Раз в {count, plural, one {# месяц} few {# месяца} many {# месяцев} other {# месяца}} · следующая: {date}",
+    "kitDetailNoDate": "Раз в {count, plural, one {# месяц} few {# месяца} many {# месяцев} other {# месяца}}",
+    "foot": "Значки сроков, вкладка «Сроки годности» и проверка запасов работают и без уведомлений."
   },
   "enable": {
-    "denied": "Notifications are off for MyPrepstock. You can allow them in the system settings."
+    "denied": "Уведомления для MyPrepstock выключены. Разрешить их можно в системных настройках."
   }
 }

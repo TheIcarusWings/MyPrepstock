@@ -16,6 +16,8 @@
     "gen:schema": "node scripts/gen-export-schema.mjs",
     "i18n:placeholders": "node scripts/placeholder-locales.mjs",
     "gen:illustrations": "node scripts/gen-illustrations.mjs",
+    "gen:photos": "python3 scripts/gen-photos.py",
+    "screenshots:photos": "node scripts/screenshots-photos.mjs",
     "check:illustrations": "node scripts/check-illustrations.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -25,7 +27,11 @@
     "screenshots": "node scripts/screenshots.mjs",
     "gen:icons": "node scripts/gen-icons.mjs",
     "check:icons": "node scripts/check-adaptive-icon.mjs",
-    "store:screenshots": "node scripts/store-screenshots.mjs && node scripts/store-review-sheet.mjs"
+    "store:screenshots": "node scripts/store-screenshots.mjs && node scripts/store-review-sheet.mjs",
+    "version:apply": "node scripts/version.mjs apply",
+    "version:check": "node scripts/version.mjs check",
+    "changelog": "node scripts/changelog.mjs",
+    "check:store-metadata": "node scripts/check-store-metadata.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.6.2",

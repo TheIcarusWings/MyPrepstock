@@ -1,127 +1,125 @@
 {
-  "_status": "untranslated",
   "addManually": {
-    "a11y": "Add item manually"
+    "a11y": "Artikel manuell hinzufügen"
   },
   "offline": {
-    "a11y": "Offline. Everything works. Only new barcode lookups wait for a connection."
+    "a11y": "Offline. Alles funktioniert. Nur neue Barcode-Abfragen warten auf eine Verbindung."
   },
   "household": {
-    "adults": "{count, plural, one {# adult} other {# adults}}",
-    "children": "{count, plural, one {# child} other {# children}}",
-    "summary": "{household} · {days}-day target"
+    "adults": "{count, plural, one {# Erwachsener} other {# Erwachsene}}",
+    "children": "{count, plural, one {# Kind} other {# Kinder}}",
+    "summary": "{household} · {days}-Tage-Ziel"
   },
   "pets": {
-    "dog": "{count, plural, one {# dog} other {# dogs}}",
-    "cat": "{count, plural, one {# cat} other {# cats}}",
-    "other": "{count, plural, one {# pet} other {# pets}}"
+    "dog": "{count, plural, one {# Hund} other {# Hunde}}",
+    "cat": "{count, plural, one {# Katze} other {# Katzen}}",
+    "other": "{count, plural, one {# Haustier} other {# Haustiere}}"
   },
   "readiness": {
-    "label": "Overall readiness",
-    "headline": "Covered for {days, plural, one {# day} other {# days}}",
-    "ofTarget": "of your {days}-day target",
-    "daysA11y": "{covered} of {target} days covered",
+    "label": "Gesamtversorgung",
+    "headline": "Reicht für {days, plural, one {# Tag} other {# Tage}}",
+    "ofTarget": "deines {days}-Tage-Ziels",
+    "daysA11y": "{covered} von {target} Tagen abgedeckt",
     "limiting": {
-      "first": "{names} {count, plural, one {runs out first} other {run out first}}.",
-      "alsoLasts": "{name} would last {days, plural, one {# day} other {# days}}."
+      "first": "{names} {count, plural, one {geht} other {gehen}} zuerst aus.",
+      "alsoLasts": "{name} würde {days, plural, one {# Tag} other {# Tage}} reichen."
     }
   },
   "resource": {
-    "water": "water",
-    "food": "food",
-    "petFood": "{type, select, dog {dog food} cat {cat food} other {pet food}}",
-    "and": "and"
+    "water": "Wasser",
+    "food": "Lebensmittel",
+    "petFood": "{type, select, dog {Hundefutter} cat {Katzenfutter} other {Tierfutter}}"
   },
   "actions": {
-    "scan": "Scan item",
-    "addManually": "Add manually"
+    "scan": "Artikel scannen",
+    "addManually": "Manuell hinzufügen"
   },
   "coverage": {
-    "heading": "Coverage",
-    "water": "Water",
-    "food": "Food",
-    "days": "{value} days",
-    "of": "{stock} of {target}",
-    "ofKcal": "{stock} of {target} kcal",
-    "short": "{amount} short",
-    "met": "Target met",
-    "waterA11y": "{stock} of {target} litres",
-    "foodA11y": "{stock} of {target} kilocalories",
-    "petFoodA11y": "{stock} of {target}"
+    "heading": "Abdeckung",
+    "water": "Wasser",
+    "food": "Lebensmittel",
+    "days": "{value} Tage",
+    "of": "{stock} von {target}",
+    "ofKcal": "{stock} von {target} kcal",
+    "short": "{amount} fehlen",
+    "met": "Ziel erreicht",
+    "waterA11y": "{stock} von {target} Litern",
+    "foodA11y": "{stock} von {target} Kilokalorien",
+    "petFoodA11y": "{stock} von {target}"
   },
   "arith": {
-    "people": "{count, plural, one {# person} other {# people}}",
+    "people": "{count, plural, one {# Person} other {# Personen}}",
     "term": "{item} × {amount}",
-    "waterTotal": "{terms} = {total} a day",
-    "foodTotal": "{terms} = {total} kcal a day"
+    "waterTotal": "{terms} = {total} pro Tag",
+    "foodTotal": "{terms} = {total} kcal pro Tag"
   },
   "petFood": {
-    "name": "{type, select, dog {Dog food} cat {Cat food} other {Pet food}}",
-    "detail": "{stock} at {perDay} a day",
+    "name": "{type, select, dog {Hundefutter} cat {Katzenfutter} other {Tierfutter}}",
+    "detail": "{stock} bei {perDay} pro Tag",
     "stockOnly": "{stock}"
   },
   "gap": {
-    "heading": "{days, plural, one {To reach # day} other {To reach # days}}",
-    "count": "{count, plural, one {# gap} other {# gaps}}",
-    "allMet": "Your {days}-day target is met",
+    "heading": "{days, plural, one {Für # Tag} other {Für # Tage}}",
+    "count": "{count, plural, one {# Lücke} other {# Lücken}}",
+    "allMet": "Dein {days}-Tage-Ziel ist erreicht",
     "water": {
-      "title": "Add {amount} of water",
-      "example": "For example {quantity} of {volume}"
+      "title": "{amount} Wasser hinzufügen",
+      "example": "Zum Beispiel {quantity} à {volume}"
     },
     "food": {
-      "title": "Add {amount} kcal of food",
-      "extra": "About {days, plural, one {one more day} other {# more days}} for your household"
+      "title": "{amount} kcal Lebensmittel hinzufügen",
+      "extra": "Etwa {days, plural, one {ein weiterer Tag} other {# weitere Tage}} für deinen Haushalt"
     },
     "petFood": {
-      "title": "{type, select, dog {Add {amount} of dog food} cat {Add {amount} of cat food} other {Add {amount} of pet food}}"
+      "title": "{type, select, dog {{amount} Hundefutter hinzufügen} cat {{amount} Katzenfutter hinzufügen} other {{amount} Tierfutter hinzufügen}}"
     },
     "essentials": {
-      "title": "{count, plural, one {# essential missing} other {# essentials missing}}",
-      "item": "{label}: {have} of {needed}",
-      "progress": "{met} of {total}"
+      "title": "{count, plural, one {# Basisartikel fehlt} other {# Basisartikel fehlen}}",
+      "item": "{label}: {have} von {needed}",
+      "progress": "{met} von {total}"
     },
     "notCounted": {
-      "title": "{kind, select, food {{count, plural, one {# food item not counted} other {# food items not counted}}} water {{count, plural, one {# water item not counted} other {# water items not counted}}} petFood {{count, plural, one {# pet food item not counted} other {# pet food items not counted}}} other {{count, plural, one {# item not counted} other {# items not counted}}}}",
+      "title": "{kind, select, food {{count, plural, one {# Lebensmittel nicht eingerechnet} other {# Lebensmittel nicht eingerechnet}}} water {{count, plural, one {# Wasserartikel nicht eingerechnet} other {# Wasserartikel nicht eingerechnet}}} petFood {{count, plural, one {# Tierfutter nicht eingerechnet} other {# Tierfutter nicht eingerechnet}}} other {{count, plural, one {# Artikel nicht eingerechnet} other {# Artikel nicht eingerechnet}}}}",
       "line": "{reason}: {names}",
       "reason": {
-        "noVolume": "Not counted in water cover yet",
-        "noKcal": "No kcal yet",
-        "noMass": "No weight yet",
-        "expired": "Expired"
+        "noVolume": "Noch nicht beim Wasser eingerechnet",
+        "noKcal": "Noch keine kcal",
+        "noMass": "Noch kein Gewicht",
+        "expired": "Abgelaufen"
       }
     }
   },
   "expiring": {
-    "heading": "Expiring soon",
-    "seeAll": "See all {count}",
-    "empty": "Nothing expires in the next {days} days",
-    "expired": "Expired",
-    "today": "Today",
-    "days": "{count, plural, one {# day} other {# days}}",
-    "refillDue": "Refill due",
-    "refillIn": "Refill {days}",
-    "ago": "{count, plural, one {# day ago} other {# days ago}}"
+    "heading": "Läuft bald ab",
+    "seeAll": "Alle {count} ansehen",
+    "empty": "In den nächsten {days} Tagen läuft nichts ab",
+    "expired": "Abgelaufen",
+    "today": "Heute",
+    "days": "{count, plural, one {# Tag} other {# Tage}}",
+    "refillDue": "Erneuern fällig",
+    "refillIn": "Erneuern: {days}",
+    "ago": "{count, plural, one {vor # Tag} other {vor # Tagen}}"
   },
   "reminders": {
-    "a11y": "Reminders",
-    "heading": "Reminders",
-    "kitTitle": "Time for your kit review",
-    "kitDetail": "About 10 minutes",
-    "many": "{first} and {count, plural, one {# more} other {# more}}",
-    "expiresIn": "{days, plural, =0 {Expires today} one {Expires in # day} other {Expires in # days}}",
-    "expired": "Expired {days, plural, one {# day} other {# days}} ago",
-    "refillIn": "{days, plural, =0 {Refill due today} one {Refill due in # day} other {Refill due in # days}}",
-    "refillOverdue": "Refill was due {days, plural, one {# day} other {# days}} ago",
-    "dismissA11y": "Dismiss reminder: {name}",
-    "more": "{count, plural, one {# more reminder} other {# more reminders}}"
+    "a11y": "Erinnerungen",
+    "heading": "Erinnerungen",
+    "kitTitle": "Zeit für deinen Vorratscheck",
+    "kitDetail": "Etwa 10 Minuten",
+    "many": "{first} und {count, plural, one {# weiterer} other {# weitere}}",
+    "expiresIn": "{days, plural, =0 {Läuft heute ab} one {Läuft in # Tag ab} other {Läuft in # Tagen ab}}",
+    "expired": "Seit {days, plural, one {# Tag} other {# Tagen}} abgelaufen",
+    "refillIn": "{days, plural, =0 {Erneuern heute fällig} one {Erneuern in # Tag fällig} other {Erneuern in # Tagen fällig}}",
+    "refillOverdue": "Erneuern war vor {days, plural, one {# Tag} other {# Tagen}} fällig",
+    "dismissA11y": "Erinnerung schließen: {name}",
+    "more": "{count, plural, one {# weitere Erinnerung} other {# weitere Erinnerungen}}"
   },
   "empty": {
-    "headline": "Nothing added yet",
-    "covered": "0 of {days} days covered",
-    "body": "Add what you already have at home. Most households are further along than they think.",
-    "scan": "Scan your first item",
-    "checklist": "Start from the recommended checklist",
-    "byHand": "Or add an item by hand",
-    "saveFailed": "Could not save. Free some space and try again."
+    "headline": "Noch nichts hinzugefügt",
+    "covered": "0 von {days} Tagen abgedeckt",
+    "body": "Füge hinzu, was du schon zu Hause hast. Die meisten Haushalte sind weiter, als sie denken.",
+    "scan": "Ersten Artikel scannen",
+    "checklist": "Mit der empfohlenen Checkliste starten",
+    "byHand": "Oder einen Artikel von Hand hinzufügen",
+    "saveFailed": "Speichern fehlgeschlagen. Schaffe Speicherplatz und versuche es erneut."
   }
 }

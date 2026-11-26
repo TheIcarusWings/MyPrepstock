@@ -1,28 +1,27 @@
 {
-  "_status": "untranslated",
-  "title": "Support MyPrepstock",
-  "intro": "MyPrepstock is free and open source, with no ads and no account. If it is useful to your household, a tip helps cover the developer fees and the time to keep it maintained.",
+  "title": "Wesprzyj MyPrepstock",
+  "intro": "MyPrepstock jest darmowy i otwartoźródłowy, bez reklam i bez konta. Jeśli przydaje się Twojemu gospodarstwu domowemu, napiwek pomaga pokryć koszty publikacji i czas potrzebny na utrzymanie aplikacji.",
   "tier": {
-    "small": "Small tip",
-    "smallDetail": "Thank you",
-    "medium": "Medium tip",
-    "mediumDetail": "Covers a month of fees",
-    "large": "Large tip",
-    "largeDetail": "Very generous"
+    "small": "Mały napiwek",
+    "smallDetail": "Dziękujemy",
+    "medium": "Średni napiwek",
+    "mediumDetail": "Pokrywa miesięczne opłaty",
+    "large": "Duży napiwek",
+    "largeDetail": "Bardzo hojnie"
   },
   "buy": "{tier}, {price}",
-  "loadingPrice": "{tier}, loading the price from the App Store",
-  "tierUnavailable": "{tier}, not available right now",
-  "notAvailable": "Not available",
-  "honest": "A one-time purchase through the App Store. Nothing unlocks: every feature is already free, and stays free.",
-  "notNow": "Not now",
-  "done": "Done",
-  "unavailable": "The App Store cannot be reached right now",
-  "failed": "The purchase did not go through. You were not charged.",
-  "pending": "Waiting for approval",
+  "loadingPrice": "{tier}, pobieranie ceny z App Store",
+  "tierUnavailable": "{tier}, chwilowo niedostępne",
+  "notAvailable": "Niedostępne",
+  "honest": "Jednorazowy zakup przez App Store. Nic się przez to nie odblokowuje: wszystkie funkcje są już darmowe i takie pozostaną.",
+  "notNow": "Nie teraz",
+  "done": "Gotowe",
+  "unavailable": "Nie można teraz połączyć się z App Store",
+  "failed": "Zakup się nie powiódł. Nie pobrano opłaty.",
+  "pending": "Oczekiwanie na zatwierdzenie",
   "thanks": {
-    "title": "Thank you!",
-    "body": "Your tip went through. It helps keep MyPrepstock free and maintained, with no ads, for every household.",
-    "note": "Thank you for your tip."
+    "title": "Dziękujemy!",
+    "body": "Napiwek został przekazany. Pomaga utrzymać MyPrepstock darmowym i rozwijanym, bez reklam, dla każdego gospodarstwa domowego.",
+    "note": "Dziękujemy za napiwek."
   }
 }

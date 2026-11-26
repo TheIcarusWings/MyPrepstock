@@ -5,8 +5,9 @@
 import { useIonRouter } from '@ionic/react';
 import { lazy, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { LANGUAGE_INFO, needsCommunityReview } from '../../../domain/languages';
 import type { Appearance, Language, UnitSystem } from '../../../domain/types';
-import { formatDate, formatNumber } from '../../../i18n/format';
+import { formatDate, formatNumber, sentenceSpace } from '../../../i18n/format';
 import { setLanguage, withNamespaces } from '../../../i18n';
 import { getPreset, listPresets } from '../../../presets';
 import { ROUTES } from '../../../routes';
@@ -27,7 +28,7 @@ import { ChoiceSheet } from '../onboarding/ChoiceSheet';
 import { languageName, languageSheetChoices } from '../onboarding/languages';
 import { Segmented } from '../onboarding/controls';
 import { DeleteAllData } from './DeleteAllData';
-import { SOURCE_URL } from './links';
+import { ISSUES_URL, SOURCE_URL } from './links';
 import { SettingsIcon } from './icons';
 import { Foot, Group, Row, Section, SettingsFrame, Switch, useOpenExternal } from './parts';
 import { householdSummary, nextKitReviewDate, reminderSummary, type Translate } from './summary';
@@ -235,7 +236,8 @@ export function SettingsPage() {
           <Foot testId="preset-source">
             {t(
               `presets:${preset.disclaimerKey.replace(/\.disclaimer$/, '.basedOn')}` as 'presets:pt.basedOn',
-            )}{' '}
+            )}
+            {sentenceSpace()}
             <a
               href={source.url}
               target="_blank"
@@ -400,6 +402,24 @@ export function SettingsPage() {
           cancelLabel={t('common:actions.cancel')}
           choices={languageSheetChoices(t('common:language.untranslated'))}
           selected={settings.language}
+          footer={
+            needsCommunityReview(settings.language) ? (
+              <p className="mp-set-review" data-testid="language-review-note">
+                {t('settings:language.reviewNote')}
+                {LANGUAGE_INFO[settings.language].script === 'cjk' ? '' : ' '}
+                <a
+                  href={ISSUES_URL}
+                  data-testid="language-review-link"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    open(ISSUES_URL);
+                  }}
+                >
+                  {t('settings:language.reviewLink')}
+                </a>
+              </p>
+            ) : null
+          }
           onClose={() => setSheet(null)}
           onChoose={(value) => {
             const language = value as Language;

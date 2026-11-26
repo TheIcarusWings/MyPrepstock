@@ -11,6 +11,7 @@ import {
   type ExpiryAnswer,
   type Id,
   type LocalDate,
+  type StockEvent,
   type StockEventType,
 } from '../../domain/types';
 import { getClock, getDb, nextId } from '../context';
@@ -199,6 +200,17 @@ export async function undoSnooze(batchId: Id, previousSnoozedUntil: LocalDate | 
 
 /* ------------------------------------------------------------------ Undo (§4.8) */
 
+/** The batch is in the state the event wrote: quantity, liveness, place and dates. */
+function leftAsEventLeftIt(b: Batch, e: StockEvent): boolean {
+  const quantity = b.deletedAt === null ? b.quantity : 0;
+  return (
+    quantity === e.quantityBefore + e.quantityDelta &&
+    b.locationId === e.locationId &&
+    b.expiryDate === e.expiryDate &&
+    b.filledOn === e.filledOn
+  );
+}
+
 export type UndoResult = { ok: true } | { ok: false; reason: 'changed' | 'notFound' };
 
 /**
@@ -212,10 +224,15 @@ export async function undo(groupId: Id): Promise<UndoResult> {
     const events = (await db.stockEvents.where('groupId').equals(groupId).toArray()).filter((e) => e.deletedAt === null);
     if (events.length === 0) return { ok: false, reason: 'notFound' };
     const restored = new Map<Id, Batch>();
+    const eventsPerBatch = new Map<Id, number>();
+    for (const e of events) eventsPerBatch.set(e.batchId, (eventsPerBatch.get(e.batchId) ?? 0) + 1);
     for (const e of events) {
       const b = await db.batches.get(e.batchId);
       if (!b) return { ok: false, reason: 'notFound' };
       if (b.updatedAt > e.updatedAt) return { ok: false, reason: 'changed' };
+      // m5: timestamps alone miss a write made after the clock stepped back. The batch must still
+      // be exactly what this event left behind.
+      if (eventsPerBatch.get(e.batchId) === 1 && !leftAsEventLeftIt(b, e)) return { ok: false, reason: 'changed' };
       restored.set(b.id, {
         ...b,
         quantity: e.quantityBefore,
@@ -233,10 +250,17 @@ export async function undo(groupId: Id): Promise<UndoResult> {
         if (b.quantity > 0) after.set(b.id, b);
         else after.delete(b.id);
       }
+      // Only pairs with a batch this undo restores: two batches a "Keep both" import left on one
+      // merge key are not this undo's business (m4).
       const list = [...after.values()];
       for (let i = 0; i < list.length; i += 1)
-        for (let j = i + 1; j < list.length; j += 1)
-          if (mergeKeysEqual(list[i] as Batch, list[j] as Batch)) return { ok: false, reason: 'changed' };
+        for (let j = i + 1; j < list.length; j += 1) {
+          const a = list[i] as Batch;
+          const c = list[j] as Batch;
+          if ((restored.has(a.id) || restored.has(c.id)) && mergeKeysEqual(a, c)) {
+            return { ok: false, reason: 'changed' };
+          }
+        }
     }
     for (const b of restored.values()) await write('batches', b, b.quantity === 0 ? 'delete' : 'put');
     for (const e of events) await write('stockEvents', e, 'delete');

@@ -53,7 +53,8 @@ export default defineConfig({
         // App shell, fonts, theme-init script and the scanner engine are precached. The zxing
         // reader .wasm (about 0.95 MB, emitted by the `?url` import in services/scanner/zxing.ts)
         // must be in the precache so the scanner initialises offline (architecture 10.1 rule 2).
-        globPatterns: ['**/*.{js,css,html,woff2,svg,png,webmanifest,wasm,json}'],
+        // The hero photographs (.webp, architecture 13.6) are precached too: they show offline.
+        globPatterns: ['**/*.{js,css,html,woff2,svg,png,webp,webmanifest,wasm,json}'],
         // Languages beyond en and pt-PT (assets/i18n/<lang>/, with the Cyrillic PDF font) and the
         // Cyrillic Inter cut are not precached: the app caches the active language's files when it is
         // chosen (i18n/packs.ts), and this route serves them from that cache offline (architecture 14.1).
@@ -102,5 +103,9 @@ export default defineConfig({
     setupFiles: ['src/test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}', 'tests/unit/**/*.test.{ts,tsx}'],
     css: false,
+    // jsdom + Ionic UI tests are slow to cold-start when many files run in parallel (CI runners,
+    // busy machines). 5 s, the default, gave load-dependent timeouts; the tests themselves are fast.
+    testTimeout: 20_000,
+    hookTimeout: 20_000,
   },
 });
