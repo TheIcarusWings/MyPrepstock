@@ -717,3 +717,26 @@ only in the build that contains the reader.
 10. **Limit of 6 dates per add.** Enough?
 11. **Contribute back.** Corrections stay on the phone. Do you want a link "Fix this on Open Food
     Facts" (opens the browser, uploads nothing), like the existing "Add it later" link?
+
+## 14. Owner decisions (26 Nov 2026)
+
+The owner approved the design on the canvas, with these answers to §13:
+
+1. **Reading engine:** see ADR-0009. iPhone uses Apple Vision from the start. Android and the
+   web use tesseract.js.
+2. **Recognition data:** downloaded on first use of "Read from label", not bundled. That covers
+   the app language plus English; other scripts download when a label needs them. The size is
+   shown before the download, and the data is kept for offline use afterwards.
+3. **Hosting:** language data is served as static files from app.myprepstock.com. The privacy
+   texts gain one line: language data is downloaded from our site, and nothing about the user is
+   sent.
+4. **Corrections in backups:** yes. They are included in the JSON export and import.
+5. **Existing products:** "Not checked yet" shows on the item screen, plus an Inventory filter.
+   There is no separate dashboard list.
+6. **Tins with two weights:** no default. The app always asks which weight the table uses.
+7. **Product 5601312109990:** waiting for the owner to send the label values.
+8. **Pack of several:** after "single ones", the quantity step pre-selects the pack size.
+9. **"Use" on each batch row:** kept, with Undo.
+10. **Limit of 6 dates per add:** kept.
+11. **Contribute back:** a plain "Fix this on Open Food Facts" link that opens the browser.
+    Nothing is uploaded from the app.
