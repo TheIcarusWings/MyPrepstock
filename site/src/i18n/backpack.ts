@@ -1,6 +1,7 @@
 // Strings for the go-bag version of the landing page (/backpack). They override the hero demo copy
 // and the item list of en.ts / pt.ts; everything else on that page uses the shared strings.
 import { dicts, type Lang } from './index';
+import { more } from './backpack-more';
 
 const over = {
   en: {
@@ -85,9 +86,22 @@ const over = {
   },
 };
 
+const POCKET_OF: Record<string, 'lid' | 'main' | 'front' | 'left' | 'right'> = {
+  whistle: 'lid', headlamp: 'lid', matches: 'lid', aid: 'front', docs: 'front', sheet: 'front',
+  rations: 'main', tins: 'main', radio: 'main', dog: 'main', bottle: 'left', filter: 'left', stove: 'right',
+};
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function bagDict(lang: Lang): any {
   const d = dicts[lang];
-  const o = over[lang];
-  return { ...d, hero: { ...d.hero, ...o.hero }, app: { ...d.app, ...o.app }, items: o.items };
+  if (lang === 'en' || lang === 'pt') {
+    const o = over[lang];
+    return { ...d, hero: { ...d.hero, ...o.hero }, app: { ...d.app, ...o.app }, items: o.items };
+  }
+  const m = more[lang];
+  const pockets = (m.hero as { pockets: Record<string, string> }).pockets;
+  const items = Object.fromEntries(
+    Object.entries(m.items).map(([id, it]) => [id, { ...it, place: `${m.bag} · ${pockets[POCKET_OF[id]]}` }]),
+  );
+  return { ...d, hero: { ...d.hero, ...m.hero }, app: { ...d.app, dogDetailTpl: m.dogDetailTpl }, items };
 }

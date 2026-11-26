@@ -2,11 +2,10 @@
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import { githubPath } from './icons';
-import { dicts, path, GITHUB, REPO_PUBLIC, type Lang } from '../i18n';
+import { dicts, path, LANGS, GITHUB, REPO_PUBLIC, type Lang } from '../i18n';
 interface Props { lang: Lang; page: string; home: boolean }
 const { lang, page, home } = Astro.props;
 const t = dicts[lang];
-const other: Lang = lang === 'en' ? 'pt' : 'en';
 const base = home ? '' : path(lang);
 const links = [
   ['#how', t.nav.how],
@@ -23,9 +22,20 @@ const links = [
       <ul>{links.map(([href, label]) => <li><a href={base + href}>{label}</a></li>)}</ul>
     </nav>
     <div class="tools">
-      <a class="tool lang" href={path(other, page)} hreflang={dicts[other].htmlLang}>
-        <span class="cur" aria-hidden="true">{t.thisShort}</span><span class="sep" aria-hidden="true">/</span><span>{t.otherShort}</span><span class="vh" lang={dicts[other].htmlLang}>: {t.otherLabel}</span>
-      </a>
+      <details class="langmenu" data-langmenu>
+        <summary class="tool lang" aria-label={`${t.a11y.language}: ${t.name}`}>
+          <Icon name="globe" size={18} /><span aria-hidden="true">{t.short}</span><Icon name="chevdown" size={14} class="caret" />
+        </summary>
+        <ul class="langlist">
+          {LANGS.map((l) => (
+            <li>
+              <a href={path(l, page)} lang={dicts[l].htmlLang} hreflang={dicts[l].htmlLang} aria-current={l === lang ? 'true' : undefined}>
+                <span>{dicts[l].name}</span><span class="lc" aria-hidden="true">{dicts[l].short}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
       <button class="tool" type="button" data-theme-toggle data-to-light={t.a11y.themeToLight} data-to-dark={t.a11y.themeToDark} aria-label={t.a11y.themeToDark}>
         <Icon name="moon" size={20} class="sun" /><Icon name="sun" size={20} class="moon" />
       </button>

@@ -1,0 +1,9 @@
+---
+import Home from '../views/Home.astro';
+import { LANGS, type Lang } from '../i18n';
+export function getStaticPaths() {
+  return LANGS.filter((l) => l !== 'en').map((lang) => ({ params: { lang }, props: { lang: lang as Lang } }));
+}
+const { lang } = Astro.props;
+---
+<Home lang={lang} />

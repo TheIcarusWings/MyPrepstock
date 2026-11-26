@@ -6,6 +6,7 @@ export const icons: Record<string, string> = {
   radio: '<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M7 9 17 4M14 13h4M14 16h4"/><circle cx="8.5" cy="14.5" r="2.5"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
   chev: '<path d="m9 6 6 6-6 6"/>',
+  chevdown: '<path d="m6 9 6 6 6-6"/>',
   back: '<path d="m15 6-6 6 6 6"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
