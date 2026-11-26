@@ -1731,7 +1731,7 @@ Preset **data** (`presets/pt.ts`) holds numbers, ids, the source URL and i18n **
 
 | # | Call | When | Sent | Platforms |
 |---|---|---|---|---|
-| N1 | `GET https://world.openfoodfacts.org/api/v3.6/product/{barcode}.json?fields=…` | a barcode unknown to this device is scanned or typed, or the pending queue drains; only while "Look up product names online" is on | the barcode; the app name and version (User-Agent on native, query parameters on the PWA); the IP address, as with any request | all |
+| N1 | `GET https://world.openfoodfacts.org/api/v3.6/product/{barcode}.json?fields=…` | a barcode unknown to this device is scanned or typed, or the pending queue drains; only while "Look up product names online" is on | the barcode; the app language (`lc`) and the field list; the app name and version (User-Agent with a generic contact address on native, query parameters on the PWA); the IP address and the HTTP stack's own headers (on the PWA the browser's User-Agent, `Accept-Language`, `Origin`), as with any request. A barcode is sent again only after months: "not found" is retried after 30 days, a found entry is refreshed once at 180 days | all |
 
 That is the complete list for the native apps. **There is no N2.**
 

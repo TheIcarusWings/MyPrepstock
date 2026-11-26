@@ -132,7 +132,7 @@ describe('Settings: the rows of the artboards', () => {
       'Off: every new barcode is named by hand',
     );
     expect(screen.getByTestId('privacy-text')).toHaveTextContent(
-      'Your inventory stays on this device. There is no account and no analytics. Only barcode numbers are sent to Open Food Facts, to look up product names.',
+      'Your inventory stays on this device. There is no account and no analytics. To look up a product name, the app sends Open Food Facts the barcode number, the app’s language, name and version, and the usual technical data of a web request. Never your inventory.',
     );
     const page = screen.getByTestId('page-settings').textContent ?? '';
     expect(page).not.toMatch(/sync|coming soon|backup, coming/i);

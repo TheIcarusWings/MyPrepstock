@@ -143,7 +143,7 @@
     "printDetail": "PDF, A4, grouped by location"
   },
   "privacy": {
-    "text": "Your inventory stays on this device. There is no account and no analytics. Only barcode numbers are sent to Open Food Facts, to look up product names.",
+    "text": "Your inventory stays on this device. There is no account and no analytics. To look up a product name, the app sends Open Food Facts the barcode number, the app’s language, name and version, and the usual technical data of a web request. Never your inventory.",
     "lookup": "Look up product names online",
     "lookupDetail": "Off: every new barcode is named by hand"
   },
