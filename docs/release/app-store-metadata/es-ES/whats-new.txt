@@ -1,0 +1,1 @@
+Primera versión. Registra los suministros de emergencia de tu hogar, mira para cuántos días alcanzan y rota los productos antes de que caduquen. Funciona sin conexión y sin cuenta.

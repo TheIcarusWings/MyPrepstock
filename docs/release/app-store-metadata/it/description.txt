@@ -1,0 +1,34 @@
+MyPrepstock ti aiuta a tenere in ordine le scorte di emergenza della tua famiglia: cibo, acqua, medicinali, pile, pronto soccorso, articoli per gli animali e tutto ciò che conservi per un brutto giorno.
+
+Tutto resta sul tuo telefono. Non c’è un account da creare e nessun accesso da effettuare. L’app funziona completamente offline, quindi c’è quando la rete non c’è.
+
+SAI A CHE PUNTO SEI
+• Indica all’app chi vive con te, animali compresi, e per quanti giorni vuoi essere preparato.
+• La panoramica mostra per quanti giorni bastano acqua e cibo e cosa manca per raggiungere il tuo obiettivo.
+• Le quantità giornaliere partono da valori predefiniti dell’app che puoi modificare in base alla tua famiglia.
+
+AGGIUNGI LE SCORTE IN FRETTA
+• Scansiona il codice a barre di una confezione con la fotocamera, oppure digita il numero.
+• I prodotti che hai già scansionato si compilano dal tuo telefono, anche offline.
+• Per un codice a barre nuovo, l’app può cercare il nome del prodotto in Open Food Facts, un database libero e aperto. Puoi disattivarlo nelle Impostazioni.
+• Tieni più lotti dello stesso prodotto con scadenze diverse, nei posti in cui li conservi.
+• I contenitori d’acqua che riempi tu hanno le loro date di ricambio.
+
+RUOTA PRIMA CHE SCADA
+• L’elenco Scadenze mostra cosa sta per scadere e, quando usi un articolo, si parte dal lotto più vecchio.
+• I promemoria sono notifiche locali programmate sul tuo telefono. Non interviene alcun servizio push.
+• Una revisione periodica del kit ti guida passo passo nel controllo delle scorte.
+
+I TUOI DATI, IL TUO FILE
+• Esporta un file di backup o un foglio di calcolo (CSV) e conservalo dove preferisci.
+• Stampa una scheda di inventario (PDF) da tenere insieme alle scorte.
+
+PRIVATA PER SCELTA
+• Nessun account, nessuna pubblicità, nessuna analisi, nessun tracciamento.
+• L’unica richiesta che l’app fa è la ricerca di un prodotto su Open Food Facts, e solo finché è attiva: il numero del codice a barre, la lingua, il nome e la versione dell’app e i consueti dati tecnici di una richiesta web. Mai il tuo inventario.
+
+Disponibile in inglese, portoghese (Portogallo), spagnolo, francese, tedesco, italiano, polacco, russo, giapponese e cinese semplificato. Le traduzioni diverse dall’inglese e dal portoghese non sono ancora state riviste da madrelingua; le correzioni sono benvenute.
+
+MyPrepstock è software libero (GPL-3.0). Tutte le funzioni sono gratuite. Se ti è utile, puoi lasciare una mancia facoltativa nell’app; non sblocca nulla.
+
+Dati sui prodotti da Open Food Facts, disponibili con la Open Database License (ODbL).

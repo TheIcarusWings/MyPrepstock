@@ -1,0 +1,1 @@
+Première version. Suivez les réserves d’urgence de votre foyer, voyez combien de jours elles tiennent et faites tourner les produits avant leur péremption. Fonctionne hors ligne, sans compte.
