@@ -20,6 +20,10 @@
     "body": "Os seus artigos não estão neste telemóvel, mas foi encontrada uma cópia de segurança automática.",
     "restore": "Restaurar",
     "startFresh": "Começar do zero",
-    "failed": "Não foi possível restaurar a cópia de segurança. Tente de novo ou comece do zero."
+    "failed": "Não foi possível restaurar a cópia de segurança. Tente de novo ou comece do zero.",
+    "confirmTitle": "Começar sem os seus artigos?",
+    "confirmBody": "A cópia de segurança será substituída assim que voltar a configurar a app, e depois não poderá ser restaurada.",
+    "confirmYes": "Começar do zero na mesma",
+    "confirmNo": "Voltar"
   }
 }

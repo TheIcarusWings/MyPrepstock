@@ -76,4 +76,32 @@ describe('Restore screen', () => {
     fireEvent.click(screen.getByText('Restore'));
     await screen.findByTestId('page-dashboard');
   });
+
+  it('"Start fresh" asks first; Go back returns to the safety copy (m8)', async () => {
+    const files = createFakeSnapshotFiles(() => '2026-11-23T20:00:00.000Z');
+    const opts = () => ({
+      db: makeDb(),
+      clock: createFakeClock('2026-11-23T20:00:00.000Z'),
+      newId: countingIds(),
+      files,
+      offHttp: createFakeHttp(),
+      storage: null,
+    });
+    const first = await bootApp(base(), { ...opts(), seed: 'sample' });
+    if (first.kind !== 'ready') throw new Error(first.kind);
+    await first.services.backup.flush();
+
+    render(<App services={base()} boot={(b) => bootApp(b, opts())} />);
+    await screen.findByText('We found a safety copy');
+    fireEvent.click(screen.getByText('Start fresh'));
+    await screen.findByText('Start without your items?');
+    expect(screen.queryByTestId('page-welcome')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText('Go back'));
+    await screen.findByText('We found a safety copy');
+
+    fireEvent.click(screen.getByText('Start fresh'));
+    fireEvent.click(await screen.findByText('Start fresh anyway'));
+    await screen.findByTestId('page-welcome');
+    expect(files.files.has('latest.json')).toBe(true);
+  });
 });
