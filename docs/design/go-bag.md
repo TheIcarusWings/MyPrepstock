@@ -71,7 +71,7 @@ A bag is a location, so §4.5 applies unchanged: a bag with live batches cannot 
 
 ### G 2.3 Dexie version 2 and the row migration
 
-`SCHEMA_VERSION = 2`. `data/schema.ts` adds `STORES_V2`, identical to `STORES_V1` (no index changes: `isBag` is filtered in memory over a handful of rows), and `data/db.ts` appends `{ version: 2, stores: STORES_V2, upgrade }`. `STORES_V1` is not edited (§6.2 rule 1).
+`SCHEMA_VERSION = 2` (the next version after main's 1, built 26 Nov 2026). **Version 3 is reserved for the label check**, the next feature that changes stored rows; it appends `{ version: 3, … }` and `ROW_MIGRATIONS[3]` after this one. `data/schema.ts` adds `STORES_V2`, identical to `STORES_V1` (no index changes: `isBag` is filtered in memory over a handful of rows), and `data/db.ts` appends `{ version: 2, stores: STORES_V2, upgrade }`. `STORES_V1` is not edited (§6.2 rule 1).
 
 `data/migrations/rows.ts` adds `ROW_MIGRATIONS[2] = liftV1toV2`, used by the Dexie upgrade **and** by import of v1 files and snapshots (§6.2 rule 7):
 
@@ -216,14 +216,17 @@ bagWeight(bag, inv, bagReadiness):
     packedG      = known
     fullG        = packedG − packedWaterG + max(packedWaterG, bagReadiness.water.target)   // water topped up to the target
     headcount    = adults + children of the bag
-    suggestSplit = headcount ≥ 2 and fullG > SPLIT_KG_PER_PERSON × 1000 × headcount            // SPLIT_KG_PER_PERSON = 10
-    return { packedG, fullG, unknownProducts: Id[], suggestSplit }
+    adults       = adults of the bag                     // owner decision (26 Nov 2026): only adults carry
+    suggestSplit = adults ≥ 1 and headcount ≥ 2 and fullG > SPLIT_KG_PER_ADULT × 1000 × adults   // SPLIT_KG_PER_ADULT = 10
+    perAdultG    = adults ≥ 1 ? fullG / adults : null    // "That's about 13.8 kg for each adult."
+    return { packedG, packedWaterG, fullG, unknownProducts: Id[], knownProducts: Id[], suggestSplit, perAdultG }
 ```
 
 1. **Unknown mass.** A product with neither a usable volume (water) nor `massG` is **left out of the sum and counted**; the estimate is a lower bound and the UI says so ("about 3.6 kg · 4 items have no weight"). Nothing is guessed: no per-category default mass, and a non-water product's `volumeMl` is never used as mass. The row links to the bag-scoped Inventory filtered to those products ("Add a weight" opens the item's Edit with Mass focused).
 2. Everything is "about": `formatMass` (§5.1) with one decimal for kg, after the word "about" in every language.
 3. **Why `fullG`:** the advice matters before the water is packed, and water is almost all of a bag's weight. `fullG ≥ packedG` always.
-4. The suggestion is advice only: one calm row, no warning colour, no limit, no blocking. It never appears for a one-person bag (it cannot be split further).
+4. The suggestion is advice only: one calm row, no warning colour, no limit, no blocking. It never appears for a one-person bag (it cannot be split further), nor for a bag with no adult.
+6. **Dismissing** (owner answer 1, 26 Nov 2026) is remembered on the device (`meta.bagSplitDismissed`: bag id → `splitSignature`, the bag's effective adults, children and target). The suggestion comes back when that signature changes: the bag's people or target, or the household when the bag is for everyone.
 5. Pets do not change the headcount; their water is in `water.target` when included.
 
 ### G 3.7 Scopes
@@ -261,7 +264,7 @@ Fixture: Appendix B (canvas sample with the go-bag, 24 Nov 2026). Settings: 3,00
 | B12 | Home water after B11 | 52,500 + 3,000 = 55,500; floor(555,000 / 10,000) / 10 | **55.5 L; 5.2 → 5.5 days** |
 | B13 | Kit | packed: firstAidKit 1, torch 1, documents 1; `clothes` needs 0 + 1 × 3 = 3 | **3 of 11**; missing in order: medication, hygiene, clothes (0 of 3), radio, whistle, powerBank, contacts, cash → "Usual medication · Personal hygiene products · Change of clothes · 5 more missing" |
 | B14 | Weight, packed | water 6 × 500 = 3,000 g; Barras 12 × 50 = 600 g; Kit, Lanterna, Pilhas AA, Cópias have no mass | **about 3.6 kg · 4 items have no weight** |
-| B15 | Weight, full | 3,600 − 3,000 + max(3,000, 27,000) | **27,600 g**; threshold 10 kg × 3 = 30 kg → **no split suggestion** |
+| B15 | Weight, full | 3,600 − 3,000 + max(3,000, 27,000) | **27,600 g**; 27,600 ÷ 2 adults = 13,800 g > 10 kg → **split suggestion shown** (owner decision, 26 Nov 2026; was "no suggestion" under the per-person rule) |
 | B16 | Same bag, target 7 days (168 h) | water target 63,000; full = 600 + 63,000 = 63,600 > 30,000 | **split suggestion shown**; unit `days`: headline floor(8 / 24) = **0 days**, rows "0.3 days" (floor(3,000 × 10 / 9,000) / 10) and "0.5 days" |
 | B17 | Include pets on | water a day 10,000 → target 30,000, hours floor(72,000 / 10,000) = 7; dog food target 250 × 3 = 750 g, stock 0 → 0 h | **bag 0 of 72 hours, limiting `[{ petFood: 'dog' }]`**, "Dog food runs out first." |
 | B18 | Home with the bag counting (default) | §8.2 on all batches | **52.5 L / 5.2 days; 32,480 kcal / 6.0 days; headline 5**; water meter note "Includes 3 L in the Go-bag", food note "Includes 2,700 kcal in the Go-bag" |
@@ -407,7 +410,7 @@ The three controls of owner decision 3 (end of this document) are drawn on the c
 3. **Include pets** (G 8.2 item 4): the row title is always "Include pets"; the sub-line names what is added: "Dog · adds 1 L water and 250 g food a day" (one pet: its name, else its type), "2 pets · adds 1.3 L water and 310 g food a day" (several). Off by default; hidden when the household has no pets. Foot gains "Pets are left out unless you include them." When on, the needs card shows the pet terms marked with "+": "30 L · water · 3 people × 3 L × 3 days · + dog 1 L × 3 days" and a third figure "750 g · + dog food · 250 g × 3 days"; foot "With pets included, the bag's readiness is the lowest of water, food and dog food."
 4. **Hero badges** (G 8.1 item 3), under the name line: a type badge ("Go-bag at home" with the house icon, or "Car kit" with the car icon) and a neutral badge "Counted at home" / "Not counted at home" (from `countsTowardHome`, whatever the type). Text and icon, never colour alone. When not counted, the foot under "In this bag" reads "Not counted at home: this kit's food, water and kit items count only for the {bag}." in place of the home-cover line.
 5. **Weight block** (G 8.1 item 3, replacing the weight row copy there), third block of "In this bag": title "Weight", value "About 27.6 kg" (`fullG`), sub-line "With water filled to target. About 3.6 kg packed now." (`packedG`). When `unknownProducts` is not empty: a link "4 items have no weight" / "1 item has no weight" → the bag-scoped Inventory filtered to those products. Bag setup's read-only row (G 8.2 item 8) is one line: "About 27.6 kg with water filled to target" / "About 3.6 kg packed now · 4 items have no weight", foot "An estimate: water at 1 kg a litre, plus the weights on your items."
-6. **Split suggestion**: inside the Weight block when the estimated weight with water filled to target is over 10 kg per **adult** the bag is for (owner decision 1; canvas: 27.6 kg ÷ 2 adults = 13.8 kg). Copy: "That's about 13.8 kg for each adult. One bag per person would be easier to carry.", a link "Add another bag" (→ New bag) and a close button (`aria-label` "Dismiss this suggestion"). Neutral fill, info icon, no warning colour, no limit; it never blocks saving or packing. Dismissing hides it for that bag; it returns when the bag's people or target change (the owner can overrule this, see the report of the pass).
+6. **Split suggestion**: inside the Weight block when the estimated weight with water filled to target is over 10 kg per **adult** the bag is for (owner decision 1; canvas: 27.6 kg ÷ 2 adults = 13.8 kg). Copy: "That's about 13.8 kg for each adult. One bag per person would be easier to carry.", a link "Add another bag" (→ New bag) and a close button (`aria-label` "Dismiss this suggestion"). Neutral fill, info icon, no warning colour, no limit; it never blocks saving or packing. Dismissing hides it for that bag; it returns when the bag's people or target change (owner answer 1, 26 Nov 2026; G 3.6 rule 6).
 7. **Kit gaps** follow G 12: the first three missing in kit order with the ANEPC labels, then "N more missing"; a `perPerson` line adds "one for each person" to "Missing".
 8. **Settings › Locations** (G 8.3): bag sub-lines read "Go-bag at home · 6 batches · 72 h for 3 people · in the Hall" and "Car kit · nothing packed yet · 72 h for 2 people · not counted at home".
 
@@ -423,6 +426,8 @@ The three controls of owner decision 3 (end of this document) are drawn on the c
 ---
 
 ## G 10. i18n
+
+**Copy (owner answer 2, 26 Nov 2026):** where this table's example copy differs from the artboards of G 8.9, the artboards win and the keys below carry the artboard copy. In particular: the type segments read "Go-bag at home" / "Car kit" (not "Kept at home" / "In the car"); the pets row is titled "Include pets" with the pet in the sub-line (`bag.pets.title`, `bag.pets.one`, `bag.pets.many`; owner answer 3); the weight block uses `bag.weight.title`, `.full`, `.sub`, `.unknown`, `.split`, `.addBag`, `.dismiss`; the hero badges use `common:bag.type.*` and `common:bag.counted` / `common:bag.notCounted`; Home cover has the four foot texts of G 8.9 item 2 (`bag.home.footOnDefault`, `footOn`, `footOffDefault`, `footOff`). The key names as built are in `app/src/i18n/locales/en/*.json`; the table lists the original names.
 
 Every key below is added to **`en` and `pt-PT` in the same commit**, then `npm run i18n:placeholders`; and, because all ten locales are translated and shipped (§14.1, §14.5), **T35 also translates the new keys in es, fr, de, it, pl, ru, ja and zh-Hans** using the glossaries (`docs/i18n/glossary-*.md`, which now carry "car kit" and the "at home" scope next to "go bag"), so that no locale regains an `_status: untranslated` marker. ICU plurals for counts; pl and ru with one / few / many / other.
 
@@ -500,6 +505,8 @@ Recorded in §20 as Q19–Q25.
 
 ## G 14. Task contract — T35 Go-bag
 
+Built on branch `gobag` (26 Nov 2026) with the owner answers below; where the artboards of G 8.9 differ from this contract's older text, the artboards win (owner answer 2).
+
 - **Model:** data model, migration and notifications are judgment-heavy (Opus per `CLAUDE.md`); the screens can be split off to a Sonnet task once the domain and data parts are merged. Design pass first (Fable): draw the G 8.2 additions and the weight row variants on the canvas row "Home and go-bag".
 - **Owns:** `domain/bag.ts` (+ tests), the `Location` and `CountryPreset` additions in `domain/types.ts`, `domain/validation.ts` (locations), `data/schema.ts` (`STORES_V2`, `SCHEMA_VERSION = 2`), `data/db.ts` (version 2), `data/migrations/rows.ts` (`ROW_MIGRATIONS[2]`), `data/seed.ts` (v2 defaults), `data/operations` (`saveLocation`, `setBagFlag`, `moveUnits`, `addStock` bag cover, `completeOnboarding`), `presets/pt.ts` and `presets/custom.ts` (`kit`, provenance), `services/exportImport/schema.ts` and `docs/export-format.schema.json`, the bag parts of `domain/importMerge.ts`, `domain/reminders.ts` text inputs and `locales/*/notifications.json`, the new keys of G 10 in all ten locales, `tests/fixtures/sample-household-bag.ts` (Appendix B), and the bag additions to the pages of T7, T8, T9, T10, T11, T12, T13, T16 and T19 listed in G 8–G 9 (coordinate with the owners if those tasks are open).
 - **Implements:** G 2–G 10.
@@ -509,7 +516,7 @@ Recorded in §20 as Q19–Q25.
   2. Migration tests of G 11 pass, including B20 (home figures unchanged by the upgrade), no `updatedAt` bump and no change-log rows; v1 export and snapshot import; v3 rejected.
   3. With fixture B the app shows, in en and pt-PT, iOS and Material: Dashboard At home "Covered for 5 days", "Includes 3 L in the Go-bag"; Go-bag view "Covered for 8 hours", "of the 72-hour target", "3 L of 27 L", "24 L short", "2,700 of 16,200 kcal", "13,500 kcal short", "Packed: about 3.6 kg", "Kit checklist 3 of 11"; adding 6 × 0.5 L into the bag gives "Go-bag: 8 → 12 hours of 72" and "Home water: 5.2 → 5.5 days".
   4. Home cover off → home water 4.9 days and the home checklist loses first-aid kit, torch and documents; a car kit's packed kit items never tick the home checklist.
-  5. Weight: unknown-mass items are counted and named, never guessed; the split row appears exactly when `fullG > 10 kg × people` and people ≥ 2 (B15 no, B16 yes).
+  5. Weight: unknown-mass items are counted and named, never guessed; the split row appears exactly when `fullG > 10 kg × adults`, adults ≥ 1 and people ≥ 2 (B15 yes, B16 yes, C4 no), and a dismissed one comes back when the bag's people or target change.
   6. Scope: switch and filters appear only with a live bag; At home excludes every bag; overflow rules at 4 and 6 bags; pt-PT segments fit at 360 px; desktop switch sits in `headerEnd` with nothing else moving.
   7. Export/import: schema version 2, I5 rows of G 6 tested in both rules; CSV unchanged.
   8. Notifications: keys and ids unchanged; budget 60 holds with bag batches; kit-review body mentions the bags; in-progress kit reviews survive the upgrade.
@@ -544,3 +551,18 @@ Totals: **21 products, 27 batches** (Pantry 16, Garage 4, Go-bag 6, Bathroom 1);
 3. **Design pass before the build:** the bag type control (home bag or car kit), the
    "Include pets" switch and the weight row with the split suggestion get a short design pass
    on the canvas first.
+
+## Owner answers to the design pass's open questions (26 Nov 2026)
+
+All recommendations of the design pass were accepted.
+
+1. **A dismissed split suggestion comes back** when the bag's people or target change (G 3.6 rule 6, G 8.9 item 6).
+2. **The artboards win** over older spec text; G 3.6, G 10 and G 14 are updated to match (B15 now shows the suggestion; G 10 carries the artboard copy).
+3. **Pets row:** titled "Include pets", with the pet's name (else its type, or "2 pets") in the sub-line.
+4. **Kit gaps** are listed in kit order (G 3.5, G 8.9 item 7).
+
+### As built (T35, 26 Nov 2026)
+
+- Dexie `SCHEMA_VERSION = 2`; export `schemaVersion` 2, `formatVersion` 1. Version 3 is left to the label check.
+- The go-bag photograph of the photo-tile spec (PR #52, `goBag-320.webp`) fills the bag card (72 px) and the empty bag (160 px).
+- A product shows under a list scope only with a batch in it; a placeholder (no batch anywhere) is At home, never in a bag.

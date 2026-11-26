@@ -401,7 +401,7 @@ Decision record: [ADR-0002](adr/0002-dexie-with-snapshot-file.md). Database name
 | `reminders` | `key, notificationId, fireAtLocal` | local |
 | `meta` | `key` | local |
 
-**Version 2** (T35, go-bags): `STORES_V2` equals `STORES_V1` (no index change); its upgrade adds the bag fields to every `locations` row with `ROW_MIGRATIONS[2]` (`liftV1toV2`), the same transform that lifts v1 export files. The lift is deterministic, so it bumps no `updatedAt` and writes no change-log row (a refinement of §6.2 rule 3 for deterministic lifts). Details: [`design/go-bag.md`](design/go-bag.md) G 2.3.
+**Version 2** (T35, go-bags; version 3 is reserved for the label check): `STORES_V2` equals `STORES_V1` (no index change); its upgrade adds the bag fields to every `locations` row with `ROW_MIGRATIONS[2]` (`liftV1toV2`), the same transform that lifts v1 export files. The lift is deterministic, so it bumps no `updatedAt` and writes no change-log row (a refinement of §6.2 rule 3 for deterministic lifts). Details: [`design/go-bag.md`](design/go-bag.md) G 2.3.
 
 Notes: `deletedAt` is not indexed (IndexedDB does not index `null`); live rows are filtered in memory, which is fine at this size (§18.1 budgets for 2,000 batches). Flags that need an index are `0 | 1`.
 
@@ -2205,6 +2205,7 @@ Decided by the owner for T35; the spec is [`design/go-bag.md`](design/go-bag.md)
 | Q23 | Go-bag kit list. | Verified against the ANEPC source: 11 kit lines plus water and food (tracked by the bag's meters); five canvas labels follow the source wording and two qualifiers not in the source are dropped. | `presets.md`, G 12 |
 | Q24 | Placeholder UI. | None anywhere ("coming soon" included). | G 8 |
 | Q25 | Open after T35's spec (owner to confirm). | (a) The canvas shows the split advice on the 3-person 72-hour Hall bag; under Q20 it does not appear there (about 27.6 kg full ≤ 30 kg). Keep Q20 as written, or count only adults as carriers? (b) The upgrade flags the seeded, unrenamed Go-bag location as a bag for existing users. (c) Bag setup's type control, single pets switch and weight row need a canvas pass before build. | G 3.6, G 2.3, G 12 |
+| Q25 resolved (26 Nov 2026) | | (a) Only adults carry: over 10 kg per adult (B15 shows the suggestion); a dismissed suggestion returns when the bag's people or target change. (b) Yes, only while it exists and is not renamed. (c) Done (design pass, G 8.9); the artboards win over older text; the pets row is "Include pets"; kit gaps in kit order. | G 3.6, G 8.9, G 13 |
 
 Settled by the owner during T1 and therefore not open: no product photos and no 3D in the app; illustrations arrive through T30 into the slots of §13.
 
