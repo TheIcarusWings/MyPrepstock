@@ -1,0 +1,1 @@
+Pierwsza wersja. Śledź zapasy awaryjne swojego domu, sprawdzaj, na ile dni wystarczą, i rotuj je przed upływem terminu. Działa offline, bez konta.

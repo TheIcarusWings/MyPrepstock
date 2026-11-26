@@ -40,7 +40,7 @@ Sources: `zapstore/zsp` v2.0.1 (tagged 2 Nov 2026) README and SKILL.md. Details 
 6. **[CLAUDE]** [`zapstore.yaml`](../../zapstore.yaml) at the repository root (no `pubkey`, `changelog` or `communities`, which the zsp docs say have no effect, and no key of any kind):
    - `repository` and `release_source`: `https://github.com/TheIcarusWings/MyPrepstock` (Zapstore reads its GitHub Releases)
    - `match: '^myprepstock-[0-9]+\.[0-9]+\.[0-9]+\.apk$'` (anchored: the `-unsigned.apk` of option B never matches) and `release_filter: '^v[0-9]+\.[0-9]+\.[0-9]+$'`
-   - `name`, `summary`, `description` (English), `license: GPL-3.0-only`, `website: https://myprepstock.com`, `tags`
+   - `name`, `summary`, `description` (English only: zsp v2's SKILL.md lists a single `summary` and `description` and no localised fields, so the listing text is not translated; the description does say the app comes in ten languages), `license: GPL-3.0-only`, `website: https://myprepstock.com`, `tags`
    - `icon: ./docs/release/screenshots/icon-512.png` (512 × 512, opaque, full bleed, from T23). The APK's own adaptive icon has a non-solid foreground (the mark on transparency over a pine background layer); `npm run check:icons` in `app/` verifies it.
    - `images`: the six English Android screenshots from T23 (1080 × 2400), in this order: `docs/release/screenshots/android/en/01-dashboard.png`, `02-add.png`, `03-expiring.png`, `04-item.png`, `05-kit-review.png`, `06-privacy.png`. The Portuguese set has the same names under `android/pt-PT/`. Regenerate with `npm run store:screenshots` in `app/` (see `app/resources/README.md`); more languages come in T34.
    - `release_notes: ./CHANGELOG.md`

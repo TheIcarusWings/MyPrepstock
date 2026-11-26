@@ -1,0 +1,34 @@
+MyPrepstock pomaga utrzymać porządek w zapasach awaryjnych Twojego domu: jedzeniu, wodzie, lekach, bateriach, apteczce, rzeczach dla zwierząt i wszystkim, co trzymasz na gorszy dzień.
+
+Wszystko zostaje na Twoim telefonie. Nie trzeba zakładać konta ani się logować. Aplikacja działa w pełni offline, więc jest pod ręką, gdy nie ma sieci.
+
+WIEDZ, NA CZYM STOISZ
+• Powiedz aplikacji, kto z Tobą mieszka, wraz ze zwierzętami, i na ile dni chcesz być przygotowany.
+• Pulpit pokazuje, na ile dni starczy Twojej wody i jedzenia oraz czego brakuje do celu.
+• Dzienne ilości wychodzą od domyślnych wartości aplikacji, które możesz dopasować do swojego domu.
+
+DODAWAJ ZAPASY SZYBKO
+• Zeskanuj kod kreskowy opakowania aparatem albo wpisz numer.
+• Produkty, które już skanowałeś, uzupełniają się z telefonu, nawet offline.
+• Przy nowym kodzie aplikacja może wyszukać nazwę produktu w Open Food Facts, wolnej i otwartej bazie danych. Możesz to wyłączyć w Ustawieniach.
+• Zapisuj kilka partii tego samego produktu z różnymi terminami ważności, w miejscach, gdzie je przechowujesz.
+• Pojemniki z wodą, które napełniasz samodzielnie, mają własne daty wymiany.
+
+ROTUJ PRZED UPŁYWEM TERMINU
+• Lista Terminy ważności pokazuje, co się zbliża, a przy zużyciu produktu najpierw schodzi najstarsza partia.
+• Przypomnienia to lokalne powiadomienia zaplanowane na Twoim telefonie. Nie korzystają z usługi push.
+• Regularny przegląd zapasów krok po kroku prowadzi Cię przez sprawdzenie zapasów.
+
+TWOJE DANE, TWÓJ PLIK
+• Wyeksportuj plik kopii zapasowej albo arkusz (CSV) i trzymaj go, gdzie chcesz.
+• Wydrukuj spis zapasów (PDF), by trzymać go razem z zapasami.
+
+PRYWATNA Z ZAŁOŻENIA
+• Bez konta, bez reklam, bez analityki, bez śledzenia.
+• Jedyne zapytanie, jakie wysyła aplikacja, to wyszukanie produktu w Open Food Facts, i to tylko gdy ta opcja jest włączona: numer kodu kreskowego, język, nazwa i wersja aplikacji oraz zwykłe dane techniczne zapytania sieciowego. Nigdy Twoje zapasy.
+
+Dostępna po angielsku, portugalsku (Portugalia), hiszpańsku, francusku, niemiecku, włosku, polsku, rosyjsku, japońsku i chińsku uproszczonym. Tłumaczenia inne niż angielskie i portugalskie nie zostały jeszcze sprawdzone przez rodzimych użytkowników języka; poprawki są mile widziane.
+
+MyPrepstock to wolne oprogramowanie (GPL-3.0). Wszystkie funkcje są bezpłatne. Jeśli aplikacja Ci się przydaje, możesz zostawić w niej dobrowolny napiwek; niczego nie odblokowuje.
+
+Dane o produktach z Open Food Facts, dostępne na licencji Open Database License (ODbL).
