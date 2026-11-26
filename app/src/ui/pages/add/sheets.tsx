@@ -62,7 +62,7 @@ export function FoundSheet({
       </p>
       <div className="mp-add__found">
         <span className="mp-add__tile">
-          {category ? <ImageSlot id={category.illustrationId} size="tile" /> : null}
+          {category ? <ImageSlot id={category.illustrationId} size="tile" photo decorative /> : null}
         </span>
         <div className="mp-add__found-text">
           <h1>{name}</h1>

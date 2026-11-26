@@ -38,6 +38,7 @@ import {
   filtersFromQuery,
   flatten,
   groupRows,
+  showGroupTiles,
   ROW_HEIGHT,
   sortRows,
   type Filters,
@@ -204,7 +205,7 @@ export default function InventoryScreen() {
     const rows = buildRows({ ...inventory, today }, filters.locationId);
     const shown = sortRows(filterRows(rows, filters), filters.sort, collator);
     const groups = groupRows(shown, inventory.categories, today);
-    return { groups, items: flatten(groups), shown: shown.length };
+    return { groups, items: flatten(groups, showGroupTiles(filters)), shown: shown.length };
   }, [inventory, today, filters, collator]);
 
   const locationById = useMemo(
@@ -249,6 +250,17 @@ export default function InventoryScreen() {
   const renderItem = (item: ListItem): ReactNode => {
     if (item.kind === 'header') {
       const { category } = item.group;
+      if (item.tile) {
+        return (
+          <div className="mp-inv-sec mp-inv-sec--tile">
+            <ImageSlot id={category.illustrationId} size="tileS" photo decorative />
+            <h2 className="mp-inv-sec__txt">
+              <span className="mp-inv-sec__name">{displayName('categories', category)}</span>
+              <span className="mp-num mp-inv-sum">{groupSum(item)}</span>
+            </h2>
+          </div>
+        );
+      }
       return (
         <h2 className="mp-inv-sec">
           <span>{displayName('categories', category)}</span>

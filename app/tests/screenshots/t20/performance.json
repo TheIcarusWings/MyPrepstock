@@ -1,18 +1,18 @@
 {
   "cpu1x": {
-    "coldStartToDashboardMs": 713,
-    "tabSwitchMs": 107,
+    "coldStartToDashboardMs": 727,
+    "tabSwitchMs": 110,
     "inventoryScrollFps": 63,
-    "inventoryScrollLongestFrameMs": 23,
-    "addStepMeanMs": 16,
-    "addStepMaxMs": 30
+    "inventoryScrollLongestFrameMs": 22,
+    "addStepMeanMs": 15,
+    "addStepMaxMs": 24
   },
   "cpu4x": {
-    "coldStartToDashboardMs": 1410,
-    "tabSwitchMs": 426,
-    "inventoryScrollFps": 36,
-    "inventoryScrollLongestFrameMs": 54,
-    "addStepMeanMs": 45,
-    "addStepMaxMs": 65
+    "coldStartToDashboardMs": 1432,
+    "tabSwitchMs": 438,
+    "inventoryScrollFps": 39,
+    "inventoryScrollLongestFrameMs": 98,
+    "addStepMeanMs": 30,
+    "addStepMaxMs": 45
   }
 }

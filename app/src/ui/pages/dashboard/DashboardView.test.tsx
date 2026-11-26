@@ -179,6 +179,20 @@ describe('Dashboard, sample household, English (artboard Dashboard)', () => {
     expect(within(food).getByRole('img', { name: '32,480 of 37,800 kilocalories' })).toHaveAttribute('data-percent', '86');
   });
 
+  it('the Water and Food cards carry a decorative 56 px photograph; the pet food row none', () => {
+    renderView(build());
+    for (const [id, photo] of [
+      ['cover-water', 'bottledWater'],
+      ['cover-food', 'cans'],
+    ] as const) {
+      const img = byId(id).querySelector('img[data-photo]');
+      expect(img).toHaveAttribute('data-photo', photo);
+      expect(img).toHaveAttribute('alt', '');
+      expect(img).toHaveAttribute('width', '56');
+    }
+    expect(byId('cover-petfood-dog').querySelector('img[data-photo]')).toBeNull();
+  });
+
   it('dog food: 12 days, 3 kg at 250 g a day, one row per pet type', () => {
     renderView(build());
     const dog = byId('cover-petfood-dog');

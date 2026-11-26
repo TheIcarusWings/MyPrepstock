@@ -9,6 +9,7 @@ import type { GapRow } from '../../../domain/readiness';
 import { meterFill } from '../../../domain/readiness';
 import type {
   Household,
+  IllustrationId,
   Location,
   Pet,
   PetType,
@@ -384,7 +385,12 @@ function CoverageCard(props: DashboardViewProps) {
   return (
     <div className="mp-grp" data-testid="coverage">
       <div className="mp-cov" data-testid="cover-water">
-        <CoverHead icon="water" name={t('coverage.water')} cover={water} />
+        <CoverHead
+          photo="bottledWater"
+          name={t('coverage.water')}
+          amount={t('coverage.of', { stock: formatVolume(water.stock), target: formatVolume(water.target) })}
+          cover={water}
+        />
         <Meter
           value={meterFill(water)}
           label={t('coverage.waterA11y', {
@@ -393,20 +399,22 @@ function CoverageCard(props: DashboardViewProps) {
           })}
         />
         <div className="mp-cap">
-          <span className="mp-num mp-cap__main">
-            {t('coverage.of', { stock: formatVolume(water.stock), target: formatVolume(water.target) })}
-          </span>
+          <p className="mp-dash__d mp-num" data-testid="arith-water">
+            {waterArith}
+          </p>
           <span className="mp-num mp-cap__rest">
             {water.met ? t('coverage.met') : t('coverage.short', { amount: formatVolume(water.short) })}
           </span>
         </div>
-        <p className="mp-dash__d mp-num" data-testid="arith-water">
-          {waterArith}
-        </p>
       </div>
 
       <div className="mp-cov" data-testid="cover-food">
-        <CoverHead icon="tank" name={t('coverage.food')} cover={food} />
+        <CoverHead
+          photo="cans"
+          name={t('coverage.food')}
+          amount={t('coverage.ofKcal', { stock: formatNumber(food.stock), target: formatNumber(food.target) })}
+          cover={food}
+        />
         <Meter
           value={meterFill(food)}
           label={t('coverage.foodA11y', {
@@ -415,16 +423,13 @@ function CoverageCard(props: DashboardViewProps) {
           })}
         />
         <div className="mp-cap">
-          <span className="mp-num mp-cap__main">
-            {t('coverage.ofKcal', { stock: formatNumber(food.stock), target: formatNumber(food.target) })}
-          </span>
+          <p className="mp-dash__d mp-num" data-testid="arith-food">
+            {foodArith}
+          </p>
           <span className="mp-num mp-cap__rest">
             {food.met ? t('coverage.met') : t('coverage.short', { amount: formatKcal(food.short) })}
           </span>
         </div>
-        <p className="mp-dash__d mp-num" data-testid="arith-food">
-          {foodArith}
-        </p>
       </div>
 
       {readiness.petFood.map(({ petType, cover }) => (
@@ -448,14 +453,25 @@ function arithTerm(t: T, term: ArithTerm, amount: (value: number) => string): st
   return t('arith.term', { item, amount: amount(term.amount) });
 }
 
-function CoverHead({ icon, name, cover }: { icon: IconName; name: string; cover: ResourceCover }) {
+function CoverHead({
+  photo,
+  name,
+  amount,
+  cover,
+}: {
+  photo: IllustrationId;
+  name: string;
+  amount: string;
+  cover: ResourceCover;
+}) {
   const { t } = useTranslation('dashboard');
   return (
     <div className="mp-cov__head">
-      <span className="mp-ic">
-        <Icon name={icon} size={18} />
+      <ImageSlot id={photo} size="tileS" photo decorative />
+      <span className="mp-cov__txt">
+        <span className="mp-cov__name">{name}</span>
+        <span className="mp-num mp-cov__amount">{amount}</span>
       </span>
-      <span className="mp-cov__name">{name}</span>
       <span className="mp-num mp-cov__days">
         {cover.days === null ? '–' : t('coverage.days', { value: formatDays(cover.days) })}
       </span>
