@@ -36,6 +36,9 @@ export interface SchemaIssue {
   def: string | null;
 }
 
+/** `Object.hasOwn`, without needing iOS 15.4. */
+const own = (obj: object, key: string): boolean => Object.prototype.hasOwnProperty.call(obj, key);
+
 const patterns = new Map<string, RegExp>();
 function regex(source: string): RegExp {
   let re = patterns.get(source);
@@ -66,7 +69,7 @@ export function validateSchema(schema: JsonSchema, value: unknown): SchemaIssue 
     if (s.$ref !== undefined) {
       const name = s.$ref.replace(/^#\/\$defs\//, '');
       const target = root.$defs?.[name];
-      if (!target) throw new Error(`Unknown $ref ${s.$ref}`);
+      if (!target || !own(root.$defs ?? {}, name)) throw new Error(`Unknown $ref ${s.$ref}`);
       return visit(target, v, path, name);
     }
     if (s.type !== undefined) {
@@ -96,11 +99,12 @@ export function validateSchema(schema: JsonSchema, value: unknown): SchemaIssue 
     }
     if (typeof v === 'object' && v !== null && !Array.isArray(v)) {
       const obj = v as Record<string, unknown>;
+      // Own properties only: `constructor`, `toString` or `__proto__` must not pass as known (m1).
       for (const key of s.required ?? []) {
-        if (!(key in obj)) return { path: [...path, key], keyword: 'required', def: null };
+        if (!own(obj, key)) return { path: [...path, key], keyword: 'required', def: null };
       }
       for (const [key, child] of Object.entries(obj)) {
-        const known = s.properties?.[key];
+        const known = s.properties !== undefined && own(s.properties, key) ? s.properties[key] : undefined;
         if (known) {
           const issue = visit(known, child, [...path, key], null);
           if (issue) return issue;

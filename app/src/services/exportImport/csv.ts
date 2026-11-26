@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // CSV text: writer and parser (docs/architecture.md 10.5.2). UTF-8 with a BOM, comma separated, CRLF
-// line ends, RFC 4180 quoting. Text cells that start with `=`, `+`, `-` or `@` are prefixed with `'`
-// so a spreadsheet does not run them as formulas; the parser removes that prefix again.
+// line ends, RFC 4180 quoting. Cells that start with `=`, `+`, `-`, `@`, a tab or a carriage return
+// are prefixed with `'` so a spreadsheet does not run them as formulas; the parser removes that
+// prefix again.
 // Additional permission for app-store distribution: see LICENSE-APPSTORE-EXCEPTION.md.
 
 export const BOM = '﻿';
 
-const TRIGGERS = /^[=+\-@]/;
-const GUARDED = /^'[=+\-@]/;
+const TRIGGERS = /^[=+\-@\t\r]/;
+const GUARDED = /^'[=+\-@\t\r]/;
 
 /** Spreadsheet formula injection guard for a text cell. */
 export function guardFormula(value: string): string {

@@ -23,6 +23,12 @@ export interface ExportImportDeps {
   suspendBackup<T>(fn: () => Promise<T>): Promise<T>;
 }
 
+/**
+ * Lets the UI paint and handle input between the steps of a large import (m6). Each step is linear
+ * in the file size; a 20 MB file is still several of them.
+ */
+const yieldToUi = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0));
+
 /** How many previewed files wait for their Import tap. */
 const KEPT_PREVIEWS = 3;
 
@@ -78,12 +84,14 @@ export function createExportImportService(deps: ExportImportDeps): ExportImportS
       const kind = fileKindOf(file.name, file.text);
       if (kind === null) return { ok: false, error: 'notJsonOrCsv' };
 
+      await yieldToUi();
       const local = await readAll();
       let source: ImportSource;
       let createdAt: string | null = null;
       if (kind === 'json') {
         const parsed = parseJsonBackup(file.text);
         if (!parsed.ok) return parsed;
+        await yieldToUi();
         source = { kind: 'json', data: parsed.file.data };
         createdAt = parsed.file.exportedAt;
       } else {
@@ -98,6 +106,7 @@ export function createExportImportService(deps: ExportImportDeps): ExportImportS
         source = { kind: 'csv', data: parsed.data };
       }
 
+      await yieldToUi();
       const preview = classifyImport(source, local, { fileName: file.name, createdAt });
       const token = nextId();
       previews.set(token, { source });
@@ -109,6 +118,7 @@ export function createExportImportService(deps: ExportImportDeps): ExportImportS
       const entry = previews.get(token);
       if (!entry) throw new Error('This preview is no longer available');
       // Read again: the plan is built from what is on the phone now, and applied in one transaction.
+      await yieldToUi();
       const local = await readAll();
       const plan = buildImportPlan(entry.source, local, rule, nextId);
       const done = await deps.suspendBackup(() => applyImport(plan as ImportPlan));

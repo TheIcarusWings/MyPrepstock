@@ -117,7 +117,8 @@ export function validateCategory(c: Category, ctx: CategoryContext = {}): void {
     if (c.role !== 'other') fail('role', 'custom categories have role other');
     if (c.illustrationId !== 'toolbox') fail('illustrationId', 'custom categories use toolbox');
   }
-  if (ctx.others?.some((o) => o.id !== c.id && o.deletedAt === null && sameName(o.name, c.name))) {
+  // Uniqueness rules bind live rows only: a tombstone never conflicts (M3).
+  if (c.deletedAt === null && ctx.others?.some((o) => o.id !== c.id && o.deletedAt === null && sameName(o.name, c.name))) {
     fail('name', 'unique');
   }
 }
@@ -129,7 +130,7 @@ export interface LocationContext {
 export function validateLocation(l: Location, ctx: LocationContext = {}): void {
   if ((l.nameKey === null) === (l.name === null)) fail('name', 'exactly one of nameKey and name');
   if (l.name !== null) text('name', l.name, 1, 40);
-  if (ctx.others?.some((o) => o.id !== l.id && o.deletedAt === null && sameName(o.name, l.name))) {
+  if (l.deletedAt === null && ctx.others?.some((o) => o.id !== l.id && o.deletedAt === null && sameName(o.name, l.name))) {
     fail('name', 'unique');
   }
 }
@@ -159,7 +160,11 @@ export function validateProduct(p: Product, ctx: ProductContext = {}): void {
     if (p.barcode !== null) fail('barcode', 'waterContainer has no barcode');
     if (p.unit !== 'container') fail('unit', 'waterContainer uses container');
   }
-  if (p.barcode !== null && ctx.others?.some((o) => o.id !== p.id && o.deletedAt === null && o.barcode === p.barcode)) {
+  if (
+    p.deletedAt === null &&
+    p.barcode !== null &&
+    ctx.others?.some((o) => o.id !== p.id && o.deletedAt === null && o.barcode === p.barcode)
+  ) {
     fail('barcode', 'unique among live products');
   }
   if (ctx.category) {
