@@ -17,7 +17,7 @@ import { loadEnv, type Plugin } from 'vite';
 import {
   LANGUAGE_CODES,
   parseLanguageList,
-  SHIPPED_LANGUAGES,
+  BUNDLED_LANGUAGES,
   type Language,
 } from '../src/domain/languages.ts';
 
@@ -105,7 +105,7 @@ export function languagePacks(options: { localesDir: string; pdfFontsDir: string
         console.warn(
           `[mp-language-packs] VITE_LANGS lists untranslated languages, left out of this production build: ${dropped.join(', ')}`,
         );
-      const extra = (l: Language) => !SHIPPED_LANGUAGES.includes(l);
+      const extra = (l: Language) => !BUNDLED_LANGUAGES.includes(l);
       // Tests get every locale's data inline; builds and the dev server only the offered languages.
       packLanguages = inline
         ? LANGUAGE_CODES.filter((l) => extra(l) && localeNamespaces(localesDir, l).length > 0)

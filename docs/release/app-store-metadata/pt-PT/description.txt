@@ -27,7 +27,7 @@ PRIVADA DE RAIZ
 • Sem conta, sem anúncios, sem análises, sem rastreio.
 • O único pedido que a app faz é uma pesquisa de produto no Open Food Facts, e só enquanto estiver ligada: o número do código de barras, o idioma, o nome e a versão da app, e os dados técnicos habituais de um pedido na internet. Nunca o seu inventário.
 
-Disponível em inglês e português (Portugal).
+Disponível em inglês, português (Portugal), espanhol, francês, alemão, italiano, polaco, russo, japonês e chinês simplificado. As traduções além do inglês e do português ainda não foram revistas por falantes nativos; correções são bem-vindas.
 
 O MyPrepstock é software livre (GPL-3.0). Todas as funcionalidades são gratuitas. Se lhe for útil, pode deixar uma gorjeta opcional na app; não desbloqueia nada.
 

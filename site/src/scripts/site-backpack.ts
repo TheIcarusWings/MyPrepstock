@@ -7,15 +7,25 @@ const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = docu
 const $$ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll<T>(sel));
 const cfgEl = document.getElementById('site-cfg');
 const cfg = cfgEl ? JSON.parse(cfgEl.textContent || '{}') : null;
-const lang: string = document.documentElement.lang.startsWith('pt') ? 'pt' : 'en';
-
-/** 1 decimal, rounded down; pt-PT uses a comma. */
-const f1 = (n: number) => {
-  const s = (Math.floor(n * 10 + 1e-9) / 10).toFixed(1);
-  return lang === 'pt' ? s.replace('.', ',') : s;
+const lang: string = (cfg && cfg.lang) || 'en';
+// Decimal mark and thousands separator per language (kept in step with seps() in i18n/index.ts).
+const SEPS: Record<string, [string, string]> = {
+  en: ['.', ','], pt: [',', ' '], es: [',', '.'], fr: [',', '\u202f'], de: [',', '.'],
+  it: [',', '.'], pl: [',', '\u00a0'], ru: [',', '\u00a0'], ja: ['.', ','], zh: ['.', ','],
 };
-/** Integer with thousands separator: 32,480 (en) / 32 480 (pt-PT). */
-const fi = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, lang === 'pt' ? ' ' : ',');
+const [DEC, GRP] = SEPS[lang] || SEPS.en;
+const SP: string = cfg?.sp ?? ' ';
+const tpl = (s: string, k: string, v: string) => s.replace(`{${k}}`, v);
+
+/** 1 decimal, rounded down, with the language's decimal mark. */
+const f1 = (n: number) => (Math.floor(n * 10 + 1e-9) / 10).toFixed(1).replace('.', DEC);
+/** Integer with the language's thousands separator: 32,480 (en) / 32 480 (pt-PT) / 32.480 (de). */
+const fi = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, GRP);
+let rules: Intl.PluralRules | null = null;
+try { rules = new Intl.PluralRules(lang === 'zh' ? 'zh-Hans' : lang); } catch {}
+/** The word for "N days" (an integer N) in the language's plural form. */
+const dayWord = (n: number, o: { days: string; day: string; dayForms?: Record<string, string> }) =>
+  (o.dayForms && rules && o.dayForms[rules.select(n)]) || (n === 1 ? o.day : o.days);
 const fl = (n: number) => (Number.isInteger(n) ? String(n) : f1(n));
 
 // ---- theme
@@ -40,6 +50,15 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
   if (!stored) setTheme(e.matches ? 'dark' : 'light', false);
 });
 syncThemeBtn();
+
+// ---- language menu: closes on Escape, on an outside click and when focus leaves it
+const langMenu = $<HTMLDetailsElement>('[data-langmenu]');
+if (langMenu) {
+  const close = (refocus = false) => { if (langMenu.open) { langMenu.open = false; if (refocus) $('summary', langMenu)?.focus(); } };
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') close(true); });
+  addEventListener('click', (e) => { if (!langMenu.contains(e.target as Node)) close(); });
+  langMenu.addEventListener('focusout', (e) => { if (!langMenu.contains((e as FocusEvent).relatedTarget as Node | null) && (e as FocusEvent).relatedTarget) close(); });
+}
 
 // ---- header hairline
 const header = $('[data-header]');
@@ -95,7 +114,7 @@ if (counter && calc && cfg) {
     const shown = Math.round(days * progress);
     numEl.textContent = String(shown);
     numEl.dataset.len = String(String(days).length);
-    unitEl.textContent = shown === 1 ? r.day : r.days;
+    unitEl.textContent = dayWord(shown, r);
     bar.style.setProperty('--w', cover * progress * 100 + '%');
     waterRect.style.transform = `scaleY(${tankFill * progress})`;
   };
@@ -112,12 +131,12 @@ if (counter && calc && cfg) {
     const needL = litres * state.target, needK = kcal * state.target;
     m('wv').textContent = `${fi(state.water)} L`;
     m('fv').textContent = `${fi(state.food)} kcal`;
-    m('wd').textContent = `${f1(wd)} ${r.days}`;
-    m('fd').textContent = `${f1(fd)} ${r.days}`;
+    m('wd').textContent = `${f1(wd)}${SP}${r.days}`;
+    m('fd').textContent = `${f1(fd)}${SP}${r.days}`;
     m('wb').style.setProperty('--w', Math.min(100, (wd / state.target) * 100) + '%');
     m('fb').style.setProperty('--w', Math.min(100, (fd / state.target) * 100) + '%');
-    m('ws').textContent = `${fl(litres)} L ${r.perDay} · ` + (state.water >= needL ? r.surplus : `${r.shortBy} ${fi(needL - state.water)} L`);
-    m('fs').textContent = `${fi(kcal)} kcal ${r.perDay} · ` + (state.food >= needK ? r.surplus : `${r.shortBy} ${fi(needK - state.food)} kcal`);
+    m('ws').textContent = `${tpl(r.perDayFmt, 'v', `${fl(litres)} L`)} · ` + (state.water >= needL ? r.surplus : tpl(r.shortByFmt, 'v', `${fi(needL - state.water)} L`));
+    m('fs').textContent = `${tpl(r.perDayFmt, 'v', `${fi(kcal)} kcal`)} · ` + (state.food >= needK ? r.surplus : tpl(r.shortByFmt, 'v', `${fi(needK - state.food)} kcal`));
     $('[data-c="tankv"]')!.textContent = `${fi(state.water)} L`;
     $('[data-c="tankt"]')!.textContent = `/ ${fi(needL)} L`;
     tank.setAttribute('aria-label', r.tankLabel.replace('{pct}', String(Math.round(tankFill * 100))));
@@ -206,19 +225,19 @@ if (hero && cfg) {
     const t = totals();
     const days = Math.floor(Math.min(t.wd, t.fd) + 1e-9);
     d('days').textContent = String(days);
-    d('unit').textContent = days === 1 ? a.day : a.days;
+    d('unit').textContent = dayWord(days, a);
     $$('i', d('bar')).forEach((el, i) => el.classList.toggle('f', i < days));
     d('note').textContent = Math.min(t.wd, t.fd) >= TARGET ? a.targetMet
       : t.wd <= t.fd ? a.waterFirst.replace('{n}', fl(Math.floor(t.fd * 10 + 1e-9) / 10))
       : a.foodFirst.replace('{n}', fl(Math.floor(t.wd * 10 + 1e-9) / 10));
-    d('wd').textContent = `${f1(t.wd)} ${a.days}`;
-    d('fd').textContent = `${f1(t.fd)} ${a.days}`;
+    d('wd').textContent = `${f1(t.wd)}${SP}${a.days}`;
+    d('fd').textContent = `${f1(t.fd)}${SP}${a.days}`;
     (d('wm') as HTMLElement).style.width = Math.min(100, (t.l / NEED_L) * 100) + '%';
     (d('fm') as HTMLElement).style.width = Math.min(100, (t.kcal / NEED_KCAL) * 100) + '%';
     d('wv').textContent = `${fl(t.l)} L ${a.of} ${NEED_L} L`;
-    d('ws').textContent = t.l >= NEED_L ? a.metShort : `${fl(NEED_L - t.l)} L ${a.short}`;
+    d('ws').textContent = t.l >= NEED_L ? a.metShort : tpl(a.shortFmt, 'amount', `${fl(NEED_L - t.l)} L`);
     d('fv').textContent = `${fi(t.kcal)} ${a.of} ${fi(NEED_KCAL)} kcal`;
-    d('fs').textContent = t.kcal >= NEED_KCAL ? a.metShort : `${fi(NEED_KCAL - t.kcal)} kcal ${a.short}`;
+    d('fs').textContent = t.kcal >= NEED_KCAL ? a.metShort : tpl(a.shortFmt, 'amount', `${fi(NEED_KCAL - t.kcal)} kcal`);
     d('dog').textContent = String(Math.round(t.kg / 0.25));
     d('dogd').textContent = a.dogDetail.replace('{kg}', fl(t.kg));
     d('ess').textContent = `${t.ess} ${a.of} 8`;

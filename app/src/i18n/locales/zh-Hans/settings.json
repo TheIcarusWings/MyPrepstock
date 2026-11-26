@@ -78,7 +78,9 @@
   },
   "language": {
     "row": "语言",
-    "sheet": "语言"
+    "sheet": "语言",
+    "reviewNote": "此翻译尚未经过母语者审校。发现问题？",
+    "reviewLink": "请告诉我们。"
   },
   "units": {
     "row": "单位制",

@@ -1,0 +1,3 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Wyświetlane przez iOS, gdy aplikacja po raz pierwszy prosi o dostęp do aparatu (skanowanie kodów kreskowych). */
+"NSCameraUsageDescription" = "MyPrepstock używa aparatu do skanowania kodów kreskowych na twoich zapasach. Obrazy zostają na tym urządzeniu.";

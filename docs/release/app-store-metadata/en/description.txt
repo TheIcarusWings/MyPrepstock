@@ -27,7 +27,7 @@ PRIVATE BY DESIGN
 • No account, no ads, no analytics, no tracking.
 • The only request the app makes is a product lookup on Open Food Facts, and only while it is switched on: the barcode number, the app's language, name and version, and the usual technical data of a web request. Never your inventory.
 
-Available in English and Portuguese (Portugal).
+Available in English, Portuguese (Portugal), Spanish, French, German, Italian, Polish, Russian, Japanese and Simplified Chinese. The translations other than English and Portuguese have not been reviewed by native speakers yet; corrections are welcome.
 
 MyPrepstock is free software (GPL-3.0). Every feature is free. If you find it useful, you can leave an optional tip in the app; it unlocks nothing.
 

@@ -78,7 +78,9 @@
   },
   "language": {
     "row": "Lingua",
-    "sheet": "Lingua"
+    "sheet": "Lingua",
+    "reviewNote": "Questa traduzione non è ancora stata rivista da un madrelingua. Noti qualcosa?",
+    "reviewLink": "Dillo a noi."
   },
   "units": {
     "row": "Unità",

@@ -1,0 +1,3 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Se muestra cuando la app pide la cámara por primera vez (lectura de códigos de barras). */
+"NSCameraUsageDescription" = "MyPrepstock usa la cámara para escanear los códigos de barras de tus suministros. Las imágenes se quedan en este dispositivo.";
