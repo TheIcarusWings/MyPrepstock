@@ -121,5 +121,98 @@
     "checklist": "おすすめのチェックリストから始める",
     "byHand": "または手入力で追加",
     "saveFailed": "保存できませんでした。空き容量を確保してから、もう一度お試しください。"
+  },
+  "scope": {
+    "addBag": {
+      "a11y": "持ち出し袋を追加"
+    }
+  },
+  "meter": {
+    "includesBag": {
+      "water": "「{bag}」の{amount}を含む",
+      "food": "「{bag}」の{amount} kcalを含む",
+      "petFood": "「{bag}」の{amount}を含む"
+    },
+    "includesBags": {
+      "water": "{count}個の袋の{amount}を含む",
+      "food": "{count}個の袋の{amount} kcalを含む",
+      "petFood": "{count}個の袋の{amount}を含む"
+    }
+  },
+  "bag": {
+    "edit": "袋を編集",
+    "keptIn": "保管場所：{place}",
+    "forPeople": "対象：{people}",
+    "readinessLabel": "持ち出し袋の備え",
+    "a11y": "「{bag}」の備え",
+    "headline": {
+      "hours": "{hours, plural, other {#時間}}分の備え",
+      "days": "{days, plural, other {#日}}分の備え"
+    },
+    "ofTarget": {
+      "hours": "目標 {target}時間",
+      "days": "目標 {target}日"
+    },
+    "meterA11y": {
+      "hours": "{target}時間中{covered}時間分",
+      "days": "{target}日中{covered}日分"
+    },
+    "alsoLasts": {
+      "hours": "{name}は{hours, plural, other {#時間}}もちます。",
+      "days": "{name}は{days, plural, other {#日}}もちます。"
+    },
+    "inThisBag": "この袋の中身",
+    "row": {
+      "hours": "{value, plural, other {#時間}}",
+      "days": "{value}日"
+    },
+    "arith": {
+      "term": "{item} × {amount} × {duration}",
+      "total": "{terms} = {total}",
+      "food": "1日 {perDay} kcal × {duration} = {total} kcal",
+      "duration": {
+        "hours": "{count, plural, other {#時間}}",
+        "days": "{count, plural, other {#日}}"
+      }
+    },
+    "petFoodOf": "{target}中{stock}",
+    "weight": {
+      "title": "重さ",
+      "full": "約{mass}",
+      "sub": "水を目標まで入れた場合。現在の中身は約{mass}。",
+      "unknown": "{count, plural, other {#品目は重さ未登録}}",
+      "split": "大人1人あたり約{mass}です。1人1袋にすると運びやすくなります。",
+      "addBag": "袋をもう1つ追加",
+      "dismiss": "この提案を閉じる",
+      "a11y": "提案"
+    },
+    "countsAtHome": "この袋の{water}と{kcal}は自宅の備えにも含まれます。",
+    "notCountedAtHome": "自宅に含めない：食料・水・装備は「{bag}」だけに数えます。",
+    "kit": {
+      "title": "装備チェックリスト",
+      "count": "{total}中{met}",
+      "missing": "未準備",
+      "missingEach": "未準備・1人に1つ",
+      "partial": "{needed}中{have}",
+      "partialEach": "{needed}中{have}・1人に1つ",
+      "more": "ほかに{count}件未準備",
+      "packed": "準備済み：{items}。水と食料は上のメーターで確認できます。",
+      "nonePacked": "水と食料は上のメーターで確認できます。",
+      "allPacked": "装備チェックリストはすべて準備済みです。"
+    },
+    "expiring": {
+      "title": "この袋で期限が近いもの",
+      "seeAll": "{count, plural, other {この袋の#品目をすべて表示}}"
+    },
+    "empty": {
+      "title": "まだ何も入っていません",
+      "sub": {
+        "hours": "{target}時間中0時間分",
+        "days": "{target}日中0日分"
+      },
+      "scanInto": "「{bag}」にスキャン",
+      "move": "自宅から移す",
+      "pack": "チェックリストから準備"
+    }
   }
 }

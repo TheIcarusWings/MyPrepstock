@@ -110,7 +110,8 @@
     "usual": "Posizione abituale",
     "new": "Nuova posizione",
     "newLabel": "Nome della nuova posizione",
-    "newAdd": "Aggiungi"
+    "newAdd": "Aggiungi",
+    "bagTag": "Zaino · {target}"
   },
   "saved": {
     "title": "Aggiunto",
@@ -164,7 +165,24 @@
       "kept": "{location} resta la posizione abituale."
     },
     "scanNext": "Scansiona il prossimo",
-    "done": "Fatto"
+    "done": "Fatto",
+    "bag": {
+      "title": "Aggiunto a «{bag}»",
+      "cover": {
+        "hours": "{bag}: {before} → {after} ore su {target}",
+        "days": "{bag}: {before} → {after} giorni su {target}"
+      },
+      "water": "Acqua {before} → {after} su {target} ({hours} h).",
+      "food": "Cibo {before} → {after} su {target} kcal ({hours} h).",
+      "limitNow": "Ora il limite è {name}, a {hours} h",
+      "limitStill": "Il limite resta {name}"
+    },
+    "home": {
+      "water": "Acqua a casa: {before} → {after} giorni",
+      "food": "Cibo a casa: {before} → {after} giorni",
+      "bagCounts": "{amounts}. «{bag}» conta nella copertura di casa"
+    },
+    "scanNextInto": "Scansiona il prossimo in «{bag}»"
   },
   "details": {
     "title": "Aggiungi dettagli",

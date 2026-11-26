@@ -126,6 +126,12 @@ export function ImportPreviewCard({
         {joinSentences([
           t('preview.foot'),
           preview.restoresSettings ? t('preview.footRestore') : t('preview.footKept'),
+          // Go-bag G 6 rule 4: under Keep newest a matched bag's settings come from the file.
+          ...(rule === 'keepNewest'
+            ? (preview.bagSettings ?? []).map((b) =>
+                t('preview.bagSettings', { bag: b.name ?? (b.nameKey ? t(`locations:${b.nameKey}` as 'locations:goBag') : '') }),
+              )
+            : []),
         ])}
       </Foot>
 

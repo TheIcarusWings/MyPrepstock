@@ -110,7 +110,8 @@
     "usual": "Üblicher Ort",
     "new": "Neuer Lagerort",
     "newLabel": "Name des neuen Orts",
-    "newAdd": "Hinzufügen"
+    "newAdd": "Hinzufügen",
+    "bagTag": "Rucksack · {target}"
   },
   "saved": {
     "title": "Hinzugefügt",
@@ -164,7 +165,24 @@
       "kept": "{location} bleibt der übliche Ort."
     },
     "scanNext": "Nächsten scannen",
-    "done": "Fertig"
+    "done": "Fertig",
+    "bag": {
+      "title": "Zu „{bag}“ hinzugefügt",
+      "cover": {
+        "hours": "{bag}: {before} → {after} von {target} Stunden",
+        "days": "{bag}: {before} → {after} von {target} Tagen"
+      },
+      "water": "Wasser {before} → {after} von {target} ({hours} Std.).",
+      "food": "Essen {before} → {after} von {target} kcal ({hours} Std.).",
+      "limitNow": "{name} ist jetzt der Engpass bei {hours} Std.",
+      "limitStill": "{name} bleibt der Engpass"
+    },
+    "home": {
+      "water": "Wasser zu Hause: {before} → {after} Tage",
+      "food": "Essen zu Hause: {before} → {after} Tage",
+      "bagCounts": "{amounts}. „{bag}“ zählt zum Vorrat zu Hause"
+    },
+    "scanNextInto": "Nächsten in „{bag}“ scannen"
   },
   "details": {
     "title": "Details ergänzen",

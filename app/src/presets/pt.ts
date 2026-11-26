@@ -30,6 +30,9 @@ const reserve: Provenance = { kind: 'official', sourceUrl: SOURCE_URL, quotePt: 
 const appDefault = (note: string) => ({ kind: 'appDefault', note }) as const;
 const ONE_PER_HOUSEHOLD = appDefault('The leaflet gives no quantity; 1 per household is an app default.');
 
+/** G 3.5: the 11 non-food lines of the ANEPC kit list (S1 Q3), in the leaflet's order. */
+const KIT_IDS = ['firstAidKit', 'medication', 'hygiene', 'clothes', 'radio', 'torch', 'whistle', 'powerBank', 'contacts', 'documents', 'cash'];
+
 const preset: CountryPreset = {
   id: 'pt',
   countryCode: 'PT',
@@ -52,6 +55,8 @@ const preset: CountryPreset = {
     { id: 'cash', labelKey: 'essentials.cash.label', categoryId: 'cat_tools_other', base: 1, perPerson: 0, rule: { kind: 'linkedProducts' }, illustrationId: null },
     { id: 'extinguisher', labelKey: 'essentials.extinguisher.label', categoryId: 'cat_tools_other', base: 1, perPerson: 0, rule: { kind: 'linkedProducts' }, illustrationId: null },
   ],
+  kit: [],
+  kitNameKey: 'pt.kitName',
   source: {
     publisher: 'ANEPC',
     titleKey: 'pt.sourceTitle',
@@ -60,6 +65,14 @@ const preset: CountryPreset = {
   },
   disclaimerKey: 'pt.disclaimer',
 };
+
+// The kit shares its lines with the home checklist (same ids, labels and quantities); the fire
+// extinguisher is in the home reserve only (owner decision Q21a), so it is not a kit line.
+preset.kit = KIT_IDS.map((id) => {
+  const item = preset.essentials.find((e) => e.id === id);
+  if (!item) throw new Error(`presets/pt: kit line ${id} is not an essential`);
+  return item;
+});
 
 const definition: PresetDefinition = {
   preset,

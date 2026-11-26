@@ -24,5 +24,11 @@
   "names": {
     "two": "{first}和{second}",
     "more": "{first}、{second}等，另有{count}项"
+  },
+  "group": {
+    "inBag": "{count, plural, other {其中#件}}{bag, select, multiple {在应急包中} other {在“{bag}”中}}。"
+  },
+  "kitReview": {
+    "bodyWithBags": "{count, plural, =1 {检查数量、日期、水和电池，以及“{bag}”。约10分钟。} other {检查数量、日期、水和电池，以及您的#个应急包。约10分钟。}}"
   }
 }

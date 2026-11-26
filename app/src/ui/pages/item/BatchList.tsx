@@ -4,6 +4,7 @@
 import { useTranslation } from 'react-i18next';
 import { formatDate } from '../../../i18n/format';
 import type { Location, UnitSystem } from '../../../domain/types';
+import { Icon } from '../../components/Icon';
 import { ItemIcon } from './icons';
 import { kcalText, locationName, massText, quantityText, volumeText } from './format';
 import type { BatchRow, ItemModel } from './model';
@@ -80,7 +81,8 @@ export function BatchList({
                   {index === 0 && <span className="mp-item__badge">{t('batches.useFirst')}</span>}
                 </span>
                 <span className="mp-item__bl">
-                  <ItemIcon name="pin" />
+                  {/* Go-bag G 8.6: a batch in a bag shows the bag icon before the place. */}
+                  {location?.isBag ? <Icon name="bag" size={16} /> : <ItemIcon name="pin" />}
                   {place}
                 </span>
                 <span className="mp-item__bl mp-item__num">

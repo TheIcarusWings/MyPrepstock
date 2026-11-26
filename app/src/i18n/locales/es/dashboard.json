@@ -121,5 +121,98 @@
     "checklist": "Empezar con la lista recomendada",
     "byHand": "O añade un artículo a mano",
     "saveFailed": "No se pudo guardar. Libera espacio e inténtalo de nuevo."
+  },
+  "scope": {
+    "addBag": {
+      "a11y": "Añadir una mochila"
+    }
+  },
+  "meter": {
+    "includesBag": {
+      "water": "Incluye {amount} en {bag}",
+      "food": "Incluye {amount} kcal en {bag}",
+      "petFood": "Incluye {amount} en {bag}"
+    },
+    "includesBags": {
+      "water": "Incluye {amount} en {count} mochilas",
+      "food": "Incluye {amount} kcal en {count} mochilas",
+      "petFood": "Incluye {amount} en {count} mochilas"
+    }
+  },
+  "bag": {
+    "edit": "Editar mochila",
+    "keptIn": "Guardada en: {place}",
+    "forPeople": "para {people}",
+    "readinessLabel": "Preparación de la mochila",
+    "a11y": "Preparación de {bag}",
+    "headline": {
+      "hours": "Cubierto para {hours, plural, one {# hora} other {# horas}}",
+      "days": "Cubierto para {days, plural, one {# día} other {# días}}"
+    },
+    "ofTarget": {
+      "hours": "del objetivo de {target} horas",
+      "days": "del objetivo de {target} días"
+    },
+    "meterA11y": {
+      "hours": "{covered} de {target} horas cubiertas",
+      "days": "{covered} de {target} días cubiertos"
+    },
+    "alsoLasts": {
+      "hours": "{name} duraría {hours, plural, one {# hora} other {# horas}}.",
+      "days": "{name} duraría {days, plural, one {# día} other {# días}}."
+    },
+    "inThisBag": "En esta mochila",
+    "row": {
+      "hours": "{value, plural, one {# hora} other {# horas}}",
+      "days": "{value} días"
+    },
+    "arith": {
+      "term": "{item} × {amount} × {duration}",
+      "total": "{terms} = {total}",
+      "food": "{perDay} kcal al día × {duration} = {total} kcal",
+      "duration": {
+        "hours": "{count, plural, one {# hora} other {# horas}}",
+        "days": "{count, plural, one {# día} other {# días}}"
+      }
+    },
+    "petFoodOf": "{stock} de {target}",
+    "weight": {
+      "title": "Peso",
+      "full": "Unos {mass}",
+      "sub": "Con el agua completa hasta el objetivo. Unos {mass} guardados ahora.",
+      "unknown": "{count, plural, one {# artículo sin peso} other {# artículos sin peso}}",
+      "split": "Son unos {mass} por adulto. Una mochila por persona sería más fácil de llevar.",
+      "addBag": "Añadir otra mochila",
+      "dismiss": "Descartar esta sugerencia",
+      "a11y": "Sugerencia"
+    },
+    "countsAtHome": "Los {water} y las {kcal} de esta mochila también cuentan en la cobertura de casa.",
+    "notCountedAtHome": "No cuenta en casa: la comida, el agua y los artículos del kit cuentan solo para {bag}.",
+    "kit": {
+      "title": "Lista del kit",
+      "count": "{met} de {total}",
+      "missing": "Falta",
+      "missingEach": "Falta · uno por persona",
+      "partial": "{have} de {needed}",
+      "partialEach": "{have} de {needed} · uno por persona",
+      "more": "Faltan {count} más",
+      "packed": "Guardado: {items}. El agua y la comida se siguen en los medidores de arriba.",
+      "nonePacked": "El agua y la comida se siguen en los medidores de arriba.",
+      "allPacked": "Está todo lo de la lista del kit."
+    },
+    "expiring": {
+      "title": "Caduca en esta mochila",
+      "seeAll": "{count, plural, one {Ver el # artículo de esta mochila} other {Ver los # artículos de esta mochila}}"
+    },
+    "empty": {
+      "title": "Aún no hay nada guardado",
+      "sub": {
+        "hours": "0 de {target} horas cubiertas",
+        "days": "0 de {target} días cubiertos"
+      },
+      "scanInto": "Escanear para {bag}",
+      "move": "Mover artículos de casa",
+      "pack": "Preparar con la lista"
+    }
   }
 }

@@ -236,5 +236,11 @@
       "mass": "Pour le compter, ajoutez plus haut le poids d’une unité, ou bien l’énergie d’une unité.",
       "volume": "Pour le compter, ajoutez plus haut le volume d’une unité, ou bien l’énergie d’une unité."
     }
+  },
+  "batch": {
+    "moveToBag": "Déplacer dans un sac…",
+    "inBag": {
+      "a11y": "Dans un sac"
+    }
   }
 }

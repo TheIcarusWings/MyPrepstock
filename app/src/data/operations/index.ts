@@ -19,5 +19,14 @@ export {
   type RemoveBatchType,
   type UndoResult,
 } from './stock';
+export {
+  completeOnboarding,
+  dismissBagSplit,
+  moveUnits,
+  saveLocation,
+  setBagFlag,
+  type LocationInput,
+  type MoveLine,
+} from './bags';
 export { applyImport, deleteAllData, type ImportCounts, type ImportPlan, type ImportWrite } from './admin';
 export { DataError, isStorageFullError } from '../errors';

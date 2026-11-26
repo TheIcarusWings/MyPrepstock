@@ -37,5 +37,31 @@
   },
   "language": {
     "untranslated": "(nieprzetłumaczone)"
+  },
+  "bag": {
+    "icon": {
+      "a11y": "Plecak"
+    },
+    "target": {
+      "hours": "{count} h",
+      "days": "{count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}"
+    },
+    "type": {
+      "home": "Plecak w domu",
+      "car": "Zestaw awaryjny do samochodu"
+    },
+    "counted": "Liczony w domu",
+    "notCounted": "Nieliczony w domu",
+    "moved": "{count, plural, one {Przeniesiono # rzecz do: {bag}} few {Przeniesiono # rzeczy do: {bag}} many {Przeniesiono # rzeczy do: {bag}} other {Przeniesiono # rzeczy do: {bag}}}"
+  },
+  "scope": {
+    "atHome": "W domu",
+    "all": "Wszystko",
+    "bags": "Plecaki",
+    "pick": {
+      "title": "Pokaż"
+    },
+    "a11y": "Pokaż gotowość dla",
+    "listA11y": "Pokaż rzeczy z"
   }
 }

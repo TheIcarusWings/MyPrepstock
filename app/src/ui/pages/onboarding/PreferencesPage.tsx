@@ -11,7 +11,7 @@ import { sentenceSpace } from '../../../i18n/format';
 import { getPreset, listPresets } from '../../../presets';
 import { ROUTES } from '../../../routes';
 import { useSettings } from '../../hooks/useInventory';
-import { useRepositories } from '../../hooks/useOperations';
+import { useOperations, useRepositories } from '../../hooks/useOperations';
 import { useServices } from '../../hooks/useServices';
 import { clamp, dailyWaterText } from './amounts';
 import { ChoiceSheet } from './ChoiceSheet';
@@ -28,10 +28,12 @@ const WATER_MAX_ML = 20000;
 type Sheet = 'country' | 'language' | null;
 
 export function PreferencesPage({ onFinished }: { onFinished: () => void }) {
-  const { t } = useTranslation(['onboarding', 'presets', 'common']);
+  const { t } = useTranslation(['onboarding', 'presets', 'common', 'locations']);
   const settings = useSettings();
   const repos = useRepositories();
-  const { clock, platform } = useServices();
+  const ops = useOperations();
+  const { platform } = useServices();
+  const [goBag, setGoBag] = useState(false);
   const router = useIonRouter();
   const [sheet, setSheet] = useState<Sheet>(null);
   const finishing = useRef(false);
@@ -45,10 +47,8 @@ export function PreferencesPage({ onFinished }: { onFinished: () => void }) {
     if (finishing.current) return;
     finishing.current = true;
     try {
-      const stored = await repos.settings.get();
-      if (stored.onboardingCompletedAt === null) {
-        await repos.settings.update({ onboardingCompletedAt: clock.now() });
-      }
+      // Go-bag G 5 / G 8.7: one transaction sets onboardingCompletedAt and, when asked, the Go-bag.
+      await ops.completeOnboarding({ keepsGoBag: goBag, goBagName: t('locations:goBag') });
       onFinished();
       router.push(ROUTES.home, 'root', 'replace');
     } finally {
@@ -135,6 +135,26 @@ export function PreferencesPage({ onFinished }: { onFinished: () => void }) {
               . {t(`presets:${preset.disclaimerKey}` as 'presets:pt.disclaimer')}
             </p>
           )}
+
+          <div className="mp-onb-grp mp-onb-grp--gobag">
+            <div className="mp-onb-row mp-onb-row--static mp-onb-row--gobag" data-testid="row-gobag">
+              <span className="mp-onb-g">
+                <span className="mp-onb-t" id="mp-onb-gobag">{t('onboarding:prefs.goBag.label')}</span>
+                <span className="mp-onb-d">{t('onboarding:prefs.goBag.sub')}</span>
+              </span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={goBag}
+                aria-labelledby="mp-onb-gobag"
+                data-testid="switch-gobag"
+                className={goBag ? 'mp-onb-sw on' : 'mp-onb-sw'}
+                onClick={() => setGoBag((on) => !on)}
+              >
+                <span />
+              </button>
+            </div>
+          </div>
 
           <h2 className="mp-onb-sec">{t('onboarding:preferences.languageSection')}</h2>
           <div className="mp-onb-grp">

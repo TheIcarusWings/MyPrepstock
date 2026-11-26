@@ -44,6 +44,12 @@
       "detail": "{met} von {total}",
       "missing": "{met} von {total} · fehlt: {items}",
       "more": "{items} und {count} weitere"
+    },
+    "bag": {
+      "sub": "Checkliste {met} von {total} · {covered} · {count, plural, one {# zu tauschen} other {# zu tauschen}}",
+      "subNoKit": "{covered} · {count, plural, one {# zu tauschen} other {# zu tauschen}}",
+      "hours": "{covered} von {target} Stunden",
+      "days": "{covered} von {target} Tagen"
     }
   },
   "note": {

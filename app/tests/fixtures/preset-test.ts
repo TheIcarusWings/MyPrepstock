@@ -38,6 +38,8 @@ export const testPreset: CountryPreset = {
     item('stoveGas', 'cat_fuel_cooking', 1, 0, 'stove'),
     item('matches', 'cat_fuel_cooking', 1, 0, null),
   ],
+  kit: [],
+  kitNameKey: 'custom.kitName',
   source: null,
   disclaimerKey: null,
 };

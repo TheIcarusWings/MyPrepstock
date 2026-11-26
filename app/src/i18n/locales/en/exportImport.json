@@ -63,7 +63,8 @@
       "nothing": "Nothing to import",
       "restore": "Restore from this backup",
       "importing": "Importing…"
-    }
+    },
+    "bagSettings": "Bag settings for {bag} come from the file."
   },
   "result": {
     "done": "Imported {added} new and {updated} updated.",

@@ -44,6 +44,12 @@
       "detail": "{met} z {total}",
       "missing": "{met} z {total} · brakuje: {items}",
       "more": "{items} i {count} więcej"
+    },
+    "bag": {
+      "sub": "Lista {met} z {total} · {covered} · {count, plural, one {# do wymiany} few {# do wymiany} many {# do wymiany} other {# do wymiany}}",
+      "subNoKit": "{covered} · {count, plural, one {# do wymiany} few {# do wymiany} many {# do wymiany} other {# do wymiany}}",
+      "hours": "{covered} z {target} godz.",
+      "days": "{covered} z {target} dni"
     }
   },
   "note": {

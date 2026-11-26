@@ -6,6 +6,7 @@ import { countText } from '../../i18n/format';
 import { daysBetween } from '../../domain/dates';
 import type { PlannedReminderDraft } from '../../domain/reminders';
 import { thresholdPosition } from '../../domain/reminders';
+import { liveBags } from '../../domain/bag';
 import { LANGUAGE_INFO } from '../../domain/languages';
 import type { Batch, Language, Location, Product, Settings } from '../../domain/types';
 
@@ -65,8 +66,14 @@ export function reminderText(
   ctx: TextContext,
 ): { title: string; body: string } {
   const t = translator(ctx.language);
+  const bags = liveBags(ctx.locations);
   if (draft.kind === 'kitReview') {
-    return { title: t('notifications:kit.title'), body: t('notifications:kit.body') };
+    // Go-bag G 7.1 rule 3: the review includes the bags.
+    const body =
+      bags.length === 0
+        ? t('notifications:kit.body')
+        : t('notifications:kitReview.bodyWithBags', { count: bags.length, bag: locationLabel(t, bags[0]) });
+    return { title: t('notifications:kit.title'), body };
   }
   const products = new Map(ctx.products.map((p) => [p.id, p]));
   const locations = new Map(ctx.locations.map((l) => [l.id, l]));
@@ -115,8 +122,21 @@ export function reminderText(
       body: t(`notifications:${ns}.body`, { quantity, place, count, days }),
     };
   }
+  // Go-bag G 7.1 rule 2: a grouped body says how many of the items are in bags.
+  const bagIds = new Set(bags.map((b) => b.id));
+  const inBags = new Map<string, string>();
+  for (const b of batches) if (bagIds.has(b.locationId)) inBags.set(b.productId, b.locationId);
+  const bagPlaces = new Set(inBags.values());
+  const [onlyBag] = [...bagPlaces];
+  const bagSentence =
+    inBags.size === 0
+      ? ''
+      : ` ${t('notifications:group.inBag', {
+          count: inBags.size,
+          bag: bagPlaces.size === 1 ? locationLabel(t, locations.get(onlyBag ?? '')) : 'multiple',
+        })}`;
   return {
     title: t(`notifications:${ns}.titleMany`, { position, count }),
-    body: t(`notifications:${ns}.bodyMany`, { names, days }),
+    body: `${t(`notifications:${ns}.bodyMany`, { names, days })}${bagSentence}`,
   };
 }

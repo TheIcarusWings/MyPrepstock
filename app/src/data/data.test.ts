@@ -87,7 +87,7 @@ describe('dump (§10.4, §10.5)', () => {
     const h = await setupData();
     await loadSample();
     const { file, seq } = await buildExportFile('snapshot', '1.0.0');
-    expect(file).toMatchObject({ format: 'myprepstock-backup', formatVersion: 1, schemaVersion: 1, kind: 'snapshot', appVersion: '1.0.0', exportedAt: h.clock.now() });
+    expect(file).toMatchObject({ format: 'myprepstock-backup', formatVersion: 1, schemaVersion: 2, kind: 'snapshot', appVersion: '1.0.0', exportedAt: h.clock.now() });
     expect(file.counts).toMatchObject({ products: 20, batches: 25, locations: 4, categories: 7, household: 1, settings: 1 });
     expect(seq).toBe(await latestChangeSeq());
   });

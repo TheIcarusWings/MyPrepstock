@@ -17,7 +17,8 @@
     "allLocations": "Todas las ubicaciones",
     "sort": "Orden",
     "toComplete": "Solo por completar",
-    "checklist": "Solo artículos de la lista"
+    "checklist": "Solo artículos de la lista",
+    "noWeight": "Sin peso"
   },
   "sort": {
     "name": "Nombre",
@@ -37,7 +38,8 @@
     "selfFilled": "{name} (llenado en casa)",
     "batches": "{count, plural, one {# lote} other {# lotes}}",
     "noKcal": "sin kcal",
-    "toComplete": "Por completar"
+    "toComplete": "Por completar",
+    "batchesHere": "{here} de {total} lotes"
   },
   "badge": {
     "expired": "Caducado",
@@ -63,5 +65,13 @@
     "filtered": "Filtrado por {filters}.",
     "essentialMissing": "Está en tu lista de imprescindibles como pendiente.",
     "clear": "Borrar búsqueda y filtros"
+  },
+  "scope": {
+    "bagLinkHours": "{bag}: {covered} de {target} horas",
+    "bagLinkDays": "{bag}: {covered} de {target} días",
+    "bagLinkSub": "Lista del kit {met} de {total} · {counted}",
+    "bagLinkSubNoKit": "{counted}",
+    "countsAtHome": "cuenta en la cobertura de casa",
+    "notCountedAtHome": "no cuenta en casa"
   }
 }

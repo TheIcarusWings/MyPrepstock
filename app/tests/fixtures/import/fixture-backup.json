@@ -1,7 +1,7 @@
 {
   "format": "myprepstock-backup",
   "formatVersion": 1,
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "appVersion": "1.0.0",
   "kind": "export",
   "exportedAt": "2026-10-18T09:30:00.000Z",
@@ -173,7 +173,15 @@
         "deletedAt": null,
         "nameKey": "pantry",
         "name": null,
-        "sortOrder": 0
+        "sortOrder": 0,
+        "isBag": false,
+        "bagType": "home",
+        "keptIn": null,
+        "targetHours": 72,
+        "people": null,
+        "includePets": false,
+        "countsTowardHome": true,
+        "checklist": "preset"
       },
       {
         "id": "loc_garage",
@@ -182,7 +190,15 @@
         "deletedAt": null,
         "nameKey": "garage",
         "name": null,
-        "sortOrder": 1
+        "sortOrder": 1,
+        "isBag": false,
+        "bagType": "home",
+        "keptIn": null,
+        "targetHours": 72,
+        "people": null,
+        "includePets": false,
+        "countsTowardHome": true,
+        "checklist": "preset"
       },
       {
         "id": "loc_go_bag",
@@ -191,7 +207,15 @@
         "deletedAt": null,
         "nameKey": "goBag",
         "name": null,
-        "sortOrder": 2
+        "sortOrder": 2,
+        "isBag": false,
+        "bagType": "home",
+        "keptIn": null,
+        "targetHours": 72,
+        "people": null,
+        "includePets": false,
+        "countsTowardHome": true,
+        "checklist": "preset"
       },
       {
         "id": "loc_bathroom",
@@ -200,7 +224,15 @@
         "deletedAt": null,
         "nameKey": "bathroom",
         "name": null,
-        "sortOrder": 3
+        "sortOrder": 3,
+        "isBag": false,
+        "bagType": "home",
+        "keptIn": null,
+        "targetHours": 72,
+        "people": null,
+        "includePets": false,
+        "countsTowardHome": true,
+        "checklist": "preset"
       }
     ],
     "products": [

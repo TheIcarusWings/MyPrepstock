@@ -5,6 +5,10 @@
 // in a pane. The selection is the URL. Search, filters and sort reuse the phone's model.
 import { IonPage } from '@ionic/react';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
+import { scopeBatches, scopeParam } from '../../../domain/bag';
+import { ScopeControl } from '../../components/ScopeControl';
+import { useBags } from '../../hooks/useReadiness';
+import { applyScopeQuery, useListScope } from '../../hooks/useScope';
 import { useTranslation } from 'react-i18next';
 import { useHistory, useLocation } from 'react-router-dom';
 import { withNamespaces } from '../../../i18n';
@@ -56,7 +60,7 @@ function SortIcon({ dir }: { dir: 'asc' | 'desc' }) {
 export default function InventoryDesk() {
   const { t } = useTranslation('inventory');
   const { t: td } = useTranslation('desktop');
-  const { i18n } = useTranslation();
+  const { i18n, t: tc } = useTranslation();
   const history = useHistory();
   const location = useLocation();
   const layout = useLayout();
@@ -73,7 +77,13 @@ export default function InventoryDesk() {
     () => filtersFromQuery(location.search, DEFAULT_FILTERS) ?? DEFAULT_FILTERS,
   );
   const search = location.search;
-  useEffect(() => setFilters((f) => filtersFromQuery(search, f) ?? f), [search]);
+  useEffect(() => {
+    // Go-bag G 8.4: `?scope=` picks All, At home or a bag.
+    const scoped = applyScopeQuery('inventory', search);
+    setFilters((f) => filtersFromQuery(search, f) ?? (scoped ? { ...DEFAULT_FILTERS, sort: f.sort } : f));
+  }, [search]);
+  const bags = useBags();
+  const [scope, setScope] = useListScope('inventory', inventory?.locations);
   const patch = useCallback((p: Partial<Filters>) => setFilters((f) => ({ ...f, ...p })), []);
   const [filterOpen, setFilterOpen] = useState(false);
   const [focusId, setFocusId] = useState<string | null>(null);
@@ -106,9 +116,28 @@ export default function InventoryDesk() {
 
   const items: TableItem[] = useMemo(() => {
     if (!inventory) return [];
-    const rows = filterRows(buildRows({ ...inventory, today }, filters.locationId), filters);
+    const batches = scope.kind === 'all' ? inventory.batches : scopeBatches(scope, inventory.batches, inventory.locations);
+    let built = buildRows({ ...inventory, batches, today }, filters.locationId);
+    // In a scope, a product shows only with a batch there; a placeholder (no batch anywhere) is
+    // at home, never in a bag.
+    if (scope.kind !== 'all') {
+      const stockedSomewhere = new Set(inventory.batches.filter((b) => b.deletedAt === null && b.quantity >= 1).map((b) => b.productId));
+      built = built.filter((r) => r.stocked || (scope.kind === 'home' && !stockedSomewhere.has(r.product.id)));
+    }
+    const rows = filterRows(built, filters);
     return tableItems({ rows, categories: inventory.categories, today, sort, collator, locationLabel });
-  }, [inventory, today, filters, sort, collator, locationLabel]);
+  }, [inventory, today, filters, sort, collator, locationLabel, scope]);
+  // Header counts follow the scope (G 8.4 rule 2).
+  const scopedCounts = useMemo(() => {
+    if (!inventory || scope.kind === 'all') return null;
+    const live = new Set(inventory.products.map((p) => p.id));
+    const batches = scopeBatches(scope, inventory.batches, inventory.locations).filter((b) => live.has(b.productId));
+    return {
+      products: new Set(batches.map((b) => b.productId)).size,
+      batches: batches.length,
+      locations: new Set(batches.map((b) => b.locationId)).size,
+    };
+  }, [inventory, scope]);
   const ids = useMemo(() => rowIds(items), [items]);
 
   // §5.2 rule 3: an unknown id (deleted item, stale link) shows the list and a notice.
@@ -122,6 +151,14 @@ export default function InventoryDesk() {
       history.replace(BASE);
     }
   }, [selected, inventory, known, history]);
+
+  // Go-bag G 8.4 rule 4: changing the scope closes a pane whose item has no batch in the new scope.
+  const lastScope = useRef(scope);
+  useEffect(() => {
+    if (lastScope.current === scope) return;
+    lastScope.current = scope;
+    if (selected !== null && !ids.includes(selected)) history.replace(BASE);
+  }, [scope, ids, selected, history]);
 
   const paneOpen = selected !== null && known;
   const wide = layout === 'wide';
@@ -258,7 +295,12 @@ export default function InventoryDesk() {
     <div className="mp-desk-menu" role="group">
       <p className="mp-desk-lbl">{t('filter.location')}</p>
       <div role="radiogroup" aria-label={t('filter.location')}>
-        {[null, ...(locations ?? inventory.locations).map((l) => l.id)].map((id) => {
+        {[
+          null,
+          ...(locations ?? inventory.locations)
+            .filter((l) => (scope.kind === 'all' ? true : scope.kind === 'home' ? !l.isBag : l.id === scope.bagId))
+            .map((l) => l.id),
+        ].map((id) => {
           const loc = id === null ? undefined : locationById.get(id);
           const label = id === null ? t('filter.allLocations') : loc ? displayName('locations', loc) : '';
           return (
@@ -352,13 +394,15 @@ export default function InventoryDesk() {
                 {t('title')}
               </h1>
               <p className="mp-desk-head__sub mp-num" data-testid="inventory-counts">
-                {counts
-                  ? t('header', {
-                      products: counts.productsWithStock,
-                      batches: counts.liveBatches,
-                      locations: counts.locationsInUse,
-                    })
-                  : ' '}
+                {scopedCounts
+                  ? t('header', scopedCounts)
+                  : counts
+                    ? t('header', {
+                        products: counts.productsWithStock,
+                        batches: counts.liveBatches,
+                        locations: counts.locationsInUse,
+                      })
+                    : ' '}
               </p>
             </div>
           </header>
@@ -380,6 +424,27 @@ export default function InventoryDesk() {
           ) : (
             <>
               <div className="mp-desk-toolbar">
+                {/* desktop-web.md open question 8 (assumed yes): the scope control before the search. */}
+                {(bags?.length ?? 0) > 0 && bags && (
+                  <ScopeControl
+                    testId="inventory-scope"
+                    className="mp-scope-row--desk"
+                    label={tc('scope.listA11y')}
+                    fixed={[
+                      { value: 'all', label: tc('scope.all') },
+                      { value: 'home', label: tc('scope.atHome') },
+                    ]}
+                    bags={bags.map((b) => ({ value: scopeParam({ kind: 'bag', bagId: b.id }), label: displayName('locations', b) }))}
+                    value={scopeParam(scope)}
+                    onChange={(v) => {
+                      setScope(v.startsWith('bag:') ? { kind: 'bag', bagId: v.slice(4) } : v === 'home' ? { kind: 'home' } : { kind: 'all' });
+                      setFilters((f) => (f.locationId === null ? f : { ...f, locationId: null }));
+                    }}
+                    moreLabel={tc('scope.bags')}
+                    pickTitle={tc('scope.pick.title')}
+                    cancelLabel={tc('actions.cancel')}
+                  />
+                )}
                 <label className="mp-desk-search">
                   <InvIcon name="search" />
                   <input

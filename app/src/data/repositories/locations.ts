@@ -2,7 +2,7 @@
 // Locations (docs/architecture.md 4.5). A location with live batches cannot be deleted (E7: the UI
 // moves them first with operations/moveBatch). Deleting clears `usualLocationId` on products that
 // pointed to it, and `settings.lastUsedLocationId`, in the same transaction.
-import { SETTINGS_ID, type Id, type Location } from '../../domain/types';
+import { LOCATION_BAG_DEFAULTS, SETTINGS_ID, type Id, type Location } from '../../domain/types';
 import { getDb } from '../context';
 import { DataError } from '../errors';
 import { runWrite, write } from '../write';
@@ -22,7 +22,7 @@ export const locationsRepository = {
     return runWrite(async () => {
       const all = await repo.listAll();
       const sortOrder = all.reduce((m, l) => Math.max(m, l.sortOrder + 1), 0);
-      return repo.put({ nameKey: null, name, sortOrder });
+      return repo.put({ nameKey: null, name, sortOrder, ...LOCATION_BAG_DEFAULTS });
     });
   },
   rename(id: Id, name: string): Promise<Location> {

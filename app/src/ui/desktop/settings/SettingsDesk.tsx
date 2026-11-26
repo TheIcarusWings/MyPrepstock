@@ -22,6 +22,7 @@ const HouseholdSettingsPage = lazy(() => loadSettings().then((m) => ({ default: 
 const TargetsSettingsPage = lazy(() => loadSettings().then((m) => ({ default: m.TargetsSettingsPage })));
 const CategoriesPage = lazy(() => loadSettings().then((m) => ({ default: m.CategoriesPage })));
 const LocationsPage = lazy(() => loadSettings().then((m) => ({ default: m.LocationsPage })));
+const LocationEditPage = lazy(() => loadSettings().then((m) => ({ default: m.LocationEditPage })));
 const RemindersPage = lazy(() => loadSettings().then((m) => ({ default: m.RemindersPage })));
 const AboutPage = lazy(() => loadSettings().then((m) => ({ default: m.AboutPage })));
 const PrintPage = lazy(() => loadSettings().then((m) => ({ default: m.PrintPage })));
@@ -78,7 +79,7 @@ function ShortcutsRow() {
   );
 }
 
-function SectionPage({ section, title }: { section: SettingsSection; title: string }) {
+function SectionPage({ section, title, sub }: { section: SettingsSection; title: string; sub: string | null }) {
   switch (section) {
     case 'household':
       return <HouseholdSettingsPage />;
@@ -87,7 +88,8 @@ function SectionPage({ section, title }: { section: SettingsSection; title: stri
     case 'categories':
       return <CategoriesPage />;
     case 'locations':
-      return <LocationsPage />;
+      // Go-bag G 8.2: /tabs/settings/locations/<id> is the location editor (Bag setup).
+      return sub ? <LocationEditPage key={sub} id={sub} /> : <LocationsPage />;
     case 'reminders':
       return <RemindersPage />;
     case 'data':
@@ -115,6 +117,8 @@ export default function SettingsDesk() {
   const locations = useLocations();
   const raw = selectedId(pathname, ROUTES.settings);
   const section: SettingsSection | null = isSection(raw) ? raw : null;
+  const subPart = pathname.slice(ROUTES.settings.length + 1).split('/')[1];
+  const sub = subPart ? decodeURIComponent(subPart) : null;
 
   // §4.5 rule 3: the bare list URL opens the first section.
   useEffect(() => {
@@ -125,7 +129,7 @@ export default function SettingsDesk() {
     household: t('settings:household.row'),
     targets: t('settings:days.row'),
     categories: t('settings:categories.row'),
-    locations: t('settings:locations.row'),
+    locations: t(locations?.some((l) => l.isBag) ? 'settings:locations.rowBags' : 'settings:locations.row'),
     reminders: t('settings:reminders.row'),
     data: t('settings:data.export'),
     print: t('settings:data.print'),
@@ -173,7 +177,7 @@ export default function SettingsDesk() {
     content = (
       <Suspense fallback={null}>
         <Embedded className="mp-embed--section">
-          <SectionPage key={section} section={section} title={label[section]} />
+          <SectionPage key={`${section}/${sub ?? ''}`} section={section} title={label[section]} sub={sub} />
         </Embedded>
       </Suspense>
     );

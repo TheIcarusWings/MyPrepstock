@@ -60,6 +60,8 @@ The app must not decide which one a product has, nor tell people to eat or disca
 | first aid kit | trousse de premiers secours | Category: "Médicaments et premiers secours". |
 | medication | médicaments habituels | Checklist item; "usual medication" is a person’s regular treatment. |
 | go bag | sac d’urgence | |
+| car kit | kit d’urgence pour la voiture | Bag type "in the car". Not "trousse de secours auto" (first aid only) |
+| at home (Dashboard scope) | À la maison | Segment label; as a filter it means "not in a bag" |
 | kit review | contrôle du kit | A periodic check (quantities, dates, water, batteries). |
 | reminder | rappel | "Autoriser les rappels". Local notifications = "notifications locales". |
 | scan / barcode | scanner / code-barres | Verb and tab are both "Scanner". |

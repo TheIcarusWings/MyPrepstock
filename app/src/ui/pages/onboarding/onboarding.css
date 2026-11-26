@@ -660,3 +660,85 @@
 :root.md .mp-onb-sheet {
   border-radius: 28px 28px 0 0;
 }
+
+/* ---- "Do you keep a go-bag?" (docs/design/go-bag.md G 8.7): the settings switch, kit style ---- */
+.mp-onb-sw {
+  width: 51px;
+  height: 44px;
+  border: 0;
+  background: none;
+  padding: 0;
+  flex: none;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.mp-onb-sw > span {
+  width: 51px;
+  height: 31px;
+  border-radius: 16px;
+  background: var(--mp-swoff);
+  position: relative;
+  display: block;
+}
+
+.mp-onb-sw > span::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.mp-onb-sw.on > span {
+  background: var(--mp-pine);
+}
+
+.mp-onb-sw.on > span::after {
+  left: 22px;
+}
+
+:root.md .mp-onb-sw {
+  width: 52px;
+  height: 48px;
+}
+
+:root.md .mp-onb-sw > span {
+  width: 52px;
+  height: 32px;
+  border: 2px solid var(--mp-outline);
+  background: var(--mp-fill);
+  box-sizing: border-box;
+}
+
+:root.md .mp-onb-sw > span::after {
+  top: 6px;
+  left: 6px;
+  width: 16px;
+  height: 16px;
+  background: var(--mp-outline);
+  box-shadow: none;
+}
+
+:root.md .mp-onb-sw.on > span {
+  background: var(--mp-pine);
+  border-color: var(--mp-pine);
+}
+
+:root.md .mp-onb-sw.on > span::after {
+  top: 2px;
+  left: 22px;
+  width: 24px;
+  height: 24px;
+  background: var(--mp-onpine);
+}
+
+.mp-onb-row--gobag .mp-onb-g {
+  flex: 1;
+  min-width: 0;
+}

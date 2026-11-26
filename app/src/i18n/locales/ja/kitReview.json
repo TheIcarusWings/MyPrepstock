@@ -44,6 +44,12 @@
       "detail": "{met} / {total}",
       "missing": "{met} / {total}・不足：{items}",
       "more": "{items}ほか{count}件"
+    },
+    "bag": {
+      "sub": "装備 {total}中{met}・{covered}・{count, plural, other {入れ替え#件}}",
+      "subNoKit": "{covered}・{count, plural, other {入れ替え#件}}",
+      "hours": "{target}時間中{covered}時間分",
+      "days": "{target}日中{covered}日分"
     }
   },
   "note": {

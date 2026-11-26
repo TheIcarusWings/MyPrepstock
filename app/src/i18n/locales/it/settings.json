@@ -58,7 +58,20 @@
     "deleteBody": "Non ci sono articoli conservati qui.",
     "deleteAction": "Elimina",
     "moveTitle": "Sposta {count, plural, one {il suo # lotto} other {i suoi # lotti}} in…",
-    "moveNowhere": "Aggiungi prima un’altra posizione, poi sposta lì i suoi lotti."
+    "moveNowhere": "Aggiungi prima un’altra posizione, poi sposta lì i suoi lotti.",
+    "rowBags": "Luoghi e zaini di emergenza",
+    "detailBags": "{count, plural, one {# luogo} other {# luoghi}} · {bags, plural, one {# zaino} other {# zaini}}",
+    "sub": "Dove sono riposte le cose. Qualsiasi luogo può essere uno zaino di emergenza.",
+    "atHome": "A casa",
+    "bags": "Zaini di emergenza",
+    "addBag": "Aggiungi uno zaino",
+    "batches": "{count, plural, one {# lotto} other {# lotti}}",
+    "nothingPacked": "ancora niente dentro",
+    "forPeople": "{target} per {count, plural, one {# persona} other {# persone}}",
+    "keptIn": "tenuto in: {place}",
+    "notCounted": "non conta a casa",
+    "footBags": "Per trasformare un luogo in uno zaino, aprilo e attiva «È uno zaino di emergenza». I suoi articoli restano nel tuo unico inventario.",
+    "openA11y": "Modifica {name}"
   },
   "list": {
     "rename": "Rinomina",
@@ -197,5 +210,110 @@
     "alertBody": "Non si può annullare. Anche le copie di sicurezza automatiche su questo telefono vengono eliminate.",
     "yes": "Sì, elimina",
     "failed": "Impossibile eliminare tutto. Riprova."
+  },
+  "bag": {
+    "title": {
+      "edit": "Modifica zaino",
+      "new": "Nuovo zaino",
+      "location": "Modifica luogo",
+      "newLocation": "Nuovo luogo"
+    },
+    "save": "Salva",
+    "name": "Nome",
+    "keptIn": "Tenuto in",
+    "keptInPlaceholder": "Facoltativo",
+    "flag": "È uno zaino di emergenza",
+    "flagFoot": "Uno zaino di emergenza è un luogo che puoi prendere e portare con te. I suoi articoli restano nel tuo unico inventario, con le stesse date e gli stessi promemoria.",
+    "type": {
+      "title": "Tipo",
+      "a11y": "Tipo di zaino",
+      "home": "Zaino a casa",
+      "car": "Kit di emergenza per l’auto",
+      "foot": "Uno zaino a casa conta nella copertura di casa, un kit per l’auto no. Puoi cambiarlo in Copertura di casa."
+    },
+    "people": {
+      "title": "Per chi è",
+      "adults": "Adulti",
+      "children": "Bambini",
+      "count": "{count, plural, one {# persona} other {# persone}}",
+      "inHousehold": "{count} nel nucleo familiare",
+      "adultsA11y": "Adulti per cui è questo zaino",
+      "childrenA11y": "Bambini per cui è questo zaino",
+      "foot": "Predefinito: tutto il nucleo familiare. Riducilo per uno zaino personale.",
+      "footPets": "Gli animali restano fuori, a meno che tu non li includa."
+    },
+    "pets": {
+      "title": "Includi gli animali",
+      "one": "{pet} · aggiunge {water} di acqua e {food} di cibo al giorno",
+      "many": "{count} animali · aggiungono {water} di acqua e {food} di cibo al giorno"
+    },
+    "target": {
+      "title": "Obiettivo",
+      "a11y": "Obiettivo dello zaino",
+      "h24": "24 h",
+      "h72": "72 h",
+      "d7": "7 giorni",
+      "custom": "Altro",
+      "customLabel": "Ore",
+      "needs": "Questo zaino ha bisogno, per {duration}, di",
+      "water": "acqua · {terms}",
+      "food": "cibo · {perDay} kcal × {duration}",
+      "term": "{item} × {amount} × {duration}",
+      "petTerm": "+ {pet} {amount} × {duration}",
+      "petFood": "+ {pet} · {amount} × {duration}",
+      "petsFoot": "Con gli animali inclusi, la preparazione dello zaino è la più bassa tra acqua, cibo e {petFood}.",
+      "petFoodName": "{type, select, dog {cibo per il cane} cat {cibo per il gatto} other {cibo per gli animali}}",
+      "duration": {
+        "hours": "{count, plural, one {# ora} other {# ore}}",
+        "days": "{count, plural, one {# giorno} other {# giorni}}"
+      },
+      "stepperA11y": "Obiettivo in ore",
+      "fewer": "12 ore in meno",
+      "more": "12 ore in più"
+    },
+    "checklist": {
+      "title": "Lista",
+      "row": "Lista del kit",
+      "preset": "{source} · {count}",
+      "none": "Nessuna lista",
+      "viewSource": "Vedi la fonte"
+    },
+    "home": {
+      "title": "Copertura di casa",
+      "switch": "Conta il cibo e l’acqua di questo zaino nella copertura di casa",
+      "footOnDefault": "Attivo, il predefinito per uno zaino a casa: i suoi {water} e le sue {kcal} contano anche per l’obiettivo di {days} giorni a casa, e la sua dotazione spunta la lista di casa. Disattivalo per uno zaino tenuto in auto o al lavoro.",
+      "footOn": "Attivo: i suoi {water} e le sue {kcal} contano anche per l’obiettivo di {days} giorni a casa, e la sua dotazione spunta la lista di casa. Disattivalo per uno zaino tenuto in auto o al lavoro.",
+      "footOffDefault": "Disattivo, il predefinito per un kit per l’auto: cibo, acqua e dotazione contano solo per questo zaino, perché l’auto potrebbe non essere a casa quando ti servono. Attivalo se l’auto è sempre parcheggiata a casa.",
+      "footOff": "Disattivo: cibo, acqua e dotazione contano solo per questo zaino, perché l’auto potrebbe non essere a casa quando ti servono. Attivalo se l’auto è sempre parcheggiata a casa."
+    },
+    "weight": {
+      "title": "Peso",
+      "full": "Circa {mass} con l’acqua completata fino all’obiettivo",
+      "packed": "Circa {mass} riposti ora",
+      "unknown": "{count, plural, one {# articolo senza peso} other {# articoli senza peso}}",
+      "foot": "Una stima: l’acqua a 1 kg al litro, più il peso dei tuoi articoli."
+    },
+    "stop": "Non usare più come zaino",
+    "stopFoot": "I suoi articoli restano dove sono, in un luogo normale.",
+    "stopConfirm": {
+      "title": "Non usare più «{name}» come zaino?",
+      "body": "I suoi articoli restano dove sono, in un luogo normale. Riattiva «È uno zaino di emergenza» per ripristinarne le impostazioni.",
+      "action": "Non usare più"
+    },
+    "delete": "Elimina luogo",
+    "move": {
+      "title": "Sposta articoli da casa",
+      "into": "In «{bag}»",
+      "button": "{count, plural, =0 {Sposta articoli} one {Sposta # articolo} other {Sposta # articoli}}",
+      "none": "Niente da spostare a casa.",
+      "a11y": "{name}: quanti spostare",
+      "fewer": "Uno in meno: {name}",
+      "more": "Uno in più: {name}",
+      "titleToBag": "Sposta in uno zaino"
+    },
+    "error": {
+      "people": "Uno zaino è per almeno una persona.",
+      "save": "Impossibile salvare. Riprova."
+    }
   }
 }

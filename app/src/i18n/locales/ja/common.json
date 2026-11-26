@@ -37,5 +37,31 @@
   },
   "language": {
     "untranslated": "（未翻訳）"
+  },
+  "bag": {
+    "icon": {
+      "a11y": "持ち出し袋"
+    },
+    "target": {
+      "hours": "{count}時間",
+      "days": "{count, plural, other {#日}}"
+    },
+    "type": {
+      "home": "自宅の非常持ち出し袋",
+      "car": "車載防災セット"
+    },
+    "counted": "自宅に含める",
+    "notCounted": "自宅に含めない",
+    "moved": "{count, plural, other {#点を「{bag}」に移動しました}}"
+  },
+  "scope": {
+    "atHome": "自宅",
+    "all": "すべて",
+    "bags": "持ち出し袋",
+    "pick": {
+      "title": "表示"
+    },
+    "a11y": "備えを表示する対象",
+    "listA11y": "表示する品目"
   }
 }

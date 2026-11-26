@@ -3,10 +3,13 @@
     "name": "Portugal",
     "basedOn": "Com base nas orientações da ANEPC.",
     "disclaimer": "A MyPrepstock não tem qualquer ligação à ANEPC.",
-    "sourceTitle": "Sismos – Prepare-se e proteja-se (folheto da ANEPC)"
+    "sourceTitle": "Sismos – Prepare-se e proteja-se (folheto da ANEPC)",
+    "kitName": "Kit ANEPC",
+    "kitBasedOn": "Com base no «kit de emergência» da ANEPC."
   },
   "custom": {
-    "name": "Outro / personalizado"
+    "name": "Outro / personalizado",
+    "kitName": "Kit básico"
   },
   "essentials": {
     "water": { "label": "Água" },

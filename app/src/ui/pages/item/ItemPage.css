@@ -636,3 +636,10 @@
   border-radius: var(--mp-radius-card);
   background: var(--mp-card);
 }
+
+/* go-bag G 8.6 */
+.mp-item__movebag {
+  padding: 0 16px 24px;
+  display: flex;
+  flex-direction: column;
+}

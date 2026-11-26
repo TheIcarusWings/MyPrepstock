@@ -25,6 +25,8 @@ import type {
 import { formatDate, formatDays, formatMonth, formatVolume, unitSymbol } from '../../../i18n/format';
 import { categoryName, locationName } from '../item/format';
 import { litres } from './format';
+import { bagTargetText } from '../../components/bagText';
+import { Icon } from '../../components/Icon';
 
 type Send = Dispatch<AddEvent>;
 
@@ -475,6 +477,7 @@ export function LocationStep({
   onCreate: (name: string) => Promise<Location | null>;
 }) {
   const { t } = useTranslation('add');
+  const { t: tc } = useTranslation('common');
   const [creating, setCreating] = useState(false);
   const [name, setName] = useState('');
   const highlighted = highlightedLocation(state, lastUsedLocationId);
@@ -490,23 +493,27 @@ export function LocationStep({
     <>
       <Question title={t('loc.title')} hint={t('loc.hint')} />
       <div className="mp-add__opts">
-        {locations.map((l) => {
+        {/* Go-bag G 8.5 rule 1: bags after the home locations, with the bag icon and "Bag · 72 h". */}
+        {[...locations.filter((l) => !l.isBag), ...locations.filter((l) => l.isBag)].map((l) => {
           const tag =
             state.locationId === null && l.id === lastUsedLocationId
               ? t('loc.lastUsed')
               : state.kind === 'known' && l.id === state.usualLocationId
                 ? t('loc.usual')
                 : '';
+          const bagTag = l.isBag ? t('loc.bagTag', { target: bagTargetText(l.targetHours, tc as never) }) : '';
+          const tags = [bagTag, tag].filter((x) => x !== '').join(' · ');
           return (
             <button
               key={l.id}
               type="button"
-              className={`mp-add__opt${highlighted === l.id ? ' on' : ''}`}
+              className={`mp-add__opt${highlighted === l.id ? ' on' : ''}${l.isBag ? ' mp-add__opt--bag' : ''}`}
               onClick={() => send({ type: 'pickLocation', locationId: l.id })}
               data-testid={`loc-${l.id}`}
             >
-              {locationName(l)}
-              {tag && <span className="mp-add__v">{tag}</span>}
+              {l.isBag && <Icon name="bag" size={18} />}
+              <span className="mp-add__opt-name">{locationName(l)}</span>
+              {tags && <span className="mp-add__v">{tags}</span>}
             </button>
           );
         })}

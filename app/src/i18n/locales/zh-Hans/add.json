@@ -110,7 +110,8 @@
     "usual": "常用位置",
     "new": "新位置",
     "newLabel": "新位置的名称",
-    "newAdd": "添加"
+    "newAdd": "添加",
+    "bagTag": "应急包 · {target}"
   },
   "saved": {
     "title": "已添加",
@@ -164,7 +165,24 @@
       "kept": "常用位置仍是{location}。"
     },
     "scanNext": "继续扫描",
-    "done": "完成"
+    "done": "完成",
+    "bag": {
+      "title": "已添加到“{bag}”",
+      "cover": {
+        "hours": "{bag}：{before} → {after}小时（目标{target}小时）",
+        "days": "{bag}：{before} → {after}天（目标{target}天）"
+      },
+      "water": "水 {before} → {after}，目标{target}（{hours}小时）。",
+      "food": "食物 {before} → {after}，目标{target}千卡（{hours}小时）。",
+      "limitNow": "现在{name}最先用完，可支撑{hours}小时",
+      "limitStill": "仍是{name}最先用完"
+    },
+    "home": {
+      "water": "家中用水：{before} → {after}天",
+      "food": "家中食物：{before} → {after}天",
+      "bagCounts": "{amounts}。“{bag}”计入家中储备"
+    },
+    "scanNextInto": "继续扫描到“{bag}”"
   },
   "details": {
     "title": "添加详细信息",

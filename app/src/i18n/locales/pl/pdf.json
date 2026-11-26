@@ -6,7 +6,9 @@
     "water": "Woda {stock} z {target} L",
     "food": "Żywność {stock} z {target} kcal",
     "daysPart": "({value} dni)",
-    "counts": "{products, plural, one {# produkt} few {# produkty} many {# produktów} other {# produktu}}, {batches, plural, one {# partia} few {# partie} many {# partii} other {# partii}}"
+    "counts": "{products, plural, one {# produkt} few {# produkty} many {# produktów} other {# produktu}}, {batches, plural, one {# partia} few {# partie} many {# partii} other {# partii}}",
+    "bag": "{bag}: {covered} z {target} · Woda {water} · Jedzenie {food} · Lista {met} z {total}",
+    "bagNoKit": "{bag}: {covered} z {target} · Woda {water} · Jedzenie {food}"
   },
   "household": {
     "adults": "{count, plural, one {# dorosły} few {# dorosłych} many {# dorosłych} other {# dorosłego}}",
@@ -57,5 +59,16 @@
     "printOpened": "Otwarto okno drukowania. Wybierz „Zapisz jako PDF”, aby zachować plik.",
     "htmlShared": "Arkusz został udostępniony jako strona internetowa. Otwórz go w przeglądarce, aby wydrukować lub zapisać jako PDF.",
     "htmlSaved": "Arkusz został zapisany w pobranych jako strona internetowa. Otwórz go, aby wydrukować lub zapisać jako PDF."
+  },
+  "table": {
+    "bagHeading": "{bag} (plecak)",
+    "bagPlace": "{heading} · {place}"
+  },
+  "bag": {
+    "missing": "Brakuje w: {bag}: {items}",
+    "hours": "{count, plural, one {# godzina} few {# godziny} many {# godzin} other {# godziny}}",
+    "days": "{count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
+    "water": "{stock} z {target} L",
+    "food": "{stock} z {target} kcal"
   }
 }

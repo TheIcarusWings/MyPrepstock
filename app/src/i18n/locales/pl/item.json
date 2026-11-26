@@ -236,5 +236,11 @@
       "mass": "Aby to wliczyć, dodaj powyżej wagę jednej sztuki albo energię jednej sztuki.",
       "volume": "Aby to wliczyć, dodaj powyżej objętość jednej sztuki albo energię jednej sztuki."
     }
+  },
+  "batch": {
+    "moveToBag": "Przenieś do plecaka…",
+    "inBag": {
+      "a11y": "W plecaku"
+    }
   }
 }

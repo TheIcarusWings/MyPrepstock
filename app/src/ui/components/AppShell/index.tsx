@@ -60,6 +60,7 @@ const TargetsSettingsPage = lazy(() =>
 );
 const CategoriesPage = lazy(() => loadSettings().then((m) => ({ default: m.CategoriesPage })));
 const LocationsPage = lazy(() => loadSettings().then((m) => ({ default: m.LocationsPage })));
+const LocationEditPage = lazy(() => loadSettings().then((m) => ({ default: m.LocationEditPage })));
 const RemindersPage = lazy(() => loadSettings().then((m) => ({ default: m.RemindersPage })));
 const AboutPage = lazy(() => loadSettings().then((m) => ({ default: m.AboutPage })));
 const PrintPage = lazy(() => loadSettings().then((m) => ({ default: m.PrintPage })));
@@ -191,6 +192,7 @@ function stackRoutes(desktop: boolean, web: boolean): JSX.Element[] {
     <Route key="targets" exact path={ROUTES.settingsTargets} render={lazyRoute(<TargetsSettingsPage />)} />,
     <Route key="categories" exact path={ROUTES.settingsCategories} render={lazyRoute(<CategoriesPage />)} />,
     <Route key="locations" exact path={ROUTES.settingsLocations} render={lazyRoute(<LocationsPage />)} />,
+    <Route key="location" exact path={ROUTES.settingsLocation} render={lazyRoute(<LocationEditPage />)} />,
     <Route key="reminders" exact path={ROUTES.settingsReminders} render={lazyRoute(<RemindersPage />)} />,
     <Route key="about" exact path={ROUTES.settingsAbout} render={lazyRoute(<AboutPage />)} />,
     <Route key="data" exact path={ROUTES.settingsData} render={lazyRoute(<ExportImportPage />)} />,

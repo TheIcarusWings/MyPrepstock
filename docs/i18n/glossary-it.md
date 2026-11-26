@@ -64,6 +64,8 @@ use `one` and `other`; `0` takes the `other` form ("0 giorni"), as in CLDR.
 | 22 | location | posizione | where a batch is kept (Dispensa, Garage) |
 | 23 | pantry | dispensa | |
 | 24 | go bag | zaino di emergenza | Protezione Civile wording |
+| 24a | car kit | kit di emergenza per l’auto | Bag type "in the car". Not "cassetta di pronto soccorso" (first aid only) |
+| 24b | at home (Dashboard scope) | A casa | Segment label; as a filter it means "not in a bag" |
 | 25 | first aid | primo soccorso | "Kit di primo soccorso" |
 | 26 | medication | farmaci | "Farmaci abituali"; category "Farmaci e primo soccorso" |
 | 27 | essentials checklist | lista degli elementi essenziali | |

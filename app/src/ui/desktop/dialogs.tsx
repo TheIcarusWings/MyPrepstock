@@ -11,7 +11,7 @@ import { useHistory, useLocation } from 'react-router-dom';
 import { withNamespaces } from '../../i18n';
 import { normaliseBarcode } from '../../domain/barcode';
 import type { Barcode } from '../../domain/types';
-import { ADD_PARAM, DIALOG_PARAM, KIT_REVIEW_DIALOG, withParam } from '../../routes';
+import { ADD_PARAM, DIALOG_PARAM, KIT_REVIEW_DIALOG, splitAddValue, withParam } from '../../routes';
 import type { AddEntry } from '../pages/add/AddFlow';
 import { DesktopScanStep } from './DesktopScanStep';
 import { DialogHead } from './DialogHead';
@@ -30,14 +30,24 @@ const KitReviewScreen = lazy(() =>
 );
 
 /** The add flow's entry of a `?add=` value; `null` for the scan step. */
-export function entryOf(value: string): AddEntry | null {
+export function entryOf(raw: string): AddEntry | null {
+  const { base: value, extras } = splitAddValue(raw);
+  const preset = {
+    ...(extras.location ? { locationId: extras.location } : {}),
+    ...(extras.essential ? { essentialId: extras.essential } : {}),
+  };
   if (value === 'scan') return null;
   if (value.startsWith('barcode:')) {
-    const raw = value.slice('barcode:'.length);
-    return { type: 'barcode', barcode: normaliseBarcode(raw) ?? raw };
+    const code = value.slice('barcode:'.length);
+    return { type: 'barcode', barcode: normaliseBarcode(code) ?? code, ...preset };
   }
-  if (value.startsWith('product:')) return { type: 'product', productId: value.slice('product:'.length) };
-  return { type: 'kind', kind: value === 'water' ? 'water' : 'item' };
+  if (value.startsWith('product:')) return { type: 'product', productId: value.slice('product:'.length), ...preset };
+  return { type: 'kind', kind: value === 'water' ? 'water' : 'item', ...preset };
+}
+
+/** The bag a `?add=scan|location=…` value scans into. */
+function scanLocationOf(raw: string | null): string | undefined {
+  return raw ? (splitAddValue(raw).extras.location ?? undefined) : undefined;
 }
 
 /**
@@ -71,6 +81,7 @@ function usePreviousWithout(param: string) {
 export function AddDialog() {
   const { t } = useTranslation('desktop');
   const location = useLocation();
+  const history = useHistory();
   const value = new URLSearchParams(location.search).get(ADD_PARAM);
   const previous = usePreviousWithout(ADD_PARAM);
   const close = useCloseDialog(ADD_PARAM, previous);
@@ -105,8 +116,14 @@ export function AddDialog() {
           <div className="mp-desk-dialog__body">
             <DesktopScanStep
               key={run}
-              onBarcode={(barcode: Barcode) => go({ type: 'barcode', barcode })}
-              onKind={(kind) => go({ type: 'kind', kind })}
+              onBarcode={(barcode: Barcode) => {
+                const locationId = scanLocationOf(value);
+                go({ type: 'barcode', barcode, ...(locationId ? { locationId } : {}) });
+              }}
+              onKind={(kind) => {
+                const locationId = scanLocationOf(value);
+                go({ type: 'kind', kind, ...(locationId ? { locationId } : {}) });
+              }}
               onCameraAvailable={setCamera}
             />
           </div>
@@ -119,7 +136,12 @@ export function AddDialog() {
                   entry={entry}
                   onLeave={close}
                   onClose={close}
-                  onScanNext={() => go(null)}
+                  onScanNext={(into) => {
+                    // "Scan next into Go-bag" keeps the bag (go-bag G 8.5 rule 3).
+                    const bag = into ?? entry.locationId;
+                    if (bag) history.replace(withParam(location, ADD_PARAM, `scan|location=${bag}`));
+                    else go(null);
+                  }}
                 />
               </Suspense>
             </IonContent>

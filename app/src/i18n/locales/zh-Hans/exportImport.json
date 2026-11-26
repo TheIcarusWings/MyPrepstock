@@ -63,7 +63,8 @@
       "nothing": "没有可导入的内容",
       "restore": "从此备份恢复",
       "importing": "正在导入…"
-    }
+    },
+    "bagSettings": "“{bag}”的设置将采用文件中的内容。"
   },
   "result": {
     "done": "已导入{added}项新增、{updated}项更新。",

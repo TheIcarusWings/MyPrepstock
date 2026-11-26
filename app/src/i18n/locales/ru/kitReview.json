@@ -44,6 +44,12 @@
       "detail": "{met} из {total}",
       "missing": "{met} из {total} · не хватает: {items}",
       "more": "{items} и ещё {count}"
+    },
+    "bag": {
+      "sub": "Список {met} из {total} · {covered} · {count, plural, one {# заменить} few {# заменить} many {# заменить} other {# заменить}}",
+      "subNoKit": "{covered} · {count, plural, one {# заменить} few {# заменить} many {# заменить} other {# заменить}}",
+      "hours": "{covered} из {target} ч",
+      "days": "{covered} из {target} дн."
     }
   },
   "note": {

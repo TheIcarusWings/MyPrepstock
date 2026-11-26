@@ -144,13 +144,57 @@ export interface Category extends SyncFields {
   sortOrder: number;
 }
 
+/** Go-bag type (docs/design/go-bag.md G 2.1): kept at home, or a car kit. */
+export type BagType = 'home' | 'car';
+/** `preset` = the kit list of the active country preset; `none` = no kit checklist. */
+export type BagChecklist = 'preset' | 'none';
+/** Who a bag is for. `null` on the location = the whole household, following later changes. */
+export interface BagPeople {
+  /** Integer 0–20. */
+  adults: number;
+  /** Integer 0–20. `adults + children >= 1`. */
+  children: number;
+}
+
 export interface Location extends SyncFields {
   /** i18n key (`locations.<key>`) for a seeded location that has not been renamed; else `null`. */
   nameKey: string | null;
   /** User-typed name. Exactly one of `nameKey` and `name` is non-null. */
   name: string | null;
   sortOrder: number;
+  /** Schema version 2 (go-bags, G 2.1). The bag fields exist on every location. */
+  isBag: boolean;
+  bagType: BagType;
+  /** "Kept in the Hall". ≤ 60 characters; empty → null. */
+  keptIn: string | null;
+  /** Bag target in hours, 1–720. Default 72. */
+  targetHours: number;
+  /** `null` = the whole household. */
+  people: BagPeople | null;
+  /** Owner decision Q19: off by default; on adds the household pets' water and food. */
+  includePets: boolean;
+  /** Owner decision Q22: defaults to `bagType === 'home'`. */
+  countsTowardHome: boolean;
+  checklist: BagChecklist;
 }
+
+/** A live location flagged as a bag. */
+export type LiveBag = Location & { isBag: true; deletedAt: null };
+
+/** Bag fields of a location that is not a bag yet (G 2.1 defaults). */
+export const LOCATION_BAG_DEFAULTS: Pick<
+  Location,
+  'isBag' | 'bagType' | 'keptIn' | 'targetHours' | 'people' | 'includePets' | 'countsTowardHome' | 'checklist'
+> = {
+  isBag: false,
+  bagType: 'home',
+  keptIn: null,
+  targetHours: 72,
+  people: null,
+  includePets: false,
+  countsTowardHome: true,
+  checklist: 'preset',
+};
 
 /* ------------------------------------------------------------------ */
 /* Products and batches                                                */
@@ -389,6 +433,11 @@ export interface MetaValues {
   storagePersisted: boolean | null;
   offBackoffUntil: IsoInstant | null;
   syncCursor: number | null;
+  /**
+   * Go-bag split suggestions dismissed on this device (G 8.9 item 6): bag id → the bag's
+   * `splitSignature` when dismissed. A changed signature (people or target) shows it again.
+   */
+  bagSplitDismissed: Record<Id, string>;
 }
 export interface MetaRow<K extends keyof MetaValues = keyof MetaValues> {
   key: K;
@@ -428,6 +477,13 @@ export interface CountryPreset {
   waterMlPerPersonPerDay: number;
   targetDays: number;
   essentials: EssentialItem[];
+  /**
+   * Go-bag kit checklist (G 3.5): `linkedProducts` lines only, sharing ids and labels with
+   * `essentials`. Water and food are not kit lines; the bag's meters track them.
+   */
+  kit: EssentialItem[];
+  /** i18n key (`presets` namespace) of the kit's short name: "ANEPC kit", "Basic kit". */
+  kitNameKey: string;
   /** `null` for the custom preset. Figures are verified in task T6. */
   source: { publisher: string; titleKey: string; url: string; verifiedOn: LocalDate } | null;
   disclaimerKey: string | null;
@@ -543,6 +599,13 @@ export interface AddFlowState {
   usualLocationId: Id | null;
   usualAnswer: 'yes' | 'notNow' | null;
   result: AddResult | null;
+  /**
+   * Go-bag G 8.5 rule 2: an entry from a bag ("Scan into Car kit", a kit gap row, "Scan next into
+   * Go-bag") starts with this location chosen; the `loc` step is skipped.
+   */
+  presetLocationId: Id | null;
+  /** A kit gap row: the checklist line (`EssentialItem.id`) a new product is linked to. */
+  essentialId: string | null;
 }
 
 export interface AddResult {
@@ -556,6 +619,19 @@ export interface AddResult {
     | { type: 'unchanged' };
   askUsualPlace: boolean;
   firstDatedSave: boolean;
+  /**
+   * G 5: set when the chosen location is a bag. `homeCounts` is false for a bag whose
+   * `countsTowardHome` is off; the home cover line is then left out.
+   */
+  bagCover?: {
+    bagId: Id;
+    before: { coverHours: number | null; waterHours: number | null; foodHours: number | null; waterStock: number; foodStock: number; limiting: Array<'water' | 'food' | { petFood: PetType }> };
+    after: { coverHours: number | null; waterHours: number | null; foodHours: number | null; waterStock: number; foodStock: number; limiting: Array<'water' | 'food' | { petFood: PetType }> };
+    targetHours: number;
+    waterTarget: number;
+    foodTarget: number;
+    homeCounts: boolean;
+  } | null;
 }
 
 export type AddEvent =
@@ -569,6 +645,10 @@ export type AddEvent =
       lastQuantity?: number;
       /** `water`: the translated default name ("Jerrican 10 L"), shown until the user types. */
       defaultName?: string;
+      /** Go-bag G 8.5 rule 2: the location chosen before the flow starts (a bag). */
+      locationId?: Id;
+      /** `manual`: a name, category and checklist line given by a kit gap row. */
+      preset?: { name: string; categoryId: Id; essentialId: string };
     }
   | { type: 'next' }
   | { type: 'back' }
@@ -632,6 +712,11 @@ export interface ImportPreview {
   conflicts: Array<{ productId: Id; name: string; reason: 'quantity' | 'details' | 'both' }>;
   /** True when this device has no inventory, so household and settings are restored too. */
   restoresSettings: boolean;
+  /**
+   * G 6 rule 4: bags matched by id whose settings Keep newest takes from the file ("Bag settings for
+   * Go-bag come from the file."). Absent when there are none.
+   */
+  bagSettings?: Array<{ locationId: Id; name: string | null; nameKey: string | null }>;
 }
 
 /* ------------------------------------------------------------------ */

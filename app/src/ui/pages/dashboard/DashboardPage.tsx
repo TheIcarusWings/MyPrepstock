@@ -3,27 +3,77 @@
 // DashboardView, and owns the navigation and the one write of this screen ("Start from the
 // recommended checklist"). Everything works with no network: the only connectivity-aware part is
 // the quiet Offline indicator (O1).
-import { IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar, useIonRouter } from '@ionic/react';
-import { useCallback, useMemo, useState } from 'react';
+// Go-bags (docs/design/go-bag.md G 8.1): while a bag exists, the "At home | <bag>" switch shows
+// under the title (desktop: in the header's end slot), At home counts home-counted batches with the
+// "Includes 3 L in the Go-bag" notes, and a bag shows the bag view (a lazy chunk).
+import { IonButtons, IonContent, IonHeader, IonPage, IonTitle, IonToolbar, useIonRouter, useIonViewWillEnter } from '@ionic/react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useLocation } from 'react-router-dom';
+import { meterNote, scopeParam, splitSignature, type BagContribution } from '../../../domain/bag';
+import type { Id, Location, PetType } from '../../../domain/types';
+import { withNamespaces } from '../../../i18n';
+import { formatMass, formatNumber, formatVolume } from '../../../i18n/format';
 import { getPreset } from '../../../presets';
-import { resolveOverlayPath, ROUTES } from '../../../routes';
+import { addKindPath, locationEditPath, NEW_BAG_PATH, resolveOverlayPath, ROUTES, scanPath } from '../../../routes';
 import { OfflineIndicator } from '../../components/OfflineIndicator';
+import { ScopeControl } from '../../components/ScopeControl';
+import { UndoToast } from '../../components/UndoToast';
+import { Icon } from '../../components/Icon';
 import { useCounts, useInventory } from '../../hooks/useInventory';
-import { useRepositories } from '../../hooks/useOperations';
-import { useDueList, useGapList, useReadiness } from '../../hooks/useReadiness';
+import { useOperations, useRepositories } from '../../hooks/useOperations';
+import {
+  useBagReadiness,
+  useBags,
+  useBagSplitDismissed,
+  useDueList,
+  useGapList,
+  useHomeContribution,
+  useReadiness,
+} from '../../hooks/useReadiness';
 import { useLayout } from '../../hooks/useLayout';
 import { useInAppReminders } from '../../hooks/useReminders';
+import { applyScopeQuery, useDashboardScope } from '../../hooks/useScope';
 import { useServices } from '../../hooks/useServices';
 import { useToday } from '../../hooks/useToday';
 import { inAppReminders } from '../reminders/inApp';
 import { inventoryItemPath } from '../../../routes';
 import { getAppMode } from '../../theme/mode';
+import { locationName } from '../item/format';
 import { startFromChecklist } from './checklist';
 import { DashboardIcon } from './DashboardIcons';
 import { ADD_ROUTE, CHECKLIST_ROUTE } from './destinations';
 import { DashboardView, type DashboardData } from './DashboardView';
 import './dashboard.css';
+import './bag.css';
+
+const BagView = lazy(() =>
+  withNamespaces(['inventory'], () => import('./BagView')).then((m) => ({ default: m.BagView })),
+);
+const MoveSheet = lazy(() => withNamespaces(['settings'], () => import('../settings/MoveSheet')));
+
+/** "Includes 3 L in the Go-bag" / "Includes 4.5 L in 2 bags" (G 3.3), or null. */
+function notesOf(
+  contributions: readonly BagContribution[],
+  locations: readonly Location[],
+  petTypes: readonly PetType[],
+  t: (key: string, options?: Record<string, unknown>) => string,
+): NonNullable<DashboardData['meterNotes']> {
+  const nameOf = (id: Id | null) => {
+    const l = locations.find((x) => x.id === id);
+    return l ? locationName(l) : '';
+  };
+  const note = (resource: 'water' | 'food' | { petFood: PetType }, amount: (n: number) => string, key: string) => {
+    const n = meterNote(contributions, resource);
+    if (!n) return null;
+    return n.bags === 1
+      ? t(`meter.includesBag.${key}`, { amount: amount(n.amount), bag: nameOf(n.bagId) })
+      : t(`meter.includesBags.${key}`, { amount: amount(n.amount), count: n.bags });
+  };
+  const petFood: Partial<Record<PetType, string | null>> = {};
+  for (const type of petTypes) petFood[type] = note({ petFood: type }, formatMass, 'petFood');
+  return { water: note('water', formatVolume, 'water'), food: note('food', (n) => formatNumber(n), 'food'), petFood };
+}
 
 export function DashboardPage() {
   const { t } = useTranslation();
@@ -32,6 +82,7 @@ export function DashboardPage() {
   const mode = getAppMode();
   const router = useIonRouter();
   const repositories = useRepositories();
+  const ops = useOperations();
 
   const inventory = useInventory();
   const readiness = useReadiness();
@@ -40,9 +91,27 @@ export function DashboardPage() {
   const counts = useCounts();
   const dueReminders = useInAppReminders();
   const today = useToday();
+  const bags = useBags();
+  const contributions = useHomeContribution();
+  const dismissed = useBagSplitDismissed();
   const { notifications } = useServices();
   const desktop = useLayout() !== 'compact';
   const [checklist, setChecklist] = useState<'idle' | 'working' | 'failed'>('idle');
+  const [moving, setMoving] = useState(false);
+  const [toast, setToast] = useState<{ id: number; message: string; groupId: Id } | null>(null);
+
+  // `?scope=bag:<id>` (Kit review, a notification) selects a bag; a plain visit keeps the choice.
+  const { search } = useLocation();
+  useEffect(() => {
+    applyScopeQuery('dashboard', search);
+  }, [search]);
+  useIonViewWillEnter(() => {
+    applyScopeQuery('dashboard', window.location.search);
+  });
+  const [scope, setScope] = useDashboardScope(inventory?.locations);
+  const hasBags = (bags?.length ?? 0) > 0;
+  const bagId = hasBags && scope.kind === 'bag' ? scope.bagId : null;
+  const bag = useBagReadiness(bagId);
 
   const data: DashboardData | undefined = useMemo(
     () =>
@@ -61,9 +130,19 @@ export function DashboardPage() {
               kitReview: ROUTES.kitReview,
               item: inventoryItemPath,
             }),
+            ...(contributions && contributions.length > 0
+              ? {
+                  meterNotes: notesOf(
+                    contributions,
+                    inventory.locations,
+                    readiness.petFood.map((p) => p.petType),
+                    td as unknown as (key: string, options?: Record<string, unknown>) => string,
+                  ),
+                }
+              : {}),
           }
         : undefined,
-    [inventory, readiness, gaps, due, counts, dueReminders, today],
+    [inventory, readiness, gaps, due, counts, dueReminders, today, contributions, td],
   );
 
   const essentialLabel = useCallback(
@@ -99,7 +178,19 @@ export function DashboardPage() {
   }, [inventory, repositories, essentialLabel, onNavigate]);
 
   const title = t('nav.dashboard');
-  const addButton = (
+  const selectedBag = bag ?? null;
+  const editBag = () => selectedBag && router.push(`${locationEditPath(selectedBag.bag.id)}?from=dashboard`, 'none');
+  const addButton = selectedBag ? (
+    mode === 'md' ? (
+      <button type="button" className="mp-dash-iconbtn" aria-label={td('bag.edit')} data-testid="nav-edit-bag" onClick={editBag}>
+        <Icon name="pencil" size={22} />
+      </button>
+    ) : (
+      <button type="button" className="mp-dash-textbtn" data-testid="nav-edit-bag" onClick={editBag}>
+        {td('bag.edit')}
+      </button>
+    )
+  ) : (
     <button
       type="button"
       className="mp-dash-iconbtn"
@@ -114,6 +205,67 @@ export function DashboardPage() {
     <OfflineIndicator label={td('offline.a11y')} iconSize={mode === 'md' ? 18 : 15} />
   );
 
+  const scopeControl =
+    hasBags && bags ? (
+      <ScopeControl
+        testId="dashboard-scope"
+        className={desktop ? 'mp-scope-row--desk' : undefined}
+        label={t('scope.a11y')}
+        fixed={[{ value: 'home', label: t('scope.atHome') }]}
+        bags={bags.map((b) => ({ value: scopeParam({ kind: 'bag', bagId: b.id }), label: locationName(b) }))}
+        value={scope.kind === 'bag' ? scopeParam(scope) : 'home'}
+        onChange={(v) => setScope(v.startsWith('bag:') ? { kind: 'bag', bagId: v.slice(4) } : { kind: 'home' })}
+        moreLabel={t('scope.bags')}
+        pickTitle={t('scope.pick.title')}
+        cancelLabel={t('actions.cancel')}
+        trailing={
+          <button
+            type="button"
+            className="mp-scope-add"
+            aria-label={td('scope.addBag.a11y')}
+            data-testid="scope-add-bag"
+            onClick={() => router.push(`${NEW_BAG_PATH}&from=dashboard`, 'none')}
+          >
+            <DashboardIcon name="plus" size={22} />
+          </button>
+        }
+      />
+    ) : undefined;
+
+  const bagView =
+    selectedBag && inventory && due ? (
+      <Suspense fallback={null}>
+        <BagView
+          data={{
+            bag: selectedBag.bag,
+            readiness: selectedBag.readiness,
+            pets: inventory.pets,
+            settings: inventory.settings,
+            products: inventory.products,
+            due: due.entries.filter((e) => e.batch.locationId === selectedBag.bag.id),
+            itemCount: new Set(inventory.batches.filter((b) => b.locationId === selectedBag.bag.id).map((b) => b.productId)).size,
+            splitDismissed:
+              dismissed?.[selectedBag.bag.id] === splitSignature(selectedBag.bag, inventory.household),
+          }}
+          mode={mode}
+          essentialLabel={essentialLabel}
+          onNavigate={onNavigate}
+          paths={{
+            scanInto: scanPath(mode, { location: selectedBag.bag.id }),
+            newBag: `${NEW_BAG_PATH}&from=dashboard`,
+            noWeight: `${ROUTES.inventory}?scope=bag:${selectedBag.bag.id}&filter=noWeight`,
+            inventory: `${ROUTES.inventory}?scope=bag:${selectedBag.bag.id}`,
+            kitLine: (essentialId) => addKindPath('item', { location: selectedBag.bag.id, essential: essentialId }),
+          }}
+          onDismissSplit={() =>
+            void ops.dismissBagSplit(selectedBag.bag.id, splitSignature(selectedBag.bag, inventory.household)).catch(() => undefined)
+          }
+          onMove={() => setMoving(true)}
+          desktop={desktop ? { onEdit: editBag } : undefined}
+        />
+      </Suspense>
+    ) : undefined;
+
   const view = data && (
     <DashboardView
       data={data}
@@ -124,7 +276,43 @@ export function DashboardPage() {
       checklist={checklist}
       onDismissReminder={(key) => void notifications.dismissInApp(key).catch(() => undefined)}
       desktopTitle={desktop ? title : undefined}
+      scope={scopeControl}
+      bagView={bagView}
     />
+  );
+
+  const overlays = (
+    <>
+      {moving && selectedBag && (
+        <Suspense fallback={null}>
+          <MoveSheet
+            bagId={selectedBag.bag.id}
+            onClose={() => setMoving(false)}
+            onMoved={(groupId, count, into) => {
+              setMoving(false);
+              const place = inventory?.locations.find((l) => l.id === into);
+              setToast({
+                id: Date.now(),
+                groupId,
+                message: t('bag.moved', { count, bag: place ? locationName(place) : '' }),
+              });
+            }}
+          />
+        </Suspense>
+      )}
+      {toast && (
+        <UndoToast
+          key={toast.id}
+          message={toast.message}
+          actionLabel={t('actions.undo')}
+          onAction={() => {
+            void ops.undo(toast.groupId).catch(() => undefined);
+            setToast(null);
+          }}
+          onDismiss={() => setToast(null)}
+        />
+      )}
+    </>
   );
 
   if (desktop) {
@@ -132,6 +320,7 @@ export function DashboardPage() {
     return (
       <IonPage data-testid="page-dashboard" className="mp-desk-page">
         <IonContent>{view}</IonContent>
+        {overlays}
       </IonPage>
     );
   }
@@ -162,6 +351,7 @@ export function DashboardPage() {
         )}
         {view}
       </IonContent>
+      {overlays}
     </IonPage>
   );
 }

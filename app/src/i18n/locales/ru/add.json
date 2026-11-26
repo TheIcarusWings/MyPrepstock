@@ -110,7 +110,8 @@
     "usual": "Обычное место",
     "new": "Новое место",
     "newLabel": "Название нового места",
-    "newAdd": "Добавить"
+    "newAdd": "Добавить",
+    "bagTag": "Чемоданчик · {target}"
   },
   "saved": {
     "title": "Добавлено",
@@ -164,7 +165,24 @@
       "kept": "Место «{location}» остаётся обычным."
     },
     "scanNext": "Сканировать следующий",
-    "done": "Готово"
+    "done": "Готово",
+    "bag": {
+      "title": "Добавлено в «{bag}»",
+      "cover": {
+        "hours": "{bag}: {before} → {after} из {target} ч",
+        "days": "{bag}: {before} → {after} из {target} дн."
+      },
+      "water": "Вода {before} → {after} из {target} ({hours} ч).",
+      "food": "Еда {before} → {after} из {target} ккал ({hours} ч).",
+      "limitNow": "Теперь ограничивает {name}: {hours} ч",
+      "limitStill": "По-прежнему ограничивает {name}"
+    },
+    "home": {
+      "water": "Вода дома: {before} → {after} дн.",
+      "food": "Еда дома: {before} → {after} дн.",
+      "bagCounts": "{amounts}. «{bag}» учитывается в запасе дома"
+    },
+    "scanNextInto": "Следующий в «{bag}»"
   },
   "details": {
     "title": "Добавить подробности",

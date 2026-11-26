@@ -58,7 +58,20 @@
     "deleteBody": "保管されているアイテムはありません。",
     "deleteAction": "削除",
     "moveTitle": "{count, plural, other {#ロット}}の移動先…",
-    "moveNowhere": "先に別の場所を追加してから、ロットを移してください。"
+    "moveNowhere": "先に別の場所を追加してから、ロットを移してください。",
+    "rowBags": "保管場所と持ち出し袋",
+    "detailBags": "{count, plural, other {#か所}}・{bags, plural, other {#袋}}",
+    "sub": "物を保管している場所。どの場所も非常持ち出し袋にできます。",
+    "atHome": "自宅",
+    "bags": "非常持ち出し袋",
+    "addBag": "持ち出し袋を追加",
+    "batches": "{count, plural, other {#ロット}}",
+    "nothingPacked": "まだ何も入っていない",
+    "forPeople": "{count, plural, other {#人}}で{target}",
+    "keptIn": "保管：{place}",
+    "notCounted": "自宅に含めない",
+    "footBags": "場所を持ち出し袋にするには、開いて「これは非常持ち出し袋」をオンにします。中身は一つの在庫のままです。",
+    "openA11y": "{name}を編集"
   },
   "list": {
     "rename": "名前を変更",
@@ -197,5 +210,110 @@
     "alertBody": "この操作は取り消せません。このスマートフォン上の自動の安全コピーも削除されます。",
     "yes": "はい、削除します",
     "failed": "すべてを削除できませんでした。もう一度お試しください。"
+  },
+  "bag": {
+    "title": {
+      "edit": "袋を編集",
+      "new": "新しい袋",
+      "location": "場所を編集",
+      "newLocation": "新しい場所"
+    },
+    "save": "保存",
+    "name": "名前",
+    "keptIn": "保管場所",
+    "keptInPlaceholder": "任意",
+    "flag": "これは非常持ち出し袋",
+    "flagFoot": "非常持ち出し袋は、持って出られる保管場所です。中身は一つの在庫のまま、同じ期限とリマインダーで管理されます。",
+    "type": {
+      "title": "種類",
+      "a11y": "袋の種類",
+      "home": "自宅の非常持ち出し袋",
+      "car": "車載防災セット",
+      "foot": "自宅の持ち出し袋は自宅の備えに含まれ、車載防災セットは含まれません。「自宅の備え」で変更できます。"
+    },
+    "people": {
+      "title": "対象",
+      "adults": "大人",
+      "children": "子ども",
+      "count": "{count, plural, other {#人}}",
+      "inHousehold": "世帯に{count}人",
+      "adultsA11y": "この袋の対象の大人",
+      "childrenA11y": "この袋の対象の子ども",
+      "foot": "既定：世帯全員。個人用の袋なら減らしてください。",
+      "footPets": "ペットは含めない限り数えません。"
+    },
+    "pets": {
+      "title": "ペットを含める",
+      "one": "{pet}・1日あたり水{water}と食べ物{food}を追加",
+      "many": "ペット{count}匹・1日あたり水{water}と食べ物{food}を追加"
+    },
+    "target": {
+      "title": "目標",
+      "a11y": "袋の目標",
+      "h24": "24時間",
+      "h72": "72時間",
+      "d7": "7日",
+      "custom": "カスタム",
+      "customLabel": "時間",
+      "needs": "{duration}分に必要な量",
+      "water": "水・{terms}",
+      "food": "食料・{perDay} kcal × {duration}",
+      "term": "{item} × {amount} × {duration}",
+      "petTerm": "+ {pet} {amount} × {duration}",
+      "petFood": "+ {pet}・{amount} × {duration}",
+      "petsFoot": "ペットを含めると、袋の備えは水・食料・{petFood}のうち最も短いものになります。",
+      "petFoodName": "{type, select, dog {犬の食べ物} cat {猫の食べ物} other {ペットの食べ物}}",
+      "duration": {
+        "hours": "{count, plural, other {#時間}}",
+        "days": "{count, plural, other {#日}}"
+      },
+      "stepperA11y": "目標（時間）",
+      "fewer": "12時間減らす",
+      "more": "12時間増やす"
+    },
+    "checklist": {
+      "title": "チェックリスト",
+      "row": "装備チェックリスト",
+      "preset": "{source}・{count}",
+      "none": "チェックリストなし",
+      "viewSource": "出典を見る"
+    },
+    "home": {
+      "title": "自宅の備え",
+      "switch": "この袋の食料と水を自宅の備えに含める",
+      "footOnDefault": "オン（自宅の持ち出し袋の既定）：{water}と{kcal}も自宅の{days}日の目標に含まれ、装備は自宅のチェックリストにも反映されます。車や職場に置く袋ならオフにしてください。",
+      "footOn": "オン：{water}と{kcal}も自宅の{days}日の目標に含まれ、装備は自宅のチェックリストにも反映されます。車や職場に置く袋ならオフにしてください。",
+      "footOffDefault": "オフ（車載防災セットの既定）：食料・水・装備はこの袋だけに数えます。必要なときに車が自宅にあるとは限らないためです。車がいつも自宅にあるならオンにしてください。",
+      "footOff": "オフ：食料・水・装備はこの袋だけに数えます。必要なときに車が自宅にあるとは限らないためです。車がいつも自宅にあるならオンにしてください。"
+    },
+    "weight": {
+      "title": "重さ",
+      "full": "水を目標まで入れて約{mass}",
+      "packed": "現在の中身は約{mass}",
+      "unknown": "{count, plural, other {#品目は重さ未登録}}",
+      "foot": "概算：水は1リットル1 kg、それに品目に登録した重さを加えています。"
+    },
+    "stop": "持ち出し袋として使わない",
+    "stopFoot": "中身はそのまま、普通の保管場所になります。",
+    "stopConfirm": {
+      "title": "「{name}」を持ち出し袋として使わないようにしますか？",
+      "body": "中身はそのまま、普通の保管場所になります。「これは非常持ち出し袋」を再びオンにすると設定が戻ります。",
+      "action": "使わない"
+    },
+    "delete": "場所を削除",
+    "move": {
+      "title": "自宅から移す",
+      "into": "移動先：{bag}",
+      "button": "{count, plural, =0 {移す} other {#点を移す}}",
+      "none": "自宅に移せるものがありません。",
+      "a11y": "{name}：移す数",
+      "fewer": "1つ減らす：{name}",
+      "more": "1つ増やす：{name}",
+      "titleToBag": "持ち出し袋に移す"
+    },
+    "error": {
+      "people": "袋の対象は1人以上にしてください。",
+      "save": "保存できませんでした。もう一度お試しください。"
+    }
   }
 }

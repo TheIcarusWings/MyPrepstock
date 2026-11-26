@@ -1,0 +1,142 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* Settings › Locations and Bag setup (docs/design/go-bag.md G 8.2, G 8.3; artboards 33, 34, 36, 73, 74). */
+
+.mp-bagset__sub {
+  padding-top: 0;
+}
+
+.mp-bagset__add {
+  color: var(--mp-pine);
+  gap: 10px;
+}
+
+.mp-bagset__add svg {
+  flex: none;
+}
+
+.mp-bagset__bagrow {
+  min-height: 64px;
+}
+
+.mp-bagset__field {
+  gap: 12px;
+}
+
+.mp-bagset__lab {
+  flex: none;
+  min-width: 84px;
+  font-size: calc(17 * var(--mp-px));
+  color: var(--mp-ink);
+}
+
+.mp-bagset__in {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--mp-ink);
+  font: inherit;
+  font-size: calc(17 * var(--mp-px));
+  text-align: right;
+}
+
+.mp-bagset__in::placeholder {
+  color: var(--mp-ink3);
+}
+
+.mp-bagset__in:focus-visible {
+  outline: 2px solid var(--mp-pine);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.md .mp-bagset__in {
+  text-align: left;
+  border-bottom: 1px solid var(--mp-outline);
+}
+
+.mp-bagset__step {
+  gap: 12px;
+}
+
+.mp-bagset__step .mp-onb-g {
+  flex: 1;
+  min-width: 0;
+}
+
+.mp-bagset .mp-bagset__seg {
+  padding: 0 var(--mp-gutter);
+}
+
+.mp-bagset__needs {
+  margin-top: 12px;
+  padding: 14px 16px;
+  gap: 10px;
+}
+
+.mp-bagset__needs-t {
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
+  font-weight: 600;
+  color: var(--mp-ink2);
+}
+
+.mp-bagset__needs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mp-bagset__need {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mp-bagset__need--pet {
+  padding-top: 12px;
+  border-top: 1px solid var(--mp-line);
+}
+
+.mp-bagset__fig {
+  font-size: calc(24 * var(--mp-px));
+  line-height: calc(28 * var(--mp-px));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-bagset__plus {
+  color: var(--mp-pined);
+}
+
+.mp-bagset__link {
+  color: var(--mp-pine);
+}
+
+.mp-bagset__error {
+  padding: 6px var(--mp-gutter) 0;
+}
+
+.mp-bagset__save:disabled {
+  opacity: 0.4;
+}
+
+.mp-bagset__save .mp-onb-nb__text {
+  font-weight: 600;
+}
+
+.mp-move__list {
+  max-height: min(60vh, 520px);
+  overflow-y: auto;
+}
+
+.mp-move__row {
+  gap: 12px;
+}
+
+.mp-move__row .mp-onb-g {
+  flex: 1;
+  min-width: 0;
+}

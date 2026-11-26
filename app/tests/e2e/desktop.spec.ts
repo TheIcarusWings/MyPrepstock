@@ -357,6 +357,8 @@ test('Expiring: row actions reachable with the keyboard, the batch pane and its 
     .getByTestId('expiring-row')
     .nth(3)
     .getAttribute('data-batch-id');
+  const rows = page.getByTestId('expiring-table').getByTestId('expiring-row');
+  const initial = await rows.count();
   await first.locator('a').click();
   await expect(page).toHaveURL(/\/tabs\/expiring\/[^/?]+(\?[^#]*)?$/);
   await expect(page.getByTestId('detail-pane')).toBeVisible();
@@ -366,12 +368,12 @@ test('Expiring: row actions reachable with the keyboard, the batch pane and its 
   await expect(page.getByTestId('undo-toast')).toHaveCount(1);
   await expect(page.getByTestId('undo-toast')).toContainText('Used');
   await expect(page.getByTestId('undo-toast')).not.toContainText('no longer');
+  // Wait for the list to settle after the first action before counting.
+  await expect(rows).toHaveCount(initial - 1);
   // A second action replaces the toast; the first stays done.
-  const rows = page.getByTestId('expiring-table').getByTestId('expiring-row');
-  const before = await rows.count();
   await rows.first().hover();
   await rows.first().getByTestId('row-used').click();
-  await expect(rows).toHaveCount(before - 1);
+  await expect(rows).toHaveCount(initial - 2);
   await expect(page.getByTestId('undo-toast')).toHaveCount(1);
   await expect(page.getByTestId('undo-toast')).toContainText('Used');
   await expect(page).toHaveURL(/\/tabs\/expiring(\?[^#]*)?$/);

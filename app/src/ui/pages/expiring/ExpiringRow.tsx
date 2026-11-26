@@ -5,6 +5,7 @@
 import { memo, useEffect, useRef, useState } from 'react';
 import type { MouseEvent, PointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../components/Icon';
 import { formatDate } from '../../../i18n/format';
 import { ExpiryBadge } from '../../components/ExpiryBadge';
 import { ExpIcon } from './icons';
@@ -35,6 +36,8 @@ export interface ExpiringRowProps {
   /** Quantity line ("2 of 5 packs · Pantry"), and the fill line of self-filled water. */
   detail: string;
   fillLine: string | null;
+  /** Go-bag G 8.4 rule 3: under All, a batch in a bag carries a tag (bag icon and its name). */
+  bagTag?: { name: string; label: string } | null;
   selfFilled: boolean;
   /** This row is swiped open. */
   revealed: boolean;
@@ -50,6 +53,7 @@ export const ExpiringRow = memo(function ExpiringRow({
   name,
   detail,
   fillLine,
+  bagTag = null,
   selfFilled,
   revealed,
   onReveal,
@@ -231,7 +235,15 @@ export const ExpiringRow = memo(function ExpiringRow({
           )}
           <span className="mp-exp-g">
             <span className="mp-exp-t">{name}</span>
-            <span className="mp-exp-d mp-num">{detail}</span>
+            <span className="mp-exp-d mp-num">
+              {detail}
+              {bagTag && (
+                <span className="mp-exp-bagtag" aria-label={bagTag.label} data-testid="expiring-bag-tag">
+                  <Icon name="bag" size={13} />
+                  <span aria-hidden="true">{bagTag.name}</span>
+                </span>
+              )}
+            </span>
             {fillLine !== null && <span className="mp-exp-d mp-num">{fillLine}</span>}
           </span>
           <span className="mp-exp-x">

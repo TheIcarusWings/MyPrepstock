@@ -3,10 +3,13 @@
     "name": "Portugalia",
     "basedOn": "Na podstawie zaleceń ANEPC.",
     "disclaimer": "MyPrepstock nie jest powiązany z ANEPC.",
-    "sourceTitle": "Trzęsienia ziemi: przygotuj się i chroń się (ulotka ANEPC, po portugalsku)"
+    "sourceTitle": "Trzęsienia ziemi: przygotuj się i chroń się (ulotka ANEPC, po portugalsku)",
+    "kitName": "Zestaw ANEPC",
+    "kitBasedOn": "Na podstawie „kit de emergência” ANEPC."
   },
   "custom": {
-    "name": "Inny / własny"
+    "name": "Inny / własny",
+    "kitName": "Zestaw podstawowy"
   },
   "essentials": {
     "water": {

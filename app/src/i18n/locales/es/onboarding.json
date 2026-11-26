@@ -80,5 +80,11 @@
     "imperial": "Imperiales",
     "remindersNote": "Los recordatorios se ofrecen más adelante, cuando guardes tu primer artículo con fecha de caducidad.",
     "finish": "Terminar configuración"
+  },
+  "prefs": {
+    "goBag": {
+      "label": "¿Tienes una mochila de emergencia?",
+      "sub": "Añade una Mochila de emergencia con un objetivo de 72 horas y la lista del kit."
+    }
   }
 }

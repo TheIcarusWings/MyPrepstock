@@ -58,7 +58,20 @@
     "deleteBody": "Aucun article n’y est rangé.",
     "deleteAction": "Supprimer",
     "moveTitle": "Déplacer {count, plural, one {son # lot} other {ses # lots}} vers…",
-    "moveNowhere": "Ajoutez d’abord un autre lieu, puis déplacez-y ses lots."
+    "moveNowhere": "Ajoutez d’abord un autre lieu, puis déplacez-y ses lots.",
+    "rowBags": "Emplacements et sacs d’urgence",
+    "detailBags": "{count, plural, one {# emplacement} other {# emplacements}} · {bags, plural, one {# sac} other {# sacs}}",
+    "sub": "Là où les choses sont rangées. Tout emplacement peut être un sac d’urgence.",
+    "atHome": "À la maison",
+    "bags": "Sacs d’urgence",
+    "addBag": "Ajouter un sac",
+    "batches": "{count, plural, one {# lot} other {# lots}}",
+    "nothingPacked": "rien de rangé pour l’instant",
+    "forPeople": "{target} pour {count, plural, one {# personne} other {# personnes}}",
+    "keptIn": "rangé : {place}",
+    "notCounted": "non compté à la maison",
+    "footBags": "Pour faire d’un emplacement un sac, ouvrez-le et activez « C’est un sac d’urgence ». Ses articles restent dans votre inventaire unique.",
+    "openA11y": "Modifier {name}"
   },
   "list": {
     "rename": "Renommer",
@@ -197,5 +210,110 @@
     "alertBody": "Cette action est irréversible. Les copies de sécurité automatiques de ce téléphone sont supprimées aussi.",
     "yes": "Oui, supprimer",
     "failed": "Impossible de tout supprimer. Réessayez."
+  },
+  "bag": {
+    "title": {
+      "edit": "Modifier le sac",
+      "new": "Nouveau sac",
+      "location": "Modifier l’emplacement",
+      "newLocation": "Nouvel emplacement"
+    },
+    "save": "Enregistrer",
+    "name": "Nom",
+    "keptIn": "Rangé",
+    "keptInPlaceholder": "Facultatif",
+    "flag": "C’est un sac d’urgence",
+    "flagFoot": "Un sac d’urgence est un emplacement que l’on peut prendre et emporter. Ses articles restent dans votre inventaire unique, avec les mêmes dates et rappels.",
+    "type": {
+      "title": "Type",
+      "a11y": "Type de sac",
+      "home": "Sac d’urgence à la maison",
+      "car": "Kit d’urgence pour la voiture",
+      "foot": "Un sac d’urgence à la maison compte dans la couverture de la maison, un kit pour la voiture non. Vous pouvez le changer sous Couverture de la maison."
+    },
+    "people": {
+      "title": "Pour qui",
+      "adults": "Adultes",
+      "children": "Enfants",
+      "count": "{count, plural, one {# personne} other {# personnes}}",
+      "inHousehold": "{count} dans le foyer",
+      "adultsA11y": "Adultes à qui ce sac est destiné",
+      "childrenA11y": "Enfants à qui ce sac est destiné",
+      "foot": "Par défaut : tout le foyer. Réduisez pour un sac personnel.",
+      "footPets": "Les animaux ne comptent que si vous les incluez."
+    },
+    "pets": {
+      "title": "Inclure les animaux",
+      "one": "{pet} · ajoute {water} d’eau et {food} de nourriture par jour",
+      "many": "{count} animaux · ajoutent {water} d’eau et {food} de nourriture par jour"
+    },
+    "target": {
+      "title": "Objectif",
+      "a11y": "Objectif du sac",
+      "h24": "24 h",
+      "h72": "72 h",
+      "d7": "7 jours",
+      "custom": "Autre",
+      "customLabel": "Heures",
+      "needs": "Ce sac a besoin, pour {duration}",
+      "water": "eau · {terms}",
+      "food": "nourriture · {perDay} kcal × {duration}",
+      "term": "{item} × {amount} × {duration}",
+      "petTerm": "+ {pet} {amount} × {duration}",
+      "petFood": "+ {pet} · {amount} × {duration}",
+      "petsFoot": "Avec les animaux inclus, la préparation du sac est la plus basse entre l’eau, la nourriture et {petFood}.",
+      "petFoodName": "{type, select, dog {la nourriture du chien} cat {la nourriture du chat} other {la nourriture des animaux}}",
+      "duration": {
+        "hours": "{count, plural, one {# heure} other {# heures}}",
+        "days": "{count, plural, one {# jour} other {# jours}}"
+      },
+      "stepperA11y": "Objectif en heures",
+      "fewer": "12 heures de moins",
+      "more": "12 heures de plus"
+    },
+    "checklist": {
+      "title": "Liste",
+      "row": "Liste du kit",
+      "preset": "{source} · {count}",
+      "none": "Aucune liste",
+      "viewSource": "Voir la source"
+    },
+    "home": {
+      "title": "Couverture de la maison",
+      "switch": "Compter la nourriture et l’eau de ce sac dans la couverture de la maison",
+      "footOnDefault": "Activé, par défaut pour un sac d’urgence à la maison : ses {water} et {kcal} comptent aussi pour l’objectif de {days} jours à la maison, et son matériel coche la liste de la maison. Désactivez-le pour un sac rangé dans la voiture ou au travail.",
+      "footOn": "Activé : ses {water} et {kcal} comptent aussi pour l’objectif de {days} jours à la maison, et son matériel coche la liste de la maison. Désactivez-le pour un sac rangé dans la voiture ou au travail.",
+      "footOffDefault": "Désactivé, par défaut pour un kit pour la voiture : sa nourriture, son eau et son matériel ne comptent que pour ce sac, car la voiture n’est peut-être pas à la maison quand vous en avez besoin. Activez-le si la voiture est toujours garée à la maison.",
+      "footOff": "Désactivé : sa nourriture, son eau et son matériel ne comptent que pour ce sac, car la voiture n’est peut-être pas à la maison quand vous en avez besoin. Activez-le si la voiture est toujours garée à la maison."
+    },
+    "weight": {
+      "title": "Poids",
+      "full": "Environ {mass} avec l’eau complétée jusqu’à l’objectif",
+      "packed": "Environ {mass} rangés pour l’instant",
+      "unknown": "{count, plural, one {# article sans poids} other {# articles sans poids}}",
+      "foot": "Une estimation : l’eau à 1 kg le litre, plus le poids de vos articles."
+    },
+    "stop": "Ne plus utiliser comme sac d’urgence",
+    "stopFoot": "Ses articles restent où ils sont, dans un emplacement normal.",
+    "stopConfirm": {
+      "title": "Ne plus utiliser « {name} » comme sac d’urgence ?",
+      "body": "Ses articles restent où ils sont, dans un emplacement normal. Réactivez « C’est un sac d’urgence » pour retrouver ses réglages.",
+      "action": "Ne plus utiliser"
+    },
+    "delete": "Supprimer l’emplacement",
+    "move": {
+      "title": "Déplacer des articles de la maison",
+      "into": "Vers « {bag} »",
+      "button": "{count, plural, =0 {Déplacer des articles} one {Déplacer # article} other {Déplacer # articles}}",
+      "none": "Rien à déplacer à la maison.",
+      "a11y": "{name} : combien déplacer",
+      "fewer": "Un de moins : {name}",
+      "more": "Un de plus : {name}",
+      "titleToBag": "Déplacer dans un sac"
+    },
+    "error": {
+      "people": "Un sac est pour au moins une personne.",
+      "save": "Enregistrement impossible. Réessayez."
+    }
   }
 }

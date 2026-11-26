@@ -17,7 +17,8 @@
     "allLocations": "Todos os locais",
     "sort": "Ordenar",
     "toComplete": "Só por completar",
-    "checklist": "Só itens da lista de essenciais"
+    "checklist": "Só itens da lista de essenciais",
+    "noWeight": "Sem peso"
   },
   "sort": {
     "name": "Nome",
@@ -37,7 +38,8 @@
     "selfFilled": "{name} (enchido em casa)",
     "batches": "{count, plural, one {# lote} other {# lotes}}",
     "noKcal": "sem kcal",
-    "toComplete": "Por completar"
+    "toComplete": "Por completar",
+    "batchesHere": "{here} de {total} lotes"
   },
   "badge": {
     "expired": "Expirado",
@@ -63,5 +65,13 @@
     "filtered": "Filtrado por {filters}.",
     "essentialMissing": "Consta da sua lista de essenciais como em falta.",
     "clear": "Limpar pesquisa e filtros"
+  },
+  "scope": {
+    "bagLinkHours": "{bag}: {covered} de {target} horas",
+    "bagLinkDays": "{bag}: {covered} de {target} dias",
+    "bagLinkSub": "Lista do kit {met} de {total} · {counted}",
+    "bagLinkSubNoKit": "{counted}",
+    "countsAtHome": "conta na cobertura de casa",
+    "notCountedAtHome": "não conta em casa"
   }
 }

@@ -37,5 +37,31 @@
   },
   "language": {
     "untranslated": "（未翻译）"
+  },
+  "bag": {
+    "icon": {
+      "a11y": "应急包"
+    },
+    "target": {
+      "hours": "{count}小时",
+      "days": "{count, plural, other {#天}}"
+    },
+    "type": {
+      "home": "家中应急包",
+      "car": "车载应急包"
+    },
+    "counted": "计入家中",
+    "notCounted": "不计入家中",
+    "moved": "{count, plural, other {已将#件物品移到“{bag}”}}"
+  },
+  "scope": {
+    "atHome": "在家",
+    "all": "全部",
+    "bags": "应急包",
+    "pick": {
+      "title": "显示"
+    },
+    "a11y": "显示储备情况",
+    "listA11y": "显示物品范围"
   }
 }

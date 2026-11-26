@@ -80,5 +80,11 @@
     "imperial": "Imperial",
     "remindersNote": "Reminders are offered later, when you save your first item with an expiry date.",
     "finish": "Finish setup"
+  },
+  "prefs": {
+    "goBag": {
+      "label": "Do you keep a go-bag?",
+      "sub": "Adds a Go-bag with a 72-hour target and the kit checklist."
+    }
   }
 }

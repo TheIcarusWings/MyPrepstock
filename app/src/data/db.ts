@@ -23,7 +23,8 @@ import type {
   Settings,
   StockEvent,
 } from '../domain/types';
-import { DB_NAME, SCHEMA_VERSION, STORES_V1 } from './schema';
+import { liftLocationV1toV2 } from './migrations/rows';
+import { DB_NAME, SCHEMA_VERSION, STORES_V1, STORES_V2 } from './schema';
 
 export interface SchemaVersionDef {
   version: number;
@@ -34,7 +35,23 @@ export interface SchemaVersionDef {
 }
 
 /** Every version ever shipped, oldest first. Never edit an entry; append a new one. */
-export const VERSIONS: readonly SchemaVersionDef[] = [{ version: 1, stores: STORES_V1 }];
+export const VERSIONS: readonly SchemaVersionDef[] = [
+  { version: 1, stores: STORES_V1 },
+  {
+    // Go-bags (T35, docs/design/go-bag.md G 2.3): the bag fields on every location, live and
+    // tombstoned. A deterministic lift: no updatedAt bump and no change-log row.
+    version: 2,
+    stores: STORES_V2,
+    upgrade: async (tx: Transaction) => {
+      await tx
+        .table('locations')
+        .toCollection()
+        .modify((row: Record<string, unknown>) => {
+          Object.assign(row, liftLocationV1toV2(row as unknown as Parameters<typeof liftLocationV1toV2>[0]));
+        });
+    },
+  },
+];
 
 export class PrepDb extends Dexie {
   declare household: Table<Household, string>;

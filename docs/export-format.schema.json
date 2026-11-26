@@ -565,6 +565,65 @@
         "sortOrder": {
           "type": "integer",
           "minimum": 0
+        },
+        "isBag": {
+          "type": "boolean"
+        },
+        "bagType": {
+          "type": "string",
+          "enum": [
+            "home",
+            "car"
+          ]
+        },
+        "keptIn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "targetHours": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 720
+        },
+        "people": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "adults",
+            "children"
+          ],
+          "properties": {
+            "adults": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "children": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            }
+          }
+        },
+        "includePets": {
+          "type": "boolean"
+        },
+        "countsTowardHome": {
+          "type": "boolean"
+        },
+        "checklist": {
+          "type": "string",
+          "enum": [
+            "preset",
+            "none"
+          ]
         }
       },
       "required": [
@@ -574,7 +633,15 @@
         "deletedAt",
         "nameKey",
         "name",
-        "sortOrder"
+        "sortOrder",
+        "isBag",
+        "bagType",
+        "keptIn",
+        "targetHours",
+        "people",
+        "includePets",
+        "countsTowardHome",
+        "checklist"
       ],
       "additionalProperties": false
     },

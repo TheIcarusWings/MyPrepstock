@@ -63,7 +63,8 @@
       "nothing": "Niente da importare",
       "restore": "Ripristina da questo backup",
       "importing": "Importazione…"
-    }
+    },
+    "bagSettings": "Le impostazioni dello zaino «{bag}» vengono dal file."
   },
   "result": {
     "done": "Importati {added} nuovi e {updated} aggiornati.",

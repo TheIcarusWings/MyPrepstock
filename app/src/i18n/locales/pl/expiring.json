@@ -20,7 +20,10 @@
   "row": {
     "selfFilled": "{name} (własna woda)",
     "ofTotal": "{quantity} z {total}",
-    "filled": "Napełniono {date} · wymiana co {months, plural, one {# miesiąc} few {# miesiące} many {# miesięcy} other {# miesiąca}}"
+    "filled": "Napełniono {date} · wymiana co {months, plural, one {# miesiąc} few {# miesiące} many {# miesięcy} other {# miesiąca}}",
+    "bagTag": {
+      "a11y": "W: {bag}"
+    }
   },
   "badge": {
     "daysAgo": "{count, plural, one {# dzień temu} few {# dni temu} many {# dni temu} other {# dnia temu}}",

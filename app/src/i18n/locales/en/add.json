@@ -110,7 +110,8 @@
     "usual": "Usual place",
     "new": "New location",
     "newLabel": "Name of the new place",
-    "newAdd": "Add"
+    "newAdd": "Add",
+    "bagTag": "Bag · {target}"
   },
   "saved": {
     "title": "Added",
@@ -164,7 +165,24 @@
       "kept": "{location} stays the usual place."
     },
     "scanNext": "Scan next",
-    "done": "Done"
+    "done": "Done",
+    "bag": {
+      "title": "Added to the {bag}",
+      "cover": {
+        "hours": "{bag}: {before} → {after} hours of {target}",
+        "days": "{bag}: {before} → {after} days of {target}"
+      },
+      "water": "Water {before} → {after} of {target} ({hours} h).",
+      "food": "Food {before} → {after} of {target} kcal ({hours} h).",
+      "limitNow": "{name} is now the limit at {hours} h",
+      "limitStill": "{name} is still the limit"
+    },
+    "home": {
+      "water": "Home water: {before} → {after} days",
+      "food": "Home food: {before} → {after} days",
+      "bagCounts": "{amounts}. The {bag} counts in home cover"
+    },
+    "scanNextInto": "Scan next into {bag}"
   },
   "details": {
     "title": "Add details",

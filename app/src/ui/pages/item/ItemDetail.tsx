@@ -3,7 +3,10 @@
 // product, its batches in use order and its History live (11.1), and writes only through the
 // operations (11.3): "Use 1 bottle" is `useStock`, Undo is `undo`. Render it inside an IonPage.
 import { IonButton, IonButtons, IonContent, IonHeader, IonToolbar } from '@ionic/react';
-import { useCallback, useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react';
+import { lazy, Suspense, useCallback, useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react';
+import { withNamespaces } from '../../../i18n';
+import { liveBags } from '../../../domain/bag';
+import { locationName } from './format';
 import { useTranslation } from 'react-i18next';
 import { formatNumber } from '../../../i18n/format';
 import type { Batch, Id } from '../../../domain/types';
@@ -29,6 +32,8 @@ import { ItemTiles, type WasValues } from './ItemTiles';
 import { SuggestionCard } from './SuggestionCard';
 import { UseCard } from './UseCard';
 import './ItemPage.css';
+
+const MoveSheet = lazy(() => withNamespaces(['settings'], () => import('../settings/MoveSheet')));
 
 export interface ItemDetailProps {
   productId: Id;
@@ -82,6 +87,8 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, pane 
   // The batch being edited, as it was when its row was tapped: the sheet keeps its values even if
   // the batch changes underneath it.
   const [editing, setEditing] = useState<Batch | null>(null);
+  /** Go-bag G 8.6: the batch of "Move to a bag…". */
+  const [moving, setMoving] = useState<Id | null>(null);
   const toastSeq = useRef(0);
 
   const showToast = useCallback((next: Omit<ToastState, 'id'>) => {
@@ -362,7 +369,29 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, pane 
         today={today}
         onClose={() => setEditing(null)}
         onDone={onBatchDone}
+        onMoveToBag={(batchId) => {
+          setEditing(null);
+          setMoving(batchId);
+        }}
       />
+      {moving && inventory && (() => {
+        const from = inventory.batches.find((b) => b.id === moving)?.locationId;
+        const bag = liveBags(inventory.locations).find((l) => l.id !== from);
+        return bag ? (
+          <Suspense fallback={null}>
+            <MoveSheet
+              bagId={bag.id}
+              preselectBatchId={moving}
+              onClose={() => setMoving(null)}
+              onMoved={(groupId, count, into) => {
+                setMoving(null);
+                const place = inventory.locations.find((l) => l.id === into);
+                showToast({ message: tc('bag.moved', { count, bag: place ? locationName(place) : '' }), groupId, was: null });
+              }}
+            />
+          </Suspense>
+        ) : null;
+      })()}
     </>
   );
 }

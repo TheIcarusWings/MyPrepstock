@@ -236,5 +236,11 @@
       "mass": "Damit es eingerechnet wird, oben das Gewicht von einem ergänzen – oder stattdessen die Energie von einem.",
       "volume": "Damit es eingerechnet wird, oben das Volumen von einem ergänzen – oder stattdessen die Energie von einem."
     }
+  },
+  "batch": {
+    "moveToBag": "In einen Rucksack verschieben…",
+    "inBag": {
+      "a11y": "In einem Rucksack"
+    }
   }
 }

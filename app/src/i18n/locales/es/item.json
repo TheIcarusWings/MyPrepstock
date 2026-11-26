@@ -236,5 +236,11 @@
       "mass": "Para contarlo, añade arriba el peso de uno, o bien la energía de uno.",
       "volume": "Para contarlo, añade arriba el volumen de uno, o bien la energía de uno."
     }
+  },
+  "batch": {
+    "moveToBag": "Mover a una mochila…",
+    "inBag": {
+      "a11y": "En una mochila"
+    }
   }
 }

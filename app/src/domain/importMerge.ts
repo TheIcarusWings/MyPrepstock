@@ -41,7 +41,7 @@ export interface ImportCounts {
 /** One row the plan writes; `delete` applies an imported tombstone. Dependency order is the array order. */
 export type MergeWrite =
   | { table: 'categories'; record: Category; op: 'put' }
-  | { table: 'locations'; record: Location; op: 'put' }
+  | { table: 'locations'; record: Location; op: 'put' | 'delete' }
   | { table: 'products'; record: Product; op: 'put' | 'delete' }
   | { table: 'batches'; record: Batch; op: 'put' | 'delete' }
   | { table: 'stockEvents'; record: StockEvent; op: 'put' }
@@ -96,6 +96,64 @@ export function isEmptyDevice(local: ImportData): boolean {
   const live = local.products.some((p) => p.deletedAt === null);
   const onboarded = local.settings.some((s) => s.deletedAt === null && s.onboardingCompletedAt !== null);
   return !live && !onboarded;
+}
+
+/* ------------------------------------------------------------------ locations and bags (G 6) */
+
+/** Location fields compared and copied as a whole row (name and every bag field together). */
+const LOCATION_FIELDS = [
+  'nameKey',
+  'name',
+  'sortOrder',
+  'isBag',
+  'bagType',
+  'keptIn',
+  'targetHours',
+  'people',
+  'includePets',
+  'countsTowardHome',
+  'checklist',
+] as const satisfies readonly (keyof Location)[];
+
+const BAG_FIELDS = ['isBag', 'bagType', 'keptIn', 'targetHours', 'people', 'includePets', 'countsTowardHome', 'checklist'] as const;
+
+const sameValue = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
+
+export interface LocationMerge {
+  /** Keep newest: imported rows matched by id that are later than the local row, applied whole. */
+  updates: Location[];
+  /** Of those, the bags whose bag settings change ("Bag settings for Go-bag come from the file."). */
+  bagSettings: Location[];
+  /** Imported tombstones of live local locations that are later than the local row (G 6 rule 4). */
+  tombstones: Location[];
+}
+
+/**
+ * G 6 rule 4, rows matched by id (a name-only match keeps the local row; a row with no match is
+ * inserted by `mapNamed`). Only for JSON files: a CSV carries no location rows of its own.
+ */
+export function locationMerge(source: ImportSource, local: ImportData): LocationMerge {
+  const out: LocationMerge = { updates: [], bagSettings: [], tombstones: [] };
+  if (source.kind !== 'json') return out;
+  const localById = new Map(local.locations.filter((l) => l.deletedAt === null).map((l) => [l.id, l]));
+  for (const row of source.data.locations) {
+    const here = localById.get(row.id);
+    if (!here) continue;
+    if (row.deletedAt !== null) {
+      if (row.deletedAt > here.updatedAt) out.tombstones.push(here);
+      continue;
+    }
+    if (LOCATION_FIELDS.every((f) => sameValue(row[f], here[f]))) continue;
+    if (row.updatedAt <= here.updatedAt) continue;
+    // The write path keeps live names unique: a name another location here already uses stays local.
+    const clash = row.name !== null && local.locations.some(
+      (l) => l.deletedAt === null && l.id !== row.id && l.name !== null && fold(l.name) === fold(row.name as string),
+    );
+    if (clash) continue;
+    out.updates.push({ ...row, deletedAt: null });
+    if ((row.isBag || here.isBag) && BAG_FIELDS.some((f) => !sameValue(row[f], here[f]))) out.bagSettings.push(here);
+  }
+  return out;
 }
 
 /* ------------------------------------------------------------------ matching */
@@ -383,6 +441,10 @@ export function classifyImport(
     conflicts: [],
     restoresSettings: source.kind === 'json' && isEmptyDevice(local),
   };
+  if (!preview.restoresSettings) {
+    const bags = locationMerge(source, local).bagSettings;
+    if (bags.length > 0) preview.bagSettings = bags.map((l) => ({ locationId: l.id, name: l.name, nameKey: l.nameKey }));
+  }
   for (const e of entries) {
     const here = e.local ?? e.deletedLocal;
     if (e.klass === 'new') preview.added.push({ name: e.imported.name });
@@ -424,6 +486,8 @@ export function buildImportPlan(
 
   for (const c of maps.newCategories) writes.push({ table: 'categories', record: c, op: 'put' });
   for (const l of maps.newLocations) writes.push({ table: 'locations', record: l, op: 'put' });
+  const locMerge = locationMerge(source, local);
+  if (rule === 'keepNewest') for (const l of locMerge.updates) writes.push({ table: 'locations', record: l, op: 'put' });
 
   // Local batch ids, so an inserted batch never takes the id of a live batch of another product.
   const liveLocalBatchIds = new Set(local.batches.filter((b) => b.deletedAt === null).map((b) => b.id));
@@ -607,9 +671,35 @@ export function buildImportPlan(
     reviewWrites.push({ table: 'kitReviews', record: r, op: 'put' });
   }
 
+  // G 6 rule 4: an imported location tombstone is applied (Keep newest) only when no live batch is
+  // left in that location once the rest of the plan has run. Products that kept it as their usual
+  // place are cleared, as deleting a location does (§4.5).
+  const locationWrites: MergeWrite[] = [];
+  if (rule === 'keepNewest' && locMerge.tombstones.length > 0) {
+    const finalBatches = new Map(local.batches.filter((b) => b.deletedAt === null).map((b) => [b.id, b]));
+    for (const w of [...batchWrites, ...tombstoneWrites]) {
+      if (w.table !== 'batches') continue;
+      if (w.op === 'delete' || w.record.deletedAt !== null) finalBatches.delete(w.record.id);
+      else finalBatches.set(w.record.id, w.record);
+    }
+    const plannedProducts = new Map<Id, Product>();
+    for (const w of [...productWrites, ...tombstoneWrites]) if (w.table === 'products') plannedProducts.set(w.record.id, w.record);
+    for (const loc of locMerge.tombstones) {
+      if ([...finalBatches.values()].some((b) => b.locationId === loc.id)) continue;
+      for (const p of local.products) {
+        if (p.deletedAt !== null || plannedProducts.has(p.id) || p.usualLocationId !== loc.id) continue;
+        locationWrites.push({ table: 'products', record: { ...p, usualLocationId: null }, op: 'put' });
+      }
+      for (const w of productWrites) {
+        if (w.table === 'products' && w.record.usualLocationId === loc.id) w.record = { ...w.record, usualLocationId: null };
+      }
+      locationWrites.push({ table: 'locations', record: loc, op: 'delete' });
+    }
+  }
+
   return {
     mode: 'merge',
-    writes: [...writes, ...productWrites, ...batchWrites, ...tombstoneWrites, ...eventWrites, ...reviewWrites],
+    writes: [...writes, ...productWrites, ...batchWrites, ...tombstoneWrites, ...eventWrites, ...reviewWrites, ...locationWrites],
     counts,
   };
 }

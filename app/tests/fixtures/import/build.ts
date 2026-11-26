@@ -110,7 +110,7 @@ export function fixtureBackup(): ExportFileV1 {
   return {
     format: 'myprepstock-backup',
     formatVersion: 1,
-    schemaVersion: 1,
+    schemaVersion: 2,
     appVersion: '1.0.0',
     kind: 'export',
     exportedAt: FIXTURE_EXPORTED_AT,
@@ -134,6 +134,24 @@ export function newerVersionBackup(): Record<string, unknown> {
   return { ...fixtureBackup(), schemaVersion: 99 };
 }
 
+/**
+ * The same backup as an app before go-bags wrote it (schema version 1: locations have no bag
+ * fields). Import lifts it with liftV1toV2 (docs/design/go-bag.md G 6 rule 2).
+ */
+export function v1Backup(): Record<string, unknown> {
+  const file = fixtureBackup();
+  const locations = file.data.locations.map((l) => ({
+    id: l.id,
+    createdAt: l.createdAt,
+    updatedAt: l.updatedAt,
+    deletedAt: l.deletedAt,
+    nameKey: l.nameKey,
+    name: l.name,
+    sortOrder: l.sortOrder,
+  }));
+  return { ...file, schemaVersion: 1, data: { ...file.data, locations } };
+}
+
 export const NOT_MYPREPSTOCK = { format: 'something-else', rows: [1, 2, 3] };
 
 export interface FixtureFile {
@@ -149,6 +167,7 @@ export function fixtureFiles(csv: string): FixtureFile[] {
     { name: 'fixture-inventory.csv', text: csv },
     { name: 'invalid-row.json', text: JSON.stringify(invalidRowBackup(), null, 2) + '\n' },
     { name: 'newer-version.json', text: JSON.stringify(newerVersionBackup(), null, 2) + '\n' },
+    { name: 'v1-backup.json', text: JSON.stringify(v1Backup(), null, 2) + '\n' },
     { name: 'corrupt.json', text: backup.slice(0, Math.floor(backup.length / 2)) },
     { name: 'not-myprepstock.json', text: JSON.stringify(NOT_MYPREPSTOCK, null, 2) + '\n' },
   ];

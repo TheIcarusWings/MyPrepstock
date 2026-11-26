@@ -3,7 +3,7 @@
 // needed (§8.9), merges or creates the batch (§8.6), writes the `add` event, remembers the location,
 // links a pending lookup (offline kind), and returns the AddResult the Saved screen shows.
 import { missingDetails, UNKNOWN_PRODUCT_DEFAULTS } from '../../domain/product';
-import { computeReadiness } from '../../domain/readiness';
+import { computeBagReadiness, computeHomeReadiness, isBagLocation, type BagReadiness } from '../../domain/bag';
 import { shouldAskUsualPlace } from '../../domain/stock';
 import {
   SETTINGS_ID,
@@ -35,6 +35,8 @@ export interface AddStockInput {
   expiry: ExpiryAnswer;
   quantity: number;
   locationId: Id;
+  /** A kit gap row: the checklist line a new product is linked to (go-bag G 8.1 item 3). */
+  essentialId?: string | null;
 }
 
 export type AddStockResult = AddResult & { groupId: Id };
@@ -54,6 +56,7 @@ export function addStockInputFromFlow(state: AddFlowState): AddStockInput {
     expiry: state.expiry,
     quantity: state.quantity,
     locationId: state.locationId,
+    essentialId: state.essentialId,
   };
 }
 
@@ -90,7 +93,7 @@ async function createProduct(input: AddStockInput): Promise<Product> {
     needsDetails: 0 as const,
     suggestionState: 'none' as const,
     petType: null,
-    essentialId: null,
+    essentialId: input.essentialId ?? null,
     notes: null,
   };
   if (input.kind === 'water') {
@@ -165,12 +168,38 @@ export async function addStock(input: AddStockInput): Promise<AddStockResult> {
     const after = await inventorySnapshot();
     const category = after.categories.find((c) => c.id === product.categoryId);
     const role = category?.role ?? 'other';
+    // G 5: a bag gets its own before/after line; the home line counts home-counted batches only and
+    // is left out when the chosen bag does not count toward home.
+    const bag = after.locations.find((l) => l.id === input.locationId);
+    const inBag = isBagLocation(bag) ? bag : null;
+    let bagCover: AddResult['bagCover'] = null;
+    if (inBag) {
+      const brief = (r: BagReadiness) => ({
+        coverHours: r.coverHours,
+        waterHours: r.water.hours,
+        foodHours: r.food.hours,
+        waterStock: r.water.stock,
+        foodStock: r.food.stock,
+        limiting: r.limiting,
+      });
+      const b0 = computeBagReadiness(inBag, { ...before, kit: [], today });
+      const b1 = computeBagReadiness(inBag, { ...after, kit: [], today });
+      bagCover = {
+        bagId: inBag.id,
+        before: brief(b0),
+        after: brief(b1),
+        targetHours: inBag.targetHours,
+        waterTarget: b1.water.target,
+        foodTarget: b1.food.target,
+        homeCounts: inBag.countsTowardHome,
+      };
+    }
     let coverLine: AddResult['coverLine'] = { type: 'unchanged' };
-    if (role === 'water' || role === 'food') {
+    if ((role === 'water' || role === 'food') && !(inBag && !inBag.countsTowardHome)) {
       if (category && missingDetails(product, category).length > 0) coverLine = { type: 'notCounted', role };
       else {
-        const r0 = computeReadiness({ ...before, today })[role];
-        const r1 = computeReadiness({ ...after, today })[role];
+        const r0 = computeHomeReadiness({ ...before, today })[role];
+        const r1 = computeHomeReadiness({ ...after, today })[role];
         coverLine = {
           type: role,
           daysBefore: r0.days,
@@ -195,6 +224,7 @@ export async function addStock(input: AddStockInput): Promise<AddStockResult> {
       coverLine,
       askUsualPlace: !newProduct && shouldAskUsualPlace({ kind: input.kind, usualLocationId: usualBefore, locationId: input.locationId }),
       firstDatedSave: dated && prePermissionShownAt === null,
+      bagCover,
     };
   });
 }
