@@ -509,3 +509,14 @@ Appendix A (§ Appendix A of `architecture.md`) with these changes, which follow
 | Moved | Fósforos: Go-bag → **Pantry** |
 
 Totals: **21 products, 27 batches** (Pantry 16, Garage 4, Go-bag 6, Bathroom 1); Go-bag batches: Água 0.5 L, Barras energéticas, Kit de primeiros socorros, Pilhas AA, Lanterna, Cópias de documentos. Expiring header "9 batches to act on in the next 90 days" (Appendix A's 8 plus Barras energéticas); tab badge still 3.
+
+## Owner decisions on the open questions (26 Nov 2026)
+
+1. **Split suggestion:** only **adults** count as people who carry the bag. The suggestion shows
+   when the estimated weight with water filled to target is over 10 kg per adult the bag is for.
+   For the canvas example (Hall bag, 27.6 kg, 2 adults: 13.8 kg each), the suggestion shows.
+2. **Upgrade:** when an existing user upgrades, the seeded "Go-bag" location becomes a bag
+   automatically, as specified, but only if it still exists and has not been renamed.
+3. **Design pass before the build:** the bag type control (home bag or car kit), the
+   "Include pets" switch and the weight row with the split suggestion get a short design pass
+   on the canvas first.
