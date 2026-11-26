@@ -150,3 +150,18 @@ With the parser's diacritic-insensitive matching, `eng` alone reads the Latin-sc
 - Tesseract4Android (Apache-2.0): https://github.com/adaptech-cz/Tesseract4Android — version mapping 4.8.0 = Tesseract 5.5.0 from the F-Droid listing of "OCR (Tesseract)": https://f-droid.org/packages/org.totschnig.ocr.tesseract/
 - PaddleOCR 3.0 technical report (PP-OCRv5): https://arxiv.org/abs/2507.05595 — PP-OCRv5 mobile rec ONNX: https://huggingface.co/PaddlePaddle/PP-OCRv5_mobile_rec_onnx
 - Not reachable from the research container (proxy refused): Google Maven, Hugging Face API, several blogs. The ML Kit dependency tree and the exact PP-OCRv5 file sizes were therefore not re-measured.
+
+## Owner decisions (26 Nov 2026)
+
+The owner accepted the recommendations:
+
+1. **Build the feature:** yes, after a field test with about 30 real label photos from the owner
+   (pending).
+2. **First-use download on the PWA:** accepted. It only happens on the first tap of "Read from
+   label", with the size shown first.
+3. **Android language data:** downloaded on first use, not bundled, and kept for offline use.
+4. **Scripts at launch:** the app language plus English. Others download when needed.
+5. **Hosting:** language packs are served from app.myprepstock.com. The privacy texts gain one
+   line about it.
+6. **iPhone:** the in-repo Apple Vision plugin ships from the start, so there is no download
+   on iPhone.
