@@ -28,7 +28,7 @@ const LANGS = {
   it: ['/it', 'it', 'it'], pl: ['/pl', 'pl', 'pl'], ru: ['/ru', 'ru', 'ru'], ja: ['/ja', 'ja', 'ja'], zh: ['/zh', 'zh-Hans', 'zh-Hans'],
 };
 const NATIVE = { en: 'English', pt: 'Português', es: 'Español', fr: 'Français', de: 'Deutsch', it: 'Italiano', pl: 'Polski', ru: 'Русский', ja: '日本語', zh: '简体中文' };
-const PAGES = ['', '/privacy', '/support', '/backpack'];
+const PAGES = ['', '/privacy', '/support', '/backpack', '/photos'];
 const url = (lang, page) => {
   const pre = LANGS[lang][0];
   return pre + page || '/';
@@ -151,8 +151,10 @@ for (const page of ['', '/privacy', '/support', '/backpack']) {
 for (const lang of ALL) {
   const { ctx, page: pg, tag } = await open(url(lang, ''), { width: 1440, height: 900 });
   const before = await pg.locator('[data-d="note"]').first().textContent();
+  // the house: open the pantry cupboard, then log the bottled water kept there
+  await pg.locator('[data-place="pantry"]').click();
   await pg.locator('[data-item="water"]').click();
-  await pg.waitForTimeout(1100);
+  await pg.waitForTimeout(1600);
   const after = await pg.locator('[data-d="note"]').first().textContent();
   const days = await pg.locator('[data-d="days"]').first().textContent();
   if (before === after) note(`${tag}: demo note did not change after adding an item`);

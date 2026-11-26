@@ -1,7 +1,7 @@
 // sitemap.xml with hreflang alternates for every language. Generated, so a new language is one line in i18n/index.ts.
 import { dicts, path, LANGS, SITE } from '../i18n';
 
-const PAGES = ['', 'privacy', 'support'] as const;
+const PAGES = ['', 'backpack', 'privacy', 'support'] as const;
 const abs = (p: string) => SITE + p;
 
 export function GET() {

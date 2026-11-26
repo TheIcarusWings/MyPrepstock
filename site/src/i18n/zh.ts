@@ -43,6 +43,13 @@ const zh: typeof en = {
     follow: '在 GitHub 上关注',
   },
 
+  where: {
+    label: '物资放在哪里',
+    home: '家里',
+    bag: '应急包',
+    note: '两个地方，一份库存：存放在家里的，和装在门边应急包里的。',
+  },
+
   hero: {
     eyebrow: '应急储备的库存工具',
     title: '一眼看清你的储备能撑多久。',
