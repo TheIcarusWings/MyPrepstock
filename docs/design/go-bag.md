@@ -2,7 +2,7 @@
 
 Status: spec for task T35, 26 Nov 2026. Binding in the same way as [`../architecture.md`](../architecture.md), which references it from §4.5, §6, §19 (T35) and §20 (Q19–Q25). Section numbers written as "§n" without a file name refer to `architecture.md`; "G n" refers to this document.
 
-Design source: canvas row **"Home and go-bag"** (artboards 29–36: Dashboard-Bag, Dashboard-Bag-Empty, Inventory-Bag, Add-7-Saved-Bag, Settings-Locations, Bag-Setup, Dashboard-Bag-Android, Bag-Setup-Android), plus the revised notes on Onboarding-Preferences, Dashboard, Inventory, Expiring, Kit-Review and Print-Sheet. Where the owner decisions of 26 Nov 2026 (G 13) differ from the canvas, the decisions win; every such difference is listed in G 12.
+Design source: canvas row **"Home and go-bag"** (artboards 29–36: Dashboard-Bag, Dashboard-Bag-Empty, Inventory-Bag, Add-7-Saved-Bag, Settings-Locations, Bag-Setup, Dashboard-Bag-Android, Bag-Setup-Android; and, from the design pass of 26 Nov 2026 (G 8.9), artboards 72–74: Dashboard-Bag-Car, Bag-Setup-Car, Bag-Setup-Pets), plus the revised notes on Onboarding-Preferences, Dashboard, Inventory, Expiring, Kit-Review and Print-Sheet. Where the owner decisions of 26 Nov 2026 (G 13) differ from the canvas, the decisions win; every such difference is listed in G 12.
 
 Contents: G 1 Model · G 2 Data model and migration · G 3 Domain · G 4 Worked examples · G 5 Operations · G 6 Export and import · G 7 Notifications and kit review · G 8 UI contract · G 9 Print · G 10 i18n · G 11 Tests · G 12 Differences from the canvas · G 13 Owner decisions · G 14 Task contract · Appendix B Fixture
 
@@ -334,7 +334,7 @@ Fixture: Appendix B (canvas sample with the go-bag, 24 Nov 2026). Settings: 3,00
 
 Shared rules: no placeholder or "coming soon" UI anywhere (Q24); every string from the files of G 10; numbers through `i18n/format`; the bag icon is the canvas bag glyph (`ui/components/icons`), never colour alone; touch targets 44/48 px; segments size to their label and wrap rather than truncate (§14.7 rule 6).
 
-### G 8.1 Dashboard (artboards 04, 05, 29, 30, 35; T8 owns the page, T35 extends it)
+### G 8.1 Dashboard (artboards 04, 05, 29, 30, 35, 72; T8 owns the page, T35 extends it)
 
 1. **Scope switch** under the title row, shown only while ≥ 1 live bag exists: a segmented control "At home | <bag> | <bag> …" (iOS: kit `seg`; Material: segmented buttons with a check on the selected one), then an icon button "+" (`aria-label` "Add a bag") that opens Bag setup as **New bag**. One to three bags: all segments visible; four or five: the row scrolls sideways; six or more: At home plus one "Bags" segment that opens a picker sheet. Each bag segment carries the bag icon.
 2. **At home** is today's Dashboard (§8.1–8.12) computed from `homeCountedBatches`, plus the meter notes of G 3.3.
@@ -342,7 +342,7 @@ Shared rules: no placeholder or "coming soon" UI anywhere (Q24); every string fr
 4. **Empty bag** (artboard 30): "Nothing packed yet", "0 of 72 hours covered", the three target rows (Water 0 of 18 L, Food 0 of 12,000 kcal, Kit checklist 0 of 11), then "Scan into Car kit" (add flow with the bag as the preset location), "Move items from home" (G 8.2 move sheet) and "Pack from the checklist" (the kit list as missing rows).
 5. Pull-to-refresh, the offline indicator and in-app reminders are unchanged and appear in both views.
 
-### G 8.2 Bag setup / edit (artboards 34, 36) — route `/tabs/settings/locations/:id` (edit) and `/tabs/settings/locations/new?bag=1` (new)
+### G 8.2 Bag setup / edit (artboards 34, 36, 73, 74) — route `/tabs/settings/locations/:id` (edit) and `/tabs/settings/locations/new?bag=1` (new)
 
 Order (canvas order, with the owner-decision additions marked ★):
 
@@ -386,6 +386,30 @@ One optional row in the Preferences step, under the target chips: switch **"Do y
 ### G 8.8 Kit review
 
 As G 7.2.
+
+### G 8.9 Design pass of 26 Nov 2026: bag type, Include pets, weight
+
+The three controls of owner decision 3 (end of this document) are drawn on the canvas row "Home and go-bag". Where the copy or layout in G 8.1–G 8.3, G 10 or G 14 differs from these artboards, **the artboards win**; the keys of G 10 keep their names and take the copy below.
+
+| Artboard (file) | What it draws |
+|---|---|
+| 29 `Dashboard-Bag` (revised) | hero badges; Weight block with the "no weight" link and the split suggestion showing; ANEPC kit labels |
+| 35 `Dashboard-Bag-Android` (revised) | the same in Material 3 |
+| 72 `Dashboard-Bag-Car` (new) | Car kit, 2 adults, 72 h: "Car kit" and "Not counted at home" badges; Weight block at rest (no suggestion) |
+| 34 `Bag-Setup` (revised) | Type control, single Include pets switch (off), Home cover default text, read-only Weight row |
+| 36 `Bag-Setup-Android` (revised) | the same in Material 3 |
+| 73 `Bag-Setup-Car` (new) | New bag with Type = Car kit: Home cover off by default, its foot text |
+| 74 `Bag-Setup-Pets` (new) | detail: Include pets on, and how the needs card changes |
+| 33 `Settings-Locations` (revised) | bag sub-lines start with the type; "not counted at home" |
+
+1. **Type** (G 8.2 item 3): segmented control with two segments, "Go-bag at home" (house icon; `bagType = 'home'`) and "Car kit" (car icon; `'car'`); Material: segmented buttons with the check on the selected one. Foot: "A go-bag at home counts toward home cover. A car kit doesn't. You can change that under Home cover." Choosing a segment sets `countsTowardHome` to the type default at once; the switch stays editable.
+2. **Home cover foot** (G 8.2 item 7), by state: on + home "On, the default for a go-bag at home: its 3 L and 2,700 kcal also count toward the 7-day home target, and its kit items tick the home checklist. Turn it off for a bag kept in the car or at work."; off + car "Off, the default for a car kit: its food, water and kit items count only for this bag, because the car may not be at home when you need them. Turn it on if the car is always parked at home."; the two non-default states use the same sentences without "the default for …".
+3. **Include pets** (G 8.2 item 4): the row title is always "Include pets"; the sub-line names what is added: "Dog · adds 1 L water and 250 g food a day" (one pet: its name, else its type), "2 pets · adds 1.3 L water and 310 g food a day" (several). Off by default; hidden when the household has no pets. Foot gains "Pets are left out unless you include them." When on, the needs card shows the pet terms marked with "+": "30 L · water · 3 people × 3 L × 3 days · + dog 1 L × 3 days" and a third figure "750 g · + dog food · 250 g × 3 days"; foot "With pets included, the bag's readiness is the lowest of water, food and dog food."
+4. **Hero badges** (G 8.1 item 3), under the name line: a type badge ("Go-bag at home" with the house icon, or "Car kit" with the car icon) and a neutral badge "Counted at home" / "Not counted at home" (from `countsTowardHome`, whatever the type). Text and icon, never colour alone. When not counted, the foot under "In this bag" reads "Not counted at home: this kit's food, water and kit items count only for the {bag}." in place of the home-cover line.
+5. **Weight block** (G 8.1 item 3, replacing the weight row copy there), third block of "In this bag": title "Weight", value "About 27.6 kg" (`fullG`), sub-line "With water filled to target. About 3.6 kg packed now." (`packedG`). When `unknownProducts` is not empty: a link "4 items have no weight" / "1 item has no weight" → the bag-scoped Inventory filtered to those products. Bag setup's read-only row (G 8.2 item 8) is one line: "About 27.6 kg with water filled to target" / "About 3.6 kg packed now · 4 items have no weight", foot "An estimate: water at 1 kg a litre, plus the weights on your items."
+6. **Split suggestion**: inside the Weight block when the estimated weight with water filled to target is over 10 kg per **adult** the bag is for (owner decision 1; canvas: 27.6 kg ÷ 2 adults = 13.8 kg). Copy: "That's about 13.8 kg for each adult. One bag per person would be easier to carry.", a link "Add another bag" (→ New bag) and a close button (`aria-label` "Dismiss this suggestion"). Neutral fill, info icon, no warning colour, no limit; it never blocks saving or packing. Dismissing hides it for that bag; it returns when the bag's people or target change (the owner can overrule this, see the report of the pass).
+7. **Kit gaps** follow G 12: the first three missing in kit order with the ANEPC labels, then "N more missing"; a `perPerson` line adds "one for each person" to "Missing".
+8. **Settings › Locations** (G 8.3): bag sub-lines read "Go-bag at home · 6 batches · 72 h for 3 people · in the Hall" and "Car kit · nothing packed yet · 72 h for 2 people · not counted at home".
 
 ---
 
@@ -457,7 +481,7 @@ Reference wording, en / pt-PT (Dashboard-PT note): "At home | Go-bag" / "Em casa
 | Missing kit rows "radio, whistle, cash, 5 more" | first three missing in kit order (medication, hygiene, clothes) | deterministic order; the canvas order was illustrative |
 | Car kit food 12,000 kcal for 2 adults | same | — |
 
-The Bag setup additions (type control, single pets switch, weight row) and the onboarding sub-line are not drawn: per `CLAUDE.md` a design pass on the canvas is needed before T35's UI is built (G 14).
+The Bag setup additions (type control, single pets switch, weight row), the Dashboard weight block with the split suggestion and the ANEPC labels are drawn in the design pass of 26 Nov 2026 (G 8.9; artboards 29, 33–36 revised, 72–74 new). The onboarding sub-line is still not drawn.
 
 ---
 
