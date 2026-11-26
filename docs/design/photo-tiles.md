@@ -216,3 +216,17 @@ and must be given to the virtualiser as a fixed size.
    backpack. Is that fine, or do you want a separate car-kit picture later?
 7. **Architecture.** Approving this replaces "hero moments only" in §13.6 with
    the tile rule above. Agreed?
+
+## Owner decisions (26 Nov 2026)
+
+All recommendations are accepted:
+
+1. **Spots:** the six spots are approved, including the Inventory group headers.
+2. **goBag photo:** cut from the existing original (`docs/site/gear-originals/go-bag.png`).
+   No new image is generated.
+3. **Toolbox:** keep the drawing for now. No new image.
+4. **Radio photo:** left out.
+5. **Food tile:** the tin photo.
+6. **Bags:** one go-bag photo for every bag, car kits included.
+7. **§13.6 rule:** "hero moments only" is replaced by "photos as tiles where they aid
+   recognition; never in rows, chips or buttons".
