@@ -110,8 +110,10 @@ describe('starting a review', () => {
       'Test torch and spare batteriesLanterna, Pilhas AA (8). Switch on for 10 seconds',
     );
     expect(text(check('essentials'))).toBe(
-      'Review the essentials checklist3 of 14 · missing: personal hygiene products, change of clothes and 7 more',
+      'Review the essentials checklist3 of 14 · missing: personal hygiene products, change of clothes and 7 moreAdd missing essentials',
     );
+    // add-essentials.md E 3 entry 5: the link beside the row opens the picker, At home.
+    expect(screen.getByTestId('kit-review-add-essentials')).toHaveAttribute('href', '/essentials');
   });
 
   it('is the same review when the screen is opened again, and its checks stay frozen', async () => {

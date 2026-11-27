@@ -23,7 +23,7 @@ import {
 import { testPreset } from '../../../../tests/fixtures/preset-test';
 import type { DueEntry, DueList } from '../../hooks/useReadiness';
 import type { AppMode } from '../../theme/mode';
-import { ADD_ROUTE, CHECKLIST_ROUTE, EXPIRING_ROUTE, NOT_COUNTED_ROUTE } from './destinations';
+import { ADD_ROUTE, ESSENTIALS_ROUTE, EXPIRING_ROUTE, NOT_COUNTED_ROUTE } from './destinations';
 import { DashboardView, type DashboardData } from './DashboardView';
 
 beforeAll(async () => {
@@ -228,7 +228,7 @@ describe('Dashboard, sample household, English (artboard Dashboard)', () => {
     ]);
     expect(text(rows[0]!)).toBe('Add 17.5 L of water For example 12 bottles of 1.5 L');
     expect(text(rows[1]!)).toBe('Add 5,320 kcal of food About one more day for your household');
-    expect(text(rows[2]!)).toBe('2 essentials missing Battery radio: 0 of 1 · Whistle: 0 of 1 6 of 8');
+    expect(text(rows[2]!)).toBe('Add 2 missing essentials Battery radio, Whistle 6 of 8');
     expect(text(rows[3]!)).toBe('2 food items not counted No kcal yet: Barras de cereais, Mel 500 g');
   });
 
@@ -339,7 +339,7 @@ describe('Dashboard, sample household, pt-PT (artboard Dashboard-PT)', () => {
     const rows = within(byId('gaps')).getAllByRole('link');
     expect(text(rows[0]!)).toBe('Juntar 17,5 L de água Por exemplo, 12 garrafas de 1,5 L');
     expect(text(rows[1]!)).toBe('Juntar 5 320 kcal de comida Cerca de mais um dia para o seu agregado');
-    expect(text(rows[2]!)).toBe('Faltam 2 essenciais Rádio a pilhas: 0 de 1 · Apito: 0 de 1 6 de 8');
+    expect(text(rows[2]!)).toBe('Adicionar 2 essenciais em falta Rádio a pilhas, Apito 6 de 8');
     expect(text(rows[3]!)).toBe('2 alimentos não contados Sem kcal: Barras de cereais, Mel 500 g');
     const expiring = screen.getAllByTestId('expiring-row').map(text);
     expect(expiring[0]).toBe('Expirado Paracetamol 500 mg há 24 dias · Casa de banho');
@@ -489,7 +489,7 @@ describe('S1: nothing added yet', () => {
 });
 
 describe('navigation', () => {
-  it('gap rows: water and food go to the add flow, essentials to the checklist, not counted to the filtered inventory', () => {
+  it('gap rows: water and food go to the add flow, essentials to the picker, not counted to the filtered inventory', () => {
     const onNavigate = vi.fn();
     renderView(build(), 'ios', { onNavigate });
     for (const id of ['gap-water', 'gap-food', 'gap-essentials', 'gap-notCounted']) {
@@ -498,7 +498,7 @@ describe('navigation', () => {
     expect(onNavigate.mock.calls.map((c) => c[0])).toEqual([
       ADD_ROUTE,
       ADD_ROUTE,
-      CHECKLIST_ROUTE,
+      ESSENTIALS_ROUTE,
       NOT_COUNTED_ROUTE,
     ]);
   });

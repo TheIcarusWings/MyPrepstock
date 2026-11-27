@@ -86,11 +86,10 @@ describe('Dashboard page, sample household', () => {
     await renderDashboard('ios', { seed: 'sample' });
     const row = await screen.findByTestId('gap-essentials');
     // The fixture links the first-aid kit, paracetamol (usual medication) and the torch to Portugal
-    // preset lines: 3 of 14 are met. Water and food are unmet lines of the checklist but have their
-    // own rows, so 9 are listed (radio, whistle and the phone power bank among them).
-    expect(text(row)).toMatch(/^9 essentials missing\s?Personal hygiene products: 0 of 1 · /);
-    expect(text(row)).toMatch(/Radio: 0 of 1 · Whistle: 0 of 1 · Phone power bank: 0 of 1 · /);
-    expect(text(row)).toMatch(/Fire extinguisher: 0 of 1\s?3 of 14$/);
+    // preset lines: 3 of 14 are met. add-essentials.md E 3 entry 1: the row is the action, and its
+    // count is every unmet line (water and food included), the picker's "still to add"; the names
+    // are the first three gear lines.
+    expect(text(row)).toMatch(/^Add 11 missing essentials\s?Personal hygiene products, Change of clothes, Radio and 8 more\s?3 of 14$/);
     expect(text(row)).not.toMatch(/water|food/i);
     expect(text(screen.getByTestId('gap-count'))).toBe('4 gaps');
     const rows = within(screen.getByTestId('gaps')).getAllByRole('link');
@@ -111,12 +110,12 @@ describe('Dashboard page, sample household', () => {
     expect(found.map((el) => el.dataset['productId']).sort()).toEqual(['p_barras', 'p_mel']);
   });
 
-  it('"essentials missing" opens Inventory with the checklist items only', async () => {
+  it('"Add 11 missing essentials" opens the essentials picker, At home', async () => {
     await renderDashboard('ios', { seed: 'sample' });
     fireEvent.click(await screen.findByTestId('gap-essentials'));
-    await screen.findByTestId('page-inventory');
-    await waitFor(() => expect(screen.getByTestId('filter-count')).toHaveTextContent('1'));
-    await waitFor(() => expect(screen.getAllByTestId('inventory-row')).toHaveLength(3));
+    await screen.findByTestId('page-essentials');
+    expect(window.location.pathname).toBe('/essentials');
+    expect(window.location.search).toBe('');
   });
 
   it('"See all 8" opens the Expiring tab', async () => {
@@ -157,7 +156,7 @@ describe('Offline indicator (O1)', () => {
 });
 
 describe('Dashboard page, nothing added yet (S1)', () => {
-  it('shows the empty state; the checklist button creates the placeholders and opens the list', async () => {
+  it('shows the empty state; the checklist button opens the picker and creates nothing', async () => {
     await renderDashboard('ios');
     const headline = await screen.findByTestId('headline');
     expect(text(headline)).toBe('Nothing added yet');
@@ -167,11 +166,9 @@ describe('Dashboard page, nothing added yet (S1)', () => {
     expect(text(screen.getByTestId('empty-targets'))).toContain('0 of 28,000 kcal');
 
     fireEvent.click(screen.getByTestId('empty-checklist'));
-    // The list is the inventory tab filtered to the checklist items: the new placeholders.
-    await screen.findByTestId('page-inventory');
-    expect(window.location.pathname).toBe('/tabs/inventory');
-    await waitFor(() => expect(screen.getByTestId('filter-count')).toHaveTextContent('1'));
-    expect((await screen.findAllByTestId('inventory-row')).length).toBeGreaterThan(0);
+    // add-essentials.md E 16 Q2: the picker opens; no placeholder product is created.
+    await screen.findByTestId('page-essentials');
+    expect(window.location.pathname).toBe('/essentials');
   });
 });
 
