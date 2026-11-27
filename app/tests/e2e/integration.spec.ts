@@ -57,6 +57,12 @@ async function addWater(page: Page): Promise<void> {
       petType: null,
       essentialId: null,
       notes: null,
+      // Schema version 3 (docs/design/label-check.md §5.1): typed on this phone, not checked yet.
+      sizeSource: 'user',
+      energySource: null,
+      massKind: null,
+      checkedAt: null,
+      dismissedFlags: [],
     };
     const batch = (id: string, locationId: string, quantity: number, expiryDate: string) => ({
       ...sync(id),
@@ -128,7 +134,7 @@ test('empty database: onboarding (Portugal), Dashboard, Inventory, Água mineral
   const quantity = page.getByTestId('tile-quantity');
   await expect(quantity).toContainText('18');
 
-  await page.getByRole('button', { name: 'Use 1 bottle' }).click();
+  await page.getByRole('button', { name: 'Use 1 bottle', exact: true }).click();
   const toast = page.getByTestId('undo-toast');
   await expect(toast).toContainText('Used 1 × Água mineral 1.5 L');
   await expect(quantity).toContainText('17');

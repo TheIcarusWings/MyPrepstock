@@ -44,6 +44,8 @@ async function addDatedItem(page: Page) {
   await page.getByTestId('add-name').fill('Leite meio-gordo');
   await page.getByTestId('add-continue').click();
   await page.getByTestId('cat-cat_food').click();
+  // The label check (docs/design/label-check.md §3.1): no size or kcal for this item, so Skip.
+  await page.getByTestId('chk-skip').click();
   await page.getByTestId('exact-toggle').click();
   const target = inThreeDays();
   // The month pager starts on next year.

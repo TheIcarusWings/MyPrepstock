@@ -35,7 +35,7 @@ for (const mode of ['ios', 'md'] as const) {
     await expect(counted).toContainText('2,300');
     await expect(page.getByTestId('use-helper')).toContainText('Taken from the oldest batch first: Pantry');
 
-    await page.getByRole('button', { name: 'Use 1 can' }).click();
+    await page.getByRole('button', { name: 'Use 1 can', exact: true }).click();
     const toast = page.getByTestId('undo-toast');
     await expect(toast).toContainText('Used 1 × Atum em azeite 120 g');
     await expect(quantity).toContainText('9');
@@ -62,7 +62,7 @@ test('item detail: the Undo toast goes away after about 6 seconds', async ({ pag
   await page.goto(`${FLAGS}/?seed=sample&fake=off`);
   await expect(page.getByTestId('page-dashboard')).toBeVisible();
   await page.goto(`${FLAGS}/tabs/inventory/p_atum?fake=off`);
-  await page.getByRole('button', { name: 'Use 1 can' }).click();
+  await page.getByRole('button', { name: 'Use 1 can', exact: true }).click();
   const toast = page.getByTestId('undo-toast');
   await expect(toast).toBeVisible();
   const shown = Date.now();
