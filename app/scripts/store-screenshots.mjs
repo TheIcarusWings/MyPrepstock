@@ -1,20 +1,28 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Store screenshots (T23): App Store 6.9" (1320 x 2868) and Android / Zapstore phone (1080 x 2400),
-// one set per language, each with a caption band above the screen.
+// Store screenshots (T23, T34): App Store 6.9" (1320 x 2868) and Android / Zapstore phone
+// (1080 x 2400), one set of six per language (all ten), each with a caption band above the screen.
 //
-// The screens come from the real app: the test-flag build (VITE_TEST_FLAGS=1) with the sample
-// household (`?seed=sample`), the clock frozen on the fixture's day (tests/e2e/clock.ts) and the
-// Open Food Facts transport faked (`fake=off`), so nothing leaves localhost. iOS sets use the iOS
-// mode of the app, Android sets the Material mode. No device frame is drawn: the screen is shown
-// as a plain rounded card on the pine background.
+// The screens come from the real app: the test-flag build (VITE_TEST_FLAGS=1) with the
+// store-screenshot household (`?seed=store`: the go-bag fixture with the product names of
+// tests/fixtures/store/names.json in the set's language), the clock frozen on the fixture's day
+// (tests/e2e/clock.ts) and the Open Food Facts transport faked (`fake=off`), so nothing leaves
+// localhost. The browser locale is the language's own, so dates and numbers are formatted as that
+// phone would show them. iOS sets use the iOS mode of the app, Android sets the Material mode. No
+// device frame and no status bar are drawn: the screen is a plain rounded card on the pine
+// background.
 //
-// Usage:  node scripts/store-screenshots.mjs [--no-build] [--lang=en,pt-PT] [--platform=ios,android]
-//   PW_CHROMIUM_PATH selects the browser; STORE_SHOTS_PORT the preview port (default 4184).
-// Output: ../docs/release/screenshots/{ios,android}/{language}/NN-name.png (opaque PNG, no alpha).
-// To add a language (T34): add its captions to CAPTIONS and pass it in --lang; the build must
-// include it (VITE_LANGS).
+// Captions: scripts/store-captions.json (one block per language). Sample text: names.json above.
+// Output folders use the App Store Connect codes of docs/release/app-store-metadata/ (es-ES,
+// fr-FR, de-DE; the others are the app's own codes).
+//
+// Usage:  node scripts/store-screenshots.mjs [--no-build] [--lang=en,de] [--platform=ios,android]
+//   --lang takes app language codes. PW_CHROMIUM_PATH selects the browser; STORE_SHOTS_PORT the
+//   preview port (default 4184).
+// Fonts: Japanese and Chinese need Noto Sans CJK installed (Debian/Ubuntu: fonts-noto-cjk and
+//   fonts-noto-cjk-extra); the script stops if it is missing rather than draw them in a fallback.
+// Output: ../docs/release/screenshots/{ios,android}/{folder}/NN-name.png (opaque PNG, no alpha).
 import { spawn, spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
@@ -27,9 +35,28 @@ const base = `http://localhost:${port}`;
 
 /** The day the sample household is anchored to (tests/e2e/clock.ts). */
 const FROZEN_NOW = new Date('2026-11-24T10:00:00');
-/** Água mineral 1,5 L: two batches in the sample household. */
-const SAMPLE_BARCODE = '5601045300150';
+/** The scanned six-pack of the label check (services/off/fixtures.fake.ts). */
+const SCANNED_BARCODE = '5601045399984';
+/** Mineral water 1.5 L: three batches in three places. */
 const SAMPLE_PRODUCT = 'p_agua15';
+
+/**
+ * The ten languages in store order: the app's code, the output folder (App Store Connect's code)
+ * and the browser locale, which is what dates and numbers follow. English uses en-GB (day-month
+ * order, like the app's own dates).
+ */
+const LANGUAGES = [
+  { code: 'en', folder: 'en', locale: 'en-GB' },
+  { code: 'pt-PT', folder: 'pt-PT', locale: 'pt-PT' },
+  { code: 'es', folder: 'es-ES', locale: 'es-ES' },
+  { code: 'fr', folder: 'fr-FR', locale: 'fr-FR' },
+  { code: 'de', folder: 'de-DE', locale: 'de-DE' },
+  { code: 'it', folder: 'it', locale: 'it-IT' },
+  { code: 'pl', folder: 'pl', locale: 'pl-PL' },
+  { code: 'ru', folder: 'ru', locale: 'ru-RU' },
+  { code: 'ja', folder: 'ja', locale: 'ja-JP', cjk: 'Noto Sans CJK JP' },
+  { code: 'zh-Hans', folder: 'zh-Hans', locale: 'zh-CN', cjk: 'Noto Sans CJK SC' },
+];
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((a) => {
@@ -64,25 +91,19 @@ const PLATFORMS = {
   },
 };
 
-/** One caption per screen and language: two lines at most at the sizes above (`\n` forces a break). */
-const CAPTIONS = {
-  en: {
-    dashboard: 'Know how many days you’re covered',
-    add: 'Add supplies in a few taps',
-    expiring: 'See what expires next',
-    item: 'Every batch, place and date',
-    kitReview: 'A calm kit check, twice a year',
-    privacy: 'No account. No tracking.\nWorks offline.',
-  },
-  'pt-PT': {
-    dashboard: 'Saiba para quantos dias está coberto',
-    add: 'Adicione mantimentos em poucos toques',
-    expiring: 'Veja o que expira a seguir',
-    item: 'Cada lote, com local e validade',
-    kitReview: 'Uma revisão tranquila, duas vezes por ano',
-    privacy: 'Sem conta. Sem rastreio.\nFunciona offline.',
-  },
-};
+/** One caption per screen and language (store-captions.json): two lines at most. */
+const CAPTIONS = JSON.parse(readFileSync(join(root, 'scripts/store-captions.json'), 'utf8'));
+
+/** Scrolls the visible page's content to `top`. */
+async function scrollTo(page, top = 0) {
+  await page.evaluate(async (y) => {
+    const content = [...document.querySelectorAll('ion-content')].find((c) =>
+      c.closest('.ion-page:not(.ion-page-hidden)'),
+    );
+    const el = await content?.getScrollElement?.();
+    el?.scrollTo(0, y);
+  }, top);
+}
 
 /** The screens, in store order. Each `go` leaves the page ready to be captured. */
 const SCREENS = [
@@ -91,32 +112,22 @@ const SCREENS = [
     go: async () => {},
   },
   {
-    name: 'add',
+    // A scanned six-pack: the check card asks whether the size is one bottle or the whole pack.
+    name: 'labelCheck',
+    file: 'label-check',
     go: async (page, { mode }) => {
       await page.getByTestId(mode === 'ios' ? 'tab-scan' : 'scan-fab').click();
       await page.getByTestId('page-scan').waitFor();
       await page.getByTestId('scan-manual').click();
       const form = page.getByTestId('manual-entry-form');
-      await form.locator('input').fill(SAMPLE_BARCODE);
+      await form.locator('input').fill(SCANNED_BARCODE);
       await form.locator('button[type=submit]').click();
       // The fixture's barcode has a non-standard check digit: "Use it anyway".
       const anyway = form.locator('button[type=button]');
       await Promise.race([anyway.waitFor(), page.getByTestId('found-next').waitFor()]);
       if (await anyway.isVisible()) await anyway.click();
-      await page.getByTestId('found-next').click(); // "Yes, add more"
-      await page.getByTestId('quick-plus12').click(); // expiry: +1 yr
-      await page.getByTestId('pack-12').click(); // 12 bottles
-      await page.getByTestId('qty-done').click();
-      await page.getByTestId('add-saved').waitFor(); // Saved, with the merge line
-      // On a phone the first dated item offers reminders; "Not now" leaves Saved in view.
-      const notNow = page.getByTestId('prepermission-not-now');
-      if (
-        await notNow.waitFor({ timeout: 2500 }).then(
-          () => true,
-          () => false,
-        )
-      )
-        await notNow.click();
+      await page.getByTestId('found-next').click(); // "Yes, add it"
+      await page.locator('[data-testid^="chk-flag-"]').first().waitFor();
     },
   },
   {
@@ -135,13 +146,13 @@ const SCREENS = [
     },
   },
   {
-    name: 'kitReview',
-    file: 'kit-review',
-    go: async (page, { query }) => {
-      await page.goto(`${base}/kit-review?${query}`);
-      await page.getByTestId('page-kit-review').waitFor();
-      // A review in progress: the first three checks ticked.
-      for (let i = 0; i < 3; i++) await page.getByTestId('kit-check-tick').nth(i).click();
+    name: 'goBag',
+    file: 'go-bag',
+    go: async (page) => {
+      // The Dashboard scope: At home, then the go-bag.
+      await page.getByTestId('page-dashboard').getByRole('radio').nth(1).click();
+      await page.getByTestId('bag-headline').waitFor();
+      await scrollTo(page, 0);
     },
   },
   {
@@ -149,9 +160,10 @@ const SCREENS = [
     go: async (page) => {
       await page.getByTestId('tab-settings').click();
       await page.getByTestId('page-settings').waitFor();
+      // The privacy statement and the lookup switch at the foot of the screen, "Your data" above.
       await page
         .getByTestId('privacy-text')
-        .evaluate((node) => node.scrollIntoView({ block: 'center' }));
+        .evaluate((node) => node.closest('.mp-onb-grp')?.scrollIntoView({ block: 'end' }));
     },
   },
 ];
@@ -187,6 +199,7 @@ async function waitForServer() {
 
 /** Opens the app with the sample household in a fresh browser context and captures one screen. */
 async function capture(browser, platform, language, screen) {
+  const { code, locale } = language;
   const spec = PLATFORMS[platform];
   const context = await browser.newContext({
     viewport: spec.viewport,
@@ -194,15 +207,14 @@ async function capture(browser, platform, language, screen) {
     isMobile: true,
     hasTouch: true,
     colorScheme: 'light',
-    // The browser locale some dates follow; English uses day-month order like the app's own dates.
-    locale: language === 'en' ? 'en-GB' : language,
+    locale,
   });
   const page = await context.newPage();
   await page.clock.setFixedTime(FROZEN_NOW);
   await page.addInitScript(() => window.localStorage.setItem('mp.appearance', 'light'));
-  // `lang` sets the app language at start-up (src/devFlags.ts); the sample household is English.
-  const query = `fake=off,platform&platform=${platform}&mode=${spec.mode}&lang=${language}`;
-  await page.goto(`${base}/?seed=sample&${query}`);
+  // `lang` sets the app language at start-up (src/devFlags.ts) and names the household.
+  const query = `fake=off,platform&platform=${platform}&mode=${spec.mode}&lang=${code}`;
+  await page.goto(`${base}/?seed=store&${query}`);
   await page.getByTestId('page-dashboard').waitFor();
   await page.getByTestId('dashboard').waitFor();
   await screen.go(page, { mode: spec.mode, query });
@@ -217,25 +229,30 @@ const font = readFileSync(join(root, 'public/fonts/inter-latin-wght.woff2')).toS
 const fontExt = readFileSync(join(root, 'public/fonts/inter-latin-ext-wght.woff2')).toString(
   'base64',
 );
+const fontCyrillic = readFileSync(join(root, 'public/fonts/inter-cyrillic-wght.woff2')).toString(
+  'base64',
+);
 
 /** Lays the screen out under its caption on the store canvas and returns an opaque PNG. */
-async function compose(browser, platform, caption, shot) {
+async function compose(browser, platform, language, caption, shot) {
   const spec = PLATFORMS[platform];
   const { width, height } = spec.canvas;
   const image = decodePng(shot);
   const shotHeight = Math.round((image.height * spec.shotWidth) / image.width);
   const band = height - shotHeight - spec.bottom;
   const page = await browser.newPage({ viewport: spec.canvas, deviceScaleFactor: 1 });
-  await page.setContent(`<!doctype html><html><head><style>
+  await page.setContent(`<!doctype html><html lang="${language.code}"><head><style>
     @font-face { font-family: Inter; font-weight: 100 900; src: url(data:font/woff2;base64,${font}) format('woff2'); }
     @font-face { font-family: InterExt; font-weight: 100 900; src: url(data:font/woff2;base64,${fontExt}) format('woff2'); }
+    @font-face { font-family: InterCyrillic; font-weight: 100 900; src: url(data:font/woff2;base64,${fontCyrillic}) format('woff2'); }
     html, body { margin: 0; }
     body { width: ${width}px; height: ${height}px; background: #0F5C4D; overflow: hidden;
-      font-family: Inter, InterExt, sans-serif; -webkit-font-smoothing: antialiased; }
+      font-family: Inter, InterExt, InterCyrillic, ${language.cjk ? `'${language.cjk}', ` : ''}sans-serif; -webkit-font-smoothing: antialiased; }
     .band { height: ${band}px; display: flex; align-items: center; justify-content: center;
       padding: ${Math.round(band * 0.08)}px ${Math.round(width * 0.09)}px 0; box-sizing: border-box; }
     h1 { margin: 0; color: #FFFFFF; font-size: ${spec.captionSize}px; line-height: 1.14; font-weight: 700;
-      letter-spacing: -0.022em; text-align: center; text-wrap: balance; white-space: pre-line; }
+      letter-spacing: ${language.cjk ? '0' : '-0.022em'}; text-align: center; text-wrap: balance; white-space: pre-line;
+      ${language.cjk ? 'line-height: 1.26; word-break: keep-all; line-break: strict;' : ''} }
     img { display: block; margin: 0 auto; width: ${spec.shotWidth}px; height: ${shotHeight}px;
       border-radius: ${spec.radius}px; box-shadow: 0 0 0 2px rgba(255,255,255,.14), 0 30px 80px rgba(4,30,25,.45); }
   </style></head><body>
@@ -258,10 +275,27 @@ async function compose(browser, platform, caption, shot) {
   return encodePng(png, { alpha: false });
 }
 
-const languages = list(args.lang, ['en', 'pt-PT']);
+const wanted = list(
+  args.lang,
+  LANGUAGES.map((l) => l.code),
+);
+const languages = wanted.map((code) => {
+  const language = LANGUAGES.find((l) => l.code === code);
+  if (!language) throw new Error(`unknown language "${code}"`);
+  for (const screen of SCREENS) {
+    if (!CAPTIONS[code]?.[screen.name]) {
+      throw new Error(`no "${screen.name}" caption for "${code}": add it to store-captions.json`);
+    }
+  }
+  return language;
+});
 const platforms = list(args.platform, ['ios', 'android']);
-for (const language of languages) {
-  if (!CAPTIONS[language]) throw new Error(`no captions for "${language}": add them to CAPTIONS`);
+for (const { cjk } of languages) {
+  if (!cjk) continue;
+  const found = spawnSync('fc-list', [cjk, 'family'], { encoding: 'utf8' });
+  if (found.status !== 0 || !found.stdout.includes(cjk)) {
+    throw new Error(`the font "${cjk}" is not installed (fonts-noto-cjk, fonts-noto-cjk-extra)`);
+  }
 }
 
 if (!args['no-build']) build();
@@ -288,16 +322,24 @@ try {
   });
   for (const platform of platforms) {
     for (const language of languages) {
-      const outDir = join(outRoot, platform, language);
+      const outDir = join(outRoot, platform, language.folder);
       mkdirSync(outDir, { recursive: true });
+      // A full set replaces the folder, so a renamed screen leaves no stale file behind.
+      for (const old of readdirSync(outDir)) if (old.endsWith('.png')) rmSync(join(outDir, old));
       for (const [index, screen] of SCREENS.entries()) {
         const shot = await capture(browser, platform, language, screen);
         const file = `${String(index + 1).padStart(2, '0')}-${screen.file ?? screen.name}.png`;
         writeFileSync(
           join(outDir, file),
-          await compose(browser, platform, CAPTIONS[language][screen.name], shot),
+          await compose(
+            browser,
+            platform,
+            language,
+            CAPTIONS[language.code][screen.name],
+            shot,
+          ),
         );
-        console.log(`${platform}/${language}/${file}`);
+        console.log(`${platform}/${language.folder}/${file}`);
       }
     }
   }
