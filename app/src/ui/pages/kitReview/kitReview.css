@@ -350,3 +350,21 @@
   align-self: stretch;
   margin-top: 24px;
 }
+
+/* add-essentials.md E 3 entry 5 (artboard 79): "Add missing essentials" under the essentials check. */
+.mp-kr-row:has(.mp-kr-add) {
+  flex-wrap: wrap;
+}
+
+.mp-kr-add {
+  flex: 1 0 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  margin-top: -10px;
+  padding: 0 16px 6px 56px;
+  color: var(--mp-pine);
+  font-weight: 600;
+  text-decoration: none;
+}

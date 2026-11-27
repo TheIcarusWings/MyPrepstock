@@ -14,7 +14,7 @@ import {
   type LinkCandidate,
   type LinkCandidates,
 } from '../../../domain/essentialsPicker';
-import type { EssentialItem, EssentialStatus, Id, LiveBag, Location, Product, Readiness } from '../../../domain/types';
+import type { EssentialItem, EssentialStatus, LiveBag, Location, Product, Readiness } from '../../../domain/types';
 import { formatDays, formatKcal, formatNumber, formatQuantity, formatVolume } from '../../../i18n/format';
 import enPresets from '../../../i18n/locales/en/presets.json';
 import { addKindPath, scanPath } from '../../../routes';
@@ -169,4 +169,3 @@ export function usePickerModel(bagId: string | null): PickerModel | undefined {
 export const hasCandidates = (row: Pick<LineRow, 'candidates'>): boolean =>
   row.candidates.inCategory.length + row.candidates.other.length > 0;
 
-export type { Id };

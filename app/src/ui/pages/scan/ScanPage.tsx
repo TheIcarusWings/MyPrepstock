@@ -4,7 +4,7 @@
 import { IonContent, IonPage, useIonRouter } from '@ionic/react';
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { addBarcodePath, addKindPath, extrasOf, ROUTES } from '../../../routes';
+import { addBarcodePath, addKindPath, essentialsPath, extrasOf, ROUTES } from '../../../routes';
 import { getAppMode } from '../../theme/mode';
 import { ScanScreen, type ScanCallbacks } from './ScanScreen';
 import './ScanPage.css';
@@ -23,6 +23,8 @@ export function ScanPage(props: ScanCallbacks) {
   const { pathname, search } = useLocation();
   // Go-bag G 8.5 rule 2: "Scan into Car kit" scans into that bag.
   const location = extrasOf(search).location ?? null;
+  // add-essentials.md E 4: "Scan its barcode" from a checklist line links what is scanned to it.
+  const essential = extrasOf(search).essential ?? null;
   const active = pathname === ROUTES.scanTab || pathname === ROUTES.scanFull;
   const onScanRoute = active;
   const resumeScan = useRef<(() => void) | null>(null);
@@ -49,12 +51,17 @@ export function ScanPage(props: ScanCallbacks) {
             props.onDetected ??
             ((detection, resume) => {
               resumeScan.current = resume;
-              router.push(addBarcodePath(detection.barcode, { location }));
+              router.push(addBarcodePath(detection.barcode, { location, essential }));
             })
           }
           onAddWithoutBarcode={
             props.onAddWithoutBarcode ??
-            ((kind) => router.push(addKindPath(kind === 'waterContainer' ? 'water' : 'item', { location })))
+            ((kind) =>
+              router.push(
+                kind === 'essential'
+                  ? essentialsPath({ location })
+                  : addKindPath(kind === 'waterContainer' ? 'water' : 'item', { location }),
+              ))
           }
         />
       </IonContent>

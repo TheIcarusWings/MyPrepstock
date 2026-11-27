@@ -34,6 +34,7 @@ import { useCategories, useCounts, useInventory, useLocations } from '../../hook
 import { useEssentials } from '../../hooks/useReadiness';
 import { useToday } from '../../hooks/useToday';
 import { getAppMode } from '../../theme/mode';
+import { ChecklistCard } from './ChecklistCard';
 import { FilterSheet } from './FilterSheet';
 import { InventoryList } from './InventoryList';
 import { InvIcon } from './icons';
@@ -576,6 +577,9 @@ export default function InventoryScreen() {
             </div>
 
             {bagLink}
+            {filters.checklist && (
+              <ChecklistCard bagId={scope.kind === 'bag' ? scope.bagId : null} onOpen={(path) => router.push(path)} />
+            )}
             {noResults ? (
               <NoResults filters={filters} filterNames={filterNames} onClear={clearAll} />
             ) : (

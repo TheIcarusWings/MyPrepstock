@@ -3,6 +3,7 @@
 // 44). One page for `/tabs/inventory` and `/tabs/inventory/:productId`: a real table (grouped by
 // category by default, sortable columns with `aria-sort`) and, when an item is selected, its detail
 // in a pane. The selection is the URL. Search, filters and sort reuse the phone's model.
+import { ChecklistCard } from '../../pages/inventory/ChecklistCard';
 import { IonPage } from '@ionic/react';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { scopeBatches, scopeParam } from '../../../domain/bag';
@@ -565,6 +566,9 @@ export default function InventoryDesk() {
                 ))}
               </div>
 
+              {filters.checklist && (
+                <ChecklistCard bagId={scope.kind === 'bag' ? scope.bagId : null} onOpen={(path) => history.push(path)} />
+              )}
               {noResults ? (
                 <div className="mp-inv-noresults" data-testid="inventory-no-results">
                   <ImageSlot id="clipboard" size="tile" decorative photo="headlamp" />

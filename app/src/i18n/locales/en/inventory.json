@@ -76,5 +76,13 @@
     "notCountedAtHome": "not counted at home",
     "bagLinkHours": "{bag}: {covered} of {target} hours",
     "bagLinkDays": "{bag}: {covered} of {target} days"
+  },
+  "checklistCard": {
+    "title": "Essentials checklist",
+    "sub": "{count, plural, one {# still to add.} other {# still to add.}} The items below are the ones you have.",
+    "add": "Add essentials",
+    "a11y": "{met} of {total} essentials done",
+    "count": "{met} of {total}",
+    "allDone": "{count, plural, other {All # done.}} The items below are the ones you have."
   }
 }

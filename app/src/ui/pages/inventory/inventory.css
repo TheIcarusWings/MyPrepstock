@@ -697,3 +697,47 @@
   align-items: center;
   justify-content: center;
 }
+
+/* ---------------------------------------------------------------- checklist view card
+   (docs/design/add-essentials.md E 3 entry 3, artboard 77) */
+.mp-inv-checklist {
+  margin: 14px 16px 0;
+  padding: 14px 16px 16px;
+  border-radius: var(--mp-radius-card);
+  background: var(--mp-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--mp-ink);
+}
+
+.mp-inv-checklist__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.mp-inv-checklist__head h2 {
+  margin: 0;
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
+  font-weight: 600;
+}
+
+.mp-inv-checklist__head span {
+  font-size: calc(15 * var(--mp-px));
+  color: var(--mp-ink2);
+}
+
+.mp-inv-checklist__sub {
+  margin: 0;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
+  color: var(--mp-ink2);
+}
+
+.mp-inv-checklist__btn {
+  margin-top: 4px;
+  text-decoration: none;
+}

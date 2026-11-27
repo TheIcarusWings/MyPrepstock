@@ -1,0 +1,16 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* "Add without barcode", third choice (docs/design/add-essentials.md E 3 entry 2, artboard 76): the
+   action sheet button keeps its two lines, "An essential from your checklist" and what is still to
+   add, and wraps rather than truncates. */
+.mp-scan-sheet-two-lines .action-sheet-button-inner {
+  white-space: pre-line;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.mp-scan-sheet-two-lines {
+  height: auto;
+  min-height: 56px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}

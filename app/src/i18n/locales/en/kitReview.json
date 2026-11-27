@@ -43,7 +43,8 @@
       "title": "Review the essentials checklist",
       "detail": "{met} of {total}",
       "missing": "{met} of {total} · missing: {items}",
-      "more": "{items} and {count} more"
+      "more": "{items} and {count} more",
+      "add": "Add missing essentials"
     },
     "bag": {
       "sub": "Kit {met} of {total} · {covered} · {count, plural, one {# to rotate} other {# to rotate}}",

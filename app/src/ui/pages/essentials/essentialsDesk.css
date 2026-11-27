@@ -1,0 +1,184 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* The essentials dialog on the desktop layout (docs/design/add-essentials.md E 9, artboard 90): a
+   920 px dialog, the checklist as a listbox on the left and the selected line on a 320 px column. */
+:root[data-layout] ion-modal.mp-desk-modal--essentials {
+  --width: min(920px, calc(100vw - 64px));
+  --height: min(720px, calc(100vh - 64px));
+}
+
+.mp-es-desk {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  color: var(--mp-ink);
+  font-size: 15px;
+  line-height: 20px;
+}
+
+.mp-es-desk__grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 24px;
+  padding: 4px 24px 12px;
+}
+
+.mp-es-desk__left {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mp-es-desk__tools {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.mp-es-desk__search {
+  flex: 1 1 240px;
+  margin: 0;
+}
+
+.mp-es-desk__seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 9px;
+  background: var(--mp-fill);
+  gap: 2px;
+}
+
+.mp-es-desk__seg button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: var(--mp-ink);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mp-es-desk__seg button.on {
+  background: var(--mp-segon);
+  font-weight: 600;
+}
+
+.mp-es-desk__list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  border-radius: 12px;
+  background: var(--mp-card);
+  outline: none;
+}
+
+.mp-es-desk__list:focus-visible {
+  outline: 2px solid var(--mp-pine);
+}
+
+.mp-es-desk__sec {
+  padding: 12px 16px 6px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mp-ink2);
+}
+
+.mp-es-desk__opt {
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 16px;
+  border-top: 1px solid var(--mp-line);
+  cursor: pointer;
+}
+
+.mp-es-desk__opt--sel {
+  background: var(--mp-pinet);
+}
+
+.mp-es-desk__name {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.mp-es-desk__state {
+  color: var(--mp-ink2);
+  font-size: 13px;
+  text-align: right;
+  max-width: 220px;
+}
+
+.mp-es-ic.mp-es-ic--small {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.mp-es-desk__right {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mp-es-desk__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.mp-es-desk__tile {
+  width: 96px;
+  height: 96px;
+  border-radius: 16px;
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.mp-es-desk__title {
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.mp-es-desk__right .mp-desk-btn {
+  justify-content: space-between;
+  min-height: 44px;
+}
+
+.mp-es-desk__go {
+  min-height: 48px;
+}
+
+.mp-es-desk__spacer {
+  flex: 1;
+}
+
+.mp-es-desk__else {
+  justify-content: flex-start;
+}
+
+.mp-es-desk__foot {
+  padding: 12px 24px 16px;
+  border-top: 1px solid var(--mp-line);
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-ink2);
+}

@@ -14,14 +14,13 @@ import { meterNote, scopeParam, splitSignature, type BagContribution } from '../
 import type { Id, Location, PetType } from '../../../domain/types';
 import { withNamespaces } from '../../../i18n';
 import { formatMass, formatNumber, formatVolume } from '../../../i18n/format';
-import { getPreset } from '../../../presets';
 import { addKindPath, essentialsPath, locationEditPath, NEW_BAG_PATH, resolveOverlayPath, ROUTES, scanPath } from '../../../routes';
 import { OfflineIndicator } from '../../components/OfflineIndicator';
 import { ScopeControl } from '../../components/ScopeControl';
 import { UndoToast } from '../../components/UndoToast';
 import { Icon } from '../../components/Icon';
 import { useCounts, useInventory } from '../../hooks/useInventory';
-import { useOperations, useRepositories } from '../../hooks/useOperations';
+import { useOperations } from '../../hooks/useOperations';
 import {
   useBagReadiness,
   useBags,
@@ -80,7 +79,6 @@ export function DashboardPage() {
   const { t: tp } = useTranslation('presets');
   const mode = getAppMode();
   const router = useIonRouter();
-  const repositories = useRepositories();
   const ops = useOperations();
 
   const inventory = useInventory();

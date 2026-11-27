@@ -210,6 +210,16 @@
     "split": {
       "line": "{date} · {quantity}",
       "new": "New batch · {location}"
+    },
+    "essential": {
+      "done": "{label} is done",
+      "partial": "{label}: {have} of {needed}",
+      "count": "Essentials {before} → {after} of {total}. {left, plural, one {# still to add} other {# still to add}}",
+      "bagCount": "{kit} kit {before} → {after} of {total}",
+      "allDone": "{count, plural, other {All # essentials done}}",
+      "other": "Already counts as {label}",
+      "another": "Add another essential",
+      "next": "Next on the list: {label}"
     }
   },
   "details": {
@@ -373,6 +383,29 @@
       "cannedFishMeat": "tinned fish and meat",
       "cannedVeg": "tinned vegetables, pulses, soups and fruit",
       "drinks": "a drink"
+    }
+  },
+  "essential": {
+    "title": "Add essential",
+    "card": {
+      "home": "On your essentials checklist · need {needed}, have {have}",
+      "bag": "On the {bag} kit list · need {needed}, have {have}"
+    },
+    "name": {
+      "q": "What do you call it?",
+      "hint": "Keep this name or type your own, for example the brand."
+    },
+    "scan": "Scan its barcode instead",
+    "different": "Add a different one",
+    "chip": {
+      "a11y": "Linked to the checklist line {label}. Change"
+    },
+    "unlink": "Don't link to the checklist",
+    "qty": {
+      "each": "One for each person: you need {needed} and have {have}.",
+      "need": "{needed, plural, one {You need #.} other {You need #.}}",
+      "line": "{label}: {before} → {after} of {needed}.",
+      "completes": "That completes it."
     }
   }
 }

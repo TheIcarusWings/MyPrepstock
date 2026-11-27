@@ -11,7 +11,7 @@ import { allChecksDone, buildCheckIds, nextReviewDate, reviewProgress } from '..
 import { bagUnit, computeBagReadiness, liveBags } from '../../../domain/bag';
 import { getPreset } from '../../../presets';
 import { coverInUnit, targetInUnit } from '../../components/bagText';
-import { ROUTES } from '../../../routes';
+import { essentialsPath, ROUTES } from '../../../routes';
 import type { Id, KitReview } from '../../../domain/types';
 import i18n from '../../../i18n';
 import { formatDate, formatList } from '../../../i18n/format';
@@ -431,6 +431,21 @@ function Checklist(props: ChecklistProps) {
                     </button>
                   ) : (
                     <div className="mp-kr-go mp-kr-go--static">{body}</div>
+                  )}
+                  {/* add-essentials.md E 3 entry 5: the picker, beside the row (never inside its button). */}
+                  {check.kind === 'essentials' && facts.essentials.met < facts.essentials.total && (
+                    <a
+                      className="mp-kr-add"
+                      href={essentialsPath()}
+                      data-testid="kit-review-add-essentials"
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                        e.preventDefault();
+                        props.onOpen(essentialsPath());
+                      }}
+                    >
+                      {t('check.essentials.add')}
+                    </a>
                   )}
                 </div>
               );
