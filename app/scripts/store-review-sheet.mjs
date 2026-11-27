@@ -7,6 +7,7 @@
 // They read the generated files (scripts/gen-icons.mjs, scripts/store-screenshots.mjs), so they
 // show what ships. The corner masks here only preview what each launcher applies.
 // Usage:  node scripts/store-review-sheet.mjs
+import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -124,6 +125,8 @@ async function render(content, file, width) {
     encodePng(decodePng(await page.screenshot({ fullPage: true })), { alpha: false }),
   );
   await page.close();
+  // Lossless recompression when optipng is installed (as in store-screenshots.mjs).
+  spawnSync('optipng', ['-quiet', '-o2', '-strip', 'all', out], { stdio: 'ignore' });
   console.log(`review sheet written to ${out}`);
 }
 
