@@ -134,7 +134,7 @@ export function UseFromSheet({
                 onClick={() => onUse(row.batch.id, n)}
                 data-testid="use-from-confirm"
               >
-                {t('use.sheet.action', { quantity: quantityText(product, n), date: batchDateText(row, t) })}
+                {t('use.sheet.action', { quantity: quantityText(product, n, 'object'), date: batchDateText(row, t) })}
               </button>
             </div>
           </div>

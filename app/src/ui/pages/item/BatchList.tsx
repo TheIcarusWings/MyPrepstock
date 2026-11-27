@@ -125,7 +125,7 @@ export function BatchList({
                   className="mp-item__use-one"
                   disabled={busy}
                   onClick={() => onUseOne(row.batch.id)}
-                  aria-label={t('use.row.a11y', { unit: quantityText(product, 1), date })}
+                  aria-label={t('use.row.a11y', { unit: quantityText(product, 1, 'object'), date })}
                   data-testid="batch-use-one"
                 >
                   {t('use.row.label')}

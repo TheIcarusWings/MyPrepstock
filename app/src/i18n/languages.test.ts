@@ -280,6 +280,9 @@ describe('formatting in the new locales', () => {
   it('ru dates and numbers', async () => {
     await as('ru');
     expect(formatDate('2026-11-24')).toBe('24 нояб. 2026 г.');
+    // A month and a year drop CLDR's "г.": it wrapped in the item tile ("март 2027 г.").
+    expect(formatMonth('2027-03')).toBe('март 2027');
+    expect(formatMonth('2027-09')).toBe('сент. 2027');
     expect(formatNumber(32480)).toBe(`32${NBSP}480`);
   });
 

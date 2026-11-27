@@ -27,7 +27,7 @@
   },
   "resource": {
     "water": "Wasser",
-    "food": "Lebensmittel",
+    "food": "Essen",
     "petFood": "{type, select, dog {Hundefutter} cat {Katzenfutter} other {Tierfutter}}"
   },
   "actions": {

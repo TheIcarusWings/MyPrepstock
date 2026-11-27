@@ -13,5 +13,22 @@
   "cartridge": "{count, plural, one {kartusz} few {kartusze} many {kartuszy} other {kartusza}}",
   "battery": "{count, plural, one {bateria} few {baterie} many {baterii} other {baterii}}",
   "roll": "{count, plural, one {rolka} few {rolki} many {rolek} other {rolki}}",
-  "container": "{count, plural, one {pojemnik} few {pojemniki} many {pojemników} other {pojemnika}}"
+  "container": "{count, plural, one {pojemnik} few {pojemniki} many {pojemników} other {pojemnika}}",
+  "object": {
+    "unit": "{count, plural, one {sztukę} few {sztuki} many {sztuk} other {sztuki}}",
+    "bottle": "{count, plural, one {butelkę} few {butelki} many {butelek} other {butelki}}",
+    "can": "{count, plural, one {puszkę} few {puszki} many {puszek} other {puszki}}",
+    "carton": "{count, plural, one {karton} few {kartony} many {kartonów} other {kartonu}}",
+    "pack": "{count, plural, one {opakowanie} few {opakowania} many {opakowań} other {opakowania}}",
+    "jar": "{count, plural, one {słoik} few {słoiki} many {słoików} other {słoika}}",
+    "bar": "{count, plural, one {baton} few {batony} many {batonów} other {batona}}",
+    "bag": "{count, plural, one {torebkę} few {torebki} many {torebek} other {torebki}}",
+    "box": "{count, plural, one {pudełko} few {pudełka} many {pudełek} other {pudełka}}",
+    "tablet": "{count, plural, one {tabletkę} few {tabletki} many {tabletek} other {tabletki}}",
+    "kit": "{count, plural, one {zestaw} few {zestawy} many {zestawów} other {zestawu}}",
+    "cartridge": "{count, plural, one {kartusz} few {kartusze} many {kartuszy} other {kartusza}}",
+    "battery": "{count, plural, one {baterię} few {baterie} many {baterii} other {baterii}}",
+    "roll": "{count, plural, one {rolkę} few {rolki} many {rolek} other {rolki}}",
+    "container": "{count, plural, one {pojemnik} few {pojemniki} many {pojemników} other {pojemnika}}"
+  }
 }

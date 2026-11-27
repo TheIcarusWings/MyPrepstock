@@ -13,5 +13,22 @@
   "cartridge": "{count, plural, other {罐}}",
   "battery": "{count, plural, other {节}}",
   "roll": "{count, plural, other {卷}}",
-  "container": "{count, plural, other {个}}"
+  "container": "{count, plural, other {个}}",
+  "object": {
+    "unit": "{count, plural, other {件}}",
+    "bottle": "{count, plural, other {瓶}}",
+    "can": "{count, plural, other {罐}}",
+    "carton": "{count, plural, other {盒}}",
+    "pack": "{count, plural, other {包}}",
+    "jar": "{count, plural, other {罐}}",
+    "bar": "{count, plural, other {条}}",
+    "bag": "{count, plural, other {袋}}",
+    "box": "{count, plural, other {箱}}",
+    "tablet": "{count, plural, other {片}}",
+    "kit": "{count, plural, other {套}}",
+    "cartridge": "{count, plural, other {罐}}",
+    "battery": "{count, plural, other {节}}",
+    "roll": "{count, plural, other {卷}}",
+    "container": "{count, plural, other {个}}"
+  }
 }

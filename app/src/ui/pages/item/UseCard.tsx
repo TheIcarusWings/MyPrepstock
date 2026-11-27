@@ -77,7 +77,7 @@ export function UseCard({
           onClick={onUse}
           data-testid="use-button"
         >
-          {t('use.button', { quantity: quantityText(product, n) })}
+          {t('use.button', { quantity: quantityText(product, n, 'object') })}
         </button>
       </div>
       <p className="mp-item__help" data-testid="use-helper">

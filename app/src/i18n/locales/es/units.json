@@ -13,5 +13,22 @@
   "cartridge": "{count, plural, one {cartucho} other {cartuchos}}",
   "battery": "{count, plural, one {pila} other {pilas}}",
   "roll": "{count, plural, one {rollo} other {rollos}}",
-  "container": "{count, plural, one {envase} other {envases}}"
+  "container": "{count, plural, one {envase} other {envases}}",
+  "object": {
+    "unit": "{count, plural, one {unidad} other {unidades}}",
+    "bottle": "{count, plural, one {botella} other {botellas}}",
+    "can": "{count, plural, one {lata} other {latas}}",
+    "carton": "{count, plural, one {brik} other {briks}}",
+    "pack": "{count, plural, one {paquete} other {paquetes}}",
+    "jar": "{count, plural, one {bote} other {botes}}",
+    "bar": "{count, plural, one {barrita} other {barritas}}",
+    "bag": "{count, plural, one {bolsa} other {bolsas}}",
+    "box": "{count, plural, one {caja} other {cajas}}",
+    "tablet": "{count, plural, one {comprimido} other {comprimidos}}",
+    "kit": "{count, plural, one {kit} other {kits}}",
+    "cartridge": "{count, plural, one {cartucho} other {cartuchos}}",
+    "battery": "{count, plural, one {pila} other {pilas}}",
+    "roll": "{count, plural, one {rollo} other {rollos}}",
+    "container": "{count, plural, one {envase} other {envases}}"
+  }
 }

@@ -52,10 +52,10 @@ tags:
 icon: ./docs/release/screenshots/icon-512.png
 images:
   - ./docs/release/screenshots/android/en/01-dashboard.png
-  - ./docs/release/screenshots/android/en/02-add.png
-  - ./docs/release/screenshots/android/en/03-expiring.png
+  - ./docs/release/screenshots/android/en/02-expiring.png
+  - ./docs/release/screenshots/android/en/03-go-bag.png
   - ./docs/release/screenshots/android/en/04-item.png
-  - ./docs/release/screenshots/android/en/05-kit-review.png
+  - ./docs/release/screenshots/android/en/05-label-check.png
   - ./docs/release/screenshots/android/en/06-privacy.png
 
 # Keep a Changelog: only the section of the version being published is used.

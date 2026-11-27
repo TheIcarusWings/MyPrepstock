@@ -142,15 +142,15 @@
   },
   "history": {
     "title": "Historia",
-    "added": "Dodano {quantity}",
-    "used": "Zużyto {quantity}",
-    "replaced": "Zastąpiono {quantity}",
-    "donated": "Oddano {quantity}",
-    "discarded": "Usunięto {quantity}",
+    "added": "Dodano: {quantity}",
+    "used": "Zużyto: {quantity}",
+    "replaced": "Zastąpiono: {quantity}",
+    "donated": "Oddano: {quantity}",
+    "discarded": "Usunięto: {quantity}",
     "refilled": "Wymieniono wodę: {quantity}",
-    "moved": "Przeniesiono {quantity}",
+    "moved": "Przeniesiono: {quantity}",
     "adjusted": "Skorygowano ilość",
-    "imported": "Zaimportowano {quantity}",
+    "imported": "Zaimportowano: {quantity}",
     "sub": {
       "expires": "{location} · ważne do {date}",
       "noExpiry": "{location} · bez terminu",
@@ -175,7 +175,7 @@
     "youEntered": "{text} · wpisano {value}"
   },
   "toast": {
-    "used": "Zużyto {quantity} × {name}",
+    "used": "Zużyto: {quantity} × {name}",
     "undoFailed": "Nie udało się cofnąć. Pozycja się zmieniła.",
     "edited": "Partia zaktualizowana",
     "merged": "Scalono z partią w miejscu: {location}",
@@ -183,7 +183,7 @@
     "refilled": "Oznaczono: woda wymieniona dziś",
     "removed": "Usunięto partię: {location}",
     "saveFailed": "Nie udało się zapisać. Zwolnij miejsce i spróbuj ponownie.",
-    "usedFrom": "Zużyto {quantity} z partii {date}",
+    "usedFrom": "Zużyto: {quantity} z partii {date}",
     "joined": "Scalono z partią w miejscu: {location} ({date})"
   },
   "batchSheet": {

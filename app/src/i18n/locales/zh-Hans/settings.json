@@ -102,7 +102,7 @@
   "appearance": {
     "row": "外观",
     "hint": "默认跟随系统设置",
-    "system": "跟随系统",
+    "system": "自动",
     "systemA11y": "系统默认",
     "light": "浅色",
     "dark": "深色"
