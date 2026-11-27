@@ -158,8 +158,8 @@
       "days": "Покрыто {covered} из {target} дн."
     },
     "alsoLasts": {
-      "hours": "{name} хватит на {hours, plural, one {# час} few {# часа} many {# часов} other {# часа}}.",
-      "days": "{name} хватит на {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}."
+      "hours": "{name}: хватит на {hours, plural, one {# час} few {# часа} many {# часов} other {# часа}}.",
+      "days": "{name}: хватит на {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}."
     },
     "inThisBag": "В этом чемоданчике",
     "row": {

@@ -124,7 +124,7 @@
       "label": "Usuń",
       "a11y": "Usuń datę {date} z tego dodawania"
     },
-    "doneTotal": "Gotowe · dodaj {quantity}"
+    "doneTotal": "Gotowe · dodaj: {quantity}"
   },
   "loc": {
     "title": "Gdzie to będzie leżeć?",

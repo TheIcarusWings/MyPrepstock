@@ -173,3 +173,39 @@ describe('unit symbols', () => {
     expect(unitSymbol('L', 'en')).toBe('L');
   });
 });
+
+describe('formatQuantity: the object form after a verb', () => {
+  it('ru: the accusative differs for one feminine unit only', async () => {
+    await as('ru');
+    expect(formatQuantity(1, 'bottle')).toBe('1 бутылка');
+    expect(formatQuantity(1, 'bottle', null, 'object')).toBe('1 бутылку');
+    expect(formatQuantity(21, 'bottle', null, 'object')).toBe('21 бутылку');
+    expect(formatQuantity(2, 'bottle', null, 'object')).toBe('2 бутылки');
+    expect(formatQuantity(5, 'bottle', null, 'object')).toBe('5 бутылок');
+    expect(formatQuantity(1, 'can', null, 'object')).toBe('1 консервную банку');
+    expect(formatQuantity(1, 'tablet', null, 'object')).toBe('1 таблетку');
+    // Masculine and soft-sign nouns keep the nominative form.
+    expect(formatQuantity(1, 'carton', null, 'object')).toBe('1 пакет');
+    expect(formatQuantity(1, 'container', null, 'object')).toBe('1 ёмкость');
+  });
+
+  it('pl: "Zużyj 1 butelkę", plural forms unchanged', async () => {
+    await as('pl');
+    expect(formatQuantity(1, 'bottle')).toBe('1 butelka');
+    expect(formatQuantity(1, 'bottle', null, 'object')).toBe('1 butelkę');
+    expect(formatQuantity(3, 'bottle', null, 'object')).toBe('3 butelki');
+    expect(formatQuantity(5, 'can', null, 'object')).toBe('5 puszek');
+    expect(formatQuantity(1, 'jar', null, 'object')).toBe('1 słoik');
+  });
+
+  it('languages without cases use the same words; a custom label is never changed', async () => {
+    for (const language of ['en', 'pt-PT', 'de', 'ja'] as const) {
+      await as(language, language === 'en' ? 'en-GB' : language);
+      for (const count of [1, 2, 12]) {
+        expect(formatQuantity(count, 'bottle', null, 'object')).toBe(formatQuantity(count, 'bottle'));
+      }
+    }
+    await as('ru');
+    expect(formatQuantity(1, 'custom', 'фонарик', 'object')).toBe('1 фонарик');
+  });
+});

@@ -183,7 +183,7 @@
     "refilled": "Отмечено: вода обновлена сегодня",
     "removed": "Партия удалена: {location}",
     "saveFailed": "Не удалось сохранить. Освободите место и повторите попытку.",
-    "usedFrom": "Использовано {quantity} из партии от {date}",
+    "usedFrom": "Использовано: {quantity} из партии от {date}",
     "joined": "Объединено с партией: {location} ({date})"
   },
   "batchSheet": {

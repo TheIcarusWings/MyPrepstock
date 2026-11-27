@@ -44,9 +44,9 @@
     "menu": "Akcje dla: {name}"
   },
   "toast": {
-    "used": "Zużyto {quantity} × {name}",
-    "replaced": "Zastąpiono {quantity} × {name}",
-    "donated": "Oddano {quantity} × {name}",
+    "used": "Zużyto: {quantity} × {name}",
+    "replaced": "Zastąpiono: {quantity} × {name}",
+    "donated": "Oddano: {quantity} × {name}",
     "refilled": "Wymieniono wodę: {name}",
     "snoozed": "Przypomnienie o: {name} za 7 dni",
     "failed": "Nie udało się zapisać. Zwolnij miejsce i spróbuj ponownie.",

@@ -238,17 +238,20 @@ export function formatDate(date: LocalDate): string {
 
 /**
  * "Nov 2027" (en-GB) or "nov. 2027" (pt-PT); other languages use CLDR: "Nov. 2027" (de),
- * "2027年11月" (ja). `yearMonth` is `YYYY-MM`.
+ * "2027年11月" (ja), and Russian without CLDR's "г.": "нояб. 2027". `yearMonth` is `YYYY-MM`.
  */
 export function formatMonth(yearMonth: string): string {
   const loc = locale();
   const value = utc(`${yearMonth}-01`);
   if (!isPortuguese(loc) && !isEnglish(loc)) {
-    return new Intl.DateTimeFormat(loc, {
+    const text = new Intl.DateTimeFormat(loc, {
       month: 'short',
       year: 'numeric',
       timeZone: 'UTC',
     }).format(value);
+    // Russian: CLDR appends "г." ("март 2027 г."); a month and a year read correctly without it
+    // and stay on one line in the narrow places this format is for (tiles, badges, batch rows).
+    return loc.startsWith('ru') ? text.replace(/\s*г\.$/u, '') : text;
   }
   if (isEnglish(loc)) {
     return englishShort(
@@ -280,12 +283,26 @@ export function formatTime(time: string): string {
   }).format(Date.UTC(1970, 0, 1, h, m));
 }
 
+/**
+ * The grammatical role of a quantity in its sentence: `subject` for a plain count ("1 bottle",
+ * ru "1 бутылка") and `object` after a verb that acts on it ("Use 1 bottle", ru "Использовать
+ * 1 бутылку", pl "Zużyj 1 butelkę"). Languages without cases have the same words in both.
+ */
+export type QuantityForm = 'subject' | 'object';
+
+/** The key of a unit's noun in units.json for that role (`object.bottle` for the object form). */
+export function unitKey(unit: Exclude<UnitId, 'custom'>, form: QuantityForm = 'subject'): string {
+  return form === 'object' ? `object.${unit}` : unit;
+}
+
 /** "12 bottles", "12本"; `custom` shows the user's label unchanged. */
 export function formatQuantity(
   count: number,
   unit: UnitId,
   unitLabel: string | null = null,
+  form: QuantityForm = 'subject',
 ): string {
   if (unit === 'custom') return countText(count, (unitLabel ?? '').trim());
-  return countText(count, i18n.t(unit, { ns: 'units', count }));
+  const t = i18n.t as unknown as (k: string, o?: Record<string, unknown>) => string;
+  return countText(count, t(unitKey(unit, form), { ns: 'units', count }));
 }
