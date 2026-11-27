@@ -377,7 +377,8 @@ function energyRules(v: CheckInput, ctx: CheckCtx): LabelFlag[] {
   // R8
   const typed = v.energySource === 'user' || v.energySource === 'label';
   const kj = ctx.kjPer100 ?? null;
-  const kjMatch = kj !== null && v.kcalPer100 !== null && Math.abs(v.kcalPer100 - kj) <= 0.02 * kj;
+  // A label with no energy lists 0 kJ and 0 kcal: equal, but not a kJ figure taken for kcal.
+  const kjMatch = kj !== null && kj > 0 && v.kcalPer100 !== null && Math.abs(v.kcalPer100 - kj) <= 0.02 * kj;
   const typedKj = typed && v.kcalPer100 !== null && v.kcalPer100 > 900 && v.kcalPer100 <= 3766;
   const r8 = kjMatch || typedKj;
   if (r8 && v.kcalPer100 !== null) {
