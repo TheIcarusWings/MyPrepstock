@@ -22,7 +22,7 @@ const EVENT_FIELDS = ['previousExpiryDate', 'previousExpiryPrecision'] as const;
 const GONE = '2026-10-20T08:00:00.000Z';
 
 const strip = <T extends object>(row: T, fields: readonly string[]): T => {
-  const out: Record<string, unknown> = { ...row };
+  const out: Record<string, unknown> = { ...(row as Record<string, unknown>) };
   for (const f of fields) delete out[f];
   return out as T;
 };
@@ -127,8 +127,8 @@ describe('version 1 straight to version 3', () => {
     const lifted = liftExportData(v1 as ExportData, 1);
     const noSources = (rows: unknown[]) =>
       [...(rows as Array<Record<string, unknown>>)]
-        .map((r) => ({ ...r, sizeSource: undefined, energySource: undefined }))
-        .sort((x, y) => ((x as { id: string }).id < (y as { id: string }).id ? -1 : 1));
+        .map((r): Record<string, unknown> => ({ ...r, sizeSource: undefined, energySource: undefined }))
+        .sort((x, y) => (String(x.id) < String(y.id) ? -1 : 1));
     for (const table of SYNCED_STORES) expect(noSources(rowsA[table] as unknown[]), table).toEqual(noSources(lifted[table]));
     // Idempotent: lifting lifted rows changes nothing.
     expect(liftExportData(liftExportData(lifted, 1), 2)).toEqual(lifted);
