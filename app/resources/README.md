@@ -24,8 +24,18 @@ downloaded and the generated files are committed, so builds never run these.
 ```
 npm run gen:icons          # icons and splash for iOS, Android and the PWA
 npm run check:icons        # the adaptive foreground is not a solid colour (Zapstore)
-npm run store:screenshots  # docs/release/screenshots/{ios,android}/{en,pt-PT} and review-sheet.png
+npm run store:screenshots  # docs/release/screenshots/{ios,android}/<language>/ and the review sheets
 ```
+
+Store screenshots (T34): six screens for each of the ten languages, App Store 6.9" (1320 × 2868) and
+Android (1080 × 2400). Folder names are the App Store Connect codes of
+`docs/release/app-store-metadata/` (`en`, `pt-PT`, `es-ES`, `fr-FR`, `de-DE`, `it`, `pl`, `ru`, `ja`,
+`zh-Hans`). The captions are in `scripts/store-captions.json`; the sample household's product names
+in each language are in `tests/fixtures/store/names.json` (`?seed=store`, test-flag builds only).
+`review-sheet-ios.png` and `review-sheet-android.png` show every set; `review-sheet.png` the icon
+and splash. Japanese and Chinese need the Noto Sans CJK fonts installed (`fonts-noto-cjk`,
+`fonts-noto-cjk-extra`); with `optipng` installed the PNGs are recompressed losslessly. One language
+or platform: `node scripts/store-screenshots.mjs --lang=de --platform=ios`.
 
 Splash: iOS uses `Splash.imageset` (light and dark, shown aspect-fill by `LaunchScreen.storyboard`);
 Android uses the splash-screen theme attributes in `res/values/styles.xml` with `splash_icon` and
