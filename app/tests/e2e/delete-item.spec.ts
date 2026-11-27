@@ -128,15 +128,7 @@ for (const theme of ['light', 'dark'] as const) {
     await settle(page);
     await page.screenshot({ path: `${SHOTS}/phone-${theme}-2-toast.png` });
 
-    // Dashboard stops counting it at once.
-    await page.getByTestId('tab-dashboard').click();
-    await expect(page.getByTestId('headline')).toBeVisible();
-    const during = await dashboardNumbers(page);
-    expect(during.expiring).not.toContain('Leite');
-    expect(during.food).not.toBe(before.food);
-
-    // Undo (the toast lives on Inventory, still within its 6 s).
-    await page.getByTestId('tab-inventory').click();
+    // Undo straight away, while the toast is up (it lasts 6 s; a slow runner must not race it).
     await toast(page).getByRole('button', { name: 'Undo' }).click();
     await expect(toast(page)).toHaveCount(0);
     await expect(row).toHaveCount(1);
@@ -146,6 +138,19 @@ for (const theme of ['light', 'dark'] as const) {
     await row.click();
     await expect(page.getByRole('heading', { name: LEITE })).toBeVisible();
     await expect(page.getByTestId('batch-row')).toHaveCount(2);
+
+    // Delete again and leave it deleted: Dashboard stops counting it at once.
+    await page.getByTestId('item-edit').click();
+    await expect(sheet.getByTestId('edit-form')).toBeVisible();
+    await sheet.getByTestId('item-delete').scrollIntoViewIfNeeded();
+    await sheet.getByTestId('item-delete').click();
+    await sheet.getByTestId('item-delete-yes').click();
+    await expect(page.getByTestId('page-inventory')).toBeVisible();
+    await expect(row).toHaveCount(0);
+    await page.getByTestId('tab-dashboard').click();
+    await expect(page.getByTestId('headline')).toBeVisible();
+    await expect.poll(async () => (await dashboardNumbers(page)).expiring).not.toContain('Leite');
+    expect((await dashboardNumbers(page)).food).not.toBe(before.food);
 
     expect([...hosts].filter((h) => h !== FLAGS_HOST)).toEqual([]);
     expect(problems).toEqual([]);
