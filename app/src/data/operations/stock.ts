@@ -252,27 +252,42 @@ export async function undo(groupId: Id): Promise<UndoResult> {
     const db = getDb();
     const events = (await db.stockEvents.where('groupId').equals(groupId).toArray()).filter((e) => e.deletedAt === null);
     if (events.length === 0) return { ok: false, reason: 'notFound' };
+    // One action can write several events on one batch (two lines of a move or of an add that
+    // merge into the same batch). They are taken back newest first, so the oldest one decides; the
+    // batch is compared with the newest, the only one that describes it as it is now.
+    const byTime = [...events].sort((a, b) =>
+      a.updatedAt !== b.updatedAt ? (a.updatedAt < b.updatedAt ? -1 : 1) : a.id < b.id ? -1 : a.id > b.id ? 1 : 0,
+    );
+    const eventsOfBatch = new Map<Id, StockEvent[]>();
+    for (const e of byTime) {
+      const list = eventsOfBatch.get(e.batchId);
+      if (list) list.push(e);
+      else eventsOfBatch.set(e.batchId, [e]);
+    }
     const restored = new Map<Id, Batch>();
-    const eventsPerBatch = new Map<Id, number>();
-    for (const e of events) eventsPerBatch.set(e.batchId, (eventsPerBatch.get(e.batchId) ?? 0) + 1);
-    for (const e of events) {
-      const b = await db.batches.get(e.batchId);
+    for (const [batchId, list] of eventsOfBatch) {
+      const b = await db.batches.get(batchId);
       if (!b) return { ok: false, reason: 'notFound' };
-      if (b.updatedAt > e.updatedAt) return { ok: false, reason: 'changed' };
+      const last = list[list.length - 1] as StockEvent;
+      if (b.updatedAt > last.updatedAt) return { ok: false, reason: 'changed' };
       // m5: timestamps alone miss a write made after the clock stepped back. The batch must still
-      // be exactly what this event left behind.
-      if (eventsPerBatch.get(e.batchId) === 1 && !leftAsEventLeftIt(b, e)) return { ok: false, reason: 'changed' };
-      const before = restored.get(b.id) ?? b;
-      restored.set(b.id, {
-        ...before,
-        quantity: e.quantityBefore,
-        locationId: e.previousLocationId ?? before.locationId,
-        filledOn: e.type === 'refill' || e.type === 'move' || e.type === 'adjust' ? (e.previousFilledOn ?? before.filledOn) : before.filledOn,
-        // label-check.md §6.5: an edit or a merge that changed the date is restored exactly.
-        ...(e.previousExpiryPrecision != null
-          ? { expiryDate: e.previousExpiryDate ?? null, expiryPrecision: e.previousExpiryPrecision }
-          : {}),
-      });
+      // be exactly what the action's last event on it left behind.
+      if (!leftAsEventLeftIt(b, last)) return { ok: false, reason: 'changed' };
+      let before = b;
+      for (let i = list.length - 1; i >= 0; i -= 1) {
+        const e = list[i] as StockEvent;
+        before = {
+          ...before,
+          quantity: e.quantityBefore,
+          locationId: e.previousLocationId ?? before.locationId,
+          filledOn: e.type === 'refill' || e.type === 'move' || e.type === 'adjust' ? (e.previousFilledOn ?? before.filledOn) : before.filledOn,
+          // label-check.md §6.5: an edit or a merge that changed the date is restored exactly.
+          ...(e.previousExpiryPrecision != null
+            ? { expiryDate: e.previousExpiryDate ?? null, expiryPrecision: e.previousExpiryPrecision }
+            : {}),
+        };
+      }
+      restored.set(b.id, before);
     }
     // The restored state must keep the merge-key invariant (§4.7).
     const productIds = new Set([...restored.values()].map((b) => b.productId));
