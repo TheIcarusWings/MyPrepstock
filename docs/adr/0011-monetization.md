@@ -1,6 +1,6 @@
 # ADR-0011: Monetization: free local app, paid sync and family sharing
 
-**Status:** accepted by the owner, 27 Nov 2026. The points left in section 7 are still open. **Nothing is built yet.**
+**Status:** accepted by the owner, 27 Nov 2026. **Nothing is built yet.**
 
 **Related:** ADR-0010 (sync research, branch `sync-spike`, proposed). ADR-0010 is the technical
 basis for the paid features here; this record decides how they are paid for.
@@ -27,9 +27,10 @@ basis for the paid features here; this record decides how they are paid for.
 | D9 | Card payments use **Stripe Managed Payments** (Stripe handles VAT). The owner sets up the account later. | 27 Nov 2026 |
 | D10 | The **Bitcoin discount is 15%**. | 27 Nov 2026 |
 | D11 | The BTCPay invoice page is served on **`pay.myprepstock.com`** (added to the shared BTCPay with the owner's approval, given here). | 27 Nov 2026 |
-| D12 | Keep the iOS tip jar and the Android donation link until the paid plans launch, then remove the tip jar. | 27 Nov 2026 |
+| D12 | **Keep the iOS tip jar and the Android donation link permanently**, next to the paid plans. Tips unlock nothing. | 27 Nov 2026 |
 | D13 | **App Store prices are about 30% above the website card price**, to cover Apple's fee. Where Apple allows it (US and EU storefronts), the iOS app links to the cheaper website checkout. | 27 Nov 2026 |
 | D14 | **Lightning payments as soon as possible**, not later. | 27 Nov 2026 |
+| D15 | **"Use your own relay"** is a free advanced setting in every build: a household that runs its own Nostr relay can sync through it without a plan. | 27 Nov 2026 |
 
 | | Web app (app.myprepstock.com) | iOS app | Android app (Zapstore) |
 |---|---|---|---|
@@ -53,7 +54,7 @@ basis for the paid features here; this record decides how they are paid for.
 
 | Option | Verdict |
 |---|---|
-| Everything free, tips only (today) | Kept until the paid plans launch (D12), but it will not reliably cover the sync server. |
+| Everything free, tips only (today) | Kept permanently beside the plans (D12), but on its own it will not reliably cover the sync server. |
 | Paid upfront app | Rejected: blocks the people who most need it, and a GPL build is free anyway. |
 | One-time "supporter" unlock of app features | Rejected: locks safety features and is trivially removed in a fork. |
 | **Free app + paid sync and family** | **Chosen.** |
@@ -222,9 +223,7 @@ is far more power than the work needs. Instead:
 
 ## 7. Open questions for the owner
 
-| # | Question | Recommendation |
-|---|---|---|
-| Q4 | Allow "use your own relay" free in the store builds? A household that runs its own Nostr relay (a home server such as Umbrel or Start9, a community group, a municipality) types its address in an advanced setting, and its encrypted sync data goes there instead of to the MyPrepstock relay, without a plan. | Yes. It is GPL, so a fork could add it anyway; few people will use it; it builds trust with the privacy-minded users the app targets; and organisations that self-host are a lead for paid support later. |
+None at the moment (27 Nov 2026). Q4 became D15.
 
 ## 8. Task briefs for the coordinator
 
