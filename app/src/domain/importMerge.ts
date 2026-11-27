@@ -272,12 +272,21 @@ function mapProduct(p: Product, maps: IdMaps): Product {
   };
 }
 
+/**
+ * The fields a version 2 → 3 lift guesses (label-check.md §5.1). A database compares with its scan
+ * cache, a file has none, so the same row can be lifted to `off` in one and `user` in the other.
+ */
+const LIFT_GUESSED: readonly (keyof Product)[] = ['sizeSource', 'energySource'];
+
 function productFieldsEqual(kind: 'json' | 'csv', a: Product, b: Product): boolean {
   if (kind === 'csv') {
     if (unitKcal(a) !== unitKcal(b)) return false;
     return CSV_PRODUCT_FIELDS.every((f) => f === 'kcalPerUnit' || a[f] === b[f]);
   }
-  return PRODUCT_FIELDS.every((f) => sameField(a[f], b[f]));
+  // The same row at the same `updatedAt` was written once (every write moves `updatedAt` on):
+  // only a lift can make its guessed fields differ, and that is not a difference to report.
+  const sameWrite = a.id === b.id && a.updatedAt === b.updatedAt;
+  return PRODUCT_FIELDS.every((f) => (sameWrite && LIFT_GUESSED.includes(f)) || sameField(a[f], b[f]));
 }
 
 function batchDiffers(imported: Batch, local: Batch, locationId: Id): boolean {
