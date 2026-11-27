@@ -15,7 +15,8 @@
     "products": 22,
     "batches": 27,
     "stockEvents": 2,
-    "kitReviews": 1
+    "kitReviews": 1,
+    "labelCorrections": 0
   },
   "data": {
     "household": [
@@ -259,7 +260,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Jerrican 10 L",
-        "categoryId": "cat_water"
+        "categoryId": "cat_water",
+        "sizeSource": "user",
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_agua15",
@@ -284,7 +290,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Água mineral 1.5 L",
-        "categoryId": "cat_water"
+        "categoryId": "cat_water",
+        "sizeSource": "off",
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_agua05",
@@ -309,7 +320,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Água 0.5 L",
-        "categoryId": "cat_water"
+        "categoryId": "cat_water",
+        "sizeSource": "user",
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_agua5",
@@ -334,7 +350,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Água 5 L (garrafão)",
-        "categoryId": "cat_water"
+        "categoryId": "cat_water",
+        "sizeSource": "user",
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_leite",
@@ -359,7 +380,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Leite UHT meio-gordo 1 L",
-        "categoryId": "cat_food"
+        "categoryId": "cat_food",
+        "sizeSource": "user",
+        "energySource": "user",
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_bolachas",
@@ -384,7 +410,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Bolachas Maria 200 g",
-        "categoryId": "cat_food"
+        "categoryId": "cat_food",
+        "sizeSource": "user",
+        "energySource": "user",
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_barras",
@@ -409,7 +440,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Barras de cereais",
-        "categoryId": "cat_food"
+        "categoryId": "cat_food",
+        "sizeSource": null,
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_esparguete",
@@ -434,7 +470,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Esparguete 500 g",
-        "categoryId": "cat_food"
+        "categoryId": "cat_food",
+        "sizeSource": "user",
+        "energySource": "user",
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_pessego",
@@ -459,7 +500,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Pêssego em calda 820 g",
-        "categoryId": "cat_food"
+        "categoryId": "cat_food",
+        "sizeSource": "user",
+        "energySource": "user",
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_arroz",
@@ -484,7 +530,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Arroz agulha 1 kg",
-        "categoryId": "cat_food"
+        "categoryId": "cat_food",
+        "sizeSource": "user",
+        "energySource": "user",
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_grao",
@@ -509,7 +560,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Grão-de-bico cozido 540 g",
-        "categoryId": "cat_food"
+        "categoryId": "cat_food",
+        "sizeSource": "user",
+        "energySource": "user",
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_atum",
@@ -534,7 +590,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Atum em azeite 120 g",
-        "categoryId": "cat_food"
+        "categoryId": "cat_food",
+        "sizeSource": "user",
+        "energySource": "user",
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_mel",
@@ -559,7 +620,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Mel 500 g",
-        "categoryId": "cat_food"
+        "categoryId": "cat_food",
+        "sizeSource": "user",
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_paracetamol",
@@ -584,7 +650,12 @@
         "essentialId": "medication",
         "notes": null,
         "name": "Paracetamol 500 mg",
-        "categoryId": "cat_medicine"
+        "categoryId": "cat_medicine",
+        "sizeSource": null,
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_kit",
@@ -609,7 +680,12 @@
         "essentialId": "firstAidKit",
         "notes": null,
         "name": "Kit de primeiros socorros",
-        "categoryId": "cat_medicine"
+        "categoryId": "cat_medicine",
+        "sizeSource": null,
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_racao",
@@ -634,7 +710,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Ração para cão 3 kg",
-        "categoryId": "cat_pets"
+        "categoryId": "cat_pets",
+        "sizeSource": "user",
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_gas",
@@ -659,7 +740,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Gás para fogareiro 230 g",
-        "categoryId": "cat_fuel_cooking"
+        "categoryId": "cat_fuel_cooking",
+        "sizeSource": null,
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_pilhas",
@@ -684,7 +770,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Pilhas AA",
-        "categoryId": "cat_light_power"
+        "categoryId": "cat_light_power",
+        "sizeSource": null,
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_lanterna",
@@ -709,7 +800,12 @@
         "essentialId": "torch",
         "notes": null,
         "name": "Lanterna",
-        "categoryId": "cat_light_power"
+        "categoryId": "cat_light_power",
+        "sizeSource": null,
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_velas",
@@ -734,7 +830,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Velas",
-        "categoryId": "cat_light_power"
+        "categoryId": "cat_light_power",
+        "sizeSource": null,
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_manta",
@@ -759,7 +860,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Manta térmica",
-        "categoryId": "cat_tools_other"
+        "categoryId": "cat_tools_other",
+        "sizeSource": null,
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_sal",
@@ -784,7 +890,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Sal 1 kg",
-        "categoryId": "cat_food"
+        "categoryId": "cat_food",
+        "sizeSource": "user",
+        "energySource": "user",
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       }
     ],
     "batches": [
@@ -1157,6 +1268,8 @@
         "filledOn": null,
         "previousFilledOn": null,
         "previousLocationId": null,
+        "previousExpiryDate": null,
+        "previousExpiryPrecision": null,
         "occurredAt": "2026-10-01T10:00:00.000Z"
       },
       {
@@ -1175,6 +1288,8 @@
         "filledOn": null,
         "previousFilledOn": null,
         "previousLocationId": null,
+        "previousExpiryDate": null,
+        "previousExpiryPrecision": null,
         "occurredAt": "2026-10-01T10:00:00.000Z"
       }
     ],
@@ -1196,6 +1311,7 @@
         },
         "note": null
       }
-    ]
+    ],
+    "labelCorrections": []
   }
 }

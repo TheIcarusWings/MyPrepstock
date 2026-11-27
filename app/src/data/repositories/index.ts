@@ -9,5 +9,6 @@ export { productsRepository } from './products';
 export { batchesRepository } from './batches';
 export { stockEventsRepository } from './stockEvents';
 export { kitReviewsRepository } from './kitReviews';
+export { labelCorrectionsRepository, rememberCorrection, forgetCorrection } from './labelCorrections';
 export { scanCacheRepository, pendingLookupsRepository, remindersRepository, metaRepository } from './local';
 export { isLive, syncedRepository, type NewRow, type Patch, type Row, type SyncedRepository } from './synced';

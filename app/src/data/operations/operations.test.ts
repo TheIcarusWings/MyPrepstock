@@ -255,10 +255,21 @@ describe('moveBatch / editBatch (§8.6 rule 7)', () => {
     expect((await batch('b_atum'))?.deletedAt).not.toBeNull();
   });
 
-  it('a date-only edit changes the batch and writes no history line', async () => {
+  it('a date-only edit changes the batch and can be undone (label-check.md §6.3)', async () => {
+    const before = await batch('b_atum');
     const r = await editBatch('b_atum', { expiry: { type: 'day', date: '2029-09-15' } });
-    expect(r).toEqual({ groupId: null, mergedInto: null });
+    expect(r.groupId).not.toBeNull();
+    expect(r.mergedInto).toBeNull();
     expect(await batch('b_atum')).toMatchObject({ expiryDate: '2029-09-15', expiryPrecision: 'day' });
+    expect(await eventsOf(r.groupId as string)).toMatchObject([
+      { type: 'adjust', quantityDelta: 0, previousExpiryDate: before?.expiryDate, previousExpiryPrecision: before?.expiryPrecision },
+    ]);
+    expect(await undo(r.groupId as string)).toEqual({ ok: true });
+    expect(await batch('b_atum')).toMatchObject({ expiryDate: before?.expiryDate, expiryPrecision: before?.expiryPrecision });
+  });
+
+  it('an edit that changes nothing writes nothing', async () => {
+    expect(await editBatch('b_atum', {})).toEqual({ groupId: null, mergedInto: null });
   });
 });
 

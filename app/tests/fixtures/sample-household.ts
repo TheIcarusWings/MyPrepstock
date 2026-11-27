@@ -74,8 +74,29 @@ export const sampleLocations: Location[] = [
   loc('loc_bathroom', 'bathroom', 3),
 ];
 
-/** Builds a product with the §8.9 defaults for unknown products. */
+/**
+ * Builds a product with the §8.9 defaults for unknown products. The label-check fields (schema
+ * version 3) follow the values: a set size or energy is `off` for an Open Food Facts product, else
+ * typed (`user`), unless `over` says otherwise; not checked.
+ */
 export function makeProduct(id: string, over: Partial<Product> & Pick<Product, 'name' | 'categoryId'>): Product {
+  const base = makeProductV2(id, over);
+  const source = base.source === 'off' ? ('off' as const) : ('user' as const);
+  return {
+    ...base,
+    sizeSource: over.sizeSource !== undefined ? over.sizeSource : base.massG !== null || base.volumeMl !== null ? source : null,
+    energySource:
+      over.energySource !== undefined ? over.energySource : base.kcalPer100 !== null || base.kcalPerUnit !== null ? source : null,
+    massKind: over.massKind ?? null,
+    checkedAt: over.checkedAt ?? null,
+    dismissedFlags: over.dismissedFlags ?? [],
+  };
+}
+
+function makeProductV2(
+  id: string,
+  over: Partial<Product> & Pick<Product, 'name' | 'categoryId'>,
+): Omit<Product, 'sizeSource' | 'energySource' | 'massKind' | 'checkedAt' | 'dismissedFlags'> {
   return {
     ...sync(id),
     barcode: null,

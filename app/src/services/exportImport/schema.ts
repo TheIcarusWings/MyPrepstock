@@ -54,8 +54,23 @@ const ILLUSTRATIONS = [
 ];
 const TABLES = [
   'household', 'pets', 'settings', 'categories', 'locations',
-  'products', 'batches', 'stockEvents', 'kitReviews',
+  'products', 'batches', 'stockEvents', 'kitReviews', 'labelCorrections',
 ];
+// Schema version 3 (label check, docs/design/label-check.md §5): where each readiness number came
+// from, the net/drained kind, the check date and the kept flags.
+const SOURCE_OR_NULL: JsonSchema = { type: ['string', 'null'], enum: ['off', 'user', 'label', 'preset', null] };
+const FLAG_IDS = [
+  'missingSize', 'unitMismatch', 'multipack', 'twoWeights', 'sizeOutlier',
+  'missingEnergy', 'waterHasEnergy', 'maybeKj', 'energyImpossible', 'energyEqualsSize',
+  'perPackEqualsPer100', 'perPackDisagrees', 'densityOutOfClass',
+];
+const labelFields = (): Record<string, JsonSchema> => ({
+  sizeSource: SOURCE_OR_NULL,
+  energySource: SOURCE_OR_NULL,
+  massKind: { type: ['string', 'null'], enum: ['net', 'drained', null] },
+  checkedAt: ref('InstantOrNull'),
+  dismissedFlags: { type: 'array', items: { type: 'string', enum: FLAG_IDS } },
+});
 
 const dataProperties: Record<string, JsonSchema> = {};
 const countProperties: Record<string, JsonSchema> = {};
@@ -189,6 +204,7 @@ export const EXPORT_SCHEMA: JsonSchema = {
       petType: { type: ['string', 'null'], enum: ['dog', 'cat', 'other', null] },
       essentialId: textOrNull(64),
       notes: textOrNull(2000),
+      ...labelFields(),
     }),
     row_batches: row({
       ...sync,
@@ -213,6 +229,9 @@ export const EXPORT_SCHEMA: JsonSchema = {
       filledOn: ref('LocalDateOrNull'),
       previousFilledOn: ref('LocalDateOrNull'),
       previousLocationId: ref('IdOrNull'),
+      // Schema version 3: the date before a batch edit or merge, for Undo (label-check.md §6.5).
+      previousExpiryDate: ref('LocalDateOrNull'),
+      previousExpiryPrecision: { type: ['string', 'null'], enum: ['day', 'month', 'none', null] },
       occurredAt: ref('Instant'),
     }),
     row_kitReviews: row({
@@ -222,6 +241,19 @@ export const EXPORT_SCHEMA: JsonSchema = {
       checkIds: { type: 'array', minItems: 1, items: text(80) },
       done: { type: 'object', additionalProperties: ref('Instant') },
       note: textOrNull(2000),
+    }),
+    // Schema version 3: one row per barcode; the id is the barcode (label-check.md §5.2).
+    row_labelCorrections: row({
+      ...sync,
+      id: { type: 'string', pattern: '^\\d{8,14}$' },
+      barcode: { type: 'string', pattern: '^\\d{8,14}$' },
+      volumeMl: intOrNull(1, 1_000_000),
+      massG: intOrNull(1, 1_000_000),
+      kcalPerUnit: intOrNull(0, 100_000),
+      kcalPer100: { type: ['number', 'null'], minimum: 0, maximum: 900 },
+      kcalBasis: { type: ['string', 'null'], enum: ['g', 'ml', null] },
+      packCount: intOrNull(2, 99),
+      ...labelFields(),
     }),
   },
 };

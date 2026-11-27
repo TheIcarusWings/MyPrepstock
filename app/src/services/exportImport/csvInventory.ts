@@ -137,6 +137,7 @@ function emptyData(): ImportData {
     batches: [],
     stockEvents: [],
     kitReviews: [],
+    labelCorrections: [],
   };
 }
 
@@ -285,8 +286,15 @@ export function parseInventoryCsv(text: string, ctx: CsvImportContext): CsvImpor
         petType: null,
         essentialId: null,
         notes: get('notes') || null,
+        sizeSource: null,
+        energySource: null,
+        massKind: null,
+        checkedAt: null,
+        dismissedFlags: [],
       };
       draft.needsDetails = needsDetailsFlag(draft, category);
+      if (draft.volumeMl !== null || draft.massG !== null) draft.sizeSource = 'user';
+      if (draft.kcalPerUnit !== null) draft.energySource = 'user';
 
       // The same product on several rows: product_id, else barcode, else name and category.
       const key = draft.id !== '' ? `id:${draft.id}` : barcode !== null ? `bc:${barcode}` : `nm:${fold(name)}|${category.id}`;

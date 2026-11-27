@@ -263,6 +263,12 @@ Seeded at first run with fixed ids so two devices agree: `loc_pantry`, `loc_gara
 | `petType` | `PetType \| null` | null | only meaningful when the category role is `petFood` |
 | `essentialId` | string \| null | null | an `EssentialItem.id` of any preset |
 | `notes` | string \| null | null | ≤ 2000 chars |
+| `sizeSource`, `energySource` | `'off' \| 'user' \| 'label' \| 'preset' \| null` | null | schema version 3 (label check): where `massG`/`volumeMl` and `kcalPer100`/`kcalPerUnit` came from; `null` iff those values are null |
+| `massKind` | `'net' \| 'drained' \| null` | null | only with `massG` (rule R4) |
+| `checkedAt` | instant \| null | null | set when the user confirms the numbers; `null` = "Not checked yet" |
+| `dismissedFlags` | flag ids | `[]` | plausibility flags the user kept |
+
+The label-check fields, the per-barcode `labelCorrections` store (synced, id = barcode) and the rules R1–R13 are specified in [`design/label-check.md`](design/label-check.md) §3 and §5, which is binding like this document.
 
 Indexes: `barcode`, `categoryId`, `needsDetails`, `essentialId`.
 
@@ -401,7 +407,9 @@ Decision record: [ADR-0002](adr/0002-dexie-with-snapshot-file.md). Database name
 | `reminders` | `key, notificationId, fireAtLocal` | local |
 | `meta` | `key` | local |
 
-**Version 2** (T35, go-bags; version 3 is reserved for the label check): `STORES_V2` equals `STORES_V1` (no index change); its upgrade adds the bag fields to every `locations` row with `ROW_MIGRATIONS[2]` (`liftV1toV2`), the same transform that lifts v1 export files. The lift is deterministic, so it bumps no `updatedAt` and writes no change-log row (a refinement of §6.2 rule 3 for deterministic lifts). Details: [`design/go-bag.md`](design/go-bag.md) G 2.3.
+**Version 3** (label check and batches): `STORES_V3` = `STORES_V2` plus `labelCorrections: 'id'` (one synced row per barcode, its id is the barcode). The upgrade gives every product its number sources (`off` when the product came from Open Food Facts and the value equals this device's scan cache, else `user`), `massKind: null`, `checkedAt: null`, `dismissedFlags: []`, and every stock event `previousExpiryDate` / `previousExpiryPrecision: null`; `ROW_MIGRATIONS[3]` (`liftV2toV3`) lifts v2 files the same way (a file has no cache: an Open Food Facts product's size and per-100 energy count as `off`) and adds an empty `labelCorrections`. Like version 2 it bumps no `updatedAt`. Details: [`design/label-check.md`](design/label-check.md) §5, §6.5.
+
+**Version 2** (T35, go-bags): `STORES_V2` equals `STORES_V1` (no index change); its upgrade adds the bag fields to every `locations` row with `ROW_MIGRATIONS[2]` (`liftV1toV2`), the same transform that lifts v1 export files. The lift is deterministic, so it bumps no `updatedAt` and writes no change-log row (a refinement of §6.2 rule 3 for deterministic lifts). Details: [`design/go-bag.md`](design/go-bag.md) G 2.3.
 
 Notes: `deletedAt` is not indexed (IndexedDB does not index `null`); live rows are filtered in memory, which is fine at this size (§18.1 budgets for 2,000 batches). Flags that need an index are `0 | 1`.
 
@@ -797,6 +805,8 @@ Other entries: "Add without barcode" → `manual` or `water` (see 9.6); "Add bat
 | `offline`, `online` | `nf → name → cat → exp → qty → loc → saved` |
 | `manual` | `name → cat → exp → qty → loc → saved` |
 | `water` | `name → exp → qty → loc → saved` |
+
+Label check ([`design/label-check.md`](design/label-check.md) §3.1): for the roles `food`, `water` and `petFood`, `chk` sits right before `exp` while the product is not checked (always for a new product, unless its barcode has a checked label correction). Several dates in one add (§6.1): "Add another date" on `qty` keeps the answered date in `lines` and asks `exp` and `qty` again, up to six dates; `addStock` writes one batch per date in one group.
 
 `day` is a sub-step of `exp` and is not in the order. `scan` is the state before `start`.
 
@@ -1283,7 +1293,7 @@ Sharing: the screen passes the result to `platform.shareFile(fileName, text, mim
 {
   "format": "myprepstock-backup",
   "formatVersion": 1,
-  "schemaVersion": 1,
+  "schemaVersion": 3,
   "appVersion": "1.0.0",
   "kind": "export",
   "exportedAt": "2026-11-24T10:15:30.123Z",
@@ -1291,7 +1301,7 @@ Sharing: the screen passes the result to `platform.shareFile(fileName, text, mim
   "counts": { "household": 1, "pets": 1, "settings": 1, "categories": 7, "locations": 4,
               "products": 20, "batches": 27, "stockEvents": 61, "kitReviews": 1 },
   "data": { "household": [], "pets": [], "settings": [], "categories": [], "locations": [],
-            "products": [], "batches": [], "stockEvents": [], "kitReviews": [] }
+            "products": [], "batches": [], "stockEvents": [], "kitReviews": [], "labelCorrections": [] }
 }
 ```
 

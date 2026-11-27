@@ -1,6 +1,10 @@
 # Label check, label reading, and batches with several dates (design, pending approval)
 
-Status: **design only, pending owner approval** (26 Nov 2026). Nothing here is built.
+Status: **approved by the owner on 26 Nov 2026** (§14). Built on the `label-check` branch: the check
+step and card, rules R1–R13, label corrections (schema version 3), sources on the item screen, "Not
+checked yet" with its Inventory filter, and batches with several dates (§3, §5, §6). Reading the label
+with the camera (§4) is **not built** yet: the check card leaves a slot for its entry point and
+renders nothing there, so no text in this build mentions the camera.
 
 Canvas: https://claude.ai/artifact/Uu8PcFz7djYTs8wFDxzErQ, rows
 "Add flow: check and read the label (pending approval)" (artboards 47 to 58) and

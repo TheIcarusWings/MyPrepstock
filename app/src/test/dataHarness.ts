@@ -51,6 +51,7 @@ export function sampleData(): ExportFileV1['data'] {
     batches: sampleBatches,
     stockEvents: [],
     kitReviews: [],
+    labelCorrections: [],
   });
 }
 
