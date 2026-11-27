@@ -45,7 +45,8 @@
       "label": "frühester Ablauf",
       "refill": "frühestes Erneuern bis",
       "none": "Ohne Ablauf"
-    }
+    },
+    "firstOf": "das erste von {count} Daten"
   },
   "use": {
     "group": {
@@ -63,6 +64,22 @@
       "plain": "Zuerst aus der ältesten Charge: {location}.",
       "many": "Zuerst aus den ältesten Chargen: {list}.",
       "part": "{quantity} aus {location}"
+    },
+    "fromAnother": "Aus einer anderen Charge entnehmen",
+    "sheet": {
+      "title": "Aus welcher Charge?",
+      "hint": "Entnommen wird aus der ältesten, außer du wählst eine andere.",
+      "group": "Charge zum Entnehmen",
+      "older": {
+        "title": "Eine ältere Charge läuft früher ab",
+        "body": "Im Vorrat bleiben: {unit} von {date} in {location}."
+      },
+      "action": "{quantity} aus {date} entnehmen",
+      "stepper": "Menge zum Entnehmen, bis {max}"
+    },
+    "row": {
+      "label": "Entnehmen",
+      "a11y": "{unit} aus der Charge {date} entnehmen"
     }
   },
   "batches": {
@@ -79,7 +96,10 @@
     "filledOn": "Abgefüllt {date}",
     "line": "{date} · {relative}",
     "in": "{days, plural, =0 {heute} one {in # Tag} other {in # Tagen}}",
-    "ago": "{days, plural, one {vor # Tag} other {vor # Tagen}}"
+    "ago": "{days, plural, one {vor # Tag} other {vor # Tagen}}",
+    "titleDates": "Chargen · {count, plural, one {# Datum} other {# Daten}}",
+    "foot": "Tippe auf eine Charge, um Datum, Menge oder Ort zu ändern.",
+    "filledShort": "Abgefüllt {date}"
   },
   "details": {
     "title": "Details",
@@ -107,7 +127,12 @@
     "rule": {
       "sealed": "Versiegeltes Wasser folgt dem Datum auf dem Etikett",
       "selfFilled": "Selbst abgefülltes Wasser: {months, plural, one {# Monat} other {# Monate}} nach dem Abfüllen erneuern"
-    }
+    },
+    "notChecked": "Noch nicht geprüft",
+    "checkedOn": "Von dir geprüft am {date}",
+    "noOff": "Open Food Facts kennt den Barcode {barcode} nicht, diese Zahlen wurden also auf diesem Telefon eingegeben.",
+    "useOff": "Werte von Open Food Facts verwenden",
+    "fixOnOff": "Bei Open Food Facts korrigieren"
   },
   "off": {
     "attribution": "Produktname von {source}, auf diesem Gerät gespeichert."
@@ -132,8 +157,11 @@
       "filled": "{location} · abgefüllt {date}",
       "from": "Aus der Charge in {location}",
       "moved": "Von {from} nach {location}",
-      "adjusted": "{location} · {before} → {after}"
-    }
+      "adjusted": "{location} · {before} → {after}",
+      "redated": "{location} · {before} → {after}"
+    },
+    "usedFrom": "Aus der Charge in {location} ({date})",
+    "redated": "Datum geändert"
   },
   "suggestion": {
     "title": "Details zu diesem Barcode gefunden",
@@ -143,7 +171,8 @@
     "size": "Größe",
     "energy": "Energie",
     "use": "Übernehmen",
-    "dismiss": "Verwerfen"
+    "dismiss": "Verwerfen",
+    "youEntered": "{text} · von dir: {value}"
   },
   "toast": {
     "used": "{quantity} × {name} verbraucht",
@@ -153,7 +182,9 @@
     "moved": "Nach {location} verschoben",
     "refilled": "Als heute erneuert markiert",
     "removed": "Charge in {location} entfernt",
-    "saveFailed": "Speichern fehlgeschlagen. Schaffe Speicherplatz und versuche es erneut."
+    "saveFailed": "Speichern fehlgeschlagen. Schaffe Speicherplatz und versuche es erneut.",
+    "usedFrom": "{quantity} aus der Charge {date} entnommen",
+    "joined": "Mit deiner Charge in {location} zusammengeführt ({date})"
   },
   "batchSheet": {
     "title": "Charge bearbeiten",
@@ -182,6 +213,12 @@
       "quantity": "Gib eine ganze Zahl ab 1 ein.",
       "date": "Wähle ein gültiges Datum.",
       "future": "Das Abfülldatum darf nicht in der Zukunft liegen."
+    },
+    "was": "Vorher: {date}.",
+    "join": {
+      "title": "Beim Speichern werden zwei Chargen zusammengeführt",
+      "body": "In {location} gibt es schon eine Charge {date} mit {a}. Mit diesen {b} wird daraus eine Charge mit {total}. Du kannst das gleich danach rückgängig machen.",
+      "save": "Speichern und zusammenführen · {quantity}"
     }
   },
   "editSheet": {

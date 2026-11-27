@@ -86,7 +86,8 @@ export function FilterSheet({ open, onClose, filters, locations, onChange }: Fil
     <IonModal
       isOpen={open}
       onDidDismiss={onClose}
-      initialBreakpoint={0.8}
+      // Opens full height: every switch ("Not checked yet" too, label-check.md §3.6) is in reach.
+      initialBreakpoint={1}
       breakpoints={[0, 0.8, 1]}
       className="mp-inv-sheet"
       data-testid="filter-sheet"
@@ -149,6 +150,13 @@ export function FilterSheet({ open, onClose, filters, locations, onChange }: Fil
               checked={filters.checklist}
               onToggle={() => onChange({ checklist: !filters.checklist })}
               testId="filter-checklist"
+            />
+            <Switch
+              id="mp-inv-notchecked-label"
+              label={t('filter.notChecked')}
+              checked={filters.notChecked}
+              onToggle={() => onChange({ notChecked: !filters.notChecked })}
+              testId="filter-not-checked"
             />
           </div>
         </div>

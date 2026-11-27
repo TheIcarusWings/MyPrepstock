@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Inventory view model (docs/architecture.md 4.6, 8.4, 8.10, 19 T9): pure functions from the
 // inventory snapshot to rows, filters, sorting and category groups. No React, no i18n.
-import { earliestDue, dueInfo } from '../../../domain/expiry';
+import { distinctDueDates, earliestDue, dueInfo } from '../../../domain/expiry';
+import { needsCheck } from '../../../domain/labelCheck';
 import { unitKcal } from '../../../domain/product';
 import { isCountable } from '../../../domain/readiness';
 import type {
@@ -28,6 +29,11 @@ export interface Filters {
    * go-bag G 8.9 item 5): not water with a volume, and no `massG`.
    */
   noWeight: boolean;
+  /**
+   * Only products whose size and energy were never confirmed (docs/design/label-check.md §3.6,
+   * owner decision 5; `?filter=notChecked`).
+   */
+  notChecked: boolean;
   sort: SortKey;
 }
 
@@ -38,6 +44,7 @@ export const DEFAULT_FILTERS: Filters = {
   toComplete: false,
   checklist: false,
   noWeight: false,
+  notChecked: false,
   sort: 'expiry',
 };
 
@@ -53,6 +60,7 @@ export function filtersFromQuery(search: string, current: Filters): Filters | nu
   const base = { ...DEFAULT_FILTERS, sort: current.sort };
   if (params.get('filter') === 'notCounted') return { ...base, toComplete: true };
   if (params.get('filter') === 'noWeight') return { ...base, noWeight: true };
+  if (params.get('filter') === 'notChecked') return { ...base, notChecked: true };
   if (params.get('view') === 'checklist') return { ...base, checklist: true };
   // Kit review (T13): one location's batches, or one category.
   const locationId = params.get('location');
@@ -63,7 +71,9 @@ export function filtersFromQuery(search: string, current: Filters): Filters | nu
 
 /** The number on the Filter button: the filters in the sheet (location, to complete), not the sort. */
 export function activeFilterCount(f: Filters): number {
-  return (f.locationId !== null ? 1 : 0) + (f.toComplete ? 1 : 0) + (f.checklist ? 1 : 0) + (f.noWeight ? 1 : 0);
+  return (
+    (f.locationId !== null ? 1 : 0) + (f.toComplete ? 1 : 0) + (f.checklist ? 1 : 0) + (f.noWeight ? 1 : 0) + (f.notChecked ? 1 : 0)
+  );
 }
 
 /** Anything that narrows the list: search, category chip or a sheet filter. */
@@ -92,6 +102,10 @@ export interface InventoryRow {
   toComplete: boolean;
   /** At least one live batch. A placeholder (checklist item, or last unit used) has none (§4.6). */
   stocked: boolean;
+  /** label-check.md §3.6: the size and energy were never confirmed. No badge on the row. */
+  notChecked: boolean;
+  /** label-check.md §6.4: distinct due dates of the row's batches ("3 dates · first Mar 2028"). */
+  dates: number;
   searchText: string;
 }
 
@@ -132,6 +146,8 @@ export function buildRows(input: InventoryInput, locationId: Id | null = null): 
       addedAt: batches.reduce((latest, b) => (b.createdAt > latest ? b.createdAt : latest), product.createdAt),
       toComplete: product.needsDetails === 1 || product.suggestionState === 'available',
       stocked: batches.length > 0,
+      notChecked: needsCheck(product, categoryById.get(product.categoryId)?.role),
+      dates: distinctDueDates(infos),
       searchText: normalize([product.name, product.brand ?? '', product.barcode ?? ''].join(' ')),
     });
   }
@@ -148,6 +164,7 @@ export function filterRows(rows: readonly InventoryRow[], f: Filters): Inventory
       (!f.toComplete || r.toComplete) &&
       (!f.checklist || r.product.essentialId !== null) &&
       (!f.noWeight || hasNoWeight(r)) &&
+      (!f.notChecked || r.notChecked) &&
       words.every((w) => r.searchText.includes(w)),
   );
 }

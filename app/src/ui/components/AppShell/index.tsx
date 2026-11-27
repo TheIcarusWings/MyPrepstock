@@ -34,7 +34,7 @@ import '../../theme/layout.css';
 
 // Item detail is a lazy chunk (docs/architecture.md 18.1: initial JS budget).
 const ItemPage = lazy(() =>
-  withNamespaces(['item', 'inventory'], () => import('../../pages/item/ItemPage')),
+  withNamespaces(['item', 'inventory', 'add'], () => import('../../pages/item/ItemPage')),
 );
 
 // The add flow is a lazy chunk with its own strings, loaded on first use (docs/architecture.md 18.1).

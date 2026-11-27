@@ -18,7 +18,8 @@
     "sort": "並び順",
     "toComplete": "要入力のみ",
     "checklist": "チェックリスト項目のみ",
-    "noWeight": "重さ未登録"
+    "noWeight": "重さ未登録",
+    "notChecked": "未確認のみ"
   },
   "sort": {
     "name": "名前順",
@@ -39,7 +40,9 @@
     "batches": "{count, plural, other {#ロット}}",
     "noKcal": "kcalなし",
     "toComplete": "要入力",
-    "batchesHere": "{total}ロット中{here}"
+    "batchesHere": "{total}ロット中{here}",
+    "dates": "{count, plural, other {#件の日付}}",
+    "first": "最初は{date}"
   },
   "badge": {
     "expired": "期限切れ",

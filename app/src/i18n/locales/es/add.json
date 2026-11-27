@@ -7,7 +7,8 @@
     "a11y": "Tus respuestas hasta ahora. Toca una para cambiarla",
     "noExpiry": "Sin caducidad",
     "filled": "Llenado el {date}",
-    "container": "{count} × {size} L"
+    "container": "{count} × {size} L",
+    "line": "{quantity} × {date}"
   },
   "resolving": "Buscando este código de barras…",
   "found": {
@@ -21,7 +22,12 @@
     "newBody": "El nombre viene de Open Food Facts y se guarda en este teléfono. Puedes cambiarlo después.",
     "addMore": "Sí, añadir más",
     "addIt": "Sí, añadirlo",
-    "notThis": "¿No es este?"
+    "notThis": "¿No es este?",
+    "yourCorrection": "Con tu corrección",
+    "each": "{value} cada uno",
+    "checkedOn": "Lo comprobaste el {date}. Open Food Facts indica {value}.",
+    "checkedOnSame": "Lo comprobaste el {date}.",
+    "checkDetails": "Revisar detalles"
   },
   "nf": {
     "title": "Aún no conocemos este producto",
@@ -71,7 +77,8 @@
     "yearPrev": "Año anterior",
     "yearNext": "Año siguiente",
     "none": "Sin caducidad",
-    "exact": "Fecha exacta"
+    "exact": "Fecha exacta",
+    "titleOthers": "¿Cuándo caducan los demás?"
   },
   "day": {
     "title": "¿Qué día?",
@@ -86,7 +93,8 @@
     "row": "{label} · {date}",
     "refillBy": "rellenar antes del {date}",
     "another": "Otra fecha",
-    "anotherLabel": "Fecha de llenado"
+    "anotherLabel": "Fecha de llenado",
+    "titleOthers": "¿Cuándo llenaste los demás?"
   },
   "qty": {
     "title": "¿Cuántos?",
@@ -101,7 +109,22 @@
       "water": "{count} × {size} L = {total} L, unos {days} días de agua. Cada envase conserva su fecha de llenado.",
       "volume": "{quantity} = {total}, unos {days} días de agua para tu hogar.",
       "default": "Puedes cambiar la unidad en Añadir detalles."
-    }
+    },
+    "addDate": "Añadir otra fecha",
+    "addFillDate": "Añadir otra fecha de llenado",
+    "titleFor": "¿Cuántos caducan en {date}?",
+    "titleForFilled": "¿Cuántos llenaste el {date}?",
+    "hintFor": "Cuenta solo los que tienen esta fecha.",
+    "thisAdd": "Esta entrada",
+    "thisAddTotal": "{quantity} · {count, plural, one {# fecha} other {# fechas}}",
+    "line": {
+      "a11y": "{date}: {quantity}. Cambiar"
+    },
+    "removeDate": {
+      "label": "Quitar",
+      "a11y": "Quitar la fecha {date} de esta entrada"
+    },
+    "doneTotal": "Listo · añadir {quantity}"
   },
   "loc": {
     "title": "¿Dónde lo guardarás?",
@@ -182,7 +205,12 @@
       "food": "Comida en casa: {before} → {after} días",
       "bagCounts": "{amounts}. {bag} cuenta en la cobertura de casa"
     },
-    "scanNextInto": "Escanear el siguiente para {bag}"
+    "scanNextInto": "Escanear el siguiente para {bag}",
+    "splitHeader": "{quantity} de {name}, en {count, plural, one {# lote} other {# lotes}}",
+    "split": {
+      "line": "{date} · {quantity}",
+      "new": "Lote nuevo · {location}"
+    }
   },
   "details": {
     "title": "Añadir detalles",
@@ -199,5 +227,152 @@
     "savedMessage": "Detalles guardados. Cuentan a partir de ahora.",
     "invalid": "Revisa los campos marcados.",
     "failed": "No se pudo guardar. Libera espacio e inténtalo de nuevo."
+  },
+  "chk": {
+    "title": "¿Coincide con el envase?",
+    "titleEmpty": "¿Qué dice la etiqueta?",
+    "hint": {
+      "food": "Estos dos números deciden cuántos días añade este artículo. Compáralos con la etiqueta.",
+      "water": "Este número decide cuántos días de agua añade este artículo.",
+      "petFood": "Este número decide cuántos días de comida para mascotas añade este artículo.",
+      "flag": "Hay algo que revisar.",
+      "empty": {
+        "food": "La comida cuenta para tus días cuando tiene un tamaño y su energía. Escribe los dos desde el envase.",
+        "water": "El agua cuenta para tus días cuando tiene un tamaño. Escríbelo desde el envase.",
+        "petFood": "La comida para mascotas cuenta para tus días cuando tiene un peso. Escríbelo desde el envase."
+      }
+    },
+    "size": "Tamaño de cada uno",
+    "energy": "Energía",
+    "per100": "{kcal} kcal por 100 {basis}",
+    "perPack": "{kcal} kcal en todo el envase",
+    "notSet": "Sin indicar",
+    "result": {
+      "kcal": "Cuenta como {value} cada uno",
+      "volume": "Cuenta como {value} cada uno",
+      "mass": "Cuenta como {value} cada uno",
+      "sum": "{per100} × {size} ÷ 100 = {kcal} kcal cada uno",
+      "sumLead": "{per100} × {size} ÷ 100 =",
+      "each": "cada uno",
+      "sumA11y": "{per100} kcal por 100, por {size}, da {kcal} kcal cada uno",
+      "none": {
+        "food": "Aún no cuenta en la cobertura de comida",
+        "water": "Aún no cuenta en la cobertura de agua",
+        "petFood": "Aún no cuenta en la comida para mascotas"
+      }
+    },
+    "source": {
+      "off": "De Open Food Facts",
+      "user": "Escrito por ti",
+      "userDevice": "Escrito en este teléfono",
+      "label": "Leído en la etiqueta",
+      "preset": "De la lista recomendada",
+      "listedAs": "aparece como «{text}»"
+    },
+    "looksRight": "Está bien",
+    "skip": "Saltar por ahora",
+    "foot": "Toca un número para corregirlo. Tu corrección se queda en este teléfono y se usa la próxima vez que escanees este código.",
+    "card": {
+      "a11y": "Revisar la etiqueta"
+    },
+    "edit": {
+      "energyLabel": "Energía, tal como aparece en la etiqueta",
+      "per100": "por 100 {basis}",
+      "wholePack": "en todo el envase",
+      "unitPer100": "kcal por 100 {basis}",
+      "unitPack": "kcal",
+      "basisA11y": "El número de la etiqueta es",
+      "foot": "Las etiquetas indican la energía por 100 g, por eso se pregunta primero. Usa la cifra en kcal, no en kJ.",
+      "sizeFoot": "Escríbelo como en el envase, por ejemplo 400 g, 1,5 L o 33 cl.",
+      "done": "Listo",
+      "errorSize": "Escribe un tamaño como 400 g o 1,5 L.",
+      "errorEnergy": "Escribe un número, por ejemplo 98.",
+      "a11y": "{field}: {value}, {source}. Editar"
+    },
+    "flag": {
+      "badge": "Revisar",
+      "a11y": "Hay que revisarlo.",
+      "missingSize": {
+        "title": "Aún sin tamaño",
+        "body": "Escribe el tamaño de cada uno, tal como aparece en el envase."
+      },
+      "unitMismatch": {
+        "title": "El agua se cuenta en litros",
+        "body": "{mass} de agua son {volume}.",
+        "fix": "Usar {volume}"
+      },
+      "multipack": {
+        "title": "Parece un pack de {n}",
+        "body": "{total} es el pack entero; cada uno tiene {each}.",
+        "fix": "Unidades sueltas · {each} cada una",
+        "alt": "Packs enteros · {total} cada uno"
+      },
+      "twoWeights": {
+        "title": "Este envase tiene dos pesos",
+        "body": "{a} de peso neto, {b} de peso escurrido. Mira junto a la tabla nutricional a cuál se refieren las kcal.",
+        "fix": "Escurrido · {b} = {kcalB} kcal cada uno",
+        "fixNoKcal": "Escurrido · {b}",
+        "alt": "Neto · {a} = {kcalA} kcal cada uno",
+        "altNoKcal": "Neto · {a}"
+      },
+      "sizeOutlier": {
+        "title": "Un tamaño poco habitual",
+        "body": "{size} es poco habitual para cada {unit}. ¿Es correcto?"
+      },
+      "missingEnergy": {
+        "title": "Aún sin energía",
+        "body": "Escribe las kcal de la tabla nutricional."
+      },
+      "waterHasEnergy": {
+        "title": "El agua no tiene energía",
+        "body": "¿Es una bebida que debería estar en Comida?",
+        "fix": "Quitar la energía",
+        "alt": "Pasar a Comida"
+      },
+      "maybeKj": {
+        "title": "Parece que está en kJ",
+        "body": "{value} parece estar en kJ. En kcal son {kcal}.",
+        "fix": "Usar {kcal} kcal"
+      },
+      "energyImpossible": {
+        "title": "Más energía de la que cabe en un alimento",
+        "body": "{kcal} kcal es más de lo que caben en {size} de cualquier cosa."
+      },
+      "energyEqualsSize": {
+        "title": "El mismo número que el peso",
+        "body": "La energía tiene el mismo número que el peso ({n}). ¿Se copió el peso por error?"
+      },
+      "perPackEqualsPer100": {
+        "title": "Es la cifra por 100 {basis}",
+        "body": "{kcalPerUnit} kcal es la cifra por 100 {basis}. Para {size} son {computed} kcal.",
+        "fix": "Usar {computed} kcal cada uno",
+        "alt": "Mantener {kcalPerUnit} kcal"
+      },
+      "perPackDisagrees": {
+        "title": "Dos cifras que no coinciden",
+        "body": "{kcalPerUnit} kcal en el envase, o {kcalPer100} por 100 {basis} × {size} = {computed}.",
+        "fix": "Usar {computed} kcal",
+        "alt": "Usar {kcalPerUnit} kcal"
+      },
+      "densityOutOfClass": {
+        "title": "Revisa las kcal",
+        "bodyLow": "{d} kcal por 100 {basis} es poco para {densityClass}. Revisa la línea de kcal en la etiqueta.",
+        "bodyHigh": "{d} kcal por 100 {basis} es mucho para {densityClass}. Revisa la línea de kcal en la etiqueta."
+      }
+    },
+    "fixes": {
+      "typeIt": "Escribirlo",
+      "edit": "Editar",
+      "keep": "Mantener"
+    },
+    "class": {
+      "anyFood": "un alimento",
+      "oilsFats": "aceites y grasas",
+      "driedStaples": "secos como pasta, arroz o galletas",
+      "nutsChocolate": "frutos secos y chocolate",
+      "cannedFishMeat": "conservas de pescado y carne",
+      "cannedVeg": "conservas de verdura, legumbres, sopas y fruta",
+      "drinks": "una bebida"
+    }
   }
 }

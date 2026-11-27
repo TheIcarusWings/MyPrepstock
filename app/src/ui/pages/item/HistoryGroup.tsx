@@ -43,6 +43,8 @@ export function HistoryGroup({
       case 'move':
         return t('history.moved', { quantity });
       case 'adjust':
+        // label-check.md §6.3: an edit that changed only the date.
+        if (e.quantityDelta === 0 && e.previousExpiryPrecision != null) return t('history.redated');
         return t('history.adjusted');
       case 'import':
         return t('history.imported', { quantity });
@@ -58,6 +60,9 @@ export function HistoryGroup({
         if (e.expiryDate !== null) return t('history.sub.expires', { location, date: formatDate(e.expiryDate) });
         return t('history.sub.noExpiry', { location });
       case 'use':
+        // §6.2: "From the Pantry batch (Jun 2028)", without "(oldest)".
+        if (e.expiryDate !== null) return t('history.usedFrom', { location, date: formatDate(e.expiryDate) });
+        return t('history.sub.from', { location });
       case 'replace':
       case 'donate':
       case 'discard':
@@ -71,6 +76,13 @@ export function HistoryGroup({
           ? t('history.sub.moved', { from: place(e.previousLocationId), location })
           : location;
       case 'adjust':
+        if (e.quantityDelta === 0 && e.previousExpiryPrecision != null) {
+          return t('history.sub.redated', {
+            location,
+            before: e.previousExpiryDate === null ? t('batches.noExpiry') : formatDate(e.previousExpiryDate),
+            after: e.expiryDate === null ? t('batches.noExpiry') : formatDate(e.expiryDate),
+          });
+        }
         return t('history.sub.adjusted', {
           location,
           before: String(e.quantityBefore),

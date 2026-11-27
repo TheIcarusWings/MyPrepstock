@@ -45,7 +45,8 @@
       "label": "最早到期",
       "refill": "最迟换水日",
       "none": "无到期日"
-    }
+    },
+    "firstOf": "{count}个日期中最早"
   },
   "use": {
     "group": {
@@ -63,6 +64,22 @@
       "plain": "先取用最旧的批次：{location}。",
       "many": "先取用最旧的几个批次：{list}。",
       "part": "{location}的{quantity}"
+    },
+    "fromAnother": "从其他批次取用",
+    "sheet": {
+      "title": "从哪个批次取用？",
+      "hint": "默认取用最早的批次，也可以选别的。",
+      "group": "取用的批次",
+      "older": {
+        "title": "有更早到期的批次",
+        "body": "{location}里{date}的{unit}仍留在库存中。"
+      },
+      "action": "从{date}取用{quantity}",
+      "stepper": "取用数量，最多{max}"
+    },
+    "row": {
+      "label": "取用",
+      "a11y": "从{date}的批次取用{unit}"
     }
   },
   "batches": {
@@ -79,7 +96,10 @@
     "filledOn": "灌装于{date}",
     "line": "{date} · {relative}",
     "in": "{days, plural, =0 {今天} other {#天后}}",
-    "ago": "{days, plural, other {#天前}}"
+    "ago": "{days, plural, other {#天前}}",
+    "titleDates": "批次 · {count, plural, other {#个日期}}",
+    "foot": "点一下批次即可修改日期、数量或位置。",
+    "filledShort": "{date}装水"
   },
   "details": {
     "title": "详细信息",
@@ -107,7 +127,12 @@
     "rule": {
       "sealed": "密封瓶装水以标签上的日期为准",
       "selfFilled": "自行灌装的水：灌装{months, plural, other {#个月}}后换水"
-    }
+    },
+    "notChecked": "尚未核对",
+    "checkedOn": "你在{date}核对过",
+    "noOff": "Open Food Facts 没有条码{barcode}的条目，所以这些数字是在这部手机上填写的。",
+    "useOff": "使用 Open Food Facts 的数值",
+    "fixOnOff": "在 Open Food Facts 上更正"
   },
   "off": {
     "attribution": "商品名称来自{source}，已保存在本设备上。"
@@ -132,8 +157,11 @@
       "filled": "{location} · 灌装于{date}",
       "from": "来自{location}的批次",
       "moved": "从{from}移到{location}",
-      "adjusted": "{location} · {before} → {after}"
-    }
+      "adjusted": "{location} · {before} → {after}",
+      "redated": "{location} · {before} → {after}"
+    },
+    "usedFrom": "来自{location}的批次（{date}）",
+    "redated": "日期已修改"
   },
   "suggestion": {
     "title": "已找到此条码的详细信息",
@@ -143,7 +171,8 @@
     "size": "规格",
     "energy": "热量",
     "use": "使用所选内容",
-    "dismiss": "忽略"
+    "dismiss": "忽略",
+    "youEntered": "{text} · 你填写的是{value}"
   },
   "toast": {
     "used": "已使用 {quantity} × {name}",
@@ -153,7 +182,9 @@
     "moved": "已移到{location}",
     "refilled": "已标记为今天换水",
     "removed": "已移除{location}的批次",
-    "saveFailed": "无法保存。请释放一些存储空间后重试。"
+    "saveFailed": "无法保存。请释放一些存储空间后重试。",
+    "usedFrom": "已从{date}的批次取用{quantity}",
+    "joined": "已并入你在{location}的批次（{date}）"
   },
   "batchSheet": {
     "title": "编辑批次",
@@ -182,6 +213,12 @@
       "quantity": "请输入不小于1的整数。",
       "date": "请选择有效的日期。",
       "future": "灌装日期不能晚于今天。"
+    },
+    "was": "原为{date}。",
+    "join": {
+      "title": "保存后两个批次会合并",
+      "body": "{location}已有一个{date}的批次（{a}）。加上这{b}后变成一个批次，共{total}。保存后可以马上撤销。",
+      "save": "保存并合并 · {quantity}"
     }
   },
   "editSheet": {

@@ -18,7 +18,8 @@
     "sort": "Sortierung",
     "toComplete": "Nur zu ergänzende",
     "checklist": "Nur Checklisten-Artikel",
-    "noWeight": "Ohne Gewicht"
+    "noWeight": "Ohne Gewicht",
+    "notChecked": "Noch nicht geprüft"
   },
   "sort": {
     "name": "Name",
@@ -39,7 +40,9 @@
     "batches": "{count, plural, one {# Charge} other {# Chargen}}",
     "noKcal": "keine kcal",
     "toComplete": "Zu ergänzen",
-    "batchesHere": "{here} von {total} Chargen"
+    "batchesHere": "{here} von {total} Chargen",
+    "dates": "{count, plural, one {# Datum} other {# Daten}}",
+    "first": "erstes {date}"
   },
   "badge": {
     "expired": "Abgelaufen",

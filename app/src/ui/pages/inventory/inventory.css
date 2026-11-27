@@ -383,6 +383,26 @@
   overflow-wrap: anywhere;
 }
 
+/* label-check.md §6.4 (artboard 64): "3 dates · first Mar 2028" with a stacked-pack icon. */
+.mp-inv-dates-ic {
+  display: inline-block;
+  vertical-align: -2px;
+  margin-right: 4px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* It wraps inside the column the badge sets and never widens the table (desktop-web.md §2 rule 4). */
+.mp-tbl__dates {
+  display: block;
+  margin-top: 4px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .mp-inv-todo {
   flex: none;
   max-width: 100%;

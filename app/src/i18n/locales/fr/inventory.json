@@ -18,7 +18,8 @@
     "sort": "Tri",
     "toComplete": "À compléter seulement",
     "checklist": "Articles de la liste seulement",
-    "noWeight": "Sans poids"
+    "noWeight": "Sans poids",
+    "notChecked": "Pas encore vérifiés"
   },
   "sort": {
     "name": "Nom",
@@ -39,7 +40,9 @@
     "batches": "{count, plural, one {# lot} other {# lots}}",
     "noKcal": "sans kcal",
     "toComplete": "À compléter",
-    "batchesHere": "{here} lots sur {total}"
+    "batchesHere": "{here} lots sur {total}",
+    "dates": "{count, plural, one {# date} other {# dates}}",
+    "first": "première {date}"
   },
   "badge": {
     "expired": "Périmé",

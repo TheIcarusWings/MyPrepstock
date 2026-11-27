@@ -12,9 +12,23 @@ import {
   summaryChips,
   type AddFlowCtx,
 } from '../../../domain/addFlow';
-import type { AddEvent, AddFlowState, AddResult, Barcode, Id, Product } from '../../../domain/types';
+import { cacheValues, isCheckRole } from '../../../domain/labelCheck';
+import type {
+  AddEvent,
+  AddFlowState,
+  AddResult,
+  Barcode,
+  CategoryRole,
+  Id,
+  LabelCorrection,
+  Product,
+  ScanCacheEntry,
+} from '../../../domain/types';
 import { getPreset } from '../../../presets';
-import { formatQuantity } from '../../../i18n/format';
+import { formatDate, formatNumber, formatQuantity } from '../../../i18n/format';
+import { draftSizeText } from '../../components/LabelCheck/CheckCard';
+import { localDateOfInstant, massText, volumeText } from '../item/format';
+import { CheckStep } from './CheckStep';
 import { SummaryChips, type SummaryChipItem } from '../../components/SummaryChips';
 import { useCategories, useLocations, useSettings } from '../../hooks/useInventory';
 import { useOperations, useRepositories } from '../../hooks/useOperations';
@@ -24,11 +38,11 @@ import { useReadiness } from '../../hooks/useReadiness';
 import { useServices } from '../../hooks/useServices';
 import { useToday } from '../../hooks/useToday';
 import { categoryName, locationName, unitName } from '../item/format';
-import { expiryLabel, litres } from './format';
+import { dayMonth, expiryLabel, litres } from './format';
 import { PrePermissionSheet } from '../reminders/PrePermissionSheet';
 import { prePermissionFor, type PrePermissionAsk } from './prePermission';
 import { SavedStep } from './SavedStep';
-import { FoundSheet, NotFoundSheet, notFoundVariant, SheetBackdrop } from './sheets';
+import { FoundSheet, NotFoundSheet, notFoundVariant, SheetBackdrop, type FoundCorrection } from './sheets';
 import {
   CategoryStep,
   DayStep,
@@ -107,6 +121,11 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
   const saving = useRef(false);
   const mounted = useRef(true);
   const root = useRef<HTMLDivElement>(null);
+  /** label-check.md §3.7: the barcode's cache entry and live correction, for the found sheet. */
+  const [scanned, setScanned] = useState<{ cache: ScanCacheEntry | null; correction: LabelCorrection | null }>({
+    cache: null,
+    correction: null,
+  });
 
   useEffect(() => {
     mounted.current = true;
@@ -148,6 +167,13 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
       dispatch(event);
       setPhase('ready');
     };
+    /** The role of a category decides whether the label is checked (label-check.md §3.1). */
+    const roleOf = async (categoryId: Id | null | undefined): Promise<CategoryRole | null> => {
+      if (!categoryId) return null;
+      return (await repositories.categories.getLive(categoryId))?.role ?? null;
+    };
+    const correctionOf = async (barcode: Barcode): Promise<LabelCorrection | undefined> =>
+      repositories.labelCorrections.getLive(barcode);
     void (async () => {
       const where = await presetLocation();
       if (entry.type === 'kind') {
@@ -168,7 +194,13 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
           }
           if (item) {
             const name = (tp as unknown as (k: string) => string)(item.labelKey);
-            begin({ type: 'start', kind: 'manual', preset: { name, categoryId: item.categoryId, essentialId: item.id }, ...where });
+            begin({
+              type: 'start',
+              kind: 'manual',
+              preset: { name, categoryId: item.categoryId, essentialId: item.id },
+              role: await roleOf(item.categoryId),
+              ...where,
+            });
             return;
           }
         }
@@ -193,21 +225,40 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
         case 'known':
           begin({ ...(await knownStart(resolved.product, entry.barcode)), ...where });
           return;
-        case 'foundNew':
-          begin({ type: 'start', kind: 'foundNew', barcode: entry.barcode, cache: resolved.cache, ...where });
+        case 'foundNew': {
+          // §3.7: no live product, so a remembered correction is laid over the cache values.
+          const correction = await correctionOf(resolved.cache.barcode);
+          if (mounted.current) setScanned({ cache: resolved.cache, correction: correction ?? null });
+          begin({
+            type: 'start',
+            kind: 'foundNew',
+            barcode: entry.barcode,
+            cache: resolved.cache,
+            role: await roleOf(resolved.cache.categoryHint),
+            ...(correction ? { correction } : {}),
+            ...where,
+          });
           return;
-        default:
-          begin({ type: 'start', kind: resolved.kind, barcode: entry.barcode, ...where });
+        }
+        default: {
+          const correction = await correctionOf(entry.barcode);
+          begin({ type: 'start', kind: resolved.kind, barcode: entry.barcode, ...(correction ? { correction } : {}), ...where });
+        }
       }
     })();
 
     async function knownStart(product: Product, barcode: Barcode | null): Promise<Extract<AddEvent, { type: 'start' }>> {
       const events = await repositories.stockEvents.listByProduct(product.id);
       const last = events.find((e) => e.type === 'add');
+      // The cache holds the listing text the rules read ("6 x 1,5 l"); offline it is still there.
+      const looked = product.barcode ? await off.lookup(product.barcode, { cacheOnly: true }) : null;
+      const cache = looked?.status === 'found' ? looked.entry : undefined;
       return {
         type: 'start',
         kind: 'known',
         product,
+        role: await roleOf(product.categoryId),
+        ...(cache ? { cache } : {}),
         ...(barcode ? { barcode } : {}),
         ...(last ? { lastQuantity: Math.abs(last.quantityDelta) } : {}),
       };
@@ -324,7 +375,27 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
   };
 
   /* ---------------------------------------------------------------- render */
+  const lineTexts = {
+    date: (expiry: NonNullable<AddFlowState['expiry']>) => expiryLabel(expiry, today),
+    dateOnly: (expiry: NonNullable<AddFlowState['expiry']>) =>
+      expiry.type === 'filled' ? dayMonth(expiry.date, today) : expiryLabel(expiry, today),
+    quantity: (n: number) => formatQuantity(n, unitProduct.unit, unitProduct.unitLabel),
+  };
+  const lineChip = (line: { expiry: NonNullable<AddFlowState['expiry']>; quantity: number }) =>
+    t('chips.line', { quantity: formatNumber(line.quantity), date: expiryLabel(line.expiry, today) });
   const chipItems: SummaryChipItem[] = summaryChips(state).map((chip) => {
+    if (chip.id === 'line' && chip.index !== undefined) {
+      const line = state.lines[chip.index];
+      const index = chip.index;
+      return {
+        id: `line-${index}`,
+        label: line ? lineChip(line) : '',
+        onSelect: () => send({ type: 'editLine', index }),
+      };
+    }
+    if (chip.id === 'quantity' && state.lines.length > 0 && state.expiry) {
+      return { id: 'quantity', label: lineChip({ expiry: state.expiry, quantity: state.quantity }), onSelect: () => send({ type: 'jump', to: 'qty' }) };
+    }
     const label =
       chip.id === 'name'
         ? state.name
@@ -350,7 +421,31 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
     chipItems.push({ id: 'barcode', label: t('name.barcode', { barcode: state.barcode }) });
   }
 
-  const showNav = ['name', 'cat', 'exp', 'day', 'qty', 'loc'].includes(state.step);
+  const showNav = ['name', 'cat', 'chk', 'exp', 'day', 'qty', 'loc'].includes(state.step);
+  const system = settings?.unitSystem ?? 'metric';
+  const checkable = isCheckRole(state.role) && state.kind !== 'water';
+
+  /** §3.7 (artboard 54): "Using your correction · 1.5 L each · Open Food Facts lists 9 L". */
+  let foundCorrection: FoundCorrection | null = null;
+  if (state.kind === 'foundNew' && state.label?.fromCorrection && isCheckRole(state.role) && scanned.correction) {
+    const off = cacheValues(scanned.cache);
+    const offSize =
+      state.role === 'water'
+        ? off.volumeMl !== null
+          ? volumeText(off.volumeMl, system)
+          : null
+        : off.massG !== null
+          ? massText(off.massG, system)
+          : off.volumeMl !== null
+            ? volumeText(off.volumeMl, system)
+            : null;
+    const mine = draftSizeText(state.label, state.role, system);
+    foundCorrection = {
+      value: mine,
+      checkedOn: scanned.correction.checkedAt ? formatDate(localDateOfInstant(scanned.correction.checkedAt)) : null,
+      offValue: offSize !== null && offSize !== mine ? offSize : null,
+    };
+  }
   const lookupEnabled = settings?.lookupEnabled ?? true;
 
   const resolving = (
@@ -378,8 +473,15 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
           brand={productRow?.brand ?? null}
           onNext={() => send({ type: 'next' })}
           onNotThis={() => send({ type: 'start', kind: 'manual' })}
+          correction={foundCorrection}
+          onCheckDetails={
+            checkable && (state.productChecked || state.labelAnswered) ? () => send({ type: 'jump', to: 'chk' }) : undefined
+          }
         />
       );
+      break;
+    case 'chk':
+      body = <CheckStep state={state} send={send} system={system} unit={productRow ?? undefined} />;
       break;
     case 'nf':
       body = (
@@ -440,7 +542,12 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
     case 'exp':
       body =
         state.kind === 'water' ? (
-          <FillStep send={send} today={today} rotationMonths={settings?.waterRotationMonths ?? 6} />
+          <FillStep
+            send={send}
+            today={today}
+            rotationMonths={settings?.waterRotationMonths ?? 6}
+            others={state.lines.length > 0}
+          />
         ) : (
           <ExpiryStep state={state} send={send} today={today} />
         );
@@ -455,6 +562,7 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
           send={send}
           unitText={unitName(unitProduct, state.quantity)}
           helper={helper}
+          lineTexts={lineTexts}
         />
       );
       break;

@@ -7,7 +7,8 @@
     "a11y": "Your answers so far. Tap one to change it",
     "noExpiry": "No expiry",
     "filled": "Filled {date}",
-    "container": "{count} × {size} L"
+    "container": "{count} × {size} L",
+    "line": "{quantity} × {date}"
   },
   "resolving": "Looking up this barcode…",
   "found": {
@@ -21,7 +22,12 @@
     "newBody": "The name comes from Open Food Facts and is saved on this phone. You can change it later.",
     "addMore": "Yes, add more",
     "addIt": "Yes, add it",
-    "notThis": "Not this?"
+    "notThis": "Not this?",
+    "yourCorrection": "Using your correction",
+    "each": "{value} each",
+    "checkedOn": "You checked this on {date}. Open Food Facts lists {value}.",
+    "checkedOnSame": "You checked this on {date}.",
+    "checkDetails": "Check details"
   },
   "nf": {
     "title": "We don’t know this product yet",
@@ -71,7 +77,8 @@
     "yearPrev": "Previous year",
     "yearNext": "Next year",
     "none": "No expiry",
-    "exact": "Exact date"
+    "exact": "Exact date",
+    "titleOthers": "When do the others expire?"
   },
   "day": {
     "title": "Which day?",
@@ -86,7 +93,8 @@
     "row": "{label} · {date}",
     "refillBy": "refill by {date}",
     "another": "Another date",
-    "anotherLabel": "Fill date"
+    "anotherLabel": "Fill date",
+    "titleOthers": "When were the others filled?"
   },
   "qty": {
     "title": "How many?",
@@ -101,7 +109,22 @@
       "water": "{count} × {size} L = {total} L, about {days} days of water. Each container keeps its fill date.",
       "volume": "{quantity} = {total}, about {days} days of water for your household.",
       "default": "You can change the unit under Add details."
-    }
+    },
+    "addDate": "Add another date",
+    "addFillDate": "Add another fill date",
+    "titleFor": "How many expire in {date}?",
+    "titleForFilled": "How many were filled on {date}?",
+    "hintFor": "Count only the ones with this date.",
+    "thisAdd": "This add",
+    "thisAddTotal": "{quantity} · {count, plural, one {# date} other {# dates}}",
+    "line": {
+      "a11y": "{date}: {quantity}. Change"
+    },
+    "removeDate": {
+      "label": "Remove",
+      "a11y": "Remove the {date} date from this add"
+    },
+    "doneTotal": "Done · add {quantity}"
   },
   "loc": {
     "title": "Where will you keep it?",
@@ -182,7 +205,12 @@
       "food": "Home food: {before} → {after} days",
       "bagCounts": "{amounts}. The {bag} counts in home cover"
     },
-    "scanNextInto": "Scan next into {bag}"
+    "scanNextInto": "Scan next into {bag}",
+    "splitHeader": "{quantity} of {name}, in {count, plural, one {# batch} other {# batches}}",
+    "split": {
+      "line": "{date} · {quantity}",
+      "new": "New batch · {location}"
+    }
   },
   "details": {
     "title": "Add details",
@@ -199,5 +227,152 @@
     "savedMessage": "Details saved. They count from now on.",
     "invalid": "Check the highlighted fields.",
     "failed": "Could not save. Free some space and try again."
+  },
+  "chk": {
+    "title": "Does this match the pack?",
+    "titleEmpty": "What does the label say?",
+    "hint": {
+      "food": "These two numbers decide how many days this item adds. Compare them with the label.",
+      "water": "This number decides how many days of water this item adds.",
+      "petFood": "This number decides how many days of pet food this item adds.",
+      "flag": "One thing to check.",
+      "empty": {
+        "food": "Food counts toward your days once it has a size and its energy. Type both from the pack.",
+        "water": "Water counts toward your days once it has a size. Type it from the pack.",
+        "petFood": "Pet food counts toward your days once it has a weight. Type it from the pack."
+      }
+    },
+    "size": "Size of one",
+    "energy": "Energy",
+    "per100": "{kcal} kcal per 100 {basis}",
+    "perPack": "{kcal} kcal for the whole pack",
+    "notSet": "Not set",
+    "result": {
+      "kcal": "Counts as {value} each",
+      "volume": "Counts as {value} each",
+      "mass": "Counts as {value} each",
+      "sum": "{per100} × {size} ÷ 100 = {kcal} kcal each",
+      "sumLead": "{per100} × {size} ÷ 100 =",
+      "each": "each",
+      "sumA11y": "{per100} kcal per 100, times {size}, makes {kcal} kcal each",
+      "none": {
+        "food": "Not counted in food cover yet",
+        "water": "Not counted in water cover yet",
+        "petFood": "Not counted in pet food cover yet"
+      }
+    },
+    "source": {
+      "off": "From Open Food Facts",
+      "user": "Typed by you",
+      "userDevice": "Typed on this phone",
+      "label": "Read from the label",
+      "preset": "From the checklist",
+      "listedAs": "listed as “{text}”"
+    },
+    "looksRight": "Looks right",
+    "skip": "Skip for now",
+    "foot": "Tap a number to correct it. Your correction stays on this phone and is used the next time you scan this barcode.",
+    "card": {
+      "a11y": "Check the label"
+    },
+    "edit": {
+      "energyLabel": "Energy, as printed on the label",
+      "per100": "per 100 {basis}",
+      "wholePack": "for the whole pack",
+      "unitPer100": "kcal per 100 {basis}",
+      "unitPack": "kcal",
+      "basisA11y": "The number on the label is",
+      "foot": "Labels print energy per 100 g, so that is asked first. Use the kcal figure, not kJ.",
+      "sizeFoot": "Type it as printed on the pack, like 400 g, 1.5 L or 33 cl.",
+      "done": "Done",
+      "errorSize": "Type a size like 400 g or 1.5 L.",
+      "errorEnergy": "Type a number, like 98.",
+      "a11y": "{field}: {value}, {source}. Edit"
+    },
+    "flag": {
+      "badge": "Check",
+      "a11y": "Needs a check.",
+      "missingSize": {
+        "title": "No size yet",
+        "body": "Type the size of one, as printed on the pack."
+      },
+      "unitMismatch": {
+        "title": "Water is counted in litres",
+        "body": "{mass} of water is {volume}.",
+        "fix": "Use {volume}"
+      },
+      "multipack": {
+        "title": "This looks like a pack of {n}",
+        "body": "{total} is the whole pack; each one is {each}.",
+        "fix": "Single ones · {each} each",
+        "alt": "Whole packs · {total} each"
+      },
+      "twoWeights": {
+        "title": "This pack has two weights",
+        "body": "{a} net, {b} drained. Check next to the nutrition table which one the kcal refer to.",
+        "fix": "Drained · {b} = {kcalB} kcal each",
+        "fixNoKcal": "Drained · {b}",
+        "alt": "Net · {a} = {kcalA} kcal each",
+        "altNoKcal": "Net · {a}"
+      },
+      "sizeOutlier": {
+        "title": "An unusual size",
+        "body": "{size} is unusual for one {unit}. Is it right?"
+      },
+      "missingEnergy": {
+        "title": "No energy yet",
+        "body": "Type the kcal from the nutrition table."
+      },
+      "waterHasEnergy": {
+        "title": "Water has no energy",
+        "body": "Is this a drink that belongs under Food?",
+        "fix": "Remove the energy",
+        "alt": "Move to Food"
+      },
+      "maybeKj": {
+        "title": "This looks like kJ",
+        "body": "{value} looks like kJ. In kcal that is {kcal}.",
+        "fix": "Use {kcal} kcal"
+      },
+      "energyImpossible": {
+        "title": "More energy than food can hold",
+        "body": "{kcal} kcal is more than {size} of anything can hold."
+      },
+      "energyEqualsSize": {
+        "title": "The same number as the weight",
+        "body": "The energy is the same number as the weight ({n}). Was the weight copied by mistake?"
+      },
+      "perPackEqualsPer100": {
+        "title": "This is the per 100 {basis} figure",
+        "body": "{kcalPerUnit} kcal is the per 100 {basis} figure. For {size} that makes {computed} kcal.",
+        "fix": "Use {computed} kcal each",
+        "alt": "Keep {kcalPerUnit} kcal"
+      },
+      "perPackDisagrees": {
+        "title": "Two figures that do not agree",
+        "body": "{kcalPerUnit} kcal for the pack, or {kcalPer100} per 100 {basis} × {size} = {computed}.",
+        "fix": "Use {computed} kcal",
+        "alt": "Use {kcalPerUnit} kcal"
+      },
+      "densityOutOfClass": {
+        "title": "Check the kcal",
+        "bodyLow": "{d} kcal per 100 {basis} is low for {densityClass}. Check the kcal line on the label.",
+        "bodyHigh": "{d} kcal per 100 {basis} is high for {densityClass}. Check the kcal line on the label."
+      }
+    },
+    "fixes": {
+      "typeIt": "Type it",
+      "edit": "Edit",
+      "keep": "Keep"
+    },
+    "class": {
+      "anyFood": "food",
+      "oilsFats": "oils and fats",
+      "driedStaples": "dried food like pasta, rice or biscuits",
+      "nutsChocolate": "nuts and chocolate",
+      "cannedFishMeat": "tinned fish and meat",
+      "cannedVeg": "tinned vegetables, pulses, soups and fruit",
+      "drinks": "a drink"
+    }
   }
 }

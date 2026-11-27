@@ -45,7 +45,8 @@
       "label": "earliest expiry",
       "refill": "earliest refill by",
       "none": "No expiry"
-    }
+    },
+    "firstOf": "first of {count} dates"
   },
   "use": {
     "group": {
@@ -63,6 +64,22 @@
       "plain": "Taken from the oldest batch first: {location}.",
       "many": "Taken from the oldest batches first: {list}.",
       "part": "{quantity} from {location}"
+    },
+    "fromAnother": "Use from another batch",
+    "sheet": {
+      "title": "Use from which batch?",
+      "hint": "The oldest is used unless you choose another.",
+      "group": "Batch to use from",
+      "older": {
+        "title": "An older batch expires first",
+        "body": "The {date} {unit} in the {location} stay in stock."
+      },
+      "action": "Use {quantity} from {date}",
+      "stepper": "Amount to use, up to {max}"
+    },
+    "row": {
+      "label": "Use",
+      "a11y": "Use {unit} from the {date} batch"
     }
   },
   "batches": {
@@ -79,7 +96,10 @@
     "filledOn": "Filled {date}",
     "line": "{date} · {relative}",
     "in": "{days, plural, =0 {today} one {in # day} other {in # days}}",
-    "ago": "{days, plural, one {# day ago} other {# days ago}}"
+    "ago": "{days, plural, one {# day ago} other {# days ago}}",
+    "titleDates": "Batches · {count, plural, one {# date} other {# dates}}",
+    "foot": "Tap a batch to change its date, quantity or place.",
+    "filledShort": "Filled {date}"
   },
   "details": {
     "title": "Details",
@@ -107,7 +127,12 @@
     "rule": {
       "sealed": "Sealed water uses the date on the label",
       "selfFilled": "Self-filled water: refill {months, plural, one {# month} other {# months}} after filling"
-    }
+    },
+    "notChecked": "Not checked yet",
+    "checkedOn": "Checked by you on {date}",
+    "noOff": "Open Food Facts has no entry for barcode {barcode}, so these numbers were entered on this phone.",
+    "useOff": "Use the Open Food Facts values",
+    "fixOnOff": "Fix this on Open Food Facts"
   },
   "off": {
     "attribution": "Product name from {source}, saved on this device."
@@ -132,8 +157,11 @@
       "filled": "{location} · filled {date}",
       "from": "From the {location} batch",
       "moved": "From {from} to {location}",
-      "adjusted": "{location} · {before} → {after}"
-    }
+      "adjusted": "{location} · {before} → {after}",
+      "redated": "{location} · {before} → {after}"
+    },
+    "usedFrom": "From the {location} batch ({date})",
+    "redated": "Date changed"
   },
   "suggestion": {
     "title": "Details found for this barcode",
@@ -143,7 +171,8 @@
     "size": "Size",
     "energy": "Energy",
     "use": "Use these",
-    "dismiss": "Dismiss"
+    "dismiss": "Dismiss",
+    "youEntered": "{text} · you entered {value}"
   },
   "toast": {
     "used": "Used {quantity} × {name}",
@@ -153,7 +182,9 @@
     "moved": "Moved to {location}",
     "refilled": "Marked as refilled today",
     "removed": "Removed the {location} batch",
-    "saveFailed": "Could not save. Free some space and try again."
+    "saveFailed": "Could not save. Free some space and try again.",
+    "usedFrom": "Used {quantity} from the {date} batch",
+    "joined": "Joined into your {location} batch ({date})"
   },
   "batchSheet": {
     "title": "Edit batch",
@@ -182,6 +213,12 @@
       "quantity": "Enter a whole number, 1 or more.",
       "date": "Pick a valid date.",
       "future": "The fill date cannot be in the future."
+    },
+    "was": "Was {date}.",
+    "join": {
+      "title": "Saving joins two batches",
+      "body": "The {location} already has a {date} batch of {a}. With these {b} it becomes one batch of {total}. You can undo this straight after.",
+      "save": "Save and join · {quantity}"
     }
   },
   "editSheet": {

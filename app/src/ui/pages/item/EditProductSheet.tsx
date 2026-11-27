@@ -15,6 +15,7 @@ import {
 } from '@ionic/react';
 import { useEffect, useRef, useState, type MutableRefObject } from 'react';
 import { useTranslation } from 'react-i18next';
+import { editNumbers } from '../../../domain/labelCheck';
 import { needsDetailsFlag } from '../../../domain/product';
 import { parseDecimalInput, parseMassInput, parseVolumeInput } from '../../../domain/units';
 import { unitSymbol } from '../../../i18n/format';
@@ -294,8 +295,8 @@ function EditForm({
 
     const name = form.name.trim();
     const barcode = orNull(form.barcode);
-    const candidate: Product = {
-      ...product,
+    // label-check.md §3.4: a size or energy changed here is "typed on this phone".
+    const { next: candidate } = editNumbers(product, {
       name,
       brand: orNull(form.brand),
       barcode: selfFilled ? null : barcode,
@@ -318,7 +319,7 @@ function EditForm({
         product.suggestionState === 'available' && barcode !== product.barcode
           ? 'none'
           : product.suggestionState,
-    };
+    } as Partial<Product>);
     candidate.needsDetails = needsDetailsFlag(candidate, category ?? { role: 'other' });
 
     // `validateProduct` stops at the first problem, so each group of fields is checked on its own
@@ -355,7 +356,7 @@ function EditForm({
       { notes: candidate.notes },
     ];
     for (const group of groups) {
-      const probe: Product = { ...product, ...group };
+      const probe: Product = editNumbers(product, group).next;
       probe.needsDetails = needsDetailsFlag(probe, category ?? { role: 'other' });
       try {
         validateProduct(probe, ctx);

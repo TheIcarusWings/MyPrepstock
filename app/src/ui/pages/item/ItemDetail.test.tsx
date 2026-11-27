@@ -125,7 +125,7 @@ describe('tiles (§8.2)', () => {
     expect(tile('counted').getByText('27 L')).toBeInTheDocument();
     expect(tile('counted').getByText('2.7 days of water')).toBeInTheDocument();
     expect(tile('expiry').getByText('Mar 2027')).toBeInTheDocument();
-    expect(tile('expiry').getByText('earliest expiry')).toBeInTheDocument();
+    expect(tile('expiry').getByText('first of 2 dates')).toBeInTheDocument();
   });
 
   it('Atum: 10 cans, 2,300 kcal, Sep 2029; subtitle with kcal each', async () => {
@@ -184,10 +184,13 @@ describe('Use (§8.5, §11.3) and Undo (§4.8)', () => {
     expect(rows).toHaveLength(2);
     expect(within(rows[0] as HTMLElement).getByText('6 bottles · 9 L')).toBeInTheDocument();
     expect(within(rows[0] as HTMLElement).getByText('Use first')).toBeInTheDocument();
-    expect(within(rows[0] as HTMLElement).getByText('Expires 31 Mar 2027 · in 127 days')).toBeInTheDocument();
+    // label-check.md §6.4: each row leads with its date, then quantity, place and days left.
+    expect(within(rows[0] as HTMLElement).getByTestId('batch-date')).toHaveTextContent('Mar 2027');
+    expect(within(rows[0] as HTMLElement).getByTestId('batch-meta')).toHaveTextContent('6 bottles · 9 L·Pantry·in 127 days');
     expect(within(rows[1] as HTMLElement).getByText('12 bottles · 18 L')).toBeInTheDocument();
     expect(within(rows[1] as HTMLElement).queryByText('Use first')).not.toBeInTheDocument();
-    expect(within(rows[1] as HTMLElement).getByText('Expires 30 Nov 2027 · in 371 days')).toBeInTheDocument();
+    expect(within(rows[1] as HTMLElement).getByTestId('batch-date')).toHaveTextContent('Nov 2027');
+    expect(within(rows[1] as HTMLElement).getByTestId('batch-meta')).toHaveTextContent('in 371 days');
 
     const more = screen.getByRole('button', { name: 'One more' });
     for (let i = 0; i < 7; i += 1) fireEvent.click(more);
@@ -483,7 +486,7 @@ describe('batch edit merges on collision (§8.6 rule 7)', () => {
     fireEvent.click(within(form).getByTestId('batch-save'));
 
     const toast = await screen.findByTestId('undo-toast');
-    expect(toast).toHaveTextContent('Merged into your Garage batch');
+    expect(toast).toHaveTextContent('Joined into your Garage batch (Nov 2027)');
     await waitFor(async () => expect(await liveBatches('p_agua15')).toHaveLength(1));
     expect((await liveBatches('p_agua15'))[0]?.quantity).toBe(18);
     await waitFor(() => expect(screen.getAllByTestId('batch-row')).toHaveLength(1));
@@ -531,7 +534,7 @@ describe('batch edit merges on collision (§8.6 rule 7)', () => {
   it('self-filled water: "Refilled today" gives the containers today as their fill date', async () => {
     open('p_jerrican');
     const rows = await screen.findAllByTestId('batch-row');
-    expect(within(rows[0] as HTMLElement).getByText('Refill by 12 Dec 2026 · in 18 days')).toBeInTheDocument();
+    expect(within(rows[0] as HTMLElement).getByTestId('batch-meta')).toHaveTextContent('Refill by 12 Dec 2026');
     expect(within(rows[0] as HTMLElement).getByText('Filled 12 Jun 2026')).toBeInTheDocument();
     fireEvent.click(rows[0] as HTMLElement);
     fireEvent.click(await screen.findByTestId('batch-refill'));
@@ -631,10 +634,13 @@ describe('suggestion card (§10.2.5)', () => {
       within(card).getByText(label).closest('label')?.querySelector('input') as HTMLInputElement;
     expect(byLabel('Name').checked).toBe(false);
     expect(byLabel('Brand').checked).toBe(true);
-    expect(byLabel('Size').checked).toBe(true);
-    expect(byLabel('Energy').checked).toBe(true);
+    // label-check.md §3.5: the weight and the kcal were typed on this phone, so they are not
+    // replaced by default, and the card says what was typed.
+    expect(byLabel('Size').checked).toBe(false);
+    expect(card).toHaveTextContent('120 g · you entered 100 g');
+    expect(byLabel('Energy').checked).toBe(false);
 
-    fireEvent.click(byLabel('Energy'));
+    fireEvent.click(byLabel('Size'));
     fireEvent.click(within(card).getByRole('button', { name: 'Use these' }));
     await waitFor(() => expect(screen.queryByTestId('suggestion-card')).not.toBeInTheDocument());
     const saved = await services.repositories.products.get('p_atum');
@@ -735,7 +741,7 @@ describe('Portuguese (pt-PT)', () => {
     expect(screen.getByText('Água · garrafa selada')).toBeInTheDocument();
     expect(tile('counted').getByText('2,7 dias de água')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Usar 1 garrafa' })).toBeInTheDocument();
-    expect(screen.getByText('Lotes · 2')).toBeInTheDocument();
+    expect(screen.getByText('Lotes · 2 datas')).toBeInTheDocument();
     expect(screen.getByText('Usar primeiro')).toBeInTheDocument();
     expect(screen.getByTestId('use-helper')).toHaveTextContent(
       'Tirado primeiro do lote mais antigo: Despensa, validade 31 mar. 2027.',

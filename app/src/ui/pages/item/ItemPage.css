@@ -643,3 +643,149 @@
   display: flex;
   flex-direction: column;
 }
+
+/* ---------------------------------------------------------------- label check (label-check.md §3.6) */
+.mp-item__sec--badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mp-item__badge--todo {
+  background: var(--mp-btob);
+  color: var(--mp-btot);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.mp-item__label .mp-chk {
+  margin: 0 16px;
+}
+
+.mp-item__label-actions {
+  margin: 10px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mp-item__label-off {
+  min-height: 44px;
+  align-self: flex-start;
+  text-align: left;
+}
+
+.mp-item__grp--after-label {
+  margin-top: 14px;
+}
+
+/* ---------------------------------------------------------------- batches by date (§6.2, §6.4) */
+.mp-item__batch {
+  display: flex;
+  align-items: stretch;
+  border-top: 1px solid var(--mp-line);
+}
+
+.mp-item__batch:first-child {
+  border-top: 0;
+}
+
+.mp-item__batch > .mp-item__row {
+  border-top: 0;
+  flex: 1;
+  min-width: 0;
+}
+
+.mp-item__batch-date {
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
+  font-weight: 600;
+}
+
+.mp-item__batch .mp-item__bl {
+  flex-wrap: wrap;
+  column-gap: 6px;
+}
+
+.mp-item__batch .mp-item__batch-qty {
+  font-size: inherit;
+  font-weight: 400;
+  color: var(--mp-ink2);
+}
+
+.mp-item__use-one {
+  min-width: 64px;
+  min-height: 48px;
+  border: 0;
+  border-left: 1px solid var(--mp-line);
+  background: none;
+  color: var(--mp-pine);
+  font: inherit;
+  font-size: calc(15 * var(--mp-px));
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0 14px;
+  flex: none;
+}
+
+.mp-item__use-one:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.mp-item__use-other {
+  align-self: flex-start;
+  min-height: 44px;
+  text-align: left;
+}
+
+.mp-item__older {
+  margin: 4px 0 0;
+  padding: 10px 14px;
+  border: 1px solid var(--mp-b30l);
+  border-radius: 12px;
+  background: var(--mp-b30b);
+  color: var(--mp-b30t);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mp-item__older p {
+  margin: 0;
+  font-size: calc(14 * var(--mp-px));
+  line-height: calc(19 * var(--mp-px));
+}
+
+.mp-item__older-title {
+  font-size: calc(13 * var(--mp-px));
+  font-weight: 700;
+}
+
+.mp-item__usefrom {
+  gap: 12px;
+}
+
+.mp-item__grp--flat {
+  margin: 0;
+}
+
+.mp-item__row--radio {
+  min-height: 64px;
+  cursor: pointer;
+  color: var(--mp-ink);
+  font: inherit;
+}
+
+.mp-item__radio {
+  width: 22px;
+  height: 22px;
+  border-radius: 11px;
+  border: 2px solid var(--mp-ink3);
+  flex: none;
+}
+
+.mp-item__row--radio.on .mp-item__radio {
+  border: 7px solid var(--mp-pine);
+}

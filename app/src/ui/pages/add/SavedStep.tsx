@@ -198,6 +198,28 @@ export function SavedStep(props: SavedStepProps) {
       }
     : null;
 
+  /* label-check.md §6.1 (artboard 60): one row per date when the add had several. */
+  const split = (result.lines ?? []).length > 1 && data ? result.lines : null;
+  const splitTotal = split ? split.reduce((n, l) => n + l.quantity, 0) : 0;
+  const splitRows =
+    split && data
+      ? split.map((l) => {
+          const date = batchDateLabel(l, today);
+          const title = t('saved.split.line', { date, quantity: formatQuantity(l.quantity, data.unit, data.unitLabel) });
+          const sub =
+            l.merge.action === 'merge'
+              ? t('saved.batch.merged', {
+                  location: chosenName,
+                  date,
+                  before: l.merge.quantityBefore,
+                  after: l.merge.quantityAfter,
+                  unit: unitName(data, l.merge.quantityAfter),
+                })
+              : t('saved.split.new', { location: chosenName });
+          return { id: l.batchId, title, sub };
+        })
+      : null;
+
   // The tile behind the tick: the saved product's category illustration, else `clipboard` (§13.3).
   const art = data && category ? productIllustration(data, category) : 'clipboard';
 
@@ -216,8 +238,28 @@ export function SavedStep(props: SavedStepProps) {
           </span>
         </span>
         <h1>{bagCover ? t('saved.bag.title', { bag: bagName }) : t('saved.title')}</h1>
+        {split && data && (
+          <p className="mp-add__d mp-add__num" data-testid="saved-split-header">
+            {t('saved.splitHeader', {
+              quantity: formatQuantity(splitTotal, data.unit, data.unitLabel),
+              name,
+              count: split.length,
+            })}
+          </p>
+        )}
       </div>
       <div className="mp-add__group mp-add__group--lines">
+        {splitRows ? (
+          splitRows.map((r) => (
+            <div key={r.id} className="mp-add__row mp-add__row--saved-line" data-testid="saved-split-line">
+              <span className="mp-add__g">
+                <span className="mp-add__t mp-add__t--strong mp-add__num">{r.title}</span>
+                <span className="mp-add__d mp-add__num">{r.sub}</span>
+              </span>
+            </div>
+          ))
+        ) : (
+          <>
         <div className="mp-add__row">
           <span className="mp-add__g">
             <span className="mp-add__t mp-add__t--strong" data-testid="saved-name">
@@ -236,6 +278,8 @@ export function SavedStep(props: SavedStepProps) {
             <span className="mp-add__d">{batchSub}</span>
           </span>
         </div>
+          </>
+        )}
         {bagCover ? (
           <>
             <div className="mp-add__row" data-testid="saved-bag">

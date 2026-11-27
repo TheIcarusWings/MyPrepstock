@@ -20,7 +20,16 @@ interface Suggested {
   initial: boolean;
 }
 
-function suggestedFields(product: Product, entry: ScanCacheEntry, system: UnitSystem, energyText: (kcal: number, basis: 'g' | 'ml') => string): Suggested[] {
+/** label-check.md §3.5: a number the user typed or read from the label is not replaced by default. */
+const theirs = (source: Product['sizeSource']) => source === 'user' || source === 'label';
+
+function suggestedFields(
+  product: Product,
+  entry: ScanCacheEntry,
+  system: UnitSystem,
+  energyText: (kcal: number, basis: 'g' | 'ml') => string,
+  entered: (text: string, value: string) => string,
+): Suggested[] {
   const out: Suggested[] = [];
   if (entry.name !== null && entry.name !== product.name)
     out.push({ key: 'name', text: entry.name, initial: false });
@@ -30,13 +39,26 @@ function suggestedFields(product: Product, entry: ScanCacheEntry, system: UnitSy
     entry.volumeMl !== null && entry.volumeMl !== product.volumeMl ? volumeText(entry.volumeMl, system) : null,
     entry.massG !== null && entry.massG !== product.massG ? massText(entry.massG, system) : null,
   ].filter((s): s is string => s !== null);
-  if (size.length > 0) out.push({ key: 'size', text: size.join(' · '), initial: true });
+  if (size.length > 0) {
+    const mine = theirs(product.sizeSource);
+    const yours = [
+      product.volumeMl !== null ? volumeText(product.volumeMl, system) : null,
+      product.massG !== null ? massText(product.massG, system) : null,
+    ].filter((s): s is string => s !== null).join(' · ');
+    out.push({ key: 'size', text: mine && yours ? entered(size.join(' · '), yours) : size.join(' · '), initial: !mine });
+  }
   if (
     entry.kcalPer100 !== null &&
     entry.kcalBasis !== null &&
     (entry.kcalPer100 !== product.kcalPer100 || entry.kcalBasis !== product.kcalBasis)
   )
-    out.push({ key: 'energy', text: energyText(entry.kcalPer100, entry.kcalBasis), initial: true });
+  {
+    const mine = theirs(product.energySource);
+    const text = energyText(entry.kcalPer100, entry.kcalBasis);
+    const yours =
+      product.kcalPer100 !== null && product.kcalBasis !== null ? energyText(product.kcalPer100, product.kcalBasis) : null;
+    out.push({ key: 'energy', text: mine && yours ? entered(text, yours) : text, initial: !mine });
+  }
   return out;
 }
 
@@ -67,7 +89,9 @@ export function SuggestionCard({ product, system }: { product: Product; system: 
       kcal: formatNumber(kcal, { maximumFractionDigits: 1 }),
       basis: unitSymbol(basis),
     });
-  const fields = suggestedFields(product, entry, system, energyText);
+  const fields = suggestedFields(product, entry, system, energyText, (text, value) =>
+    t('suggestion.youEntered', { text, value }),
+  );
   const isTicked = (f: Suggested) => ticked[f.key] ?? f.initial;
 
   const use = async () => {
@@ -81,10 +105,12 @@ export function SuggestionCard({ product, system }: { product: Product; system: 
     if (chosen.has('size')) {
       if (entry.volumeMl !== null) patch.volumeMl = entry.volumeMl;
       if (entry.massG !== null) patch.massG = entry.massG;
+      patch.sizeSource = 'off';
     }
     if (chosen.has('energy')) {
       patch.kcalPer100 = entry.kcalPer100;
       patch.kcalBasis = entry.kcalBasis;
+      if (product.kcalPerUnit === null) patch.energySource = 'off';
     }
     await repositories.products.update(product.id, patch);
   };
