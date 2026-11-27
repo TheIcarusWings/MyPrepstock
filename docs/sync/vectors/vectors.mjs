@@ -206,6 +206,7 @@ async function main() {
   // 3. Addresses (SYNC-66).
   const deviceA = '0193a5e0-7c1e-7000-8000-00000000000a';
   const deviceB = '0193a5e0-7c1e-7000-8000-00000000000b';
+  const HOUSEHOLD = '0193a5e0-7c1e-7000-8000-0000000000aa'; // the household lineage id (SYNC-2)
   const address = async (label) => hex((await hmac(addressKey, utf8(label))).slice(0, 16));
   const labels = [`head/${deviceA}`, `seg/${deviceA}/1`, `ckpt/${deviceA}/1/0`, `rot/${deviceB}`, 'retired'];
   v.addresses = [];
@@ -266,7 +267,7 @@ async function main() {
   //    bytes, because DEFLATE output depends on the implementation (SYNC-62).
   const headD = await address(`head/${deviceA}`);
   const head = {
-    v: 1, sv: 4, device: deviceA, epoch: 1, rev: 7, name: 'Test phone', segFirst: 1, segOpen: 1, segRev: 1,
+    v: 1, sv: 4, household: HOUSEHOLD, device: deviceA, epoch: 1, rev: 7, name: 'Test phone', segFirst: 1, segOpen: 1, segRev: 1,
     ckpt: null, seen: { [deviceB]: { seg: 3, rev: 2 } },
   };
   const headJson = utf8(JSON.stringify(head));
@@ -325,7 +326,7 @@ async function main() {
   const pairKey = await hkdf(z1, token, concat(utf8('mps/sync/v1/pairing-key'), transcript), 32);
   const sasBytes = await hkdf(z1, token, concat(utf8('mps/sync/v1/pairing-sas'), transcript), 4);
   const sas = String(readU32be(sasBytes) % 1000000).padStart(6, '0');
-  const pairBody = { v: 1, hs: b64(HS), epoch: 1, relays: ['wss://relay.example.org'], from: deviceA, device: deviceB };
+  const pairBody = { v: 1, hs: b64(HS), epoch: 1, household: HOUSEHOLD, relays: ['wss://relay.example.org'], from: deviceA, device: deviceB };
   const pairJson = utf8(JSON.stringify(pairBody));
   const pairNonce = unhex('c0c1c2c3c4c5c6c7c8c9cacb');
   const sealedPair = await seal({
