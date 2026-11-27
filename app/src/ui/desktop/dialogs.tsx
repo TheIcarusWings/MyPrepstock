@@ -190,7 +190,6 @@ export function AddDialog() {
 
 /** `?dialog=essentials` (with `|location=<bag>`): the essentials picker (add-essentials.md E 9). */
 export function EssentialsDialog() {
-  const { t } = useTranslation('essentials');
   const location = useLocation();
   const history = useHistory();
   const raw = new URLSearchParams(location.search).get(DIALOG_PARAM);
@@ -212,9 +211,8 @@ export function EssentialsDialog() {
       {open && (
         <div className="mp-desk-dialog" data-testid="essentials-dialog">
           <Suspense fallback={null}>
-            <DialogHead titleId="mp-essentials-title" title={t('title')} onClose={close} />
             <EssentialsScreen
-              desk
+              desk={{ head: (title) => <DialogHead titleId="mp-essentials-title" title={title} onClose={close} /> }}
               bagId={bagId}
               onNavigate={(path) => history.replace(path)}
               onScope={(id) => history.replace(essentialsPath({ location: id }))}

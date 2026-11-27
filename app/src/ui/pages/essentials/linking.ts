@@ -7,7 +7,11 @@
 import type { Id } from '../../../domain/types';
 import type { Repositories } from '../../../services/types';
 
-export async function linkProduct(products: Repositories['products'], productId: Id, essentialId: string | null): Promise<void> {
+export async function linkProduct(
+  products: Repositories['products'],
+  productId: Id,
+  essentialId: string | null,
+): Promise<void> {
   await products.update(productId, { essentialId });
 }
 

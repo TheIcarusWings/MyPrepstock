@@ -10,7 +10,13 @@ import { Meter } from '../../components/Meter';
 import { useEssentialsScope } from '../../hooks/useEssentialsScope';
 import { formatNumber } from '../../../i18n/format';
 
-export function ChecklistCard({ bagId, onOpen }: { bagId: string | null; onOpen(path: string): void }) {
+export function ChecklistCard({
+  bagId,
+  onOpen,
+}: {
+  bagId: string | null;
+  onOpen(path: string): void;
+}) {
   const { t } = useTranslation('inventory');
   const view = useEssentialsScope(bagId);
   // Entry point 3 is hidden when the checklist has no line the flow can fill (E 8).
@@ -18,16 +24,28 @@ export function ChecklistCard({ bagId, onOpen }: { bagId: string | null; onOpen(
   const left = view.total - view.met;
   const path = essentialsPath({ location: view.bag?.id ?? null });
   return (
-    <section className="mp-inv-checklist" aria-labelledby="mp-inv-checklist-title" data-testid="inventory-checklist-card">
+    <section
+      className="mp-inv-checklist"
+      aria-labelledby="mp-inv-checklist-title"
+      data-testid="inventory-checklist-card"
+    >
       <div className="mp-inv-checklist__head">
         <h2 id="mp-inv-checklist-title">{t('checklistCard.title')}</h2>
         <span className="mp-num" aria-hidden="true">
-          {t('checklistCard.count', { met: formatNumber(view.met), total: formatNumber(view.total) })}
+          {t('checklistCard.count', {
+            met: formatNumber(view.met),
+            total: formatNumber(view.total),
+          })}
         </span>
       </div>
-      <Meter value={view.total > 0 ? view.met / view.total : 0} label={t('checklistCard.a11y', { met: view.met, total: view.total })} />
+      <Meter
+        value={view.total > 0 ? view.met / view.total : 0}
+        label={t('checklistCard.a11y', { met: view.met, total: view.total })}
+      />
       <p className="mp-inv-checklist__sub">
-        {left === 0 ? t('checklistCard.allDone', { count: view.total }) : t('checklistCard.sub', { count: left })}
+        {left === 0
+          ? t('checklistCard.allDone', { count: view.total })
+          : t('checklistCard.sub', { count: left })}
       </p>
       <a
         className="mp-inv-btn mp-inv-checklist__btn"

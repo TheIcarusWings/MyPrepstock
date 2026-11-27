@@ -62,6 +62,7 @@
   color: var(--mp-ink);
   text-decoration: none;
   border: 0;
+  border-top: 1px solid var(--mp-line);
   background: none;
   width: 100%;
   text-align: left;

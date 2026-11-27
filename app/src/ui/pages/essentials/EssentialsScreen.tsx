@@ -7,10 +7,23 @@
 // its actions in a column on the right: Add this (Enter), Scan its barcode (B), Link an item I have
 // (L); `/` returns to the search. Everything is local (E 13).
 // Additional permission for app-store distribution: see LICENSE-APPSTORE-EXCEPTION.md.
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
-import { pickerSections, searchLines, stillToAdd, type LinkCandidate } from '../../../domain/essentialsPicker';
+import {
+  pickerSections,
+  searchLines,
+  stillToAdd,
+  type LinkCandidate,
+} from '../../../domain/essentialsPicker';
 import { nextReviewDate } from '../../../domain/kitReview';
 import { formatDate, formatNumber } from '../../../i18n/format';
 import { addKindPath, inventoryItemPath, ROUTES, scanPath } from '../../../routes';
@@ -46,8 +59,8 @@ export interface EssentialsScreenProps {
   returned?: number;
   /** Where the Undo toast goes: outside the scrolling content, at the bottom of the page. */
   toastHost?: HTMLElement | null;
-  /** The desktop dialog (artboard 90). */
-  desk?: boolean;
+  /** The desktop dialog (artboard 90): its title row, drawn here so it has the strings. */
+  desk?: { head: (title: string) => ReactNode };
 }
 
 const MARK = '⁣';
@@ -60,7 +73,8 @@ const CHEVRON = 'm9 6 6 6-6 6';
 const TICK = 'm5 12.5 4.5 4.5L19 7.5';
 
 export function EssentialsScreen(props: EssentialsScreenProps) {
-  const { bagId, desk = false, onNavigate, onNoLines } = props;
+  const { bagId, onNavigate, onNoLines } = props;
+  const desk = props.desk !== undefined;
   const { t, i18n } = useTranslation('essentials');
   const { t: tp } = useTranslation('presets');
   const { t: tc } = useTranslation('common');
@@ -75,18 +89,25 @@ export function EssentialsScreen(props: EssentialsScreenProps) {
   const [menu, setMenu] = useState<LineRow | null>(null);
   const [linking, setLinking] = useState<LineRow | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
-  const [toast, setToast] = useState<{ id: number; message: string; productId: string } | null>(null);
+  const [toast, setToast] = useState<{ id: number; message: string; productId: string } | null>(
+    null,
+  );
   const [failed, setFailed] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const search = useRef<HTMLInputElement>(null);
   const id = useId();
 
   // E 12: on opening, the title (desktop: the search); after an add or a link, the first line to add.
+  // IonModal moves focus into the dialog after it presents, so the desktop sets it again then.
+  const loaded = model !== undefined;
   useEffect(() => {
-    const target = desk ? search.current : root.current?.querySelector<HTMLElement>('h1');
-    const timer = setTimeout(() => target?.focus({ preventScroll: true }), desk ? 60 : 0);
-    return () => clearTimeout(timer);
-  }, [desk]);
+    const focus = () =>
+      (desk ? search.current : root.current?.querySelector<HTMLElement>('h1'))?.focus({
+        preventScroll: true,
+      });
+    const timers = (desk ? [0, 60, 250, 500] : [0]).map((ms) => window.setTimeout(focus, ms));
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, [desk, loaded]);
   useEffect(() => {
     if (!props.returned) return;
     const notice = takeLinkNotice();
@@ -103,11 +124,15 @@ export function EssentialsScreen(props: EssentialsScreenProps) {
   const searching = query.trim() !== '';
   const sections = useMemo(() => (lines ? pickerSections(lines) : null), [lines]);
   const results = useMemo(
-    () => (lines && searching ? searchLines(lines, query, (item) => tpAny(item.labelKey), i18n.language) : []),
+    () =>
+      lines && searching
+        ? searchLines(lines, query, (item) => tpAny(item.labelKey), i18n.language)
+        : [],
     [lines, searching, query, tpAny, i18n.language],
   );
 
-  if (!model || !sections || !inventory) return <div className="mp-es" data-testid="essentials-loading" />;
+  if (!model || !sections || !inventory)
+    return <div className="mp-es" data-testid="essentials-loading" />;
 
   const { view } = model;
   const bag = view.bag;
@@ -133,11 +158,30 @@ export function EssentialsScreen(props: EssentialsScreenProps) {
     : [
         ...sections.groups.map((g) => ({
           key: g.group,
-          title: g.group === 'supplies' ? <>{tpAny('groups.supplies')}<span>{t('group.counted')}</span></> : tpAny(`groups.${g.group}`),
+          title:
+            g.group === 'supplies' ? (
+              <>
+                {tpAny('groups.supplies')}
+                <span>{t('group.counted')}</span>
+              </>
+            ) : (
+              tpAny(`groups.${g.group}`)
+            ),
           rows: g.lines.map((s) => rowOf(s.item.id)),
         })),
         ...(sections.have.length > 0
-          ? [{ key: 'have', title: <>{t(bag ? 'group.packed' : 'group.have')}<span>{formatNumber(sections.have.length)}</span></>, rows: sections.have.map((s) => rowOf(s.item.id)) }]
+          ? [
+              {
+                key: 'have',
+                title: (
+                  <>
+                    {t(bag ? 'group.packed' : 'group.have')}
+                    <span>{formatNumber(sections.have.length)}</span>
+                  </>
+                ),
+                rows: sections.have.map((s) => rowOf(s.item.id)),
+              },
+            ]
           : []),
       ];
   const ordered = groups.flatMap((g) => g.rows);
@@ -148,13 +192,18 @@ export function EssentialsScreen(props: EssentialsScreenProps) {
     markOpenedFromPicker(path);
     onNavigate(path);
   };
-  const scanFor = (row: LineRow | null) => scanPath(mode, row && !row.target ? { essential: row.item.id, location } : { location });
+  const scanFor = (row: LineRow | null) =>
+    scanPath(mode, row && !row.target ? { essential: row.item.id, location } : { location });
   const link = async (row: LineRow, candidate: LinkCandidate) => {
     setLinking(null);
     setFailed(false);
     try {
       await linkProduct(repositories.products, candidate.product.id, row.item.id);
-      setToast({ id: Date.now(), productId: candidate.product.id, message: t('link.toast', { name: candidate.product.name, label: row.label }) });
+      setToast({
+        id: Date.now(),
+        productId: candidate.product.id,
+        message: t('link.toast', { name: candidate.product.name, label: row.label }),
+      });
     } catch {
       setFailed(true);
     }
@@ -247,7 +296,13 @@ export function EssentialsScreen(props: EssentialsScreenProps) {
     }
     if (row.target) {
       return (
-        <a key={row.item.id} className="mp-es-row mp-es-line" data-testid={testId} data-state={row.state} {...click(row.path, () => onNavigate(row.path))}>
+        <a
+          key={row.item.id}
+          className="mp-es-row mp-es-line"
+          data-testid={testId}
+          data-state={row.state}
+          {...click(row.path, () => onNavigate(row.path))}
+        >
           {body(row)}
           {svg(CHEVRON)}
         </a>
@@ -256,7 +311,12 @@ export function EssentialsScreen(props: EssentialsScreenProps) {
     const sug = row.suggestion;
     return (
       <div key={row.item.id}>
-        <div className="mp-es-row" data-testid={testId} data-state={row.state} {...(row.item.id === firstUnmet ? { 'data-first': '' } : {})}>
+        <div
+          className="mp-es-row"
+          data-testid={testId}
+          data-state={row.state}
+          {...(row.item.id === firstUnmet ? { 'data-first': '' } : {})}
+        >
           <a className="mp-es-line" data-testid={`es-open-${row.item.id}`} {...click(row.path)}>
             {body(row)}
           </a>
@@ -268,7 +328,10 @@ export function EssentialsScreen(props: EssentialsScreenProps) {
             data-testid={`es-more-${row.item.id}`}
             onClick={() => setMenu(row)}
           >
-            {svg(mode === 'md' ? 'M12 5h.01M12 12h.01M12 19h.01' : 'M5 12h.01M12 12h.01M19 12h.01', 22)}
+            {svg(
+              mode === 'md' ? 'M12 5h.01M12 12h.01M12 19h.01' : 'M5 12h.01M12 12h.01M19 12h.01',
+              22,
+            )}
           </button>
         </div>
         {sug && (
@@ -276,7 +339,9 @@ export function EssentialsScreen(props: EssentialsScreenProps) {
             <p>
               {t('suggest.text', { name: MARK, location: sug.location })
                 .split(MARK)
-                .flatMap((part, n) => (n === 0 ? [part] : [<b key={n}>{sug.candidate.product.name}</b>, part]))}
+                .flatMap((part, n) =>
+                  n === 0 ? [part] : [<b key={n}>{sug.candidate.product.name}</b>, part],
+                )}
             </p>
             <button
               type="button"
@@ -291,8 +356,18 @@ export function EssentialsScreen(props: EssentialsScreenProps) {
     );
   };
 
-  const plain = (testId: string, icon: 'scan' | 'clipboard', title: string, sub: string | null, path: string) => (
-    <a className="mp-es-row mp-es-line" data-testid={testId} {...click(path, () => onNavigate(path))}>
+  const plain = (
+    testId: string,
+    icon: 'scan' | 'clipboard',
+    title: string,
+    sub: string | null,
+    path: string,
+  ) => (
+    <a
+      className="mp-es-row mp-es-line"
+      data-testid={testId}
+      {...click(path, () => onNavigate(path))}
+    >
       <span className="mp-es-ic">
         <Icon name={icon} size={22} />
       </span>
@@ -313,26 +388,42 @@ export function EssentialsScreen(props: EssentialsScreenProps) {
     done && inventory.settings.kitReviewEnabled
       ? nextReviewDate(
           lastReview ? [lastReview] : [],
-          inventory.settings.onboardingCompletedAt ? localDateOfInstant(inventory.settings.onboardingCompletedAt) : null,
+          inventory.settings.onboardingCompletedAt
+            ? localDateOfInstant(inventory.settings.onboardingCompletedAt)
+            : null,
           inventory.settings.kitReviewIntervalMonths,
         )
       : null;
   const foot = [
     ...(bag ? [t('bag.foot', { bag: locationName(bag) })] : []),
     ...(done ? [t('allDone.spare')] : []),
-    ...(preset.source ? [tpAny(bag ? `${preset.id}.kitBasedOn` : `${preset.id}.basedOn`), ...(preset.disclaimerKey ? [tpAny(preset.disclaimerKey)] : [])] : []),
+    ...(preset.source
+      ? [
+          tpAny(bag ? `${preset.id}.kitBasedOn` : `${preset.id}.basedOn`),
+          ...(preset.disclaimerKey ? [tpAny(preset.disclaimerKey)] : []),
+        ]
+      : []),
   ].join(' ');
   const searchLabel = t(bag ? 'search.bagLabel' : 'search.label');
   const list = (
     <div
       className="mp-es-list-wrap"
       {...(desk
-        ? { role: 'listbox', tabIndex: 0, 'aria-label': searchLabel, 'aria-activedescendant': current ? `${id}-${current.item.id}` : undefined }
+        ? {
+            role: 'listbox',
+            tabIndex: 0,
+            'aria-label': searchLabel,
+            'aria-activedescendant': current ? `${id}-${current.item.id}` : undefined,
+          }
         : {})}
       data-testid="es-list"
     >
       {groups.map((g) => (
-        <section key={g.key} data-testid={`es-group-${g.key}`} {...(desk ? { role: 'group', 'aria-labelledby': `${id}-${g.key}` } : {})}>
+        <section
+          key={g.key}
+          data-testid={`es-group-${g.key}`}
+          {...(desk ? { role: 'group', 'aria-labelledby': `${id}-${g.key}` } : {})}
+        >
           {desk ? (
             <div className="mp-es-sec" id={`${id}-${g.key}`}>
               {g.title}
@@ -340,8 +431,19 @@ export function EssentialsScreen(props: EssentialsScreenProps) {
           ) : (
             <h2 className="mp-es-sec">{g.title}</h2>
           )}
-          <div className="mp-es-grp" data-testid={g.key === 'results' ? 'es-results' : g.key === 'have' ? 'es-have' : undefined}>
-            {g.rows.length > 0 ? g.rows.map(lineRow) : <p className="mp-es-none" data-testid="es-no-match">{t('search.none', { text: query.trim() })}</p>}
+          <div
+            className="mp-es-grp"
+            data-testid={
+              g.key === 'results' ? 'es-results' : g.key === 'have' ? 'es-have' : undefined
+            }
+          >
+            {g.rows.length > 0 ? (
+              g.rows.map(lineRow)
+            ) : (
+              <p className="mp-es-none" data-testid="es-no-match">
+                {t('search.none', { text: query.trim() })}
+              </p>
+            )}
           </div>
         </section>
       ))}
@@ -349,187 +451,263 @@ export function EssentialsScreen(props: EssentialsScreenProps) {
   );
 
   return (
-    <div className={`mp-es${desk ? ' mp-es--desk' : ''}`} ref={root} onKeyDown={onKeyDown} data-testid="essentials" data-scope={bag ? 'bag' : 'home'}>
-      <div className="mp-es-main">
-        <div className="mp-es-head">
-          {!desk && (
-            <h1 tabIndex={-1} data-testid="essentials-title">
-              {t('title')}
-            </h1>
-          )}
-          {done ? (
-            <div className="mp-es-done" role="status" data-testid="es-all-done">
-              <span className="mp-es-ic">{svg(TICK, 22)}</span>
-              <span className="mp-es-g">
-                <span className="mp-es-t">{t('allDone.title', { count: view.total })}</span>
-                <span className="mp-es-d">{nextReview ? t('allDone.review', { date: formatDate(nextReview) }) : t('allDone.sub')}</span>
-              </span>
-            </div>
-          ) : (
-            <>
-              <div className="mp-es-counts" role="status" data-testid="essentials-count">
-                <b>{counts}</b>
-                <span>{bag ? t('bag.left', { count: left }) : t('left', { count: left })}</span>
+    <>
+      {props.desk?.head(t('title'))}
+      <div
+        className={`mp-es${desk ? ' mp-es--desk' : ''}`}
+        ref={root}
+        onKeyDown={onKeyDown}
+        data-testid="essentials"
+        data-scope={bag ? 'bag' : 'home'}
+      >
+        <div className="mp-es-main">
+          <div className="mp-es-head">
+            {!desk && (
+              <h1 tabIndex={-1} data-testid="essentials-title">
+                {t('title')}
+              </h1>
+            )}
+            {done ? (
+              <div className="mp-es-done" role="status" data-testid="es-all-done">
+                <span className="mp-es-ic">{svg(TICK, 22)}</span>
+                <span className="mp-es-g">
+                  <span className="mp-es-t">{t('allDone.title', { count: view.total })}</span>
+                  <span className="mp-es-d">
+                    {nextReview
+                      ? t('allDone.review', { date: formatDate(nextReview) })
+                      : t('allDone.sub')}
+                  </span>
+                </span>
               </div>
-              <Meter value={view.total > 0 ? view.met / view.total : 0} label={counts} />
+            ) : (
+              <>
+                <div className="mp-es-counts" role="status" data-testid="essentials-count">
+                  <b>{counts}</b>
+                  <span>{bag ? t('bag.left', { count: left }) : t('left', { count: left })}</span>
+                </div>
+                <Meter value={view.total > 0 ? view.met / view.total : 0} label={counts} />
+              </>
+            )}
+          </div>
+          {view.kitBags.length > 0 && (
+            <ScopeControl
+              testId="essentials-scope"
+              label={t('scope.a11y')}
+              fixed={[{ value: 'home', label: t('scope.home') }]}
+              bags={view.kitBags.map((b) => ({ value: `bag:${b.id}`, label: locationName(b) }))}
+              value={bag ? `bag:${bag.id}` : 'home'}
+              onChange={(v) => props.onScope(v.startsWith('bag:') ? v.slice(4) : null)}
+              moreLabel={tc('scope.bags')}
+              pickTitle={tc('scope.pick.title')}
+              cancelLabel={tc('actions.cancel')}
+            />
+          )}
+          {bag && !desk && (
+            <section
+              className="mp-es-grp mp-es-bag"
+              aria-label={locationName(bag)}
+              data-testid="es-bag-card"
+            >
+              <ImageSlot id="goBag" size="tile" decorative photo />
+              <span className="mp-es-g">
+                <span className="mp-es-t">{locationName(bag)}</span>
+                <span className="mp-es-d">{tpAny(preset.kitNameKey)}</span>
+              </span>
+            </section>
+          )}
+          <div className="mp-es-search">
+            <label>
+              {svg('M16 16l4 4M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0')}
+              <input
+                ref={search}
+                type="search"
+                value={query}
+                placeholder={searchLabel}
+                aria-label={searchLabel}
+                autoComplete="off"
+                data-testid="essentials-search"
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setSelected(null);
+                }}
+              />
+              {desk && <kbd className="mp-key">/</kbd>}
+            </label>
+            {searching && (
+              <button
+                type="button"
+                className="mp-es-btn mp-es-btn--text"
+                onClick={() => setQuery('')}
+              >
+                {tc('actions.cancel')}
+              </button>
+            )}
+          </div>
+          {list}
+          {searching && !desk && (
+            <>
+              <h2 className="mp-es-sec">{t('search.elseTitle')}</h2>
+              <div className="mp-es-grp">
+                {plain(
+                  'es-add-normal',
+                  'clipboard',
+                  t('search.addNormal', { text: query.trim() }),
+                  t('search.addNormalSub'),
+                  addKindPath('item', { name: query, location }),
+                )}
+                {plain(
+                  'es-search-scan',
+                  'scan',
+                  t('search.scan'),
+                  null,
+                  scanPath(mode, { location }),
+                )}
+              </div>
             </>
           )}
+          {!searching && !desk && (
+            <div className="mp-es-grp mp-es-gap">
+              {plain(
+                'es-else',
+                'scan',
+                t('else.title'),
+                bag ? t('else.bagSub', { bag: locationName(bag) }) : t('else.sub'),
+                scanPath(mode, { location }),
+              )}
+            </div>
+          )}
+          {failed && (
+            <p className="mp-es-foot" role="alert">
+              {t('link.failed')}
+            </p>
+          )}
+          {foot && !searching && (
+            <p className="mp-es-foot" data-testid="es-foot">
+              {desk ? `${counts}. ${foot}` : foot}
+            </p>
+          )}
         </div>
-        {view.kitBags.length > 0 && (
-          <ScopeControl
-            testId="essentials-scope"
-            label={t('scope.a11y')}
-            fixed={[{ value: 'home', label: t('scope.home') }]}
-            bags={view.kitBags.map((b) => ({ value: `bag:${b.id}`, label: locationName(b) }))}
-            value={bag ? `bag:${bag.id}` : 'home'}
-            onChange={(v) => props.onScope(v.startsWith('bag:') ? v.slice(4) : null)}
-            moreLabel={tc('scope.bags')}
-            pickTitle={tc('scope.pick.title')}
+        {current && (
+          <aside className="mp-es-side" aria-label={current.label} data-testid="es-selected">
+            <div className="mp-es-row">
+              {current.item.illustrationId ? (
+                <ImageSlot id={current.item.illustrationId} size="tileL" decorative photo />
+              ) : (
+                <span className="mp-es-ic mp-es-tile">
+                  <Icon name={essentialIcon(current.item)} size={44} />
+                </span>
+              )}
+              <span className="mp-es-g">
+                <h3>{current.label}</h3>
+                <span className="mp-es-d">
+                  {current.target
+                    ? current.text
+                    : t('desktop.need', {
+                        needed: formatNumber(current.status.needed),
+                        have: formatNumber(current.status.have),
+                      })}
+                </span>
+              </span>
+            </div>
+            <button
+              type="button"
+              className="mp-desk-btn mp-desk-btn--primary"
+              onClick={() => go(current.path)}
+              data-testid="es-add-this"
+            >
+              {current.target ? t('search.scan') : t('desktop.add')}
+              <kbd className="mp-key">Enter</kbd>
+            </button>
+            {!current.target && (
+              <button
+                type="button"
+                className="mp-desk-btn"
+                onClick={() => go(scanFor(current))}
+                data-testid="es-scan-this"
+              >
+                {t('more.scan')}
+                <kbd className="mp-key">B</kbd>
+              </button>
+            )}
+            {hasCandidates(current) && (
+              <button
+                type="button"
+                className="mp-desk-btn"
+                onClick={() => setLinking(current)}
+                data-testid="es-link-this"
+              >
+                {t('more.link')}
+                <kbd className="mp-key">L</kbd>
+              </button>
+            )}
+            <a
+              className="mp-desk-btn mp-desk-btn--text mp-es-else"
+              data-testid="es-else"
+              {...click(scanFor(null), () => onNavigate(scanFor(null)))}
+            >
+              {t('else.title')}
+              {svg(CHEVRON, 16)}
+            </a>
+            <p className="mp-es-d">{t('desktop.keys')}</p>
+          </aside>
+        )}
+        {menu && (
+          <MoreMenu
+            title={menu.label}
             cancelLabel={tc('actions.cancel')}
+            onClose={() => setMenu(null)}
+            actions={[
+              { id: 'add', label: t('more.add'), run: () => go(menu.path) },
+              { id: 'scan', label: t('more.scan'), run: () => go(scanFor(menu)) },
+              ...(hasCandidates(menu)
+                ? [{ id: 'link', label: t('more.link'), run: () => setLinking(menu) }]
+                : []),
+              ...(menu.state === 'done' && menu.linked[0]
+                ? [
+                    {
+                      id: 'show',
+                      label: t('more.show'),
+                      run: () =>
+                        onNavigate(
+                          menu.linked.length === 1
+                            ? inventoryItemPath(menu.linked[0]!.id)
+                            : `${ROUTES.inventory}?view=checklist`,
+                        ),
+                    },
+                  ]
+                : []),
+            ]}
           />
         )}
-        {bag && !desk && (
-          <section className="mp-es-grp mp-es-bag" aria-label={locationName(bag)} data-testid="es-bag-card">
-            <ImageSlot id="goBag" size="tile" decorative photo />
-            <span className="mp-es-g">
-              <span className="mp-es-t">{locationName(bag)}</span>
-              <span className="mp-es-d">{tpAny(preset.kitNameKey)}</span>
-            </span>
-          </section>
+        {linking && (
+          <LinkSheet
+            label={linking.label}
+            candidates={linking.candidates}
+            categories={categories ?? []}
+            locations={model.locations}
+            categoryId={linking.item.categoryId}
+            onLink={(c) => void link(linking, c)}
+            onAddNew={() => {
+              setLinking(null);
+              go(linking.path);
+            }}
+            onClose={() => setLinking(null)}
+          />
         )}
-        <div className="mp-es-search">
-          <label>
-            {svg('M16 16l4 4M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0')}
-            <input
-              ref={search}
-              type="search"
-              value={query}
-              placeholder={searchLabel}
-              aria-label={searchLabel}
-              autoComplete="off"
-              data-testid="essentials-search"
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setSelected(null);
-              }}
-            />
-            {desk && <kbd className="mp-key">/</kbd>}
-          </label>
-          {searching && (
-            <button type="button" className="mp-es-btn mp-es-btn--text" onClick={() => setQuery('')}>
-              {tc('actions.cancel')}
-            </button>
-          )}
-        </div>
-        {list}
-        {searching && !desk && (
-          <>
-            <h2 className="mp-es-sec">{t('search.elseTitle')}</h2>
-            <div className="mp-es-grp">
-              {plain('es-add-normal', 'clipboard', t('search.addNormal', { text: query.trim() }), t('search.addNormalSub'), addKindPath('item', { name: query, location }))}
-              {plain('es-search-scan', 'scan', t('search.scan'), null, scanPath(mode, { location }))}
-            </div>
-          </>
-        )}
-        {!searching && !desk && (
-          <div className="mp-es-grp mp-es-gap">
-            {plain('es-else', 'scan', t('else.title'), bag ? t('else.bagSub', { bag: locationName(bag) }) : t('else.sub'), scanPath(mode, { location }))}
-          </div>
-        )}
-        {failed && (
-          <p className="mp-es-foot" role="alert">
-            {t('link.failed')}
-          </p>
-        )}
-        {foot && !searching && (
-          <p className="mp-es-foot" data-testid="es-foot">
-            {desk ? `${counts}. ${foot}` : foot}
-          </p>
-        )}
+        {toast &&
+          (() => {
+            const node = (
+              <UndoToast
+                key={toast.id}
+                message={toast.message}
+                actionLabel={tc('actions.undo')}
+                onAction={() => undo(toast.productId)}
+                onDismiss={() => setToast(null)}
+              />
+            );
+            return props.toastHost ? createPortal(node, props.toastHost) : node;
+          })()}
       </div>
-      {current && (
-        <aside className="mp-es-side" aria-label={current.label} data-testid="es-selected">
-          <div className="mp-es-row">
-            {current.item.illustrationId ? (
-              <ImageSlot id={current.item.illustrationId} size="tileL" decorative photo />
-            ) : (
-              <span className="mp-es-ic mp-es-tile">
-                <Icon name={essentialIcon(current.item)} size={44} />
-              </span>
-            )}
-            <span className="mp-es-g">
-              <h3>{current.label}</h3>
-              <span className="mp-es-d">
-                {current.target ? current.text : t('desktop.need', { needed: formatNumber(current.status.needed), have: formatNumber(current.status.have) })}
-              </span>
-            </span>
-          </div>
-          <button type="button" className="mp-desk-btn mp-desk-btn--primary" onClick={() => go(current.path)} data-testid="es-add-this">
-            {current.target ? t('search.scan') : t('desktop.add')}
-            <kbd className="mp-key">Enter</kbd>
-          </button>
-          {!current.target && (
-            <button type="button" className="mp-desk-btn" onClick={() => go(scanFor(current))} data-testid="es-scan-this">
-              {t('more.scan')}
-              <kbd className="mp-key">B</kbd>
-            </button>
-          )}
-          {hasCandidates(current) && (
-            <button type="button" className="mp-desk-btn" onClick={() => setLinking(current)} data-testid="es-link-this">
-              {t('more.link')}
-              <kbd className="mp-key">L</kbd>
-            </button>
-          )}
-          <a className="mp-desk-btn mp-desk-btn--text mp-es-else" data-testid="es-else" {...click(scanFor(null), () => onNavigate(scanFor(null)))}>
-            {t('else.title')}
-            {svg(CHEVRON, 16)}
-          </a>
-          <p className="mp-es-d">{t('desktop.keys')}</p>
-        </aside>
-      )}
-      {menu && (
-        <MoreMenu
-          title={menu.label}
-          cancelLabel={tc('actions.cancel')}
-          onClose={() => setMenu(null)}
-          actions={[
-            { id: 'add', label: t('more.add'), run: () => go(menu.path) },
-            { id: 'scan', label: t('more.scan'), run: () => go(scanFor(menu)) },
-            ...(hasCandidates(menu) ? [{ id: 'link', label: t('more.link'), run: () => setLinking(menu) }] : []),
-            ...(menu.state === 'done' && menu.linked[0]
-              ? [
-                  {
-                    id: 'show',
-                    label: t('more.show'),
-                    run: () => onNavigate(menu.linked.length === 1 ? inventoryItemPath(menu.linked[0]!.id) : `${ROUTES.inventory}?view=checklist`),
-                  },
-                ]
-              : []),
-          ]}
-        />
-      )}
-      {linking && (
-        <LinkSheet
-          label={linking.label}
-          candidates={linking.candidates}
-          categories={categories ?? []}
-          locations={model.locations}
-          categoryId={linking.item.categoryId}
-          onLink={(c) => void link(linking, c)}
-          onAddNew={() => {
-            setLinking(null);
-            go(linking.path);
-          }}
-          onClose={() => setLinking(null)}
-        />
-      )}
-      {toast &&
-        (() => {
-          const node = (
-            <UndoToast key={toast.id} message={toast.message} actionLabel={tc('actions.undo')} onAction={() => undo(toast.productId)} onDismiss={() => setToast(null)} />
-          );
-          return props.toastHost ? createPortal(node, props.toastHost) : node;
-        })()}
-    </div>
+    </>
   );
 }

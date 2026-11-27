@@ -4,7 +4,12 @@
 // on the sample household (custom preset) and the go-bag fixture (Portugal, Appendix B).
 // Additional permission for app-store distribution: see LICENSE-APPSTORE-EXCEPTION.md.
 import { describe, expect, it } from 'vitest';
-import { bagKitStatus, computeHomeReadiness, homeCountedBatches, liveBags } from '../../../src/domain/bag';
+import {
+  bagKitStatus,
+  computeHomeReadiness,
+  homeCountedBatches,
+  liveBags,
+} from '../../../src/domain/bag';
 import { essentialsCounts, essentialsStatus } from '../../../src/domain/essentials';
 import {
   GROUP_ORDER,
@@ -29,14 +34,32 @@ import { sampleBagData } from '../../fixtures/sample-household-bag';
 const PT = getPreset('pt');
 const CUSTOM = getPreset('custom');
 const label = (bundle: typeof en) => (item: { labelKey: string }) =>
-  ((bundle.essentials as Record<string, { label: string }>)[item.labelKey.split('.')[1] as string] as { label: string }).label;
+  (
+    (bundle.essentials as Record<string, { label: string }>)[
+      item.labelKey.split('.')[1] as string
+    ] as { label: string }
+  ).label;
 
-function homeStatuses(data: typeof sampleHouseholdData | typeof sampleBagData, preset = getPreset(data.settings.countryPresetId)) {
+function homeStatuses(
+  data: typeof sampleHouseholdData | typeof sampleBagData,
+  preset = getPreset(data.settings.countryPresetId),
+) {
   const readiness = computeHomeReadiness({ ...data });
-  return essentialsStatus(preset.essentials, data.household, data.products, homeCountedBatches(data.batches, data.locations), readiness);
+  return essentialsStatus(
+    preset.essentials,
+    data.household,
+    data.products,
+    homeCountedBatches(data.batches, data.locations),
+    readiness,
+  );
 }
 
-const status = (id: string, have: number, needed: number, over: Partial<EssentialStatus['item']> = {}): EssentialStatus => {
+const status = (
+  id: string,
+  have: number,
+  needed: number,
+  over: Partial<EssentialStatus['item']> = {},
+): EssentialStatus => {
   const item = { ...(PT.essentials.find((e) => e.id === id) ?? PT.essentials[2]!), ...over, id };
   return { item, have, needed, met: have >= needed };
 };
@@ -57,7 +80,14 @@ describe('lineState (E 5.1)', () => {
   it('a placeholder (linked, no batches) leaves its line missing', () => {
     const data = {
       ...sampleBagData,
-      products: [...sampleBagData.products, makeProduct('p_placeholder', { name: 'Rádio', categoryId: 'cat_light_power', essentialId: 'radio' })],
+      products: [
+        ...sampleBagData.products,
+        makeProduct('p_placeholder', {
+          name: 'Rádio',
+          categoryId: 'cat_light_power',
+          essentialId: 'radio',
+        }),
+      ],
     };
     const radio = homeStatuses(data).find((s) => s.item.id === 'radio')!;
     expect(lineState(radio)).toBe('missing');
@@ -69,7 +99,13 @@ describe('pickerSections (E 5.3)', () => {
     const statuses = homeStatuses(sampleBagData);
     const { groups, have } = pickerSections(statuses);
     // Both first-aid lines are met, so that group is not shown.
-    expect(groups.map((g) => g.group)).toEqual(['lightPower', 'documents', 'personal', 'safety', 'supplies']);
+    expect(groups.map((g) => g.group)).toEqual([
+      'lightPower',
+      'documents',
+      'personal',
+      'safety',
+      'supplies',
+    ]);
     // First-aid kit, usual medication (paracetamol), torch and the documents copies are met.
     expect(have.map((s) => s.item.id)).toEqual(['firstAidKit', 'medication', 'torch', 'documents']);
     expect(groups.flatMap((g) => g.lines).every((s) => !s.met)).toBe(true);
@@ -77,7 +113,12 @@ describe('pickerSections (E 5.3)', () => {
   });
 
   it('drops a group with no unmet line', () => {
-    const statuses = PT.essentials.map((item) => ({ item, have: item.group === 'firstAid' ? 5 : 0, needed: 1, met: item.group === 'firstAid' }));
+    const statuses = PT.essentials.map((item) => ({
+      item,
+      have: item.group === 'firstAid' ? 5 : 0,
+      needed: 1,
+      met: item.group === 'firstAid',
+    }));
     expect(pickerSections(statuses).groups.map((g) => g.group)).not.toContain('firstAid');
   });
 
@@ -86,7 +127,10 @@ describe('pickerSections (E 5.3)', () => {
     const personal = pickerSections(statuses).groups.find((g) => g.group === 'personal')!;
     expect(personal.lines.map((s) => s.item.id)).toEqual(['hygiene', 'clothes']);
     const flipped = [status('clothes', 1, 3), status('hygiene', 0, 1)];
-    expect(pickerSections(flipped).groups[0]!.lines.map((s) => s.item.id)).toEqual(['hygiene', 'clothes']);
+    expect(pickerSections(flipped).groups[0]!.lines.map((s) => s.item.id)).toEqual([
+      'hygiene',
+      'clothes',
+    ]);
   });
 
   it('keeps "Have already" in the preset order', () => {
@@ -98,11 +142,13 @@ describe('pickerSections (E 5.3)', () => {
     const statuses = homeStatuses(sampleHouseholdData, CUSTOM);
     const { groups, have } = pickerSections(statuses);
     expect([...groups.flatMap((g) => g.lines), ...have]).toHaveLength(CUSTOM.essentials.length);
-    expect(groups.map((g) => g.group)).toEqual(GROUP_ORDER.filter((g) => groups.some((x) => x.group === g)));
+    expect(groups.map((g) => g.group)).toEqual(
+      GROUP_ORDER.filter((g) => groups.some((x) => x.group === g)),
+    );
   });
 });
 
-describe('the counts are the Dashboard\'s and the bag view\'s', () => {
+describe("the counts are the Dashboard's and the bag view's", () => {
   it('At home: still to add is total − met, as essentialsCounts', () => {
     const statuses = homeStatuses(sampleBagData);
     const { met, total } = essentialsCounts(statuses);
@@ -112,7 +158,13 @@ describe('the counts are the Dashboard\'s and the bag view\'s', () => {
 
   it('a bag: the same numbers as bagKitStatus (fixture B: 3 of 11)', () => {
     const bag = liveBags(sampleBagData.locations)[0]!;
-    const kit = bagKitStatus(bag, PT.kit, sampleBagData.household, sampleBagData.products, sampleBagData.batches)!;
+    const kit = bagKitStatus(
+      bag,
+      PT.kit,
+      sampleBagData.household,
+      sampleBagData.products,
+      sampleBagData.batches,
+    )!;
     expect([kit.met, kit.total]).toEqual([3, 11]);
     expect(stillToAdd(kit.statuses)).toBe(8);
     expect(pickerSections(kit.statuses).have).toHaveLength(3);
@@ -123,15 +175,21 @@ describe('the counts are the Dashboard\'s and the bag view\'s', () => {
 describe('searchLines (E 5.6)', () => {
   const statuses = homeStatuses(sampleBagData);
   it('ignores case and accents: "radio" finds "Rádio"', () => {
-    expect(searchLines(statuses, 'radio', label(pt as typeof en), 'pt-PT').map((s) => s.item.id)).toEqual(['radio']);
-    expect(searchLines(statuses, 'RÁDIO', label(pt as typeof en), 'pt-PT').map((s) => s.item.id)).toEqual(['radio']);
+    expect(
+      searchLines(statuses, 'radio', label(pt as typeof en), 'pt-PT').map((s) => s.item.id),
+    ).toEqual(['radio']);
+    expect(
+      searchLines(statuses, 'RÁDIO', label(pt as typeof en), 'pt-PT').map((s) => s.item.id),
+    ).toEqual(['radio']);
   });
 
   it('includes done lines, after the unmet ones', () => {
     const hits = searchLines(statuses, 'o', label(en), 'en').map((s) => s.item.id);
     const firstDone = hits.findIndex((id) => statuses.find((s) => s.item.id === id)!.met);
     expect(firstDone).toBeGreaterThan(0);
-    expect(hits.slice(firstDone).every((id) => statuses.find((s) => s.item.id === id)!.met)).toBe(true);
+    expect(hits.slice(firstDone).every((id) => statuses.find((s) => s.item.id === id)!.met)).toBe(
+      true,
+    );
     expect(hits).toContain('torch');
   });
 
@@ -150,21 +208,42 @@ describe('linkCandidates (E 6)', () => {
   const locations = sampleBagData.locations;
   const extra = [
     makeProduct('p_radio', { name: 'Rádio portátil', categoryId: 'cat_light_power' }),
-    makeProduct('p_jerr', { name: 'Radio jerrican', categoryId: 'cat_water', kind: 'waterContainer', unit: 'container' }),
-    makeProduct('p_linked', { name: 'Radio velho', categoryId: 'cat_light_power', essentialId: 'torch' }),
+    makeProduct('p_jerr', {
+      name: 'Radio jerrican',
+      categoryId: 'cat_water',
+      kind: 'waterContainer',
+      unit: 'container',
+    }),
+    makeProduct('p_linked', {
+      name: 'Radio velho',
+      categoryId: 'cat_light_power',
+      essentialId: 'torch',
+    }),
     makeProduct('p_nostock', { name: 'Radio sem stock', categoryId: 'cat_light_power' }),
   ];
   const batches = [
     ...sampleBagData.batches,
     makeBatch('b_radio', { productId: 'p_radio', locationId: 'loc_garage', quantity: 1 }),
-    makeBatch('b_jerr', { productId: 'p_jerr', locationId: 'loc_garage', quantity: 1, filledOn: '2026-11-01' }),
+    makeBatch('b_jerr', {
+      productId: 'p_jerr',
+      locationId: 'loc_garage',
+      quantity: 1,
+      filledOn: '2026-11-01',
+    }),
     makeBatch('b_linked', { productId: 'p_linked', locationId: 'loc_garage', quantity: 1 }),
   ];
   const products = [...sampleBagData.products, ...extra];
   const labels = ['Rádio', 'Radio'];
 
   it('lists unlinked products in stock in the scope, name matches first; never water containers', () => {
-    const c = linkCandidates(radio, products, batches, { kind: 'home', locations }, labels, 'pt-PT');
+    const c = linkCandidates(
+      radio,
+      products,
+      batches,
+      { kind: 'home', locations },
+      labels,
+      'pt-PT',
+    );
     const ids = c.inCategory.map((x) => x.product.id);
     expect(ids[0]).toBe('p_radio');
     expect(c.inCategory[0]!.nameMatch).toBe(true);
@@ -177,31 +256,67 @@ describe('linkCandidates (E 6)', () => {
   });
 
   it('puts other categories in their own list', () => {
-    const c = linkCandidates(radio, products, batches, { kind: 'home', locations }, labels, 'pt-PT');
+    const c = linkCandidates(
+      radio,
+      products,
+      batches,
+      { kind: 'home', locations },
+      labels,
+      'pt-PT',
+    );
     expect(c.other.every((x) => x.product.categoryId !== 'cat_light_power')).toBe(true);
     expect(c.other.length).toBeGreaterThan(0);
   });
 
   it('a bag scope lists only what is in the bag', () => {
-    const c = linkCandidates(radio, products, batches, { kind: 'bag', bagId: 'loc_go_bag' }, labels, 'pt-PT');
+    const c = linkCandidates(
+      radio,
+      products,
+      batches,
+      { kind: 'bag', bagId: 'loc_go_bag' },
+      labels,
+      'pt-PT',
+    );
     const all = [...c.inCategory, ...c.other];
     expect(all.every((x) => x.locationId === 'loc_go_bag')).toBe(true);
     expect(all.map((x) => x.product.id)).not.toContain('p_radio');
   });
 
   it('a home scope leaves out stock in a bag that does not count at home', () => {
-    const noHome: Location[] = locations.map((l) => (l.id === 'loc_go_bag' ? { ...l, countsTowardHome: false } : l));
-    const c = linkCandidates(radio, products, batches, { kind: 'home', locations: noHome }, labels, 'pt-PT');
+    const noHome: Location[] = locations.map((l) =>
+      l.id === 'loc_go_bag' ? { ...l, countsTowardHome: false } : l,
+    );
+    const c = linkCandidates(
+      radio,
+      products,
+      batches,
+      { kind: 'home', locations: noHome },
+      labels,
+      'pt-PT',
+    );
     expect(c.inCategory.map((x) => x.product.id)).not.toContain('p_pilhas');
   });
 
   it('nameSuggestion: the one match, or none when there are none or several', () => {
-    const one = linkCandidates(radio, products, batches, { kind: 'home', locations }, labels, 'pt-PT');
+    const one = linkCandidates(
+      radio,
+      products,
+      batches,
+      { kind: 'home', locations },
+      labels,
+      'pt-PT',
+    );
     expect(nameSuggestion(one)?.product.id).toBe('p_radio');
     const two = linkCandidates(
       radio,
-      [...products, makeProduct('p_radio2', { name: 'Radio a pilhas', categoryId: 'cat_tools_other' })],
-      [...batches, makeBatch('b_radio2', { productId: 'p_radio2', locationId: 'loc_pantry', quantity: 1 })],
+      [
+        ...products,
+        makeProduct('p_radio2', { name: 'Radio a pilhas', categoryId: 'cat_tools_other' }),
+      ],
+      [
+        ...batches,
+        makeBatch('b_radio2', { productId: 'p_radio2', locationId: 'loc_pantry', quantity: 1 }),
+      ],
       { kind: 'home', locations },
       labels,
       'pt-PT',
@@ -214,14 +329,19 @@ describe('linkCandidates (E 6)', () => {
 describe('nextLine (E 7.4)', () => {
   const statuses = homeStatuses(sampleBagData);
   it('is the next unmet line after this one in picker order', () => {
-    const order = pickerOrder(statuses).filter((s) => s.item.rule.kind === 'linkedProducts').map((s) => s.item.id);
+    const order = pickerOrder(statuses)
+      .filter((s) => s.item.rule.kind === 'linkedProducts')
+      .map((s) => s.item.id);
     expect(nextLine(statuses, order[0]!)?.item.id).toBe(order[1]);
   });
 
   it('wraps round and skips water and food', () => {
-    const order = pickerOrder(statuses).filter((s) => s.item.rule.kind === 'linkedProducts').map((s) => s.item.id);
+    const order = pickerOrder(statuses)
+      .filter((s) => s.item.rule.kind === 'linkedProducts')
+      .map((s) => s.item.id);
     expect(nextLine(statuses, order[order.length - 1]!)?.item.id).toBe(order[0]);
-    for (let i = 0; i < order.length; i++) expect(['water', 'food']).not.toContain(nextLine(statuses, order[i]!)?.item.id);
+    for (let i = 0; i < order.length; i++)
+      expect(['water', 'food']).not.toContain(nextLine(statuses, order[i]!)?.item.id);
   });
 
   it('works from a line that is now met', () => {
@@ -229,7 +349,11 @@ describe('nextLine (E 7.4)', () => {
   });
 
   it('is null when no other line is unmet', () => {
-    const last = [status('radio', 0, 1), status('torch', 1, 1), status('water', 0, 1, { rule: { kind: 'waterTarget' }, group: 'supplies' })];
+    const last = [
+      status('radio', 0, 1),
+      status('torch', 1, 1),
+      status('water', 0, 1, { rule: { kind: 'waterTarget' }, group: 'supplies' }),
+    ];
     expect(nextLine(last, 'radio')).toBeNull();
   });
 });
@@ -244,7 +368,9 @@ describe('startQuantity (E 7.3)', () => {
 
 describe('Portugal preset fields (E 7.2, E 16 Q4 and Q11)', () => {
   it('asks the expiry only for the first-aid kit, medication, hygiene and the extinguisher', () => {
-    const asked = PT.essentials.filter((e) => e.rule.kind === 'linkedProducts' && e.expires).map((e) => e.id);
+    const asked = PT.essentials
+      .filter((e) => e.rule.kind === 'linkedProducts' && e.expires)
+      .map((e) => e.id);
     expect(asked.sort()).toEqual(['extinguisher', 'firstAidKit', 'hygiene', 'medication']);
   });
 

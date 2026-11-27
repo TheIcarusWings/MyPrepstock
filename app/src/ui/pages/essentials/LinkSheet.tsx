@@ -33,7 +33,9 @@ export function LinkSheet(props: LinkSheetProps) {
     const c = props.categories.find((x) => x.id === id);
     return c ? categoryName(c) : '';
   };
-  const groups = [...new Set(other.map((c) => c.product.categoryId))].map((id) => [id, other.filter((c) => c.product.categoryId === id)] as const);
+  const groups = [...new Set(other.map((c) => c.product.categoryId))].map(
+    (id) => [id, other.filter((c) => c.product.categoryId === id)] as const,
+  );
 
   // A radio group: the arrow keys move and select.
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -47,7 +49,12 @@ export function LinkSheet(props: LinkSheetProps) {
   };
 
   const list = (items: readonly LinkCandidate[], name: string) => (
-    <div className="mp-es-opts" role="radiogroup" aria-label={t('link.list.a11y', { category: name })} onKeyDown={onKeyDown}>
+    <div
+      className="mp-es-opts"
+      role="radiogroup"
+      aria-label={t('link.list.a11y', { category: name })}
+      onKeyDown={onKeyDown}
+    >
       {items.map((c) => {
         const on = c.product.id === selected;
         const loc = props.locations.find((l) => l.id === c.locationId);
@@ -78,7 +85,11 @@ export function LinkSheet(props: LinkSheetProps) {
   );
 
   return (
-    <Sheet title={t('link.title', { label: props.label })} testId="link-sheet" onClose={props.onClose}>
+    <Sheet
+      title={t('link.title', { label: props.label })}
+      testId="link-sheet"
+      onClose={props.onClose}
+    >
       <p>{t('link.sub')}</p>
       <div className="mp-es-scroll">
         {inCategory.length > 0 && list(inCategory, catName(props.categoryId))}
@@ -90,12 +101,22 @@ export function LinkSheet(props: LinkSheetProps) {
               </div>
             ))
           : other.length > 0 && (
-              <button type="button" className="mp-es-btn mp-es-btn--text" onClick={() => setShowOther(true)}>
+              <button
+                type="button"
+                className="mp-es-btn mp-es-btn--text"
+                onClick={() => setShowOther(true)}
+              >
                 {t('link.other')}
               </button>
             )}
       </div>
-      <button type="button" className="mp-es-btn" disabled={!chosen} onClick={() => chosen && props.onLink(chosen)} data-testid="link-confirm">
+      <button
+        type="button"
+        className="mp-es-btn"
+        disabled={!chosen}
+        onClick={() => chosen && props.onLink(chosen)}
+        data-testid="link-confirm"
+      >
         {t('link.confirm', { name: chosen?.product.name ?? '' })}
       </button>
       <button type="button" className="mp-es-btn mp-es-btn--text" onClick={props.onAddNew}>

@@ -6,7 +6,13 @@
 // and `name`, on the phone and as the desktop dialog.
 // Additional permission for app-store distribution: see LICENSE-APPSTORE-EXCEPTION.md.
 import { afterEach, describe, expect, it } from 'vitest';
-import { addFlowReducer, initialAddFlowState, packChips, stepOrder, summaryChips } from '../../../src/domain/addFlow';
+import {
+  addFlowReducer,
+  initialAddFlowState,
+  packChips,
+  stepOrder,
+  summaryChips,
+} from '../../../src/domain/addFlow';
 import type { AddEvent, AddFlowState, CategoryRole } from '../../../src/domain/types';
 import { addStockInputFromFlow } from '../../../src/data/operations/addStock';
 import { getPreset } from '../../../src/presets';
@@ -28,7 +34,8 @@ import { sampleProducts } from '../../fixtures/sample-household';
 
 const ctx = { today: '2026-11-24' };
 const PT = getPreset('pt');
-const run = (state: AddFlowState, ...events: AddEvent[]) => events.reduce((s, e) => addFlowReducer(s, e, ctx), state);
+const run = (state: AddFlowState, ...events: AddEvent[]) =>
+  events.reduce((s, e) => addFlowReducer(s, e, ctx), state);
 const start = (event: Extract<AddEvent, { type: 'start' }>) => run(initialAddFlowState(), event);
 
 function fromLine(id: string, extra: Partial<Extract<AddEvent, { type: 'start' }>> = {}) {
@@ -37,7 +44,13 @@ function fromLine(id: string, extra: Partial<Extract<AddEvent, { type: 'start' }
   return start({
     type: 'start',
     kind: 'manual',
-    preset: { name: 'X', categoryId: item.categoryId, essentialId: id, skipExpiry: !item.expires, unit: item.unit },
+    preset: {
+      name: 'X',
+      categoryId: item.categoryId,
+      essentialId: id,
+      skipExpiry: !item.expires,
+      unit: item.unit,
+    },
     role,
     ...extra,
   });
@@ -91,17 +104,39 @@ describe('quantity and unit (E 7.3)', () => {
 
   it('a known product from its line starts there too, not at its last quantity', () => {
     const product = sampleProducts.find((p) => p.id === 'p_lanterna')!;
-    const s = start({ type: 'start', kind: 'known', product, lastQuantity: 5, quantity: 2, skipExpiry: true });
+    const s = start({
+      type: 'start',
+      kind: 'known',
+      product,
+      lastQuantity: 5,
+      quantity: 2,
+      skipExpiry: true,
+    });
     expect(s.quantity).toBe(2);
     expect(stepOrder(s)).not.toContain('exp');
   });
 
   it('carries the line unit into the saved product', () => {
-    let s = run(fromLine('firstAidKit'), { type: 'next' }, { type: 'pickNoExpiry' }, { type: 'confirmQuantity' }, { type: 'pickLocation', locationId: 'loc_pantry' });
+    let s = run(
+      fromLine('firstAidKit'),
+      { type: 'next' },
+      { type: 'pickNoExpiry' },
+      { type: 'confirmQuantity' },
+      { type: 'pickLocation', locationId: 'loc_pantry' },
+    );
     expect(s.step).toBe('saved');
     expect(addStockInputFromFlow(s)).toMatchObject({ essentialId: 'firstAidKit', unit: 'kit' });
-    s = run(fromLine('torch'), { type: 'next' }, { type: 'confirmQuantity' }, { type: 'pickLocation', locationId: 'loc_pantry' });
-    expect(addStockInputFromFlow(s)).toMatchObject({ essentialId: 'torch', unit: 'unit', expiry: { type: 'none' } });
+    s = run(
+      fromLine('torch'),
+      { type: 'next' },
+      { type: 'confirmQuantity' },
+      { type: 'pickLocation', locationId: 'loc_pantry' },
+    );
+    expect(addStockInputFromFlow(s)).toMatchObject({
+      essentialId: 'torch',
+      unit: 'unit',
+      expiry: { type: 'none' },
+    });
   });
 
   it('has no pack chips for a line', () => {
@@ -141,9 +176,20 @@ describe('routes (E 4)', () => {
       locationId: 'loc_go_bag',
       essentialId: 'radio',
     });
-    expect(parseAddEntry('?kind=item&name=candles')).toEqual({ type: 'kind', kind: 'item', name: 'candles' });
-    expect(parseAddEntry('?kind=item&essential=nope')).toEqual({ type: 'kind', kind: 'item', essentialId: 'nope' });
-    expect(parseAddEntry('?barcode=5601045300150&essential=radio')).toMatchObject({ type: 'barcode', essentialId: 'radio' });
+    expect(parseAddEntry('?kind=item&name=candles')).toEqual({
+      type: 'kind',
+      kind: 'item',
+      name: 'candles',
+    });
+    expect(parseAddEntry('?kind=item&essential=nope')).toEqual({
+      type: 'kind',
+      kind: 'item',
+      essentialId: 'nope',
+    });
+    expect(parseAddEntry('?barcode=5601045300150&essential=radio')).toMatchObject({
+      type: 'barcode',
+      essentialId: 'radio',
+    });
   });
 
   it('name is trimmed and cut at 80 characters', () => {
@@ -157,7 +203,9 @@ describe('routes (E 4)', () => {
     expect(essentialsPath({ location: 'loc_go_bag' })).toBe('/essentials?location=loc_go_bag');
     expect(essentialsLocationOf('?location=loc_go_bag')).toBe('loc_go_bag');
     expect(essentialsLocationOf('')).toBeNull();
-    expect(scanPath('ios', { essential: 'radio', location: 'loc_go_bag' })).toBe('/tabs/scan?location=loc_go_bag&essential=radio');
+    expect(scanPath('ios', { essential: 'radio', location: 'loc_go_bag' })).toBe(
+      '/tabs/scan?location=loc_go_bag&essential=radio',
+    );
   });
 
   it('the desktop dialog form round-trips', () => {
@@ -170,7 +218,9 @@ describe('routes (E 4)', () => {
     expect(splitAddValue(raw)).toEqual({ base: 'essentials', extras: { location: 'loc_go_bag' } });
     // The add dialog of a line, and of a name with characters that must not split the value.
     const add = resolveOverlayPath('/add?kind=item&location=loc_go_bag&essential=radio');
-    expect(new URLSearchParams(add.slice(add.indexOf('?'))).get('add')).toBe('item|location=loc_go_bag|essential=radio');
+    expect(new URLSearchParams(add.slice(add.indexOf('?'))).get('add')).toBe(
+      'item|location=loc_go_bag|essential=radio',
+    );
     const named = addParamFor('?kind=item&name=a|b=c');
     expect(splitAddValue(named).extras.name).toBe('a|b=c');
     expect(entryOf(named)).toEqual({ type: 'kind', kind: 'item', name: 'a|b=c' });

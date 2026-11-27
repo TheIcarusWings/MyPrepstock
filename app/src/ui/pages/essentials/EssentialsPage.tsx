@@ -32,7 +32,10 @@ export function EssentialsPage() {
     (path: string) => router.push(path, path.startsWith(`${ROUTES.tabs}/`) ? 'none' : 'forward'),
     [router],
   );
-  const scope = useCallback((id: string | null) => router.push(essentialsPath({ location: id }), 'none', 'replace'), [router]);
+  const scope = useCallback(
+    (id: string | null) => router.push(essentialsPath({ location: id }), 'none', 'replace'),
+    [router],
+  );
   const noLines = useCallback(() => router.push(ROUTES.add, 'none', 'replace'), [router]);
 
   return (

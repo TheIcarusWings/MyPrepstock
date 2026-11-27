@@ -14,8 +14,21 @@ import {
   type LinkCandidate,
   type LinkCandidates,
 } from '../../../domain/essentialsPicker';
-import type { EssentialItem, EssentialStatus, LiveBag, Location, Product, Readiness } from '../../../domain/types';
-import { formatDays, formatKcal, formatNumber, formatQuantity, formatVolume } from '../../../i18n/format';
+import type {
+  EssentialItem,
+  EssentialStatus,
+  LiveBag,
+  Location,
+  Product,
+  Readiness,
+} from '../../../domain/types';
+import {
+  formatDays,
+  formatKcal,
+  formatNumber,
+  formatQuantity,
+  formatVolume,
+} from '../../../i18n/format';
 import enPresets from '../../../i18n/locales/en/presets.json';
 import { addKindPath, scanPath } from '../../../routes';
 import { useInventory } from '../../hooks/useInventory';
@@ -56,12 +69,18 @@ export interface PickerModel {
 }
 
 const deepGet = (bundle: unknown, key: string): string | null => {
-  const v = key.split('.').reduce<unknown>((n, k) => (n && typeof n === 'object' ? (n as Record<string, unknown>)[k] : undefined), bundle);
+  const v = key
+    .split('.')
+    .reduce<unknown>(
+      (n, k) => (n && typeof n === 'object' ? (n as Record<string, unknown>)[k] : undefined),
+      bundle,
+    );
   return typeof v === 'string' ? v : null;
 };
 
 /** The label of a line in English, for the name match (E 6 rule 3). */
-export const englishLabel = (item: EssentialItem): string | null => deepGet(enPresets, item.labelKey);
+export const englishLabel = (item: EssentialItem): string | null =>
+  deepGet(enPresets, item.labelKey);
 
 export function usePickerModel(bagId: string | null): PickerModel | undefined {
   const { t, i18n } = useTranslation('essentials');
@@ -85,7 +104,9 @@ export function usePickerModel(bagId: string | null): PickerModel | undefined {
       const each = item.perPerson > 0;
       let text: string;
       let segments: LineRow['segments'] = null;
-      const linked = inventory.products.filter((p) => p.deletedAt === null && p.essentialId === item.id);
+      const linked = inventory.products.filter(
+        (p) => p.deletedAt === null && p.essentialId === item.id,
+      );
       if (target) {
         const cover = item.rule.kind === 'waterTarget' ? readiness.water : readiness.food;
         text = cover.met
@@ -93,15 +114,22 @@ export function usePickerModel(bagId: string | null): PickerModel | undefined {
           : t('state.days', {
               have: formatDays(cover.days ?? 0),
               target: formatNumber(settings.targetDays),
-              short: item.rule.kind === 'waterTarget' ? formatVolume(cover.short) : formatKcal(cover.short),
+              short:
+                item.rule.kind === 'waterTarget'
+                  ? formatVolume(cover.short)
+                  : formatKcal(cover.short),
             });
       } else if (state === 'done') {
         // "Lanterna · 1 torch · Go-bag": the first linked product with stock in the scope.
-        const inScope = live.filter((b) => linked.some((p) => p.id === b.productId) && (bag ? b.locationId === bag.id : true));
+        const inScope = live.filter(
+          (b) => linked.some((p) => p.id === b.productId) && (bag ? b.locationId === bag.id : true),
+        );
         const first = inScope[0];
         const product = first ? linked.find((p) => p.id === first.productId) : undefined;
         if (first && product) {
-          const quantity = inScope.filter((b) => b.productId === product.id).reduce((n, b) => n + b.quantity, 0);
+          const quantity = inScope
+            .filter((b) => b.productId === product.id)
+            .reduce((n, b) => n + b.quantity, 0);
           const loc = locById.get(first.locationId);
           text = t('state.linked', {
             name: product.name,
@@ -112,7 +140,10 @@ export function usePickerModel(bagId: string | null): PickerModel | undefined {
       } else if (state === 'missing') {
         text = t(each ? 'state.missingEach' : 'state.missing');
       } else {
-        text = t(each ? 'state.partialEach' : 'state.partial', { have: formatNumber(status.have), needed: formatNumber(status.needed) });
+        text = t(each ? 'state.partialEach' : 'state.partial', {
+          have: formatNumber(status.have),
+          needed: formatNumber(status.needed),
+        });
       }
       if (!target && state === 'partial' && status.needed <= MAX_SEGMENTS) {
         segments = { filled: Math.min(status.have, status.needed), total: status.needed };
@@ -122,14 +153,21 @@ export function usePickerModel(bagId: string | null): PickerModel | undefined {
       if (!bag && !target && !status.met) {
         const away = live.filter((b) => {
           const loc = locById.get(b.locationId);
-          return loc?.isBag && loc.countsTowardHome === false && linked.some((p) => p.id === b.productId);
+          return (
+            loc?.isBag && loc.countsTowardHome === false && linked.some((p) => p.id === b.productId)
+          );
         });
         const firstAway = away[0];
         const awayBag = firstAway ? locById.get(firstAway.locationId) : undefined;
         const product = firstAway ? linked.find((p) => p.id === firstAway.productId) : undefined;
         if (awayBag && product) {
-          const n = away.filter((b) => b.locationId === awayBag.id).reduce((s, b) => s + b.quantity, 0);
-          elsewhere = t('state.elsewhere', { quantity: formatQuantity(n, product.unit, product.unitLabel), bag: locationName(awayBag) });
+          const n = away
+            .filter((b) => b.locationId === awayBag.id)
+            .reduce((s, b) => s + b.quantity, 0);
+          elsewhere = t('state.elsewhere', {
+            quantity: formatQuantity(n, product.unit, product.unitLabel),
+            bag: locationName(awayBag),
+          });
         }
       }
       const labels = [label(item), englishLabel(item) ?? ''];
@@ -157,15 +195,24 @@ export function usePickerModel(bagId: string | null): PickerModel | undefined {
         elsewhere,
         linked,
         candidates,
-        suggestion: match ? { candidate: match, location: matchLoc ? locationName(matchLoc) : '' } : null,
-        path: target ? scanPath(mode, { location }) : addKindPath('item', { essential: item.id, location }),
+        suggestion: match
+          ? { candidate: match, location: matchLoc ? locationName(matchLoc) : '' }
+          : null,
+        path: target
+          ? scanPath(mode, { location })
+          : addKindPath('item', { essential: item.id, location }),
       };
     });
-    return { view, rows, byId: new Map(rows.map((r) => [r.item.id, r])), locations: inventory.locations, readiness };
+    return {
+      view,
+      rows,
+      byId: new Map(rows.map((r) => [r.item.id, r])),
+      locations: inventory.locations,
+      readiness,
+    };
   }, [inventory, readiness, view, t, tp, language]);
 }
 
 /** Whether the line has anything to link (E 6 rule 7). */
 export const hasCandidates = (row: Pick<LineRow, 'candidates'>): boolean =>
   row.candidates.inCategory.length + row.candidates.other.length > 0;
-

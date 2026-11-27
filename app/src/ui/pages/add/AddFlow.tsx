@@ -790,7 +790,8 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext, onAddAnotherEssen
               {t('nav.startOver')}
             </button>
           </div>
-          <SummaryChips items={chipItems} label={t('chips.a11y')} />
+          {/* add-essentials.md E 7.1: on the first step the line card says it all (artboard 83). */}
+          {!(line && state.step === 'name') && <SummaryChips items={chipItems} label={t('chips.a11y')} />}
         </>
       )}
       <div className="mp-add__step" key={state.step === 'day' ? 'exp' : state.step}>

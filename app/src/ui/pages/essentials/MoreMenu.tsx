@@ -10,7 +10,17 @@ export interface MoreAction {
   run: () => void;
 }
 
-export function MoreMenu({ title, actions, cancelLabel, onClose }: { title: string; actions: readonly MoreAction[]; cancelLabel: string; onClose: () => void }) {
+export function MoreMenu({
+  title,
+  actions,
+  cancelLabel,
+  onClose,
+}: {
+  title: string;
+  actions: readonly MoreAction[];
+  cancelLabel: string;
+  onClose: () => void;
+}) {
   return (
     <Sheet title={title} testId="es-menu" onClose={onClose}>
       <div className="mp-es-list" role="menu" aria-label={title}>

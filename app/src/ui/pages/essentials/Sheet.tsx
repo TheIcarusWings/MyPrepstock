@@ -10,7 +10,17 @@ import { useBackClose } from '../../hooks/useBackClose';
 import { useLayout } from '../../hooks/useLayout';
 import './essentials.css';
 
-export function Sheet({ title, testId, onClose, children }: { title: string; testId: string; onClose(): void; children: ReactNode }) {
+export function Sheet({
+  title,
+  testId,
+  onClose,
+  children,
+}: {
+  title: string;
+  testId: string;
+  onClose(): void;
+  children: ReactNode;
+}) {
   const id = useId();
   const box = useRef<HTMLDivElement>(null);
   useBackClose(true, onClose);
@@ -29,7 +39,11 @@ export function Sheet({ title, testId, onClose, children }: { title: string; tes
       e.stopPropagation();
       onClose();
     } else if (e.key === 'Tab') {
-      const all = [...(box.current?.querySelectorAll<HTMLElement>('button:not([disabled]):not([tabindex="-1"])') ?? [])];
+      const all = [
+        ...(box.current?.querySelectorAll<HTMLElement>(
+          'button:not([disabled]):not([tabindex="-1"])',
+        ) ?? []),
+      ];
       const edge = e.shiftKey ? all[0] : all[all.length - 1];
       if (edge && document.activeElement === edge) {
         e.preventDefault();
@@ -41,7 +55,14 @@ export function Sheet({ title, testId, onClose, children }: { title: string; tes
   return createPortal(
     <div className={`mp-es-wrap${desk ? ' mp-es-wrap--desk' : ''}`} onKeyDown={onKeyDown}>
       <div className="mp-es-dim" onClick={onClose} />
-      <div ref={box} className="mp-es-sheet" role="dialog" aria-modal="true" aria-labelledby={id} data-testid={testId}>
+      <div
+        ref={box}
+        className="mp-es-sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={id}
+        data-testid={testId}
+      >
         <h2 id={id}>{title}</h2>
         {children}
       </div>

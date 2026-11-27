@@ -6,10 +6,25 @@
 // Additional permission for app-store distribution: see LICENSE-APPSTORE-EXCEPTION.md.
 
 import { batchesInBag, homeCountedBatches } from './bag';
-import type { Batch, EssentialGroup, EssentialItem, EssentialStatus, Id, Location, Product } from './types';
+import type {
+  Batch,
+  EssentialGroup,
+  EssentialItem,
+  EssentialStatus,
+  Id,
+  Location,
+  Product,
+} from './types';
 
 /** E 5.3: the order of the groups; `supplies` (water and food) is last. */
-export const GROUP_ORDER: readonly EssentialGroup[] = ['firstAid', 'lightPower', 'documents', 'personal', 'safety', 'supplies'];
+export const GROUP_ORDER: readonly EssentialGroup[] = [
+  'firstAid',
+  'lightPower',
+  'documents',
+  'personal',
+  'safety',
+  'supplies',
+];
 
 export type LineState = 'missing' | 'partial' | 'done';
 
@@ -20,7 +35,8 @@ export function lineState(status: Pick<EssentialStatus, 'have' | 'needed' | 'met
 }
 
 /** A line the add flow can fill (target lines are filled by stocking up and open Scan). */
-export const isLinkedLine = (item: Pick<EssentialItem, 'rule'>): boolean => item.rule.kind === 'linkedProducts';
+export const isLinkedLine = (item: Pick<EssentialItem, 'rule'>): boolean =>
+  item.rule.kind === 'linkedProducts';
 
 export interface PickerGroup {
   group: EssentialGroup;
@@ -74,11 +90,7 @@ export function stillToAdd(statuses: readonly EssentialStatus[]): number {
 
 /** Case and accents ignored: NFD, combining marks stripped, lower case in the app language. */
 export function normaliseText(text: string, language?: string): string {
-  return text
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLocaleLowerCase(language)
-    .trim();
+  return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLocaleLowerCase(language).trim();
 }
 
 /** Lines whose label contains `query`: unmet first, then done, each in the preset's order. */
@@ -96,7 +108,8 @@ export function searchLines(
 
 /* ------------------------------------------------------------------ linking (E 6) */
 
-export type LinkScope = { kind: 'home'; locations: readonly Location[] } | { kind: 'bag'; bagId: Id };
+export type LinkScope =
+  { kind: 'home'; locations: readonly Location[] } | { kind: 'bag'; bagId: Id };
 
 export interface LinkCandidate {
   product: Product;
@@ -129,11 +142,19 @@ export function linkCandidates(
   language?: string,
 ): LinkCandidates {
   const live = batches.filter((b) => b.deletedAt === null && b.quantity > 0);
-  const scoped = scope.kind === 'bag' ? batchesInBag(live, scope.bagId) : homeCountedBatches(live, scope.locations);
+  const scoped =
+    scope.kind === 'bag'
+      ? batchesInBag(live, scope.bagId)
+      : homeCountedBatches(live, scope.locations);
   const wanted = labels.map((l) => normaliseText(l, language)).filter((l) => l !== '');
   const all: Array<LinkCandidate & { inCategory: boolean }> = [];
   for (const product of products) {
-    if (product.deletedAt !== null || product.essentialId !== null || product.kind === 'waterContainer') continue;
+    if (
+      product.deletedAt !== null ||
+      product.essentialId !== null ||
+      product.kind === 'waterContainer'
+    )
+      continue;
     const mine = scoped.filter((b) => b.productId === product.id);
     if (mine.length === 0) continue;
     const byPlace = new Map<Id, number>();
@@ -149,9 +170,18 @@ export function linkCandidates(
     });
   }
   const collator = new Intl.Collator(language, { sensitivity: 'base', numeric: true });
-  all.sort((a, b) => Number(b.nameMatch) - Number(a.nameMatch) || collator.compare(a.product.name, b.product.name));
-  const strip = ({ inCategory: _ignored, ...c }: LinkCandidate & { inCategory: boolean }): LinkCandidate => c;
-  return { inCategory: all.filter((c) => c.inCategory).map(strip), other: all.filter((c) => !c.inCategory).map(strip) };
+  all.sort(
+    (a, b) =>
+      Number(b.nameMatch) - Number(a.nameMatch) || collator.compare(a.product.name, b.product.name),
+  );
+  const strip = ({
+    inCategory: _ignored,
+    ...c
+  }: LinkCandidate & { inCategory: boolean }): LinkCandidate => c;
+  return {
+    inCategory: all.filter((c) => c.inCategory).map(strip),
+    other: all.filter((c) => !c.inCategory).map(strip),
+  };
 }
 
 /** E 5.7: the one candidate that matches by name, or null when there are none or several. */
@@ -166,13 +196,21 @@ export function nameSuggestion(candidates: LinkCandidates): LinkCandidate | null
  * "Next on the list": the first unmet `linkedProducts` line after `currentId` in picker order,
  * wrapping round; never the current line, never a target line. `null` when none is left.
  */
-export function nextLine(statuses: readonly EssentialStatus[], currentId: string): EssentialStatus | null {
+export function nextLine(
+  statuses: readonly EssentialStatus[],
+  currentId: string,
+): EssentialStatus | null {
   const index = new Map(statuses.map((s, i) => [s.item.id, i]));
-  const candidates = pickerOrder(statuses).filter((s) => isLinkedLine(s.item) && s.item.id !== currentId);
+  const candidates = pickerOrder(statuses).filter(
+    (s) => isLinkedLine(s.item) && s.item.id !== currentId,
+  );
   if (candidates.length === 0) return null;
   const current = statuses.find((s) => s.item.id === currentId);
   if (!current) return candidates[0] as EssentialStatus;
-  const key = (s: EssentialStatus): [number, number] => [groupIndex(s.item), index.get(s.item.id) ?? 0];
+  const key = (s: EssentialStatus): [number, number] => [
+    groupIndex(s.item),
+    index.get(s.item.id) ?? 0,
+  ];
   const [cg, ci] = key(current);
   const after = candidates.find((s) => {
     const [g, i] = key(s);

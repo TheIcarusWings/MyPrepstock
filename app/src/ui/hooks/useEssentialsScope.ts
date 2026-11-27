@@ -30,7 +30,22 @@ export function useEssentialsScope(bagId: string | null): EssentialsScopeView | 
     const preset = getPreset(inventory.settings.countryPresetId);
     const kitBags = bags.filter((b) => b.checklist === 'preset' && preset.kit.length > 0);
     const kit = bag?.readiness.kit ?? null;
-    if (bag && kit) return { bag: bag.bag, statuses: kit.statuses, met: kit.met, total: kit.total, preset, kitBags };
-    return { bag: null, statuses: home.statuses, met: home.met, total: home.total, preset, kitBags };
+    if (bag && kit)
+      return {
+        bag: bag.bag,
+        statuses: kit.statuses,
+        met: kit.met,
+        total: kit.total,
+        preset,
+        kitBags,
+      };
+    return {
+      bag: null,
+      statuses: home.statuses,
+      met: home.met,
+      total: home.total,
+      preset,
+      kitBags,
+    };
   }, [inventory, home, bag, bags]);
 }
