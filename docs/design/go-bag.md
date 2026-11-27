@@ -306,12 +306,13 @@ Fixture: Appendix B (canvas sample with the go-bag, 24 Nov 2026). Settings: 3,00
 | | **Keep newest** (default) | **Keep both** |
 |---|---|---|
 | Location matched **by id**, any field differs (name, bag flag or bag settings) | the side with the later `updatedAt` wins **as a whole row** (name and every bag field together; never field by field) | local kept |
+| Location matched **by id** in a **v1 file** (it predates the bag fields) | the later side wins for the v1 fields (name, order); the bag flag and every bag setting stay as they are here, and a difference in them alone is no difference **[Owner decision, 27 Nov 2026]** | local kept |
 | Location matched **by name** only (different ids) | local row kept; the imported batches are mapped to the local id | local kept |
 | Imported location with no match | inserted with its bag fields | inserted |
 | Imported location tombstone for a live local location | applied only if its `deletedAt` is later than the local `updatedAt` **and** no local live batch is left in that location after the merge; otherwise ignored | ignored |
 | Restore mode (I2) | bag fields replaced with the file's, like every row | — |
 
-   Location rows are not listed in the preview counts (which count products), as today. The preview footer adds one line when a matched bag's settings will change under Keep newest: "Bag settings for Go-bag come from the file."
+   Location rows are not listed in the preview counts (which count products), as today. The preview footer adds one line when a matched bag's settings will change under Keep newest: "Bag settings for Go-bag come from the file." (never for a v1 file, whose bag settings are kept). When an older file would otherwise have reset settings it predates, the footer says instead: "This file was made by an older version of MyPrepstock, so the go bag settings and label checks on this phone are kept." (§10.5.3 I5, `FIELDS_SINCE`).
 
 ---
 

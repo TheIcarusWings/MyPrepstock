@@ -19,7 +19,11 @@ import {
 } from '../../domain/types';
 import { ValidationError, validate } from '../../domain/validation';
 
-export type ParseResult = { ok: true; file: ExportFileV1 } | { ok: false; error: string };
+/**
+ * `file` is lifted to the current schema version; `fromSchemaVersion` is the version the file was
+ * written at, so an import can tell which fields the file never knew (domain/importMerge FIELDS_SINCE).
+ */
+export type ParseResult = { ok: true; file: ExportFileV1; fromSchemaVersion: number } | { ok: false; error: string };
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const isIso = (v: unknown) => typeof v === 'string' && !Number.isNaN(Date.parse(v));
@@ -57,7 +61,11 @@ export function parseBackupObject(raw: unknown): ParseResult {
   if (error) return { ok: false, error };
   const counts = {} as ExportFileV1['counts'];
   for (const table of SYNCED_STORES) counts[table] = data[table].length;
-  return { ok: true, file: { ...(raw as unknown as ExportFileV1), schemaVersion: SCHEMA_VERSION, counts, data } };
+  return {
+    ok: true,
+    file: { ...(raw as unknown as ExportFileV1), schemaVersion: SCHEMA_VERSION, counts, data },
+    fromSchemaVersion: schemaVersion,
+  };
 }
 
 /**

@@ -132,6 +132,8 @@ export function ImportPreviewCard({
                 t('preview.bagSettings', { bag: b.name ?? (b.nameKey ? t(`locations:${b.nameKey}` as 'locations:goBag') : '') }),
               )
             : []),
+          // Owner decision, 27 Nov 2026: an older file never resets settings it predates.
+          ...(preview.keepsNewerFields ? [t('preview.keepsNewerFields')] : []),
         ])}
       </Foot>
 

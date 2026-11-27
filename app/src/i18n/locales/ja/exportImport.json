@@ -64,7 +64,8 @@
       "restore": "このバックアップから復元",
       "importing": "読み込んでいます…"
     },
-    "bagSettings": "「{bag}」の設定はファイルの内容になります。"
+    "bagSettings": "「{bag}」の設定はファイルの内容になります。",
+    "keepsNewerFields": "このファイルは以前のバージョンのMyPrepstockで作成されたため、このスマートフォンの非常持ち出し袋の設定とパッケージの確認結果はそのまま残ります。"
   },
   "result": {
     "done": "新規{added}件、更新{updated}件を読み込みました。",
