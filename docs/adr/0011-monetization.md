@@ -149,6 +149,7 @@ so its payments and accounting stay separate. No second BTCPay or Bitcoin node i
   | Boltz plugin (beta) | Swaps Lightning to on-chain | An option if the others do not fit. |
   The owner sets it up from their Mac; no seed, connection secret or API key goes in the repo, the
   chat or the cloud environment.
+  Steps: [`docs/ops/btcpay-lightning.md`](../ops/btcpay-lightning.md).
 - No email needed: the code is shown on the paid invoice page.
 - Bitcoin payments have **no merchant of record**: the owner is the seller, so VAT, invoicing and
   income tax on those sales are the owner's (section 6).
@@ -235,6 +236,7 @@ Order matters: nothing is sold before working sync. Tasks 0, 1 and 2 can start n
    option in section 4.2), and test a small on-chain and Lightning payment. Before acting, read the
    installed BTCPay version and the plugin's current requirements. The owner runs it from their Mac;
    the session never sees seeds, connection secrets or API keys.
+   **Runbook:** [`docs/ops/btcpay-lightning.md`](../ops/btcpay-lightning.md).
 
 1. **Move hosting to the VPS with Coolify (Opus).** Deploy `site/` and the PWA build from GitHub as
    static sites in Coolify; cache headers for `index.html`, `sw.js` and hashed assets; HTTPS for
