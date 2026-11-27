@@ -64,7 +64,8 @@
       "restore": "Restaurer cette sauvegarde",
       "importing": "Import en cours…"
     },
-    "bagSettings": "Les réglages du sac « {bag} » viennent du fichier."
+    "bagSettings": "Les réglages du sac « {bag} » viennent du fichier.",
+    "keepsNewerFields": "Ce fichier a été créé par une version plus ancienne de MyPrepstock, donc les réglages des sacs d’urgence et les emballages vérifiés sur ce téléphone sont conservés."
   },
   "result": {
     "done": "Importés : {added} nouveaux et {updated} mis à jour.",

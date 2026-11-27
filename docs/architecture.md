@@ -1393,12 +1393,15 @@ Numbers use `.` and no thousands separators in every language. A text cell that 
 
 | | **Keep newest** (default) | **Keep both** |
 |---|---|---|
-| Product fields | the side with the later `updatedAt` wins as a whole row | local kept |
+| Product fields | the side with the later `updatedAt` wins as a whole row, except the fields the file predates (below) | local kept |
 | Batch matched, quantities or dates differ | the side with the later `updatedAt` wins | local kept **and** the imported batch is inserted as a separate batch with a new id (it is not merged, even with an equal merge key: this is the documented "can duplicate stock" case) |
 | Imported live batch with no local match | inserted | inserted |
 | Local batch not in the file | kept | kept |
 | Imported tombstone for a row that is live locally | applied only if its `deletedAt` is later than the local `updatedAt` (for a product: later than the product's and every live batch's `updatedAt`; its live batches are deleted with it) | ignored |
 | Imported live row whose id is a tombstone locally (used up, donated, discarded or deleted here) | stays deleted unless the imported `updatedAt` is later than the local `deletedAt`; then it comes back | inserted |
+| A field the file predates (its `schemaVersion` is older than the version that added the field) | the local value is kept; the fields the file knows follow the rows above | local kept (a product deleted here that comes back keeps its own value too) |
+
+- **Fields an older file predates** **[Owner decision, 27 Nov 2026]**. A v1 or v2 file is lifted to the current rows (§6.2 rule 7), so it carries defaults, not the user's choice, for the fields added later: the bag fields (version 2) and the label-check fields `sizeSource`, `energySource`, `massKind`, `checkedAt`, `dismissedFlags` (version 3). Whenever such a file's row replaces a local row (Keep newest, and a product deleted here that comes back under either rule), those fields keep the local value; a kept number source or net/drained kind that no longer fits the file's numbers (§5.1 invariants) takes the file's value. They are also left out of the I4 comparison, so they never make a conflict. Rows that exist only in the file are inserted with the lifted defaults, a v3 file is merged as before, and restore mode (I2) replaces everything as before. The list is `FIELDS_SINCE` in `domain/importMerge.ts`; a later version adds one entry. When this keeps something, the preview footer adds "This file was made by an older version of MyPrepstock, so the go bag settings and label checks on this phone are kept."
 
 - A product deleted locally whose id is in the file is classified as a **Conflict** (reason `quantity`, or `both`), not as New. An imported product tombstone that Keep newest would apply is listed as a Conflict too; one it would ignore is not listed. A batch matched to a local tombstone by id is never matched to another batch by merge key.
 - CSV rows have no reliable timestamps when edited by hand; a CSV row without `updated_at` counts as older than local data, so under Keep newest it only adds what is missing.
@@ -1406,7 +1409,7 @@ Numbers use `.` and no thousands separators in every language. A text cell that 
 - Everything is one transaction through `data/write.ts`; any failure rolls back and shows "Nothing was imported".
 - The button text comes from the counts: "Import 3 new and 2 updated". With no new and no conflicts: "Nothing to import" (disabled).
 - "Nothing on this phone changes until you tap Import."
-- **Locations and their bag settings** (schema version 2): matched by id, the later `updatedAt` wins as a whole row under Keep newest; matched by name only, the local row is kept; a location tombstone is applied only when no live batch is left in it. Full rows: [`design/go-bag.md`](design/go-bag.md) G 6. v1 files are lifted first (§6.2 rule 7).
+- **Locations and their bag settings** (schema version 2): matched by id, the later `updatedAt` wins as a whole row under Keep newest (from a v1 file, the bag fields stay local, as above); matched by name only, the local row is kept; a location tombstone is applied only when no live batch is left in it. Full rows: [`design/go-bag.md`](design/go-bag.md) G 6. v1 files are lifted first (§6.2 rule 7).
 
 #### 10.5.4 Validation
 

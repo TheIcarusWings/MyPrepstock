@@ -92,7 +92,7 @@ export function createExportImportService(deps: ExportImportDeps): ExportImportS
         const parsed = parseJsonBackup(file.text);
         if (!parsed.ok) return parsed;
         await yieldToUi();
-        source = { kind: 'json', data: parsed.file.data };
+        source = { kind: 'json', data: parsed.file.data, schemaVersion: parsed.fromSchemaVersion };
         createdAt = parsed.file.exportedAt;
       } else {
         const parsed = parseInventoryCsv(file.text, {

@@ -64,7 +64,8 @@
       "restore": "Aus dieser Sicherung wiederherstellen",
       "importing": "Wird importiert…"
     },
-    "bagSettings": "Die Einstellungen von „{bag}“ kommen aus der Datei."
+    "bagSettings": "Die Einstellungen von „{bag}“ kommen aus der Datei.",
+    "keepsNewerFields": "Diese Datei stammt aus einer älteren Version von MyPrepstock, daher bleiben die Einstellungen der Notfallrucksäcke und die geprüften Packungsangaben auf diesem Telefon erhalten."
   },
   "result": {
     "done": "{added} neue und {updated} aktualisierte importiert.",

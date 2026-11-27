@@ -377,6 +377,11 @@ One row per barcode whose readiness numbers the user set or confirmed.
 - **Included in JSON export and import** (schema version bump in
   `docs/export-format.schema.json`; import merges by `barcode`, newest `updatedAt` wins, the
   §10.5 rule). Not in the CSV. Proposed; see §13 Q4.
+- **Older backups** **[Owner decision, 27 Nov 2026]**. A v1 or v2 file predates the §5.1 fields
+  (`sizeSource`, `energySource`, `massKind`, `checkedAt`, `dismissedFlags`). When its newer row
+  replaces a product here, those fields keep this phone's value and the other fields follow the
+  rule; a kept source or net/drained kind that no longer fits the file's numbers takes the file's
+  value. A v3 file is merged as before. See §10.5.3 I5.
 - Never sent to Open Food Facts or any server.
 
 ### 5.3 ScanCacheEntry: new fields (device-local)
