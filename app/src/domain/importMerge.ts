@@ -16,6 +16,7 @@ import type {
   ImportPreview,
   IsoInstant,
   KitReview,
+  LabelCorrection,
   Location,
   Product,
   StockEvent,
@@ -45,7 +46,8 @@ export type MergeWrite =
   | { table: 'products'; record: Product; op: 'put' | 'delete' }
   | { table: 'batches'; record: Batch; op: 'put' | 'delete' }
   | { table: 'stockEvents'; record: StockEvent; op: 'put' }
-  | { table: 'kitReviews'; record: KitReview; op: 'put' };
+  | { table: 'kitReviews'; record: KitReview; op: 'put' }
+  | { table: 'labelCorrections'; record: LabelCorrection; op: 'put' | 'delete' };
 
 export type MergePlan =
   /** I2: the phone is empty, so the file replaces everything. */
@@ -72,7 +74,17 @@ const PRODUCT_FIELDS = [
   'petType',
   'essentialId',
   'notes',
+  // Schema version 3 (docs/design/label-check.md §5.1).
+  'sizeSource',
+  'energySource',
+  'massKind',
+  'checkedAt',
+  'dismissedFlags',
 ] as const satisfies readonly (keyof Product)[];
+
+/** Field equality; the kept-flags list compares by content. */
+const sameField = (a: unknown, b: unknown): boolean =>
+  Array.isArray(a) && Array.isArray(b) ? a.length === b.length && a.every((x, i) => x === b[i]) : a === b;
 
 /** What a CSV row carries about a product (energy is compared as the effective `unitKcal`). */
 const CSV_PRODUCT_FIELDS = [
@@ -265,7 +277,7 @@ function productFieldsEqual(kind: 'json' | 'csv', a: Product, b: Product): boole
     if (unitKcal(a) !== unitKcal(b)) return false;
     return CSV_PRODUCT_FIELDS.every((f) => f === 'kcalPerUnit' || a[f] === b[f]);
   }
-  return PRODUCT_FIELDS.every((f) => a[f] === b[f]);
+  return PRODUCT_FIELDS.every((f) => sameField(a[f], b[f]));
 }
 
 function batchDiffers(imported: Batch, local: Batch, locationId: Id): boolean {
@@ -671,6 +683,17 @@ export function buildImportPlan(
     reviewWrites.push({ table: 'kitReviews', record: r, op: 'put' });
   }
 
+  // label-check.md §5.2: label corrections merge by barcode (their id); the later updatedAt wins,
+  // a tombstone included. They are never listed in the preview.
+  const correctionWrites: MergeWrite[] = [];
+  const localCorrections = new Map((local.labelCorrections ?? []).map((c) => [c.id, c]));
+  for (const c of source.data.labelCorrections ?? []) {
+    const here = localCorrections.get(c.id);
+    if (here && !later(c.updatedAt, here.updatedAt)) continue;
+    if (!here && c.deletedAt !== null) continue;
+    correctionWrites.push({ table: 'labelCorrections', record: c, op: c.deletedAt === null ? 'put' : 'delete' });
+  }
+
   // G 6 rule 4: an imported location tombstone is applied (Keep newest) only when no live batch is
   // left in that location once the rest of the plan has run. Products that kept it as their usual
   // place are cleared, as deleting a location does (§4.5).
@@ -699,7 +722,16 @@ export function buildImportPlan(
 
   return {
     mode: 'merge',
-    writes: [...writes, ...productWrites, ...batchWrites, ...tombstoneWrites, ...eventWrites, ...reviewWrites, ...locationWrites],
+    writes: [
+      ...writes,
+      ...productWrites,
+      ...batchWrites,
+      ...tombstoneWrites,
+      ...eventWrites,
+      ...reviewWrites,
+      ...locationWrites,
+      ...correctionWrites,
+    ],
     counts,
   };
 }
