@@ -366,9 +366,8 @@ try {
   if (tooLong.length > 0) {
     throw new Error(`captions longer than two lines (store-captions.json):\n${tooLong.join('\n')}`);
   }
-  if (args['check-captions']) process.exit(0);
   const written = [];
-  for (const platform of platforms) {
+  for (const platform of args['check-captions'] ? [] : platforms) {
     for (const language of languages) {
       const outDir = join(outRoot, platform, language.folder);
       mkdirSync(outDir, { recursive: true });
