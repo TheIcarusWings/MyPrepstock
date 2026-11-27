@@ -38,6 +38,9 @@ export function notFoundEntry(barcode: Barcode, now: IsoInstant): ScanCacheEntry
     kcalBasis: null,
     categoryHint: null,
     lang: null,
+    kjPer100: null,
+    offTags: null,
+    drainedMassG: null,
   };
 }
 
@@ -93,6 +96,36 @@ export function parseKcalPer100(product: Obj): number | null {
     kcal = num(product['nutriments']['energy-kcal_100g']);
   if (kcal === null || kcal < 0 || kcal > 900) return null;
   return Math.round(kcal * 10) / 10;
+}
+
+/**
+ * kJ per 100 g/ml for the kJ/kcal cross-check (docs/design/label-check.md §5.3, rule R8): the
+ * `energy-kj` (or `energy` in kJ) nutrient of the same aggregated set, else the legacy
+ * `nutriments['energy-kj_100g']`. Estimates are ignored.
+ */
+export function parseKjPer100(product: Obj): number | null {
+  let kj: number | null = null;
+  const agg = isObj(product['nutrition']) ? product['nutrition']['aggregated_set'] : undefined;
+  if (isObj(agg)) {
+    const per = str(agg['per']);
+    const prep = str(agg['preparation']);
+    const nutrients = isObj(agg['nutrients']) ? agg['nutrients'] : {};
+    const energy = isObj(nutrients['energy-kj']) ? nutrients['energy-kj'] : nutrients['energy'];
+    if ((per === '100g' || per === '100ml') && (prep === null || prep === 'as_sold') && isObj(energy)) {
+      const unit = str(energy['unit']);
+      if (energy['source'] !== 'estimate' && (unit === null || unit.toLowerCase() === 'kj')) kj = num(energy['value']);
+    }
+  }
+  if (kj === null && isObj(product['nutriments'])) kj = num(product['nutriments']['energy-kj_100g']);
+  if (kj === null || kj < 0 || kj > 4000) return null;
+  return Math.round(kj * 10) / 10;
+}
+
+/** `categories_tags` kept for the density classes of rule R13: strings only, at most 20. */
+export function offTagsFrom(tags: unknown): string[] | null {
+  if (!Array.isArray(tags)) return null;
+  const list = tags.filter((t): t is string => typeof t === 'string' && t.length <= 80).slice(0, 20);
+  return list.length > 0 ? list : null;
 }
 
 export function categoryHintFrom(tags: unknown): BuiltInCategoryId | null {
@@ -164,6 +197,11 @@ export function mapResponse(
       kcalBasis,
       categoryHint: categoryHintFrom(product['categories_tags']),
       lang: emptyToNull(product['lang']),
+      kjPer100: parseKjPer100(product),
+      offTags: offTagsFrom(product['categories_tags']),
+      // §5.3: the v3.6 product schema has no separate drained-weight field in the requested
+      // fields; rule R4 reads both weights from `quantity` ("120 g (78 g)") instead.
+      drainedMassG: null,
     },
   };
 }

@@ -45,7 +45,8 @@
       "label": "péremption la plus proche",
       "refill": "renouvellement au plus tard le",
       "none": "Sans péremption"
-    }
+    },
+    "firstOf": "la première de {count} dates"
   },
   "use": {
     "group": {
@@ -63,6 +64,22 @@
       "plain": "Prélevé d’abord sur le lot le plus ancien : {location}.",
       "many": "Prélevé d’abord sur les lots les plus anciens : {list}.",
       "part": "{quantity} dans {location}"
+    },
+    "fromAnother": "Utiliser un autre lot",
+    "sheet": {
+      "title": "Utiliser quel lot ?",
+      "hint": "Le plus ancien est utilisé, sauf si vous en choisissez un autre.",
+      "group": "Lot à utiliser",
+      "older": {
+        "title": "Un lot plus ancien expire avant",
+        "body": "Restent en stock : {unit} du {date}, {location}."
+      },
+      "action": "Utiliser {quantity} du {date}",
+      "stepper": "Quantité à utiliser, jusqu’à {max}"
+    },
+    "row": {
+      "label": "Utiliser",
+      "a11y": "Utiliser {unit} du lot du {date}"
     }
   },
   "batches": {
@@ -79,7 +96,10 @@
     "filledOn": "Rempli le {date}",
     "line": "{date} · {relative}",
     "in": "{days, plural, =0 {aujourd’hui} one {dans # jour} other {dans # jours}}",
-    "ago": "{days, plural, one {il y a # jour} other {il y a # jours}}"
+    "ago": "{days, plural, one {il y a # jour} other {il y a # jours}}",
+    "titleDates": "Lots · {count, plural, one {# date} other {# dates}}",
+    "foot": "Touchez un lot pour changer sa date, sa quantité ou son emplacement.",
+    "filledShort": "Rempli le {date}"
   },
   "details": {
     "title": "Détails",
@@ -107,7 +127,12 @@
     "rule": {
       "sealed": "L’eau scellée suit la date de l’étiquette",
       "selfFilled": "Eau remplie par vos soins : à renouveler {months, plural, one {# mois} other {# mois}} après le remplissage"
-    }
+    },
+    "notChecked": "Pas encore vérifié",
+    "checkedOn": "Vérifié par vous le {date}",
+    "noOff": "Open Food Facts n’a pas de fiche pour le code-barres {barcode}, ces nombres ont donc été saisis sur ce téléphone.",
+    "useOff": "Utiliser les valeurs d’Open Food Facts",
+    "fixOnOff": "Corriger sur Open Food Facts"
   },
   "off": {
     "attribution": "Nom du produit issu de {source}, enregistré sur cet appareil."
@@ -132,8 +157,11 @@
       "filled": "{location} · rempli le {date}",
       "from": "Depuis le lot ({location})",
       "moved": "De {from} vers {location}",
-      "adjusted": "{location} · {before} → {after}"
-    }
+      "adjusted": "{location} · {before} → {after}",
+      "redated": "{location} · {before} → {after}"
+    },
+    "usedFrom": "Depuis le lot ({location}, {date})",
+    "redated": "Date modifiée"
   },
   "suggestion": {
     "title": "Détails trouvés pour ce code-barres",
@@ -143,7 +171,8 @@
     "size": "Contenance",
     "energy": "Énergie",
     "use": "Utiliser ces détails",
-    "dismiss": "Ignorer"
+    "dismiss": "Ignorer",
+    "youEntered": "{text} · vous aviez saisi {value}"
   },
   "toast": {
     "used": "Utilisé : {quantity} × {name}",
@@ -153,7 +182,9 @@
     "moved": "Déplacé vers {location}",
     "refilled": "Marqué comme renouvelé aujourd’hui",
     "removed": "Lot supprimé ({location})",
-    "saveFailed": "Enregistrement impossible. Libérez de l’espace et réessayez."
+    "saveFailed": "Enregistrement impossible. Libérez de l’espace et réessayez.",
+    "usedFrom": "{quantity} utilisé(s) du lot du {date}",
+    "joined": "Fusionné avec le lot existant, {location} ({date})"
   },
   "batchSheet": {
     "title": "Modifier le lot",
@@ -182,6 +213,12 @@
       "quantity": "Saisissez un nombre entier, 1 ou plus.",
       "date": "Choisissez une date valide.",
       "future": "La date de remplissage ne peut pas être dans le futur."
+    },
+    "was": "Avant : {date}.",
+    "join": {
+      "title": "Enregistrer fusionne deux lots",
+      "body": "{location} : il y a déjà un lot du {date} avec {a}. Avec ces {b}, cela fait un seul lot de {total}. Vous pourrez annuler juste après.",
+      "save": "Enregistrer et fusionner · {quantity}"
     }
   },
   "editSheet": {

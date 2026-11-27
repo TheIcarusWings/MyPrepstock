@@ -16,6 +16,7 @@ export function UseCard({
   busy,
   onAmount,
   onUse,
+  onUseFromAnother,
 }: {
   model: ItemModel;
   settings: Settings;
@@ -24,6 +25,8 @@ export function UseCard({
   busy: boolean;
   onAmount(n: number): void;
   onUse(): void;
+  /** label-check.md §6.2: opens "Use from which batch?" (only with more than one batch). */
+  onUseFromAnother?: () => void;
 }) {
   const { t } = useTranslation('item');
   const { product, total } = model;
@@ -80,6 +83,11 @@ export function UseCard({
       <p className="mp-item__help" data-testid="use-helper">
         {helper}
       </p>
+      {onUseFromAnother && (
+        <button type="button" className="mp-item__link mp-item__use-other" onClick={onUseFromAnother} data-testid="use-from-another">
+          {t('use.fromAnother')}
+        </button>
+      )}
     </section>
   );
 }

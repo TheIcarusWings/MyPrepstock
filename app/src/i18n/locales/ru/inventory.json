@@ -18,7 +18,8 @@
     "sort": "Сортировка",
     "toComplete": "Только то, что нужно дополнить",
     "checklist": "Только пункты списка",
-    "noWeight": "Без веса"
+    "noWeight": "Без веса",
+    "notChecked": "Ещё не проверенные"
   },
   "sort": {
     "name": "По названию",
@@ -39,7 +40,9 @@
     "batches": "{count, plural, one {# партия} few {# партии} many {# партий} other {# партии}}",
     "noKcal": "нет ккал",
     "toComplete": "Дополнить",
-    "batchesHere": "{here} из {total} партий"
+    "batchesHere": "{here} из {total} партий",
+    "dates": "{count, plural, one {# дата} few {# даты} many {# дат} other {# даты}}",
+    "first": "первая {date}"
   },
   "badge": {
     "expired": "Просрочено",

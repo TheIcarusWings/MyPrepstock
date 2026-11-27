@@ -11,9 +11,11 @@ import {
   type Household,
   type Id,
   type KitReview,
+  type LabelCorrection,
   type Location,
   type Pet,
   type Product,
+  type ScanCacheEntry,
   type Settings,
   type StockEvent,
 } from '../domain/types';
@@ -88,6 +90,17 @@ export async function productWithBatches(id: Id): Promise<ProductWithBatches | n
 export async function findProductByBarcode(barcode: Barcode): Promise<Product | null> {
   const rows = await getDb().products.where('barcode').equals(barcode).toArray();
   return rows.find((p) => p.deletedAt === null) ?? null;
+}
+
+/** The live label correction of a barcode (docs/design/label-check.md §5.2), or `null`. */
+export async function labelCorrectionOf(barcode: Barcode): Promise<LabelCorrection | null> {
+  const row = await getDb().labelCorrections.get(barcode);
+  return row && row.deletedAt === null ? row : null;
+}
+
+/** The scan-cache entry of a barcode (device-local), or `null`. */
+export async function scanCacheOf(barcode: Barcode): Promise<ScanCacheEntry | null> {
+  return (await getDb().scanCache.get(barcode)) ?? null;
 }
 
 export async function currentKitReview(): Promise<KitReview | null> {

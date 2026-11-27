@@ -45,7 +45,8 @@
       "label": "primeira validade",
       "refill": "primeira renovação até",
       "none": "Sem validade"
-    }
+    },
+    "firstOf": "a primeira de {count} datas"
   },
   "use": {
     "group": {
@@ -63,6 +64,22 @@
       "plain": "Tirado primeiro do lote mais antigo: {location}.",
       "many": "Tirado primeiro dos lotes mais antigos: {list}.",
       "part": "{quantity} de {location}"
+    },
+    "fromAnother": "Usar de outro lote",
+    "sheet": {
+      "title": "Usar de que lote?",
+      "hint": "Usa-se o mais antigo, a não ser que escolha outro.",
+      "group": "Lote de onde usar",
+      "older": {
+        "title": "Há um lote mais antigo que termina primeiro",
+        "body": "Ficam em stock: {unit} de {date}, em {location}."
+      },
+      "action": "Usar {quantity} de {date}",
+      "stepper": "Quantidade a usar, até {max}"
+    },
+    "row": {
+      "label": "Usar",
+      "a11y": "Usar {unit} do lote de {date}"
     }
   },
   "batches": {
@@ -79,7 +96,10 @@
     "filledOn": "Enchido em {date}",
     "line": "{date} · {relative}",
     "in": "{days, plural, =0 {hoje} one {dentro de # dia} other {dentro de # dias}}",
-    "ago": "{days, plural, one {há # dia} other {há # dias}}"
+    "ago": "{days, plural, one {há # dia} other {há # dias}}",
+    "titleDates": "Lotes · {count, plural, one {# data} other {# datas}}",
+    "foot": "Toque num lote para mudar a data, a quantidade ou o local.",
+    "filledShort": "Enchido a {date}"
   },
   "details": {
     "title": "Detalhes",
@@ -107,7 +127,12 @@
     "rule": {
       "sealed": "A água engarrafada usa a data do rótulo",
       "selfFilled": "Água de enchimento próprio: renovar {months, plural, one {# mês} other {# meses}} depois de encher"
-    }
+    },
+    "notChecked": "Ainda não confirmado",
+    "checkedOn": "Confirmado por si a {date}",
+    "noOff": "O Open Food Facts não tem o código {barcode}, por isso estes números foram escritos neste telemóvel.",
+    "useOff": "Usar os valores do Open Food Facts",
+    "fixOnOff": "Corrigir no Open Food Facts"
   },
   "off": {
     "attribution": "Nome do produto do {source}, guardado neste telemóvel."
@@ -132,8 +157,11 @@
       "filled": "{location} · enchido em {date}",
       "from": "Do lote de {location}",
       "moved": "De {from} para {location}",
-      "adjusted": "{location} · {before} → {after}"
-    }
+      "adjusted": "{location} · {before} → {after}",
+      "redated": "{location} · {before} → {after}"
+    },
+    "usedFrom": "Do lote de {location} ({date})",
+    "redated": "Data alterada"
   },
   "suggestion": {
     "title": "Detalhes encontrados para este código de barras",
@@ -143,7 +171,8 @@
     "size": "Tamanho",
     "energy": "Energia",
     "use": "Usar estes",
-    "dismiss": "Ignorar"
+    "dismiss": "Ignorar",
+    "youEntered": "{text} · escreveu {value}"
   },
   "toast": {
     "used": "Usou {quantity} × {name}",
@@ -153,7 +182,9 @@
     "moved": "Moveu para {location}",
     "refilled": "Marcado como enchido hoje",
     "removed": "Removeu o lote de {location}",
-    "saveFailed": "Não foi possível guardar. Liberte espaço e tente de novo."
+    "saveFailed": "Não foi possível guardar. Liberte espaço e tente de novo.",
+    "usedFrom": "Usou {quantity} do lote de {date}",
+    "joined": "Juntado ao seu lote de {location} ({date})"
   },
   "batchSheet": {
     "title": "Editar lote",
@@ -182,6 +213,12 @@
       "quantity": "Indique um número inteiro, 1 ou mais.",
       "date": "Escolha uma data válida.",
       "future": "A data de enchimento não pode ser no futuro."
+    },
+    "was": "Era {date}.",
+    "join": {
+      "title": "Ao guardar, junta dois lotes",
+      "body": "{location} já tem um lote de {date} com {a}. Com estes {b} passa a ser um lote de {total}. Pode anular logo a seguir.",
+      "save": "Guardar e juntar · {quantity}"
     }
   },
   "editSheet": {

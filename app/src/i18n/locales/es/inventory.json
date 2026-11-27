@@ -18,7 +18,8 @@
     "sort": "Orden",
     "toComplete": "Solo por completar",
     "checklist": "Solo artículos de la lista",
-    "noWeight": "Sin peso"
+    "noWeight": "Sin peso",
+    "notChecked": "Sin comprobar"
   },
   "sort": {
     "name": "Nombre",
@@ -39,7 +40,9 @@
     "batches": "{count, plural, one {# lote} other {# lotes}}",
     "noKcal": "sin kcal",
     "toComplete": "Por completar",
-    "batchesHere": "{here} de {total} lotes"
+    "batchesHere": "{here} de {total} lotes",
+    "dates": "{count, plural, one {# fecha} other {# fechas}}",
+    "first": "primera {date}"
   },
   "badge": {
     "expired": "Caducado",

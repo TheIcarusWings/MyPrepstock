@@ -18,7 +18,8 @@
     "sort": "Sort",
     "toComplete": "To complete only",
     "checklist": "Checklist items only",
-    "noWeight": "No weight"
+    "noWeight": "No weight",
+    "notChecked": "Not checked yet"
   },
   "sort": {
     "name": "Name",
@@ -39,7 +40,9 @@
     "batches": "{count, plural, one {# batch} other {# batches}}",
     "noKcal": "no kcal",
     "toComplete": "To complete",
-    "batchesHere": "{here} of {total} batches"
+    "batchesHere": "{here} of {total} batches",
+    "dates": "{count, plural, one {# date} other {# dates}}",
+    "first": "first {date}"
   },
   "badge": {
     "expired": "Expired",

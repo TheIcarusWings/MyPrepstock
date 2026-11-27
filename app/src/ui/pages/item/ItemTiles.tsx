@@ -77,7 +77,11 @@ export function ItemTiles({
     tiles.push({
       key: 'expiry',
       value: dateByPrecision(earliest.date, earliest.precision),
-      label: t(earliest.kind === 'refill' ? 'tiles.expiry.refill' : 'tiles.expiry.label'),
+      // label-check.md §6.4: "Mar 2028 / first of 3 dates".
+      label:
+        model.dates >= 2 && earliest.kind === 'expiry'
+          ? t('tiles.firstOf', { count: model.dates })
+          : t(earliest.kind === 'refill' ? 'tiles.expiry.refill' : 'tiles.expiry.label'),
     });
   } else {
     tiles.push({

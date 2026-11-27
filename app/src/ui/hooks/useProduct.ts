@@ -4,15 +4,19 @@
 //                              first); `null` when it does not exist or was deleted
 //   useOrder(id)               its live batches oldest first (domain useOrder, §8.5): "Use first"
 //   useProductByBarcode(code)  findProductByBarcode(code): live product or null
+//   useLabelSources(code)      the barcode's live label correction and scan-cache entry
+//                              (docs/design/label-check.md §3.6, §3.7)
 import { useMemo } from 'react';
 import {
   findProductByBarcode,
+  labelCorrectionOf,
   productWithBatches,
+  scanCacheOf,
   type ProductWithBatches,
 } from '../../data/queries';
 // Renamed on import: the domain function is not a React hook.
 import { useOrder as oldestFirst } from '../../domain/stock';
-import type { Barcode, Batch, Id, Product } from '../../domain/types';
+import type { Barcode, Batch, Id, LabelCorrection, Product, ScanCacheEntry } from '../../domain/types';
 import { useSettings } from './useInventory';
 import { useLive } from './useLive';
 
@@ -34,4 +38,19 @@ export function useOrder(id: Id): Batch[] | null | undefined {
 
 export function useProductByBarcode(barcode: Barcode | null): Product | null | undefined {
   return useLive(() => (barcode === null ? null : findProductByBarcode(barcode)), [barcode]);
+}
+
+export interface LabelSources {
+  correction: LabelCorrection | null;
+  cache: ScanCacheEntry | null;
+}
+
+export function useLabelSources(barcode: Barcode | null): LabelSources | undefined {
+  return useLive(
+    async () =>
+      barcode === null
+        ? { correction: null, cache: null }
+        : { correction: await labelCorrectionOf(barcode), cache: await scanCacheOf(barcode) },
+    [barcode],
+  );
 }

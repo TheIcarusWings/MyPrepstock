@@ -6,9 +6,10 @@ import { IonButton, IonButtons, IonContent, IonHeader, IonToolbar } from '@ionic
 import { lazy, Suspense, useCallback, useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react';
 import { withNamespaces } from '../../../i18n';
 import { liveBags } from '../../../domain/bag';
+import { isCheckRole, needsCheck } from '../../../domain/labelCheck';
 import { locationName } from './format';
 import { useTranslation } from 'react-i18next';
-import { formatNumber } from '../../../i18n/format';
+import { formatDate, formatNumber } from '../../../i18n/format';
 import type { Batch, Id } from '../../../domain/types';
 import { ImageSlot } from '../../illustrations/ImageSlot';
 import { productIllustration } from '../../illustrations/registry';
@@ -24,8 +25,10 @@ import { BatchSheet, type BatchOutcome } from './BatchSheet';
 import { DetailsGroup } from './DetailsGroup';
 import { EditProductSheet, type EditFocus } from './EditProductSheet';
 import type { MissingDetail } from '../../../domain/product';
-import { categoryName, unitName } from './format';
+import { categoryName, dateByPrecision, quantityText, unitName } from './format';
 import { HistoryGroup } from './HistoryGroup';
+import { LabelSection } from './LabelSection';
+import { UseFromSheet } from './UseFromSheet';
 import { ItemIcon } from './icons';
 import { buildItemModel } from './model';
 import { ItemTiles, type WasValues } from './ItemTiles';
@@ -89,6 +92,8 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, pane 
   const [editing, setEditing] = useState<Batch | null>(null);
   /** Go-bag G 8.6: the batch of "Move to a bag…". */
   const [moving, setMoving] = useState<Id | null>(null);
+  /** label-check.md §6.2: the "Use from another batch" sheet. */
+  const [useFrom, setUseFrom] = useState(false);
   const toastSeq = useRef(0);
 
   const showToast = useCallback((next: Omit<ToastState, 'id'>) => {
@@ -216,6 +221,8 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, pane 
     subtitleParts.push(t('subtitle.kcalEach', { kcal: formatNumber(model.perUnit) }));
 
   const fail = () => showToast({ message: t('toast.saveFailed'), groupId: null, was: null });
+  const batchDate = (b: Batch): string =>
+    b.filledOn !== null ? t('batches.filledShort', { date: formatDate(b.filledOn) }) : b.expiryDate === null ? t('batches.noExpiry') : dateByPrecision(b.expiryDate, b.expiryPrecision);
 
   const use = async () => {
     if (busy || model.total < 1) return;
@@ -251,6 +258,27 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, pane 
         setBusy(false);
       }
     })();
+  };
+
+  /** §6.2: one tap on a batch row's "Use", or the sheet's choice: exactly that batch, with Undo. */
+  const takeFromBatch = async (batchId: Id, n: number) => {
+    if (busy) return;
+    const row = model.rows.find((r) => r.batch.id === batchId);
+    if (!row) return;
+    const was: WasValues = { total: model.total, counted: model.counted };
+    setBusy(true);
+    try {
+      const groupId = await ops.useStock(p.id, n, { batchId });
+      showToast({
+        message: t('toast.usedFrom', { quantity: quantityText(p, n), date: batchDate(row.batch) }),
+        groupId,
+        was,
+      });
+    } catch {
+      fail();
+    } finally {
+      setBusy(false);
+    }
   };
 
   const undo = async (groupId: Id) => {
@@ -312,6 +340,7 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, pane 
               busy={busy}
               onAmount={setAmount}
               onUse={() => void use()}
+              onUseFromAnother={model.rows.length > 1 ? () => setUseFrom(true) : undefined}
             />
           )}
 
@@ -321,6 +350,9 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, pane 
             system={system}
             onEdit={(id) => setEditing(model.rows.find((r) => r.batch.id === id)?.batch ?? null)}
             onAdd={() => onAddBatch(p.id)}
+            onUseOne={(id) => void takeFromBatch(id, 1)}
+            busy={busy}
+            today={today}
           />
 
           <DetailsGroup
@@ -330,6 +362,18 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, pane 
             attribution={off.attribution}
             onOpenAttribution={(url) => void platform.openExternal(url)}
             onFix={fix}
+            notChecked={needsCheck(p, model.role)}
+            label={
+              isCheckRole(model.role) && p.kind !== 'waterContainer' ? (
+                <LabelSection
+                  product={p}
+                  role={model.role}
+                  system={system}
+                  onOpenExternal={(url) => void platform.openExternal(url)}
+                  onFailed={fail}
+                />
+              ) : undefined
+            }
           />
 
           <HistoryGroup events={product.events} product={p} locations={locations} />
@@ -359,6 +403,18 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, pane 
         onOpenProduct={(id) => {
           setEditOpen(false);
           onOpenProduct(id);
+        }}
+      />
+
+      <UseFromSheet
+        open={useFrom}
+        model={model}
+        locations={locations}
+        busy={busy}
+        onClose={() => setUseFrom(false)}
+        onUse={(batchId, n) => {
+          setUseFrom(false);
+          void takeFromBatch(batchId, n);
         }}
       />
 

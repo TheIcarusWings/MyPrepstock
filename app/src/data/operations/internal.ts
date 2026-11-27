@@ -41,6 +41,8 @@ export interface EventArgs {
   quantityDelta: number;
   previousFilledOn?: LocalDate | null;
   previousLocationId?: Id | null;
+  /** label-check.md §6.5: the batch's date before the event, when the event changed it. */
+  previousExpiry?: { date: LocalDate | null; precision: ExpiryPrecision } | null;
 }
 
 /** One History row for one batch. Its updatedAt is never earlier than the batch's (for Undo). */
@@ -60,6 +62,8 @@ export function writeEvent(a: EventArgs): Promise<StockEvent> {
       filledOn: a.batch.filledOn,
       previousFilledOn: a.previousFilledOn ?? null,
       previousLocationId: a.previousLocationId ?? null,
+      previousExpiryDate: a.previousExpiry ? a.previousExpiry.date : null,
+      previousExpiryPrecision: a.previousExpiry ? a.previousExpiry.precision : null,
       occurredAt: getClock().now(),
     },
     'put',
@@ -111,11 +115,15 @@ export async function placeUnits(args: {
   });
   let batch: Batch;
   let quantityBefore = 0;
+  let previousExpiry: EventArgs['previousExpiry'] = null;
   if (merge.action === 'merge') {
     const target = candidates.find((b) => b.id === merge.batchId) as Batch;
     quantityBefore = target.quantity;
+    const precision = mergedPrecision(target.expiryPrecision, args.dates.expiryPrecision);
+    // A merge that sharpens the precision is undone exactly (§6.5).
+    if (precision !== target.expiryPrecision) previousExpiry = { date: target.expiryDate, precision: target.expiryPrecision };
     batch = await saveBatch(target, merge.quantityAfter, {
-      expiryPrecision: mergedPrecision(target.expiryPrecision, args.dates.expiryPrecision),
+      expiryPrecision: precision,
       snoozedUntil: null,
     });
   } else {
@@ -136,6 +144,7 @@ export async function placeUnits(args: {
     type: args.type,
     quantityBefore,
     quantityDelta: args.quantity,
+    previousExpiry,
   });
   return { batch, merge };
 }

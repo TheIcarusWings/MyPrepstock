@@ -47,13 +47,22 @@ export function useOrder<B extends Pick<Batch, 'id' | 'createdAt' | 'expiryDate'
 /**
  * Takes `n` units from the oldest batches first. Never takes more than a batch holds and never more
  * than `n` in total; if `n` exceeds the stock the whole stock is taken. `n < 1` plans nothing.
+ * With `batchId` (label-check.md §6.2, "Use from another batch") the plan is exactly one line from
+ * that batch, `1 ≤ take ≤ batch.quantity`; it never spills into another batch. An unknown or
+ * tombstoned batch plans nothing.
  */
 export function planUse<B extends Pick<Batch, 'id' | 'createdAt' | 'expiryDate' | 'filledOn' | 'deletedAt' | 'quantity'>>(
   batches: readonly B[],
   product: Pick<Product, 'kind'>,
   settings: Pick<Settings, 'waterRotationMonths'>,
   n: number,
+  options: { batchId?: Id } = {},
 ): UsePlanLine[] {
+  if (options.batchId !== undefined) {
+    const chosen = batches.find((b) => b.id === options.batchId && b.deletedAt === null && b.quantity >= 1);
+    if (!chosen || Math.floor(n) < 1) return [];
+    return [{ batchId: chosen.id, take: Math.min(Math.floor(n), chosen.quantity) }];
+  }
   const plan: UsePlanLine[] = [];
   let left = Math.floor(n);
   for (const b of useOrder(batches, product, settings)) {

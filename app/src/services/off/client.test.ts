@@ -78,6 +78,11 @@ function product(over: Partial<Product> = {}): Product {
     petType: null,
     essentialId: null,
     notes: null,
+    sizeSource: null,
+    energySource: null,
+    massKind: null,
+    checkedAt: null,
+    dismissedFlags: [],
     ...over,
   };
 }

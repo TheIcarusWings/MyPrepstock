@@ -34,6 +34,7 @@ export function sampleData(): ExportData {
     batches: sampleBatches,
     stockEvents: [],
     kitReviews: [],
+    labelCorrections: [],
   });
 }
 

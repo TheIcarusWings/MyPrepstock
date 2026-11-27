@@ -18,7 +18,8 @@
     "sort": "排序",
     "toComplete": "仅显示待补全",
     "checklist": "仅显示清单物品",
-    "noWeight": "没有重量"
+    "noWeight": "没有重量",
+    "notChecked": "尚未核对"
   },
   "sort": {
     "name": "名称",
@@ -39,7 +40,9 @@
     "batches": "{count, plural, other {#个批次}}",
     "noKcal": "无 kcal",
     "toComplete": "待补全",
-    "batchesHere": "{here}/{total}批"
+    "batchesHere": "{here}/{total}批",
+    "dates": "{count, plural, other {#个日期}}",
+    "first": "最早{date}"
   },
   "badge": {
     "expired": "已过期",

@@ -5,6 +5,8 @@ import tuna from '../../../tests/fixtures/off/found-tuna-pt.json';
 import water from '../../../tests/fixtures/off/found-water-pt.json';
 import nutella from '../../../tests/fixtures/off/found-sparse-nutella.json';
 import notFound from '../../../tests/fixtures/off/not-found.json';
+import multipack from '../../../tests/fixtures/off/found-water-multipack.json';
+import { checkLabel, draftFromCache } from '../../domain/labelCheck';
 import { categoryHintFrom, mapResponse, parseKcalPer100, parseQuantity } from './mapProduct';
 
 const NOW = '2026-11-24T09:00:00.000Z';
@@ -26,6 +28,9 @@ describe('mapResponse with recorded fixtures', () => {
         kcalBasis: 'g',
         categoryHint: 'cat_food',
         lang: 'pt',
+        kjPer100: 828,
+        offTags: tuna.product.categories_tags,
+        drainedMassG: null,
       },
     });
   });
@@ -77,6 +82,34 @@ describe('mapResponse with recorded fixtures', () => {
       status: 'error',
       kind: 'parse',
     });
+  });
+});
+
+describe('label check fields (docs/design/label-check.md §5.3)', () => {
+  it('tuna: kJ per 100 g for R8 and the category tags for R13; no drained-weight field', () => {
+    const r = mapResponse('5601029004014', 200, tuna, NOW);
+    if (r.status !== 'found') throw new Error('expected found');
+    expect(r.entry.kjPer100).toBe(828);
+    expect(r.entry.offTags).toContain('en:canned-fishes');
+    expect(r.entry.offTags?.length).toBeLessThanOrEqual(20);
+    expect(r.entry.drainedMassG).toBeNull();
+  });
+
+  it('a product without energy or tags keeps them null', () => {
+    const r = mapResponse('3017620422003', 200, nutella, NOW);
+    if (r.status !== 'found') throw new Error('expected found');
+    expect(r.entry.kjPer100).toBeNull();
+    expect(mapResponse('5601045000106', 404, notFound, NOW)).toMatchObject({ entry: { kjPer100: null, offTags: null } });
+  });
+
+  it('the water pack "6 x 1,5 l": 9 L in the cache, and the check card raises R3', () => {
+    const r = mapResponse('5601045399991', 200, multipack, NOW);
+    if (r.status !== 'found') throw new Error('expected found');
+    expect(r.entry).toMatchObject({ quantityText: '6 x 1,5 l', volumeMl: 9000, categoryHint: 'cat_water', kcalPer100: null });
+    const draft = draftFromCache(r.entry);
+    expect(checkLabel(draft, { role: 'water', ...draft.context }).map((f) => [f.id, f.params.n, f.params.each])).toEqual([
+      ['multipack', 6, 1500],
+    ]);
   });
 });
 

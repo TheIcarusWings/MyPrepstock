@@ -13,6 +13,7 @@ import type {
   categoriesRepository,
   householdRepository,
   kitReviewsRepository,
+  labelCorrectionsRepository,
   locationsRepository,
   petsRepository,
   productsRepository,
@@ -39,6 +40,8 @@ export interface Repositories {
   batches: typeof batchesRepository;
   stockEvents: typeof stockEventsRepository;
   kitReviews: typeof kitReviewsRepository;
+  /** Per-barcode label corrections (docs/design/label-check.md §5.2). */
+  labelCorrections: typeof labelCorrectionsRepository;
 }
 
 export interface BaseServices {

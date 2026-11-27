@@ -112,6 +112,8 @@ test.describe('phone, 390×844, offline', () => {
     await page.locator('[data-testid="inventory-row"][data-product-id="p_agua05"]:visible').click();
     await page.getByTestId('add-batch').click();
     await page.getByTestId('found-next').click();
+    // The label check, once for this water (docs/design/label-check.md §3.1), before the date.
+    await page.getByTestId('chk-looks-right').click();
     for (let i = 0; i < 3 && (await page.getByTestId('year').textContent()) !== '2027'; i++) {
       await page.getByRole('button', { name: 'Next year' }).click();
     }
@@ -234,7 +236,7 @@ test.describe('phone, 390×844, offline', () => {
     const file = join(tmpdir(), `gobag-backup-${testInfo.workerIndex}.json`);
     await (await downloading).saveAs(file);
     const exported = JSON.parse(readFileSync(file, 'utf-8')) as { schemaVersion: number; data: { locations: Array<{ id: string; isBag: boolean }> } };
-    expect(exported.schemaVersion).toBe(2);
+    expect(exported.schemaVersion).toBe(3);
     expect(exported.data.locations.find((l) => l.id === 'loc_go_bag')?.isBag).toBe(true);
     await a.close();
 

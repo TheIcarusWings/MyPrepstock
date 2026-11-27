@@ -2,8 +2,10 @@
 // Operations: one function per user action that spans stores, each a single read-write transaction
 // (docs/architecture.md 3.3). The UI reaches them through ui/hooks only.
 export { addStock, addStockInputFromFlow, type AddStockInput, type AddStockResult } from './addStock';
+export { forgetLabelCorrection, restoreOffValues, saveLabel } from './label';
 export {
   editBatch,
+  editTarget,
   expiringAction,
   moveAllBatches,
   moveBatch,

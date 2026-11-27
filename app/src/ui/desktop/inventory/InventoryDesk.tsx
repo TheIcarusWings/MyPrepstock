@@ -39,10 +39,11 @@ import { Popover } from '../Popover';
 import { setTableSort, useShortcutsEnabled, useTableSort, type SortColumn } from '../prefs';
 import { closeOp, moveSelection, selectedId, selectionPath, selectOp } from '../selection';
 import { ariaSort, nextSort, rowIds, tableItems, type TableItem } from './table';
+import { datesText, DatesIcon } from '../../pages/inventory/dates';
 import '../../pages/inventory/inventory.css';
 
 const ItemDetail = lazy(() =>
-  withNamespaces(['item', 'inventory'], () => import('../../pages/item/ItemDetail')).then((m) => ({
+  withNamespaces(['item', 'inventory', 'add'], () => import('../../pages/item/ItemDetail')).then((m) => ({
     default: m.ItemDetail,
   })),
 );
@@ -337,6 +338,15 @@ export default function InventoryDesk() {
         />
         <span>{t('filter.checklist')}</span>
       </label>
+      <label className="mp-desk-menu__check">
+        <input
+          type="checkbox"
+          checked={filters.notChecked}
+          onChange={() => patch({ notChecked: !filters.notChecked })}
+          data-testid="filter-not-checked"
+        />
+        <span>{t('filter.notChecked')}</span>
+      </label>
     </div>
   );
 
@@ -379,7 +389,16 @@ export default function InventoryDesk() {
         {showCategory && <td className="mp-tbl__c-cat mp-tbl__muted">{row.category ? displayName('categories', row.category) : ''}</td>}
         <td className="mp-tbl__c-qty mp-num">{quantityText(row)}</td>
         {showLocation && <td className="mp-tbl__c-loc mp-tbl__muted">{locationLabel(row)}</td>}
-        <td className="mp-tbl__c-exp">{row.due ? <ExpiryBadge info={row.due} /> : <span className="mp-tbl__muted">—</span>}</td>
+        <td className="mp-tbl__c-exp">
+          {row.due ? <ExpiryBadge info={row.due} /> : <span className="mp-tbl__muted">—</span>}
+          {/* label-check.md §6.4: "3 dates · first Mar 2028" under the badge of the earliest date. */}
+          {row.dates >= 2 && row.due && (
+            <span className="mp-tbl__sub mp-tbl__dates mp-num" data-testid="row-dates">
+              <DatesIcon />
+              <span>{datesText(row)}</span>
+            </span>
+          )}
+        </td>
       </tr>
     );
   };

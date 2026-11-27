@@ -45,7 +45,8 @@
       "label": "najwcześniejszy termin",
       "refill": "najwcześniejsza wymiana do",
       "none": "Bez terminu"
-    }
+    },
+    "firstOf": "pierwsza z {count} dat"
   },
   "use": {
     "group": {
@@ -63,6 +64,22 @@
       "plain": "Najpierw z najstarszej partii: {location}.",
       "many": "Najpierw z najstarszych partii: {list}.",
       "part": "{quantity}: {location}"
+    },
+    "fromAnother": "Zużyj z innej partii",
+    "sheet": {
+      "title": "Z której partii?",
+      "hint": "Zużywana jest najstarsza, chyba że wybierzesz inną.",
+      "group": "Partia do zużycia",
+      "older": {
+        "title": "Starsza partia kończy się wcześniej",
+        "body": "Zostają w zapasie: {unit} z {date}, {location}."
+      },
+      "action": "Zużyj {quantity} z {date}",
+      "stepper": "Ilość do zużycia, do {max}"
+    },
+    "row": {
+      "label": "Zużyj",
+      "a11y": "Zużyj {unit} z partii {date}"
     }
   },
   "batches": {
@@ -79,7 +96,10 @@
     "filledOn": "Napełniono {date}",
     "line": "{date} · {relative}",
     "in": "{days, plural, =0 {dziś} one {za # dzień} few {za # dni} many {za # dni} other {za # dnia}}",
-    "ago": "{days, plural, one {# dzień temu} few {# dni temu} many {# dni temu} other {# dnia temu}}"
+    "ago": "{days, plural, one {# dzień temu} few {# dni temu} many {# dni temu} other {# dnia temu}}",
+    "titleDates": "Partie · {count, plural, one {# data} few {# daty} many {# dat} other {# daty}}",
+    "foot": "Dotknij partii, aby zmienić jej datę, ilość lub miejsce.",
+    "filledShort": "Napełniono {date}"
   },
   "details": {
     "title": "Szczegóły",
@@ -107,7 +127,12 @@
     "rule": {
       "sealed": "Zamknięta woda kieruje się datą z etykiety",
       "selfFilled": "Woda napełniana samodzielnie: wymiana co {months, plural, one {# miesiąc} few {# miesiące} many {# miesięcy} other {# miesiąca}}"
-    }
+    },
+    "notChecked": "Jeszcze niesprawdzone",
+    "checkedOn": "Sprawdzone przez Ciebie {date}",
+    "noOff": "Open Food Facts nie ma kodu {barcode}, więc te liczby wpisano na tym telefonie.",
+    "useOff": "Użyj wartości z Open Food Facts",
+    "fixOnOff": "Popraw w Open Food Facts"
   },
   "off": {
     "attribution": "Nazwa produktu z: {source}, zapisana na tym urządzeniu."
@@ -132,8 +157,11 @@
       "filled": "{location} · napełniono {date}",
       "from": "Z partii: {location}",
       "moved": "Przeniesiono: {from} → {location}",
-      "adjusted": "{location} · {before} → {after}"
-    }
+      "adjusted": "{location} · {before} → {after}",
+      "redated": "{location} · {before} → {after}"
+    },
+    "usedFrom": "Z partii: {location} ({date})",
+    "redated": "Zmieniono datę"
   },
   "suggestion": {
     "title": "Znaleziono szczegóły dla tego kodu kreskowego",
@@ -143,7 +171,8 @@
     "size": "Rozmiar",
     "energy": "Energia",
     "use": "Użyj tych",
-    "dismiss": "Odrzuć"
+    "dismiss": "Odrzuć",
+    "youEntered": "{text} · wpisano {value}"
   },
   "toast": {
     "used": "Zużyto {quantity} × {name}",
@@ -153,7 +182,9 @@
     "moved": "Przeniesiono do: {location}",
     "refilled": "Oznaczono: woda wymieniona dziś",
     "removed": "Usunięto partię: {location}",
-    "saveFailed": "Nie udało się zapisać. Zwolnij miejsce i spróbuj ponownie."
+    "saveFailed": "Nie udało się zapisać. Zwolnij miejsce i spróbuj ponownie.",
+    "usedFrom": "Zużyto {quantity} z partii {date}",
+    "joined": "Scalono z partią w miejscu: {location} ({date})"
   },
   "batchSheet": {
     "title": "Edytuj partię",
@@ -182,6 +213,12 @@
       "quantity": "Wpisz liczbę całkowitą, 1 lub więcej.",
       "date": "Wybierz prawidłową datę.",
       "future": "Data napełnienia nie może być w przyszłości."
+    },
+    "was": "Wcześniej: {date}.",
+    "join": {
+      "title": "Zapisanie scali dwie partie",
+      "body": "W miejscu {location} jest już partia z {date}: {a}. Z tymi {b} będzie to jedna partia: {total}. Możesz to zaraz cofnąć.",
+      "save": "Zapisz i scal · {quantity}"
     }
   },
   "editSheet": {

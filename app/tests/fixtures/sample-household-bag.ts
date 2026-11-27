@@ -90,5 +90,6 @@ export function sampleBagExportData() {
     batches: bagBatches,
     stockEvents: [],
     kitReviews: [],
+    labelCorrections: [],
   });
 }

@@ -13,6 +13,7 @@ import type {
   ChangeLogEntry,
   Household,
   KitReview,
+  LabelCorrection,
   Location,
   MetaRow,
   PendingLookup,
@@ -23,8 +24,8 @@ import type {
   Settings,
   StockEvent,
 } from '../domain/types';
-import { liftLocationV1toV2 } from './migrations/rows';
-import { DB_NAME, SCHEMA_VERSION, STORES_V1, STORES_V2 } from './schema';
+import { liftEventV2toV3, liftLocationV1toV2, liftProductV2toV3 } from './migrations/rows';
+import { DB_NAME, SCHEMA_VERSION, STORES_V1, STORES_V2, STORES_V3 } from './schema';
 
 export interface SchemaVersionDef {
   version: number;
@@ -51,6 +52,30 @@ export const VERSIONS: readonly SchemaVersionDef[] = [
         });
     },
   },
+  {
+    // Label check and batches (docs/design/label-check.md §5.1, §5.2, §6.5): the number sources on
+    // every product, compared with this device's scan cache; the previous date on every event; the
+    // new `labelCorrections` store. Like version 2 it bumps no updatedAt and writes no change log.
+    version: 3,
+    stores: STORES_V3,
+    upgrade: async (tx: Transaction) => {
+      const cache = new Map<string, ScanCacheEntry>();
+      for (const entry of (await tx.table('scanCache').toArray()) as ScanCacheEntry[]) cache.set(entry.barcode, entry);
+      await tx
+        .table('products')
+        .toCollection()
+        .modify((row: Record<string, unknown>) => {
+          const p = row as unknown as Parameters<typeof liftProductV2toV3>[0];
+          Object.assign(row, liftProductV2toV3(p, p.barcode ? (cache.get(p.barcode) ?? null) : null));
+        });
+      await tx
+        .table('stockEvents')
+        .toCollection()
+        .modify((row: Record<string, unknown>) => {
+          Object.assign(row, liftEventV2toV3(row as unknown as Parameters<typeof liftEventV2toV3>[0]));
+        });
+    },
+  },
 ];
 
 export class PrepDb extends Dexie {
@@ -63,6 +88,7 @@ export class PrepDb extends Dexie {
   declare batches: Table<Batch, string>;
   declare stockEvents: Table<StockEvent, string>;
   declare kitReviews: Table<KitReview, string>;
+  declare labelCorrections: Table<LabelCorrection, string>;
   declare changeLog: Table<ChangeLogEntry, number>;
   declare scanCache: Table<ScanCacheEntry, string>;
   declare pendingLookups: Table<PendingLookup, string>;

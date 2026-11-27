@@ -18,7 +18,8 @@
     "sort": "Sortuj",
     "toComplete": "Tylko do uzupełnienia",
     "checklist": "Tylko z listy podstawowych rzeczy",
-    "noWeight": "Bez wagi"
+    "noWeight": "Bez wagi",
+    "notChecked": "Jeszcze niesprawdzone"
   },
   "sort": {
     "name": "Nazwa",
@@ -39,7 +40,9 @@
     "batches": "{count, plural, one {# partia} few {# partie} many {# partii} other {# partii}}",
     "noKcal": "brak kcal",
     "toComplete": "Do uzupełnienia",
-    "batchesHere": "{here} z {total} partii"
+    "batchesHere": "{here} z {total} partii",
+    "dates": "{count, plural, one {# data} few {# daty} many {# dat} other {# daty}}",
+    "first": "pierwsza {date}"
   },
   "badge": {
     "expired": "Po terminie",

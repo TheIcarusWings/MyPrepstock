@@ -45,7 +45,8 @@
       "label": "最も早い期限",
       "refill": "最も早い入れ替え期限",
       "none": "期限なし"
-    }
+    },
+    "firstOf": "{count}件の日付のうち最初"
   },
   "use": {
     "group": {
@@ -63,6 +64,22 @@
       "plain": "古いロットから使います：{location}。",
       "many": "古いロットから順に使います：{list}。",
       "part": "{location}から{quantity}"
+    },
+    "fromAnother": "別のロットから使う",
+    "sheet": {
+      "title": "どのロットから使いますか？",
+      "hint": "ほかを選ばない限り、いちばん古いロットから使います。",
+      "group": "使うロット",
+      "older": {
+        "title": "より古いロットのほうが先に期限が来ます",
+        "body": "{location}にある{date}の{unit}は在庫に残ります。"
+      },
+      "action": "{date}から{quantity}を使う",
+      "stepper": "使う数（最大{max}）"
+    },
+    "row": {
+      "label": "使う",
+      "a11y": "{date}のロットから{unit}を使う"
     }
   },
   "batches": {
@@ -79,7 +96,10 @@
     "filledOn": "{date}に汲み置き",
     "line": "{date}・{relative}",
     "in": "{days, plural, =0 {今日} other {あと#日}}",
-    "ago": "{days, plural, other {#日前}}"
+    "ago": "{days, plural, other {#日前}}",
+    "titleDates": "ロット・{count, plural, other {#件の日付}}",
+    "foot": "ロットをタップすると、日付・数量・場所を変更できます。",
+    "filledShort": "{date}に詰めた"
   },
   "details": {
     "title": "詳細",
@@ -107,7 +127,12 @@
     "rule": {
       "sealed": "未開封の水は、ラベルの日付に従います",
       "selfFilled": "汲み置きの水：汲んでから{months, plural, other {#か月}}後に入れ替え"
-    }
+    },
+    "notChecked": "未確認",
+    "checkedOn": "{date}に確認済み",
+    "noOff": "Open Food Factsにはバーコード{barcode}の登録がないため、これらの数字はこの端末で入力されたものです。",
+    "useOff": "Open Food Factsの値を使う",
+    "fixOnOff": "Open Food Factsで修正する"
   },
   "off": {
     "attribution": "商品名の出典：{source}。この端末に保存されています。"
@@ -132,8 +157,11 @@
       "filled": "{location}・{date}に汲み置き",
       "from": "{location}のロットから",
       "moved": "{from}から{location}へ",
-      "adjusted": "{location}・{before} → {after}"
-    }
+      "adjusted": "{location}・{before} → {after}",
+      "redated": "{location}・{before} → {after}"
+    },
+    "usedFrom": "{location}のロット（{date}）から",
+    "redated": "日付を変更"
   },
   "suggestion": {
     "title": "このバーコードの詳細が見つかりました",
@@ -143,7 +171,8 @@
     "size": "サイズ",
     "energy": "エネルギー",
     "use": "反映する",
-    "dismiss": "閉じる"
+    "dismiss": "閉じる",
+    "youEntered": "{text}・入力済み：{value}"
   },
   "toast": {
     "used": "{quantity} × {name}を使いました",
@@ -153,7 +182,9 @@
     "moved": "{location}へ移動しました",
     "refilled": "今日入れ替えたものとして記録しました",
     "removed": "{location}のロットを削除しました",
-    "saveFailed": "保存できませんでした。空き容量を確保してから、もう一度お試しください。"
+    "saveFailed": "保存できませんでした。空き容量を確保してから、もう一度お試しください。",
+    "usedFrom": "{date}のロットから{quantity}を使いました",
+    "joined": "{location}のロット（{date}）にまとめました"
   },
   "batchSheet": {
     "title": "ロットを編集",
@@ -182,6 +213,12 @@
       "quantity": "1以上の整数を入力してください。",
       "date": "有効な日付を選んでください。",
       "future": "汲んだ日を未来の日付にはできません。"
+    },
+    "was": "変更前：{date}",
+    "join": {
+      "title": "保存すると2つのロットがまとまります",
+      "body": "{location}にはすでに{date}のロット（{a}）があります。この{b}と合わせて、{total}の1つのロットになります。直後なら元に戻せます。",
+      "save": "保存してまとめる・{quantity}"
     }
   },
   "editSheet": {

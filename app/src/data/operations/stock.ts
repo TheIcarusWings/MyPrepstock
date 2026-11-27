@@ -21,8 +21,11 @@ import { datesFromAnswer, liveBatch, liveBatchesOf, placeUnits, saveBatch, write
 
 /* ------------------------------------------------------------------ use (§8.5) */
 
-/** Takes `n` units oldest first. One `use` event per batch touched; returns the groupId for Undo. */
-export async function useStock(productId: Id, n: number): Promise<Id> {
+/**
+ * Takes `n` units oldest first, or from the chosen batch (`batchId`, label-check.md §6.2: never
+ * spills into another batch). One `use` event per batch touched; returns the groupId for Undo.
+ */
+export async function useStock(productId: Id, n: number, options: { batchId?: Id } = {}): Promise<Id> {
   if (!Number.isInteger(n) || n < 1) throw new RangeError('n must be an integer >= 1');
   return runWrite(async () => {
     const db = getDb();
@@ -30,9 +33,11 @@ export async function useStock(productId: Id, n: number): Promise<Id> {
     if (!product || product.deletedAt !== null) throw new DataError('notFound', `products/${productId}`);
     const settings = await db.settings.get(SETTINGS_ID);
     const batches = await liveBatchesOf(productId);
-    const total = batches.reduce((s, b) => s + b.quantity, 0);
+    const chosen = options.batchId !== undefined ? batches.find((b) => b.id === options.batchId) : undefined;
+    if (options.batchId !== undefined && !chosen) throw new DataError('notFound', `batches/${options.batchId}`);
+    const total = chosen ? chosen.quantity : batches.reduce((s, b) => s + b.quantity, 0);
     if (n > total) throw new RangeError(`n (${n}) exceeds the stock (${total})`);
-    const plan = planUse(batches, product, { waterRotationMonths: settings?.waterRotationMonths ?? 6 }, n);
+    const plan = planUse(batches, product, { waterRotationMonths: settings?.waterRotationMonths ?? 6 }, n, options);
     const groupId = nextId();
     for (const line of plan) {
       const b = batches.find((x) => x.id === line.batchId) as Batch;
@@ -96,15 +101,27 @@ export interface BatchEdit {
 }
 
 export interface EditResult {
-  /** `null` when nothing that has a History line changed (e.g. only the date). */
+  /** The group Undo restores; `null` only when the edit changed nothing. */
   groupId: Id | null;
   /** The batch the edited one was merged into, if its new key collided with another batch. */
   mergedInto: Id | null;
 }
 
+/** What saving an edit would do (label-check.md §6.3 merge preview), computed before saving. */
+export function editTarget(
+  batch: Pick<Batch, 'id' | 'productId' | 'expiryDate' | 'filledOn' | 'locationId'>,
+  others: readonly Batch[],
+  next: { expiryDate: string | null; filledOn: string | null; locationId: Id },
+): Batch | null {
+  const key = { productId: batch.productId, ...next };
+  return others.find((x) => x.id !== batch.id && x.deletedAt === null && mergeKeysEqual(x, key)) ?? null;
+}
+
 /**
- * Edits a batch. Quantity changes write an `adjust` event, location changes a `move` event. If the
- * new merge key equals another live batch's, the edited batch is merged into it and tombstoned.
+ * Edits a batch (label-check.md §6.3, §6.5). Every edit is one undoable group: a quantity or date
+ * change writes an `adjust` event, a change of place a `move` event, each with the previous date
+ * and place. If the new merge key equals another live batch's, the edited batch is merged into it
+ * and tombstoned: an `adjust` on the survivor (+b) and an `adjust` on the edited batch (−b).
  */
 export async function editBatch(batchId: Id, edit: BatchEdit): Promise<EditResult> {
   return runWrite(async () => {
@@ -114,30 +131,42 @@ export async function editBatch(batchId: Id, edit: BatchEdit): Promise<EditResul
     const dates = edit.expiry ? datesFromAnswer(edit.expiry) : { expiryDate: b.expiryDate, expiryPrecision: b.expiryPrecision, filledOn: b.filledOn };
     const locationId = edit.locationId ?? b.locationId;
     const moved = locationId !== b.locationId;
-    const type: StockEventType = moved ? 'move' : 'adjust';
     const groupId = nextId();
     const keyChanged = moved || dates.expiryDate !== b.expiryDate || dates.filledOn !== b.filledOn;
+    const dateChanged = dates.expiryDate !== b.expiryDate || dates.expiryPrecision !== b.expiryPrecision;
+    const previousExpiry = dateChanged ? { date: b.expiryDate, precision: b.expiryPrecision } : null;
     const next = { ...b, ...dates, locationId, snoozedUntil: keyChanged ? null : b.snoozedUntil };
 
     if (quantity > 0 && keyChanged) {
       const others = (await liveBatchesOf(b.productId)).filter((x) => x.id !== b.id);
       if (others.some((x) => mergeKeysEqual(x, next))) {
         const gone = await saveBatch(next, 0);
-        await writeEvent({ groupId, batch: gone, type, quantityBefore: b.quantity, quantityDelta: -b.quantity, previousLocationId: moved ? b.locationId : null, previousFilledOn: b.filledOn });
-        const placed = await placeUnits({ groupId, productId: b.productId, locationId, dates, quantity, type, exclude: b.id });
+        await writeEvent({
+          groupId,
+          batch: gone,
+          type: 'adjust',
+          quantityBefore: b.quantity,
+          quantityDelta: -b.quantity,
+          previousLocationId: moved ? b.locationId : null,
+          previousFilledOn: b.filledOn,
+          previousExpiry: { date: b.expiryDate, precision: b.expiryPrecision },
+        });
+        const placed = await placeUnits({ groupId, productId: b.productId, locationId, dates, quantity, type: 'adjust', exclude: b.id });
         return { groupId, mergedInto: placed.batch.id };
       }
     }
+    const filledChanged = dates.filledOn !== b.filledOn;
+    if (quantity === b.quantity && !moved && !dateChanged && !filledChanged) return { groupId: null, mergedInto: null };
     const written = await saveBatch(next, quantity);
-    if (quantity === b.quantity && !moved) return { groupId: null, mergedInto: null };
     await writeEvent({
       groupId,
       batch: written,
-      type: quantity !== b.quantity && !moved ? 'adjust' : type,
+      type: moved && quantity === b.quantity ? 'move' : 'adjust',
       quantityBefore: b.quantity,
       quantityDelta: quantity - b.quantity,
       previousLocationId: moved ? b.locationId : null,
       previousFilledOn: b.filledOn,
+      previousExpiry,
     });
     return { groupId, mergedInto: null };
   });
@@ -233,11 +262,16 @@ export async function undo(groupId: Id): Promise<UndoResult> {
       // m5: timestamps alone miss a write made after the clock stepped back. The batch must still
       // be exactly what this event left behind.
       if (eventsPerBatch.get(e.batchId) === 1 && !leftAsEventLeftIt(b, e)) return { ok: false, reason: 'changed' };
+      const before = restored.get(b.id) ?? b;
       restored.set(b.id, {
-        ...b,
+        ...before,
         quantity: e.quantityBefore,
-        locationId: e.previousLocationId ?? b.locationId,
-        filledOn: e.type === 'refill' || e.type === 'move' || e.type === 'adjust' ? (e.previousFilledOn ?? b.filledOn) : b.filledOn,
+        locationId: e.previousLocationId ?? before.locationId,
+        filledOn: e.type === 'refill' || e.type === 'move' || e.type === 'adjust' ? (e.previousFilledOn ?? before.filledOn) : before.filledOn,
+        // label-check.md §6.5: an edit or a merge that changed the date is restored exactly.
+        ...(e.previousExpiryPrecision != null
+          ? { expiryDate: e.previousExpiryDate ?? null, expiryPrecision: e.previousExpiryPrecision }
+          : {}),
       });
     }
     // The restored state must keep the merge-key invariant (§4.7).

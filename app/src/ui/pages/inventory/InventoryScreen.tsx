@@ -52,6 +52,7 @@ import {
   type InventoryRow,
   type ListItem,
 } from './model';
+import { datesText, DatesIcon } from './dates';
 import { displayName, volumeText } from './names';
 import './inventory.css';
 
@@ -84,12 +85,14 @@ interface RowItemProps {
   first: boolean;
   last: boolean;
   detail: string;
+  /** label-check.md §6.4: what follows "3 dates · first Mar 2028" (the place). */
+  tail?: string;
   name: string;
   showChevron: boolean;
   onOpen: (path: string) => void;
 }
 
-const RowItem = memo(function RowItem({ row, first, last, detail, name, showChevron, onOpen }: RowItemProps) {
+const RowItem = memo(function RowItem({ row, first, last, detail, tail, name, showChevron, onOpen }: RowItemProps) {
   const { t } = useTranslation('inventory');
   const path = inventoryItemPath(row.product.id);
   const click = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -109,7 +112,18 @@ const RowItem = memo(function RowItem({ row, first, last, detail, name, showChev
       <span className="mp-inv-g">
         <span className="mp-inv-t">{name}</span>
         <span className="mp-inv-d mp-num">
-          <span className="mp-inv-dt">{detail}</span>
+          <span className="mp-inv-dt">
+            {detail}
+            {/* label-check.md §6.4: "3 dates · first Mar 2028", the stacked-pack icon before it. */}
+            {row.dates >= 2 && row.due && (
+              <span className="mp-inv-dates" data-testid="row-dates">
+                <span aria-hidden="true"> · </span>
+                <DatesIcon />
+                <span>{datesText(row)}</span>
+              </span>
+            )}
+            {tail ? ` · ${tail}` : ''}
+          </span>
           {row.toComplete && <span className="mp-inv-todo">{t('row.toComplete')}</span>}
         </span>
       </span>
@@ -259,16 +273,18 @@ export default function InventoryScreen() {
   const scan = () => router.push(resolveOverlayPath(mode === 'ios' ? ROUTES.scanTab : ROUTES.scanFull));
   const clearAll = () => setFilters((f) => ({ ...DEFAULT_FILTERS, sort: f.sort }));
 
-  const rowDetail = (row: InventoryRow): string => {
+  /** The row's text; with several dates the place follows "3 dates · first …" (`tail`). */
+  const rowDetail = (row: InventoryRow): { detail: string; tail: string } => {
     const { product, category } = row;
     const parts = [formatQuantity(row.quantity, product.unit, product.unitLabel)];
     if (row.stocked && category?.role === 'water' && product.volumeMl !== null) {
       parts.push(volumeText(row.quantity * product.volumeMl, unitSystem));
     }
+    const head = parts.length;
     const everywhere = allBatchCount.get(product.id) ?? row.batches.length;
     if (scoped && row.stocked && everywhere > row.batches.length) {
       parts.push(t('row.batchesHere', { here: row.batches.length, total: everywhere }));
-    } else if (row.batches.length > 1) parts.push(t('row.batches', { count: row.batches.length }));
+    } else if (row.batches.length > 1 && row.dates < 2) parts.push(t('row.batches', { count: row.batches.length }));
     if (row.locationIds.length === 1) {
       const location = locationById.get(row.locationIds[0] as string);
       if (location) parts.push(displayName('locations', location));
@@ -277,7 +293,8 @@ export default function InventoryScreen() {
     if (row.stocked && category?.role === 'food' && unitKcal(product) === null && !row.toComplete) {
       parts.push(t('row.noKcal'));
     }
-    return parts.join(' · ');
+    if (row.dates >= 2 && row.due) return { detail: parts.slice(0, head).join(' · '), tail: parts.slice(head).join(' · ') };
+    return { detail: parts.join(' · '), tail: '' };
   };
 
   const groupSum = (item: Extract<ListItem, { kind: 'header' }>): string => {
@@ -322,7 +339,7 @@ export default function InventoryScreen() {
         first={item.first}
         last={item.last}
         name={name}
-        detail={rowDetail(row)}
+        {...rowDetail(row)}
         showChevron={mode === 'ios'}
         onOpen={open}
       />
@@ -346,6 +363,7 @@ export default function InventoryScreen() {
   if (filters.toComplete) filterNames.push(t('filter.toComplete'));
   if (filters.checklist) filterNames.push(t('filter.checklist'));
   if (filters.noWeight) filterNames.push(t('filter.noWeight'));
+  if (filters.notChecked) filterNames.push(t('filter.notChecked'));
 
   const { t: tc } = useTranslation('common');
   const hasBags = (bags?.length ?? 0) > 0;

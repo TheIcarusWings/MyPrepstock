@@ -114,6 +114,7 @@ describe('restore (export → delete all → import)', () => {
       id: 'e1', createdAt: '2026-11-01T00:00:00.000Z', updatedAt: '2026-11-01T00:00:00.000Z', deletedAt: null,
       groupId: 'g1', productId: 'p_leite', batchId: 'b_leite_a', type: 'use', quantityDelta: -1, quantityBefore: 3,
       locationId: 'loc_pantry', expiryDate: '2026-11-28', filledOn: null, previousFilledOn: null, previousLocationId: null,
+      previousExpiryDate: null, previousExpiryPrecision: null,
       occurredAt: '2026-11-01T00:00:00.000Z',
     });
     await db.batches.update('b_mel', { quantity: 0, deletedAt: '2026-11-02T00:00:00.000Z' });

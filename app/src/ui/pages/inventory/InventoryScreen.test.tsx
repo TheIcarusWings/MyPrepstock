@@ -88,11 +88,11 @@ describe('with the sample household', () => {
     expect(within(jerrican).getByTestId('expiry-badge')).toHaveTextContent('Refill in 18 days');
 
     expect(row('Água mineral 1.5 L').querySelector('.mp-inv-dt')).toHaveTextContent(
-      '18 bottles · 27 L · 2 batches',
+      '18 bottles · 27 L · 2 dates · first Mar 2027',
     );
     expect(within(row('Água mineral 1.5 L')).getByTestId('expiry-badge')).toHaveTextContent('Mar 2027');
     expect(row('Leite UHT meio-gordo 1 L').querySelector('.mp-inv-dt')).toHaveTextContent(
-      '6 cartons · 2 batches · Pantry',
+      /^6 cartons · 2 dates · first .*2026 · Pantry$/,
     );
     expect(within(row('Leite UHT meio-gordo 1 L')).getByTestId('expiry-badge')).toHaveTextContent('4 days');
     expect(within(row('Paracetamol 500 mg')).getByTestId('expiry-badge')).toHaveTextContent('Expired');

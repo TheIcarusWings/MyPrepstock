@@ -27,17 +27,18 @@
 //   });
 
 import type {
-  Batch, Category, ChangeLogEntry, Household, KitReview, Location, MetaRow, PendingLookup,
+  Batch, Category, ChangeLogEntry, Household, KitReview, LabelCorrection, Location, MetaRow, PendingLookup,
   Pet, PlannedReminder, Product, ScanCacheEntry, Settings, StockEvent, SyncedTable,
 } from '../domain/types';
 
 export const DB_NAME = 'myprepstock';
 /**
  * Version history (docs/architecture.md 6.2): 1 = first schema; 2 = go-bags (T35, the bag fields on
- * every location, docs/design/go-bag.md G 2.3). The next feature that changes stored rows (the label
- * check) takes 3.
+ * every location, docs/design/go-bag.md G 2.3); 3 = label check and batches (docs/design/
+ * label-check.md §5, §6.5: number sources on products, previous dates on events, the
+ * `labelCorrections` store).
  */
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 
 /** Row type of every store. */
 export interface StoreRows {
@@ -50,6 +51,7 @@ export interface StoreRows {
   batches: Batch;
   stockEvents: StockEvent;
   kitReviews: KitReview;
+  labelCorrections: LabelCorrection;
   changeLog: ChangeLogEntry;
   scanCache: ScanCacheEntry;
   pendingLookups: PendingLookup;
@@ -75,13 +77,19 @@ export const STORES_V1 = {
   pendingLookups: 'barcode, nextAttemptAt',
   reminders: 'key, notificationId, fireAtLocal',
   meta: 'key',
-} as const satisfies Record<StoreName, string>;
+} as const satisfies Record<Exclude<StoreName, 'labelCorrections'>, string>;
 
 /**
  * Schema version 2 (go-bags): the same stores and indexes as version 1. `isBag` is filtered in
  * memory over a handful of location rows, so no index is added; the upgrade only lifts rows.
  */
-export const STORES_V2 = { ...STORES_V1 } as const satisfies Record<StoreName, string>;
+export const STORES_V2 = { ...STORES_V1 } as const satisfies Record<Exclude<StoreName, 'labelCorrections'>, string>;
+
+/**
+ * Schema version 3 (label check, docs/design/label-check.md §5.2): the `labelCorrections` store, one
+ * row per barcode (its id is the barcode, so the primary key is the barcode).
+ */
+export const STORES_V3 = { ...STORES_V2, labelCorrections: 'id' } as const satisfies Record<StoreName, string>;
 
 /**
  * Stores whose rows carry SyncFields. Every write to them appends a ChangeLogEntry in the same
@@ -89,7 +97,7 @@ export const STORES_V2 = { ...STORES_V1 } as const satisfies Record<StoreName, s
  */
 export const SYNCED_STORES = [
   'household', 'pets', 'settings', 'categories', 'locations',
-  'products', 'batches', 'stockEvents', 'kitReviews',
+  'products', 'batches', 'stockEvents', 'kitReviews', 'labelCorrections',
 ] as const satisfies readonly SyncedTable[];
 
 /** Device-local stores: never exported, never synced, rebuilt or refilled on demand. */

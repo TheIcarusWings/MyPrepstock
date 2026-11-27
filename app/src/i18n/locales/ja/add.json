@@ -7,7 +7,8 @@
     "a11y": "これまでの回答です。タップすると変更できます",
     "noExpiry": "期限なし",
     "filled": "{date}に汲み置き",
-    "container": "{count} × {size}L"
+    "container": "{count} × {size}L",
+    "line": "{quantity} × {date}"
   },
   "resolving": "バーコードを調べています…",
   "found": {
@@ -21,7 +22,12 @@
     "newBody": "名前はOpen Food Factsから取得し、このスマートフォンに保存されます。あとから変更できます。",
     "addMore": "さらに追加",
     "addIt": "追加する",
-    "notThis": "違いますか？"
+    "notThis": "違いますか？",
+    "yourCorrection": "あなたの修正を使用中",
+    "each": "1つあたり{value}",
+    "checkedOn": "{date}に確認済みです。Open Food Factsの値は{value}です。",
+    "checkedOnSame": "{date}に確認済みです。",
+    "checkDetails": "詳細を確認"
   },
   "nf": {
     "title": "まだ登録のない商品です",
@@ -71,7 +77,8 @@
     "yearPrev": "前の年",
     "yearNext": "次の年",
     "none": "期限なし",
-    "exact": "日付を指定"
+    "exact": "日付を指定",
+    "titleOthers": "ほかの分の期限はいつですか？"
   },
   "day": {
     "title": "何日ですか？",
@@ -86,7 +93,8 @@
     "row": "{label}・{date}",
     "refillBy": "{date}までに入れ替え",
     "another": "別の日付",
-    "anotherLabel": "汲んだ日"
+    "anotherLabel": "汲んだ日",
+    "titleOthers": "ほかの分はいつ詰めましたか？"
   },
   "qty": {
     "title": "いくつですか？",
@@ -101,7 +109,22 @@
       "water": "{count} × {size}L = {total}L、約{days}日分の水です。容器ごとに汲んだ日を記録します。",
       "volume": "{quantity} = {total}、世帯で約{days}日分の水です。",
       "default": "単位は「詳細を追加」で変更できます。"
-    }
+    },
+    "addDate": "別の日付を追加",
+    "addFillDate": "別の詰めた日を追加",
+    "titleFor": "期限が{date}のものはいくつ？",
+    "titleForFilled": "{date}に詰めたものはいくつ？",
+    "hintFor": "この日付のものだけを数えます。",
+    "thisAdd": "今回の追加",
+    "thisAddTotal": "{quantity}・{count, plural, other {#件の日付}}",
+    "line": {
+      "a11y": "{date}：{quantity}。変更"
+    },
+    "removeDate": {
+      "label": "削除",
+      "a11y": "{date}の日付を今回の追加から削除"
+    },
+    "doneTotal": "完了・{quantity}を追加"
   },
   "loc": {
     "title": "どこに保管しますか？",
@@ -182,7 +205,12 @@
       "food": "自宅の食料：{before} → {after}日分",
       "bagCounts": "{amounts}。「{bag}」は自宅の備えに含まれます"
     },
-    "scanNextInto": "次も「{bag}」にスキャン"
+    "scanNextInto": "次も「{bag}」にスキャン",
+    "splitHeader": "{name}を{quantity}、{count, plural, other {#ロット}}に分けて追加",
+    "split": {
+      "line": "{date}・{quantity}",
+      "new": "新しいロット・{location}"
+    }
   },
   "details": {
     "title": "詳細を追加",
@@ -199,5 +227,152 @@
     "savedMessage": "詳細を保存しました。今後の集計に反映されます。",
     "invalid": "ハイライトされた項目を確認してください。",
     "failed": "保存できませんでした。空き容量を確保してから、もう一度お試しください。"
+  },
+  "chk": {
+    "title": "パッケージと合っていますか？",
+    "titleEmpty": "ラベルには何と書いてありますか？",
+    "hint": {
+      "food": "この2つの数字で、この品目が何日分になるかが決まります。ラベルと見比べてください。",
+      "water": "この数字で、この品目が水の何日分になるかが決まります。",
+      "petFood": "この数字で、この品目がペットフードの何日分になるかが決まります。",
+      "flag": "確認したい点が1つあります。",
+      "empty": {
+        "food": "食料は、サイズとエネルギーがわかると日数に集計されます。パッケージから両方を入力してください。",
+        "water": "水は、サイズがわかると日数に集計されます。パッケージから入力してください。",
+        "petFood": "ペットフードは、重さがわかると日数に集計されます。パッケージから入力してください。"
+      }
+    },
+    "size": "1つのサイズ",
+    "energy": "エネルギー",
+    "per100": "100{basis}あたり{kcal}kcal",
+    "perPack": "パッケージ全体で{kcal}kcal",
+    "notSet": "未入力",
+    "result": {
+      "kcal": "1つ{value}として集計",
+      "volume": "1つ{value}として集計",
+      "mass": "1つ{value}として集計",
+      "sum": "{per100} × {size} ÷ 100 = 1つ{kcal}kcal",
+      "sumLead": "{per100} × {size} ÷ 100 =",
+      "each": "（1つあたり）",
+      "sumA11y": "100あたり{per100}kcalに{size}を掛けて、1つ{kcal}kcal",
+      "none": {
+        "food": "食料の備えにまだ集計されていません",
+        "water": "水の備えにまだ集計されていません",
+        "petFood": "ペットフードの備えにまだ集計されていません"
+      }
+    },
+    "source": {
+      "off": "Open Food Factsより",
+      "user": "あなたが入力",
+      "userDevice": "この端末で入力",
+      "label": "ラベルから読み取り",
+      "preset": "推奨リストより",
+      "listedAs": "表記は「{text}」"
+    },
+    "looksRight": "合っています",
+    "skip": "今はスキップ",
+    "foot": "数字をタップすると修正できます。修正はこの端末に残り、次にこのバーコードをスキャンしたときに使われます。",
+    "card": {
+      "a11y": "ラベルを確認"
+    },
+    "edit": {
+      "energyLabel": "エネルギー（ラベルの表記どおり）",
+      "per100": "100{basis}あたり",
+      "wholePack": "パッケージ全体",
+      "unitPer100": "kcal／100{basis}",
+      "unitPack": "kcal",
+      "basisA11y": "ラベルの数字の単位",
+      "foot": "ラベルではエネルギーが100gあたりで表示されるため、最初にそれを尋ねます。kJではなくkcalの数値を使ってください。",
+      "sizeFoot": "パッケージの表記どおりに入力します（例：400g、1.5L、33cl）。",
+      "done": "完了",
+      "errorSize": "400gや1.5Lのようにサイズを入力してください。",
+      "errorEnergy": "98のように数字を入力してください。",
+      "a11y": "{field}：{value}、{source}。編集"
+    },
+    "flag": {
+      "badge": "要確認",
+      "a11y": "確認が必要です。",
+      "missingSize": {
+        "title": "サイズが未入力",
+        "body": "パッケージの表記どおりに、1つのサイズを入力してください。"
+      },
+      "unitMismatch": {
+        "title": "水はリットルで数えます",
+        "body": "水{mass}は{volume}です。",
+        "fix": "{volume}を使う"
+      },
+      "multipack": {
+        "title": "{n}個入りのパックのようです",
+        "body": "{total}はパック全体で、1つは{each}です。",
+        "fix": "1つずつ・各{each}",
+        "alt": "パック単位・各{total}"
+      },
+      "twoWeights": {
+        "title": "このパッケージには重さが2つあります",
+        "body": "内容量{a}、固形量{b}。栄養成分表示の近くで、kcalがどちらの重さに対するものか確認してください。",
+        "fix": "固形量・{b} = 1つ{kcalB}kcal",
+        "fixNoKcal": "固形量・{b}",
+        "alt": "内容量・{a} = 1つ{kcalA}kcal",
+        "altNoKcal": "内容量・{a}"
+      },
+      "sizeOutlier": {
+        "title": "珍しいサイズです",
+        "body": "1つ（{unit}）が{size}なのは珍しいです。合っていますか？"
+      },
+      "missingEnergy": {
+        "title": "エネルギーが未入力",
+        "body": "栄養成分表示のkcalを入力してください。"
+      },
+      "waterHasEnergy": {
+        "title": "水にエネルギーはありません",
+        "body": "食料に入れるべき飲み物ですか？",
+        "fix": "エネルギーを消す",
+        "alt": "食料に移す"
+      },
+      "maybeKj": {
+        "title": "kJのようです",
+        "body": "{value}はkJのようです。kcalにすると{kcal}です。",
+        "fix": "{kcal}kcalを使う"
+      },
+      "energyImpossible": {
+        "title": "食品にありえないエネルギー量です",
+        "body": "{kcal}kcalは、どんなものでも{size}には入りきらない量です。"
+      },
+      "energyEqualsSize": {
+        "title": "重さと同じ数字です",
+        "body": "エネルギーが重さと同じ数字（{n}）です。重さを誤って写していませんか？"
+      },
+      "perPackEqualsPer100": {
+        "title": "これは100{basis}あたりの数値です",
+        "body": "{kcalPerUnit}kcalは100{basis}あたりの数値です。{size}なら{computed}kcalになります。",
+        "fix": "1つ{computed}kcalを使う",
+        "alt": "{kcalPerUnit}kcalのままにする"
+      },
+      "perPackDisagrees": {
+        "title": "2つの数値が合いません",
+        "body": "パッケージで{kcalPerUnit}kcal、または100{basis}あたり{kcalPer100} × {size} = {computed}。",
+        "fix": "{computed}kcalを使う",
+        "alt": "{kcalPerUnit}kcalを使う"
+      },
+      "densityOutOfClass": {
+        "title": "kcalを確認してください",
+        "bodyLow": "100{basis}あたり{d}kcalは、{densityClass}としては少なめです。ラベルのkcalの行を確認してください。",
+        "bodyHigh": "100{basis}あたり{d}kcalは、{densityClass}としては多めです。ラベルのkcalの行を確認してください。"
+      }
+    },
+    "fixes": {
+      "typeIt": "入力する",
+      "edit": "編集",
+      "keep": "このままにする"
+    },
+    "class": {
+      "anyFood": "食品",
+      "oilsFats": "油脂",
+      "driedStaples": "パスタ・米・ビスケットなどの乾物",
+      "nutsChocolate": "ナッツやチョコレート",
+      "cannedFishMeat": "魚や肉の缶詰",
+      "cannedVeg": "野菜・豆・スープ・果物の缶詰",
+      "drinks": "飲み物"
+    }
   }
 }

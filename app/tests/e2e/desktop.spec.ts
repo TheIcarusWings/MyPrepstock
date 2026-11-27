@@ -236,6 +236,9 @@ test('add an item by typing a barcode, offline, in the add dialog', async ({ pag
 
   await expect(page.getByTestId('found-next')).toHaveText('Yes, add more');
   await page.getByTestId('found-next').click();
+  // The label check (docs/design/label-check.md §3.1): the sample water was never checked.
+  await expect(page.getByRole('heading', { name: 'Does this match the pack?' })).toBeVisible();
+  await page.getByTestId('chk-looks-right').click();
   await page.getByTestId('quick-plus12').click();
   await page.getByTestId('pack-12').click();
   await page.getByTestId('qty-done').click();

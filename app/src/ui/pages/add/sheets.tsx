@@ -23,6 +23,16 @@ export function SheetBackdrop({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** label-check.md §3.7 (artboard 54): the user's remembered numbers for this barcode. */
+export interface FoundCorrection {
+  /** "1.5 L" (with "each" added by the sheet). */
+  value: string | null;
+  /** "26 Nov 2026" when the correction was confirmed. */
+  checkedOn: string | null;
+  /** What Open Food Facts lists, when it differs ("9 L"). */
+  offValue: string | null;
+}
+
 export function FoundSheet({
   kind,
   name,
@@ -35,6 +45,8 @@ export function FoundSheet({
   brand,
   onNext,
   onNotThis,
+  correction = null,
+  onCheckDetails,
 }: {
   kind: 'known' | 'foundNew';
   name: string;
@@ -47,6 +59,9 @@ export function FoundSheet({
   brand: string | null;
   onNext: () => void;
   onNotThis: () => void;
+  correction?: FoundCorrection | null;
+  /** "Check details": opens the check step (§3.2), for the roles that are checked. */
+  onCheckDetails?: () => void;
 }) {
   const { t } = useTranslation('add');
   const known = kind === 'known' && product !== null;
@@ -94,6 +109,18 @@ export function FoundSheet({
                   })}
             </span>
           </>
+        ) : correction ? (
+          <span className="mp-add__found-numbers" data-testid="found-correction">
+            <strong>{t('found.yourCorrection')}</strong>
+            {correction.value && <span className="mp-add__t mp-add__num">{t('found.each', { value: correction.value })}</span>}
+            {correction.checkedOn && (
+              <span className="mp-add__d">
+                {correction.offValue
+                  ? t('found.checkedOn', { date: correction.checkedOn, value: correction.offValue })
+                  : t('found.checkedOnSame', { date: correction.checkedOn })}
+              </span>
+            )}
+          </span>
         ) : (
           <span className="mp-add__d">{t('found.newBody')}</span>
         )}
@@ -102,10 +129,19 @@ export function FoundSheet({
         <button type="button" className="mp-add__btn" onClick={onNext} data-testid="found-next">
           {known ? t('found.addMore') : t('found.addIt')}
         </button>
-        {kind === 'known' && (
-          <button type="button" className="mp-add__tx" onClick={onNotThis} data-testid="found-not-this">
-            {t('found.notThis')}
-          </button>
+        {(kind === 'known' || onCheckDetails) && (
+          <div className={onCheckDetails && kind === 'known' ? 'mp-add__found-links' : undefined}>
+            {onCheckDetails && (
+              <button type="button" className="mp-add__tx" onClick={onCheckDetails} data-testid="found-check-details">
+                {t('found.checkDetails')}
+              </button>
+            )}
+            {kind === 'known' && (
+              <button type="button" className="mp-add__tx" onClick={onNotThis} data-testid="found-not-this">
+                {t('found.notThis')}
+              </button>
+            )}
+          </div>
         )}
       </div>
     </SheetBackdrop>

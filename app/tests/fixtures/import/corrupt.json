@@ -1,7 +1,7 @@
 {
   "format": "myprepstock-backup",
   "formatVersion": 1,
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "appVersion": "1.0.0",
   "kind": "export",
   "exportedAt": "2026-10-18T09:30:00.000Z",
@@ -15,7 +15,8 @@
     "products": 22,
     "batches": 27,
     "stockEvents": 2,
-    "kitReviews": 1
+    "kitReviews": 1,
+    "labelCorrections": 0
   },
   "data": {
     "household": [
@@ -259,7 +260,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Jerrican 10 L",
-        "categoryId": "cat_water"
+        "categoryId": "cat_water",
+        "sizeSource": "user",
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_agua15",
@@ -284,7 +290,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Água mineral 1.5 L",
-        "categoryId": "cat_water"
+        "categoryId": "cat_water",
+        "sizeSource": "off",
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_agua05",
@@ -309,7 +320,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Água 0.5 L",
-        "categoryId": "cat_water"
+        "categoryId": "cat_water",
+        "sizeSource": "user",
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_agua5",
@@ -334,7 +350,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Água 5 L (garrafão)",
-        "categoryId": "cat_water"
+        "categoryId": "cat_water",
+        "sizeSource": "user",
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_leite",
@@ -359,7 +380,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Leite UHT meio-gordo 1 L",
-        "categoryId": "cat_food"
+        "categoryId": "cat_food",
+        "sizeSource": "user",
+        "energySource": "user",
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_bolachas",
@@ -384,7 +410,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Bolachas Maria 200 g",
-        "categoryId": "cat_food"
+        "categoryId": "cat_food",
+        "sizeSource": "user",
+        "energySource": "user",
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_barras",
@@ -409,7 +440,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Barras de cereais",
-        "categoryId": "cat_food"
+        "categoryId": "cat_food",
+        "sizeSource": null,
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_esparguete",
@@ -434,7 +470,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Esparguete 500 g",
-        "categoryId": "cat_food"
+        "categoryId": "cat_food",
+        "sizeSource": "user",
+        "energySource": "user",
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_pessego",
@@ -459,7 +500,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Pêssego em calda 820 g",
-        "categoryId": "cat_food"
+        "categoryId": "cat_food",
+        "sizeSource": "user",
+        "energySource": "user",
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_arroz",
@@ -484,7 +530,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Arroz agulha 1 kg",
-        "categoryId": "cat_food"
+        "categoryId": "cat_food",
+        "sizeSource": "user",
+        "energySource": "user",
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_grao",
@@ -509,7 +560,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Grão-de-bico cozido 540 g",
-        "categoryId": "cat_food"
+        "categoryId": "cat_food",
+        "sizeSource": "user",
+        "energySource": "user",
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_atum",
@@ -534,7 +590,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Atum em azeite 120 g",
-        "categoryId": "cat_food"
+        "categoryId": "cat_food",
+        "sizeSource": "user",
+        "energySource": "user",
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_mel",
@@ -559,7 +620,12 @@
         "essentialId": null,
         "notes": null,
         "name": "Mel 500 g",
-        "categoryId": "cat_food"
+        "categoryId": "cat_food",
+        "sizeSource": "user",
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_paracetamol",
@@ -584,7 +650,12 @@
         "essentialId": "medication",
         "notes": null,
         "name": "Paracetamol 500 mg",
-        "categoryId": "cat_medicine"
+        "categoryId": "cat_medicine",
+        "sizeSource": null,
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
       },
       {
         "id": "p_kit",
@@ -601,17 +672,4 @@
         "kcalPerUnit": null,
         "kcalPer100": null,
         "kcalBasis": null,
-        "usualLocationId": null,
-        "source": "manual",
-        "needsDetails": 0,
-        "suggestionState": "none",
-        "petType": null,
-        "essentialId": "firstAidKit",
-        "notes": null,
-        "name": "Kit de primeiros socorros",
-        "categoryId": "cat_medicine"
-      },
-      {
-        "id": "p_racao",
-        "createdAt": "2026-09-12T10:00:00.000Z",
-       
+        "usualLocationId": n

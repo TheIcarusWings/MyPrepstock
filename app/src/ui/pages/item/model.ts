@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // The numbers of the item detail screen, computed from live rows with `domain/` (docs/architecture.md
 // 8.2, 8.4, 8.5). No React, no formatting: the components turn these into text.
-import { dueInfo } from '../../../domain/expiry';
+import { distinctDueDates, dueInfo } from '../../../domain/expiry';
 import { missingPiece, unitKcal, type MissingDetail } from '../../../domain/product';
 import { dailyNeeds, daysOfCover, isCountable } from '../../../domain/readiness';
 import { planUse } from '../../../domain/stock';
@@ -50,6 +50,8 @@ export interface ItemModel {
   earliest: Earliest | null;
   /** What to add so the product counts (§8.10): the size when only kcal per 100 g/ml is known. */
   missing: MissingDetail | null;
+  /** Distinct due dates of the live batches (label-check.md §6.4): "first of 3 dates". */
+  dates: number;
 }
 
 export interface ItemModelInput {
@@ -119,7 +121,8 @@ export function buildItemModel(input: ItemModelInput): ItemModel {
       : null;
 
   const missing = role === 'other' ? null : missingPiece(product, category);
-  return { product, category, role, rows, total, perUnit, counted, days, earliest, missing };
+  const dates = distinctDueDates(rows.map((r) => r.due));
+  return { product, category, role, rows, total, perUnit, counted, days, earliest, missing, dates };
 }
 
 /** The batches a "Use n" takes from, oldest first (§8.5), with the units taken from each. */

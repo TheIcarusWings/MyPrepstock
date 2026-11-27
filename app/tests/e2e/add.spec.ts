@@ -62,6 +62,12 @@ test('known product: Scan, manual barcode, +1 yr, 12 bottles, merged into the Ga
   await expect(page.getByTestId('add-sheet')).toContainText('You have 2 batches · 18 bottles');
   await page.getByTestId('found-next').click();
 
+  // The label check, once per product (docs/design/label-check.md §3.1): 1.5 L from Open Food Facts.
+  await expect(page.getByRole('heading', { name: 'Does this match the pack?' })).toBeVisible();
+  await expect(page.getByTestId('chk-size')).toContainText('1.5 LFrom Open Food Facts');
+  await expect(page.getByTestId('chk-result')).toHaveText('Counts as 1.5 L each');
+  await page.getByTestId('chk-looks-right').click();
+
   // Expiry: one tap on "+1 yr" answers and advances.
   await expect(page.getByRole('heading', { name: 'When does it expire?' })).toBeVisible();
   await expect(page.getByTestId('quick-plus12')).toContainText('Nov 2027');
