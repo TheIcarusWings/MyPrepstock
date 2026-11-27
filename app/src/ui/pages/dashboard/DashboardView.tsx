@@ -36,7 +36,7 @@ import type { InAppReminder } from '../reminders/inApp';
 import { DashboardIcon } from './DashboardIcons';
 import {
   ADD_ROUTE,
-  CHECKLIST_ROUTE,
+  ESSENTIALS_ROUTE,
   EXPIRING_ROUTE,
   INVENTORY_ROUTE,
   NOT_COUNTED_ROUTE,
@@ -637,22 +637,26 @@ function GapItem({ gap, data, mode, onNavigate, essentialLabel }: { gap: GapRow 
       break;
     case 'essentials':
       icon = 'radio';
-      title = t('gap.essentials.title', { count: gap.missing.length });
-      detail = gap.missing
-        .map((m) =>
-          t('gap.essentials.item', {
-            label: essentialLabel(m.item.labelKey),
-            have: formatNumber(m.have),
-            needed: formatNumber(m.needed),
-          }),
-        )
-        .join(' · ');
+    {
+      // add-essentials.md E 3 entry 1: the row is the action, like "Add 17.5 L of water"; it opens
+      // the picker. The count is every unmet line (water and food included), as the picker's.
+      icon = 'radio';
+      const left = gap.total - gap.met;
+      title = t('gap.essentials.title', { count: left });
+      const labels = gap.missing.map((m) => essentialLabel(m.item.labelKey));
+      const shown = labels.slice(0, 3);
+      const more = left - shown.length;
+      detail =
+        more > 0
+          ? t('gap.essentials.names', { items: formatList(shown, 'enumeration'), count: more })
+          : formatList(shown, 'enumeration');
       value = t('gap.essentials.progress', {
         met: formatNumber(gap.met),
         total: formatNumber(gap.total),
       });
-      to = CHECKLIST_ROUTE;
+      to = ESSENTIALS_ROUTE;
       break;
+    }
     case 'notCounted':
       icon = 'info';
       title = t('gap.notCounted.title', { kind: notCountedKind(gap.items), count: gap.items.length });

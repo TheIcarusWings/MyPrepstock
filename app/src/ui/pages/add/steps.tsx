@@ -2,7 +2,7 @@
 // The question steps of the add flow, one component each (docs/architecture.md 9.4; artboards Add-2
 // Name, Add-3 Category, Add-4 Expiry, Add-5 Quantity, Add-6 Location, and the prototype). A tap that
 // answers dispatches the event and the reducer advances; only Name and Quantity have a button.
-import { useId, useState, type Dispatch, type FormEvent } from 'react';
+import { useEffect, useId, useRef, useState, type Dispatch, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   CONTAINER_SIZES_ML,
@@ -20,6 +20,7 @@ import type {
   AddFlowState,
   Category,
   Id,
+  IllustrationId,
   LocalDate,
   Location,
 } from '../../../domain/types';
@@ -27,7 +28,8 @@ import { formatDate, formatDays, formatMonth, formatVolume, unitSymbol } from '.
 import { categoryName, locationName } from '../item/format';
 import { litres } from './format';
 import { bagTargetText } from '../../components/bagText';
-import { Icon } from '../../components/Icon';
+import { Icon, type IconName } from '../../components/Icon';
+import { ImageSlot } from '../../illustrations/ImageSlot';
 
 type Send = Dispatch<AddEvent>;
 
@@ -45,9 +47,30 @@ export function Question({ title, hint, htmlFor }: { title: string; hint?: strin
 
 /* ------------------------------------------------------------------ name */
 
-export function NameStep({ state, send }: { state: AddFlowState; send: Send }) {
+/** add-essentials.md E 7.1 (artboard 83): what the first step shows for a checklist line. */
+export interface EssentialCard {
+  label: string;
+  /** "On your essentials checklist · need 1, have 0". */
+  text: string;
+  illustrationId: IllustrationId | null;
+  icon: IconName;
+  /** "Scan its barcode instead". */
+  onScan?: () => void;
+  /** "Link an item I have", when something can be linked. */
+  onLink?: () => void;
+}
+
+export function NameStep({ state, send, essential }: { state: AddFlowState; send: Send; essential?: EssentialCard | undefined }) {
   const { t } = useTranslation('add');
+  const { t: te } = useTranslation('essentials');
   const id = useId();
+  const input = useRef<HTMLInputElement>(null);
+  // The line's label is filled in and selected: typing replaces it, Continue keeps it.
+  useEffect(() => {
+    if (essential) input.current?.select();
+    // Only when the step opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const water = state.kind === 'water';
   const sizeDefault = (ml: number) => t('water.defaultName', { size: litres(ml) });
   const preset = (CONTAINER_SIZES_ML as readonly number[]).includes(state.containerMl);
@@ -61,9 +84,29 @@ export function NameStep({ state, send }: { state: AddFlowState; send: Send }) {
   };
   return (
     <form onSubmit={submit} noValidate>
-      <Question title={t('name.title')} hint={t('name.hint')} htmlFor={id} />
+      {essential && (
+        <div className="mp-add__ecard" data-testid="essential-card">
+          {essential.illustrationId ? (
+            <ImageSlot id={essential.illustrationId} size="tile" decorative photo />
+          ) : (
+            <span className="mp-add__eicon" aria-hidden="true">
+              <Icon name={essential.icon} size={34} />
+            </span>
+          )}
+          <span className="mp-add__g">
+            <span className="mp-add__t mp-add__t--strong">{essential.label}</span>
+            <span className="mp-add__d mp-add__num">{essential.text}</span>
+          </span>
+        </div>
+      )}
+      <Question
+        title={essential ? t('essential.name.q') : t('name.title')}
+        hint={essential ? t('essential.name.hint') : t('name.hint')}
+        htmlFor={id}
+      />
       <div className="mp-add__field">
         <input
+          ref={input}
           id={id}
           type="text"
           value={state.name}
@@ -133,6 +176,18 @@ export function NameStep({ state, send }: { state: AddFlowState; send: Send }) {
         >
           {t('name.continue')}
         </button>
+        {essential?.onScan && (
+          <button type="button" className="mp-add__btn mp-add__btn--tonal" onClick={essential.onScan} data-testid="essential-scan">
+            <ScanGlyph />
+            {t('essential.scan')}
+          </button>
+        )}
+        {essential?.onLink && (
+          <button type="button" className="mp-add__btn mp-add__btn--text" onClick={essential.onLink} data-testid="essential-link">
+            <LinkGlyph />
+            {te('more.link')}
+          </button>
+        )}
       </div>
     </form>
   );
@@ -370,6 +425,7 @@ export function QuantityStep({
   unitText,
   helper,
   lineTexts,
+  essential,
 }: {
   state: AddFlowState;
   send: Send;
@@ -378,6 +434,11 @@ export function QuantityStep({
   /** The line under the shortcuts (cover hint). */
   helper: string;
   lineTexts: LineTexts;
+  /**
+   * add-essentials.md E 7.3: an add for a checklist line. `hint` replaces the question's hint ("You
+   * need 1."), `line` is the live "Change of clothes: 1 → 3 of 3" under the stepper; no pack chips.
+   */
+  essential?: { hint: string | null; line: string | null } | undefined;
 }) {
   const { t } = useTranslation('add');
   const water = state.kind === 'water';
@@ -410,7 +471,7 @@ export function QuantityStep({
       : t('qty.title');
   return (
     <>
-      <Question title={title} hint={several ? t('qty.hintFor') : t('qty.hint')} />
+      <Question title={title} hint={several ? t('qty.hintFor') : (essential?.hint ?? t('qty.hint'))} />
       <div className="mp-add__stepper" role="group" aria-label={t('qty.value')}>
         <button
           type="button"
@@ -443,7 +504,7 @@ export function QuantityStep({
         </button>
       </div>
       <div className="mp-add__chips mp-add__chips--center" role="group" aria-label={t('qty.packs')}>
-        {packChips(state.kind, state.label?.packCount ?? null).map((n) => (
+        {packChips(state.kind, state.label?.packCount ?? null, essential !== undefined).map((n) => (
           <button
             key={n}
             type="button"
@@ -455,9 +516,15 @@ export function QuantityStep({
           </button>
         ))}
       </div>
-      <p className="mp-add__helper" data-testid="qty-helper">
-        {helper}
-      </p>
+      {essential?.line ? (
+        <p className="mp-add__eline mp-add__num" aria-live="polite" data-testid="essential-qty-line">
+          {essential.line}
+        </p>
+      ) : (
+        <p className="mp-add__helper" data-testid="qty-helper">
+          {helper}
+        </p>
+      )}
       {several && (
         <>
           <h2 className="mp-add__sec">
@@ -637,6 +704,22 @@ function Chevron({ dir }: { dir: 'left' | 'right' }) {
   return (
     <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24">
       <path d={dir === 'left' ? 'm15 6-6 6 6 6' : 'm9 6 6 6-6 6'} />
+    </svg>
+  );
+}
+
+function ScanGlyph() {
+  return (
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
+      <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 8v8M11 8v8M14 8v8M16.5 8v8" />
+    </svg>
+  );
+}
+
+function LinkGlyph() {
+  return (
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
+      <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
     </svg>
   );
 }

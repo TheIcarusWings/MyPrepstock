@@ -18,6 +18,12 @@ export function scanRoute(mode: AppMode): string {
  */
 export const CHECKLIST_ROUTE = `${ROUTES.inventory}?view=checklist`;
 
+/**
+ * The essentials picker, At home (docs/design/add-essentials.md E 3 entry 1 and E 16 Q2): the gap
+ * row and "Start from the recommended checklist" open it.
+ */
+export const ESSENTIALS_ROUTE: string = ROUTES.essentials;
+
 /** The inventory filtered to products that are not counted in the cover ("To complete only"). */
 export const NOT_COUNTED_ROUTE = `${ROUTES.inventory}?filter=notCounted`;
 

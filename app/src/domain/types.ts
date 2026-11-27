@@ -512,6 +512,12 @@ export type EssentialRule =
   | { kind: 'waterTarget' }
   | { kind: 'foodTarget' };
 
+/**
+ * Where a line sits in the essentials picker (docs/design/add-essentials.md E 5.3). App defaults for
+ * presentation, not the source's; labels are `presets:groups.<id>`.
+ */
+export type EssentialGroup = 'firstAid' | 'lightPower' | 'documents' | 'personal' | 'safety' | 'supplies';
+
 export interface EssentialItem {
   /** Stable within a preset, e.g. "radio". Stored in `Product.essentialId`. */
   id: string;
@@ -524,6 +530,12 @@ export interface EssentialItem {
   perPerson: number;
   rule: EssentialRule;
   illustrationId: IllustrationId | null;
+  /** The picker's group (E 5.3). Target lines (`waterTarget`, `foodTarget`) are `supplies`. */
+  group: EssentialGroup;
+  /** Whether the add flow asks the expiry date for a product added from this line (E 7.2). */
+  expires: boolean;
+  /** The unit of a product created from this line (E 7.2). */
+  unit: UnitId;
 }
 
 export interface CountryPreset {
@@ -702,6 +714,10 @@ export interface AddFlowState {
   presetLocationId: Id | null;
   /** A kit gap row: the checklist line (`EssentialItem.id`) a new product is linked to. */
   essentialId: string | null;
+  /** add-essentials.md E 7.2 rule 3: the line does not expire, so `exp` is not asked. */
+  skipExpiry: boolean;
+  /** E 7.2: the unit of a product created from the line; `null` = the usual default. */
+  presetUnit: UnitId | null;
   /** Role of `categoryId`; decides whether the `chk` step is asked (label-check.md §3.1). */
   role: CategoryRole | null;
   /** A `known` product that was already checked: `chk` is skipped. */
@@ -766,8 +782,19 @@ export type AddEvent =
       defaultName?: string;
       /** Go-bag G 8.5 rule 2: the location chosen before the flow starts (a bag). */
       locationId?: Id;
-      /** `manual`: a name, category and checklist line given by a kit gap row. */
-      preset?: { name: string; categoryId: Id; essentialId: string };
+      /**
+       * `manual`: a name, category and checklist line given by a kit gap row or the essentials
+       * picker, with the line's expiry rule and unit (add-essentials.md E 7.2).
+       */
+      preset?: { name: string; categoryId: Id; essentialId: string; skipExpiry?: boolean; unit?: UnitId };
+      /** E 7.1, E 4: a known or scanned product added for a checklist line. */
+      essentialId?: string;
+      /** E 7.2 rule 5: a known product added from a line that does not expire. */
+      skipExpiry?: boolean;
+      /** E 7.3: the quantity the step starts at (what the line still needs). Wins over `lastQuantity`. */
+      quantity?: number;
+      /** `manual`: a name typed in the picker's search ("Add “candles” as a normal item"). */
+      name?: string;
       /** Role of the starting category (known product, cache hint, preset). */
       role?: CategoryRole | null;
       /** A live label correction for the barcode (§3.7), overlaid on the cache values. */
@@ -802,7 +829,9 @@ export type AddEvent =
   | { type: 'confirmQuantity' }
   | { type: 'pickLocation'; locationId: Id }
   | { type: 'saved'; result: AddResult }
-  | { type: 'answerUsual'; answer: 'yes' | 'notNow' };
+  | { type: 'answerUsual'; answer: 'yes' | 'notNow' }
+  /** E 7.1: "Don't link to the checklist" on the line chip. */
+  | { type: 'unlinkEssential' };
 
 /* ------------------------------------------------------------------ */
 /* Export file                                                         */

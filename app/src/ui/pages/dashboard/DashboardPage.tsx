@@ -15,7 +15,7 @@ import type { Id, Location, PetType } from '../../../domain/types';
 import { withNamespaces } from '../../../i18n';
 import { formatMass, formatNumber, formatVolume } from '../../../i18n/format';
 import { getPreset } from '../../../presets';
-import { addKindPath, locationEditPath, NEW_BAG_PATH, resolveOverlayPath, ROUTES, scanPath } from '../../../routes';
+import { addKindPath, essentialsPath, locationEditPath, NEW_BAG_PATH, resolveOverlayPath, ROUTES, scanPath } from '../../../routes';
 import { OfflineIndicator } from '../../components/OfflineIndicator';
 import { ScopeControl } from '../../components/ScopeControl';
 import { UndoToast } from '../../components/UndoToast';
@@ -40,9 +40,8 @@ import { inAppReminders } from '../reminders/inApp';
 import { inventoryItemPath } from '../../../routes';
 import { getAppMode } from '../../theme/mode';
 import { locationName } from '../item/format';
-import { startFromChecklist } from './checklist';
 import { DashboardIcon } from './DashboardIcons';
-import { ADD_ROUTE, CHECKLIST_ROUTE } from './destinations';
+import { ADD_ROUTE, ESSENTIALS_ROUTE } from './destinations';
 import { DashboardView, type DashboardData } from './DashboardView';
 import './dashboard.css';
 import './bag.css';
@@ -96,7 +95,6 @@ export function DashboardPage() {
   const dismissed = useBagSplitDismissed();
   const { notifications } = useServices();
   const desktop = useLayout() !== 'compact';
-  const [checklist, setChecklist] = useState<'idle' | 'working' | 'failed'>('idle');
   const [moving, setMoving] = useState(false);
   const [toast, setToast] = useState<{ id: number; message: string; groupId: Id } | null>(null);
 
@@ -160,22 +158,9 @@ export function DashboardPage() {
     [router],
   );
 
-  const onStartChecklist = useCallback(async () => {
-    if (!inventory) return;
-    setChecklist('working');
-    try {
-      await startFromChecklist(
-        repositories.products,
-        getPreset(inventory.settings.countryPresetId).essentials,
-        inventory.products,
-        (item) => essentialLabel(item.labelKey),
-      );
-      setChecklist('idle');
-      onNavigate(CHECKLIST_ROUTE);
-    } catch {
-      setChecklist('failed');
-    }
-  }, [inventory, repositories, essentialLabel, onNavigate]);
+  // add-essentials.md E 16 Q2: "Start from the recommended checklist" opens the picker; no
+  // placeholder products are created any more (those that exist keep working).
+  const onStartChecklist = useCallback(() => onNavigate(ESSENTIALS_ROUTE), [onNavigate]);
 
   const title = t('nav.dashboard');
   const selectedBag = bag ?? null;
@@ -256,6 +241,7 @@ export function DashboardPage() {
             noWeight: `${ROUTES.inventory}?scope=bag:${selectedBag.bag.id}&filter=noWeight`,
             inventory: `${ROUTES.inventory}?scope=bag:${selectedBag.bag.id}`,
             kitLine: (essentialId) => addKindPath('item', { location: selectedBag.bag.id, essential: essentialId }),
+            picker: essentialsPath({ location: selectedBag.bag.id }),
           }}
           onDismissSplit={() =>
             void ops.dismissBagSplit(selectedBag.bag.id, splitSignature(selectedBag.bag, inventory.household)).catch(() => undefined)
@@ -272,8 +258,8 @@ export function DashboardPage() {
       mode={mode}
       essentialLabel={essentialLabel}
       onNavigate={onNavigate}
-      onStartChecklist={() => void onStartChecklist()}
-      checklist={checklist}
+      onStartChecklist={onStartChecklist}
+      checklist="idle"
       onDismissReminder={(key) => void notifications.dismissInApp(key).catch(() => undefined)}
       desktopTitle={desktop ? title : undefined}
       scope={scopeControl}

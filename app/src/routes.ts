@@ -40,6 +40,8 @@ export const ROUTES = {
   add: '/add',
   /** Modal. */
   kitReview: '/kit-review',
+  /** The essentials picker (docs/design/add-essentials.md E 4): a page over the current tab. */
+  essentials: '/essentials',
   /** Start-up gate only. */
   restore: '/restore',
 } as const;
@@ -55,18 +57,29 @@ export function inventoryItemPath(productId: string): string {
 export interface AddExtras {
   location?: string | null;
   essential?: string | null;
+  /** add-essentials.md E 4: presets the name field of `/add?kind=item` (trimmed, at most 80). */
+  name?: string | null;
 }
 
-const EXTRA_KEYS = ['location', 'essential'] as const;
+const EXTRA_KEYS = ['location', 'essential', 'name'] as const;
+
+/** The longest `name` an `/add` path carries. */
+export const NAME_EXTRA_MAX = 80;
+
+const cleanName = (name: string | null | undefined): string | null => {
+  const v = (name ?? '').trim().slice(0, NAME_EXTRA_MAX);
+  return v === '' ? null : v;
+};
 
 function extrasQuery(extras: AddExtras = {}): string {
-  return EXTRA_KEYS.filter((k) => extras[k]).map((k) => `&${k}=${encodeURIComponent(extras[k] as string)}`).join('');
+  const clean = { ...extras, name: cleanName(extras.name) };
+  return EXTRA_KEYS.filter((k) => clean[k]).map((k) => `&${k}=${encodeURIComponent(clean[k] as string)}`).join('');
 }
 
 /** The extras of an `/add` or scan query. */
 export function extrasOf(search: string): AddExtras {
   const params = new URLSearchParams(search);
-  return { location: params.get('location'), essential: params.get('essential') };
+  return { location: params.get('location'), essential: params.get('essential'), name: cleanName(params.get('name')) };
 }
 
 /**
@@ -94,6 +107,24 @@ export function scanPath(mode: 'ios' | 'md', extras?: AddExtras): string {
   return resolveOverlayPath(query ? `${base}?${query.slice(1)}` : base);
 }
 
+/**
+ * The essentials picker (add-essentials.md E 4): At home, or scoped to a bag with `location`. On the
+ * desktop layout, the `?dialog=essentials` dialog over the current page.
+ */
+export function essentialsPath(extras: { location?: string | null } = {}): string {
+  const query = extras.location ? `?location=${encodeURIComponent(extras.location)}` : '';
+  return resolveOverlayPath(`${ROUTES.essentials}${query}`);
+}
+
+/** The bag an essentials path or dialog value is scoped to. */
+export function essentialsLocationOf(search: string): string | null {
+  const params = new URLSearchParams(search);
+  const direct = params.get('location');
+  if (direct) return direct;
+  const dialog = params.get(DIALOG_PARAM);
+  return dialog ? (splitAddValue(dialog).extras.location ?? null) : null;
+}
+
 /** Bag setup or the plain location editor (docs/design/go-bag.md G 8.2, G 8.3). */
 export function locationEditPath(locationId: string): string {
   return `${ROUTES.settingsLocations}/${encodeURIComponent(locationId)}`;
@@ -115,10 +146,18 @@ export const ADD_PARAM = 'add';
 /** `?dialog=kit-review` on desktop. */
 export const DIALOG_PARAM = 'dialog';
 export const KIT_REVIEW_DIALOG = 'kit-review';
+/** `?dialog=essentials` (with `|location=<id>`) on desktop: the essentials picker (add-essentials.md E 4). */
+export const ESSENTIALS_DIALOG = 'essentials';
 
-/** `|location=…|essential=…` after a flat `?add=` value (go-bag G 8.5 rule 2). */
+/**
+ * `|location=…|essential=…|name=…` after a flat `?add=` value (go-bag G 8.5 rule 2). A name is
+ * URI-encoded, so a `|` or `=` typed in it does not split the value.
+ */
 function flatExtras(extras: AddExtras): string {
-  return EXTRA_KEYS.filter((k) => extras[k]).map((k) => `|${k}=${extras[k] as string}`).join('');
+  const clean = { ...extras, name: cleanName(extras.name) };
+  return EXTRA_KEYS.filter((k) => clean[k])
+    .map((k) => `|${k}=${k === 'name' ? encodeURIComponent(clean[k] as string) : (clean[k] as string)}`)
+    .join('');
 }
 
 /** A flat `?add=` value split into its base and its extras. */
@@ -126,8 +165,18 @@ export function splitAddValue(value: string): { base: string; extras: AddExtras 
   const [base = '', ...rest] = value.split('|');
   const extras: AddExtras = {};
   for (const part of rest) {
-    const [key, v] = part.split('=');
+    const at = part.indexOf('=');
+    if (at < 0) continue;
+    const key = part.slice(0, at);
+    const v = part.slice(at + 1);
     if ((key === 'location' || key === 'essential') && v) extras[key] = v;
+    if (key === 'name' && v) {
+      try {
+        extras.name = cleanName(decodeURIComponent(v));
+      } catch {
+        extras.name = cleanName(v);
+      }
+    }
   }
   return { base, extras };
 }
@@ -208,5 +257,10 @@ export function resolveOverlayPath(path: string): string {
   if (pathname === ROUTES.scanFull || pathname === ROUTES.scanTab) return addDialogPath(host, `scan${flatExtras(extrasOf(search))}`);
   if (pathname === ROUTES.kitReview)
     return withParam({ pathname: host.pathname, search: stripDialogs(host.search) }, DIALOG_PARAM, KIT_REVIEW_DIALOG);
+  if (pathname === ROUTES.essentials) {
+    const location = new URLSearchParams(search).get('location');
+    const value = `${ESSENTIALS_DIALOG}${location ? `|location=${location}` : ''}`;
+    return withParam({ pathname: host.pathname, search: stripDialogs(host.search) }, DIALOG_PARAM, value);
+  }
   return path;
 }

@@ -39,6 +39,20 @@
   text-overflow: ellipsis;
 }
 
+.mp-chips__chip--tint .mp-chips__label {
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+}
+
+.mp-chips__label svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
 .mp-chips__plain {
   min-height: 44px;
   display: inline-flex;
