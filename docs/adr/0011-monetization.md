@@ -27,6 +27,9 @@ basis for the paid features here; this record decides how they are paid for.
 | D9 | Card payments use **Stripe Managed Payments** (Stripe handles VAT). The owner sets up the account later. | 27 Nov 2026 |
 | D10 | The **Bitcoin discount is 15%**. | 27 Nov 2026 |
 | D11 | The BTCPay invoice page is served on **`pay.myprepstock.com`** (added to the shared BTCPay with the owner's approval, given here). | 27 Nov 2026 |
+| D12 | Keep the iOS tip jar and the Android donation link until the paid plans launch, then remove the tip jar. | 27 Nov 2026 |
+| D13 | **App Store prices are about 30% above the website card price**, to cover Apple's fee. Where Apple allows it (US and EU storefronts), the iOS app links to the cheaper website checkout. | 27 Nov 2026 |
+| D14 | **Lightning payments as soon as possible**, not later. | 27 Nov 2026 |
 
 | | Web app (app.myprepstock.com) | iOS app | Android app (Zapstore) |
 |---|---|---|---|
@@ -50,7 +53,7 @@ basis for the paid features here; this record decides how they are paid for.
 
 | Option | Verdict |
 |---|---|
-| Everything free, tips only (today) | Kept as an extra for now (Q5), but it will not reliably cover the sync server. |
+| Everything free, tips only (today) | Kept until the paid plans launch (D12), but it will not reliably cover the sync server. |
 | Paid upfront app | Rejected: blocks the people who most need it, and a GPL build is free anyway. |
 | One-time "supporter" unlock of app features | Rejected: locks safety features and is trivially removed in a fork. |
 | **Free app + paid sync and family** | **Chosen.** |
@@ -59,13 +62,19 @@ basis for the paid features here; this record decides how they are paid for.
 
 ## 3. Plans and prices
 
-Starting prices (D3). The owner can change them at any time before launch; App Store prices per
-country follow Apple's price tiers.
+Starting prices (D3, D10, D13). The website card price is the base. App Store prices are about 30%
+higher, rounded to Apple's price points; the owner can change any price before launch.
 
-| Plan | Who | iOS (In-App Purchase) | Website code, card (Stripe) | Website code, Bitcoin |
+| Plan | Who | Website, card (Stripe) | Website, Bitcoin (15% off) | iOS In-App Purchase (about +30%) |
 |---|---|---|---|---|
-| **Personal** | 1 person, all their devices | €1.99 / month or €14.99 / year | €14.99 / year | card price minus the BTC discount |
-| **Family** | up to 6 people, one household | €2.99 / month or €24.99 / year | €24.99 / year | card price minus the BTC discount |
+| **Personal** | 1 person, all their devices | €14.99 / year | €12.74 / year | €2.99 / month or €19.99 / year |
+| **Family** | up to 6 people, one household | €24.99 / year | €21.24 / year | €3.99 / month or €32.99 / year |
+
+- **Apple's fee is 15%, not 30%,** for Small Business Program members, and for every subscription
+  after its first year. Keeping the owner's net equal needs only about +18%. The +30% is the
+  owner's choice (D13): iPhone buyers pay for the convenience, and the website stays the cheapest
+  way to pay.
+- There is no monthly option on the website: website codes are yearly.
 
 - **The subscription belongs to the household (sync group), not to a device.** One person pays;
   others join free by scanning an invite QR code, on any platform.
@@ -92,9 +101,17 @@ country follow Apple's price tiers.
   "multiplatform services", allows access to a subscription bought elsewhere, **as long as the same
   plan is also sold as an In-App Purchase in the app**.
 - **The iOS app must not mention the website price, the Bitcoin option or the BTC discount**, and
-  must not link to the checkout (guideline 3.1.1; anti-steering). The US and EU storefronts now
-  allow some external purchase links under extra terms and commissions; this is left out for now
-  (Q8).
+  must not link to the checkout (guideline 3.1.1; anti-steering), **except where Apple allows it
+  (D13):**
+  - **US storefront:** apps may link to an outside purchase. A court has barred Apple from charging
+    a commission on those purchases for now; the Supreme Court has agreed to hear Apple's appeal,
+    so this can change. Check the state at implementation time.
+  - **EU storefronts:** link-outs are allowed under Apple's alternative terms, which cost a
+    commission on those web sales (reported as 10% for Small Business Program members since
+    1 Oct 2026) and need Apple's EU link entitlement and a disclosure sheet.
+  - **Everywhere else:** no link and no mention of other prices.
+  - The link shows the website price; whether the in-app text may also mention the Bitcoin
+    discount is checked against Apple's current wording for each storefront.
 - App Review rules for subscriptions (guideline 3.1.2): a **Restore Purchases** button; price,
   period and contents shown clearly before purchase; links to the **Terms of Use (EULA)** and
   **Privacy Policy** in the app and in the App Store metadata; the paid feature fully working at
@@ -121,12 +138,19 @@ so its payments and accounting stay separate. No second BTCPay or Bitcoin node i
   live service; the owner approved it (D11). The change is made from the owner's Mac.
 - **Watch-only wallet:** BTCPay holds only the owner's extended *public* key (xpub). The private
   keys stay in the owner's own wallet and never touch the server, the repo or a Claude session.
-  Lightning needs a node with hot keys; start with on-chain plus a Lightning provider only if the
-  owner wants it (Q9).
+- **Lightning, as soon as possible (D14),** for the MyPrepstock store only, without running a
+  Lightning node. Options (status to check at setup; plugins move fast):
+  | Option | Keys | Notes |
+  |---|---|---|
+  | **Blink plugin with a non-custodial Spark account** | Stay in the owner's Blink wallet; the store connects with only a Lightning address | Recommended: nothing secret on the shared server. Needs Blink plugin 1.1.0+ and BTCPay 2.4.2+. |
+  | Alby Hub over Nostr Wallet Connect (NWC) | In Alby Hub; BTCPay stores an NWC connection secret | Good if the owner already runs Alby Hub. The owner pastes the secret into BTCPay. |
+  | Breez plugin (beta) | The seed phrase is stored on the BTCPay server | Not recommended on a shared server. |
+  | Boltz plugin (beta) | Swaps Lightning to on-chain | An option if the others do not fit. |
+  The owner sets it up from their Mac; no seed, connection secret or API key goes in the repo, the
+  chat or the cloud environment.
 - No email needed: the code is shown on the paid invoice page.
 - Bitcoin payments have **no merchant of record**: the owner is the seller, so VAT, invoicing and
   income tax on those sales are the owner's (section 6).
-- Lightning: launch is on-chain only unless the owner adds a Lightning backend (Q9).
 
 ### 4.3 The relay checks entitlement
 
@@ -200,14 +224,18 @@ is far more power than the work needs. Instead:
 
 | # | Question | Recommendation |
 |---|---|---|
-| Q4 | Allow "use your own relay" free in the store builds? | Yes, in an advanced setting. It is GPL anyway, few will use it, and it builds trust. |
-| Q5 | Keep the iOS tip jar and Android donation link? | Keep until the plans launch, then remove the tip jar so the paywall screen is the one way to support the app. |
-| Q8 | Use the US/EU external purchase link options on iOS later? | Not for launch; revisit when numbers exist. |
-| Q9 | Bitcoin: on-chain only, or Lightning too? | On-chain first (watch-only, simplest); Lightning later. |
+| Q4 | Allow "use your own relay" free in the store builds? A household that runs its own Nostr relay (a home server such as Umbrel or Start9, a community group, a municipality) types its address in an advanced setting, and its encrypted sync data goes there instead of to the MyPrepstock relay, without a plan. | Yes. It is GPL, so a fork could add it anyway; few people will use it; it builds trust with the privacy-minded users the app targets; and organisations that self-host are a lead for paid support later. |
 
 ## 8. Task briefs for the coordinator
 
-Order matters: nothing is sold before working sync. Tasks 1 and 2 can start now.
+Order matters: nothing is sold before working sync. Tasks 0, 1 and 2 can start now.
+
+0. **Lightning on the MyPrepstock BTCPay store (D14), as soon as possible (Opus, runbook only).**
+   A step-by-step runbook for the owner: create the MyPrepstock store, add `pay.myprepstock.com`
+   (D11), install and connect the Blink plugin with a non-custodial Spark account (or the chosen
+   option in section 4.2), and test a small on-chain and Lightning payment. Before acting, read the
+   installed BTCPay version and the plugin's current requirements. The owner runs it from their Mac;
+   the session never sees seeds, connection secrets or API keys.
 
 1. **Move hosting to the VPS with Coolify (Opus).** Deploy `site/` and the PWA build from GitHub as
    static sites in Coolify; cache headers for `index.html`, `sw.js` and hashed assets; HTTPS for
@@ -233,6 +261,8 @@ Order matters: nothing is sold before working sync. Tasks 1 and 2 can start now.
    The owner creates the Stripe and BTCPay accounts and enters their keys in Coolify; no keys in
    the repo or the chat.
 6. **Android and web app "Buy a code" / "Enter code" screens (Sonnet).**
+   On iOS, the same "Buy on the website" link only on the US and EU storefronts (D13), with the
+   storefront check done in the app.
 7. **Paywall and checkout design (Fable):** the plan screen, the "Sync with another device" entry
    for free users, the checkout page, and the store listing text (subscription terms in all
    languages).
