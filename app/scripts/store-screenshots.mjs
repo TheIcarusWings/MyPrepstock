@@ -22,8 +22,11 @@
 // Fonts: Japanese and Chinese need Noto Sans CJK installed (Debian/Ubuntu: fonts-noto-cjk and
 //   fonts-noto-cjk-extra); the script stops if it is missing rather than draw them in a fallback.
 // Output: ../docs/release/screenshots/{ios,android}/{folder}/NN-name.png (opaque PNG, no alpha).
+//   When `optipng` is installed the files are recompressed losslessly (about 15 % smaller); the
+//   pixels are the same without it.
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpus } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
@@ -106,11 +109,39 @@ async function scrollTo(page, top = 0) {
   }, top);
 }
 
-/** The screens, in store order. Each `go` leaves the page ready to be captured. */
+/**
+ * The screens, in store order: the first three are what a search result shows. Each `go` leaves
+ * the page ready to be captured.
+ */
 const SCREENS = [
   {
     name: 'dashboard',
     go: async () => {},
+  },
+  {
+    name: 'expiring',
+    go: async (page) => {
+      await page.getByTestId('tab-expiring').click();
+      await page.getByTestId('expiring-count').waitFor();
+    },
+  },
+  {
+    name: 'goBag',
+    file: 'go-bag',
+    go: async (page) => {
+      // The Dashboard scope: At home, then the go-bag.
+      await page.getByTestId('page-dashboard').getByRole('radio').nth(1).click();
+      await page.getByTestId('bag-headline').waitFor();
+      await scrollTo(page, 0);
+    },
+  },
+  {
+    name: 'item',
+    go: async (page, { query }) => {
+      await page.goto(`${base}/tabs/inventory/${SAMPLE_PRODUCT}?${query}`);
+      await page.getByTestId('page-item').waitFor();
+      await page.getByTestId('item-tiles').waitFor();
+    },
   },
   {
     // A scanned six-pack: the check card asks whether the size is one bottle or the whole pack.
@@ -129,31 +160,6 @@ const SCREENS = [
       if (await anyway.isVisible()) await anyway.click();
       await page.getByTestId('found-next').click(); // "Yes, add it"
       await page.locator('[data-testid^="chk-flag-"]').first().waitFor();
-    },
-  },
-  {
-    name: 'expiring',
-    go: async (page) => {
-      await page.getByTestId('tab-expiring').click();
-      await page.getByTestId('expiring-count').waitFor();
-    },
-  },
-  {
-    name: 'item',
-    go: async (page, { query }) => {
-      await page.goto(`${base}/tabs/inventory/${SAMPLE_PRODUCT}?${query}`);
-      await page.getByTestId('page-item').waitFor();
-      await page.getByTestId('item-tiles').waitFor();
-    },
-  },
-  {
-    name: 'goBag',
-    file: 'go-bag',
-    go: async (page) => {
-      // The Dashboard scope: At home, then the go-bag.
-      await page.getByTestId('page-dashboard').getByRole('radio').nth(1).click();
-      await page.getByTestId('bag-headline').waitFor();
-      await scrollTo(page, 0);
     },
   },
   {
@@ -283,6 +289,24 @@ async function compose(browser, platform, language, caption, shot) {
   return encodePng(png, { alpha: false });
 }
 
+/** Lossless recompression with optipng, when it is installed. */
+async function optimise(files) {
+  if (spawnSync('optipng', ['-v'], { stdio: 'ignore' }).status !== 0) {
+    console.log('optipng is not installed: the PNGs are left as written');
+    return;
+  }
+  const queue = [...files];
+  const worker = async () => {
+    for (let file = queue.shift(); file; file = queue.shift()) {
+      const done = spawn('optipng', ['-quiet', '-o2', '-strip', 'all', file], { stdio: 'inherit' });
+      const code = await new Promise((resolve) => done.on('close', resolve));
+      if (code !== 0) throw new Error(`optipng failed on ${file}`);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.max(1, cpus().length) }, worker));
+  console.log(`optipng: ${files.length} files recompressed`);
+}
+
 const wanted = list(
   args.lang,
   LANGUAGES.map((l) => l.code),
@@ -343,6 +367,7 @@ try {
     throw new Error(`captions longer than two lines (store-captions.json):\n${tooLong.join('\n')}`);
   }
   if (args['check-captions']) process.exit(0);
+  const written = [];
   for (const platform of platforms) {
     for (const language of languages) {
       const outDir = join(outRoot, platform, language.folder);
@@ -352,21 +377,17 @@ try {
       for (const [index, screen] of SCREENS.entries()) {
         const shot = await capture(browser, platform, language, screen);
         const file = `${String(index + 1).padStart(2, '0')}-${screen.file ?? screen.name}.png`;
+        written.push(join(outDir, file));
         writeFileSync(
           join(outDir, file),
-          await compose(
-            browser,
-            platform,
-            language,
-            CAPTIONS[language.code][screen.name],
-            shot,
-          ),
+          await compose(browser, platform, language, CAPTIONS[language.code][screen.name], shot),
         );
         console.log(`${platform}/${language.folder}/${file}`);
       }
     }
   }
   await browser.close();
+  await optimise(written);
 } finally {
   server.kill();
 }
