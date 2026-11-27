@@ -7,6 +7,7 @@
 import { observe } from '../../data/live';
 import {
   batchesRepository,
+  locationsRepository,
   kitReviewsRepository,
   productsRepository,
   settingsRepository,
@@ -97,7 +98,7 @@ export function attachNotificationTriggers(
     stops.push(() => clearInterval(minute));
   }
 
-  // Data: batches, products, kit reviews. The first value is the state at start (already planned).
+  // Data: batches, products, kit reviews, locations. The first value is the state at start (already planned).
   let first = true;
   stops.push(
     observe(
@@ -106,6 +107,8 @@ export function attachNotificationTriggers(
           batchesRepository.list(),
           productsRepository.list(),
           kitReviewsRepository.list(),
+          // Go-bag G 7.1: the text names the place and the bags, and the tap route follows the bag.
+          locationsRepository.list(),
         ]),
       () => {
         if (first) {
