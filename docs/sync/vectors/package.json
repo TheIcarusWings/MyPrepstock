@@ -1,0 +1,16 @@
+{
+  "name": "myprepstock-sync-vectors",
+  "private": true,
+  "description": "Recomputes the known-answer vectors of docs/sync/spec.md (SYNC-190). Not part of the app.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "vectors": "node vectors.mjs",
+    "check": "node vectors.mjs --check"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "@noble/curves": "2.4.0",
+    "@scure/bip39": "2.4.0"
+  }
+}
