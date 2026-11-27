@@ -33,7 +33,7 @@ const start = (event: Extract<AddEvent, { type: 'start' }>) => run(initialAddFlo
 
 function fromLine(id: string, extra: Partial<Extract<AddEvent, { type: 'start' }>> = {}) {
   const item = PT.essentials.find((e) => e.id === id)!;
-  const role: CategoryRole | null = item.categoryId === 'cat_medicine' ? 'medicine' : item.categoryId === 'cat_light_power' ? 'lightPower' : 'other';
+  const role: CategoryRole = 'other';
   return start({
     type: 'start',
     kind: 'manual',

@@ -633,3 +633,46 @@ a.mp-es-row.mp-es-line {
 .mp-es-sheetwrap--desk .mp-es-grab {
   display: none;
 }
+
+/* ---------------------------------------------------------------- the "more" menu (E 5.4) */
+.mp-es-menu__title {
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
+  font-weight: 600;
+  color: var(--mp-ink2);
+  text-align: center;
+  padding: 0 4px 4px;
+}
+
+.mp-es-menu__list {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  background: var(--mp-card);
+  overflow: hidden;
+}
+
+.mp-es-menu__item {
+  min-height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-top: 1px solid var(--mp-line);
+  background: none;
+  color: var(--mp-pine);
+  font-size: calc(17 * var(--mp-px));
+  text-align: center;
+  cursor: pointer;
+}
+
+.mp-es-menu__item:first-child {
+  border-top: 0;
+}
+
+.md .mp-es-menu__item {
+  text-align: left;
+  color: var(--mp-ink);
+}
+
+.mp-es-sheetwrap--desk .mp-es-menu {
+  width: 360px;
+}

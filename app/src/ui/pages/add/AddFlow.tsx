@@ -3,7 +3,6 @@
 // or no barcode), renders `state.step` of the pure reducer in domain/addFlow.ts, saves once on the
 // transition into `saved` through `addStock`, and shows Saved. One question per step: a single tap
 // answers and advances; only Name and Quantity have a button. Android back is `back`.
-import { IonActionSheet } from '@ionic/react';
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -40,6 +39,7 @@ import { useEssentials } from '../../hooks/useReadiness';
 import { essentialIcon } from '../../components/essentialIcon';
 import { announceLink, linkProduct } from '../essentials/linking';
 import { LinkSheet } from '../essentials/LinkSheet';
+import { MoreMenu } from '../essentials/MoreMenu';
 import { englishLabel } from '../essentials/model';
 import { useOperations, useRepositories } from '../../hooks/useOperations';
 import { useOnline } from '../../hooks/useOnline';
@@ -796,19 +796,14 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext, onAddAnotherEssen
       <div className="mp-add__step" key={state.step === 'day' ? 'exp' : state.step}>
         {body}
       </div>
-      <IonActionSheet
-        isOpen={unlinkOpen}
-        header={lineLabel}
-        onDidDismiss={() => setUnlinkOpen(false)}
-        buttons={[
-          {
-            text: t('essential.unlink'),
-            handler: () => send({ type: 'unlinkEssential' }),
-            htmlAttributes: { 'data-testid': 'essential-unlink' },
-          },
-          { text: tc('actions.cancel'), role: 'cancel' },
-        ]}
-      />
+      {unlinkOpen && (
+        <MoreMenu
+          title={lineLabel}
+          actions={[{ id: 'unlink', label: t('essential.unlink'), run: () => send({ type: 'unlinkEssential' }) }]}
+          cancelLabel={tc('actions.cancel')}
+          onClose={() => setUnlinkOpen(false)}
+        />
+      )}
       {linkOpen && lineItem && lineCandidates && (
         <LinkSheet
           label={lineLabel}

@@ -5,7 +5,6 @@
 // A line opens the add flow; its "more" button offers Add a new one, Scan its barcode, Link an item I
 // have and Show what counts. Everything is local (E 13).
 // Additional permission for app-store distribution: see LICENSE-APPSTORE-EXCEPTION.md.
-import { IonActionSheet } from '@ionic/react';
 import { Fragment, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
@@ -28,6 +27,7 @@ import { locationName } from '../item/format';
 import { nextKitReviewDate } from '../settings/summary';
 import { linkProduct, markOpenedFromPicker, takeLinkNotice } from './linking';
 import { LinkSheet } from './LinkSheet';
+import { MoreMenu, type MoreAction } from './MoreMenu';
 import { hasCandidates, usePickerModel, type LineRow } from './model';
 import './essentials.css';
 
@@ -286,32 +286,25 @@ export function EssentialsScreen(props: EssentialsScreenProps) {
 
   const groupTitle = (group: EssentialGroup) => tpAny(`groups.${group}`);
 
-  const menuButtons = menu
+  const menuActions: MoreAction[] = menu
     ? [
-        { text: t('more.add'), handler: () => go(menu.path), htmlAttributes: { 'data-testid': 'es-menu-add' } },
-        {
-          text: t('more.scan'),
-          handler: () => go(scanPath(mode, { essential: menu.item.id, location })),
-          htmlAttributes: { 'data-testid': 'es-menu-scan' },
-        },
-        ...(hasCandidates(menu)
-          ? [{ text: t('more.link'), handler: () => setLinking(menu), htmlAttributes: { 'data-testid': 'es-menu-link' } }]
-          : []),
+        { id: 'add', label: t('more.add'), run: () => go(menu.path) },
+        { id: 'scan', label: t('more.scan'), run: () => go(scanPath(mode, { essential: menu.item.id, location })) },
+        ...(hasCandidates(menu) ? [{ id: 'link', label: t('more.link'), run: () => setLinking(menu) }] : []),
         ...(menu.state === 'done' && menu.linked.length > 0
           ? [
               {
-                text: t('more.show'),
-                handler: () =>
+                id: 'show',
+                label: t('more.show'),
+                run: () =>
                   props.onNavigate(
                     menu.linked.length === 1 && menu.linked[0]
                       ? inventoryItemPath(menu.linked[0].id)
                       : `${ROUTES.inventory}?view=checklist`,
                   ),
-                htmlAttributes: { 'data-testid': 'es-menu-show' },
               },
             ]
           : []),
-        { text: tc('actions.cancel'), role: 'cancel' as const },
       ]
     : [];
 
@@ -481,12 +474,7 @@ export function EssentialsScreen(props: EssentialsScreenProps) {
       )}
       {foot.length > 0 && !searching && <p className="mp-es-foot" data-testid="es-foot">{foot.join(' ')}</p>}
 
-      <IonActionSheet
-        isOpen={menu !== null}
-        header={menu?.label}
-        onDidDismiss={() => setMenu(null)}
-        buttons={menuButtons}
-      />
+      {menu && <MoreMenu title={menu.label} actions={menuActions} cancelLabel={tc('actions.cancel')} onClose={() => setMenu(null)} />}
       {linking && (
         <LinkSheet
           label={linking.label}
