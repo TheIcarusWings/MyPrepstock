@@ -75,9 +75,7 @@
     "item": "{quantity}・{location}"
   },
   "desktop": {
-    "more": "水と食料、準備済みの項目はスクロールして表示します。",
     "add": "これを追加",
-    "list": "チェックリスト",
     "need": "必要{needed}・あり{have}",
     "keys": "矢印キーでリストを移動します。"
   }

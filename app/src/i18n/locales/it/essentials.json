@@ -75,9 +75,7 @@
     "item": "{quantity} · {location}"
   },
   "desktop": {
-    "more": "Scorri per acqua e cibo e per le righe che hai già.",
     "add": "Aggiungi questo",
-    "list": "La lista",
     "need": "Ne servono {needed} · ne hai {have}",
     "keys": "Le frecce scorrono la lista."
   }

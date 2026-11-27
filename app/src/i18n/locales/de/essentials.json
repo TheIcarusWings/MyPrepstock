@@ -75,9 +75,7 @@
     "item": "{quantity} · {location}"
   },
   "desktop": {
-    "more": "Scrolle für Wasser, Lebensmittel und die Zeilen, die du schon hast.",
     "add": "Hinzufügen",
-    "list": "Die Checkliste",
     "need": "Benötigt {needed} · vorhanden {have}",
     "keys": "Mit den Pfeiltasten bewegst du dich durch die Liste."
   }

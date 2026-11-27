@@ -56,7 +56,7 @@ function services() {
 function picker(bagId: string | null = null) {
   return render(
     <ServicesProvider services={services()}>
-      <EssentialsScreen bagId={bagId} onNavigate={onNavigate} onScope={onScope} onNoLines={onNoLines} onBack={() => undefined} />
+      <EssentialsScreen bagId={bagId} onNavigate={onNavigate} onScope={onScope} onNoLines={onNoLines} />
     </ServicesProvider>,
   );
 }
@@ -78,7 +78,7 @@ describe('picker, At home (artboard 80)', () => {
     expect(text(await line('clothes'))).toContain('Missing · one for each person');
     // done, under "Have already", with what counts
     const have = screen.getByTestId('es-have');
-    expect(within(have).getByRole('heading', { level: 2 })).toHaveTextContent('Have already');
+    expect(within(screen.getByTestId('es-group-have')).getByRole('heading', { level: 2 })).toHaveTextContent('Have already');
     const torch = within(have).getByTestId('es-line-torch');
     expect(torch.dataset['state']).toBe('done');
     expect(text(torch)).toContain('Lanterna · 1 torch · Go bag');
@@ -121,7 +121,7 @@ describe('picker, At home (artboard 80)', () => {
     await waitFor(() => expect(clothes.dataset['state']).toBe('partial'));
     expect(text(clothes)).toContain('1 of 3 · one for each person');
     expect(clothes.querySelectorAll('.mp-es-pp i')).toHaveLength(3);
-    expect(clothes.querySelectorAll('.mp-es-pp i.mp-es-pp--f')).toHaveLength(1);
+    expect(clothes.querySelectorAll('.mp-es-pp i.on')).toHaveLength(1);
   });
 
   it('a line opens the add flow for it; a target line opens Scan', async () => {
@@ -161,7 +161,7 @@ describe('picker, the scope and the states (artboards 86, 87)', () => {
     expect(screen.getByTestId('essentials')).toHaveAttribute('data-scope', 'bag');
     expect(text(screen.getByTestId('es-bag-card'))).toContain('Go bag');
     expect(screen.getByTestId('essentials-scope')).toBeInTheDocument();
-    expect(within(screen.getByTestId('es-have')).getByRole('heading')).toHaveTextContent('Packed');
+    expect(within(screen.getByTestId('es-group-have')).getByRole('heading')).toHaveTextContent('Packed');
     expect(screen.queryByTestId('es-line-water')).toBeNull();
     expect(text(screen.getByTestId('es-foot'))).toContain('Everything you add here goes into the Go bag.');
     fireEvent.click(within(await line('whistle')).getByRole('link'));
@@ -188,6 +188,37 @@ describe('picker, the scope and the states (artboards 86, 87)', () => {
     expect(text(await screen.findByTestId('es-all-done'))).toContain('All 11 essentials done');
     expect(within(screen.getByTestId('es-have')).getAllByRole('link')).toHaveLength(11);
     expect(text(screen.getByTestId('es-foot'))).toContain('Tap a line to add a spare.');
+  });
+});
+
+describe('the desktop dialog body (E 9, artboard 90)', () => {
+  it('is a listbox: arrows move the selection, Enter adds, B scans, the right column follows', async () => {
+    await load();
+    render(
+      <ServicesProvider services={services()}>
+        <EssentialsScreen desk bagId={null} onNavigate={onNavigate} onScope={onScope} onNoLines={onNoLines} />
+      </ServicesProvider>,
+    );
+    const list = await screen.findByRole('listbox');
+    const options = within(list).getAllByRole('option');
+    expect(options[0]).toHaveAttribute('aria-selected', 'true');
+    expect(list).toHaveAttribute('aria-activedescendant', options[0]!.id);
+    expect(screen.getByRole('complementary', { name: 'Radio' })).toBeInTheDocument();
+    expect(text(screen.getByTestId('es-selected'))).toContain('Need 1 · have 0');
+    fireEvent.keyDown(list, { key: 'ArrowDown' });
+    expect(options[1]).toHaveAttribute('aria-selected', 'true');
+    const second = options[1]!.dataset['testid']!.replace('es-line-', '');
+    fireEvent.keyDown(list, { key: 'Enter' });
+    expect(onNavigate).toHaveBeenLastCalledWith(`/add?kind=item&essential=${second}`);
+    fireEvent.keyDown(list, { key: 'b' });
+    expect(onNavigate).toHaveBeenLastCalledWith(`/tabs/scan?essential=${second}`);
+    fireEvent.keyDown(list, { key: 'End' });
+    expect(options[options.length - 1]).toHaveAttribute('aria-selected', 'true');
+    // Single keys pause while typing in the search field.
+    const field = screen.getByRole('searchbox');
+    onNavigate.mockReset();
+    fireEvent.keyDown(field, { key: 'b' });
+    expect(onNavigate).not.toHaveBeenCalled();
   });
 });
 

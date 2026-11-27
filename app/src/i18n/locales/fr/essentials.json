@@ -75,9 +75,7 @@
     "item": "{quantity} · {location}"
   },
   "desktop": {
-    "more": "Faites défiler pour l’eau, la nourriture et les lignes que vous avez déjà.",
     "add": "Ajouter",
-    "list": "La liste",
     "need": "Il en faut {needed} · vous en avez {have}",
     "keys": "Les flèches parcourent la liste."
   }

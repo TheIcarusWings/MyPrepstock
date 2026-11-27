@@ -33,9 +33,9 @@ const AddFlow = lazy(() =>
 );
 
 // The essentials picker (docs/design/add-essentials.md E 9): its own chunk with its strings.
-const EssentialsDesk = lazy(() =>
-  withNamespaces(['essentials'], () => import('../pages/essentials/EssentialsDesk')).then((m) => ({
-    default: m.EssentialsDesk,
+const EssentialsScreen = lazy(() =>
+  withNamespaces(['essentials'], () => import('../pages/essentials/EssentialsScreen')).then((m) => ({
+    default: m.EssentialsScreen,
   })),
 );
 
@@ -213,7 +213,8 @@ export function EssentialsDialog() {
         <div className="mp-desk-dialog" data-testid="essentials-dialog">
           <Suspense fallback={null}>
             <DialogHead titleId="mp-essentials-title" title={t('title')} onClose={close} />
-            <EssentialsDesk
+            <EssentialsScreen
+              desk
               bagId={bagId}
               onNavigate={(path) => history.replace(path)}
               onScope={(id) => history.replace(essentialsPath({ location: id }))}

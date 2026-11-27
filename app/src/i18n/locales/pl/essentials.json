@@ -75,9 +75,7 @@
     "item": "{quantity} · {location}"
   },
   "desktop": {
-    "more": "Przewiń, aby zobaczyć wodę, jedzenie i to, co już masz.",
     "add": "Dodaj",
-    "list": "Lista",
     "need": "Potrzeba: {needed} · masz: {have}",
     "keys": "Strzałki przesuwają po liście."
   }

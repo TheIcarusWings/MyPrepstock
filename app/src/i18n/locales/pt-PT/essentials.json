@@ -75,9 +75,7 @@
     "item": "{quantity} · {location}"
   },
   "desktop": {
-    "more": "Deslize para ver a água e a comida, e as linhas que já tem.",
     "add": "Adicionar este",
-    "list": "A lista",
     "need": "Precisa de {needed} · tem {have}",
     "keys": "As setas percorrem a lista."
   }

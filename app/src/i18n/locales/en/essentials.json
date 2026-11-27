@@ -75,9 +75,7 @@
     "item": "{quantity} · {location}"
   },
   "desktop": {
-    "more": "Scroll for water and food, and the lines you already have.",
     "add": "Add this",
-    "list": "The checklist",
     "need": "Need {needed} · have {have}",
     "keys": "Arrow keys move through the list."
   }

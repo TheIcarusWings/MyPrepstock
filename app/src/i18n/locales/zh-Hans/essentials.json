@@ -75,9 +75,7 @@
     "item": "{quantity} · {location}"
   },
   "desktop": {
-    "more": "向下滚动可查看水、食物和已有的项目。",
     "add": "添加此项",
-    "list": "清单",
     "need": "需要{needed} · 已有{have}",
     "keys": "用方向键在列表中移动。"
   }

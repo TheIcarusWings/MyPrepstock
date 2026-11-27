@@ -7,8 +7,8 @@ import { IonContent, IonPage, useIonRouter, useIonViewDidEnter } from '@ionic/re
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
-import { essentialsLocationOf, ROUTES } from '../../../routes';
-import { EssentialsScreen, pickerPath } from './EssentialsScreen';
+import { essentialsLocationOf, essentialsPath, ROUTES } from '../../../routes';
+import { EssentialsScreen } from './EssentialsScreen';
 
 export function EssentialsPage() {
   const router = useIonRouter();
@@ -32,7 +32,7 @@ export function EssentialsPage() {
     (path: string) => router.push(path, path.startsWith(`${ROUTES.tabs}/`) ? 'none' : 'forward'),
     [router],
   );
-  const scope = useCallback((id: string | null) => router.push(pickerPath(id), 'none', 'replace'), [router]);
+  const scope = useCallback((id: string | null) => router.push(essentialsPath({ location: id }), 'none', 'replace'), [router]);
   const noLines = useCallback(() => router.push(ROUTES.add, 'none', 'replace'), [router]);
 
   return (
@@ -51,7 +51,6 @@ export function EssentialsPage() {
           onNavigate={navigate}
           onScope={scope}
           onNoLines={noLines}
-          onBack={back}
           returned={returned}
           toastHost={toastHost}
         />

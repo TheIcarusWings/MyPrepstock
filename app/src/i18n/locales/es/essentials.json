@@ -75,9 +75,7 @@
     "item": "{quantity} · {location}"
   },
   "desktop": {
-    "more": "Desplázate para ver el agua y la comida, y las líneas que ya tienes.",
     "add": "Añadir este",
-    "list": "La lista",
     "need": "Necesitas {needed} · tienes {have}",
     "keys": "Las flechas recorren la lista."
   }
