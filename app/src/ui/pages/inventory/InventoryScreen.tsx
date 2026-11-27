@@ -28,6 +28,7 @@ import { applyScopeQuery, useListScope } from '../../hooks/useScope';
 import { formatNumber, formatQuantity } from '../../../i18n/format';
 import { unitKcal } from '../../../domain/product';
 import { normalize } from './model';
+import { DeletedItemToast } from '../../components/DeletedItemToast';
 import { ExpiryBadge } from '../../components/ExpiryBadge';
 import { ImageSlot } from '../../illustrations/ImageSlot';
 import { useCategories, useCounts, useInventory, useLocations } from '../../hooks/useInventory';
@@ -592,6 +593,8 @@ export default function InventoryScreen() {
           </>
         )}
       </IonContent>
+
+      <DeletedItemToast />
 
       {inventory && (
         <FilterSheet
