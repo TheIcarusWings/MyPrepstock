@@ -3,7 +3,8 @@
 //   - stamps createdAt / updatedAt, with updatedAt strictly increasing per record even when the
 //     clock goes backwards, and sets deletedAt on a delete (tombstone, the row is kept);
 //   - normalises strings (trimmed; empty → null for nullable fields, §4 rule 5);
-//   - keeps `needsDetails` equal to `missingDetails` (§4.6);
+//   - keeps `needsDetails` equal to `missingDetails` (§4.6), and the number sources of a product or
+//     label correction consistent with its values (docs/design/label-check.md §5.1);
 //   - validates the row with domain/validation.ts, including the checks that need other rows
 //     (one live product per barcode, live category/location/product references, unique names,
 //     at most one kit review in progress);
@@ -82,12 +83,27 @@ export function nextUpdatedAt(
 const TEXT_FIELDS: Partial<Record<SyncedTable, Record<string, boolean>>> = {
   pets: { name: true },
   categories: { name: true },
-  locations: { name: true },
+  locations: { name: true, keptIn: true },
   products: { name: false, brand: true, unitLabel: true, notes: true },
   kitReviews: { note: true },
 };
 
+/**
+ * label-check.md §5.1 invariants: a source is `null` exactly when its values are; a value written
+ * without one was typed on this phone (`user`); `massKind` only with a mass.
+ */
+function normaliseSources(row: Record<string, unknown>): void {
+  const hasSize = row.massG != null || row.volumeMl != null;
+  const hasEnergy = row.kcalPer100 != null || row.kcalPerUnit != null;
+  row.sizeSource = hasSize ? (row.sizeSource ?? 'user') : null;
+  row.energySource = hasEnergy ? (row.energySource ?? 'user') : null;
+  if (row.massG == null || row.massKind === undefined) row.massKind = null;
+  if (row.checkedAt === undefined) row.checkedAt = null;
+  if (!Array.isArray(row.dismissedFlags)) row.dismissedFlags = [];
+}
+
 function normalise(table: SyncedTable, row: Record<string, unknown>): void {
+  if (table === 'products' || table === 'labelCorrections') normaliseSources(row);
   const fields = TEXT_FIELDS[table];
   if (!fields) return;
   for (const [field, nullable] of Object.entries(fields)) {

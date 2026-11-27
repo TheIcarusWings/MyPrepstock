@@ -161,12 +161,16 @@ test('settings: a custom location can be added, and one with batches moves them 
   await openSettings(page, 'mode=ios');
   await page.getByTestId('row-locations').click();
   await expect(page.getByTestId('page-settings-locations')).toBeVisible();
-  await page.getByTestId('add-item').click();
-  await page.getByTestId('name-input').fill('Shed');
-  await page.getByTestId('name-save').click();
-  await expect(page.getByText('Shed', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Delete Pantry' }).click();
+  // Locations and go-bags (T35): a row opens the location editor, which also deletes.
+  await page.getByTestId('add-location').click();
+  await page.getByTestId('bag-name-input').fill('Shed');
+  await page.getByTestId('bag-save').click();
+  const list = page.getByTestId('page-settings-locations');
+  await expect(list.getByText('Shed', { exact: true })).toBeVisible();
+  await page.getByTestId('location-loc_pantry').click();
+  await page.getByTestId('location-delete').click();
   await expect(page.getByRole('dialog', { name: /^Move its \d+ batch(es)? to…$/ })).toBeVisible();
   await page.getByRole('radio', { name: 'Shed' }).click();
-  await expect(page.getByText('Pantry', { exact: true })).toHaveCount(0);
+  await expect(list).toBeVisible();
+  await expect(list.getByText('Pantry', { exact: true })).toHaveCount(0);
 });

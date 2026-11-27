@@ -144,13 +144,57 @@ export interface Category extends SyncFields {
   sortOrder: number;
 }
 
+/** Go-bag type (docs/design/go-bag.md G 2.1): kept at home, or a car kit. */
+export type BagType = 'home' | 'car';
+/** `preset` = the kit list of the active country preset; `none` = no kit checklist. */
+export type BagChecklist = 'preset' | 'none';
+/** Who a bag is for. `null` on the location = the whole household, following later changes. */
+export interface BagPeople {
+  /** Integer 0–20. */
+  adults: number;
+  /** Integer 0–20. `adults + children >= 1`. */
+  children: number;
+}
+
 export interface Location extends SyncFields {
   /** i18n key (`locations.<key>`) for a seeded location that has not been renamed; else `null`. */
   nameKey: string | null;
   /** User-typed name. Exactly one of `nameKey` and `name` is non-null. */
   name: string | null;
   sortOrder: number;
+  /** Schema version 2 (go-bags, G 2.1). The bag fields exist on every location. */
+  isBag: boolean;
+  bagType: BagType;
+  /** "Kept in the Hall". ≤ 60 characters; empty → null. */
+  keptIn: string | null;
+  /** Bag target in hours, 1–720. Default 72. */
+  targetHours: number;
+  /** `null` = the whole household. */
+  people: BagPeople | null;
+  /** Owner decision Q19: off by default; on adds the household pets' water and food. */
+  includePets: boolean;
+  /** Owner decision Q22: defaults to `bagType === 'home'`. */
+  countsTowardHome: boolean;
+  checklist: BagChecklist;
 }
+
+/** A live location flagged as a bag. */
+export type LiveBag = Location & { isBag: true; deletedAt: null };
+
+/** Bag fields of a location that is not a bag yet (G 2.1 defaults). */
+export const LOCATION_BAG_DEFAULTS: Pick<
+  Location,
+  'isBag' | 'bagType' | 'keptIn' | 'targetHours' | 'people' | 'includePets' | 'countsTowardHome' | 'checklist'
+> = {
+  isBag: false,
+  bagType: 'home',
+  keptIn: null,
+  targetHours: 72,
+  people: null,
+  includePets: false,
+  countsTowardHome: true,
+  checklist: 'preset',
+};
 
 /* ------------------------------------------------------------------ */
 /* Products and batches                                                */
@@ -166,6 +210,19 @@ export type ProductSource = 'off' | 'manual' | 'preset';
 export type KcalBasis = 'g' | 'ml';
 /** State of an Open Food Facts suggestion that arrived after the user named the product. */
 export type SuggestionState = 'none' | 'available' | 'applied' | 'dismissed';
+
+/**
+ * Where a readiness number came from (docs/design/label-check.md §3.2, §5.1): copied from the Open
+ * Food Facts cache, typed on this phone, read from the label with the camera, or a country preset.
+ */
+export type NumberSource = 'off' | 'user' | 'label' | 'preset';
+/** Which weight `massG` is, for a tin or jar with two weights (rule R4). */
+export type MassKind = 'net' | 'drained';
+/** The plausibility rules R1–R13 of docs/design/label-check.md §3.4. */
+export type LabelFlagId =
+  | 'missingSize' | 'unitMismatch' | 'multipack' | 'twoWeights' | 'sizeOutlier'
+  | 'missingEnergy' | 'waterHasEnergy' | 'maybeKj' | 'energyImpossible' | 'energyEqualsSize'
+  | 'perPackEqualsPer100' | 'perPackDisagrees' | 'densityOutOfClass';
 
 export interface Product extends SyncFields {
   /** `null` for items without a barcode. At most one live product per barcode. */
@@ -202,6 +259,38 @@ export interface Product extends SyncFields {
   /** `EssentialItem.id` of the checklist line this product satisfies, if any. */
   essentialId: string | null;
   notes: string | null;
+  /** Schema version 3 (label check, §5.1): where `massG` / `volumeMl` came from. `null` iff both are null. */
+  sizeSource: NumberSource | null;
+  /** Where `kcalPer100` / `kcalPerUnit` came from. `null` iff both are null. */
+  energySource: NumberSource | null;
+  /** Net or drained weight; non-null only when `massG` is set (rule R4). */
+  massKind: MassKind | null;
+  /** When the user confirmed the size and energy ("Looks right", a fix). `null` = "Not checked yet". */
+  checkedAt: IsoInstant | null;
+  /** Flags the user kept ("Keep"); a field's entries are cleared when that field's value changes. */
+  dismissedFlags: LabelFlagId[];
+}
+
+/**
+ * A per-barcode label correction (store `labelCorrections`, synced, §5.2): the readiness numbers the
+ * user set or confirmed for a barcode, used when the barcode is scanned and no live product has it.
+ * Its `id` is always the barcode, so two devices merge instead of duplicating.
+ */
+export interface LabelCorrection extends SyncFields {
+  barcode: Barcode;
+  volumeMl: number | null;
+  massG: number | null;
+  massKind: MassKind | null;
+  kcalPer100: number | null;
+  kcalBasis: KcalBasis | null;
+  kcalPerUnit: number | null;
+  /** `user` or `label`, or `off` when the Open Food Facts value was confirmed unchanged. */
+  sizeSource: NumberSource | null;
+  energySource: NumberSource | null;
+  /** `n` of rule R3 when "single ones" was chosen. */
+  packCount: number | null;
+  dismissedFlags: LabelFlagId[];
+  checkedAt: IsoInstant | null;
 }
 
 export type ExpiryPrecision = 'day' | 'month' | 'none';
@@ -252,6 +341,12 @@ export interface StockEvent extends SyncFields {
   previousFilledOn: LocalDate | null;
   /** For `move`: the previous location. */
   previousLocationId: Id | null;
+  /**
+   * Schema version 3: the batch's date before this event, set when the event changed the expiry date
+   * or its precision (a batch edit, a merge), so Undo restores it exactly. Both `null` otherwise.
+   */
+  previousExpiryDate: LocalDate | null;
+  previousExpiryPrecision: ExpiryPrecision | null;
   occurredAt: IsoInstant;
 }
 
@@ -275,6 +370,12 @@ export interface ScanCacheEntry {
   categoryHint: BuiltInCategoryId | null;
   /** Language of `name`, as reported by Open Food Facts. */
   lang: string | null;
+  /** Energy in kJ per 100 g/ml (rule R8). Absent in rows cached before the label check. */
+  kjPer100?: number | null;
+  /** Open Food Facts `categories_tags`, at most 20 (rule R13). */
+  offTags?: string[] | null;
+  /** Drained weight in g, when Open Food Facts gives one (rule R4). */
+  drainedMassG?: number | null;
 }
 
 export interface PendingLookup {
@@ -357,7 +458,7 @@ export interface NotificationState {
 
 export type SyncedTable =
   | 'household' | 'pets' | 'settings' | 'categories' | 'locations'
-  | 'products' | 'batches' | 'stockEvents' | 'kitReviews';
+  | 'products' | 'batches' | 'stockEvents' | 'kitReviews' | 'labelCorrections';
 
 export interface ChangeLogEntry {
   /** Auto-increment primary key; the device-local order of writes. */
@@ -389,6 +490,11 @@ export interface MetaValues {
   storagePersisted: boolean | null;
   offBackoffUntil: IsoInstant | null;
   syncCursor: number | null;
+  /**
+   * Go-bag split suggestions dismissed on this device (G 8.9 item 6): bag id → the bag's
+   * `splitSignature` when dismissed. A changed signature (people or target) shows it again.
+   */
+  bagSplitDismissed: Record<Id, string>;
 }
 export interface MetaRow<K extends keyof MetaValues = keyof MetaValues> {
   key: K;
@@ -428,6 +534,13 @@ export interface CountryPreset {
   waterMlPerPersonPerDay: number;
   targetDays: number;
   essentials: EssentialItem[];
+  /**
+   * Go-bag kit checklist (G 3.5): `linkedProducts` lines only, sharing ids and labels with
+   * `essentials`. Water and food are not kit lines; the bag's meters track them.
+   */
+  kit: EssentialItem[];
+  /** i18n key (`presets` namespace) of the kit's short name: "ANEPC kit", "Basic kit". */
+  kitNameKey: string;
   /** `null` for the custom preset. Figures are verified in task T6. */
   source: { publisher: string; titleKey: string; url: string; verifiedOn: LocalDate } | null;
   disclaimerKey: string | null;
@@ -508,13 +621,52 @@ export type MergeDecision =
 /* ------------------------------------------------------------------ */
 
 export type AddKind = 'known' | 'foundNew' | 'offline' | 'online' | 'manual' | 'water';
-export type AddStep = 'scan' | 'found' | 'nf' | 'name' | 'cat' | 'exp' | 'day' | 'qty' | 'loc' | 'saved';
+export type AddStep = 'scan' | 'found' | 'nf' | 'name' | 'cat' | 'chk' | 'exp' | 'day' | 'qty' | 'loc' | 'saved';
 
 export type ExpiryAnswer =
   | { type: 'month'; month: YearMonth }
   | { type: 'day'; date: LocalDate }
   | { type: 'none' }
   | { type: 'filled'; date: LocalDate };
+
+/** One finished date of an add with several dates (label-check.md §6.1). */
+export interface AddLine {
+  expiry: ExpiryAnswer;
+  quantity: number;
+}
+
+/** The readiness numbers of one product, as the check card shows and edits them. */
+export interface LabelValues {
+  volumeMl: number | null;
+  massG: number | null;
+  kcalPer100: number | null;
+  kcalBasis: KcalBasis | null;
+  kcalPerUnit: number | null;
+}
+
+/** What the plausibility rules read besides the values (§3.4). */
+export interface LabelContext {
+  /** The Open Food Facts listing text, e.g. "6 x 1,5 l". */
+  quantityText: string | null;
+  offTags: string[] | null;
+  kjPer100: number | null;
+  drainedMassG: number | null;
+}
+
+/** The check card's working copy (the `chk` step and the item screen). Saved only when confirmed. */
+export interface LabelDraft extends LabelValues {
+  sizeSource: NumberSource | null;
+  energySource: NumberSource | null;
+  massKind: MassKind | null;
+  dismissedFlags: LabelFlagId[];
+  /** `n` when "single ones" was chosen on a multipack (R3); the quantity step pre-selects it. */
+  packCount: number | null;
+  /** True once confirmed: "Looks right" or a fix. */
+  checked: boolean;
+  context: LabelContext;
+  /** The values come from a stored correction ("Using your correction"). */
+  fromCorrection: boolean;
+}
 
 export interface AddFlowState {
   step: AddStep;
@@ -543,12 +695,42 @@ export interface AddFlowState {
   usualLocationId: Id | null;
   usualAnswer: 'yes' | 'notNow' | null;
   result: AddResult | null;
+  /**
+   * Go-bag G 8.5 rule 2: an entry from a bag ("Scan into Car kit", a kit gap row, "Scan next into
+   * Go-bag") starts with this location chosen; the `loc` step is skipped.
+   */
+  presetLocationId: Id | null;
+  /** A kit gap row: the checklist line (`EssentialItem.id`) a new product is linked to. */
+  essentialId: string | null;
+  /** Role of `categoryId`; decides whether the `chk` step is asked (label-check.md §3.1). */
+  role: CategoryRole | null;
+  /** A `known` product that was already checked: `chk` is skipped. */
+  productChecked: boolean;
+  /** The check card's values; `null` until the flow starts. */
+  label: LabelDraft | null;
+  /** True once the `chk` step was answered (Looks right, a fix, Skip, or an edit). */
+  labelAnswered: boolean;
+  /** Finished dates of an add with several dates; the current one is `expiry` / `quantity` (§6.1). */
+  lines: AddLine[];
+}
+
+/** What one date of an add did (§6.1 Saving). */
+export interface AddLineResult {
+  batchId: Id;
+  merge: MergeDecision;
+  quantity: number;
+  expiryDate: LocalDate | null;
+  expiryPrecision: ExpiryPrecision;
+  filledOn: LocalDate | null;
 }
 
 export interface AddResult {
   productId: Id;
+  /** The first line's batch and merge decision. */
   batchId: Id;
   merge: MergeDecision;
+  /** One entry per date, in order (a single-date add has one). */
+  lines: AddLineResult[];
   newProduct: boolean;
   coverLine:
     | { type: 'water' | 'food'; daysBefore: number | null; daysAfter: number | null; stockAfter: number; target: number; short: number; met: boolean }
@@ -556,6 +738,19 @@ export interface AddResult {
     | { type: 'unchanged' };
   askUsualPlace: boolean;
   firstDatedSave: boolean;
+  /**
+   * G 5: set when the chosen location is a bag. `homeCounts` is false for a bag whose
+   * `countsTowardHome` is off; the home cover line is then left out.
+   */
+  bagCover?: {
+    bagId: Id;
+    before: { coverHours: number | null; waterHours: number | null; foodHours: number | null; waterStock: number; foodStock: number; limiting: Array<'water' | 'food' | { petFood: PetType }> };
+    after: { coverHours: number | null; waterHours: number | null; foodHours: number | null; waterStock: number; foodStock: number; limiting: Array<'water' | 'food' | { petFood: PetType }> };
+    targetHours: number;
+    waterTarget: number;
+    foodTarget: number;
+    homeCounts: boolean;
+  } | null;
 }
 
 export type AddEvent =
@@ -569,6 +764,14 @@ export type AddEvent =
       lastQuantity?: number;
       /** `water`: the translated default name ("Jerrican 10 L"), shown until the user types. */
       defaultName?: string;
+      /** Go-bag G 8.5 rule 2: the location chosen before the flow starts (a bag). */
+      locationId?: Id;
+      /** `manual`: a name, category and checklist line given by a kit gap row. */
+      preset?: { name: string; categoryId: Id; essentialId: string };
+      /** Role of the starting category (known product, cache hint, preset). */
+      role?: CategoryRole | null;
+      /** A live label correction for the barcode (§3.7), overlaid on the cache values. */
+      correction?: LabelCorrection;
     }
   | { type: 'next' }
   | { type: 'back' }
@@ -576,7 +779,19 @@ export type AddEvent =
   | { type: 'jump'; to: AddStep }
   | { type: 'setName'; name: string }
   | { type: 'setContainerMl'; ml: number; defaultName?: string }
-  | { type: 'pickCategory'; categoryId: Id }
+  | { type: 'pickCategory'; categoryId: Id; role?: CategoryRole }
+  /** The check card changed its working copy (an edit or a fix). */
+  | { type: 'setLabel'; label: LabelDraft }
+  /** "Looks right" (`checked`), or "Skip for now"; advances. */
+  | { type: 'checkDone'; checked: boolean; label?: LabelDraft }
+  /** Rule R7 "Move to Food" on the check step. */
+  | { type: 'setCategory'; categoryId: Id; role: CategoryRole }
+  /** §6.1: the current date is finished, ask for the next one. */
+  | { type: 'addAnotherDate' }
+  /** §6.1: drop the current date and go back to the previous one's quantity. */
+  | { type: 'removeLine' }
+  /** §6.1: change the quantity of a finished date. */
+  | { type: 'editLine'; index: number }
   | { type: 'toggleExact' }
   /** `quick`: one of the quick rows (+6 mo, +1 yr, +2 yr), which never opens the day step. */
   | { type: 'pickMonth'; month: YearMonth; quick?: boolean }
@@ -617,6 +832,8 @@ export interface ExportFileV1 {
     batches: Batch[];
     stockEvents: StockEvent[];
     kitReviews: KitReview[];
+    /** Schema version 3 (label check). Older files have none; the lift adds an empty list. */
+    labelCorrections: LabelCorrection[];
   };
 }
 
@@ -632,6 +849,11 @@ export interface ImportPreview {
   conflicts: Array<{ productId: Id; name: string; reason: 'quantity' | 'details' | 'both' }>;
   /** True when this device has no inventory, so household and settings are restored too. */
   restoresSettings: boolean;
+  /**
+   * G 6 rule 4: bags matched by id whose settings Keep newest takes from the file ("Bag settings for
+   * Go-bag come from the file."). Absent when there are none.
+   */
+  bagSettings?: Array<{ locationId: Id; name: string | null; nameKey: string | null }>;
 }
 
 /* ------------------------------------------------------------------ */

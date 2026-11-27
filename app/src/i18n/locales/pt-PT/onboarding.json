@@ -80,5 +80,11 @@
     "imperial": "Imperial",
     "remindersNote": "Os lembretes são oferecidos mais tarde, quando guardar o primeiro artigo com data de validade.",
     "finish": "Concluir configuração"
+  },
+  "prefs": {
+    "goBag": {
+      "label": "Tem uma mochila de emergência?",
+      "sub": "Junta uma Mochila de emergência com um objetivo de 72 horas e a lista do kit."
+    }
   }
 }

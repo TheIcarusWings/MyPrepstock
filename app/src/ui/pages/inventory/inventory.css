@@ -225,6 +225,50 @@
   height: 44px;
 }
 
+/* A header with a photo tile (docs/design/photo-tiles.md): 16 above, the 56 px tile, 8 below. The
+   slot grows with the text; the list measures it. */
+.mp-inv-slot--tile {
+  height: auto;
+  min-height: 80px;
+}
+
+.mp-inv-sec.mp-inv-sec--tile {
+  box-sizing: border-box;
+  height: auto;
+  min-height: 80px;
+  padding: 16px 32px 8px;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: inherit;
+}
+
+.mp-inv-sec__txt {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  font: inherit;
+}
+
+.mp-inv-sec__name {
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
+  font-weight: 600;
+  color: var(--mp-ink);
+  overflow-wrap: anywhere;
+}
+
+.mp-inv-sec.mp-inv-sec--tile .mp-inv-sum {
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
+  font-weight: 400;
+  color: var(--mp-ink2);
+  text-align: start;
+}
+
 .mp-inv-sec {
   margin: 0;
   height: 100%;
@@ -336,6 +380,26 @@
 .mp-inv-dt {
   /* Quantity, volume and place: wraps rather than cutting (longer languages, T31). */
   min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* label-check.md §6.4 (artboard 64): "3 dates · first Mar 2028" with a stacked-pack icon. */
+.mp-inv-dates-ic {
+  display: inline-block;
+  vertical-align: -2px;
+  margin-right: 4px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* It wraps inside the column the badge sets and never widens the table (desktop-web.md §2 rule 4). */
+.mp-tbl__dates {
+  display: block;
+  margin-top: 4px;
+  white-space: normal;
   overflow-wrap: anywhere;
 }
 
@@ -615,4 +679,21 @@
   width: 24px;
   height: 24px;
   background: var(--mp-onpine);
+}
+
+/* ---- go-bag scope (docs/design/go-bag.md G 8.4) ---- */
+.mp-inv-baglink {
+  padding: 0 0 12px;
+}
+
+.mp-inv-bagic {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }

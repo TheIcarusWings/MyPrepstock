@@ -36,8 +36,8 @@ export interface ReadyState {
 }
 
 export interface BootOptions extends StartServicesOptions {
-  /** `?seed=sample` (development and test builds only). */
-  seed?: 'sample';
+  /** `?seed=sample`, `?seed=bag` or `?seed=store` (development and test builds only). */
+  seed?: 'sample' | 'bag' | 'store';
   /** `?lang=de` (development and test builds only): stored as settings.language at start-up. */
   lang?: Language;
   /** Tests replace phase 2. */
@@ -53,9 +53,9 @@ export async function bootApp(base: BaseServices, options: BootOptions = {}): Pr
   if (started.status !== 'ok') return { kind: 'error', error: started.status };
 
   // Written out (not flagsEnabled()) so a production build drops the import and the fixture.
-  if ((import.meta.env.DEV || import.meta.env.VITE_TEST_FLAGS === '1') && seed === 'sample') {
+  if ((import.meta.env.DEV || import.meta.env.VITE_TEST_FLAGS === '1') && seed) {
     const { loadSampleHousehold } = await import('./devSeed');
-    await loadSampleHousehold();
+    await loadSampleHousehold(seed, lang);
   }
   if ((import.meta.env.DEV || import.meta.env.VITE_TEST_FLAGS === '1') && lang) {
     await started.services.repositories.settings.update({ language: lang });

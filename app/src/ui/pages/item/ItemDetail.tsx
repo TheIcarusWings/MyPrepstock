@@ -3,10 +3,16 @@
 // product, its batches in use order and its History live (11.1), and writes only through the
 // operations (11.3): "Use 1 bottle" is `useStock`, Undo is `undo`. Render it inside an IonPage.
 import { IonButton, IonButtons, IonContent, IonHeader, IonToolbar } from '@ionic/react';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react';
+import { withNamespaces } from '../../../i18n';
+import { liveBags } from '../../../domain/bag';
+import { isCheckRole, needsCheck } from '../../../domain/labelCheck';
+import { locationName } from './format';
 import { useTranslation } from 'react-i18next';
-import { formatNumber } from '../../../i18n/format';
+import { formatDate, formatNumber } from '../../../i18n/format';
 import type { Batch, Id } from '../../../domain/types';
+import { ImageSlot } from '../../illustrations/ImageSlot';
+import { productIllustration } from '../../illustrations/registry';
 import { UndoToast } from '../../components/UndoToast';
 import { useInventory } from '../../hooks/useInventory';
 import { useOperations } from '../../hooks/useOperations';
@@ -17,9 +23,12 @@ import { getAppMode } from '../../theme/mode';
 import { BatchList } from './BatchList';
 import { BatchSheet, type BatchOutcome } from './BatchSheet';
 import { DetailsGroup } from './DetailsGroup';
-import { EditProductSheet } from './EditProductSheet';
-import { categoryName, unitName } from './format';
+import { EditProductSheet, type EditFocus } from './EditProductSheet';
+import type { MissingDetail } from '../../../domain/product';
+import { categoryName, dateByPrecision, quantityText, unitName } from './format';
 import { HistoryGroup } from './HistoryGroup';
+import { LabelSection } from './LabelSection';
+import { UseFromSheet } from './UseFromSheet';
 import { ItemIcon } from './icons';
 import { buildItemModel } from './model';
 import { ItemTiles, type WasValues } from './ItemTiles';
@@ -27,12 +36,29 @@ import { SuggestionCard } from './SuggestionCard';
 import { UseCard } from './UseCard';
 import './ItemPage.css';
 
+const MoveSheet = lazy(() => withNamespaces(['settings'], () => import('../settings/MoveSheet')));
+
 export interface ItemDetailProps {
   productId: Id;
   onBack(): void;
   /** Opens the add flow as `known` for this product (routes.ts `addBatchPath`). */
   onAddBatch(productId: Id): void;
   onOpenProduct(productId: Id): void;
+  /**
+   * The desktop detail pane (docs/design/desktop-web.md §4.2 rule 5): Close instead of Back, the
+   * title is an `<h2>` that takes focus, and the keyboard shortcuts reach Edit and Use.
+   */
+  pane?: {
+    closeLabel: string;
+    headingRef?: Ref<HTMLHeadingElement>;
+    actionsRef?: Ref<ItemDetailActions>;
+  };
+}
+
+/** What the desktop shortcuts `E` and `U` do on the open item. */
+export interface ItemDetailActions {
+  edit(): void;
+  useOne(): void;
 }
 
 interface ToastState {
@@ -44,7 +70,7 @@ interface ToastState {
   was: WasValues | null;
 }
 
-export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: ItemDetailProps) {
+export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, pane }: ItemDetailProps) {
   const { t } = useTranslation('item');
   const { t: tc } = useTranslation();
   const mode = getAppMode();
@@ -59,9 +85,15 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState<ToastState | null>(null);
   const [editOpen, setEditOpen] = useState(false);
+  /** The field Edit opens on when it was opened from "Not counted". */
+  const [editFocus, setEditFocus] = useState<EditFocus | null>(null);
   // The batch being edited, as it was when its row was tapped: the sheet keeps its values even if
   // the batch changes underneath it.
   const [editing, setEditing] = useState<Batch | null>(null);
+  /** Go-bag G 8.6: the batch of "Move to a bag…". */
+  const [moving, setMoving] = useState<Id | null>(null);
+  /** label-check.md §6.2: the "Use from another batch" sheet. */
+  const [useFrom, setUseFrom] = useState(false);
   const toastSeq = useRef(0);
 
   const showToast = useCallback((next: Omit<ToastState, 'id'>) => {
@@ -88,7 +120,40 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
     [product, order, inventory, category, today],
   );
 
-  const header = (
+  // Desktop shortcuts (E, U): the latest `use` is read through a ref, so the handle stays stable.
+  const useLatest = useRef<() => void>(() => undefined);
+  useImperativeHandle(
+    pane?.actionsRef,
+    () => ({
+      edit: () => setEditOpen(true),
+      useOne: () => useLatest.current(),
+    }),
+    [],
+  );
+
+  const header = pane ? (
+    <IonHeader className={`mp-item__header mp-item__header--${mode} mp-item__header--pane`} translucent={false}>
+      <IonToolbar>
+        {product && (
+          <IonButtons slot="start">
+            <IonButton
+              onClick={() => setEditOpen(true)}
+              aria-label={t('header.edit.a11y')}
+              data-testid="item-edit"
+            >
+              {t('header.edit.label')}
+              <kbd className="mp-key" aria-hidden="true">E</kbd>
+            </IonButton>
+          </IonButtons>
+        )}
+        <IonButtons slot="end">
+          <IonButton onClick={onBack} aria-label={pane.closeLabel} data-testid="item-close">
+            <ItemIcon name="close" size={22} />
+          </IonButton>
+        </IonButtons>
+      </IonToolbar>
+    </IonHeader>
+  ) : (
     <IonHeader className={`mp-item__header mp-item__header--${mode}`} translucent={false}>
       <IonToolbar>
         <IonButtons slot="start">
@@ -100,7 +165,10 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
         {product && (
           <IonButtons slot="end">
             <IonButton
-              onClick={() => setEditOpen(true)}
+              onClick={() => {
+                setEditFocus(null);
+                setEditOpen(true);
+              }}
               aria-label={t('header.edit.a11y')}
               data-testid="item-edit"
             >
@@ -153,6 +221,8 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
     subtitleParts.push(t('subtitle.kcalEach', { kcal: formatNumber(model.perUnit) }));
 
   const fail = () => showToast({ message: t('toast.saveFailed'), groupId: null, was: null });
+  const batchDate = (b: Batch): string =>
+    b.filledOn !== null ? t('batches.filledShort', { date: formatDate(b.filledOn) }) : b.expiryDate === null ? t('batches.noExpiry') : dateByPrecision(b.expiryDate, b.expiryPrecision);
 
   const use = async () => {
     if (busy || model.total < 1) return;
@@ -173,6 +243,44 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
     }
   };
 
+  useLatest.current = () => {
+    setAmount(1);
+    void (async () => {
+      if (busy || model.total < 1) return;
+      const was: WasValues = { total: model.total, counted: model.counted };
+      setBusy(true);
+      try {
+        const groupId = await ops.useStock(p.id, 1);
+        showToast({ message: t('toast.used', { quantity: formatNumber(1), name: p.name }), groupId, was });
+      } catch {
+        fail();
+      } finally {
+        setBusy(false);
+      }
+    })();
+  };
+
+  /** §6.2: one tap on a batch row's "Use", or the sheet's choice: exactly that batch, with Undo. */
+  const takeFromBatch = async (batchId: Id, n: number) => {
+    if (busy) return;
+    const row = model.rows.find((r) => r.batch.id === batchId);
+    if (!row) return;
+    const was: WasValues = { total: model.total, counted: model.counted };
+    setBusy(true);
+    try {
+      const groupId = await ops.useStock(p.id, n, { batchId });
+      showToast({
+        message: t('toast.usedFrom', { quantity: quantityText(p, n), date: batchDate(row.batch) }),
+        groupId,
+        was,
+      });
+    } catch {
+      fail();
+    } finally {
+      setBusy(false);
+    }
+  };
+
   const undo = async (groupId: Id) => {
     try {
       const result = await ops.undo(groupId);
@@ -181,6 +289,12 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
     } catch {
       fail();
     }
+  };
+
+  const FOCUS: Record<MissingDetail, EditFocus> = { mass: 'massG', volume: 'volumeMl', kcal: 'kcalPerUnit' };
+  const fix = (missing: MissingDetail) => {
+    setEditFocus(FOCUS[missing]);
+    setEditOpen(true);
   };
 
   const onBatchDone = (outcome: BatchOutcome) => {
@@ -194,12 +308,26 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
       {header}
       <IonContent className="mp-item__content" data-testid="item-content">
         <div className={`mp-item mp-item--${mode}`}>
-          <div className="mp-item__titles">
-            <h1 className="mp-item__title">{p.name}</h1>
-            <p className="mp-item__subtitle">{subtitleParts.join(' · ')}</p>
+          <div className="mp-item__head">
+            <ImageSlot
+              id={productIllustration(p, model.category)}
+              size={pane ? 'tileL' : 'tile'}
+              photo
+              decorative
+            />
+            <div className="mp-item__titles">
+              {pane ? (
+                <h2 className="mp-item__title" tabIndex={-1} ref={pane.headingRef} data-testid="pane-heading">
+                  {p.name}
+                </h2>
+              ) : (
+                <h1 className="mp-item__title">{p.name}</h1>
+              )}
+              <p className="mp-item__subtitle">{subtitleParts.join(' · ')}</p>
+            </div>
           </div>
 
-          <ItemTiles model={model} system={system} was={toast?.was ?? null} />
+          <ItemTiles model={model} system={system} was={toast?.was ?? null} onFix={fix} />
 
           {p.suggestionState === 'available' && <SuggestionCard product={p} system={system} />}
 
@@ -212,6 +340,7 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
               busy={busy}
               onAmount={setAmount}
               onUse={() => void use()}
+              onUseFromAnother={model.rows.length > 1 ? () => setUseFrom(true) : undefined}
             />
           )}
 
@@ -221,6 +350,9 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
             system={system}
             onEdit={(id) => setEditing(model.rows.find((r) => r.batch.id === id)?.batch ?? null)}
             onAdd={() => onAddBatch(p.id)}
+            onUseOne={(id) => void takeFromBatch(id, 1)}
+            busy={busy}
+            today={today}
           />
 
           <DetailsGroup
@@ -229,6 +361,19 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
             locations={locations}
             attribution={off.attribution}
             onOpenAttribution={(url) => void platform.openExternal(url)}
+            onFix={fix}
+            notChecked={needsCheck(p, model.role)}
+            label={
+              isCheckRole(model.role) && p.kind !== 'waterContainer' ? (
+                <LabelSection
+                  product={p}
+                  role={model.role}
+                  system={system}
+                  onOpenExternal={(url) => void platform.openExternal(url)}
+                  onFailed={fail}
+                />
+              ) : undefined
+            }
           />
 
           <HistoryGroup events={product.events} product={p} locations={locations} />
@@ -252,11 +397,24 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
         locations={locations}
         products={products}
         settings={settings}
+        focus={editFocus}
         onClose={() => setEditOpen(false)}
         onSaved={() => setEditOpen(false)}
         onOpenProduct={(id) => {
           setEditOpen(false);
           onOpenProduct(id);
+        }}
+      />
+
+      <UseFromSheet
+        open={useFrom}
+        model={model}
+        locations={locations}
+        busy={busy}
+        onClose={() => setUseFrom(false)}
+        onUse={(batchId, n) => {
+          setUseFrom(false);
+          void takeFromBatch(batchId, n);
         }}
       />
 
@@ -267,7 +425,29 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct }: Ite
         today={today}
         onClose={() => setEditing(null)}
         onDone={onBatchDone}
+        onMoveToBag={(batchId) => {
+          setEditing(null);
+          setMoving(batchId);
+        }}
       />
+      {moving && inventory && (() => {
+        const from = inventory.batches.find((b) => b.id === moving)?.locationId;
+        const bag = liveBags(inventory.locations).find((l) => l.id !== from);
+        return bag ? (
+          <Suspense fallback={null}>
+            <MoveSheet
+              bagId={bag.id}
+              preselectBatchId={moving}
+              onClose={() => setMoving(null)}
+              onMoved={(groupId, count, into) => {
+                setMoving(null);
+                const place = inventory.locations.find((l) => l.id === into);
+                showToast({ message: tc('bag.moved', { count, bag: place ? locationName(place) : '' }), groupId, was: null });
+              }}
+            />
+          </Suspense>
+        ) : null;
+      })()}
     </>
   );
 }

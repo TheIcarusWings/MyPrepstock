@@ -1,0 +1,321 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* The desktop web layout's shell rules (docs/design/desktop-web.md §2, §3, §7, §8). The breakpoints
+   are those of ui/hooks/useLayout.ts:
+     compact   < 768 wide, or < 500 high, or a native build   (no attribute: none of these rules apply)
+     medium    768–1023    rail 72 px, one column (max 720)
+     expanded  1024–1279   rail 72 px, master–detail (pane 372)
+     wide      >= 1280     sidebar 248 px, master–detail (pane 400); content capped, centred up to 2560
+   Every rule is scoped under `:root[data-layout]`, which AppShell sets only on the web and only when
+   the layout is not compact, so the phone layout and the native apps never match one. The desktop
+   chunk's own stylesheet (ui/desktop/desktop.css) holds the page layouts. */
+
+:root[data-layout] {
+  --mp-nav-w: 72px;
+  --mp-pane-w: 372px;
+  --mp-desk-gutter: 20px;
+}
+
+:root[data-layout='wide'] {
+  --mp-nav-w: 248px;
+  --mp-pane-w: 400px;
+  --mp-desk-gutter: 32px;
+}
+
+/* The tab pages sit right of the navigation; the bar stays mounted (Ionic's tab routing needs it)
+   but is not shown. */
+:root[data-layout] .ion-page.mp-tabs {
+  left: var(--mp-nav-w);
+}
+
+:root[data-layout] .mp-tabs ion-tab-bar {
+  display: none;
+}
+
+/* The phone's "+" in the Inventory toolbar: the sidebar's primary action replaces it (§3.6). */
+:root[data-layout] [data-testid='inventory-add'] {
+  display: none;
+}
+
+/* §7.1: a visible focus ring on every interactive element, in both themes. */
+:root[data-layout] :focus-visible {
+  outline: 2px solid var(--mp-pine);
+  outline-offset: 2px;
+}
+
+:root[data-layout] ion-button,
+:root[data-layout] ion-item {
+  --ion-focus-ring: var(--mp-pine);
+}
+
+/* §8: pointer cursor on everything clickable; text stays selectable. */
+:root[data-layout] button:not(:disabled),
+:root[data-layout] [role='button'],
+:root[data-layout] a[href] {
+  cursor: pointer;
+}
+
+:root[data-layout] button:disabled {
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------- content widths (§2 rule 2) */
+/* medium: the phone pages, one column of at most 720 px, centred. */
+:root[data-layout='medium'] .mp-tabs .ion-page:not(.mp-desk-page) ion-content {
+  --padding-start: max(0px, calc((100% - 720px) / 2));
+  --padding-end: max(0px, calc((100% - 720px) / 2));
+}
+
+/* The page title in the content (§3.6), shared by every tab root. */
+:root[data-layout] .mp-desk-page ion-content {
+  --padding-start: var(--mp-desk-gutter);
+  --padding-end: var(--mp-desk-gutter);
+  --background: var(--mp-bg);
+}
+
+:root[data-layout] .mp-desk-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding: 22px 0 18px;
+}
+
+:root[data-layout] .mp-desk-head__titles {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+:root[data-layout] .mp-desk-head__title {
+  margin: 0;
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--mp-ink);
+  overflow-wrap: anywhere;
+}
+
+:root[data-layout] .mp-desk-head__title:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ---------------------------------------------------------------- Dashboard grid (§4.1) */
+:root[data-layout] .mp-dash--desk {
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-bottom: 32px;
+}
+
+:root[data-layout] .mp-dash--desk .mp-dash__sub {
+  padding: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+:root[data-layout] .mp-dash__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+:root[data-layout] .mp-dash__grid > * {
+  grid-column: span 12;
+  min-width: 0;
+}
+
+:root[data-layout] .mp-dash__grid .mp-grp {
+  margin: 0;
+}
+
+:root[data-layout] .mp-dash__grid .mp-sec {
+  padding: 0 4px 8px;
+}
+
+/* The coverage card speaks for itself beside the readiness card; its heading stays for screen
+   readers, so both cards line up at the top. */
+:root[data-layout] .mp-dash__blk--coverage > .mp-sec {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:root[data-layout] .mp-dash__grid .mp-dash__ready {
+  align-self: stretch;
+}
+
+:root[data-layout] .mp-dash__blk--reminders:has(section[hidden]) {
+  display: none;
+}
+
+:root[data-layout] .mp-dash__grid > .mp-dash__ready {
+  order: 1;
+}
+
+:root[data-layout] .mp-dash__blk--coverage {
+  order: 2;
+}
+
+/* Reminders: the full width, above the bottom row (§4.1). */
+:root[data-layout] .mp-dash__blk--reminders {
+  order: 3;
+}
+
+:root[data-layout] .mp-dash__blk--gaps,
+:root[data-layout] .mp-dash__blk--expiring {
+  order: 4;
+}
+
+:root[data-layout='wide'] .mp-dash__grid > .mp-dash__ready {
+  grid-column: span 5;
+}
+
+:root[data-layout='wide'] .mp-dash__blk--coverage {
+  grid-column: span 7;
+}
+
+:root[data-layout='wide'] .mp-dash__blk--gaps,
+:root[data-layout='wide'] .mp-dash__blk--expiring {
+  grid-column: span 6;
+}
+
+:root[data-layout='expanded'] .mp-dash__grid > .mp-dash__ready,
+:root[data-layout='expanded'] .mp-dash__blk--coverage,
+:root[data-layout='expanded'] .mp-dash__blk--gaps,
+:root[data-layout='expanded'] .mp-dash__blk--expiring {
+  grid-column: span 6;
+}
+
+/* Empty state: the readiness card with its photo, and targets and ways to start beside it. */
+:root[data-layout='wide'] .mp-dash__grid--empty > .mp-dash__ready,
+:root[data-layout='expanded'] .mp-dash__grid--empty > .mp-dash__ready {
+  grid-column: span 7;
+}
+
+:root[data-layout='wide'] .mp-dash__grid--empty > .mp-dash__blk--side,
+:root[data-layout='expanded'] .mp-dash__grid--empty > .mp-dash__blk--side {
+  grid-column: span 5;
+}
+
+:root[data-layout] .mp-dash__grid--empty > .mp-dash__blk--side {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+:root[data-layout] .mp-dash__grid--empty .mp-dash__start {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------------------------------------------------------------- Welcome and onboarding (§4.7) */
+:root[data-layout] .mp-onb-desk {
+  box-sizing: border-box;
+  min-height: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: 48px var(--mp-desk-gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  gap: 72px;
+  align-items: center;
+}
+
+:root[data-layout] .mp-onb-desk__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-width: 0;
+}
+
+:root[data-layout] .mp-onb-desk .mp-onb-brand,
+:root[data-layout] .mp-onb-desk .mp-onb-pitch,
+:root[data-layout] .mp-onb-desk .mp-onb-promises {
+  padding: 0;
+  margin: 0;
+}
+
+:root[data-layout] .mp-onb-desk .mp-onb-pitch h1 {
+  margin: 0;
+  font-size: 44px;
+  line-height: 50px;
+  letter-spacing: -0.8px;
+}
+
+:root[data-layout] .mp-onb-desk .mp-onb-pitch p {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 18px;
+  line-height: 27px;
+}
+
+:root[data-layout] .mp-onb-desk__start {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+:root[data-layout] .mp-onb-desk__start .mp-onb-btn {
+  width: auto;
+  min-width: 240px;
+}
+
+:root[data-layout] .mp-onb-desk__start .mp-onb-caption {
+  text-align: left;
+  margin: 0;
+}
+
+:root[data-layout] .mp-onb-desk__hero {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+/* Under 1024 the photo goes above the headline. */
+:root[data-layout='medium'] .mp-onb-desk {
+  grid-template-columns: minmax(0, 560px);
+  justify-content: center;
+  gap: 32px;
+}
+
+:root[data-layout='medium'] .mp-onb-desk__hero {
+  order: -1;
+}
+
+:root[data-layout='medium'] .mp-onb-desk__hero .mp-slot--portrait {
+  max-width: 320px;
+}
+
+/* Household and Preferences: one centred column of 560 px; the button at the column's end. */
+:root[data-layout] .mp-onb-page .mp-onb:not(.mp-set):not(.mp-onb-welcome) {
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+:root[data-layout] .mp-onb-page .mp-onb-bar:not(.mp-onb-bar--welcome) {
+  background: var(--mp-bg);
+  border-top: 0;
+  align-items: flex-end;
+  padding-inline: max(16px, calc((100% - 560px) / 2));
+}
+
+:root[data-layout] .mp-onb-page .mp-onb-bar:not(.mp-onb-bar--welcome) .mp-onb-btn {
+  width: auto;
+  min-width: 240px;
+}
+
+/* §7.11: no page-push animation between sections when not compact. */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-layout] .mp-pane {
+    animation: none;
+  }
+}

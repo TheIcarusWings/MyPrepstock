@@ -39,6 +39,11 @@ export function placeholdersToCreate(
       petType: null,
       essentialId: item.id,
       notes: null,
+      sizeSource: null,
+      energySource: null,
+      massKind: null,
+      checkedAt: null,
+      dismissedFlags: [],
     }));
 }
 

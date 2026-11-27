@@ -13,16 +13,20 @@ import {
   IonToolbar,
   useIonRouter,
 } from '@ionic/react';
-import { Fragment, useCallback, useMemo, useRef, useState } from 'react';
+import { Fragment, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Id } from '../../../domain/types';
 import { formatDate, formatNumber, formatQuantity } from '../../../i18n/format';
-import { addBatchPath, inventoryItemPath, ROUTES } from '../../../routes';
+import { inventoryItemPath, ROUTES } from '../../../routes';
 import { UndoToast } from '../../components/UndoToast';
 import { ImageSlot } from '../../illustrations/ImageSlot';
-import { useSettings } from '../../hooks/useInventory';
-import { useOperations } from '../../hooks/useOperations';
-import { useDueList, type DueEntry } from '../../hooks/useReadiness';
+import { useInventory, useSettings } from '../../hooks/useInventory';
+import { scopeDueList, useBags, useDueList, type DueEntry } from '../../hooks/useReadiness';
+import { useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
+import { isBagLocation, scopeParam } from '../../../domain/bag';
+import { ScopeControl } from '../../components/ScopeControl';
+import { applyScopeQuery, useListScope } from '../../hooks/useScope';
 import { getAppMode } from '../../theme/mode';
 import { displayName, volumeText } from '../inventory/names';
 import { ActionMenu } from './ActionMenu';
@@ -33,42 +37,39 @@ import {
   nextDueDate,
   productTotals,
   type OrderMode,
-  type RowAction,
   type Section,
 } from './model';
+import { useExpiringActions, type UndoTarget } from './useExpiringActions';
 import './expiring.css';
-
-/** What Undo does for the toast that is up; `null` = a plain notice. */
-type UndoTarget =
-  | { kind: 'group'; groupId: Id }
-  | { kind: 'snooze'; batchId: Id; previousSnoozedUntil: string | null };
-
-interface ToastState {
-  id: number;
-  message: string;
-  undo: UndoTarget | null;
-}
 
 export default function ExpiringScreen() {
   const { t } = useTranslation('expiring');
   const { t: tc } = useTranslation();
   const mode = getAppMode();
   const router = useIonRouter();
-  const ops = useOperations();
-  const due = useDueList();
+  const allDue = useDueList();
   const settings = useSettings();
+  const inventory = useInventory();
+  const bags = useBags();
+  // Go-bag G 8.4: `?scope=bag:<id>` (a reminder whose batches are all in one bag) opens that scope.
+  const { search } = useLocation();
+  useEffect(() => {
+    applyScopeQuery('expiring', search);
+  }, [search]);
+  const [scope, setScope] = useListScope('expiring', inventory?.locations);
+  const due = useMemo(
+    () => (allDue && inventory ? scopeDueList(allDue, scope, inventory.locations) : allDue),
+    [allDue, inventory, scope],
+  );
+  const locById = useMemo(() => new Map((inventory?.locations ?? []).map((l) => [l.id, l])), [inventory]);
 
   const [order, setOrder] = useState<OrderMode>('urgency');
   const [revealed, setRevealed] = useState<Id | null>(null);
   const [menu, setMenu] = useState<Id | null>(null);
-  const [toast, setToast] = useState<ToastState | null>(null);
-  const toastSeq = useRef(0);
-  const busy = useRef(false);
-
-  const showToast = useCallback((message: string, undo: UndoTarget | null) => {
-    toastSeq.current += 1;
-    setToast({ id: toastSeq.current, message, undo });
-  }, []);
+  const { toast, setToast, act, undo } = useExpiringActions(() => {
+    setMenu(null);
+    setRevealed(null);
+  });
 
   const thresholds = settings?.alertThresholds;
   const sections = useMemo(
@@ -86,69 +87,15 @@ export default function ExpiringScreen() {
       ? t('row.selfFilled', { name: entry.product.name })
       : entry.product.name;
 
-  const act = useCallback(
-    async (entry: DueEntry, action: RowAction) => {
-      if (busy.current) return;
-      busy.current = true;
-      setMenu(null);
-      setRevealed(null);
-      const { batch, product } = entry;
-      const quantity = formatNumber(batch.quantity);
-      const name = product.name;
-      try {
-        const result = await ops.expiringAction(batch.id, action);
-        const undo: UndoTarget =
-          result.kind === 'group'
-            ? { kind: 'group', groupId: result.groupId }
-            : {
-                kind: 'snooze',
-                batchId: result.batchId,
-                previousSnoozedUntil: result.previousSnoozedUntil,
-              };
-        const message =
-          action === 'used'
-            ? t('toast.used', { quantity, name })
-            : action === 'replaced'
-              ? t('toast.replaced', { quantity, name })
-              : action === 'donate'
-                ? t('toast.donated', { quantity, name })
-                : action === 'refilled'
-                  ? t('toast.refilled', { name })
-                  : t('toast.snoozed', { name });
-        showToast(message, undo);
-        // Replaced: the add flow opens for the same product so the new stock gets its date.
-        if (action === 'replaced') router.push(addBatchPath(product.id));
-      } catch {
-        showToast(t('toast.failed'), null);
-      } finally {
-        busy.current = false;
-      }
-    },
-    [ops, router, showToast, t],
-  );
-
-  const undo = async (target: UndoTarget) => {
-    setToast(null);
-    try {
-      if (target.kind === 'group') {
-        const result = await ops.undo(target.groupId);
-        if (!result.ok) showToast(t('toast.undoFailed'), null); // E6
-      } else {
-        const ok = await ops.undoSnooze(target.batchId, target.previousSnoozedUntil);
-        if (!ok) showToast(t('toast.undoFailed'), null);
-      }
-    } catch {
-      showToast(t('toast.undoFailed'), null);
-    }
-  };
-
   const open = useCallback((path: string) => router.push(path), [router]);
   const system = settings?.unitSystem ?? 'metric';
   const months = settings?.waterRotationMonths ?? 6;
 
+  // Under All, a bag batch shows its bag as a tag instead of the plain place name.
+  const tagged = (entry: DueEntry) => scope.kind === 'all' && isBagLocation(locById.get(entry.batch.locationId));
   const detailOf = (entry: DueEntry): { detail: string; fill: string | null } => {
     const { batch, product, location } = entry;
-    const place = location ? displayName('locations', location) : '';
+    const place = location && !tagged(entry) ? displayName('locations', location) : '';
     const unit = (n: number) => formatQuantity(n, product.unit, product.unitLabel);
     if (product.kind === 'waterContainer') {
       const parts = [unit(batch.quantity)];
@@ -178,6 +125,11 @@ export default function ExpiringScreen() {
         name={rowName(entry)}
         detail={detail}
         fillLine={fill}
+        bagTag={
+          tagged(entry) && entry.location
+            ? { name: displayName('locations', entry.location), label: t('row.bagTag.a11y', { bag: displayName('locations', entry.location) }) }
+            : null
+        }
         selfFilled={selfFilled}
         revealed={revealed === entry.batch.id}
         onReveal={(openRow) => setRevealed(openRow ? entry.batch.id : null)}
@@ -239,6 +191,23 @@ export default function ExpiringScreen() {
               <p className="mp-exp-count mp-num" data-testid="expiring-count">
                 {t('header', { count: toAct, days: settings.alertThresholds[0].days })}
               </p>
+            )}
+
+            {(bags?.length ?? 0) > 0 && bags && (
+              <ScopeControl
+                testId="expiring-scope"
+                label={tc('scope.listA11y')}
+                fixed={[
+                  { value: 'all', label: tc('scope.all') },
+                  { value: 'home', label: tc('scope.atHome') },
+                ]}
+                bags={bags.map((b) => ({ value: scopeParam({ kind: 'bag', bagId: b.id }), label: displayName('locations', b) }))}
+                value={scopeParam(scope)}
+                onChange={(v) => setScope(v.startsWith('bag:') ? { kind: 'bag', bagId: v.slice(4) } : v === 'home' ? { kind: 'home' } : { kind: 'all' })}
+                moreLabel={tc('scope.bags')}
+                pickTitle={tc('scope.pick.title')}
+                cancelLabel={tc('actions.cancel')}
+              />
             )}
 
             {hasBatches && (

@@ -37,5 +37,31 @@
   },
   "language": {
     "untranslated": "(sin traducir)"
+  },
+  "bag": {
+    "icon": {
+      "a11y": "Mochila"
+    },
+    "target": {
+      "hours": "{count} h",
+      "days": "{count, plural, one {# día} other {# días}}"
+    },
+    "type": {
+      "home": "Mochila en casa",
+      "car": "Kit del coche"
+    },
+    "counted": "Cuenta en casa",
+    "notCounted": "No cuenta en casa",
+    "moved": "{count, plural, one {# artículo movido a {bag}} other {# artículos movidos a {bag}}}"
+  },
+  "scope": {
+    "atHome": "En casa",
+    "all": "Todo",
+    "bags": "Mochilas",
+    "pick": {
+      "title": "Mostrar"
+    },
+    "a11y": "Mostrar la preparación de",
+    "listA11y": "Mostrar artículos de"
   }
 }

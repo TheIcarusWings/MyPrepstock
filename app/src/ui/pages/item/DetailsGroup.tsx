@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Details, the Open Food Facts line and Notes (artboard Item-Detail). A row that does not apply is
 // not drawn: no energy row for water, no barcode row without a barcode, no notes group without notes.
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { MissingDetail } from '../../../domain/product';
 import { getPreset } from '../../../presets';
 import i18n from '../../../i18n';
 import { formatNumber, unitSymbol } from '../../../i18n/format';
@@ -25,12 +27,24 @@ export function DetailsGroup({
   locations,
   attribution,
   onOpenAttribution,
+  onFix,
+  label,
+  notChecked = false,
 }: {
   model: ItemModel;
   settings: Settings;
   locations: readonly Location[];
   attribution: OffAttribution;
   onOpenAttribution(url: string): void;
+  /** A row under it, "Add the weight to count it", opens Edit on that field. */
+  onFix?(missing: MissingDetail): void;
+  /**
+   * label-check.md §3.6: the check card (size and energy with their sources) heads the section; the
+   * plain Size and Energy rows are then left out.
+   */
+  label?: ReactNode;
+  /** "Not checked yet" next to the title (§3.6). */
+  notChecked?: boolean;
 }) {
   const { t } = useTranslation('item');
   const { product, category, role, perUnit } = model;
@@ -56,7 +70,7 @@ export function DetailsGroup({
     });
 
   const size =
-    role === 'water' || role === 'petFood'
+    label || role === 'water' || role === 'petFood'
       ? null
       : [
           product.volumeMl !== null ? volumeText(product.volumeMl, system) : null,
@@ -66,7 +80,7 @@ export function DetailsGroup({
           .join(' · ') || null;
 
   const usual = locations.find((l) => l.id === product.usualLocationId);
-  const showEnergy = product.kcalPer100 !== null && product.kcalBasis !== null && role !== 'water';
+  const showEnergy = !label && product.kcalPer100 !== null && product.kcalBasis !== null && role !== 'water';
   const rule =
     role === 'water'
       ? product.kind === 'waterContainer'
@@ -80,8 +94,16 @@ export function DetailsGroup({
 
   return (
     <>
-      <h2 className="mp-item__sec">{t('details.title')}</h2>
-      <div className="mp-item__grp" data-testid="details">
+      <h2 className="mp-item__sec mp-item__sec--badge">
+        <span>{t('details.title')}</span>
+        {notChecked && (
+          <span className="mp-item__badge mp-item__badge--todo" data-testid="not-checked">
+            {t('details.notChecked')}
+          </span>
+        )}
+      </h2>
+      {label}
+      <div className={`mp-item__grp${label ? ' mp-item__grp--after-label' : ''}`} data-testid="details">
         {product.barcode !== null && (
           <div className="mp-item__row mp-item__row--static">
             <span className="mp-item__t mp-item__grow">{t('details.barcode')}</span>
@@ -99,6 +121,16 @@ export function DetailsGroup({
           <span className="mp-item__t mp-item__grow">{t('details.countsToward')}</span>
           <span className="mp-item__v mp-item__num">{countsToward}</span>
         </div>
+        {perUnit === null && model.missing !== null && onFix && (
+          <button
+            type="button"
+            className="mp-item__row mp-item__row--action"
+            data-testid="counts-fix"
+            onClick={() => onFix(model.missing as MissingDetail)}
+          >
+            <span className="mp-item__t">{t(`details.counts.add.${model.missing}`)}</span>
+          </button>
+        )}
         {size !== null && (
           <div className="mp-item__row mp-item__row--static">
             <span className="mp-item__t mp-item__grow">{t('details.size')}</span>

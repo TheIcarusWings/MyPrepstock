@@ -877,3 +877,110 @@
   color: var(--mp-pined);
   font-size: calc(15 * var(--mp-px));
 }
+
+/* ---- several dates in one add (docs/design/label-check.md §6.1, canvas artboards 59, 60) ---- */
+.mp-add__sec {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 18px 32px 6px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
+  font-weight: 600;
+  color: var(--mp-ink2);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.mp-add__sec > .mp-add__num {
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.mp-add__group--flush {
+  margin-top: 0;
+}
+
+.mp-add__row--line {
+  min-height: 52px;
+  color: var(--mp-ink);
+  font: inherit;
+}
+
+.mp-add__row--add {
+  color: var(--mp-pine);
+  min-height: 48px;
+  font: inherit;
+  font-size: calc(17 * var(--mp-px));
+}
+
+.mp-add__row--add svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  flex: none;
+}
+
+.mp-add__grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.mp-add__v--strong {
+  color: var(--mp-ink);
+  font-weight: 600;
+}
+
+.mp-add__tx--danger {
+  color: var(--mp-danger);
+  min-width: 44px;
+  padding-right: 0;
+}
+
+.mp-add__add-date {
+  align-self: center;
+  color: var(--mp-pine);
+}
+
+/* Saved with several dates: one row per date (artboard 60) */
+.mp-add__row--saved-line {
+  min-height: 64px;
+}
+
+/* the found sheet's numbers and "Using your correction" (label-check.md §3.7, artboard 54) */
+.mp-add__found-numbers {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mp-add__found-numbers strong {
+  font-size: calc(17 * var(--mp-px));
+  font-weight: 600;
+}
+
+.mp-add__found-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* ---- go-bag (docs/design/go-bag.md G 8.5) ---- */
+.mp-add__opt--bag > svg {
+  flex: none;
+  color: var(--mp-pine);
+}
+
+.mp-add__bagic {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

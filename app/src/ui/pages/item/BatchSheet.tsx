@@ -1,18 +1,21 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Edit one batch (docs/architecture.md 8.6 rule 7, 8.8, 4.8): quantity, expiry or fill date, place;
 // "Refilled today" for self-filled water; "Remove batch". A new date or place that matches another
-// batch merges into it (the operation does that). Every outcome comes back as a toast message and,
-// when something was written to the History, the groupId that Undo takes.
+// batch merges into it (the operation does that); the sheet says so before saving and the save
+// button reads "Save and join" (docs/design/label-check.md §6.3, artboard 63). Every edit comes back
+// as a toast message with the groupId that Undo takes.
 import { IonButton, IonButtons, IonContent, IonHeader, IonModal, IonTitle, IonToolbar } from '@ionic/react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { isLocalDate, isYearMonth, lastDayOfMonth, toYearMonth } from '../../../domain/dates';
+import { mergeKeysEqual } from '../../../domain/stock';
 import type { Batch, ExpiryAnswer, Id, Location, LocalDate } from '../../../domain/types';
 import { Stepper } from '../../components/Stepper';
 import { useOperations } from '../../hooks/useOperations';
 import { useServices } from '../../hooks/useServices';
 import { Field } from './Field';
-import { locationName, quantityText } from './format';
+import { dateByPrecision, locationName, quantityText, unitName } from './format';
+import { batchDateText } from './BatchList';
 import type { ItemModel } from './model';
 
 export interface BatchOutcome {
@@ -30,6 +33,7 @@ export function BatchSheet({
   today,
   onClose,
   onDone,
+  onMoveToBag,
 }: {
   /** `null` = closed. */
   batch: Batch | null;
@@ -38,6 +42,8 @@ export function BatchSheet({
   today: LocalDate;
   onClose(): void;
   onDone(outcome: BatchOutcome): void;
+  /** Go-bag G 8.6: "Move to a bag…" (only while a bag exists). */
+  onMoveToBag?: (batchId: Id) => void;
 }) {
   const { t } = useTranslation('item');
   const { t: tc } = useTranslation();
@@ -67,6 +73,18 @@ export function BatchSheet({
             today={today}
             onDone={onDone}
           />
+        )}
+        {batch && onMoveToBag && locations.some((l) => l.isBag && l.id !== batch.locationId) && (
+          <div className="mp-item__movebag">
+            <button
+              type="button"
+              className="mp-item__btn mp-item__btn--tonal"
+              data-testid="batch-move-to-bag"
+              onClick={() => onMoveToBag(batch.id)}
+            >
+              {t('batch.moveToBag')}
+            </button>
+          </div>
         )}
       </IonContent>
     </IonModal>
@@ -112,6 +130,35 @@ function BatchForm({
     const location = locations.find((l) => l.id === id);
     return location ? locationName(location) : '';
   };
+
+  /* label-check.md §6.3: the batch these values would join, before saving. */
+  const pendingDate: string | null = selfFilled
+    ? null
+    : mode === 'month'
+      ? isYearMonth(month)
+        ? lastDayOfMonth(month)
+        : batch.expiryDate
+      : mode === 'day'
+        ? isLocalDate(day)
+          ? day
+          : batch.expiryDate
+        : null;
+  const pendingFilled = selfFilled ? (isLocalDate(filledOn) ? filledOn : batch.filledOn) : null;
+  const qty = /^\d+$/.test(quantity.trim()) ? Number(quantity) : batch.quantity;
+  const keyChanged = pendingDate !== batch.expiryDate || pendingFilled !== batch.filledOn || locationId !== batch.locationId;
+  const joins = keyChanged
+    ? (model.rows.find(
+        (r) =>
+          r.batch.id !== batch.id &&
+          mergeKeysEqual(r.batch, { productId: batch.productId, expiryDate: pendingDate, filledOn: pendingFilled, locationId }),
+      ) ?? null)
+    : null;
+  const wasDate =
+    !selfFilled && pendingDate !== batch.expiryDate
+      ? batch.expiryDate === null
+        ? t('batches.noExpiry')
+        : dateByPrecision(batch.expiryDate, batch.expiryPrecision)
+      : null;
 
   const run = async (work: () => Promise<BatchOutcome | null>) => {
     setBusy(true);
@@ -160,9 +207,10 @@ function BatchForm({
       const result = onlyMoved
         ? await ops.moveBatch(batch.id, locationId)
         : await ops.editBatch(batch.id, edit);
+      const into = result.mergedInto !== null ? model.rows.find((r) => r.batch.id === result.mergedInto) : undefined;
       const message =
         result.mergedInto !== null
-          ? t('toast.merged', { location: nameOf(locationId) })
+          ? t('toast.joined', { location: nameOf(locationId), date: into ? batchDateText(into, t as never) : '' })
           : onlyMoved
             ? t('toast.moved', { location: nameOf(locationId) })
             : t('toast.edited');
@@ -263,6 +311,11 @@ function BatchForm({
               {errors.date}
             </span>
           )}
+          {wasDate && (
+            <span className="mp-item__help mp-item__num" data-testid="batch-was">
+              {t('batchSheet.was', { date: wasDate })}
+            </span>
+          )}
         </div>
       )}
 
@@ -283,8 +336,24 @@ function BatchForm({
         )}
       </Field>
 
+      {joins && (
+        <div className="mp-item__older" role="status" data-testid="batch-join-preview">
+          <span className="mp-item__older-title">{t('batchSheet.join.title')}</span>
+          <p className="mp-item__num">
+            {t('batchSheet.join.body', {
+              location: nameOf(locationId),
+              date: batchDateText(joins, t as never),
+              a: quantityText(product, joins.batch.quantity),
+              b: quantityText(product, qty),
+              total: quantityText(product, joins.batch.quantity + qty),
+              unit: unitName(product, joins.batch.quantity + qty),
+            })}
+          </p>
+        </div>
+      )}
+
       <button type="submit" className="mp-item__btn" disabled={busy} data-testid="batch-save">
-        {t('batchSheet.save')}
+        {joins ? t('batchSheet.join.save', { quantity: quantityText(product, joins.batch.quantity + qty) }) : t('batchSheet.save')}
       </button>
 
       {selfFilled && (

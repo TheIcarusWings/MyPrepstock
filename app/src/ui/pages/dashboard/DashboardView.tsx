@@ -3,11 +3,13 @@
 // Dashboard-PT, Dashboard-Android). Everything it prints is computed by the caller from the domain
 // read models and passed in; it keeps no state and reads no data, so the same view renders the
 // populated screen, the empty state (S1), "target met" (S2) and "nothing expires" (S3).
+import { Fragment, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { GapRow } from '../../../domain/readiness';
 import { meterFill } from '../../../domain/readiness';
 import type {
   Household,
+  IllustrationId,
   Location,
   Pet,
   PetType,
@@ -68,6 +70,15 @@ export interface DashboardData {
   hasStock: boolean;
   /** In-app reminders that are due (§10.3.7): on the PWA, and while notifications are off. */
   reminders?: readonly InAppReminder[];
+  /**
+   * Go-bag G 3.3: what the bags that count toward home add to each meter ("Includes 3 L in the
+   * Go-bag"). Absent or empty without such a bag: nothing is shown.
+   */
+  meterNotes?: {
+    water: string | null;
+    food: string | null;
+    petFood: Partial<Record<PetType, string | null>>;
+  };
 }
 
 export interface DashboardViewProps {
@@ -80,6 +91,24 @@ export interface DashboardViewProps {
   checklist: 'idle' | 'working' | 'failed';
   /** ✕ on an in-app reminder. */
   onDismissReminder?: (key: string) => void;
+  /**
+   * The desktop web layout (docs/design/desktop-web.md §4.1): the page title moves into the content
+   * and the sections become blocks of a 12-column grid. Unset on the phone: the tree is unchanged.
+   */
+  desktopTitle?: string;
+  /**
+   * Go-bag G 8.1 item 1: the "At home | <bag>" switch, under the title row on the phone and in the
+   * header's end slot on desktop. Unset while no bag exists: the page is unchanged.
+   */
+  scope?: ReactNode;
+  /** Go-bag G 8.1 item 3: the bag view replaces the home sections while a bag is selected. */
+  bagView?: ReactNode;
+}
+
+/** A block of the desktop grid; on the phone, nothing (the children render as they always did). */
+function Blk({ on, name, children }: { on: boolean; name: string; children: ReactNode }) {
+  if (!on) return <Fragment>{children}</Fragment>;
+  return <div className={`mp-dash__blk mp-dash__blk--${name}`}>{children}</div>;
 }
 
 export function DashboardView(props: DashboardViewProps) {
@@ -96,12 +125,39 @@ export function DashboardView(props: DashboardViewProps) {
     ...petLine,
   ].filter((part): part is string => part !== null);
 
+  const sub = (
+    <p className="mp-dash__sub" data-testid="dashboard-household">
+      {t('household.summary', { household: formatList(people, 'enumeration'), days })}
+    </p>
+  );
+  if (props.desktopTitle !== undefined) {
+    return (
+      <div className="mp-dash mp-dash--desk" data-testid="dashboard" data-mode={mode}>
+        <header className="mp-desk-head">
+          <div className="mp-desk-head__titles">
+            <h1 className="mp-desk-head__title" tabIndex={-1} data-desk-heading>
+              {props.desktopTitle}
+            </h1>
+            {sub}
+          </div>
+          {/* desktop-web.md §4.1 rule 2: the header's end slot holds the go-bag switch. */}
+          {props.scope && <div className="mp-desk-head__end">{props.scope}</div>}
+        </header>
+        {props.bagView ? (
+          <div className="mp-dash__grid mp-dash__grid--bag">{props.bagView}</div>
+        ) : (
+          <div className={`mp-dash__grid${data.hasStock ? '' : ' mp-dash__grid--empty'}`}>
+            {data.hasStock ? <Populated {...props} /> : <Empty {...props} />}
+          </div>
+        )}
+      </div>
+    );
+  }
   return (
     <div className="mp-dash" data-testid="dashboard" data-mode={mode}>
-      <p className="mp-dash__sub" data-testid="dashboard-household">
-        {t('household.summary', { household: formatList(people, 'enumeration'), days })}
-      </p>
-      {data.hasStock ? <Populated {...props} /> : <Empty {...props} />}
+      {sub}
+      {props.scope}
+      {props.bagView ?? (data.hasStock ? <Populated {...props} /> : <Empty {...props} />)}
       {md && <div className="mp-dash__fab-room" aria-hidden="true" />}
     </div>
   );
@@ -119,6 +175,7 @@ function Populated(props: DashboardViewProps) {
   const headline = readiness.coverDays === null ? 0 : Math.floor(readiness.coverDays);
   const limiting = limitingView(readiness);
 
+  const desk = props.desktopTitle !== undefined;
   return (
     <>
       <section className="mp-grp mp-dash__ready" aria-label={t('readiness.label')}>
@@ -137,7 +194,7 @@ function Populated(props: DashboardViewProps) {
         {limiting && <LimitingLine view={limiting} />}
       </section>
 
-      {mode === 'ios' && (
+      {mode === 'ios' && !desk && (
         <div className="mp-dash__actions">
           <a
             className="mp-btn"
@@ -160,14 +217,22 @@ function Populated(props: DashboardViewProps) {
         </div>
       )}
 
-      <RemindersArea {...props} />
+      <Blk on={desk} name="reminders">
+        <RemindersArea {...props} />
+      </Blk>
 
-      <h2 className="mp-sec">{t('coverage.heading')}</h2>
-      <CoverageCard {...props} />
+      <Blk on={desk} name="coverage">
+        <h2 className="mp-sec">{t('coverage.heading')}</h2>
+        <CoverageCard {...props} />
+      </Blk>
 
-      <GapCard {...props} />
+      <Blk on={desk} name="gaps">
+        <GapCard {...props} />
+      </Blk>
 
-      <ExpiringCard {...props} />
+      <Blk on={desk} name="expiring">
+        <ExpiringCard {...props} />
+      </Blk>
     </>
   );
 }
@@ -343,7 +408,12 @@ function CoverageCard(props: DashboardViewProps) {
   return (
     <div className="mp-grp" data-testid="coverage">
       <div className="mp-cov" data-testid="cover-water">
-        <CoverHead icon="water" name={t('coverage.water')} cover={water} />
+        <CoverHead
+          photo="bottledWater"
+          name={t('coverage.water')}
+          amount={t('coverage.of', { stock: formatVolume(water.stock), target: formatVolume(water.target) })}
+          cover={water}
+        />
         <Meter
           value={meterFill(water)}
           label={t('coverage.waterA11y', {
@@ -352,20 +422,27 @@ function CoverageCard(props: DashboardViewProps) {
           })}
         />
         <div className="mp-cap">
-          <span className="mp-num mp-cap__main">
-            {t('coverage.of', { stock: formatVolume(water.stock), target: formatVolume(water.target) })}
-          </span>
+          <p className="mp-dash__d mp-num" data-testid="arith-water">
+            {waterArith}
+          </p>
           <span className="mp-num mp-cap__rest">
             {water.met ? t('coverage.met') : t('coverage.short', { amount: formatVolume(water.short) })}
           </span>
         </div>
-        <p className="mp-dash__d mp-num" data-testid="arith-water">
-          {waterArith}
-        </p>
+        {data.meterNotes?.water && (
+          <p className="mp-dash__d mp-num" data-testid="note-water">
+            {data.meterNotes.water}
+          </p>
+        )}
       </div>
 
       <div className="mp-cov" data-testid="cover-food">
-        <CoverHead icon="tank" name={t('coverage.food')} cover={food} />
+        <CoverHead
+          photo="cans"
+          name={t('coverage.food')}
+          amount={t('coverage.ofKcal', { stock: formatNumber(food.stock), target: formatNumber(food.target) })}
+          cover={food}
+        />
         <Meter
           value={meterFill(food)}
           label={t('coverage.foodA11y', {
@@ -374,16 +451,18 @@ function CoverageCard(props: DashboardViewProps) {
           })}
         />
         <div className="mp-cap">
-          <span className="mp-num mp-cap__main">
-            {t('coverage.ofKcal', { stock: formatNumber(food.stock), target: formatNumber(food.target) })}
-          </span>
+          <p className="mp-dash__d mp-num" data-testid="arith-food">
+            {foodArith}
+          </p>
           <span className="mp-num mp-cap__rest">
             {food.met ? t('coverage.met') : t('coverage.short', { amount: formatKcal(food.short) })}
           </span>
         </div>
-        <p className="mp-dash__d mp-num" data-testid="arith-food">
-          {foodArith}
-        </p>
+        {data.meterNotes?.food && (
+          <p className="mp-dash__d mp-num" data-testid="note-food">
+            {data.meterNotes.food}
+          </p>
+        )}
       </div>
 
       {readiness.petFood.map(({ petType, cover }) => (
@@ -391,6 +470,7 @@ function CoverageCard(props: DashboardViewProps) {
           key={petType}
           petType={petType}
           cover={cover}
+          note={data.meterNotes?.petFood[petType] ?? null}
           onOpen={() => onNavigate(INVENTORY_ROUTE)}
         />
       ))}
@@ -407,14 +487,25 @@ function arithTerm(t: T, term: ArithTerm, amount: (value: number) => string): st
   return t('arith.term', { item, amount: amount(term.amount) });
 }
 
-function CoverHead({ icon, name, cover }: { icon: IconName; name: string; cover: ResourceCover }) {
+function CoverHead({
+  photo,
+  name,
+  amount,
+  cover,
+}: {
+  photo: IllustrationId;
+  name: string;
+  amount: string;
+  cover: ResourceCover;
+}) {
   const { t } = useTranslation('dashboard');
   return (
     <div className="mp-cov__head">
-      <span className="mp-ic">
-        <Icon name={icon} size={18} />
+      <ImageSlot id={photo} size="tileS" photo decorative />
+      <span className="mp-cov__txt">
+        <span className="mp-cov__name">{name}</span>
+        <span className="mp-num mp-cov__amount">{amount}</span>
       </span>
-      <span className="mp-cov__name">{name}</span>
       <span className="mp-num mp-cov__days">
         {cover.days === null ? '–' : t('coverage.days', { value: formatDays(cover.days) })}
       </span>
@@ -425,17 +516,21 @@ function CoverHead({ icon, name, cover }: { icon: IconName; name: string; cover:
 function PetFoodRow({
   petType,
   cover,
+  note,
   onOpen,
 }: {
   petType: PetType;
   cover: ResourceCover;
+  /** Go-bag G 3.3: "Includes 500 g in the Go-bag". */
+  note: string | null;
   onOpen: () => void;
 }) {
   const { t } = useTranslation('dashboard');
-  const detail =
+  const base =
     cover.perDay > 0
       ? t('petFood.detail', { stock: formatMass(cover.stock), perDay: formatMass(cover.perDay) })
       : t('petFood.stockOnly', { stock: formatMass(cover.stock) });
+  const detail = note ? `${base} · ${note}` : base;
   return (
     <a
       className="mp-row"
@@ -704,10 +799,11 @@ function ExpiringRow({
 /* Empty state (S1)                                                    */
 /* ------------------------------------------------------------------ */
 
-function Empty({ data, mode, onNavigate, onStartChecklist, checklist }: DashboardViewProps) {
+function Empty({ data, mode, onNavigate, onStartChecklist, checklist, desktopTitle }: DashboardViewProps) {
   const { t } = useTranslation('dashboard');
   const { readiness, settings } = data;
   const days = settings.targetDays;
+  const desk = desktopTitle !== undefined;
 
   return (
     <>
@@ -728,6 +824,7 @@ function Empty({ data, mode, onNavigate, onStartChecklist, checklist }: Dashboar
         <p className="mp-dash__limiting">{t('empty.body')}</p>
       </section>
 
+      <Blk on={desk} name="side">
       <div className="mp-grp mp-dash__targets" data-testid="empty-targets">
         <div className="mp-row mp-row--static">
           <span className="mp-ic">
@@ -783,6 +880,7 @@ function Empty({ data, mode, onNavigate, onStartChecklist, checklist }: Dashboar
           </p>
         )}
       </div>
+      </Blk>
     </>
   );
 }

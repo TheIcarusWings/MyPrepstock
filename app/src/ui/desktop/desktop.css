@@ -1,0 +1,1546 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* The desktop web layout's pages (docs/design/desktop-web.md §3–§8; canvas `desktop.css`). Same
+   tokens, type and status ladder as the phone; desktop adds layout and three interaction states
+   (hover, selection, focus ring) and no colour. Everything is scoped under `:root[data-layout]`,
+   which only the web app sets, and only when the layout is not compact. */
+
+/* ---------------------------------------------------------------- navigation (§3) */
+:root[data-layout] .mp-side {
+  position: fixed;
+  z-index: 102;
+  inset: 0 auto 0 0;
+  width: var(--mp-nav-w);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 12px;
+  background: var(--mp-sheet);
+  border-right: 1px solid var(--mp-line);
+  color: var(--mp-ink);
+  font-size: 15px;
+  line-height: 20px;
+  overflow-y: auto;
+}
+
+:root[data-layout] .mp-side--rail {
+  padding: 16px 4px;
+  align-items: center;
+}
+
+:root[data-layout] .mp-skip {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  z-index: 3;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+  white-space: nowrap;
+}
+
+:root[data-layout] .mp-skip:focus {
+  transform: none;
+}
+
+:root[data-layout] .mp-side__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px 16px;
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+:root[data-layout] .mp-side--rail .mp-side__brand {
+  padding: 4px 0 16px;
+}
+
+:root[data-layout] .mp-side__mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+:root[data-layout] .mp-side svg,
+:root[data-layout] .mp-desk-page svg,
+:root[data-layout] .mp-desk-dialog svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+:root[data-layout] .mp-side__cta {
+  min-height: 44px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  position: relative;
+}
+
+:root[data-layout] .mp-side__cta:hover {
+  background: color-mix(in srgb, var(--mp-pine) 92%, var(--mp-ink));
+}
+
+:root[data-layout] .mp-side--rail .mp-side__cta {
+  width: 48px;
+  min-height: 48px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 14px;
+}
+
+:root[data-layout] .mp-side__item {
+  min-height: 40px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 0;
+  background: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  color: var(--mp-ink3);
+  text-decoration: none;
+  font: inherit;
+  font-weight: 500;
+  text-align: left;
+  position: relative;
+}
+
+:root[data-layout] .mp-side__item:hover {
+  background: var(--mp-fill);
+  color: var(--mp-ink);
+}
+
+:root[data-layout] .mp-side__item--on,
+:root[data-layout] .mp-side__item--on:hover {
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+  font-weight: 600;
+}
+
+:root[data-layout] .mp-side__label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+:root[data-layout] .mp-side__icon {
+  position: relative;
+  display: inline-flex;
+}
+
+:root[data-layout] .mp-side--rail .mp-side__item {
+  width: 64px;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 2px;
+  font-size: 11px;
+  line-height: 13px;
+  text-align: center;
+}
+
+:root[data-layout] .mp-side--rail .mp-side__label {
+  flex: none;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+:root[data-layout] .mp-side__badge {
+  min-width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: var(--mp-bxb);
+  color: var(--mp-bxt);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  flex: none;
+}
+
+:root[data-layout] .mp-side--rail .mp-side__badge {
+  position: absolute;
+  top: -6px;
+  left: calc(50% + 4px);
+  min-width: 17px;
+  height: 17px;
+  font-size: 11px;
+  padding: 0 4px;
+}
+
+:root[data-layout] .mp-side__gap {
+  flex: 1;
+}
+
+:root[data-layout] .mp-side__offline {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  color: var(--mp-ink2);
+  font-size: 13px;
+  line-height: 18px;
+}
+
+/* Tooltips of the rail's icon buttons (§6 rule 3): after 500 ms of hover, at once on keyboard focus;
+   they repeat the accessible name, so hover is never the only way. */
+:root[data-layout] [data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 5;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--mp-toastb);
+  color: var(--mp-toastt);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.1s ease 0s, visibility 0s linear 0.1s;
+}
+
+:root[data-layout] [data-tip]:hover::after {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0.5s, 0.5s;
+}
+
+:root[data-layout] [data-tip]:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+
+/* ---------------------------------------------------------------- key caps */
+:root[data-layout] .mp-key {
+  min-width: 20px;
+  height: 20px;
+  box-sizing: border-box;
+  padding: 0 5px;
+  border-radius: 5px;
+  border: 1px solid var(--mp-outline);
+  font: inherit;
+  font-size: 11px;
+  line-height: 18px;
+  font-weight: 600;
+  color: var(--mp-ink2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  white-space: nowrap;
+}
+
+:root[data-layout] .mp-side__cta .mp-key,
+:root[data-layout] .mp-desk-btn--primary .mp-key {
+  border-color: currentColor;
+  color: inherit;
+  opacity: 0.85;
+}
+
+:root[data-layout] .mp-side__item--on .mp-key {
+  color: var(--mp-pined);
+}
+
+/* ---------------------------------------------------------------- page frame (§3.6) */
+:root[data-layout] .mp-desk-page {
+  background: var(--mp-bg);
+}
+
+:root[data-layout] .mp-desk-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding: 22px 0 18px;
+}
+
+:root[data-layout] .mp-desk-head__titles {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+:root[data-layout] .mp-desk-head__title {
+  margin: 0;
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--mp-ink);
+  overflow-wrap: anywhere;
+}
+
+:root[data-layout] .mp-desk-head__title:focus {
+  outline: none;
+}
+
+:root[data-layout] .mp-desk-head__title:focus-visible {
+  outline: 2px solid var(--mp-pine);
+}
+
+:root[data-layout] .mp-desk-head__sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--mp-ink2);
+}
+
+:root[data-layout] .mp-desk-lbl {
+  margin: 0;
+  padding: 4px 4px 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--mp-ink2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+:root[data-layout] .mp-desk-foot {
+  margin: 12px 4px 0;
+  max-width: 72ch;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-ink2);
+}
+
+:root:lang(ja)[data-layout] .mp-desk-foot,
+:root:lang(zh-Hans)[data-layout] .mp-desk-foot {
+  max-width: 38em;
+}
+
+/* ---------------------------------------------------------------- controls */
+:root[data-layout] .mp-desk-btn {
+  min-height: 40px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 0;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--mp-fill);
+  color: var(--mp-ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  flex: none;
+}
+
+:root[data-layout] .mp-desk-btn:hover {
+  background: color-mix(in srgb, var(--mp-fill) 88%, var(--mp-ink));
+}
+
+:root[data-layout] .mp-desk-btn--primary {
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+}
+
+:root[data-layout] .mp-desk-btn--primary:hover {
+  background: color-mix(in srgb, var(--mp-pine) 92%, var(--mp-ink));
+}
+
+:root[data-layout] .mp-desk-btn--tonal {
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+}
+
+:root[data-layout] .mp-desk-btn--tonal:hover {
+  background: color-mix(in srgb, var(--mp-pinet) 88%, var(--mp-ink));
+}
+
+:root[data-layout] .mp-desk-btn--text {
+  background: none;
+  color: var(--mp-pine);
+}
+
+:root[data-layout] .mp-desk-btn--text:hover {
+  background: var(--mp-fill);
+}
+
+:root[data-layout] .mp-desk-btn:disabled {
+  opacity: 0.45;
+}
+
+:root[data-layout] .mp-desk-btn--small {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+
+:root[data-layout] .mp-desk-btn--square {
+  width: 32px;
+  padding: 0;
+}
+
+:root[data-layout] .mp-desk-iconbtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 0;
+  background: none;
+  color: var(--mp-ink2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+:root[data-layout] .mp-desk-iconbtn:hover {
+  background: var(--mp-fill);
+  color: var(--mp-ink);
+}
+
+:root[data-layout] .mp-desk-iconbtn--small {
+  width: 32px;
+  height: 32px;
+}
+
+:root[data-layout] .mp-desk-pill {
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  padding: 0 5px;
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+:root[data-layout] .mp-desk-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+:root[data-layout] .mp-desk-seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--mp-fill);
+  flex: none;
+}
+
+:root[data-layout] .mp-desk-seg button {
+  min-height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mp-ink3);
+}
+
+:root[data-layout] .mp-desk-seg button.on {
+  background: var(--mp-segon);
+  color: var(--mp-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(12, 18, 16, 0.12);
+}
+
+:root[data-layout] .mp-desk-switch {
+  width: 52px;
+  height: 32px;
+  flex: none;
+  border-radius: 16px;
+  border: 2px solid var(--mp-swoff);
+  background: var(--mp-fill);
+  padding: 0;
+  position: relative;
+}
+
+:root[data-layout] .mp-desk-switch > span {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--mp-swoff);
+  transition: transform 0.15s;
+}
+
+:root[data-layout] .mp-desk-switch--on {
+  background: var(--mp-pine);
+  border-color: var(--mp-pine);
+}
+
+:root[data-layout] .mp-desk-switch--on > span {
+  top: 2px;
+  left: 2px;
+  width: 24px;
+  height: 24px;
+  background: var(--mp-onpine);
+  transform: translateX(20px);
+}
+
+/* Popover menus (§4.2 rule 4, §4.6 rule 5). */
+:root[data-layout] .mp-pop-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+:root[data-layout] .mp-desk-popover {
+  position: absolute;
+  top: calc(100% + 6px);
+  z-index: 20;
+  min-width: 260px;
+  max-width: min(360px, 80vw);
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--mp-card);
+  border: 1px solid var(--mp-line);
+  box-shadow: 0 12px 32px rgba(12, 18, 16, 0.22);
+  color: var(--mp-ink);
+  text-align: left;
+}
+
+:root[data-layout] .mp-desk-popover--start {
+  left: 0;
+}
+
+:root[data-layout] .mp-desk-popover--end {
+  right: 0;
+}
+
+:root[data-layout] .mp-desk-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+:root[data-layout] .mp-desk-menu .mp-desk-lbl {
+  padding: 6px 8px 4px;
+}
+
+:root[data-layout] .mp-desk-menu__opt,
+:root[data-layout] .mp-desk-menu__check {
+  min-height: 40px;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: var(--mp-ink);
+  text-align: left;
+}
+
+:root[data-layout] .mp-desk-menu__opt > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+:root[data-layout] .mp-desk-menu__opt:hover,
+:root[data-layout] .mp-desk-menu__check:hover {
+  background: var(--mp-fill);
+}
+
+:root[data-layout] .mp-desk-menu__opt[aria-checked='true'] {
+  color: var(--mp-pined);
+  font-weight: 600;
+}
+
+:root[data-layout] .mp-desk-menu__check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--mp-pine);
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- master–detail (§4.2, §4.3) */
+:root[data-layout] .mp-split {
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+:root[data-layout] .mp-split__main {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  position: relative;
+}
+
+:root[data-layout] .mp-split__scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 var(--mp-desk-gutter) 40px;
+  box-sizing: border-box;
+}
+
+:root[data-layout] .mp-split__scroll > * {
+  max-width: 1680px;
+  margin-inline: auto;
+}
+
+:root[data-layout] .mp-pane {
+  width: var(--mp-pane-w);
+  flex: none;
+  height: 100%;
+  position: relative;
+  box-sizing: border-box;
+  border-left: 1px solid var(--mp-line);
+  background: var(--mp-sheet);
+  overflow: hidden;
+  animation: mp-pane-in 0.15s ease-out;
+}
+
+@keyframes mp-pane-in {
+  from {
+    opacity: 0;
+  }
+}
+
+:root[data-layout] .mp-embed {
+  position: absolute;
+  inset: 0;
+}
+
+:root[data-layout] .mp-embed > .ion-page,
+:root[data-layout] .mp-pane__page {
+  background: var(--mp-sheet);
+}
+
+:root[data-layout] .mp-embed ion-content {
+  --background: var(--mp-sheet);
+}
+
+/* The item detail in the pane (§4.2 rule 5): Edit left of the title row, Close right. */
+:root[data-layout] .mp-item__header--pane ion-toolbar {
+  --background: var(--mp-sheet);
+  --border-width: 0;
+}
+
+:root[data-layout] .mp-item__header--pane .mp-key {
+  margin-left: 6px;
+}
+
+:root[data-layout] .mp-pane .mp-item__title:focus {
+  outline: none;
+}
+
+:root[data-layout] .mp-pane .mp-item__title:focus-visible {
+  outline: 2px solid var(--mp-pine);
+}
+
+:root[data-layout] .mp-pane--batch {
+  display: flex;
+  flex-direction: column;
+}
+
+:root[data-layout] .mp-pane__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 12px 6px 20px;
+  flex: none;
+}
+
+:root[data-layout] .mp-pane__lead {
+  flex: 1;
+  min-width: 0;
+}
+
+:root[data-layout] .mp-pane__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+:root[data-layout] .mp-pane__title {
+  margin: 0;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  overflow-wrap: anywhere;
+  color: var(--mp-ink);
+}
+
+:root[data-layout] .mp-pane__title:focus {
+  outline: none;
+}
+
+:root[data-layout] .mp-pane__title:focus-visible {
+  outline: 2px solid var(--mp-pine);
+}
+
+:root[data-layout] .mp-pane__sub,
+:root[data-layout] .mp-pane__note {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--mp-ink2);
+}
+
+:root[data-layout] .mp-desk-card {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 12px;
+  background: var(--mp-card);
+  overflow: hidden;
+}
+
+:root[data-layout] .mp-pane__facts > div,
+:root[data-layout] .mp-pane__others > li {
+  min-height: 48px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--mp-line);
+  font-size: 15px;
+}
+
+:root[data-layout] .mp-pane__facts > div:first-child,
+:root[data-layout] .mp-pane__others > li:first-child {
+  border-top: 0;
+}
+
+:root[data-layout] .mp-pane__facts dt {
+  flex: 1;
+  color: var(--mp-ink);
+}
+
+:root[data-layout] .mp-pane__facts dd {
+  margin: 0;
+  color: var(--mp-ink2);
+  font-size: 14px;
+  text-align: right;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+:root[data-layout] .mp-pane__acts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+:root[data-layout] .mp-pane__acts .mp-desk-btn {
+  white-space: normal;
+}
+
+:root[data-layout] .mp-pane__other {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-weight: 600;
+}
+
+:root[data-layout] .mp-pane__open {
+  align-self: flex-start;
+  padding: 0 4px;
+}
+
+/* ---------------------------------------------------------------- toolbar, search, chips */
+:root[data-layout] .mp-desk-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+:root[data-layout] .mp-desk-search {
+  flex: 1 1 240px;
+  max-width: 420px;
+  min-width: 0;
+  height: 40px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: var(--mp-srch);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  color: var(--mp-ink2);
+}
+
+:root[data-layout] .mp-desk-search:focus-within {
+  outline: 2px solid var(--mp-pine);
+  outline-offset: 0;
+}
+
+:root[data-layout] .mp-desk-search input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: var(--mp-ink);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+:root[data-layout] .mp-desk-search input:focus-visible {
+  outline: none;
+}
+
+:root[data-layout] .mp-desk-search input::placeholder {
+  color: var(--mp-ink2);
+  opacity: 1;
+}
+
+:root[data-layout] .mp-desk-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+:root[data-layout] .mp-desk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin-bottom: 8px;
+}
+
+:root[data-layout] .mp-desk-chips .mp-inv-chip {
+  min-height: 40px;
+}
+
+:root[data-layout] .mp-desk-chips .mp-inv-chip > span {
+  white-space: normal;
+  text-align: left;
+}
+
+:root[data-layout] .mp-desk-chips .mp-inv-chip:hover:not(.mp-inv-chip--on) > span {
+  background: var(--mp-fill);
+}
+
+/* ---------------------------------------------------------------- table (§4.2, §7.4) */
+:root[data-layout] .mp-tbl {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: auto;
+  background: var(--mp-card);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--mp-ink);
+}
+
+:root[data-layout] .mp-tbl th,
+:root[data-layout] .mp-tbl td {
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: middle;
+  border-top: 1px solid var(--mp-line);
+}
+
+:root[data-layout] .mp-tbl th:first-child,
+:root[data-layout] .mp-tbl td:first-child {
+  padding-left: 16px;
+}
+
+:root[data-layout] .mp-tbl th:last-child,
+:root[data-layout] .mp-tbl td:last-child {
+  padding-right: 16px;
+}
+
+:root[data-layout] .mp-tbl thead th {
+  border-top: 0;
+  height: 36px;
+  padding-top: 0;
+  padding-bottom: 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--mp-ink2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: normal;
+}
+
+:root[data-layout] .mp-tbl__sort {
+  min-height: 36px;
+  border: 0;
+  background: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: inherit;
+  color: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+}
+
+:root[data-layout] .mp-tbl__sort:hover,
+:root[data-layout] .mp-tbl__sort--on {
+  color: var(--mp-ink);
+}
+
+:root[data-layout] .mp-tbl__group th {
+  padding-top: 12px;
+  padding-bottom: 6px;
+  background: var(--mp-card);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--mp-ink2);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+:root[data-layout] .mp-tbl__group th {
+  text-align: left;
+}
+
+:root[data-layout] .mp-tbl__group th > span:first-child {
+  margin-right: 12px;
+}
+
+:root[data-layout] .mp-tbl__sum {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+:root[data-layout] tbody .mp-tbl__group:first-child th {
+  border-top: 1px solid var(--mp-line);
+}
+
+:root[data-layout] .mp-tbl__row {
+  position: relative;
+  cursor: pointer;
+}
+
+:root[data-layout] .mp-tbl__row > td {
+  height: 48px;
+  box-sizing: border-box;
+}
+
+:root[data-layout] .mp-tbl__row:hover > td {
+  background: var(--mp-fill);
+}
+
+:root[data-layout] .mp-tbl__row--sel > td,
+:root[data-layout] .mp-tbl__row--sel:hover > td {
+  background: var(--mp-pinet);
+}
+
+:root[data-layout] .mp-tbl__link {
+  color: var(--mp-ink);
+  text-decoration: none;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  border-radius: 4px;
+}
+
+/* One tab stop per row: the name link, its focus ring drawn around the whole row (§7.4). */
+:root[data-layout] .mp-tbl__link:focus-visible {
+  outline: none;
+}
+
+:root[data-layout] .mp-tbl__row:has(.mp-tbl__link:focus-visible) > td {
+  box-shadow: inset 0 2px 0 var(--mp-pine), inset 0 -2px 0 var(--mp-pine);
+}
+
+:root[data-layout] .mp-tbl__row:has(.mp-tbl__link:focus-visible) > td:first-child {
+  box-shadow: inset 2px 2px 0 var(--mp-pine), inset 0 -2px 0 var(--mp-pine);
+}
+
+:root[data-layout] .mp-tbl__row:has(.mp-tbl__link:focus-visible) > td:last-child {
+  box-shadow: inset -2px 2px 0 var(--mp-pine), inset 0 -2px 0 var(--mp-pine);
+}
+
+:root[data-layout] .mp-tbl__c-name {
+  min-width: 14ch;
+}
+
+:root[data-layout] .mp-tbl__c-name > a,
+:root[data-layout] .mp-tbl__under,
+:root[data-layout] .mp-tbl__c-name > .mp-tbl__sub {
+  display: block;
+}
+
+:root[data-layout] .mp-tbl__under {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  margin-top: 2px;
+}
+
+:root[data-layout] .mp-tbl__sub {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-ink2);
+  overflow-wrap: anywhere;
+}
+
+:root[data-layout] .mp-tbl__muted {
+  color: var(--mp-ink3);
+  overflow-wrap: anywhere;
+}
+
+:root[data-layout] .mp-tbl__c-qty {
+  text-align: right !important;
+  white-space: nowrap;
+  width: 1%;
+}
+
+:root[data-layout] .mp-tbl--inv thead .mp-tbl__c-qty .mp-tbl__sort {
+  justify-content: flex-end;
+}
+
+:root[data-layout] .mp-tbl__c-cat {
+  width: 14%;
+}
+
+:root[data-layout] .mp-tbl__c-loc {
+  width: 14%;
+}
+
+:root[data-layout] .mp-tbl__c-exp {
+  width: 1%;
+  white-space: nowrap;
+}
+
+:root[data-layout] .mp-tbl__c-badge {
+  width: 1%;
+  white-space: nowrap;
+}
+
+/* Expiring: the date cell gives way to the row actions on hover and focus-within (§4.3 rule 2).
+   The actions are always in the tab order and the accessibility tree: never `display: none`. */
+:root[data-layout] .mp-tbl__c-date {
+  position: relative;
+  width: 1%;
+  min-width: 200px;
+  text-align: right !important;
+}
+
+:root[data-layout] .mp-tbl__date {
+  font-size: 14px;
+  color: var(--mp-ink2);
+}
+
+:root[data-layout] .mp-tbl__acts {
+  position: absolute;
+  inset: 0 16px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+:root[data-layout] .mp-tbl__row--acts:hover .mp-tbl__acts,
+:root[data-layout] .mp-tbl__row--acts:focus-within .mp-tbl__acts {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+:root[data-layout] .mp-tbl__row--acts:hover .mp-tbl__date,
+:root[data-layout] .mp-tbl__row--acts:focus-within .mp-tbl__date {
+  visibility: hidden;
+}
+
+:root[data-layout] .mp-tbl__head--quiet th {
+  height: 32px;
+}
+
+/* ---------------------------------------------------------------- empty states */
+:root[data-layout] .mp-desk-empty {
+  max-width: 560px;
+  margin: 24px auto;
+}
+
+/* ---------------------------------------------------------------- settings (§4.5) */
+:root[data-layout] .mp-setdesk {
+  flex-direction: row;
+  justify-content: flex-start;
+}
+
+:root[data-layout] .mp-setdesk__list {
+  width: 300px;
+  flex: none;
+  height: 100%;
+  box-sizing: border-box;
+  overflow-y: auto;
+  border-right: 1px solid var(--mp-line);
+  padding: 0 12px 20px;
+}
+
+:root[data-layout='wide'] .mp-setdesk__list {
+  width: 360px;
+}
+
+:root[data-layout] .mp-desk-head--list {
+  padding: 22px 8px 10px;
+}
+
+:root[data-layout] .mp-setdesk__group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 10px;
+}
+
+:root[data-layout] .mp-setdesk__group .mp-desk-lbl {
+  padding: 0 12px 2px;
+}
+
+:root[data-layout] .mp-setdesk__item {
+  min-height: 40px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+  color: var(--mp-ink3);
+  text-decoration: none;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+:root[data-layout] .mp-setdesk__item:hover {
+  background: var(--mp-fill);
+  color: var(--mp-ink);
+}
+
+:root[data-layout] .mp-setdesk__item--on,
+:root[data-layout] .mp-setdesk__item--on:hover {
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+  font-weight: 600;
+}
+
+:root[data-layout] .mp-setdesk__t,
+:root[data-layout] .mp-setdesk__d {
+  overflow-wrap: anywhere;
+}
+
+:root[data-layout] .mp-setdesk__d {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  color: var(--mp-ink2);
+}
+
+:root[data-layout] .mp-setdesk__detail {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  position: relative;
+}
+
+:root[data-layout] .mp-embed--section [data-testid='settings-back'] {
+  display: none;
+}
+
+:root[data-layout] .mp-embed--section .mp-onb {
+  max-width: 640px;
+  margin-inline: auto;
+}
+
+/* ---------------------------------------------------------------- dialogs (§4.6) */
+:root[data-layout] ion-modal.mp-desk-modal {
+  --width: min(560px, calc(100vw - 64px));
+  --height: min(720px, calc(100vh - 64px));
+  --border-radius: 16px;
+  --background: var(--mp-sheet);
+  --box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-layout] ion-modal.mp-desk-modal--wide {
+  --width: min(920px, calc(100vw - 64px));
+}
+
+:root[data-layout] ion-modal.mp-desk-modal--keys {
+  --width: min(560px, calc(100vw - 64px));
+}
+
+:root[data-layout] ion-modal.mp-desk-modal--kit {
+  --width: min(720px, calc(100vw - 64px));
+}
+
+/* A dialog as tall as its content (the scan step, the shortcuts), up to the viewport. */
+:root[data-layout] ion-modal.mp-desk-modal--fit {
+  --height: auto;
+  --max-height: calc(100vh - 64px);
+}
+
+:root[data-layout] ion-modal.mp-desk-modal--fit .ion-page {
+  position: relative;
+  display: block;
+  contain: content;
+}
+
+:root[data-layout] ion-modal.mp-desk-modal--fit .mp-desk-dialog {
+  height: auto;
+  max-height: calc(100vh - 64px);
+}
+
+:root[data-layout] .mp-desk-dialog {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--mp-sheet);
+  color: var(--mp-ink);
+  font-size: 15px;
+  line-height: 20px;
+}
+
+:root[data-layout] .mp-desk-dialog__head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 12px 24px;
+  flex: none;
+}
+
+:root[data-layout] .mp-desk-dialog__head h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+}
+
+:root[data-layout] .mp-desk-dialog__esc {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--mp-ink2);
+}
+
+:root[data-layout] .mp-desk-dialog__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 24px 20px;
+}
+
+:root[data-layout] .mp-desk-dialog__flow {
+  flex: 1;
+  min-height: 0;
+  --background: var(--mp-sheet);
+}
+
+:root[data-layout] .mp-desk-dialog__foot {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--mp-line);
+  flex: none;
+}
+
+:root[data-layout] .mp-desk-dialog__note {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-ink2);
+}
+
+/* The scan step (§4.6 rule 2, artboard 42). */
+:root[data-layout] .mp-dscan {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+:root[data-layout] .mp-dscan--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+:root[data-layout] .mp-dscan__col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+:root[data-layout] .mp-dscan__title {
+  margin: 0;
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 600;
+  flex: 1;
+  min-width: 0;
+}
+
+:root[data-layout] .mp-dscan__form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+:root[data-layout] .mp-dscan__input {
+  height: 52px;
+  box-sizing: border-box;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--mp-srch);
+  color: var(--mp-ink);
+  font: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+:root[data-layout] .mp-dscan__input:focus-visible,
+:root[data-layout] .mp-dscan__input:focus {
+  outline: 2px solid var(--mp-pine);
+  outline-offset: 0;
+}
+
+:root[data-layout] .mp-dscan__help,
+:root[data-layout] .mp-dscan__nocam {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--mp-ink2);
+}
+
+:root[data-layout] .mp-dscan__error {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--mp-danger);
+}
+
+:root[data-layout] .mp-dscan__go {
+  min-height: 48px;
+  font-size: 15px;
+}
+
+:root[data-layout] .mp-desk-list {
+  margin-top: 8px;
+  border-radius: 12px;
+  background: var(--mp-card);
+  overflow: hidden;
+}
+
+:root[data-layout] .mp-desk-list__row {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border: 0;
+  border-top: 1px solid var(--mp-line);
+  background: none;
+  color: var(--mp-ink);
+  font: inherit;
+  text-align: left;
+}
+
+:root[data-layout] .mp-desk-list__row:first-child {
+  border-top: 0;
+}
+
+:root[data-layout] .mp-desk-list__row:hover {
+  background: var(--mp-fill);
+}
+
+:root[data-layout] .mp-desk-list__ic {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+:root[data-layout] .mp-dscan__camhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+:root[data-layout] .mp-dscan__preview {
+  height: 248px;
+  border-radius: 12px;
+  background: var(--mp-fill);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mp-ink2);
+}
+
+:root[data-layout] .mp-dscan__preview--on {
+  background: #0c1210;
+}
+
+:root[data-layout] .mp-dscan__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:root[data-layout] .mp-dscan__skeleton {
+  position: relative;
+  color: #e9eeeb;
+  font-size: 13px;
+}
+
+:root[data-layout] .mp-dscan__line {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: 50%;
+  height: 2px;
+  border-radius: 1px;
+  background: #7fd1bc;
+}
+
+:root[data-layout] .mp-dscan__off {
+  display: inline-flex;
+}
+
+:root[data-layout] .mp-dscan__denied {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* The shortcuts dialog (artboard 46). */
+:root[data-layout] .mp-keys {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+:root[data-layout] .mp-keys .mp-desk-lbl {
+  padding-top: 10px;
+}
+
+:root[data-layout] .mp-keys__list {
+  margin: 0;
+  border-radius: 12px;
+  background: var(--mp-card);
+  overflow: hidden;
+}
+
+:root[data-layout] .mp-keys__row {
+  min-height: 44px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  border-top: 1px solid var(--mp-line);
+}
+
+:root[data-layout] .mp-keys__row:first-child {
+  border-top: 0;
+}
+
+:root[data-layout] .mp-keys__row dt {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+:root[data-layout] .mp-keys__row dd {
+  margin: 0;
+  display: flex;
+  gap: 4px;
+}
+
+/* The one Undo toast sits bottom-left of the content area, max 420 px (§4.6 rule 5), above the
+   pages and below dialogs. */
+:root[data-layout] .mp-desk-toasts {
+  position: fixed;
+  left: calc(var(--mp-nav-w) + var(--mp-desk-gutter) - 12px);
+  bottom: 16px;
+  z-index: 103;
+  width: min(420px, calc(100vw - var(--mp-nav-w) - 32px));
+  pointer-events: none;
+}
+
+:root[data-layout] .mp-desk-toasts .mp-toast-host {
+  position: static;
+  padding: 0;
+}

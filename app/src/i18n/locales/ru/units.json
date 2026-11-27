@@ -13,5 +13,22 @@
   "cartridge": "{count, plural, one {картридж} few {картриджа} many {картриджей} other {картриджа}}",
   "battery": "{count, plural, one {батарейка} few {батарейки} many {батареек} other {батарейки}}",
   "roll": "{count, plural, one {рулон} few {рулона} many {рулонов} other {рулона}}",
-  "container": "{count, plural, one {ёмкость} few {ёмкости} many {ёмкостей} other {ёмкости}}"
+  "container": "{count, plural, one {ёмкость} few {ёмкости} many {ёмкостей} other {ёмкости}}",
+  "object": {
+    "unit": "{count, plural, one {штуку} few {штуки} many {штук} other {штуки}}",
+    "bottle": "{count, plural, one {бутылку} few {бутылки} many {бутылок} other {бутылки}}",
+    "can": "{count, plural, one {консервную банку} few {консервные банки} many {консервных банок} other {консервной банки}}",
+    "carton": "{count, plural, one {пакет} few {пакета} many {пакетов} other {пакета}}",
+    "pack": "{count, plural, one {упаковку} few {упаковки} many {упаковок} other {упаковки}}",
+    "jar": "{count, plural, one {банку} few {банки} many {банок} other {банки}}",
+    "bar": "{count, plural, one {батончик} few {батончика} many {батончиков} other {батончика}}",
+    "bag": "{count, plural, one {мешок} few {мешка} many {мешков} other {мешка}}",
+    "box": "{count, plural, one {коробку} few {коробки} many {коробок} other {коробки}}",
+    "tablet": "{count, plural, one {таблетку} few {таблетки} many {таблеток} other {таблетки}}",
+    "kit": "{count, plural, one {набор} few {набора} many {наборов} other {набора}}",
+    "cartridge": "{count, plural, one {картридж} few {картриджа} many {картриджей} other {картриджа}}",
+    "battery": "{count, plural, one {батарейку} few {батарейки} many {батареек} other {батарейки}}",
+    "roll": "{count, plural, one {рулон} few {рулона} many {рулонов} other {рулона}}",
+    "container": "{count, plural, one {ёмкость} few {ёмкости} many {ёмкостей} other {ёмкости}}"
+  }
 }

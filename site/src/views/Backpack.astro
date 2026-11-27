@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import Logo from '../components/Logo.astro';
 import Phone from '../components/Phone.astro';
 import DashScreen from '../components/DashScreen.astro';
+import WhereSwitch from '../components/WhereSwitch.astro';
 import ScanScreen from '../components/ScanScreen.astro';
 import ExpiryScreen from '../components/ExpiryScreen.astro';
 import QtyScreen from '../components/QtyScreen.astro';
@@ -46,7 +47,7 @@ const extraIcons = ['print', 'box'];
 const platIcons = ['phone', 'phone', 'globe'];
 const gapIcons = ['water', 'food', 'radio'];
 ---
-<Base lang={lang} page="backpack" script="backpack" title={t.meta.title} description={t.meta.description} home noindex>
+<Base lang={lang} page="backpack" script="backpack" title={t.meta.title} description={t.meta.description} home>
 <div class="bp-page">
   <script type="application/json" id="site-cfg" set:html={JSON.stringify(cfg)} />
 
@@ -69,6 +70,7 @@ const gapIcons = ['water', 'food', 'radio'];
       </div>
 
       <div>
+        <WhereSwitch lang={lang} current="bag" />
         <div class="hero-visual" data-hero>
           <div class="bag-zone" data-bag-zone>
             <img class="p-light" data-poster="light" src="/img/bag-closed-light.webp" width="1120" height="1362" alt={t.hero.bagAlt} fetchpriority="high" decoding="async" />

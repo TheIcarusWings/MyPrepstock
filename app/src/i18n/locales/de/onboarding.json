@@ -80,5 +80,11 @@
     "imperial": "Imperial",
     "remindersNote": "Erinnerungen werden später angeboten, wenn du deinen ersten Artikel mit Ablaufdatum speicherst.",
     "finish": "Einrichtung abschließen"
+  },
+  "prefs": {
+    "goBag": {
+      "label": "Haben Sie einen Notfallrucksack?",
+      "sub": "Legt einen Notfallrucksack mit 72 Stunden Ziel und der Checkliste an."
+    }
   }
 }

@@ -21,9 +21,19 @@ const preset: CountryPreset = {
     { id: 'hygiene', labelKey: 'essentials.hygiene.label', categoryId: 'cat_tools_other', base: 1, perPerson: 0, rule: { kind: 'linkedProducts' }, illustrationId: null },
     { id: 'documents', labelKey: 'essentials.documents.label', categoryId: 'cat_tools_other', base: 1, perPerson: 0, rule: { kind: 'linkedProducts' }, illustrationId: 'clipboard' },
   ],
+  kit: [],
+  kitNameKey: 'custom.kitName',
   source: null,
   disclaimerKey: null,
 };
+
+/** G 3.5: the custom preset's own linked essentials, in this order (app defaults). */
+const KIT_IDS = ['firstAidKit', 'medication', 'torch', 'radio', 'hygiene', 'documents'];
+preset.kit = KIT_IDS.map((id) => {
+  const item = preset.essentials.find((e) => e.id === id);
+  if (!item) throw new Error(`presets/custom: kit line ${id} is not an essential`);
+  return item;
+});
 
 const note = 'Neutral MyPrepstock default for the "Other / custom" preset; not official guidance.';
 const d = { kind: 'appDefault', note } as const;

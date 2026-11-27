@@ -7,7 +7,8 @@
     "a11y": "Twoje dotychczasowe odpowiedzi. Dotknij jednej, aby ją zmienić",
     "noExpiry": "Bez terminu",
     "filled": "Napełniono {date}",
-    "container": "{count} × {size} L"
+    "container": "{count} × {size} L",
+    "line": "{quantity} × {date}"
   },
   "resolving": "Wyszukiwanie tego kodu kreskowego…",
   "found": {
@@ -21,7 +22,12 @@
     "newBody": "Nazwa pochodzi z Open Food Facts i jest zapisana na tym telefonie. Możesz ją później zmienić.",
     "addMore": "Tak, dodaj więcej",
     "addIt": "Tak, dodaj",
-    "notThis": "To nie ten?"
+    "notThis": "To nie ten?",
+    "yourCorrection": "Z Twoją poprawką",
+    "each": "{value} każdy",
+    "checkedOn": "Sprawdzono przez Ciebie {date}. Open Food Facts podaje {value}.",
+    "checkedOnSame": "Sprawdzono przez Ciebie {date}.",
+    "checkDetails": "Sprawdź szczegóły"
   },
   "nf": {
     "title": "Jeszcze nie znamy tego produktu",
@@ -71,7 +77,8 @@
     "yearPrev": "Poprzedni rok",
     "yearNext": "Następny rok",
     "none": "Bez terminu",
-    "exact": "Dokładna data"
+    "exact": "Dokładna data",
+    "titleOthers": "Kiedy mija termin pozostałych?"
   },
   "day": {
     "title": "Który dzień?",
@@ -86,7 +93,8 @@
     "row": "{label} · {date}",
     "refillBy": "wymiana do {date}",
     "another": "Inna data",
-    "anotherLabel": "Data napełnienia"
+    "anotherLabel": "Data napełnienia",
+    "titleOthers": "Kiedy napełniono pozostałe?"
   },
   "qty": {
     "title": "Ile?",
@@ -101,7 +109,22 @@
       "water": "{count} × {size} L = {total} L, około {days} dnia wody. Każdy pojemnik zachowuje swoją datę napełnienia.",
       "volume": "{quantity} = {total}, około {days} dnia wody dla Twojego gospodarstwa domowego.",
       "default": "Jednostkę możesz zmienić w sekcji Dodaj szczegóły."
-    }
+    },
+    "addDate": "Dodaj kolejną datę",
+    "addFillDate": "Dodaj kolejną datę napełnienia",
+    "titleFor": "Ile sztuk z terminem {date}?",
+    "titleForFilled": "Ile napełniono {date}?",
+    "hintFor": "Policz tylko te z tą datą.",
+    "thisAdd": "To dodawanie",
+    "thisAddTotal": "{quantity} · {count, plural, one {# data} few {# daty} many {# dat} other {# daty}}",
+    "line": {
+      "a11y": "{date}: {quantity}. Zmień"
+    },
+    "removeDate": {
+      "label": "Usuń",
+      "a11y": "Usuń datę {date} z tego dodawania"
+    },
+    "doneTotal": "Gotowe · dodaj: {quantity}"
   },
   "loc": {
     "title": "Gdzie to będzie leżeć?",
@@ -110,7 +133,8 @@
     "usual": "Zwykłe miejsce",
     "new": "Nowe miejsce",
     "newLabel": "Nazwa nowego miejsca",
-    "newAdd": "Dodaj"
+    "newAdd": "Dodaj",
+    "bagTag": "Plecak · {target}"
   },
   "saved": {
     "title": "Dodano",
@@ -164,7 +188,29 @@
       "kept": "{location} pozostaje zwykłym miejscem."
     },
     "scanNext": "Skanuj następny",
-    "done": "Gotowe"
+    "done": "Gotowe",
+    "bag": {
+      "title": "Dodano do: {bag}",
+      "cover": {
+        "hours": "{bag}: {before} → {after} z {target} godz.",
+        "days": "{bag}: {before} → {after} z {target} dni"
+      },
+      "water": "Woda {before} → {after} z {target} ({hours} h).",
+      "food": "Jedzenie {before} → {after} z {target} kcal ({hours} h).",
+      "limitNow": "Teraz ogranicza {name}, przy {hours} h",
+      "limitStill": "Nadal ogranicza {name}"
+    },
+    "home": {
+      "water": "Woda w domu: {before} → {after} dnia",
+      "food": "Jedzenie w domu: {before} → {after} dnia",
+      "bagCounts": "{amounts}. {bag} liczy się do zapasu w domu"
+    },
+    "scanNextInto": "Skanuj kolejny do: {bag}",
+    "splitHeader": "{quantity} – {name}, w {count, plural, one {# partii} few {# partiach} many {# partiach} other {# partii}}",
+    "split": {
+      "line": "{date} · {quantity}",
+      "new": "Nowa partia · {location}"
+    }
   },
   "details": {
     "title": "Dodaj szczegóły",
@@ -181,5 +227,152 @@
     "savedMessage": "Szczegóły zapisane. Od teraz są wliczane.",
     "invalid": "Sprawdź zaznaczone pola.",
     "failed": "Nie udało się zapisać. Zwolnij miejsce i spróbuj ponownie."
+  },
+  "chk": {
+    "title": "Czy to zgadza się z opakowaniem?",
+    "titleEmpty": "Co jest na etykiecie?",
+    "hint": {
+      "food": "Te dwie liczby decydują, ile dni doda ten produkt. Porównaj je z etykietą.",
+      "water": "Ta liczba decyduje, ile dni wody doda ten produkt.",
+      "petFood": "Ta liczba decyduje, ile dni karmy doda ten produkt.",
+      "flag": "Jedna rzecz do sprawdzenia.",
+      "empty": {
+        "food": "Żywność liczy się do Twoich dni, gdy ma rozmiar i energię. Wpisz oba z opakowania.",
+        "water": "Woda liczy się do Twoich dni, gdy ma rozmiar. Wpisz go z opakowania.",
+        "petFood": "Karma liczy się do Twoich dni, gdy ma wagę. Wpisz ją z opakowania."
+      }
+    },
+    "size": "Rozmiar sztuki",
+    "energy": "Energia",
+    "per100": "{kcal} kcal na 100 {basis}",
+    "perPack": "{kcal} kcal na całe opakowanie",
+    "notSet": "Nie podano",
+    "result": {
+      "kcal": "Liczy się jako {value} na sztukę",
+      "volume": "Liczy się jako {value} na sztukę",
+      "mass": "Liczy się jako {value} na sztukę",
+      "sum": "{per100} × {size} ÷ 100 = {kcal} kcal na sztukę",
+      "sumLead": "{per100} × {size} ÷ 100 =",
+      "each": "na sztukę",
+      "sumA11y": "{per100} kcal na 100 razy {size} daje {kcal} kcal na sztukę",
+      "none": {
+        "food": "Jeszcze niewliczane do zapasu żywności",
+        "water": "Jeszcze niewliczane do zapasu wody",
+        "petFood": "Jeszcze niewliczane do zapasu karmy"
+      }
+    },
+    "source": {
+      "off": "Z Open Food Facts",
+      "user": "Wpisane przez Ciebie",
+      "userDevice": "Wpisane na tym telefonie",
+      "label": "Odczytane z etykiety",
+      "preset": "Z zalecanej listy",
+      "listedAs": "podane jako „{text}”"
+    },
+    "looksRight": "Zgadza się",
+    "skip": "Pomiń na razie",
+    "foot": "Dotknij liczby, aby ją poprawić. Poprawka zostaje na tym telefonie i jest używana przy następnym skanowaniu tego kodu.",
+    "card": {
+      "a11y": "Sprawdź etykietę"
+    },
+    "edit": {
+      "energyLabel": "Energia, jak na etykiecie",
+      "per100": "na 100 {basis}",
+      "wholePack": "na całe opakowanie",
+      "unitPer100": "kcal na 100 {basis}",
+      "unitPack": "kcal",
+      "basisA11y": "Liczba na etykiecie dotyczy",
+      "foot": "Etykiety podają energię na 100 g, dlatego o to pytamy najpierw. Podaj wartość w kcal, nie w kJ.",
+      "sizeFoot": "Wpisz jak na opakowaniu, np. 400 g, 1,5 L lub 33 cl.",
+      "done": "Gotowe",
+      "errorSize": "Wpisz rozmiar, np. 400 g lub 1,5 L.",
+      "errorEnergy": "Wpisz liczbę, np. 98.",
+      "a11y": "{field}: {value}, {source}. Edytuj"
+    },
+    "flag": {
+      "badge": "Sprawdź",
+      "a11y": "Do sprawdzenia.",
+      "missingSize": {
+        "title": "Brak rozmiaru",
+        "body": "Wpisz rozmiar jednej sztuki, jak na opakowaniu."
+      },
+      "unitMismatch": {
+        "title": "Wodę liczy się w litrach",
+        "body": "{mass} wody to {volume}.",
+        "fix": "Użyj {volume}"
+      },
+      "multipack": {
+        "title": "To wygląda na zgrzewkę po {n}",
+        "body": "{total} to cała zgrzewka; jedna sztuka ma {each}.",
+        "fix": "Pojedyncze sztuki · {each} każda",
+        "alt": "Całe zgrzewki · {total} każda"
+      },
+      "twoWeights": {
+        "title": "To opakowanie ma dwie wagi",
+        "body": "{a} netto, {b} po odsączeniu. Sprawdź przy tabeli wartości odżywczych, której wagi dotyczą kcal.",
+        "fix": "Po odsączeniu · {b} = {kcalB} kcal na sztukę",
+        "fixNoKcal": "Po odsączeniu · {b}",
+        "alt": "Netto · {a} = {kcalA} kcal na sztukę",
+        "altNoKcal": "Netto · {a}"
+      },
+      "sizeOutlier": {
+        "title": "Nietypowy rozmiar",
+        "body": "{size} to nietypowo dla jednej sztuki ({unit}). Czy to się zgadza?"
+      },
+      "missingEnergy": {
+        "title": "Brak energii",
+        "body": "Wpisz kcal z tabeli wartości odżywczych."
+      },
+      "waterHasEnergy": {
+        "title": "Woda nie ma energii",
+        "body": "Czy to napój, który powinien być w Żywności?",
+        "fix": "Usuń energię",
+        "alt": "Przenieś do Żywności"
+      },
+      "maybeKj": {
+        "title": "To wygląda na kJ",
+        "body": "{value} wygląda na kJ. W kcal to {kcal}.",
+        "fix": "Użyj {kcal} kcal"
+      },
+      "energyImpossible": {
+        "title": "Więcej energii, niż może mieć żywność",
+        "body": "{kcal} kcal to więcej, niż może mieć {size} czegokolwiek."
+      },
+      "energyEqualsSize": {
+        "title": "Ta sama liczba co waga",
+        "body": "Energia ma tę samą liczbę co waga ({n}). Czy waga została skopiowana przez pomyłkę?"
+      },
+      "perPackEqualsPer100": {
+        "title": "To wartość na 100 {basis}",
+        "body": "{kcalPerUnit} kcal to wartość na 100 {basis}. Dla {size} daje to {computed} kcal.",
+        "fix": "Użyj {computed} kcal na sztukę",
+        "alt": "Zostaw {kcalPerUnit} kcal"
+      },
+      "perPackDisagrees": {
+        "title": "Dwie wartości, które się nie zgadzają",
+        "body": "{kcalPerUnit} kcal na opakowanie albo {kcalPer100} na 100 {basis} × {size} = {computed}.",
+        "fix": "Użyj {computed} kcal",
+        "alt": "Użyj {kcalPerUnit} kcal"
+      },
+      "densityOutOfClass": {
+        "title": "Sprawdź kcal",
+        "bodyLow": "{d} kcal na 100 {basis} to mało jak na {densityClass}. Sprawdź wiersz z kcal na etykiecie.",
+        "bodyHigh": "{d} kcal na 100 {basis} to dużo jak na {densityClass}. Sprawdź wiersz z kcal na etykiecie."
+      }
+    },
+    "fixes": {
+      "typeIt": "Wpisz",
+      "edit": "Edytuj",
+      "keep": "Zostaw"
+    },
+    "class": {
+      "anyFood": "żywność",
+      "oilsFats": "oleje i tłuszcze",
+      "driedStaples": "suche produkty jak makaron, ryż czy herbatniki",
+      "nutsChocolate": "orzechy i czekoladę",
+      "cannedFishMeat": "konserwy rybne i mięsne",
+      "cannedVeg": "konserwy warzywne, strączki, zupy i owoce",
+      "drinks": "napój"
+    }
   }
 }

@@ -136,6 +136,11 @@ const LAZY = {
     en: () => import('./locales/en/support.json'),
     'pt-PT': () => import('./locales/pt-PT/support.json'),
   },
+  // The desktop web layout (docs/design/desktop-web.md §9 rule 5): loaded with the desktop chunk.
+  desktop: {
+    en: () => import('./locales/en/desktop.json'),
+    'pt-PT': () => import('./locales/pt-PT/desktop.json'),
+  },
 } satisfies Record<string, Record<ShippedLanguage, () => Promise<Bundle>>>;
 
 export type LazyNamespace = keyof typeof LAZY;
@@ -158,6 +163,7 @@ type AllResources = (typeof resources)['en'] & {
   exportImport: typeof import('./locales/en/exportImport.json');
   pdf: typeof import('./locales/en/pdf.json');
   support: typeof import('./locales/en/support.json');
+  desktop: typeof import('./locales/en/desktop.json');
 };
 declare module 'i18next' {
   interface CustomTypeOptions {

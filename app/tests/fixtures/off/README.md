@@ -11,6 +11,8 @@ Real response bodies from the Open Food Facts **staging** server
 | `found-water-pt.json`       | 5604172000353 | 200  | Portuguese water (Monchique, 5 l); `en:waters`; `nutrition` without energy                           |
 | `found-sparse-nutella.json` | 3017620422003 | 200  | Sparse staging record: empty `quantity`, no `product_quantity`, no nutrition, `lang: fr`             |
 | `not-found.json`            | 5601045000106 | 404  | Not found (body still JSON)                                                                          |
+| `found-tostas-continente.json` | 5601312178866 | 200 | **Not recorded:** the owner's product (26 Nov 2026), "Tostas de trigo", Continente, with no quantity and no nutrition, in the shape of `found-sparse-nutella.json` |
+| `found-water-multipack.json` | 5601045399991 | 200 | **Not recorded:** `found-water-pt.json` with the listing of a six-bottle water pack (`quantity` "6 x 1,5 l", `product_quantity` 9000 ml), the shape the owner reported (label check, rule R3) |
 
 Request used (production uses `https://world.openfoodfacts.org`):
 

@@ -17,7 +17,9 @@
     "allLocations": "All locations",
     "sort": "Sort",
     "toComplete": "To complete only",
-    "checklist": "Checklist items only"
+    "checklist": "Checklist items only",
+    "noWeight": "No weight",
+    "notChecked": "Not checked yet"
   },
   "sort": {
     "name": "Name",
@@ -37,7 +39,10 @@
     "selfFilled": "{name} (self-filled)",
     "batches": "{count, plural, one {# batch} other {# batches}}",
     "noKcal": "no kcal",
-    "toComplete": "To complete"
+    "toComplete": "To complete",
+    "batchesHere": "{here} of {total} batches",
+    "dates": "{count, plural, one {# date} other {# dates}}",
+    "first": "first {date}"
   },
   "badge": {
     "expired": "Expired",
@@ -63,5 +68,13 @@
     "filtered": "Filtered to {filters}.",
     "essentialMissing": "It is on your essentials checklist as missing.",
     "clear": "Clear search and filters"
+  },
+  "scope": {
+    "bagLinkSub": "Kit checklist {met} of {total} · {counted}",
+    "bagLinkSubNoKit": "{counted}",
+    "countsAtHome": "counts in home cover",
+    "notCountedAtHome": "not counted at home",
+    "bagLinkHours": "{bag}: {covered} of {target} hours",
+    "bagLinkDays": "{bag}: {covered} of {target} days"
   }
 }

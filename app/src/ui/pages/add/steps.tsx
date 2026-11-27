@@ -6,6 +6,7 @@ import { useId, useState, type Dispatch, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   CONTAINER_SIZES_ML,
+  canAddAnotherDate,
   clampPagerYear,
   fillDateRows,
   highlightedLocation,
@@ -25,13 +26,15 @@ import type {
 import { formatDate, formatDays, formatMonth, formatVolume, unitSymbol } from '../../../i18n/format';
 import { categoryName, locationName } from '../item/format';
 import { litres } from './format';
+import { bagTargetText } from '../../components/bagText';
+import { Icon } from '../../components/Icon';
 
 type Send = Dispatch<AddEvent>;
 
 const pad = (n: number) => String(n).padStart(2, '0');
 const MAX_QUANTITY = 99999;
 
-function Question({ title, hint, htmlFor }: { title: string; hint?: string; htmlFor?: string }) {
+export function Question({ title, hint, htmlFor }: { title: string; hint?: string; htmlFor?: string }) {
   return (
     <>
       <h1 className="mp-add__q" tabIndex={-1}>{htmlFor ? <label htmlFor={htmlFor}>{title}</label> : title}</h1>
@@ -156,7 +159,7 @@ export function CategoryStep({
             key={c.id}
             type="button"
             className={`mp-add__opt${state.categoryId === c.id ? ' on' : ''}`}
-            onClick={() => send({ type: 'pickCategory', categoryId: c.id })}
+            onClick={() => send({ type: 'pickCategory', categoryId: c.id, role: c.role })}
             data-testid={`cat-${c.id}`}
           >
             {categoryName(c)}
@@ -187,7 +190,7 @@ export function ExpiryStep({
   return (
     <>
       <Question
-        title={t('exp.title')}
+        title={state.lines.length > 0 ? t('exp.titleOthers') : t('exp.title')}
         hint={state.exact ? t('exp.hintExact') : t('exp.hint')}
       />
       <div className="mp-add__quick">
@@ -290,17 +293,20 @@ export function FillStep({
   send,
   today,
   rotationMonths,
+  others = false,
 }: {
   send: Send;
   today: LocalDate;
   rotationMonths: number;
+  /** label-check.md §6.1 rule 5: the next fill date of an add with several. */
+  others?: boolean;
 }) {
   const { t } = useTranslation('add');
   const [another, setAnother] = useState(false);
   const dateId = useId();
   return (
     <>
-      <Question title={t('fill.title')} hint={t('fill.hint', { months: rotationMonths })} />
+      <Question title={others ? t('fill.titleOthers') : t('fill.title')} hint={t('fill.hint', { months: rotationMonths })} />
       <div className="mp-add__opts">
         {fillDateRows(today, rotationMonths).map((row) => (
           <button
@@ -348,11 +354,22 @@ export function FillStep({
 
 /* ------------------------------------------------------------------ quantity */
 
+/** How the quantity step names a date and an amount of an add with several dates (§6.1). */
+export interface LineTexts {
+  /** "Mar 2028", "Filled 24 Nov". */
+  date(expiry: NonNullable<AddFlowState['expiry']>): string;
+  /** The date alone: "Mar 2028", "24 Nov". */
+  dateOnly(expiry: NonNullable<AddFlowState['expiry']>): string;
+  /** "4 tins". */
+  quantity(n: number): string;
+}
+
 export function QuantityStep({
   state,
   send,
   unitText,
   helper,
+  lineTexts,
 }: {
   state: AddFlowState;
   send: Send;
@@ -360,13 +377,40 @@ export function QuantityStep({
   unitText: string;
   /** The line under the shortcuts (cover hint). */
   helper: string;
+  lineTexts: LineTexts;
 }) {
   const { t } = useTranslation('add');
   const water = state.kind === 'water';
   const set = (n: number) => send({ type: 'setQuantity', quantity: Math.min(MAX_QUANTITY, n) });
+  const several = state.lines.length > 0 && state.expiry !== null;
+  const currentDate = state.expiry ? lineTexts.date(state.expiry) : '';
+  const total = state.lines.reduce((n, l) => n + l.quantity, 0) + state.quantity;
+  const dates = state.lines.length + 1;
+  const addAnother = canAddAnotherDate(state) && (
+    <button
+      type="button"
+      className={several ? 'mp-add__row mp-add__row--button mp-add__row--add' : 'mp-add__tx mp-add__tx--quiet mp-add__add-date'}
+      onClick={() => send({ type: 'addAnotherDate' })}
+      data-testid="qty-add-date"
+    >
+      {several && (
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+      )}
+      <span>{water ? t('qty.addFillDate') : t('qty.addDate')}</span>
+    </button>
+  );
+  const title = several
+    ? water
+      ? t('qty.titleForFilled', { date: state.expiry ? lineTexts.dateOnly(state.expiry) : '' })
+      : t('qty.titleFor', { date: currentDate })
+    : water
+      ? t('qty.titleWater')
+      : t('qty.title');
   return (
     <>
-      <Question title={water ? t('qty.titleWater') : t('qty.title')} hint={t('qty.hint')} />
+      <Question title={title} hint={several ? t('qty.hintFor') : t('qty.hint')} />
       <div className="mp-add__stepper" role="group" aria-label={t('qty.value')}>
         <button
           type="button"
@@ -399,7 +443,7 @@ export function QuantityStep({
         </button>
       </div>
       <div className="mp-add__chips mp-add__chips--center" role="group" aria-label={t('qty.packs')}>
-        {packChips(state.kind).map((n) => (
+        {packChips(state.kind, state.label?.packCount ?? null).map((n) => (
           <button
             key={n}
             type="button"
@@ -414,6 +458,45 @@ export function QuantityStep({
       <p className="mp-add__helper" data-testid="qty-helper">
         {helper}
       </p>
+      {several && (
+        <>
+          <h2 className="mp-add__sec">
+            <span>{t('qty.thisAdd')}</span>
+            <span className="mp-add__num" data-testid="this-add-total">
+              {t('qty.thisAddTotal', { quantity: lineTexts.quantity(total), count: dates })}
+            </span>
+          </h2>
+          <div className="mp-add__group mp-add__group--flush" data-testid="this-add">
+            {state.lines.map((line, index) => (
+              <button
+                key={index}
+                type="button"
+                className="mp-add__row mp-add__row--button mp-add__row--line"
+                onClick={() => send({ type: 'editLine', index })}
+                aria-label={t('qty.line.a11y', { date: lineTexts.date(line.expiry), quantity: lineTexts.quantity(line.quantity) })}
+                data-testid="this-add-line"
+              >
+                <span className="mp-add__t mp-add__num mp-add__grow">{lineTexts.date(line.expiry)}</span>
+                <span className="mp-add__v mp-add__num">{lineTexts.quantity(line.quantity)}</span>
+              </button>
+            ))}
+            <div className="mp-add__row mp-add__row--line mp-add__row--current" aria-current="step">
+              <span className="mp-add__t mp-add__t--strong mp-add__num mp-add__grow">{currentDate}</span>
+              <span className="mp-add__v mp-add__v--strong mp-add__num">{lineTexts.quantity(state.quantity)}</span>
+              <button
+                type="button"
+                className="mp-add__tx mp-add__tx--danger"
+                onClick={() => send({ type: 'removeLine' })}
+                aria-label={t('qty.removeDate.a11y', { date: currentDate })}
+                data-testid="this-add-remove"
+              >
+                {t('qty.removeDate.label')}
+              </button>
+            </div>
+            {addAnother}
+          </div>
+        </>
+      )}
       <div className="mp-add__actions">
         <button
           type="button"
@@ -421,8 +504,9 @@ export function QuantityStep({
           onClick={() => send({ type: 'confirmQuantity' })}
           data-testid="qty-done"
         >
-          {t('qty.done')}
+          {several ? t('qty.doneTotal', { quantity: lineTexts.quantity(total) }) : t('qty.done')}
         </button>
+        {!several && addAnother}
       </div>
     </>
   );
@@ -475,6 +559,7 @@ export function LocationStep({
   onCreate: (name: string) => Promise<Location | null>;
 }) {
   const { t } = useTranslation('add');
+  const { t: tc } = useTranslation('common');
   const [creating, setCreating] = useState(false);
   const [name, setName] = useState('');
   const highlighted = highlightedLocation(state, lastUsedLocationId);
@@ -490,23 +575,27 @@ export function LocationStep({
     <>
       <Question title={t('loc.title')} hint={t('loc.hint')} />
       <div className="mp-add__opts">
-        {locations.map((l) => {
+        {/* Go-bag G 8.5 rule 1: bags after the home locations, with the bag icon and "Bag · 72 h". */}
+        {[...locations.filter((l) => !l.isBag), ...locations.filter((l) => l.isBag)].map((l) => {
           const tag =
             state.locationId === null && l.id === lastUsedLocationId
               ? t('loc.lastUsed')
               : state.kind === 'known' && l.id === state.usualLocationId
                 ? t('loc.usual')
                 : '';
+          const bagTag = l.isBag ? t('loc.bagTag', { target: bagTargetText(l.targetHours, tc as never) }) : '';
+          const tags = [bagTag, tag].filter((x) => x !== '').join(' · ');
           return (
             <button
               key={l.id}
               type="button"
-              className={`mp-add__opt${highlighted === l.id ? ' on' : ''}`}
+              className={`mp-add__opt${highlighted === l.id ? ' on' : ''}${l.isBag ? ' mp-add__opt--bag' : ''}`}
               onClick={() => send({ type: 'pickLocation', locationId: l.id })}
               data-testid={`loc-${l.id}`}
             >
-              {locationName(l)}
-              {tag && <span className="mp-add__v">{tag}</span>}
+              {l.isBag && <Icon name="bag" size={18} />}
+              <span className="mp-add__opt-name">{locationName(l)}</span>
+              {tags && <span className="mp-add__v">{tags}</span>}
             </button>
           );
         })}

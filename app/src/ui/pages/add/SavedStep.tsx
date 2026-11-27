@@ -12,10 +12,13 @@ import type {
   Settings,
 } from '../../../domain/types';
 import { refillBy } from '../../../domain/water';
+import { bagUnit } from '../../../domain/bag';
+import { Icon } from '../../components/Icon';
 import {
   formatDate,
   formatDays,
   formatKcal,
+  formatNumber,
   formatQuantity,
   formatVolume,
 } from '../../../i18n/format';
@@ -36,7 +39,8 @@ export interface SavedStepProps {
   readiness: Readiness | undefined;
   today: string;
   onUsual: (answer: 'yes' | 'notNow') => void;
-  onScanNext: () => void;
+  /** "Scan next", or "Scan next into Go-bag" (keeps the bag: go-bag G 8.5 rule 3). */
+  onScanNext: (locationId?: string) => void;
   onDone: () => void;
 }
 
@@ -135,6 +139,87 @@ export function SavedStep(props: SavedStepProps) {
     coverSub = t('saved.cover.unchangedSub');
   }
 
+  /* go-bag G 8.5 rule 3: saved into a bag */
+  const bagCover = result.bagCover ?? null;
+  const bagName = chosen ? locationName(chosen) : '';
+  let bagLine = '';
+  let bagSub = '';
+  if (bagCover) {
+    const unit = bagUnit(bagCover.targetHours);
+    const inUnit = (h: number | null) => (unit === 'days' ? Math.floor((h ?? 0) / 24) : (h ?? 0));
+    bagLine = t(unit === 'days' ? 'saved.bag.cover.days' : 'saved.bag.cover.hours', {
+      bag: bagName,
+      before: formatNumber(inUnit(bagCover.before.coverHours)),
+      after: formatNumber(inUnit(bagCover.after.coverHours)),
+      target: formatNumber(unit === 'days' ? bagCover.targetHours / 24 : bagCover.targetHours),
+    });
+    const role = category?.role;
+    const parts: string[] = [];
+    if (role === 'water' && bagCover.after.waterStock !== bagCover.before.waterStock) {
+      parts.push(
+        t('saved.bag.water', {
+          before: formatVolume(bagCover.before.waterStock),
+          after: formatVolume(bagCover.after.waterStock),
+          target: formatVolume(bagCover.waterTarget),
+          hours: formatNumber(bagCover.after.waterHours ?? 0),
+        }),
+      );
+    } else if (role === 'food' && bagCover.after.foodStock !== bagCover.before.foodStock) {
+      parts.push(
+        t('saved.bag.food', {
+          before: formatNumber(bagCover.before.foodStock),
+          after: formatNumber(bagCover.after.foodStock),
+          target: formatNumber(bagCover.foodTarget),
+          hours: formatNumber(bagCover.after.foodHours ?? 0),
+        }),
+      );
+    }
+    const [limit] = bagCover.after.limiting;
+    const changed = JSON.stringify(bagCover.after.limiting) !== JSON.stringify(bagCover.before.limiting);
+    if (limit !== undefined && bagCover.after.limiting.length === 1 && changed) {
+      const name = typeof limit === 'object' ? t('saved.cover.resource', { resource: 'food' }) : t('saved.cover.resource', { resource: limit });
+      parts.push(t('saved.bag.limitNow', { name: name.charAt(0).toLocaleUpperCase() + name.slice(1), hours: formatNumber(bagCover.after.coverHours ?? 0) }));
+    }
+    bagSub = parts.join(' ');
+  }
+  const homeLine = bagCover && (cover.type === 'water' || cover.type === 'food')
+    ? {
+        title: t(cover.type === 'water' ? 'saved.home.water' : 'saved.home.food', {
+          before: formatDays(cover.daysBefore ?? 0),
+          after: formatDays(cover.daysAfter ?? 0),
+        }),
+        sub: t('saved.home.bagCounts', {
+          amounts: t('saved.cover.ofTarget', {
+            stock: cover.type === 'water' ? formatVolume(cover.stockAfter) : kcalText(cover.stockAfter),
+            target: cover.type === 'water' ? formatVolume(cover.target) : kcalText(cover.target),
+          }),
+          bag: bagName,
+        }),
+      }
+    : null;
+
+  /* label-check.md §6.1 (artboard 60): one row per date when the add had several. */
+  const split = (result.lines ?? []).length > 1 && data ? result.lines : null;
+  const splitTotal = split ? split.reduce((n, l) => n + l.quantity, 0) : 0;
+  const splitRows =
+    split && data
+      ? split.map((l) => {
+          const date = batchDateLabel(l, today);
+          const title = t('saved.split.line', { date, quantity: formatQuantity(l.quantity, data.unit, data.unitLabel) });
+          const sub =
+            l.merge.action === 'merge'
+              ? t('saved.batch.merged', {
+                  location: chosenName,
+                  date,
+                  before: l.merge.quantityBefore,
+                  after: l.merge.quantityAfter,
+                  unit: unitName(data, l.merge.quantityAfter),
+                })
+              : t('saved.split.new', { location: chosenName });
+          return { id: l.batchId, title, sub };
+        })
+      : null;
+
   // The tile behind the tick: the saved product's category illustration, else `clipboard` (§13.3).
   const art = data && category ? productIllustration(data, category) : 'clipboard';
 
@@ -152,9 +237,29 @@ export function SavedStep(props: SavedStepProps) {
             </svg>
           </span>
         </span>
-        <h1>{t('saved.title')}</h1>
+        <h1>{bagCover ? t('saved.bag.title', { bag: bagName }) : t('saved.title')}</h1>
+        {split && data && (
+          <p className="mp-add__d mp-add__num" data-testid="saved-split-header">
+            {t('saved.splitHeader', {
+              quantity: formatQuantity(splitTotal, data.unit, data.unitLabel),
+              name,
+              count: split.length,
+            })}
+          </p>
+        )}
       </div>
       <div className="mp-add__group mp-add__group--lines">
+        {splitRows ? (
+          splitRows.map((r) => (
+            <div key={r.id} className="mp-add__row mp-add__row--saved-line" data-testid="saved-split-line">
+              <span className="mp-add__g">
+                <span className="mp-add__t mp-add__t--strong mp-add__num">{r.title}</span>
+                <span className="mp-add__d mp-add__num">{r.sub}</span>
+              </span>
+            </div>
+          ))
+        ) : (
+          <>
         <div className="mp-add__row">
           <span className="mp-add__g">
             <span className="mp-add__t mp-add__t--strong" data-testid="saved-name">
@@ -173,16 +278,53 @@ export function SavedStep(props: SavedStepProps) {
             <span className="mp-add__d">{batchSub}</span>
           </span>
         </div>
-        <div className="mp-add__row">
-          <span className="mp-add__g">
-            <span className="mp-add__t mp-add__num" data-testid="saved-cover">
-              {coverLine}
+          </>
+        )}
+        {bagCover ? (
+          <>
+            <div className="mp-add__row" data-testid="saved-bag">
+              <span className="mp-add__bagic" aria-hidden="true">
+                <Icon name="bag" size={18} />
+              </span>
+              <span className="mp-add__g">
+                <span className="mp-add__t mp-add__num" data-testid="saved-bag-cover">
+                  {bagLine}
+                </span>
+                {bagSub && (
+                  <span className="mp-add__d mp-add__num" data-testid="saved-bag-sub">
+                    {bagSub}
+                  </span>
+                )}
+              </span>
+            </div>
+            {homeLine && (
+              <div className="mp-add__row" data-testid="saved-home">
+                <span className="mp-add__bagic" aria-hidden="true">
+                  <Icon name="house" size={18} />
+                </span>
+                <span className="mp-add__g">
+                  <span className="mp-add__t mp-add__num" data-testid="saved-cover">
+                    {homeLine.title}
+                  </span>
+                  <span className="mp-add__d mp-add__num" data-testid="saved-cover-sub">
+                    {homeLine.sub}
+                  </span>
+                </span>
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="mp-add__row">
+            <span className="mp-add__g">
+              <span className="mp-add__t mp-add__num" data-testid="saved-cover">
+                {coverLine}
+              </span>
+              <span className="mp-add__d mp-add__num" data-testid="saved-cover-sub">
+                {coverSub}
+              </span>
             </span>
-            <span className="mp-add__d mp-add__num" data-testid="saved-cover-sub">
-              {coverSub}
-            </span>
-          </span>
-        </div>
+          </div>
+        )}
       </div>
       {asked && (
         <div className="mp-add__group mp-add__group--ask" data-testid="usual-question">
@@ -208,8 +350,13 @@ export function SavedStep(props: SavedStepProps) {
       )}
       {data && <DetailsPanel product={data} batch={batch} category={category} />}
       <div className="mp-add__bar">
-        <button type="button" className="mp-add__btn" onClick={props.onScanNext} data-testid="scan-next">
-          {t('saved.scanNext')}
+        <button
+          type="button"
+          className="mp-add__btn"
+          onClick={() => props.onScanNext(bagCover ? bagCover.bagId : undefined)}
+          data-testid="scan-next"
+        >
+          {bagCover ? t('saved.scanNextInto', { bag: bagName }) : t('saved.scanNext')}
         </button>
         <button type="button" className="mp-add__btn mp-add__btn--text" onClick={props.onDone} data-testid="saved-done">
           {t('saved.done')}

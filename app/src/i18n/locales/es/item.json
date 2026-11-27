@@ -45,7 +45,8 @@
       "label": "caducidad más próxima",
       "refill": "primer relleno antes del",
       "none": "Sin caducidad"
-    }
+    },
+    "firstOf": "la primera de {count} fechas"
   },
   "use": {
     "group": {
@@ -63,6 +64,22 @@
       "plain": "Se toma primero del lote más antiguo: {location}.",
       "many": "Se toma primero de los lotes más antiguos: {list}.",
       "part": "{quantity} de {location}"
+    },
+    "fromAnother": "Usar de otro lote",
+    "sheet": {
+      "title": "¿De qué lote?",
+      "hint": "Se usa el más antiguo, salvo que elijas otro.",
+      "group": "Lote del que usar",
+      "older": {
+        "title": "Hay un lote más antiguo que caduca antes",
+        "body": "Siguen en stock: {unit} de {date}, en {location}."
+      },
+      "action": "Usar {quantity} de {date}",
+      "stepper": "Cantidad a usar, hasta {max}"
+    },
+    "row": {
+      "label": "Usar",
+      "a11y": "Usar {unit} del lote de {date}"
     }
   },
   "batches": {
@@ -79,7 +96,10 @@
     "filledOn": "Llenado el {date}",
     "line": "{date} · {relative}",
     "in": "{days, plural, =0 {hoy} one {en # día} other {en # días}}",
-    "ago": "{days, plural, one {hace # día} other {hace # días}}"
+    "ago": "{days, plural, one {hace # día} other {hace # días}}",
+    "titleDates": "Lotes · {count, plural, one {# fecha} other {# fechas}}",
+    "foot": "Toca un lote para cambiar su fecha, cantidad o lugar.",
+    "filledShort": "Llenado el {date}"
   },
   "details": {
     "title": "Detalles",
@@ -91,7 +111,12 @@
       "food": "{category} · {kcal} kcal cada uno",
       "petFood": "{category} · {mass} cada uno",
       "checklist": "Lista de imprescindibles",
-      "notCounted": "Aún sin contar"
+      "notCounted": "Aún sin contar",
+      "add": {
+        "mass": "Añade el peso para contarlo",
+        "volume": "Añade el volumen para contarlo",
+        "kcal": "Añade las kcal para contarlo"
+      }
     },
     "size": "Tamaño",
     "energy": "Energía",
@@ -102,7 +127,12 @@
     "rule": {
       "sealed": "El agua sellada usa la fecha de la etiqueta",
       "selfFilled": "Agua llenada en casa: rellenar {months, plural, one {# mes} other {# meses}} después de llenarla"
-    }
+    },
+    "notChecked": "Sin comprobar",
+    "checkedOn": "Comprobado por ti el {date}",
+    "noOff": "Open Food Facts no tiene el código {barcode}, así que estos números se escribieron en este teléfono.",
+    "useOff": "Usar los valores de Open Food Facts",
+    "fixOnOff": "Corregirlo en Open Food Facts"
   },
   "off": {
     "attribution": "Nombre del producto de {source}, guardado en este dispositivo."
@@ -127,8 +157,11 @@
       "filled": "{location} · llenado el {date}",
       "from": "Del lote de {location}",
       "moved": "De {from} a {location}",
-      "adjusted": "{location} · {before} → {after}"
-    }
+      "adjusted": "{location} · {before} → {after}",
+      "redated": "{location} · {before} → {after}"
+    },
+    "usedFrom": "Del lote de {location} ({date})",
+    "redated": "Fecha cambiada"
   },
   "suggestion": {
     "title": "Detalles encontrados para este código",
@@ -138,7 +171,8 @@
     "size": "Tamaño",
     "energy": "Energía",
     "use": "Usar estos",
-    "dismiss": "Descartar"
+    "dismiss": "Descartar",
+    "youEntered": "{text} · escribiste {value}"
   },
   "toast": {
     "used": "Usado: {quantity} × {name}",
@@ -148,7 +182,9 @@
     "moved": "Movido a {location}",
     "refilled": "Marcado como rellenado hoy",
     "removed": "Lote de {location} quitado",
-    "saveFailed": "No se pudo guardar. Libera espacio e inténtalo de nuevo."
+    "saveFailed": "No se pudo guardar. Libera espacio e inténtalo de nuevo.",
+    "usedFrom": "Usado {quantity} del lote de {date}",
+    "joined": "Unido a tu lote de {location} ({date})"
   },
   "batchSheet": {
     "title": "Editar lote",
@@ -177,6 +213,12 @@
       "quantity": "Introduce un número entero, 1 o más.",
       "date": "Elige una fecha válida.",
       "future": "La fecha de llenado no puede ser futura."
+    },
+    "was": "Antes: {date}.",
+    "join": {
+      "title": "Al guardar se unen dos lotes",
+      "body": "{location} ya tiene un lote de {date} con {a}. Con estos {b} pasa a ser un lote de {total}. Puedes deshacerlo justo después.",
+      "save": "Guardar y unir · {quantity}"
     }
   },
   "editSheet": {
@@ -226,6 +268,16 @@
       "kcalBasis": "Elige por 100 g o por 100 ml.",
       "notes": "Usa hasta 2.000 caracteres.",
       "generic": "Revisa este campo."
+    },
+    "needsSize": {
+      "mass": "Para contarlo, añade arriba el peso de uno, o bien la energía de uno.",
+      "volume": "Para contarlo, añade arriba el volumen de uno, o bien la energía de uno."
+    }
+  },
+  "batch": {
+    "moveToBag": "Mover a una mochila…",
+    "inBag": {
+      "a11y": "En una mochila"
     }
   }
 }

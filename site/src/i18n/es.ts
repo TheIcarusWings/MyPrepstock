@@ -41,6 +41,13 @@ const es: typeof en = {
     follow: 'Seguir en GitHub',
   },
 
+  where: {
+    label: 'Dónde están las reservas',
+    home: 'En casa',
+    bag: 'Mochila',
+    note: 'Dos lugares, un solo inventario: lo que está guardado en casa y lo que va en la mochila junto a la puerta.',
+  },
+
   hero: {
     eyebrow: 'Inventario para la preparación',
     title: 'Sabe cuánto van a durar tus reservas.',

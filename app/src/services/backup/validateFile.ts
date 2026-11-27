@@ -6,7 +6,7 @@
 // It enforces the same cross-row invariants as the write path (data/write.ts), for live rows only:
 // a tombstone never blocks a restore (M3). References that can be repaired safely are repaired (m3).
 // Every check is linear in the file size (m6).
-import { liftExportData } from '../../data/migrations/rows';
+import { liftExportData, TABLE_SINCE } from '../../data/migrations/rows';
 import { SCHEMA_VERSION, SYNCED_STORES } from '../../data/schema';
 import {
   EXPORT_FORMAT,
@@ -48,6 +48,8 @@ export function parseBackupObject(raw: unknown): ParseResult {
   if (typeof raw.deviceId !== 'string') return { ok: false, error: 'invalid: deviceId' };
   if (!isObj(raw.data)) return { ok: false, error: 'invalid: data' };
   for (const table of SYNCED_STORES) {
+    // A table added by a later version is missing from an older file; the lift adds it (§6.2 rule 7).
+    if ((TABLE_SINCE[table] ?? 1) > schemaVersion && raw.data[table] === undefined) continue;
     if (!Array.isArray(raw.data[table])) return { ok: false, error: `invalid: data.${table}` };
   }
   const data = repairData(liftExportData(raw.data as ExportFileV1['data'], schemaVersion));
@@ -74,6 +76,7 @@ function repairData(data: ExportFileV1['data']): ExportFileV1['data'] {
   const liveLocation = (id: Id | null) => id === null || liveLocations.has(id);
   return {
     ...data,
+    labelCorrections: data.labelCorrections ?? [],
     products: data.products.map((p) =>
       isObj(p) && p.deletedAt === null && !liveLocation(p.usualLocationId) ? { ...p, usualLocationId: null } : p,
     ),

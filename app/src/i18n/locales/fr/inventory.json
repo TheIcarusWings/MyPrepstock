@@ -17,7 +17,9 @@
     "allLocations": "Tous les lieux",
     "sort": "Tri",
     "toComplete": "À compléter seulement",
-    "checklist": "Articles de la liste seulement"
+    "checklist": "Articles de la liste seulement",
+    "noWeight": "Sans poids",
+    "notChecked": "Pas encore vérifiés"
   },
   "sort": {
     "name": "Nom",
@@ -37,7 +39,10 @@
     "selfFilled": "{name} (maison)",
     "batches": "{count, plural, one {# lot} other {# lots}}",
     "noKcal": "sans kcal",
-    "toComplete": "À compléter"
+    "toComplete": "À compléter",
+    "batchesHere": "{here} lots sur {total}",
+    "dates": "{count, plural, one {# date} other {# dates}}",
+    "first": "première {date}"
   },
   "badge": {
     "expired": "Périmé",
@@ -63,5 +68,13 @@
     "filtered": "Filtré sur {filters}.",
     "essentialMissing": "Il figure comme manquant dans votre liste des indispensables.",
     "clear": "Effacer la recherche et les filtres"
+  },
+  "scope": {
+    "bagLinkHours": "{bag} : {covered} heures sur {target}",
+    "bagLinkDays": "{bag} : {covered} jours sur {target}",
+    "bagLinkSub": "Liste du kit {met} sur {total} · {counted}",
+    "bagLinkSubNoKit": "{counted}",
+    "countsAtHome": "compte dans la couverture de la maison",
+    "notCountedAtHome": "non compté à la maison"
   }
 }

@@ -1,0 +1,25 @@
+{
+  "code": "5601312178866",
+  "errors": [],
+  "product": {
+    "brands": "Continente",
+    "categories_tags": [
+      "en:plant-based-foods-and-beverages",
+      "en:plant-based-foods",
+      "en:cereals-and-potatoes",
+      "en:breads",
+      "en:toasts"
+    ],
+    "code": "5601312178866",
+    "lang": "pt",
+    "product_name": "Tostas de trigo",
+    "quantity": ""
+  },
+  "result": {
+    "id": "product_found",
+    "lc_name": "Produto encontrado",
+    "name": "Product found"
+  },
+  "status": "success",
+  "warnings": []
+}

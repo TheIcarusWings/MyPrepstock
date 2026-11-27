@@ -3,10 +3,13 @@
     "name": "Portugal",
     "basedOn": "D’après les recommandations de l’ANEPC.",
     "disclaimer": "MyPrepstock n’est pas affilié à l’ANEPC.",
-    "sourceTitle": "Séismes : se préparer et se protéger (brochure de l’ANEPC, en portugais)"
+    "sourceTitle": "Séismes : se préparer et se protéger (brochure de l’ANEPC, en portugais)",
+    "kitName": "Kit ANEPC",
+    "kitBasedOn": "D’après le « kit de emergência » de l’ANEPC."
   },
   "custom": {
-    "name": "Autre / personnalisé"
+    "name": "Autre / personnalisé",
+    "kitName": "Kit de base"
   },
   "essentials": {
     "water": { "label": "Eau" },

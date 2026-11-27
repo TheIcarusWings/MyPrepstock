@@ -5,6 +5,8 @@
 //   - Fonts: dist/fonts/*.woff2, <= 120 KB
 //   - PWA precache total: every file listed in the generated service worker, <= 4.5 MB (4608 KB;
 //     raised from 4 MB on 25 Nov 2026 for the hero photographs, section 13.6)
+//   - The desktop web layout's lazy chunk (gzip), assets/desktopLayout-*.js, <= 25 KB
+//     (docs/design/desktop-web.md §12 rule 6)
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -15,7 +17,13 @@ export const BUDGETS = {
   initialJsGzip: 350 * KB,
   fonts: 120 * KB,
   precache: 4608 * KB,
+  desktopChunkGzip: 25 * KB,
 };
+
+/** The desktop layout chunk (src/ui/desktop/desktopLayout.tsx), by its file name. */
+export function desktopChunks(files) {
+  return files.filter((f) => /^desktopLayout-[\w-]+\.js$/.test(f));
+}
 
 /** Paths of the JS files the HTML loads up front (scripts and modulepreloads). */
 export function initialScripts(html) {
@@ -51,7 +59,15 @@ export function measure(distDir) {
   const urls = precacheUrls(sw);
   const precache = urls.reduce((sum, u) => sum + statSync(join(distDir, strip(u))).size, 0);
 
-  return { initialJsGzip, fonts, precache, precacheEntries: urls.length };
+  const assetsDir = join(distDir, 'assets');
+  const desktopChunkGzip = existsSync(assetsDir)
+    ? desktopChunks(readdirSync(assetsDir)).reduce(
+        (sum, f) => sum + gzipSync(readFileSync(join(assetsDir, f))).length,
+        0,
+      )
+    : 0;
+
+  return { initialJsGzip, fonts, precache, precacheEntries: urls.length, desktopChunkGzip };
 }
 
 export function check(distDir, budgets = BUDGETS) {
@@ -64,6 +80,7 @@ export function check(distDir, budgets = BUDGETS) {
       value: m.precache,
       limit: budgets.precache,
     },
+    { name: 'Desktop layout chunk (gzip)', value: m.desktopChunkGzip, limit: budgets.desktopChunkGzip },
   ];
   return rows.map((r) => ({ ...r, ok: r.value <= r.limit }));
 }

@@ -81,6 +81,8 @@ Patterns used:
 | 35 | adult / child | взрослый / ребёнок | |
 | 36 | pet / dog / cat | питомец / собака / кошка | pet food: "корм для собак / кошек / питомцев" |
 | 37 | go bag | тревожный чемоданчик | |
+| 37a | car kit | аварийный набор для автомобиля | Bag type "in the car". Not "автоаптечка" (first aid only) |
+| 37b | at home (Dashboard scope) | Дома | Segment label; as a filter it means "not in a bag" |
 | 38 | torch | фонарь | headlamp: "налобный фонарь"; camera torch: "фонарик" |
 | 39 | power bank | внешний аккумулятор | |
 | 40 | non-perishable food | продукты длительного хранения | |

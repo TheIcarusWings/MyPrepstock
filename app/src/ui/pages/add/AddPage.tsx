@@ -6,17 +6,21 @@ import { IonContent, IonPage, useIonRouter } from '@ionic/react';
 import { useCallback, useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 import { normaliseBarcode } from '../../../domain/barcode';
-import { ROUTES } from '../../../routes';
+import { ROUTES, scanPath } from '../../../routes';
 import { getAppMode } from '../../theme/mode';
 import { AddFlow, type AddEntry } from './AddFlow';
 
 export function parseAddEntry(search: string): AddEntry {
   const params = new URLSearchParams(search);
+  // Go-bag G 8.5 rule 2: `location` presets the bag; `essential` links a kit gap row's new product.
+  const location = params.get('location');
+  const essential = params.get('essential');
+  const preset = { ...(location ? { locationId: location } : {}), ...(essential ? { essentialId: essential } : {}) };
   const barcode = params.get('barcode');
-  if (barcode !== null) return { type: 'barcode', barcode: normaliseBarcode(barcode) ?? barcode };
+  if (barcode !== null) return { type: 'barcode', barcode: normaliseBarcode(barcode) ?? barcode, ...preset };
   const productId = params.get('productId');
-  if (productId) return { type: 'product', productId };
-  return { type: 'kind', kind: params.get('kind') === 'water' ? 'water' : 'item' };
+  if (productId) return { type: 'product', productId, ...preset };
+  return { type: 'kind', kind: params.get('kind') === 'water' ? 'water' : 'item', ...preset };
 }
 
 export function AddPage() {
@@ -35,10 +39,15 @@ export function AddPage() {
     else leave();
   }, [fromScan, leave, router]);
   // After a scan the scanner is right behind this page; from anywhere else it is opened.
-  const scanNext = useCallback(() => {
-    if (fromScan && router.canGoBack()) router.goBack();
-    else router.push(getAppMode() === 'ios' ? ROUTES.scanTab : ROUTES.scanFull);
-  }, [fromScan, router]);
+  const scanNext = useCallback(
+    (locationId?: string) => {
+      const into = locationId ?? entry.locationId ?? null;
+      // Back to the scanner behind this page when it already scans into the same place.
+      if (fromScan && router.canGoBack() && into === (entry.locationId ?? null)) router.goBack();
+      else router.push(scanPath(getAppMode(), { location: into }));
+    },
+    [fromScan, router, entry],
+  );
 
   return (
     <IonPage data-testid="page-add" className="mp-add-page">

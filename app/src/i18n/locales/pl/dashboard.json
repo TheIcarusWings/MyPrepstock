@@ -121,5 +121,98 @@
     "checklist": "Zacznij od polecanej listy",
     "byHand": "Albo dodaj pozycję ręcznie",
     "saveFailed": "Nie udało się zapisać. Zwolnij miejsce i spróbuj ponownie."
+  },
+  "scope": {
+    "addBag": {
+      "a11y": "Dodaj plecak"
+    }
+  },
+  "meter": {
+    "includesBag": {
+      "water": "W tym {amount} w: {bag}",
+      "food": "W tym {amount} kcal w: {bag}",
+      "petFood": "W tym {amount} w: {bag}"
+    },
+    "includesBags": {
+      "water": "W tym {amount} w plecakach ({count})",
+      "food": "W tym {amount} kcal w plecakach ({count})",
+      "petFood": "W tym {amount} w plecakach ({count})"
+    }
+  },
+  "bag": {
+    "edit": "Edytuj plecak",
+    "keptIn": "Przechowywany: {place}",
+    "forPeople": "dla: {people}",
+    "readinessLabel": "Gotowość plecaka",
+    "a11y": "Gotowość: {bag}",
+    "headline": {
+      "hours": "Wystarczy na {hours, plural, one {# godzinę} few {# godziny} many {# godzin} other {# godziny}}",
+      "days": "Wystarczy na {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}"
+    },
+    "ofTarget": {
+      "hours": "z celu {target} godz.",
+      "days": "z celu {target} dni"
+    },
+    "meterA11y": {
+      "hours": "Pokryto {covered} z {target} godzin",
+      "days": "Pokryto {covered} z {target} dni"
+    },
+    "alsoLasts": {
+      "hours": "{name} wystarczy na {hours, plural, one {# godzinę} few {# godziny} many {# godzin} other {# godziny}}.",
+      "days": "{name} wystarczy na {days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}."
+    },
+    "inThisBag": "W tym plecaku",
+    "row": {
+      "hours": "{value, plural, one {# godzina} few {# godziny} many {# godzin} other {# godziny}}",
+      "days": "{value} dnia"
+    },
+    "arith": {
+      "term": "{item} × {amount} × {duration}",
+      "total": "{terms} = {total}",
+      "food": "{perDay} kcal dziennie × {duration} = {total} kcal",
+      "duration": {
+        "hours": "{count, plural, one {# godzina} few {# godziny} many {# godzin} other {# godziny}}",
+        "days": "{count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}"
+      }
+    },
+    "petFoodOf": "{stock} z {target}",
+    "weight": {
+      "title": "Waga",
+      "full": "Około {mass}",
+      "sub": "Z wodą uzupełnioną do celu. Teraz spakowano około {mass}.",
+      "unknown": "{count, plural, one {# rzecz bez wagi} few {# rzeczy bez wagi} many {# rzeczy bez wagi} other {# rzeczy bez wagi}}",
+      "split": "To około {mass} na dorosłego. Jeden plecak na osobę byłby łatwiejszy do niesienia.",
+      "addBag": "Dodaj kolejny plecak",
+      "dismiss": "Odrzuć tę sugestię",
+      "a11y": "Sugestia"
+    },
+    "countsAtHome": "{water} i {kcal} z tego plecaka liczą się też do zapasu w domu.",
+    "notCountedAtHome": "Nieliczony w domu: jedzenie, woda i wyposażenie tego zestawu liczą się tylko dla: {bag}.",
+    "kit": {
+      "title": "Lista wyposażenia",
+      "count": "{met} z {total}",
+      "missing": "Brak",
+      "missingEach": "Brak · po jednym na osobę",
+      "partial": "{have} z {needed}",
+      "partialEach": "{have} z {needed} · po jednym na osobę",
+      "more": "Brakuje jeszcze: {count}",
+      "packed": "Spakowano: {items}. Wodę i jedzenie pokazują wskaźniki powyżej.",
+      "nonePacked": "Wodę i jedzenie pokazują wskaźniki powyżej.",
+      "allPacked": "Wszystko z listy wyposażenia jest spakowane."
+    },
+    "expiring": {
+      "title": "Kończy się w tym plecaku",
+      "seeAll": "{count, plural, one {Zobacz # rzecz w tym plecaku} few {Zobacz wszystkie # rzeczy w tym plecaku} many {Zobacz wszystkie # rzeczy w tym plecaku} other {Zobacz wszystkie # rzeczy w tym plecaku}}"
+    },
+    "empty": {
+      "title": "Nic jeszcze nie spakowano",
+      "sub": {
+        "hours": "Pokryto 0 z {target} godzin",
+        "days": "Pokryto 0 z {target} dni"
+      },
+      "scanInto": "Skanuj do: {bag}",
+      "move": "Przenieś rzeczy z domu",
+      "pack": "Pakuj według listy"
+    }
   }
 }

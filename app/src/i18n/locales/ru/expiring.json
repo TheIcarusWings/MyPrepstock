@@ -20,7 +20,10 @@
   "row": {
     "selfFilled": "{name} (налито вами)",
     "ofTotal": "{quantity} из {total}",
-    "filled": "Налито {date} · обновлять раз в {months, plural, one {# месяц} few {# месяца} many {# месяцев} other {# месяца}}"
+    "filled": "Налито {date} · обновлять раз в {months, plural, one {# месяц} few {# месяца} many {# месяцев} other {# месяца}}",
+    "bagTag": {
+      "a11y": "В «{bag}»"
+    }
   },
   "badge": {
     "daysAgo": "{count, plural, one {# день назад} few {# дня назад} many {# дней назад} other {# дня назад}}",

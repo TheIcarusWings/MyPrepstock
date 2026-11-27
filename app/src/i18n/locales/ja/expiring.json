@@ -20,7 +20,10 @@
   "row": {
     "selfFilled": "{name}（汲み置き）",
     "ofTotal": "{total}のうち{quantity}",
-    "filled": "{date}に汲み置き・{months, plural, other {#か月}}ごとに入れ替え"
+    "filled": "{date}に汲み置き・{months, plural, other {#か月}}ごとに入れ替え",
+    "bagTag": {
+      "a11y": "「{bag}」の中"
+    }
   },
   "badge": {
     "daysAgo": "{count, plural, other {#日前}}",

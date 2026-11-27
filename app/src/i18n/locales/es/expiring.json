@@ -20,7 +20,10 @@
   "row": {
     "selfFilled": "{name} (llenado en casa)",
     "ofTotal": "{quantity} de {total}",
-    "filled": "Llenado el {date} · rellenar cada {months, plural, one {# mes} other {# meses}}"
+    "filled": "Llenado el {date} · rellenar cada {months, plural, one {# mes} other {# meses}}",
+    "bagTag": {
+      "a11y": "En {bag}"
+    }
   },
   "badge": {
     "daysAgo": "{count, plural, one {hace # día} other {hace # días}}",

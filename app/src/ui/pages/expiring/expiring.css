@@ -424,3 +424,19 @@
   line-height: calc(21 * var(--mp-px));
   color: var(--mp-ink2);
 }
+
+/* ---- go-bag tag on rows under All (docs/design/go-bag.md G 8.4 rule 3) ---- */
+.mp-exp-bagtag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--mp-fill);
+  color: var(--mp-ink2);
+  font-size: calc(12 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
+  font-weight: 600;
+  vertical-align: 1px;
+}

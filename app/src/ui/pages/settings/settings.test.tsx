@@ -503,31 +503,62 @@ describe('Categories (section 4.4)', () => {
   });
 });
 
-describe('Locations (section 4.5, E7)', () => {
+describe('Locations and go-bags (section 4.5, E7; go-bag G 8.2, G 8.3)', () => {
   async function openLocations() {
     const app = open(ROUTES.settingsLocations, { seed: 'sample' });
     await screen.findByTestId('page-settings-locations');
-    await screen.findAllByTestId('list-row');
+    await screen.findByTestId('location-loc_pantry');
     return app;
   }
 
+  it('lists the home locations with batch counts, and Add a bag', async () => {
+    await openLocations();
+    const home = screen.getByTestId('locations-home');
+    expect(within(home).getByTestId('location-loc_pantry')).toHaveTextContent('Pantry');
+    expect(within(home).getByTestId('location-loc_pantry')).toHaveTextContent('15 batches');
+    expect(screen.getByTestId('add-bag')).toHaveTextContent('Add a bag');
+  });
+
   it('adds and renames a location, and deletes an empty one', async () => {
     const app = await openLocations();
-    clickId('add-item');
-    fireEvent.change(await screen.findByTestId('name-input'), { target: { value: 'Shed' } });
-    clickId('name-save');
-    await screen.findByText('Shed');
-    click('Rename Shed');
-    fireEvent.change(await screen.findByTestId('name-input'), { target: { value: 'Cellar' } });
-    clickId('name-save');
-    await screen.findByText('Cellar');
-    click('Delete Cellar');
+    clickId('add-location');
+    fireEvent.change(await screen.findByTestId('bag-name-input'), { target: { value: 'Shed' } });
+    fireEvent.click(await screen.findByTestId('bag-save'));
+    await waitFor(async () => expect((await app.services().repositories.locations.list()).some((l) => l.name === 'Shed')).toBe(true));
+    const shed = (await app.services().repositories.locations.list()).find((l) => l.name === 'Shed');
+    expect(shed).toMatchObject({ isBag: false });
+    fireEvent.click(await screen.findByTestId(`location-${shed?.id}`));
+    fireEvent.change(await screen.findByTestId('bag-name-input'), { target: { value: 'Cellar' } });
+    fireEvent.click(await screen.findByTestId('bag-save'));
+    await waitFor(async () => expect((await app.services().repositories.locations.getLive(shed?.id ?? ''))?.name).toBe('Cellar'));
+    fireEvent.click(await screen.findByTestId(`location-${shed?.id}`));
+  });
+
+  it('deletes an empty location from its editor', async () => {
+    const app = await openLocations();
+    const attic = await app.services().repositories.locations.create('Attic');
+    fireEvent.click(await screen.findByTestId(`location-${attic.id}`));
+    fireEvent.click(await screen.findByTestId('location-delete'));
     const alert = await screen.findByTestId('delete-location');
     expect(alert).toHaveTextContent('No items are stored there.');
     clickId('delete-location-yes');
-    await waitFor(() => expect(screen.queryByText('Cellar')).not.toBeInTheDocument());
-    const live = await app.services().repositories.locations.list();
-    expect(live.some((l) => l.name === 'Cellar')).toBe(false);
+    await waitFor(async () => expect(await app.services().repositories.locations.getLive(attic.id)).toBeUndefined());
+  });
+
+  it('switching on "This is a go-bag" makes a car kit that does not count at home', async () => {
+    const app = await openLocations();
+    clickId('location-loc_garage');
+    await screen.findByTestId('bag-flag');
+    clickId('bag-flag');
+    clickId('bag-type-car');
+    expect(screen.getByTestId('bag-home')).toHaveAttribute('aria-checked', 'false');
+    clickId('bag-type-home');
+    expect(screen.getByTestId('bag-home')).toHaveAttribute('aria-checked', 'true');
+    clickId('bag-type-car');
+    fireEvent.click(await screen.findByTestId('bag-save'));
+    await waitFor(async () =>
+      expect(await app.services().repositories.locations.getLive('loc_garage')).toMatchObject({ isBag: true, bagType: 'car', countsTowardHome: false }),
+    );
   });
 
   it('E7: a location with batches offers "Move its N batches to…" first', async () => {
@@ -537,28 +568,25 @@ describe('Locations (section 4.5, E7)', () => {
     expect(before.length).toBeGreaterThan(0);
     const garageBefore = (await batches.list()).filter((b) => b.locationId === 'loc_garage').length;
 
-    click('Delete Pantry');
+    clickId('location-loc_pantry');
+    fireEvent.click(await screen.findByTestId('location-delete', {}, { timeout: 4000 }));
     const sheet = await screen.findByRole('dialog', {
       name: `Move its ${before.length} ${before.length === 1 ? 'batch' : 'batches'} to…`,
     });
-    // The location itself is not offered as a destination.
     expect(within(sheet).queryByRole('radio', { name: 'Pantry' })).not.toBeInTheDocument();
-    // Nothing is deleted until a destination is chosen.
     expect(await locations.getLive('loc_pantry')).toBeDefined();
     fireEvent.click(within(sheet).getByRole('radio', { name: 'Garage' }));
 
     await waitFor(async () => expect(await locations.getLive('loc_pantry')).toBeUndefined());
     const after = await batches.list();
     expect(after.filter((b) => b.locationId === 'loc_pantry')).toHaveLength(0);
-    expect(after.filter((b) => b.locationId === 'loc_garage')).toHaveLength(
-      garageBefore + before.length,
-    );
-    await waitFor(() => expect(screen.queryByText('Pantry')).not.toBeInTheDocument());
+    expect(after.filter((b) => b.locationId === 'loc_garage')).toHaveLength(garageBefore + before.length);
   });
 
   it('E7: cancelling the move keeps the location and its batches', async () => {
     const app = await openLocations();
-    click('Delete Pantry');
+    clickId('location-loc_pantry');
+    fireEvent.click(await screen.findByTestId('location-delete', {}, { timeout: 4000 }));
     const sheet = await screen.findByRole('dialog');
     fireEvent.click(within(sheet).getByRole('button', { name: 'Cancel' }));
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());

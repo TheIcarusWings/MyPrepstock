@@ -5,6 +5,7 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { lastDayOfMonth, toYearMonth } from '../../../domain/dates';
+import { editNumbers } from '../../../domain/labelCheck';
 import { needsDetailsFlag } from '../../../domain/product';
 import { parseMassInput, parseVolumeInput } from '../../../domain/units';
 import { ValidationError, validateProduct } from '../../../domain/validation';
@@ -57,14 +58,13 @@ export function DetailsPanel({
     if (mass.trim() !== '' && massG === null) problems.add('mass');
     if (kcalPerUnit !== null && !Number.isInteger(kcalPerUnit)) problems.add('kcal');
     if (water && volumeMl === null) problems.add('volume');
-    const candidate: Product = {
-      ...product,
+    const { next: candidate } = editNumbers(product, {
       notes: note.trim() === '' ? null : note.trim(),
       unit: water ? product.unit : unit,
       volumeMl,
       massG,
       kcalPerUnit,
-    };
+    } as Partial<Product>);
     candidate.needsDetails = needsDetailsFlag(candidate, category ?? { role: 'other' });
     try {
       validateProduct(candidate, category ? { category } : {});

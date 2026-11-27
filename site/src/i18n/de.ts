@@ -41,6 +41,13 @@ const de: typeof en = {
     follow: 'Auf GitHub folgen',
   },
 
+  where: {
+    label: 'Wo die Vorräte sind',
+    home: 'Zu Hause',
+    bag: 'Notfallrucksack',
+    note: 'Zwei Orte, ein Inventar: was zu Hause lagert und was im Rucksack an der Haustür gepackt ist.',
+  },
+
   hero: {
     eyebrow: 'Inventar für die Vorsorge',
     title: 'Wisse, wie lange dein Vorrat reicht.',

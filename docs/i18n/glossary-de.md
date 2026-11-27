@@ -66,6 +66,8 @@ Tone: calm, practical, never alarmist.
 | 35 | adult / child | Erwachsener / Kind | |
 | 36 | pet / dog / cat | Haustier / Hund / Katze | pet food: Tierfutter |
 | 37 | go bag | Notfallrucksack | |
+| 37a | car kit | Notfallset fürs Auto | Bag type "in the car". Not "Verbandkasten" or "Autoapotheke" (the legally required car first-aid kit) |
+| 37b | at home (Dashboard scope) | Zu Hause | Segment label; as a filter it means "not in a bag" |
 | 38 | torch | Taschenlampe | headlamp: Stirnlampe |
 | 39 | power bank | Powerbank | |
 | 40 | tinned food | Konserven | |

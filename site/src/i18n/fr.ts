@@ -54,6 +54,13 @@ const fr: typeof en = typo({
     follow: 'Suivre sur GitHub',
   },
 
+  where: {
+    label: 'Où sont les réserves',
+    home: 'À la maison',
+    bag: 'Sac d’urgence',
+    note: 'Deux endroits, un seul inventaire : ce qui est rangé à la maison et ce qui est dans le sac près de la porte.',
+  },
+
   hero: {
     eyebrow: 'Inventaire pour la préparation',
     title: 'Sachez combien de temps dureront vos réserves.',

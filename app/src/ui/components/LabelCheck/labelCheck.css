@@ -1,0 +1,350 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* The check card (docs/design/label-check.md §3; canvas label.css). A flagged value sits on the
+   calm straw ground of the status ladder (--mp-b30*), always with an icon and the word "Check",
+   never colour alone. Sizes follow --mp-px so large text grows the card. */
+.mp-chk {
+  background: var(--mp-card);
+  border-radius: 12px;
+  margin: 0 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: none;
+}
+
+.mp-chk__field + .mp-chk__field,
+.mp-chk__field + .mp-chk__edit,
+.mp-chk__edit + .mp-chk__field {
+  border-top: 1px solid var(--mp-line);
+}
+
+.mp-chk__row {
+  min-height: 68px;
+  padding: 10px 6px 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  background: none;
+  text-align: left;
+  width: 100%;
+  cursor: pointer;
+  color: var(--mp-ink);
+  font: inherit;
+}
+
+.mp-chk__row:disabled {
+  cursor: default;
+}
+
+.mp-chk__g {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mp-chk__l {
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
+  font-weight: 600;
+  color: var(--mp-ink2);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mp-chk__v {
+  font-size: calc(22 * var(--mp-px));
+  line-height: calc(28 * var(--mp-px));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.2px;
+  overflow-wrap: anywhere;
+}
+
+.mp-chk__v--none {
+  color: var(--mp-ink2);
+  font-weight: 500;
+  font-size: calc(17 * var(--mp-px));
+  letter-spacing: 0;
+}
+
+.mp-chk__src {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
+  color: var(--mp-ink2);
+}
+
+.mp-chk__src svg {
+  margin-top: 2px;
+}
+
+.mp-chk__src > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mp-chk__src svg,
+.mp-chk__pen svg,
+.mp-chk__badge svg,
+.mp-chk__flag-title svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.mp-chk__pen {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mp-pine);
+  flex: none;
+}
+
+.mp-chk__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: var(--mp-b30b);
+  color: var(--mp-b30t);
+  font-size: calc(12 * var(--mp-px));
+  font-weight: 700;
+}
+
+/* the number that feeds readiness */
+.mp-chk__sum {
+  padding: 12px 16px;
+  border-top: 1px solid var(--mp-line);
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+}
+
+.mp-chk__sum-text {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-chk__sum-text b {
+  font-size: calc(20 * var(--mp-px));
+  line-height: calc(24 * var(--mp-px));
+  font-weight: 700;
+}
+
+.mp-chk__sum--na {
+  background: var(--mp-fill);
+  color: var(--mp-ink2);
+}
+
+/* flag panel with its one-tap fixes */
+.mp-chk__flag {
+  background: var(--mp-b30b);
+  color: var(--mp-b30t);
+  border-top: 1px solid var(--mp-b30l);
+  padding: 12px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mp-chk__flag p {
+  margin: 0;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
+  text-wrap: pretty;
+}
+
+.mp-chk__flag-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
+  font-weight: 700;
+}
+
+.mp-chk__fixes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mp-chk__fix {
+  min-height: 48px;
+  border-radius: 10px;
+  border: 0;
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+  font: inherit;
+  font-size: calc(16 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
+  font-weight: 600;
+  padding: 6px 14px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.mp-chk__fix--alt {
+  background: none;
+  border: 1.5px solid var(--mp-b30t);
+  color: var(--mp-b30t);
+}
+
+/* inline edit (§3.3) */
+.mp-chk__edit {
+  padding: 12px 0 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.mp-chk__edit-label {
+  padding: 0 16px 8px;
+}
+
+.mp-chk__seg {
+  margin: 0 16px 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--mp-fill);
+}
+
+.mp-chk__seg button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--mp-ink);
+  font: inherit;
+  font-size: calc(15 * var(--mp-px));
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.mp-chk__seg button.on {
+  background: var(--mp-segon);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 12%);
+}
+
+.mp-chk__input {
+  margin: 0 16px;
+  min-height: 60px;
+  border-radius: 12px;
+  background: var(--mp-bg);
+  border: 1.5px solid var(--mp-pine);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+}
+
+.mp-chk__input input {
+  border: 0;
+  background: none;
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  font: inherit;
+  font-size: calc(24 * var(--mp-px));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--mp-ink);
+  padding: 0;
+  outline: none;
+}
+
+.mp-chk__input span {
+  font-size: calc(17 * var(--mp-px));
+  color: var(--mp-ink2);
+  flex: none;
+}
+
+.mp-chk__error {
+  margin: 6px 16px 0;
+  color: var(--mp-danger);
+  font-size: calc(13 * var(--mp-px));
+}
+
+.mp-chk__preview {
+  margin: 8px 16px 0;
+  font-size: calc(15 * var(--mp-px));
+  font-weight: 600;
+  color: var(--mp-pined);
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-chk__foot {
+  margin: 8px 16px 0;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
+  color: var(--mp-ink2);
+}
+
+.mp-chk__done {
+  margin: 10px 16px 0;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+  font: inherit;
+  font-size: calc(16 * var(--mp-px));
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.md .mp-chk__done,
+.md .mp-chk__fix {
+  border-radius: 24px;
+}
+
+.mp-chk__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* the actions under the card (add flow and item screen) */
+.mp-chk-actions {
+  padding: 14px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mp-chk-foot {
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
+  color: var(--mp-ink2);
+  padding: 10px 32px 0;
+  text-align: center;
+  text-wrap: pretty;
+}

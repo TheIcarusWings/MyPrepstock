@@ -20,7 +20,10 @@
   "row": {
     "selfFilled": "{name} (riempito da te)",
     "ofTotal": "{quantity} su {total}",
-    "filled": "Riempito il {date} · ricambio ogni {months, plural, one {# mese} other {# mesi}}"
+    "filled": "Riempito il {date} · ricambio ogni {months, plural, one {# mese} other {# mesi}}",
+    "bagTag": {
+      "a11y": "In «{bag}»"
+    }
   },
   "badge": {
     "daysAgo": "{count, plural, one {# giorno fa} other {# giorni fa}}",

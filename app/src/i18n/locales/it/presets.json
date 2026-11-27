@@ -3,10 +3,13 @@
     "name": "Portogallo",
     "basedOn": "Basato sulle indicazioni dell’ANEPC.",
     "disclaimer": "MyPrepstock non è affiliata all’ANEPC.",
-    "sourceTitle": "Terremoti: preparati e proteggiti (opuscolo ANEPC, in portoghese)"
+    "sourceTitle": "Terremoti: preparati e proteggiti (opuscolo ANEPC, in portoghese)",
+    "kitName": "Kit ANEPC",
+    "kitBasedOn": "Basato sul «kit de emergência» dell’ANEPC."
   },
   "custom": {
-    "name": "Altro / personalizzato"
+    "name": "Altro / personalizzato",
+    "kitName": "Kit di base"
   },
   "essentials": {
     "water": { "label": "Acqua" },

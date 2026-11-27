@@ -1,0 +1,83 @@
+{
+  "//": "Captions of the store screenshots (scripts/store-screenshots.mjs), one block per app language, one caption per screen. Two lines at most on both canvases: the script fails if a caption needs three. A \\n forces a line break. The words follow docs/i18n/glossary-*.md and the listing copy in docs/release/app-store-metadata/.",
+  "en": {
+    "dashboard": "Know how many days you’re covered",
+    "labelCheck": "Scan it, then check it against the label",
+    "expiring": "See what expires next",
+    "item": "Every batch, place and date",
+    "goBag": "Plan a go-bag for 72 hours",
+    "privacy": "No account. No tracking.\nWorks offline."
+  },
+  "pt-PT": {
+    "dashboard": "Saiba para quantos dias está coberto",
+    "labelCheck": "Leia o código e confirme pelo rótulo",
+    "expiring": "Veja o que expira a seguir",
+    "item": "Cada lote, com local e validade",
+    "goBag": "Uma mochila de emergência para 72 horas",
+    "privacy": "Sem conta. Sem rastreio.\nFunciona offline."
+  },
+  "es": {
+    "dashboard": "Mira para cuántos días estás cubierto",
+    "labelCheck": "Escanea y comprueba con la etiqueta",
+    "expiring": "Mira qué caduca primero",
+    "item": "Cada lote, con su lugar y caducidad",
+    "goBag": "Una mochila de emergencia para 72 horas",
+    "privacy": "Sin cuenta. Sin rastreo.\nFunciona sin conexión."
+  },
+  "fr": {
+    "dashboard": "Voyez votre autonomie en jours",
+    "labelCheck": "Scannez, puis vérifiez avec l’étiquette",
+    "expiring": "Voyez ce qui expire en premier",
+    "item": "Chaque lot, son emplacement, sa date",
+    "goBag": "Un sac d’urgence pour 72 heures",
+    "privacy": "Sans compte. Sans pistage.\nFonctionne hors ligne."
+  },
+  "de": {
+    "dashboard": "Sieh, für wie viele Tage dein Vorrat reicht",
+    "labelCheck": "Scannen und mit dem Etikett abgleichen",
+    "expiring": "Sieh, was als Nächstes abläuft",
+    "item": "Jede Charge mit Ort und Ablaufdatum",
+    "goBag": "Ein Notfallrucksack für 72 Stunden",
+    "privacy": "Kein Konto. Kein Tracking.\nFunktioniert offline."
+  },
+  "it": {
+    "dashboard": "Scopri per quanti giorni sei coperto",
+    "labelCheck": "Scansiona e confronta con l’etichetta",
+    "expiring": "Guarda cosa scade per primo",
+    "item": "Ogni lotto, con posizione e scadenza",
+    "goBag": "Uno zaino di emergenza per 72 ore",
+    "privacy": "Funziona offline, senza\naccount né tracciamento."
+  },
+  "pl": {
+    "dashboard": "Sprawdź, na ile dni wystarczą zapasy",
+    "labelCheck": "Zeskanuj i porównaj z etykietą",
+    "expiring": "Zobacz, co ma najkrótszy termin",
+    "item": "Każda partia: miejsce i termin ważności",
+    "goBag": "Plecak ewakuacyjny na 72 godziny",
+    "privacy": "Bez konta. Bez śledzenia.\nDziała offline."
+  },
+  "ru": {
+    "dashboard": "Узнайте, на сколько дней хватит запасов",
+    "labelCheck": "Сканируйте и сверяйте с этикеткой",
+    "expiring": "Смотрите, что истекает первым",
+    "item": "Каждая партия: место и срок годности",
+    "goBag": "Тревожный чемоданчик на 72 часа",
+    "privacy": "Без аккаунта. Без слежки.\nРаботает офлайн."
+  },
+  "ja": {
+    "dashboard": "備蓄が何日分あるか\nひと目でわかる",
+    "labelCheck": "スキャンして\nラベルと照らし合わせる",
+    "expiring": "期限が近いものが\nすぐわかる",
+    "item": "ロットごとに\n場所と期限を管理",
+    "goBag": "72時間分の\n非常持ち出し袋を準備",
+    "privacy": "アカウント不要。追跡なし。\nオフラインで使えます。"
+  },
+  "zh-Hans": {
+    "dashboard": "家里的储备够用几天\n一目了然",
+    "labelCheck": "扫一扫\n再对照标签核对",
+    "expiring": "哪些快到期\n一看便知",
+    "item": "每个批次的\n位置和到期日",
+    "goBag": "备好 72 小时的\n应急包",
+    "privacy": "无需账号，没有追踪\n离线可用"
+  }
+}

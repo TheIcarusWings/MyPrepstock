@@ -1,0 +1,83 @@
+{
+  "nav": {
+    "add": "Scan or add item",
+    "shortcuts": "Keyboard shortcuts",
+    "skip": "Skip to content",
+    "offline": "Offline. Everything works."
+  },
+  "shortcuts": {
+    "title": "Keyboard shortcuts",
+    "anywhere": "Anywhere",
+    "inList": "In a list",
+    "onItem": "On a selected item",
+    "add": "Scan or add an item",
+    "search": "Search the inventory",
+    "sections": "Dashboard, Inventory, Expiring, Settings",
+    "help": "Show this list",
+    "escape": "Close a dialog or the detail pane",
+    "move": "Move down or up",
+    "moveArrows": "Same, with the arrow keys",
+    "open": "Open the selected row",
+    "use": "Use 1 from the oldest batch",
+    "replaced": "Replaced or refilled (Expiring only)",
+    "edit": "Edit",
+    "undo": "Undo the last change",
+    "pause": "Single-key shortcuts pause while you type in a field.",
+    "switch": "Keyboard shortcuts",
+    "switchDetail": "Single keys such as N, / and 1 to 4"
+  },
+  "dialog": {
+    "close": "Close",
+    "escHint": "Close"
+  },
+  "pane": {
+    "close": "Close detail",
+    "item": "Item detail",
+    "batch": "Batch detail",
+    "shown": "{name}, details shown",
+    "gone": "That item is no longer in your inventory"
+  },
+  "table": {
+    "item": "Item",
+    "category": "Category",
+    "quantity": "Quantity",
+    "location": "Location",
+    "expiry": "Earliest expiry",
+    "status": "Status",
+    "date": "Date",
+    "places": "{count, plural, one {# place} other {# places}}",
+    "group": "Group by category"
+  },
+  "expiring": {
+    "table": "Batches to act on",
+    "hint": "Point at a row for Used and Replaced, or select it and press U or R.",
+    "thisBatch": "This batch",
+    "batches": "{category} · {count, plural, one {# batch} other {# batches}} · {total} in total",
+    "expires": "Expires {date}",
+    "expired": "Expired {date}",
+    "noDate": "No date",
+    "other": "{count, plural, one {Other batch} other {Other batches}}",
+    "open": "Open in Inventory",
+    "undoNote": "Each action can be undone for a few seconds.",
+    "reminders": "Reminders"
+  },
+  "settings": {
+    "a11y": "Settings sections",
+    "general": "Language, region and display",
+    "privacy": "Privacy and about"
+  },
+  "add": {
+    "title": "Add an item",
+    "barcodeTitle": "Type or paste the barcode",
+    "barcodeHelp": "The digits under the bars: 8 to 14 numbers. A USB barcode scanner works here too: it types the number and presses Enter for you.",
+    "lookUp": "Look up",
+    "cameraTitle": "Or hold it up to the camera",
+    "cameraOn": "Turn camera on",
+    "cameraOff": "Turn camera off",
+    "cameraNote": "It is read automatically and fills in the number. The camera stays off until you turn it on, and the picture never leaves this computer.",
+    "cameraStarting": "Starting the camera…",
+    "preview": "Webcam preview",
+    "noCamera": "No camera found. Type the number, or use a USB barcode scanner.",
+    "footer": "Only the barcode number is sent to Open Food Facts to look up the product name. Products you have added before fill in without a connection."
+  }
+}

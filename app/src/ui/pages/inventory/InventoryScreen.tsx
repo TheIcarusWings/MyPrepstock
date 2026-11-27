@@ -17,7 +17,14 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { MouseEvent, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
-import { inventoryItemPath, ROUTES } from '../../../routes';
+import { inventoryItemPath, resolveOverlayPath, ROUTES } from '../../../routes';
+import { bagUnit, scopeBatches, scopeParam, type ListScope } from '../../../domain/bag';
+import type { Batch, Location } from '../../../domain/types';
+import { coverInUnit, targetInUnit } from '../../components/bagText';
+import { Icon } from '../../components/Icon';
+import { ScopeControl } from '../../components/ScopeControl';
+import { useBagReadiness, useBags } from '../../hooks/useReadiness';
+import { applyScopeQuery, useListScope } from '../../hooks/useScope';
 import { formatNumber, formatQuantity } from '../../../i18n/format';
 import { unitKcal } from '../../../domain/product';
 import { normalize } from './model';
@@ -38,12 +45,14 @@ import {
   filtersFromQuery,
   flatten,
   groupRows,
+  showGroupTiles,
   ROW_HEIGHT,
   sortRows,
   type Filters,
   type InventoryRow,
   type ListItem,
 } from './model';
+import { datesText, DatesIcon } from './dates';
 import { displayName, volumeText } from './names';
 import './inventory.css';
 
@@ -76,12 +85,14 @@ interface RowItemProps {
   first: boolean;
   last: boolean;
   detail: string;
+  /** label-check.md §6.4: what follows "3 dates · first Mar 2028" (the place). */
+  tail?: string;
   name: string;
   showChevron: boolean;
   onOpen: (path: string) => void;
 }
 
-const RowItem = memo(function RowItem({ row, first, last, detail, name, showChevron, onOpen }: RowItemProps) {
+const RowItem = memo(function RowItem({ row, first, last, detail, tail, name, showChevron, onOpen }: RowItemProps) {
   const { t } = useTranslation('inventory');
   const path = inventoryItemPath(row.product.id);
   const click = (event: MouseEvent<HTMLAnchorElement>) => {
@@ -101,7 +112,18 @@ const RowItem = memo(function RowItem({ row, first, last, detail, name, showChev
       <span className="mp-inv-g">
         <span className="mp-inv-t">{name}</span>
         <span className="mp-inv-d mp-num">
-          <span className="mp-inv-dt">{detail}</span>
+          <span className="mp-inv-dt">
+            {detail}
+            {/* label-check.md §6.4: "3 dates · first Mar 2028", the stacked-pack icon before it. */}
+            {row.dates >= 2 && row.due && (
+              <span className="mp-inv-dates" data-testid="row-dates">
+                <span aria-hidden="true"> · </span>
+                <DatesIcon />
+                <span>{datesText(row)}</span>
+              </span>
+            )}
+            {tail ? ` · ${tail}` : ''}
+          </span>
           {row.toComplete && <span className="mp-inv-todo">{t('row.toComplete')}</span>}
         </span>
       </span>
@@ -185,7 +207,9 @@ export default function InventoryScreen() {
   // Ionic keeps the tab page mounted and may hand it the location it was created with, so the
   // query is also read from the address each time the tab comes back into view.
   const applyQuery = useCallback((query: string) => {
-    setFilters((f) => filtersFromQuery(query, f) ?? f);
+    // Go-bag G 8.4: `?scope=` picks All, At home or a bag ("See all N items in this bag").
+    const scoped = applyScopeQuery('inventory', query);
+    setFilters((f) => filtersFromQuery(query, f) ?? (scoped ? { ...DEFAULT_FILTERS, sort: f.sort } : f));
   }, []);
   useEffect(() => applyQuery(search), [search, applyQuery]);
   useIonViewWillEnter(() => applyQuery(window.location.search));
@@ -199,30 +223,68 @@ export default function InventoryScreen() {
     [i18n.language],
   );
 
+  // Go-bag G 8.4: the scope control shows while a bag exists; At home is every batch not in a bag.
+  const bags = useBags();
+  const [scope, setScope] = useListScope('inventory', inventory?.locations);
+  const scoped = scope.kind !== 'all';
+  const scopedBag = useBagReadiness(scope.kind === 'bag' ? scope.bagId : null);
+
   const model = useMemo(() => {
     if (!inventory) return null;
-    const rows = buildRows({ ...inventory, today }, filters.locationId);
+    const batches = scoped ? scopeBatches(scope, inventory.batches, inventory.locations) : inventory.batches;
+    let rows = buildRows({ ...inventory, batches, today }, filters.locationId);
+    // In a scope, a product shows only with a batch there; a placeholder (no batch anywhere) is
+    // at home, never in a bag.
+    if (scope.kind !== 'all') {
+      const stockedSomewhere = new Set(inventory.batches.filter((b) => b.deletedAt === null && b.quantity >= 1).map((b) => b.productId));
+      rows = rows.filter((r) => r.stocked || (scope.kind === 'home' && !stockedSomewhere.has(r.product.id)));
+    }
     const shown = sortRows(filterRows(rows, filters), filters.sort, collator);
     const groups = groupRows(shown, inventory.categories, today);
-    return { groups, items: flatten(groups), shown: shown.length };
-  }, [inventory, today, filters, collator]);
+    return { groups, items: flatten(groups, showGroupTiles(filters)), shown: shown.length, batches };
+  }, [inventory, today, filters, collator, scope, scoped]);
+
+  // Batches of each product in every place, for "1 of 2 batches" in a scope.
+  const allBatchCount = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const b of inventory?.batches ?? []) m.set(b.productId, (m.get(b.productId) ?? 0) + 1);
+    return m;
+  }, [inventory]);
+
+  // Header counts follow the scope (G 8.4 rule 2).
+  const scopedCounts = useMemo(() => {
+    if (!scoped || !model || !inventory) return null;
+    const live = new Set(inventory.products.map((p) => p.id));
+    const batches = model.batches.filter((b: Batch) => live.has(b.productId));
+    return {
+      products: new Set(batches.map((b) => b.productId)).size,
+      batches: batches.length,
+      locations: new Set(batches.map((b) => b.locationId)).size,
+    };
+  }, [scoped, model, inventory]);
 
   const locationById = useMemo(
     () => new Map((locations ?? inventory?.locations ?? []).map((l) => [l.id, l])),
     [locations, inventory],
   );
 
-  const addManually = () => router.push(ROUTES.add);
-  const scan = () => router.push(mode === 'ios' ? ROUTES.scanTab : ROUTES.scanFull);
+  // On the desktop layout these open the add dialog over this page (routes.ts resolveOverlayPath).
+  const addManually = () => router.push(resolveOverlayPath(ROUTES.add));
+  const scan = () => router.push(resolveOverlayPath(mode === 'ios' ? ROUTES.scanTab : ROUTES.scanFull));
   const clearAll = () => setFilters((f) => ({ ...DEFAULT_FILTERS, sort: f.sort }));
 
-  const rowDetail = (row: InventoryRow): string => {
+  /** The row's text; with several dates the place follows "3 dates · first …" (`tail`). */
+  const rowDetail = (row: InventoryRow): { detail: string; tail: string } => {
     const { product, category } = row;
     const parts = [formatQuantity(row.quantity, product.unit, product.unitLabel)];
     if (row.stocked && category?.role === 'water' && product.volumeMl !== null) {
       parts.push(volumeText(row.quantity * product.volumeMl, unitSystem));
     }
-    if (row.batches.length > 1) parts.push(t('row.batches', { count: row.batches.length }));
+    const head = parts.length;
+    const everywhere = allBatchCount.get(product.id) ?? row.batches.length;
+    if (scoped && row.stocked && everywhere > row.batches.length) {
+      parts.push(t('row.batchesHere', { here: row.batches.length, total: everywhere }));
+    } else if (row.batches.length > 1 && row.dates < 2) parts.push(t('row.batches', { count: row.batches.length }));
     if (row.locationIds.length === 1) {
       const location = locationById.get(row.locationIds[0] as string);
       if (location) parts.push(displayName('locations', location));
@@ -231,7 +293,8 @@ export default function InventoryScreen() {
     if (row.stocked && category?.role === 'food' && unitKcal(product) === null && !row.toComplete) {
       parts.push(t('row.noKcal'));
     }
-    return parts.join(' · ');
+    if (row.dates >= 2 && row.due) return { detail: parts.slice(0, head).join(' · '), tail: parts.slice(head).join(' · ') };
+    return { detail: parts.join(' · '), tail: '' };
   };
 
   const groupSum = (item: Extract<ListItem, { kind: 'header' }>): string => {
@@ -248,6 +311,17 @@ export default function InventoryScreen() {
   const renderItem = (item: ListItem): ReactNode => {
     if (item.kind === 'header') {
       const { category } = item.group;
+      if (item.tile) {
+        return (
+          <div className="mp-inv-sec mp-inv-sec--tile">
+            <ImageSlot id={category.illustrationId} size="tileS" photo decorative />
+            <h2 className="mp-inv-sec__txt">
+              <span className="mp-inv-sec__name">{displayName('categories', category)}</span>
+              <span className="mp-num mp-inv-sum">{groupSum(item)}</span>
+            </h2>
+          </div>
+        );
+      }
       return (
         <h2 className="mp-inv-sec">
           <span>{displayName('categories', category)}</span>
@@ -265,7 +339,7 @@ export default function InventoryScreen() {
         first={item.first}
         last={item.last}
         name={name}
-        detail={rowDetail(row)}
+        {...rowDetail(row)}
         showChevron={mode === 'ios'}
         onOpen={open}
       />
@@ -288,6 +362,82 @@ export default function InventoryScreen() {
   }
   if (filters.toComplete) filterNames.push(t('filter.toComplete'));
   if (filters.checklist) filterNames.push(t('filter.checklist'));
+  if (filters.noWeight) filterNames.push(t('filter.noWeight'));
+  if (filters.notChecked) filterNames.push(t('filter.notChecked'));
+
+  const { t: tc } = useTranslation('common');
+  const hasBags = (bags?.length ?? 0) > 0;
+  const scopeLocations: Location[] = (locations ?? inventory?.locations ?? []).filter((l) =>
+    scope.kind === 'all' ? true : scope.kind === 'home' ? !l.isBag : l.id === scope.bagId,
+  );
+  const changeScope = (next: ListScope) => {
+    setScope(next);
+    // The filter sheet's Location list is limited to the scope's locations.
+    setFilters((f) => (f.locationId === null ? f : { ...f, locationId: null }));
+  };
+  const scopeControl = hasBags && bags ? (
+    <ScopeControl
+      testId="inventory-scope"
+      label={tc('scope.listA11y')}
+      fixed={[
+        { value: 'all', label: tc('scope.all') },
+        { value: 'home', label: tc('scope.atHome') },
+      ]}
+      bags={bags.map((b) => ({ value: scopeParam({ kind: 'bag', bagId: b.id }), label: displayName('locations', b) }))}
+      value={scopeParam(scope)}
+      onChange={(v) => changeScope(v.startsWith('bag:') ? { kind: 'bag', bagId: v.slice(4) } : v === 'home' ? { kind: 'home' } : { kind: 'all' })}
+      moreLabel={tc('scope.bags')}
+      pickTitle={tc('scope.pick.title')}
+      cancelLabel={tc('actions.cancel')}
+    />
+  ) : null;
+
+  // G 8.4 rule 2: in a bag's scope, a link row to the bag's Dashboard view.
+  const bagLink = scopedBag ? (() => {
+    const { bag, readiness } = scopedBag;
+    const unit = bagUnit(readiness.targetHours);
+    const covered = coverInUnit(readiness.coverHours, unit);
+    const target = targetInUnit(readiness.targetHours, unit);
+    const counted = t(bag.countsTowardHome ? 'scope.countsAtHome' : 'scope.notCountedAtHome');
+    const path = `${ROUTES.dashboard}?scope=bag:${bag.id}`;
+    return (
+      <div className="mp-inv-baglink">
+        <a
+          className="mp-inv-row mp-inv-row--first mp-inv-row--last"
+          href={path}
+          data-testid="inventory-bag-link"
+          onClick={(event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+            event.preventDefault();
+            router.push(path, 'none');
+          }}
+        >
+          <span className="mp-inv-bagic">
+            <Icon name="bag" size={18} />
+          </span>
+          <span className="mp-inv-g">
+            <span className="mp-inv-t mp-num">
+              {t(unit === 'days' ? 'scope.bagLinkDays' : 'scope.bagLinkHours', {
+                bag: displayName('locations', bag),
+                covered,
+                target,
+              })}
+            </span>
+            <span className="mp-inv-d mp-num">
+              {readiness.kit
+                ? t('scope.bagLinkSub', { met: readiness.kit.met, total: readiness.kit.total, counted })
+                : t('scope.bagLinkSubNoKit', { counted })}
+            </span>
+          </span>
+          {mode === 'ios' && (
+            <span className="mp-inv-chev">
+              <InvIcon name="chevron" />
+            </span>
+          )}
+        </a>
+      </div>
+    );
+  })() : null;
 
   const title = t('title');
   const addButton = (
@@ -337,14 +487,22 @@ export default function InventoryScreen() {
         ) : (
           <>
             <p className="mp-inv-count mp-num" data-testid="inventory-counts">
-              {counts
+              {scopedCounts
                 ? t('header', {
-                    products: counts.productsWithStock,
-                    batches: counts.liveBatches,
-                    locations: counts.locationsInUse,
+                    products: scopedCounts.products,
+                    batches: scopedCounts.batches,
+                    locations: scopedCounts.locations,
                   })
-                : ' '}
+                : counts
+                  ? t('header', {
+                      products: counts.productsWithStock,
+                      batches: counts.liveBatches,
+                      locations: counts.locationsInUse,
+                    })
+                  : ' '}
             </p>
+
+            {scopeControl}
 
             <div className="mp-inv-controls">
               <div className="mp-inv-bar">
@@ -417,6 +575,7 @@ export default function InventoryScreen() {
               </div>
             </div>
 
+            {bagLink}
             {noResults ? (
               <NoResults filters={filters} filterNames={filterNames} onClear={clearAll} />
             ) : (
@@ -439,7 +598,7 @@ export default function InventoryScreen() {
           open={sheetOpen}
           onClose={() => setSheetOpen(false)}
           filters={filters}
-          locations={locations ?? inventory.locations}
+          locations={scopeLocations}
           onChange={patch}
         />
       )}

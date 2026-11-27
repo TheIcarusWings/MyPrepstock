@@ -2,7 +2,8 @@
 // Edit item: every field of docs/architecture.md 4.6 the user can change, checked with
 // domain/validation.ts before anything is written (the write path checks again). A barcode that
 // belongs to another product is E4: "This barcode belongs to <name>" with a link to it. A storage
-// error (E11) leaves the form as it is.
+// error (E11) leaves the form as it is. Save always ends in one of three states: saved (the sheet
+// closes), a visible message on the offending field (focused and scrolled to), or the user cancels.
 import {
   IonButton,
   IonButtons,
@@ -12,10 +13,11 @@ import {
   IonTitle,
   IonToolbar,
 } from '@ionic/react';
-import { useState } from 'react';
+import { useEffect, useRef, useState, type MutableRefObject } from 'react';
 import { useTranslation } from 'react-i18next';
+import { editNumbers } from '../../../domain/labelCheck';
 import { needsDetailsFlag } from '../../../domain/product';
-import { parseMassInput, parseVolumeInput } from '../../../domain/units';
+import { parseDecimalInput, parseMassInput, parseVolumeInput } from '../../../domain/units';
 import { unitSymbol } from '../../../i18n/format';
 import { ValidationError, validateProduct } from '../../../domain/validation';
 import { getPreset } from '../../../presets';
@@ -34,8 +36,24 @@ import { categoryName, locationName, unitName } from './format';
 import { essentialLabel } from './DetailsGroup';
 import { Field } from './Field';
 
-/** The Save button is in the sheet's navigation bar, outside the form, and submits it by id. */
+/**
+ * The Save button is in the sheet's navigation bar, outside the form. It calls the form's save
+ * directly: `HTMLFormElement.requestSubmit` is missing before iOS 16 (the app supports iOS 15),
+ * where calling it threw and Save did nothing.
+ */
 const FORM_ID = 'item-edit-form';
+
+/** The fields "Not counted" can take the user straight to. */
+export type EditFocus = 'massG' | 'volumeMl' | 'kcalPerUnit';
+
+/** Focuses a control of the form by a selector and scrolls it into the middle of the sheet. */
+function focusControl(root: ParentNode | null, selector: string): boolean {
+  const el = root?.querySelector<HTMLElement>(selector);
+  if (!el) return false;
+  el.focus({ preventScroll: true });
+  el.scrollIntoView?.({ block: 'center' });
+  return true;
+}
 
 const UNITS: readonly UnitId[] = [
   'unit', 'bottle', 'can', 'carton', 'pack', 'jar', 'bar', 'bag', 'box',
@@ -100,6 +118,8 @@ const orNull = (s: string): string | null => (s.trim() === '' ? null : s.trim())
 const FIELD_KEYS = [
   'name', 'brand', 'barcode', 'unitLabel', 'volumeMl', 'massG', 'kcalPerUnit', 'kcalPer100', 'kcalBasis', 'notes',
 ] as const;
+/** Fields with a control but no message of their own: they show "Check this field." under it. */
+const GENERIC_FIELDS = ['categoryId', 'unit', 'usualLocationId'] as const;
 
 export function EditProductSheet({
   open,
@@ -111,6 +131,7 @@ export function EditProductSheet({
   onClose,
   onSaved,
   onOpenProduct,
+  focus = null,
 }: {
   open: boolean;
   product: Product;
@@ -122,13 +143,20 @@ export function EditProductSheet({
   onClose(): void;
   onSaved(): void;
   onOpenProduct(id: Id): void;
+  /** The field to focus when the sheet opens ("Add the weight to count it"). */
+  focus?: EditFocus | null;
 }) {
   const { t } = useTranslation('item');
   const { t: tc } = useTranslation();
+  const saveRef = useRef<(() => void) | null>(null);
+  const formRoot = useRef<HTMLDivElement>(null);
   return (
     <IonModal
       isOpen={open}
       onDidDismiss={onClose}
+      onDidPresent={() => {
+        if (focus) focusControl(formRoot.current, `[data-field="${focus}"]`);
+      }}
       initialBreakpoint={1}
       breakpoints={[0, 1]}
       className="mp-item-sheet"
@@ -143,9 +171,7 @@ export function EditProductSheet({
           <IonButtons slot="end">
             <IonButton
               strong
-              onClick={() =>
-                (document.getElementById(FORM_ID) as HTMLFormElement | null)?.requestSubmit()
-              }
+              onClick={() => saveRef.current?.()}
               data-testid="edit-save"
             >
               {t('editSheet.save')}
@@ -154,23 +180,29 @@ export function EditProductSheet({
         </IonToolbar>
       </IonHeader>
       <IonContent>
-        {open && (
-          <EditForm
-            product={product}
-            categories={categories}
-            locations={locations}
-            products={products}
-            settings={settings}
-            onSaved={onSaved}
-            onOpenProduct={onOpenProduct}
-          />
-        )}
+        <div ref={formRoot}>
+          {open && (
+            <EditForm
+              saveRef={saveRef}
+              focus={focus}
+              product={product}
+              categories={categories}
+              locations={locations}
+              products={products}
+              settings={settings}
+              onSaved={onSaved}
+              onOpenProduct={onOpenProduct}
+            />
+          )}
+        </div>
       </IonContent>
     </IonModal>
   );
 }
 
 function EditForm({
+  saveRef,
+  focus,
   product,
   categories,
   locations,
@@ -179,6 +211,8 @@ function EditForm({
   onSaved,
   onOpenProduct,
 }: {
+  saveRef: MutableRefObject<(() => void) | null>;
+  focus: EditFocus | null;
   product: Product;
   categories: readonly Category[];
   locations: readonly Location[];
@@ -189,11 +223,30 @@ function EditForm({
 }) {
   const { t } = useTranslation('item');
   const repositories = useRepositories();
+  const formRef = useRef<HTMLFormElement>(null);
   const [form, setForm] = useState<Form>(() => toForm(product));
   const [errors, setErrors] = useState<Errors>({});
   const [owner, setOwner] = useState<Product | null>(null);
   const [busy, setBusy] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
+  /** Bumped after a failed Save: the first message is then focused and scrolled to. */
+  const [shown, setShown] = useState(0);
+
+  useEffect(() => {
+    if (shown === 0) return;
+    const root = formRef.current;
+    if (!focusControl(root, '[aria-invalid="true"]')) {
+      root?.querySelector('[data-testid="save-error"]')?.scrollIntoView?.({ block: 'center' });
+    }
+  }, [shown]);
+
+  // Opened from "Not counted yet": the missing field, once the sheet's content has settled (Ionic
+  // focuses it again when the sheet is fully up).
+  useEffect(() => {
+    if (!focus) return undefined;
+    const timer = setTimeout(() => focusControl(formRef.current, `[data-field="${focus}"]`), 0);
+    return () => clearTimeout(timer);
+  }, [focus]);
 
   const set = <K extends keyof Form>(key: K, value: Form[K]) => setForm((f) => ({ ...f, [key]: value }));
   const selfFilled = product.kind === 'waterContainer';
@@ -203,6 +256,18 @@ function EditForm({
 
   const save = async () => {
     if (busy) return;
+    try {
+      await attempt();
+    } catch {
+      // Nothing may leave the sheet stuck without a word, an unexpected error included.
+      setBusy(false);
+      setSaveError(t('toast.saveFailed'));
+      setShown((n) => n + 1);
+    }
+  };
+  saveRef.current = () => void save();
+
+  const attempt = async () => {
     const next: Errors = {};
     let volumeMl: number | null = null;
     if (form.volume.trim() !== '') {
@@ -214,22 +279,24 @@ function EditForm({
       massG = parseMassInput(form.mass);
       if (massG === null) next['massG'] = t('editSheet.error.massG');
     }
+    // Either decimal mark: an iPhone set to Portuguese types "5,9" on the decimal pad.
     let kcalPerUnit: number | null = null;
     if (form.kcalPerUnit.trim() !== '') {
-      kcalPerUnit = /^\d+$/.test(form.kcalPerUnit.trim()) ? Number(form.kcalPerUnit.trim()) : null;
-      if (kcalPerUnit === null) next['kcalPerUnit'] = t('editSheet.error.kcalPerUnit');
+      const n = parseDecimalInput(form.kcalPerUnit, 'kcal');
+      if (n === null) next['kcalPerUnit'] = t('editSheet.error.kcalPerUnit');
+      else kcalPerUnit = Math.round(n);
     }
     let kcalPer100: number | null = null;
     if (form.kcalPer100.trim() !== '') {
-      const n = Number(form.kcalPer100.trim().replace(',', '.'));
-      if (Number.isFinite(n)) kcalPer100 = n;
-      else next['kcalPer100'] = t('editSheet.error.kcalPer100');
+      const n = parseDecimalInput(form.kcalPer100, 'kcal');
+      if (n === null) next['kcalPer100'] = t('editSheet.error.kcalPer100');
+      else kcalPer100 = Math.round(n * 10) / 10;
     }
 
     const name = form.name.trim();
     const barcode = orNull(form.barcode);
-    const candidate: Product = {
-      ...product,
+    // label-check.md §3.4: a size or energy changed here is "typed on this phone".
+    const { next: candidate } = editNumbers(product, {
       name,
       brand: orNull(form.brand),
       barcode: selfFilled ? null : barcode,
@@ -252,13 +319,14 @@ function EditForm({
         product.suggestionState === 'available' && barcode !== product.barcode
           ? 'none'
           : product.suggestionState,
-    };
+    } as Partial<Product>);
     candidate.needsDetails = needsDetailsFlag(candidate, category ?? { role: 'other' });
 
     // `validateProduct` stops at the first problem, so each group of fields is checked on its own
     // (against the unchanged product) to show every message at once; then the whole candidate
     // is checked for rules that span fields.
     let nextOwner: Product | null = null;
+    let formError: string | null = null;
     const ctx = { category: category ?? undefined, others: products };
     const report = (error: unknown) => {
       if (!(error instanceof ValidationError)) throw error;
@@ -269,7 +337,12 @@ function EditForm({
         next['barcode'] = t('editSheet.error.barcodeUsed', { name: nextOwner?.name ?? '' });
       } else if ((FIELD_KEYS as readonly string[]).includes(field)) {
         next[field] = t(`editSheet.error.${field as (typeof FIELD_KEYS)[number]}`);
-      } else next[field] = t('editSheet.error.generic');
+      } else if ((GENERIC_FIELDS as readonly string[]).includes(field)) {
+        next[field] = t('editSheet.error.generic');
+      } else {
+        // A rule with no control on the form: the message goes at the top, which is scrolled to.
+        formError = t('toast.saveFailed');
+      }
     };
     const groups: Partial<Product>[] = [
       { name: candidate.name },
@@ -283,7 +356,7 @@ function EditForm({
       { notes: candidate.notes },
     ];
     for (const group of groups) {
-      const probe: Product = { ...product, ...group };
+      const probe: Product = editNumbers(product, group).next;
       probe.needsDetails = needsDetailsFlag(probe, category ?? { role: 'other' });
       try {
         validateProduct(probe, ctx);
@@ -300,10 +373,13 @@ function EditForm({
     }
     setOwner(nextOwner);
     setErrors(next);
-    if (Object.keys(next).length > 0) return;
+    setSaveError(formError);
+    if (Object.keys(next).length > 0 || formError !== null) {
+      setShown((n) => n + 1);
+      return;
+    }
 
     setBusy(true);
-    setSaveError(null);
     try {
       await repositories.products.update(product.id, {
         name: candidate.name,
@@ -325,16 +401,29 @@ function EditForm({
         suggestionState: candidate.suggestionState,
       });
       onSaved();
-    } catch {
-      // E11: the form keeps its values; the sheet covers the page, so the message is here.
-      setSaveError(t('toast.saveFailed'));
+    } catch (error) {
+      // The write path checks again (live category, live usual place): its message goes on the
+      // field. E11 (storage): the form keeps its values; the sheet covers the page, so the message
+      // is here.
+      if (error instanceof ValidationError) report(error);
+      setErrors({ ...next });
+      setSaveError(Object.keys(next).length > 0 ? formError : t('toast.saveFailed'));
+      setShown((n) => n + 1);
     } finally {
       setBusy(false);
     }
   };
 
+  // "389 kcal per 100 g" and no weight: the kcal are there, the size is what is missing (§8.2).
+  let sizeHint: string | undefined;
+  if (role === 'food' && form.kcalPer100.trim() !== '' && form.kcalPerUnit.trim() === '') {
+    if (form.kcalBasis === 'g' && form.mass.trim() === '') sizeHint = t('editSheet.needsSize.mass');
+    if (form.kcalBasis === 'ml' && form.volume.trim() === '') sizeHint = t('editSheet.needsSize.volume');
+  }
+
   return (
     <form
+      ref={formRef}
       id={FORM_ID}
       className="mp-item__form"
       noValidate
@@ -409,7 +498,7 @@ function EditForm({
         </div>
       ) : (
         <>
-          <Field label={t('editSheet.category')}>
+          <Field label={t('editSheet.category')} error={errors['categoryId']}>
             {(p) => (
               <select
                 {...p}
@@ -426,7 +515,7 @@ function EditForm({
             )}
           </Field>
 
-          <Field label={t('editSheet.unit')}>
+          <Field label={t('editSheet.unit')} error={errors['unit']}>
             {(p) => (
               <select
                 {...p}
@@ -463,6 +552,7 @@ function EditForm({
           <input
             {...p}
             className="mp-item__input mp-item__num"
+            data-field="volumeMl"
             value={form.volume}
             autoComplete="off"
             onChange={(e) => set('volume', e.target.value)}
@@ -475,6 +565,7 @@ function EditForm({
           <input
             {...p}
             className="mp-item__input mp-item__num"
+            data-field="massG"
             value={form.mass}
             autoComplete="off"
             onChange={(e) => set('mass', e.target.value)}
@@ -487,14 +578,15 @@ function EditForm({
           <input
             {...p}
             className="mp-item__input mp-item__num"
-            inputMode="numeric"
+            data-field="kcalPerUnit"
+            inputMode="decimal"
             value={form.kcalPerUnit}
             onChange={(e) => set('kcalPerUnit', e.target.value)}
           />
         )}
       </Field>
 
-      <Field label={t('editSheet.kcalPer100')} error={errors['kcalPer100']}>
+      <Field label={t('editSheet.kcalPer100')} hint={sizeHint} error={errors['kcalPer100']}>
         {(p) => (
           <input
             {...p}
@@ -521,7 +613,7 @@ function EditForm({
         )}
       </Field>
 
-      <Field label={t('editSheet.usualPlace')}>
+      <Field label={t('editSheet.usualPlace')} error={errors['usualLocationId']}>
         {(p) => (
           <select
             {...p}

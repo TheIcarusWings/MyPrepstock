@@ -7,7 +7,7 @@ import type { ReactNode } from 'react';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { scanCacheRepository } from '../../../data/repositories';
 import * as dataOps from '../../../data/operations';
-import { makeProduct } from '../../../../tests/fixtures/sample-household';
+import { makeBatch, makeProduct } from '../../../../tests/fixtures/sample-household';
 import type { ScanCacheEntry } from '../../../domain/types';
 import { initI18n, setLanguage } from '../../../i18n';
 import { addBatchPath } from '../../../routes';
@@ -82,6 +82,39 @@ const tile = (name: 'quantity' | 'counted' | 'expiry') => within(screen.getByTes
 const liveBatches = async (productId: string) =>
   (await services.repositories.batches.list()).filter((b) => b.productId === productId);
 
+describe('header photo tile (docs/design/photo-tiles.md)', () => {
+  const photo = () => document.querySelector('.mp-item__head img[data-photo]');
+
+  it('shows a decorative 72 px photograph of the category beside the name', async () => {
+    open('p_atum');
+    await screen.findByRole('heading', { name: 'Atum em azeite 120 g' });
+    expect(photo()).toHaveAttribute('data-photo', 'cans');
+    expect(photo()).toHaveAttribute('alt', '');
+    expect(photo()).toHaveAttribute('aria-hidden', 'true');
+    expect(photo()).toHaveAttribute('width', '72');
+  });
+
+  it('a self-filled container shows the jerricans; a pane shows the 96 px tile', async () => {
+    const { unmount } = open('p_jerrican');
+    await screen.findByRole('heading', { name: 'Jerrican 10 L' });
+    expect(photo()).toHaveAttribute('data-photo', 'waterTank');
+    unmount();
+    render(
+      <ServicesProvider services={services}>
+        <ItemDetail
+          productId="p_jerrican"
+          onBack={onBack}
+          onAddBatch={onAddBatch}
+          onOpenProduct={onOpenProduct}
+          pane={{ closeLabel: 'Close' }}
+        />
+      </ServicesProvider>,
+    );
+    await screen.findByTestId('pane-heading');
+    expect(photo()).toHaveAttribute('width', '96');
+  });
+});
+
 describe('tiles (§8.2)', () => {
   it('Água mineral: 18 bottles, 27 L and 2.7 days of water, Mar 2027', async () => {
     open('p_agua15');
@@ -92,7 +125,7 @@ describe('tiles (§8.2)', () => {
     expect(tile('counted').getByText('27 L')).toBeInTheDocument();
     expect(tile('counted').getByText('2.7 days of water')).toBeInTheDocument();
     expect(tile('expiry').getByText('Mar 2027')).toBeInTheDocument();
-    expect(tile('expiry').getByText('earliest expiry')).toBeInTheDocument();
+    expect(tile('expiry').getByText('first of 2 dates')).toBeInTheDocument();
   });
 
   it('Atum: 10 cans, 2,300 kcal, Sep 2029; subtitle with kcal each', async () => {
@@ -151,10 +184,13 @@ describe('Use (§8.5, §11.3) and Undo (§4.8)', () => {
     expect(rows).toHaveLength(2);
     expect(within(rows[0] as HTMLElement).getByText('6 bottles · 9 L')).toBeInTheDocument();
     expect(within(rows[0] as HTMLElement).getByText('Use first')).toBeInTheDocument();
-    expect(within(rows[0] as HTMLElement).getByText('Expires 31 Mar 2027 · in 127 days')).toBeInTheDocument();
+    // label-check.md §6.4: each row leads with its date, then quantity, place and days left.
+    expect(within(rows[0] as HTMLElement).getByTestId('batch-date')).toHaveTextContent('Mar 2027');
+    expect(within(rows[0] as HTMLElement).getByTestId('batch-meta')).toHaveTextContent('6 bottles · 9 L·Pantry·in 127 days');
     expect(within(rows[1] as HTMLElement).getByText('12 bottles · 18 L')).toBeInTheDocument();
     expect(within(rows[1] as HTMLElement).queryByText('Use first')).not.toBeInTheDocument();
-    expect(within(rows[1] as HTMLElement).getByText('Expires 30 Nov 2027 · in 371 days')).toBeInTheDocument();
+    expect(within(rows[1] as HTMLElement).getByTestId('batch-date')).toHaveTextContent('Nov 2027');
+    expect(within(rows[1] as HTMLElement).getByTestId('batch-meta')).toHaveTextContent('in 371 days');
 
     const more = screen.getByRole('button', { name: 'One more' });
     for (let i = 0; i < 7; i += 1) fireEvent.click(more);
@@ -303,6 +339,141 @@ describe('Edit (§4.6, E4)', () => {
   });
 });
 
+// The owner's iPhone report (26 Nov 2026): "Tostas de trigo" (Continente, 5601312178866) with
+// 389 kcal per 100 g and no weight said "Not counted, add the kcal in Edit", and Edit "stayed in
+// edit mode always".
+describe('kcal per 100 g without a size (owner report, 26 Nov 2026)', () => {
+  const K100 = 'Energy per 100 g or 100 ml (kcal)';
+
+  beforeEach(async () => {
+    await h.db.products.put(
+      makeProduct('p_tostas', {
+        name: 'Tostas de trigo',
+        brand: 'Continente',
+        barcode: '5601312178866',
+        categoryId: 'cat_food',
+        source: 'off',
+        kcalPer100: 389,
+        kcalBasis: 'g',
+        needsDetails: 1,
+        usualLocationId: 'loc_pantry',
+      }),
+    );
+    await h.db.batches.put(
+      makeBatch('b_tostas', {
+        productId: 'p_tostas',
+        locationId: 'loc_pantry',
+        quantity: 1,
+        expiryDate: '2027-11-30',
+        expiryPrecision: 'day',
+      }),
+    );
+  });
+
+  async function editTostas() {
+    open('p_tostas');
+    fireEvent.click(await screen.findByTestId('item-edit'));
+    return screen.findByTestId('edit-form');
+  }
+
+  it('names the weight, not the kcal, as what is missing, and links to it', async () => {
+    open('p_tostas');
+    await screen.findByRole('heading', { name: 'Tostas de trigo' });
+    expect(tile('counted').getByText('Not counted')).toBeInTheDocument();
+    expect(tile('counted').getByText('add the weight in Edit')).toBeInTheDocument();
+    expect(screen.queryByText('add the kcal in Edit')).not.toBeInTheDocument();
+    expect(screen.getByTestId('counts-fix')).toHaveTextContent('Add the weight to count it');
+
+    // The tile opens Edit on "Weight of one", with the reason under the kcal per 100 g.
+    fireEvent.click(screen.getByTestId('tile-counted'));
+    const form = await screen.findByTestId('edit-form');
+    const weight = within(form).getByLabelText('Weight of one');
+    await waitFor(() => expect(weight).toHaveFocus());
+    expect(
+      within(form).getByText('To count it, add the weight of one above, or the energy of one instead.'),
+    ).toBeInTheDocument();
+
+    fireEvent.change(weight, { target: { value: '250 g' } });
+    fireEvent.click(screen.getByTestId('edit-save'));
+    await waitFor(() => expect(screen.queryByTestId('edit-form')).not.toBeInTheDocument());
+    // 389 kcal per 100 g × 250 g = 972.5, rounded to 973 kcal (§8.2).
+    await waitFor(() => expect(tile('counted').getByText('973')).toBeInTheDocument());
+    expect(await services.repositories.products.get('p_tostas')).toMatchObject({ massG: 250, needsDetails: 0 });
+  });
+
+  it('the details row "Add the weight to count it" opens Edit on the weight too', async () => {
+    open('p_tostas');
+    fireEvent.click(await screen.findByTestId('counts-fix'));
+    const form = await screen.findByTestId('edit-form');
+    await waitFor(() => expect(within(form).getByLabelText('Weight of one')).toHaveFocus());
+  });
+
+  it('Save works where HTMLFormElement.requestSubmit does not exist (iOS 15 WebKit)', async () => {
+    const original = HTMLFormElement.prototype.requestSubmit;
+    // @ts-expect-error: WebKit before iOS 16 has no requestSubmit.
+    delete HTMLFormElement.prototype.requestSubmit;
+    try {
+      const form = await editTostas();
+      fireEvent.change(within(form).getByLabelText(K100), { target: { value: '390' } });
+      fireEvent.click(screen.getByTestId('edit-save'));
+      await waitFor(() => expect(screen.queryByTestId('edit-form')).not.toBeInTheDocument());
+      expect((await services.repositories.products.get('p_tostas'))?.kcalPer100).toBe(390);
+    } finally {
+      HTMLFormElement.prototype.requestSubmit = original;
+    }
+  });
+
+  it('accepts the decimal comma in both kcal fields (pt-PT keypad)', async () => {
+    const form = await editTostas();
+    fireEvent.change(within(form).getByLabelText(K100), { target: { value: '389,5' } });
+    fireEvent.change(within(form).getByLabelText('Energy of one (kcal)'), { target: { value: '1 167,4' } });
+    fireEvent.click(screen.getByTestId('edit-save'));
+    await waitFor(() => expect(screen.queryByTestId('edit-form')).not.toBeInTheDocument());
+    expect(await services.repositories.products.get('p_tostas')).toMatchObject({
+      kcalPer100: 389.5,
+      kcalPerUnit: 1167,
+      needsDetails: 0,
+    });
+    await waitFor(() => expect(tile('counted').getByText('1,167')).toBeInTheDocument());
+  });
+
+  it('switching to per 100 ml asks for the volume; clearing the basis is an inline error', async () => {
+    const form = await editTostas();
+    fireEvent.change(within(form).getByLabelText('Per 100', { exact: true }), { target: { value: 'ml' } });
+    expect(
+      within(form).getByText('To count it, add the volume of one above, or the energy of one instead.'),
+    ).toBeInTheDocument();
+    fireEvent.change(within(form).getByLabelText('Per 100', { exact: true }), { target: { value: '' } });
+    fireEvent.click(screen.getByTestId('edit-save'));
+    const basis = within(form).getByLabelText('Per 100', { exact: true });
+    expect(await within(form).findByText('Choose per 100 g or per 100 ml.')).toBeInTheDocument();
+    expect(basis).toHaveAttribute('aria-invalid', 'true');
+    await waitFor(() => expect(basis).toHaveFocus());
+  });
+
+  it('a write-path rule with no message of its own shows under its field, never nothing', async () => {
+    // The usual place points to a location that no longer exists: only the write path checks it.
+    const p = await h.db.products.get('p_tostas');
+    await h.db.products.put({ ...(p as NonNullable<typeof p>), usualLocationId: 'loc_gone' });
+    const form = await editTostas();
+    fireEvent.change(within(form).getByLabelText('Weight of one'), { target: { value: '250' } });
+    fireEvent.click(screen.getByTestId('edit-save'));
+    expect(await within(form).findByText('Check this field.')).toBeInTheDocument();
+    expect(within(form).getByLabelText('Usual place')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByTestId('edit-form')).toBeInTheDocument();
+  });
+
+  it('an unexpected error while saving is reported in the sheet, not swallowed', async () => {
+    vi.spyOn(services.repositories.products, 'update').mockRejectedValue(new TypeError('boom'));
+    const form = await editTostas();
+    fireEvent.change(within(form).getByLabelText('Weight of one'), { target: { value: '250' } });
+    fireEvent.click(screen.getByTestId('edit-save'));
+    expect(await within(form).findByTestId('save-error')).toHaveTextContent(
+      'Could not save. Free some space and try again.',
+    );
+  });
+});
+
 describe('batch edit merges on collision (§8.6 rule 7)', () => {
   it('moving the Pantry batch to the Garage with the same month merges 6 + 12 = 18, and Undo splits it again', async () => {
     open('p_agua15');
@@ -315,7 +486,7 @@ describe('batch edit merges on collision (§8.6 rule 7)', () => {
     fireEvent.click(within(form).getByTestId('batch-save'));
 
     const toast = await screen.findByTestId('undo-toast');
-    expect(toast).toHaveTextContent('Merged into your Garage batch');
+    expect(toast).toHaveTextContent('Joined into your Garage batch (Nov 2027)');
     await waitFor(async () => expect(await liveBatches('p_agua15')).toHaveLength(1));
     expect((await liveBatches('p_agua15'))[0]?.quantity).toBe(18);
     await waitFor(() => expect(screen.getAllByTestId('batch-row')).toHaveLength(1));
@@ -363,7 +534,7 @@ describe('batch edit merges on collision (§8.6 rule 7)', () => {
   it('self-filled water: "Refilled today" gives the containers today as their fill date', async () => {
     open('p_jerrican');
     const rows = await screen.findAllByTestId('batch-row');
-    expect(within(rows[0] as HTMLElement).getByText('Refill by 12 Dec 2026 · in 18 days')).toBeInTheDocument();
+    expect(within(rows[0] as HTMLElement).getByTestId('batch-meta')).toHaveTextContent('Refill by 12 Dec 2026');
     expect(within(rows[0] as HTMLElement).getByText('Filled 12 Jun 2026')).toBeInTheDocument();
     fireEvent.click(rows[0] as HTMLElement);
     fireEvent.click(await screen.findByTestId('batch-refill'));
@@ -463,10 +634,13 @@ describe('suggestion card (§10.2.5)', () => {
       within(card).getByText(label).closest('label')?.querySelector('input') as HTMLInputElement;
     expect(byLabel('Name').checked).toBe(false);
     expect(byLabel('Brand').checked).toBe(true);
-    expect(byLabel('Size').checked).toBe(true);
-    expect(byLabel('Energy').checked).toBe(true);
+    // label-check.md §3.5: the weight and the kcal were typed on this phone, so they are not
+    // replaced by default, and the card says what was typed.
+    expect(byLabel('Size').checked).toBe(false);
+    expect(card).toHaveTextContent('120 g · you entered 100 g');
+    expect(byLabel('Energy').checked).toBe(false);
 
-    fireEvent.click(byLabel('Energy'));
+    fireEvent.click(byLabel('Size'));
     fireEvent.click(within(card).getByRole('button', { name: 'Use these' }));
     await waitFor(() => expect(screen.queryByTestId('suggestion-card')).not.toBeInTheDocument());
     const saved = await services.repositories.products.get('p_atum');
@@ -567,7 +741,7 @@ describe('Portuguese (pt-PT)', () => {
     expect(screen.getByText('Água · garrafa selada')).toBeInTheDocument();
     expect(tile('counted').getByText('2,7 dias de água')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Usar 1 garrafa' })).toBeInTheDocument();
-    expect(screen.getByText('Lotes · 2')).toBeInTheDocument();
+    expect(screen.getByText('Lotes · 2 datas')).toBeInTheDocument();
     expect(screen.getByText('Usar primeiro')).toBeInTheDocument();
     expect(screen.getByTestId('use-helper')).toHaveTextContent(
       'Tirado primeiro do lote mais antigo: Despensa, validade 31 mar. 2027.',

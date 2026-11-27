@@ -18,6 +18,7 @@
     "gen:illustrations": "node scripts/gen-illustrations.mjs",
     "gen:photos": "python3 scripts/gen-photos.py",
     "screenshots:photos": "node scripts/screenshots-photos.mjs",
+    "screenshots:photo-tiles": "node scripts/screenshots-photo-tiles.mjs",
     "check:illustrations": "node scripts/check-illustrations.mjs",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

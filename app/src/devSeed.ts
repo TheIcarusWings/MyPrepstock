@@ -14,6 +14,9 @@ import {
   sampleProducts,
   sampleSettings,
 } from '../tests/fixtures/sample-household';
+import { sampleBagExportData } from '../tests/fixtures/sample-household-bag';
+import { storeExportData } from '../tests/fixtures/store/store-household';
+import type { Language } from './domain/languages';
 
 /**
  * The fixture as export data, onboarding completed (12 Sep 2026). The canvas household is
@@ -33,10 +36,19 @@ export function sampleData(): ExportData {
     batches: sampleBatches,
     stockEvents: [],
     kitReviews: [],
+    labelCorrections: [],
   });
 }
 
-/** Replaces every synced store with the sample household (the device id and meta are kept). */
-export async function loadSampleHousehold(): Promise<void> {
-  await replaceAll(sampleData());
+/**
+ * Replaces every synced store with the sample household (the device id and meta are kept); `bag`
+ * loads the go-bag fixture (docs/design/go-bag.md Appendix B) instead, and `store` that fixture
+ * named in `language` (the store screenshots, tests/fixtures/store/).
+ */
+export async function loadSampleHousehold(
+  which: 'sample' | 'bag' | 'store' = 'sample',
+  language: Language = 'en',
+): Promise<void> {
+  if (which === 'store') await replaceAll(storeExportData(language));
+  else await replaceAll(which === 'bag' ? sampleBagExportData() : sampleData());
 }

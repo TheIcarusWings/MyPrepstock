@@ -8,6 +8,10 @@ import { IonContent, IonFooter, IonHeader, IonPage, IonToolbar } from '@ionic/re
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { allChecksDone, buildCheckIds, nextReviewDate, reviewProgress } from '../../../domain/kitReview';
+import { bagUnit, computeBagReadiness, liveBags } from '../../../domain/bag';
+import { getPreset } from '../../../presets';
+import { coverInUnit, targetInUnit } from '../../components/bagText';
+import { ROUTES } from '../../../routes';
 import type { Id, KitReview } from '../../../domain/types';
 import i18n from '../../../i18n';
 import { formatDate, formatList } from '../../../i18n/format';
@@ -65,6 +69,31 @@ export function KitReviewScreen({ onClose, onOpen }: KitReviewScreenProps) {
   const essentials = useEssentials();
   const current = useCurrentKitReview();
   const last = useLastCompletedKitReview();
+
+  // Go-bag G 7.2 rule 2: a bag's `loc:` row reads "Kit 3 of 11 · 8 of 72 hours · 1 to rotate" and
+  // opens the bag's Dashboard view.
+  const bagLines = useMemo(() => {
+    const lines = new Map<Id, string>();
+    if (!inventory || !due) return lines;
+    const kit = getPreset(inventory.settings.countryPresetId).kit;
+    for (const bag of liveBags(inventory.locations)) {
+      const r = computeBagReadiness(bag, { ...inventory, kit, today });
+      const unit = bagUnit(r.targetHours);
+      const covered = coverInUnit(r.coverHours, unit);
+      const target = targetInUnit(r.targetHours, unit);
+      const ofTarget = unit === 'days' ? t('check.bag.days', { covered, target }) : t('check.bag.hours', { covered, target });
+      const count = due.entries.filter(
+        (e) => e.batch.locationId === bag.id && (e.info.bucket === 'expired' || e.info.bucket === 'd7' || e.info.bucket === 'd30'),
+      ).length;
+      lines.set(
+        bag.id,
+        r.kit
+          ? t('check.bag.sub', { met: r.kit.met, total: r.kit.total, covered: ofTarget, count })
+          : t('check.bag.subNoKit', { covered: ofTarget, count }),
+      );
+    }
+    return lines;
+  }, [inventory, due, today, t]);
 
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
@@ -179,6 +208,7 @@ export function KitReviewScreen({ onClose, onOpen }: KitReviewScreenProps) {
             failed={failed}
             interval={inventory.settings.kitReviewIntervalMonths}
             locationIds={new Set(inventory.locations.map((l) => l.id))}
+            bagLine={(id) => bagLines.get(id) ?? null}
             locationName={(id) => {
               const location = inventory.locations.find((l) => l.id === id);
               return location ? displayName('locations', location) : null;
@@ -237,6 +267,8 @@ interface ChecklistProps {
   failed: boolean;
   interval: number;
   locationIds: ReadonlySet<Id>;
+  /** Go-bag G 7.2: the sub-line of a bag's check; `null` for a plain location. */
+  bagLine(id: Id): string | null;
   locationName(id: Id): string | null;
   essentialLabel(labelKey: string): string;
   onTick(checkId: string): void;
@@ -257,6 +289,8 @@ function Checklist(props: ChecklistProps) {
       case 'loc': {
         const name = props.locationName(check.locationId);
         if (name === null) return { title: t('check.loc.removed'), detail: null };
+        const bag = props.bagLine(check.locationId);
+        if (bag !== null) return { title: name, detail: bag };
         const count = facts.batchesByLocation.get(check.locationId) ?? 0;
         return {
           title: name,
@@ -356,7 +390,10 @@ function Checklist(props: ChecklistProps) {
             {section.checks.map((check) => {
               const done = review.done[check.id] !== undefined;
               const text = detail(check, done);
-              const route = checkRoute(check, facts, props.locationIds);
+              const route =
+                check.kind === 'loc' && props.bagLine(check.locationId) !== null
+                  ? `${ROUTES.dashboard}?scope=bag:${encodeURIComponent(check.locationId)}`
+                  : checkRoute(check, facts, props.locationIds);
               const body = (
                 <>
                   <span className="mp-kr-g">

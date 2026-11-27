@@ -69,10 +69,21 @@ const step = () => screen.getByTestId('add-flow').getAttribute('data-step');
 const waitStep = (name: string) => waitFor(() => expect(step()).toBe(name));
 const text = (id: string) => screen.getByTestId(id).textContent;
 
+/**
+ * "Yes, add more" on the found sheet, then "Looks right" on the label check (docs/design/
+ * label-check.md §3.1): the sample products were saved before the check existed, so a known food,
+ * water or pet-food product shows the check once.
+ */
+async function foundNext() {
+  await click('found-next');
+  await waitFor(() => expect(['chk', 'exp']).toContain(step()));
+  if (step() === 'chk') await click('chk-looks-right');
+}
+
 /** Known Água: found, Nov 2027 (grid; 2027 is the pager's first year), 12 bottles. */
 async function knownToQuantity(opts: { exact?: number | null } = {}) {
   open({ type: 'barcode', barcode: AGUA });
-  await click('found-next');
+  await foundNext();
   await waitStep('exp');
   if (opts.exact !== undefined && opts.exact !== null) await click('exact-toggle');
   await click('month-11');
@@ -94,13 +105,17 @@ describe('known product (8.6, 9.7)', () => {
     open({ type: 'barcode', barcode: AGUA });
     await tid('found-next');
     const sheet = screen.getByTestId('add-sheet');
+    const photo = sheet.querySelector('.mp-add__tile img');
+    expect(photo).toHaveAttribute('data-photo', 'bottledWater'); // Product found: a 72 px photograph
+    expect(photo).toHaveAttribute('width', '72');
+    expect(photo).toHaveAttribute('alt', '');
     expect(within(sheet).getByText('Recognised from this phone · works offline')).toBeInTheDocument();
     expect(within(sheet).getByText('You have 2 batches · 18 bottles')).toBeInTheDocument();
     expect(
       within(sheet).getByText(/Kept as Water, in bottles, usually in the Garage\. We will only ask the date and how many\./),
     ).toBeInTheDocument();
 
-    await click('found-next');
+    await foundNext();
     await waitStep('exp');
     await click('month-11');
     await waitStep('qty');
@@ -139,7 +154,7 @@ describe('known product (8.6, 9.7)', () => {
 
   it('a quick row answers in one tap: +1 yr is Nov 2027', async () => {
     open({ type: 'barcode', barcode: AGUA });
-    await click('found-next');
+    await foundNext();
     expect(screen.getByTestId('quick-plus6')).toHaveTextContent('May 2027');
     expect(screen.getByTestId('quick-plus12')).toHaveTextContent('Nov 2027');
     expect(screen.getByTestId('quick-plus24')).toHaveTextContent('Nov 2028');
@@ -149,7 +164,7 @@ describe('known product (8.6, 9.7)', () => {
 
   it('Pantry through the Garage chip: a new batch, then the usual-place question; Yes updates the product', async () => {
     open({ type: 'barcode', barcode: AGUA });
-    await click('found-next');
+    await foundNext();
     await waitStep('exp');
     // The usual place is a chip from the first answered step; tapping it reopens Location only.
     fireEvent.click(within(screen.getByTestId('summary-chips')).getByText('Garage'));
@@ -171,7 +186,7 @@ describe('known product (8.6, 9.7)', () => {
 
   it('Not now keeps the usual place and says so', async () => {
     open({ type: 'barcode', barcode: AGUA });
-    await click('found-next');
+    await foundNext();
     fireEvent.click(within(screen.getByTestId('summary-chips')).getByText('Garage'));
     await click('loc-loc_bathroom');
     await click('month-11');
@@ -184,7 +199,7 @@ describe('known product (8.6, 9.7)', () => {
 
   it('opens from "Add batch" with a product id and starts as known', async () => {
     open({ type: 'product', productId: 'p_atum' });
-    await click('found-next');
+    await foundNext();
     await waitStep('exp');
     expect(screen.getByTestId('summary-chips')).toHaveTextContent('Atum em azeite 120 g');
   });
@@ -255,6 +270,7 @@ describe('a product we do not know', () => {
     fireEvent.change(await tid('add-name'), { target: { value: 'Água da torneira' } });
     await click('add-continue');
     await click('cat-cat_water');
+    await click('chk-skip');
     await click('no-expiry');
     await click('qty-done');
     await click('loc-loc_pantry');
@@ -270,6 +286,7 @@ describe('a product we do not know', () => {
     fireEvent.change(await tid('add-name'), { target: { value: 'Água da torneira' } });
     await click('add-continue');
     await click('cat-cat_water');
+    await click('chk-skip');
     await click('no-expiry');
     await click('qty-done');
     await click('loc-loc_pantry');
@@ -411,7 +428,7 @@ describe('the reminder ask after the first dated save (10.3.5, R4)', () => {
   /** Known Água, Nov 2027, 12 bottles, saved. */
   async function saveDated(options: Parameters<typeof open>[1] = {}) {
     open({ type: 'barcode', barcode: AGUA }, options);
-    await click('found-next');
+    await foundNext();
     await waitStep('exp');
     await click('month-11');
     await waitStep('qty');

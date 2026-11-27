@@ -24,5 +24,11 @@
   "names": {
     "two": "{first} and {second}",
     "more": "{first}, {second} and {count} more"
+  },
+  "group": {
+    "inBag": "{count, plural, one {# is} other {# are}} in {bag, select, multiple {bags} other {the {bag}}}."
+  },
+  "kitReview": {
+    "bodyWithBags": "{count, plural, one {Check quantities, dates, water and batteries, and the {bag}. About 10 minutes.} other {Check quantities, dates, water and batteries, and your # bags. About 10 minutes.}}"
   }
 }

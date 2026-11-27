@@ -17,7 +17,9 @@
     "allLocations": "Alle Lagerorte",
     "sort": "Sortierung",
     "toComplete": "Nur zu ergänzende",
-    "checklist": "Nur Checklisten-Artikel"
+    "checklist": "Nur Checklisten-Artikel",
+    "noWeight": "Ohne Gewicht",
+    "notChecked": "Noch nicht geprüft"
   },
   "sort": {
     "name": "Name",
@@ -37,7 +39,10 @@
     "selfFilled": "{name} (selbst abgefüllt)",
     "batches": "{count, plural, one {# Charge} other {# Chargen}}",
     "noKcal": "keine kcal",
-    "toComplete": "Zu ergänzen"
+    "toComplete": "Zu ergänzen",
+    "batchesHere": "{here} von {total} Chargen",
+    "dates": "{count, plural, one {# Datum} other {# Daten}}",
+    "first": "erstes {date}"
   },
   "badge": {
     "expired": "Abgelaufen",
@@ -63,5 +68,13 @@
     "filtered": "Gefiltert nach {filters}.",
     "essentialMissing": "Er steht als fehlend auf deiner Basis-Checkliste.",
     "clear": "Suche und Filter zurücksetzen"
+  },
+  "scope": {
+    "bagLinkHours": "{bag}: {covered} von {target} Stunden",
+    "bagLinkDays": "{bag}: {covered} von {target} Tagen",
+    "bagLinkSub": "Checkliste {met} von {total} · {counted}",
+    "bagLinkSubNoKit": "{counted}",
+    "countsAtHome": "zählt zum Vorrat zu Hause",
+    "notCountedAtHome": "zählt nicht zu Hause"
   }
 }

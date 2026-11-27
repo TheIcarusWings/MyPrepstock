@@ -20,7 +20,10 @@
   "row": {
     "selfFilled": "{name} (selbst abgefüllt)",
     "ofTotal": "{quantity} von {total}",
-    "filled": "Abgefüllt {date} · erneuern alle {months, plural, one {# Monat} other {# Monate}}"
+    "filled": "Abgefüllt {date} · erneuern alle {months, plural, one {# Monat} other {# Monate}}",
+    "bagTag": {
+      "a11y": "In „{bag}“"
+    }
   },
   "badge": {
     "daysAgo": "{count, plural, one {vor # Tag} other {vor # Tagen}}",

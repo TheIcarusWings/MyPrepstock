@@ -7,7 +7,8 @@
     "a11y": "Le tue risposte finora. Tocca una per cambiarla",
     "noExpiry": "Senza scadenza",
     "filled": "Riempito il {date}",
-    "container": "{count} × {size} L"
+    "container": "{count} × {size} L",
+    "line": "{quantity} × {date}"
   },
   "resolving": "Ricerca del codice a barre…",
   "found": {
@@ -21,7 +22,12 @@
     "newBody": "Il nome viene da Open Food Facts ed è salvato su questo telefono. Puoi cambiarlo dopo.",
     "addMore": "Sì, aggiungine altri",
     "addIt": "Sì, aggiungilo",
-    "notThis": "Non è questo?"
+    "notThis": "Non è questo?",
+    "yourCorrection": "Con la tua correzione",
+    "each": "{value} ciascuno",
+    "checkedOn": "L’hai controllato il {date}. Open Food Facts indica {value}.",
+    "checkedOnSame": "L’hai controllato il {date}.",
+    "checkDetails": "Controlla i dettagli"
   },
   "nf": {
     "title": "Non conosciamo ancora questo prodotto",
@@ -71,7 +77,8 @@
     "yearPrev": "Anno precedente",
     "yearNext": "Anno successivo",
     "none": "Senza scadenza",
-    "exact": "Data esatta"
+    "exact": "Data esatta",
+    "titleOthers": "Quando scadono gli altri?"
   },
   "day": {
     "title": "Quale giorno?",
@@ -86,7 +93,8 @@
     "row": "{label} · {date}",
     "refillBy": "ricambio entro {date}",
     "another": "Un’altra data",
-    "anotherLabel": "Data di riempimento"
+    "anotherLabel": "Data di riempimento",
+    "titleOthers": "Quando hai riempito gli altri?"
   },
   "qty": {
     "title": "Quanti?",
@@ -101,7 +109,22 @@
       "water": "{count} × {size} L = {total} L, circa {days} giorni di acqua. Ogni contenitore conserva la sua data di riempimento.",
       "volume": "{quantity} = {total}, circa {days} giorni di acqua per la tua famiglia.",
       "default": "Puoi cambiare l’unità sotto Aggiungi dettagli."
-    }
+    },
+    "addDate": "Aggiungi un’altra data",
+    "addFillDate": "Aggiungi un’altra data di riempimento",
+    "titleFor": "Quanti con scadenza {date}?",
+    "titleForFilled": "Quanti ne hai riempiti il {date}?",
+    "hintFor": "Conta solo quelli con questa data.",
+    "thisAdd": "Questa aggiunta",
+    "thisAddTotal": "{quantity} · {count, plural, one {# data} other {# date}}",
+    "line": {
+      "a11y": "{date}: {quantity}. Modifica"
+    },
+    "removeDate": {
+      "label": "Rimuovi",
+      "a11y": "Rimuovi la data {date} da questa aggiunta"
+    },
+    "doneTotal": "Fatto · aggiungi {quantity}"
   },
   "loc": {
     "title": "Dove lo conserverai?",
@@ -110,7 +133,8 @@
     "usual": "Posizione abituale",
     "new": "Nuova posizione",
     "newLabel": "Nome della nuova posizione",
-    "newAdd": "Aggiungi"
+    "newAdd": "Aggiungi",
+    "bagTag": "Zaino · {target}"
   },
   "saved": {
     "title": "Aggiunto",
@@ -164,7 +188,29 @@
       "kept": "{location} resta la posizione abituale."
     },
     "scanNext": "Scansiona il prossimo",
-    "done": "Fatto"
+    "done": "Fatto",
+    "bag": {
+      "title": "Aggiunto a «{bag}»",
+      "cover": {
+        "hours": "{bag}: {before} → {after} ore su {target}",
+        "days": "{bag}: {before} → {after} giorni su {target}"
+      },
+      "water": "Acqua {before} → {after} su {target} ({hours} h).",
+      "food": "Cibo {before} → {after} su {target} kcal ({hours} h).",
+      "limitNow": "Ora il limite è {name}, a {hours} h",
+      "limitStill": "Il limite resta {name}"
+    },
+    "home": {
+      "water": "Acqua a casa: {before} → {after} giorni",
+      "food": "Cibo a casa: {before} → {after} giorni",
+      "bagCounts": "{amounts}. «{bag}» conta nella copertura di casa"
+    },
+    "scanNextInto": "Scansiona il prossimo in «{bag}»",
+    "splitHeader": "{quantity} di {name}, in {count, plural, one {# lotto} other {# lotti}}",
+    "split": {
+      "line": "{date} · {quantity}",
+      "new": "Nuovo lotto · {location}"
+    }
   },
   "details": {
     "title": "Aggiungi dettagli",
@@ -181,5 +227,152 @@
     "savedMessage": "Dettagli salvati. Da ora vengono conteggiati.",
     "invalid": "Controlla i campi evidenziati.",
     "failed": "Impossibile salvare. Libera un po’ di spazio e riprova."
+  },
+  "chk": {
+    "title": "Corrisponde alla confezione?",
+    "titleEmpty": "Cosa dice l’etichetta?",
+    "hint": {
+      "food": "Questi due numeri decidono quanti giorni aggiunge questo articolo. Confrontali con l’etichetta.",
+      "water": "Questo numero decide quanti giorni d’acqua aggiunge questo articolo.",
+      "petFood": "Questo numero decide quanti giorni di cibo per animali aggiunge questo articolo.",
+      "flag": "C’è una cosa da controllare.",
+      "empty": {
+        "food": "Il cibo conta nei tuoi giorni quando ha una dimensione e la sua energia. Scrivile entrambe dalla confezione.",
+        "water": "L’acqua conta nei tuoi giorni quando ha una dimensione. Scrivila dalla confezione.",
+        "petFood": "Il cibo per animali conta nei tuoi giorni quando ha un peso. Scrivilo dalla confezione."
+      }
+    },
+    "size": "Dimensione di uno",
+    "energy": "Energia",
+    "per100": "{kcal} kcal per 100 {basis}",
+    "perPack": "{kcal} kcal per l’intera confezione",
+    "notSet": "Non indicato",
+    "result": {
+      "kcal": "Conta come {value} ciascuno",
+      "volume": "Conta come {value} ciascuno",
+      "mass": "Conta come {value} ciascuno",
+      "sum": "{per100} × {size} ÷ 100 = {kcal} kcal ciascuno",
+      "sumLead": "{per100} × {size} ÷ 100 =",
+      "each": "ciascuno",
+      "sumA11y": "{per100} kcal per 100, per {size}, fa {kcal} kcal ciascuno",
+      "none": {
+        "food": "Non ancora conteggiato nella copertura del cibo",
+        "water": "Non ancora conteggiato nella copertura dell’acqua",
+        "petFood": "Non ancora conteggiato nel cibo per animali"
+      }
+    },
+    "source": {
+      "off": "Da Open Food Facts",
+      "user": "Scritto da te",
+      "userDevice": "Scritto su questo telefono",
+      "label": "Letto sull’etichetta",
+      "preset": "Dalla lista consigliata",
+      "listedAs": "indicato come «{text}»"
+    },
+    "looksRight": "È giusto",
+    "skip": "Salta per ora",
+    "foot": "Tocca un numero per correggerlo. La correzione resta su questo telefono e viene usata alla prossima scansione di questo codice.",
+    "card": {
+      "a11y": "Controlla l’etichetta"
+    },
+    "edit": {
+      "energyLabel": "Energia, come stampata sull’etichetta",
+      "per100": "per 100 {basis}",
+      "wholePack": "per l’intera confezione",
+      "unitPer100": "kcal per 100 {basis}",
+      "unitPack": "kcal",
+      "basisA11y": "Il numero sull’etichetta è",
+      "foot": "Le etichette riportano l’energia per 100 g, quindi viene chiesta per prima. Usa il valore in kcal, non in kJ.",
+      "sizeFoot": "Scrivila come sulla confezione, per esempio 400 g, 1,5 L o 33 cl.",
+      "done": "Fatto",
+      "errorSize": "Scrivi una dimensione come 400 g o 1,5 L.",
+      "errorEnergy": "Scrivi un numero, per esempio 98.",
+      "a11y": "{field}: {value}, {source}. Modifica"
+    },
+    "flag": {
+      "badge": "Controlla",
+      "a11y": "Da controllare.",
+      "missingSize": {
+        "title": "Ancora senza dimensione",
+        "body": "Scrivi la dimensione di uno, come stampata sulla confezione."
+      },
+      "unitMismatch": {
+        "title": "L’acqua si conta in litri",
+        "body": "{mass} d’acqua sono {volume}.",
+        "fix": "Usa {volume}"
+      },
+      "multipack": {
+        "title": "Sembra una confezione da {n}",
+        "body": "{total} è la confezione intera; ognuno ha {each}.",
+        "fix": "Pezzi singoli · {each} ciascuno",
+        "alt": "Confezioni intere · {total} ciascuna"
+      },
+      "twoWeights": {
+        "title": "Questa confezione ha due pesi",
+        "body": "{a} netto, {b} sgocciolato. Guarda vicino alla tabella nutrizionale a quale peso si riferiscono le kcal.",
+        "fix": "Sgocciolato · {b} = {kcalB} kcal ciascuno",
+        "fixNoKcal": "Sgocciolato · {b}",
+        "alt": "Netto · {a} = {kcalA} kcal ciascuno",
+        "altNoKcal": "Netto · {a}"
+      },
+      "sizeOutlier": {
+        "title": "Una dimensione insolita",
+        "body": "{size} è insolito per un pezzo ({unit}). È giusto?"
+      },
+      "missingEnergy": {
+        "title": "Ancora senza energia",
+        "body": "Scrivi le kcal della tabella nutrizionale."
+      },
+      "waterHasEnergy": {
+        "title": "L’acqua non ha energia",
+        "body": "È una bevanda che va in Cibo?",
+        "fix": "Togli l’energia",
+        "alt": "Sposta in Cibo"
+      },
+      "maybeKj": {
+        "title": "Sembrano kJ",
+        "body": "{value} sembrano kJ. In kcal sono {kcal}.",
+        "fix": "Usa {kcal} kcal"
+      },
+      "energyImpossible": {
+        "title": "Più energia di quanta un cibo ne possa avere",
+        "body": "{kcal} kcal sono più di quanto {size} di qualsiasi cosa possa contenere."
+      },
+      "energyEqualsSize": {
+        "title": "Lo stesso numero del peso",
+        "body": "L’energia ha lo stesso numero del peso ({n}). Il peso è stato copiato per errore?"
+      },
+      "perPackEqualsPer100": {
+        "title": "È il valore per 100 {basis}",
+        "body": "{kcalPerUnit} kcal è il valore per 100 {basis}. Per {size} fanno {computed} kcal.",
+        "fix": "Usa {computed} kcal ciascuno",
+        "alt": "Mantieni {kcalPerUnit} kcal"
+      },
+      "perPackDisagrees": {
+        "title": "Due valori che non coincidono",
+        "body": "{kcalPerUnit} kcal per la confezione, oppure {kcalPer100} per 100 {basis} × {size} = {computed}.",
+        "fix": "Usa {computed} kcal",
+        "alt": "Usa {kcalPerUnit} kcal"
+      },
+      "densityOutOfClass": {
+        "title": "Controlla le kcal",
+        "bodyLow": "{d} kcal per 100 {basis} sono poche per {densityClass}. Controlla la riga delle kcal sull’etichetta.",
+        "bodyHigh": "{d} kcal per 100 {basis} sono tante per {densityClass}. Controlla la riga delle kcal sull’etichetta."
+      }
+    },
+    "fixes": {
+      "typeIt": "Scrivilo",
+      "edit": "Modifica",
+      "keep": "Mantieni"
+    },
+    "class": {
+      "anyFood": "un alimento",
+      "oilsFats": "oli e grassi",
+      "driedStaples": "cibi secchi come pasta, riso o biscotti",
+      "nutsChocolate": "frutta secca e cioccolato",
+      "cannedFishMeat": "pesce e carne in scatola",
+      "cannedVeg": "verdure, legumi, zuppe e frutta in scatola",
+      "drinks": "una bevanda"
+    }
   }
 }

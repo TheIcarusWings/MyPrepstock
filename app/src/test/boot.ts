@@ -39,7 +39,7 @@ export function fakeLocalTime(clock: FakeClock): LocalTime {
 export function testBoot(
   options: {
     onboarded?: boolean;
-    seed?: 'sample';
+    seed?: 'sample' | 'bag';
     language?: Language;
     notifications?: FakeNotificationOptions;
     /** The tip-jar service; default: the composition root's choice for the platform. */

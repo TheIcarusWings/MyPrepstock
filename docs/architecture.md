@@ -238,6 +238,8 @@ Custom categories: UUIDv7 id, `builtIn: false`, `name` required (1–40 chars, u
 
 Seeded at first run with fixed ids so two devices agree: `loc_pantry`, `loc_garage`, `loc_go_bag`, `loc_bathroom` (`nameKey` `pantry`, `garage`, `goBag`, `bathroom`). User locations have UUIDv7 ids and a `name` (1–40 chars, unique among live locations ignoring case). A location with live batches cannot be deleted; the UI offers "move its batches to…" first. Deleting a location clears `usualLocationId` on products that pointed to it. **[Owner decision, 24 Nov 2026]** seeding these four (Q8).
 
+**Go-bags (schema version 2, T35).** A location can be flagged as a bag (`isBag`) and then carries its own type (`home` / `car`), target in hours, people, pets switch, kit checklist and `countsTowardHome`. The fields, defaults, invariants, the v1 → v2 migration (the seeded, unrenamed Go-bag becomes a bag) and the bag readiness rules are specified in [`design/go-bag.md`](design/go-bag.md) (G 2–G 3), which is binding like this document. Home readiness (§8.2–8.3) and the home checklist (§8.11) count every non-bag location plus each bag whose `countsTowardHome` is on (G 3.1, G 3.4).
+
 ### 4.6 Product (store `products`, sync)
 
 | Field | Type / unit | Default | Invariant |
@@ -261,6 +263,12 @@ Seeded at first run with fixed ids so two devices agree: `loc_pantry`, `loc_gara
 | `petType` | `PetType \| null` | null | only meaningful when the category role is `petFood` |
 | `essentialId` | string \| null | null | an `EssentialItem.id` of any preset |
 | `notes` | string \| null | null | ≤ 2000 chars |
+| `sizeSource`, `energySource` | `'off' \| 'user' \| 'label' \| 'preset' \| null` | null | schema version 3 (label check): where `massG`/`volumeMl` and `kcalPer100`/`kcalPerUnit` came from; `null` iff those values are null |
+| `massKind` | `'net' \| 'drained' \| null` | null | only with `massG` (rule R4) |
+| `checkedAt` | instant \| null | null | set when the user confirms the numbers; `null` = "Not checked yet" |
+| `dismissedFlags` | flag ids | `[]` | plausibility flags the user kept |
+
+The label-check fields, the per-barcode `labelCorrections` store (synced, id = barcode) and the rules R1–R13 are specified in [`design/label-check.md`](design/label-check.md) §3 and §5, which is binding like this document.
 
 Indexes: `barcode`, `categoryId`, `needsDetails`, `essentialId`.
 
@@ -333,7 +341,7 @@ Key-value rows typed by `MetaValues`: `deviceId`, `initialisedAt`, `notification
 
 ### 4.15 CountryPreset and EssentialItem (static data in `presets/`, not stored)
 
-Shape in `types.ts`. T6 supplies the Portugal values (`waterMlPerPersonPerDay`, the essentials list, the source title, URL and verification date) from official ANEPC guidance; this spec treats them as **inputs** and invents none. The canvas shows an 8-item list with "Battery radio" and "Whistle" among them. The `custom` preset has `countryCode: null`, `source: null`, 3000 ml, 7 days and a neutral essentials list that T6 proposes.
+Shape in `types.ts`. T6 supplies the Portugal values (`waterMlPerPersonPerDay`, the essentials list, the source title, URL and verification date) from official ANEPC guidance; this spec treats them as **inputs** and invents none. The canvas shows an 8-item list with "Battery radio" and "Whistle" among them. The `custom` preset has `countryCode: null`, `source: null`, 3000 ml, 7 days and a neutral essentials list that T6 proposes. From T35 each preset also has a `kit` list for go-bags (Portugal: the 11 non-food lines of the ANEPC "kit de emergência"; custom: its 6 linked essentials), sharing ids and labels with `essentials` ([`design/go-bag.md`](design/go-bag.md) G 3.5, sources in [`presets.md`](presets.md)).
 
 ---
 
@@ -398,6 +406,10 @@ Decision record: [ADR-0002](adr/0002-dexie-with-snapshot-file.md). Database name
 | `pendingLookups` | `barcode, nextAttemptAt` | local |
 | `reminders` | `key, notificationId, fireAtLocal` | local |
 | `meta` | `key` | local |
+
+**Version 3** (label check and batches): `STORES_V3` = `STORES_V2` plus `labelCorrections: 'id'` (one synced row per barcode, its id is the barcode). The upgrade gives every product its number sources (`off` when the product came from Open Food Facts and the value equals this device's scan cache, else `user`), `massKind: null`, `checkedAt: null`, `dismissedFlags: []`, and every stock event `previousExpiryDate` / `previousExpiryPrecision: null`; `ROW_MIGRATIONS[3]` (`liftV2toV3`) lifts v2 files the same way (a file has no cache: an Open Food Facts product's size and per-100 energy count as `off`) and adds an empty `labelCorrections`. Like version 2 it bumps no `updatedAt`. Details: [`design/label-check.md`](design/label-check.md) §5, §6.5.
+
+**Version 2** (T35, go-bags): `STORES_V2` equals `STORES_V1` (no index change); its upgrade adds the bag fields to every `locations` row with `ROW_MIGRATIONS[2]` (`liftV1toV2`), the same transform that lifts v1 export files. The lift is deterministic, so it bumps no `updatedAt` and writes no change-log row (a refinement of §6.2 rule 3 for deterministic lifts). Details: [`design/go-bag.md`](design/go-bag.md) G 2.3.
 
 Notes: `deletedAt` is not indexed (IndexedDB does not index `null`); live rows are filtered in memory, which is fine at this size (§18.1 budgets for 2,000 batches). Flags that need an index are `0 | 1`.
 
@@ -794,6 +806,8 @@ Other entries: "Add without barcode" → `manual` or `water` (see 9.6); "Add bat
 | `manual` | `name → cat → exp → qty → loc → saved` |
 | `water` | `name → exp → qty → loc → saved` |
 
+Label check ([`design/label-check.md`](design/label-check.md) §3.1): for the roles `food`, `water` and `petFood`, `chk` sits right before `exp` while the product is not checked (always for a new product, unless its barcode has a checked label correction). Several dates in one add (§6.1): "Add another date" on `qty` keeps the answered date in `lines` and asks `exp` and `qty` again, up to six dates; `addStock` writes one batch per date in one group.
+
 `day` is a sub-step of `exp` and is not in the order. `scan` is the state before `start`.
 
 **[Owner decision, 24 Nov 2026]** `foundNew` (found in Open Food Facts or the cache but not yet in the inventory) is described in the canvas overview note but not drawn in the prototype; the order above follows the note (Q9).
@@ -1118,6 +1132,8 @@ Rules:
    Title verbs are positional (first / second / last threshold), matching the Reminders screen ("Time to plan a replacement", "Use it or swap it this month", "Use it this week").
 4. **Tap action:** `extra.route` — expiry, refill and snooze open the Expiring tab; kit review opens the Kit review screen.
 
+5. **Go-bags** (T35) add no reminder kind: bag batches get the expiry and refill reminders above; grouped bodies and the kit-review body mention the bags; keys, ids and the budget are unchanged ([`design/go-bag.md`](design/go-bag.md) G 7).
+
 #### 10.3.2 The 64-pending cap and priority
 
 iOS keeps at most 64 pending local notifications per app. The scheduler hands the OS at most **`NOTIFICATION_BUDGET = 60`** reminders, on every platform (one code path; Android's alarm limit is far higher).
@@ -1277,7 +1293,7 @@ Sharing: the screen passes the result to `platform.shareFile(fileName, text, mim
 {
   "format": "myprepstock-backup",
   "formatVersion": 1,
-  "schemaVersion": 1,
+  "schemaVersion": 3,
   "appVersion": "1.0.0",
   "kind": "export",
   "exportedAt": "2026-11-24T10:15:30.123Z",
@@ -1285,7 +1301,7 @@ Sharing: the screen passes the result to `platform.shareFile(fileName, text, mim
   "counts": { "household": 1, "pets": 1, "settings": 1, "categories": 7, "locations": 4,
               "products": 20, "batches": 27, "stockEvents": 61, "kitReviews": 1 },
   "data": { "household": [], "pets": [], "settings": [], "categories": [], "locations": [],
-            "products": [], "batches": [], "stockEvents": [], "kitReviews": [] }
+            "products": [], "batches": [], "stockEvents": [], "kitReviews": [], "labelCorrections": [] }
 }
 ```
 
@@ -1356,6 +1372,7 @@ Numbers use `.` and no thousands separators in every language. A text cell that 
 - Everything is one transaction through `data/write.ts`; any failure rolls back and shows "Nothing was imported".
 - The button text comes from the counts: "Import 3 new and 2 updated". With no new and no conflicts: "Nothing to import" (disabled).
 - "Nothing on this phone changes until you tap Import."
+- **Locations and their bag settings** (schema version 2): matched by id, the later `updatedAt` wins as a whole row under Keep newest; matched by name only, the local row is kept; a location tombstone is applied only when no live batch is left in it. Full rows: [`design/go-bag.md`](design/go-bag.md) G 6. v1 files are lifted first (§6.2 rule 7).
 
 #### 10.5.4 Validation
 
@@ -1566,7 +1583,7 @@ System fonts are the design: San Francisco on iOS, Roboto on Android. Inter (SIL
 
 ## 13. Illustrations
 
-Illustrations are delivered by task T30 (SVG, light and dark variants, bundled). Until then every slot renders a neutral category icon, so screens are built now and T30 only adds assets. No 3D, no remote images. Photographs appear only at the hero moments of §13.6 (owner decision, 25 Nov 2026); lists, category placeholders and small icons keep the flat SVG drawings.
+Illustrations are delivered by task T30 (SVG, light and dark variants, bundled). Until then every slot renders a neutral category icon, so screens are built now and T30 only adds assets. No 3D, no remote images. Photographs appear as tiles where they aid recognition and at the hero moments of §13.6 (owner decisions, 25 and 26 Nov 2026); never in rows, chips or buttons, which keep the flat SVG drawings and line icons.
 
 ### 13.1 Registry (`ui/illustrations/registry.ts`)
 
@@ -1581,7 +1598,7 @@ export interface IllustrationEntry {
   decorative: boolean;
   /** Fallback icon name from the app's icon set. */
   fallbackIcon: IconName;
-  /** The photograph shown in place of the drawing at the hero sizes (§13.6), or null. */
+  /** The photograph shown in place of the drawing at the hero sizes, and at the tile sizes on request (§13.6), or null. */
   photo: PhotoId | null;
 }
 export const ILLUSTRATIONS: Record<IllustrationId, IllustrationEntry>;
@@ -1595,12 +1612,12 @@ export const PHOTOS: Record<PhotoId, PhotoEntry>; // { src, srcSet, altKey }
 ```ts
 export interface ImageSlotProps {
   id: IllustrationId;
-  /** hero ≈ 240 px tall · empty ≈ 160 px · tile = 72 px square · row = 40 px square */
-  size: 'hero' | 'empty' | 'tile' | 'row';
+  /** hero ≈ 240 px tall · empty ≈ 160 px · tileL = 96 px · tile = 72 px · tileS = 56 px · row = 40 px (all square) */
+  size: 'hero' | 'empty' | 'tileL' | 'tile' | 'tileS' | 'row';
   /** Overrides the registry's decorative flag for this use. */
   decorative?: boolean;
   /** Photograph variant (§13.6): unset = the id's own photograph at hero and empty only;
-   *  true = also at tile; a PhotoId = that photograph; false = always the drawing. Never at row. */
+   *  true = also at the tile sizes; a PhotoId = that photograph; false = always the drawing. Never at row. */
   photo?: boolean | PhotoId;
 }
 ```
@@ -1609,7 +1626,7 @@ Contract:
 
 1. Picks `light` or `dark` from the resolved theme (§12.2). The Scan sheets always use `dark`.
 2. If the asset for the theme is `null`, renders the **fallback**: a rounded tile (`--mp-pinet` background, `--mp-pined` icon) with `fallbackIcon`, at the same outer size. Layout never shifts when T30's assets arrive.
-3. Reserves its box (fixed `width` / `height` or `aspect-ratio`) before the image loads; `loading="lazy"` for `row` and `tile`.
+3. Reserves its box (fixed `width` / `height` or `aspect-ratio`) before the image loads; `loading="lazy"` for `row` and the tile sizes.
 4. Accessibility: decorative → `alt=""` and `aria-hidden`; otherwise `alt = t(altKey)`.
 5. SVGs are loaded as `<img>` files (not inlined), so they are cached by the service worker and cannot run scripts.
 
@@ -1624,8 +1641,11 @@ Contract:
 | Expiring, empty ("Nothing to act on") | centre | `cans` (photo `clipboard`) | empty | yes |
 | Kit review header | beside the progress | `clipboard` (photo `firstAidKit`) | tile | yes |
 | Add flow, Saved | in place of the tick circle's background art | category illustration of the saved product (its photo when it has one) | tile | yes |
-| Add flow, Found sheet | the 72 px product tile | category illustration | tile | yes |
-| Item detail header, inventory rows (optional) | product placeholder | category illustration | tile / row | yes |
+| Add flow, Found sheet | the 72 px product tile | category illustration (photo) | tile | yes |
+| Dashboard, Water and Food cards | beside the name and the amount | `bottledWater`, `cans` (photo) | tileS | yes |
+| Inventory, category group headers | before the category name; only in the plain grouped list (not while searching, not sorted by date added, not with one category selected) | the category's illustration (photo) | tileS | yes |
+| Item detail header (the desktop detail pane header) | before the name | `productIllustration` (photo) | tile (tileL in the pane) | yes |
+| Inventory rows | product placeholder | category illustration (drawing, never a photograph) | row | yes |
 | Essentials checklist rows | leading art | `EssentialItem.illustrationId` or category | row | yes |
 
 ### 13.4 Category → placeholder mapping
@@ -1636,9 +1656,16 @@ Stored on the category (`Category.illustrationId`, §4.4): water → `bottledWat
 
 All illustration assets together ≤ **300 KB** uncompressed on disk (both themes), each file ≤ 30 KB, SVG optimised with SVGO, no embedded raster images or fonts, no external references. CI checks this with `npm run check:illustrations` (`app/scripts/check-illustrations.mjs`), which also rejects scripts, text, CSS styling, a missing `viewBox` and a missing theme variant. The files are generated by `app/scripts/gen-illustrations.mjs` (one drawing per id, one palette per theme) and are emitted as separate hashed files, never inlined, so the service worker precaches them.
 
-### 13.6 Hero photographs
+### 13.6 Photographs
 
-Owner decision, 25 Nov 2026: the gear photographs made for the website are used in the app at its **hero moments only**: the Welcome hero, the empty states (Dashboard, Inventory, Expiring, Inventory no-results), the Kit review header and the add flow's Saved confirmation. Everywhere else (lists, category placeholders, the Found sheet, item detail, checklist rows, anything at 40 px) the flat SVG drawings stay, because a photograph that small turns muddy.
+Owner decisions, 25 and 26 Nov 2026 (`docs/design/photo-tiles.md`): the gear photographs made for the website are used in the app as **photos as tiles where they aid recognition; never in rows, chips or buttons**. Two kinds of place:
+
+- **Hero moments**, the photograph is the default: the Welcome hero, the empty states (Dashboard, Inventory, Expiring), the Kit review header and the add flow's Saved confirmation, plus Inventory no-results.
+- **Tiles of 56 to 96 px**, the photograph is opt-in (`photo`): the Dashboard Water and Food cards and the Inventory category group headers (`tileS`, 56 px), the item detail header, the Found sheet and Saved (`tile`, 72 px) and the desktop detail pane header (`tileL`, 96 px). Every tile is decorative (`alt=""`): the name is always in text beside it. The 320 px file serves all three tile sizes at 3x.
+
+Never a photograph: rows (Inventory, Expiring, checklist, Settings, the desktop table), category chips, tab bar, sidebar and every button. They keep the flat drawings and line icons. A category without a photograph (`toolbox`: Tools & other and every custom category) shows its drawing in the tile, at the same size.
+
+The Water card shows `bottledWater` and the Food card the single tin, `cans`. `goBag` is the packed backpack alone, for the go-bag card and its empty state (`photo="goBag"`: the registry keeps `welcome` as the Welcome hero's photograph of the `goBag` id).
 
 | Photo id | Shows | Used at |
 |---|---|---|
@@ -1648,15 +1675,16 @@ Owner decision, 25 Nov 2026: the gear photographs made for the website are used 
 | `clipboard` | a blank checklist on a clipboard | Expiring, empty |
 | `headlamp` | a headlamp | Inventory, no results |
 | `firstAidKit` | the first aid kit | Kit review header; Saved (medicine) |
-| `bottledWater`, `waterTank`, `cans`, `stove`, `petFood` | water pack, jerricans, one tin, the stove, a pet food bag | Saved, by the product's illustration id |
+| `goBag` | the packed go-bag alone | Go-bag card and empty state (`photo="goBag"`) |
+| `bottledWater`, `waterTank`, `cans`, `stove`, `petFood` | water pack, jerricans, one tin, the stove, a pet food bag | Saved, and the tiles (Dashboard cards, group headers, item detail, Found sheet), by the product's illustration id |
 
-Saved shows the photograph of the product's illustration id; ids without one (`batteries`, `radio`, `waterFilter`, `toolbox`) keep their drawing there.
+Saved and the tiles show the photograph of the product's illustration id; ids without one (`batteries`, `radio`, `waterFilter`, `toolbox`) keep their drawing there.
 
 Rules:
 
-1. **Files.** `ui/illustrations/photo-assets/<photo>-<width>.webp`: transparent square cut-outs with a baked contact shadow, built by `app/scripts/gen-photos.py` from `docs/site/gear-originals/`. Every photograph has a 320 px file; the three empty-state photographs add 480 px and the Welcome hero 640 px. One file serves both themes.
+1. **Files.** `ui/illustrations/photo-assets/<photo>-<width>.webp`: transparent square cut-outs with a baked contact shadow, built by `app/scripts/gen-photos.py` from `docs/site/gear-originals/`. Every photograph has a 320 px file (`goBag` is cut by `gen-photos.py` from `go-bag.png`, the same original as the Welcome scene); the three empty-state photographs add 480 px and the Welcome hero 640 px. One file serves both themes.
 2. **Frame.** The panel is CSS on the `<img>` (`.mp-slot--photo`): the same rounded square as the drawings (15 % corner, `#DBEAE4` light, `#1F3D35` dark), with a soft light behind the object so the pine-green gear separates from the dark panel. No text, logos or faces in any image.
-3. **Markup.** `<img>` with `src` (320), `srcset` in `w` units, `sizes` equal to the slot edge (240, 160 or 72 px), `width` and `height` set, `decoding="async"`, and `loading="lazy"` for tiles. The photograph is a square as tall as the slot, so the layout is the same as with the drawing.
+3. **Markup.** `<img>` with `src` (320), `srcset` in `w` units, `sizes` equal to the slot edge (240, 160, 96, 72 or 56 px), `width` and `height` set, `decoding="async"`, and `loading="lazy"` for the tile sizes. The photograph is a square as tall as the slot, so the layout is the same as with the drawing.
 4. **Offline.** The files are Vite assets (hashed, never inlined, never remote) and are in the PWA precache; nothing is fetched from the network. `tests/e2e/photos.spec.ts` checks it.
 5. **Budget.** All photograph files together ≤ **300 KB**, each ≤ 60 KB; `npm run check:illustrations` checks names, sizes and the budget. The PWA precache budget was raised to 4.5 MB for them (§18.1).
 6. **Licence.** The photographs are AI-generated, so they are not GPL: they are **generated third-party assets**. The record (tool, date, prompt source, the owner-confirmed terms, the processing of each file) is `ui/illustrations/photo-assets/NOTICE.txt`; Settings > About lists them with the third-party licences (`scripts/licenses.mjs`). A new image needs the same record before it ships.
@@ -2140,6 +2168,12 @@ Shared across all screen tasks (T7–T13, T16): pages go under `ui/pages/<area>/
 
 **T29 — Final review** (for reference; not a build task): data durability and migrations (§6, §10.4), notification scheduling (§10.3), import and merge (§10.5), release and signing, and §15 against observed network traffic.
 
+### Phase 8 (after the release candidate)
+
+**T35 — Go-bag** · Artboards: canvas row "Home and go-bag" (29–36) and the revised Onboarding-Preferences, Dashboard, Inventory, Expiring, Kit-Review and Print-Sheet notes. A design pass (Fable) first draws the additions of `design/go-bag.md` G 12.
+- Owns, implements and accepts: [`design/go-bag.md`](design/go-bag.md) G 14 (the full contract). In short: schema version 2 with the location bag fields and the `liftV1toV2` migration; `domain/bag.ts` (bag needs, whole-hour cover, `limiting` array, kit x of y, home contribution, weight estimate with unknown masses counted and never guessed, split suggestion over 10 kg per person); home readiness and the home checklist computed from home-counted batches; export `schemaVersion` 2 with the I5 location rows; reminders unchanged in keys, ids and the 60 budget, with bag wording; the Dashboard "At home | <bag>" switch, Bag setup, Settings › Locations and go-bags, Inventory/Expiring scope, add-flow bag tag and Saved-into-bag, onboarding "Do you keep a go-bag?", kit review and print additions; strings in all ten locales.
+- Accept (headline): with fixture B the Go-bag shows 8 of 72 hours (water 3 of 27 L = 8 h, food 2,700 of 16,200 kcal = 12 h), kit 3 of 11, "Packed: about 3.6 kg"; adding 6 × 0.5 L gives 12 of 72 hours and home water 5.2 → 5.5 days; upgrading Appendix A changes no home figure.
+
 ---
 
 ## 20. Owner decisions (resolved 24 Nov 2026)
@@ -2166,6 +2200,22 @@ The owner approved all items on 24 Nov 2026. The "Choice made here" column is wh
 | Q16 | PWA identification to Open Food Facts (a browser cannot set the User-Agent). | Send `app_name` and `app_version` query parameters. Whether Open Food Facts treats these as identification on reads is unconfirmed (research note); T15 checks. | §10.2 | Approved; T15 verifies. |
 | Q17 | Inputs still owed by the owner, carried from the design README. | Android donation URL (the row is hidden until set), tip prices (set in App Store Connect), `hello@myprepstock.com` forwarding (used in the User-Agent). | §10.7, §10.2 | Still owed by the owner. |
 | Q18 | Portugal preset values (3 L, the 8-item list, the source link). | Treated as inputs from T6; nothing in this spec asserts them as official. If the official source differs from the canvas, T6 reports it. | §4.15 | T6 verifies. |
+
+### Go-bag decisions (owner, 26 Nov 2026)
+
+Decided by the owner for T35; the spec is [`design/go-bag.md`](design/go-bag.md).
+
+| # | Question | Decision | Where |
+|---|---|---|---|
+| Q19 | Do a bag's needs include the household's pets? | Not by default. Each bag has an "Include pets" switch, off by default; when on, the pets' water **and** food needs are added to the bag's target (pet food can then limit the bag, as Q2). | G 2.1, G 3.2 |
+| Q20 | Bag weight. | Show the estimated weight: water at 1 kg/L plus item masses where known, always "about". Over about 10 kg per person the bag is for, a calm suggestion to split into one bag per person; advice only, no limit. Items with unknown mass are left out of the sum and counted ("4 items have no weight"); nothing is guessed. | G 3.6 |
+| Q21a | Fire extinguisher in the home checklist. | Only if the official ANEPC source lists it. It does ("Tenha em casa uma reserva de água e alimentos enlatados, para dois ou três dias, bem como um extintor", leaflet re-read 26 Nov 2026), so the existing `extinguisher` line stays. It is not a go-bag kit line. | `presets.md` |
+| Q21b | Do kit items in a bag tick the home checklist? | Yes, when the bag's `countsTowardHome` is on; no when it is off. | G 3.4 |
+| Q22 | Car kit. | Each bag has a type, `home` (go-bag kept at home) or `car`. `countsTowardHome` defaults on for `home` and off for `car`, and can be changed either way. | G 2.1 |
+| Q23 | Go-bag kit list. | Verified against the ANEPC source: 11 kit lines plus water and food (tracked by the bag's meters); five canvas labels follow the source wording and two qualifiers not in the source are dropped. | `presets.md`, G 12 |
+| Q24 | Placeholder UI. | None anywhere ("coming soon" included). | G 8 |
+| Q25 | Open after T35's spec (owner to confirm). | (a) The canvas shows the split advice on the 3-person 72-hour Hall bag; under Q20 it does not appear there (about 27.6 kg full ≤ 30 kg). Keep Q20 as written, or count only adults as carriers? (b) The upgrade flags the seeded, unrenamed Go-bag location as a bag for existing users. (c) Bag setup's type control, single pets switch and weight row need a canvas pass before build. | G 3.6, G 2.3, G 12 |
+| Q25 resolved (26 Nov 2026) | | (a) Only adults carry: over 10 kg per adult (B15 shows the suggestion); a dismissed suggestion returns when the bag's people or target change. (b) Yes, only while it exists and is not renamed. (c) Done (design pass, G 8.9); the artboards win over older text; the pets row is "Include pets"; kit gaps in kit order. | G 3.6, G 8.9, G 13 |
 
 Settled by the owner during T1 and therefore not open: no product photos and no 3D in the app; illustrations arrive through T30 into the slots of §13.
 

@@ -88,11 +88,11 @@ describe('with the sample household', () => {
     expect(within(jerrican).getByTestId('expiry-badge')).toHaveTextContent('Refill in 18 days');
 
     expect(row('Água mineral 1.5 L').querySelector('.mp-inv-dt')).toHaveTextContent(
-      '18 bottles · 27 L · 2 batches',
+      '18 bottles · 27 L · 2 dates · first Mar 2027',
     );
     expect(within(row('Água mineral 1.5 L')).getByTestId('expiry-badge')).toHaveTextContent('Mar 2027');
     expect(row('Leite UHT meio-gordo 1 L').querySelector('.mp-inv-dt')).toHaveTextContent(
-      '6 cartons · 2 batches · Pantry',
+      /^6 cartons · 2 dates · first .*2026 · Pantry$/,
     );
     expect(within(row('Leite UHT meio-gordo 1 L')).getByTestId('expiry-badge')).toHaveTextContent('4 days');
     expect(within(row('Paracetamol 500 mg')).getByTestId('expiry-badge')).toHaveTextContent('Expired');
@@ -167,6 +167,59 @@ describe('with the sample household', () => {
     fireEvent.click(screen.getByTestId('filter-sort-added'));
     await waitFor(() => expect(screen.getByTestId('filter-sort-added')).toHaveAttribute('aria-checked', 'true'));
     expect(rows()).toHaveLength(9);
+  });
+
+  describe('category photo tiles in the group headers', () => {
+    const tiles = () => document.querySelectorAll('.mp-inv-sec img[data-photo]');
+    const headings = () => screen.getAllByRole('heading', { level: 2 });
+
+    it('shows one 56 px photograph per group, decorative, with the header still an h2', async () => {
+      await renderScreen();
+      await waitFor(() => expect(rows()).toHaveLength(20));
+      const found = [...tiles()];
+      expect(found.map((img) => img.getAttribute('data-photo'))).toEqual([
+        'bottledWater',
+        'cans',
+        'firstAidKit',
+        'headlamp',
+        'stove',
+        'petFood',
+      ]);
+      for (const img of found) {
+        expect(img).toHaveAttribute('alt', '');
+        expect(img).toHaveAttribute('aria-hidden', 'true');
+        expect(img).toHaveAttribute('width', '56');
+      }
+      expect(headings()).toHaveLength(6);
+      expect(headings()[0]).toHaveTextContent('Water');
+      // Rows never carry a photograph.
+      expect(document.querySelectorAll('.mp-inv-row img[data-photo]')).toHaveLength(0);
+    });
+
+    it('hides the tiles while searching, but the headers stay', async () => {
+      await renderScreen();
+      await waitFor(() => expect(rows()).toHaveLength(20));
+      type('agua');
+      await waitFor(() => expect(rows()).toHaveLength(3));
+      expect(tiles()).toHaveLength(0);
+      expect(headings()).toHaveLength(1);
+      fireEvent.click(screen.getByTestId('inventory-search-clear'));
+      await waitFor(() => expect(tiles()).toHaveLength(6));
+    });
+
+    it('hides the tiles when sorted by date added, and when one category is selected', async () => {
+      await renderScreen();
+      await waitFor(() => expect(rows()).toHaveLength(20));
+      await openSheet();
+      fireEvent.click(screen.getByTestId('filter-sort-added'));
+      await waitFor(() => expect(tiles()).toHaveLength(0));
+      expect(headings()).toHaveLength(6);
+      fireEvent.click(screen.getByTestId('filter-sort-expiry'));
+      await waitFor(() => expect(tiles()).toHaveLength(6));
+      fireEvent.click(screen.getByTestId('chip-cat_water'));
+      await waitFor(() => expect(rows()).toHaveLength(4));
+      expect(tiles()).toHaveLength(0);
+    });
   });
 
   it('S5: no results names the search and the filter, finds the missing essential, and clears', async () => {

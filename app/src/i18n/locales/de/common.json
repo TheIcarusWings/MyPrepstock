@@ -37,5 +37,31 @@
   },
   "language": {
     "untranslated": "(nicht übersetzt)"
+  },
+  "bag": {
+    "icon": {
+      "a11y": "Rucksack"
+    },
+    "target": {
+      "hours": "{count} Std.",
+      "days": "{count, plural, one {# Tag} other {# Tage}}"
+    },
+    "type": {
+      "home": "Notfallrucksack zu Hause",
+      "car": "Notfallset fürs Auto"
+    },
+    "counted": "Zählt zu Hause",
+    "notCounted": "Zählt nicht zu Hause",
+    "moved": "{count, plural, one {# Artikel nach „{bag}“ verschoben} other {# Artikel nach „{bag}“ verschoben}}"
+  },
+  "scope": {
+    "atHome": "Zu Hause",
+    "all": "Alle",
+    "bags": "Rucksäcke",
+    "pick": {
+      "title": "Anzeigen"
+    },
+    "a11y": "Vorrat anzeigen für",
+    "listA11y": "Artikel anzeigen in"
   }
 }

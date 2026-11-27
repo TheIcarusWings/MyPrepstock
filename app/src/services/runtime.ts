@@ -16,6 +16,7 @@ import {
   categoriesRepository,
   householdRepository,
   kitReviewsRepository,
+  labelCorrectionsRepository,
   locationsRepository,
   petsRepository,
   productsRepository,
@@ -89,6 +90,7 @@ export const REPOSITORIES: Repositories = {
   batches: batchesRepository,
   stockEvents: stockEventsRepository,
   kitReviews: kitReviewsRepository,
+  labelCorrections: labelCorrectionsRepository,
 };
 
 /** The snapshot files of this target (exported for tests). */
@@ -109,7 +111,12 @@ export async function snapshotFiles(
 async function offHttp(options: StartServicesOptions): Promise<OffHttp | undefined> {
   if (options.offHttp) return options.offHttp;
   if (options.fake?.has('off')) {
-    // Every lookup answers "not found" without touching the network.
+    // Every lookup answers "not found" without touching the network, except, in a test-flag
+    // build, the label-check fixtures (services/off/fixtures.fake.ts; kept out of production).
+    if (import.meta.env.DEV || import.meta.env.VITE_TEST_FLAGS === '1') {
+      const { createFixtureHttp } = await import('./off/fixtures.fake');
+      return createFixtureHttp();
+    }
     const { createFakeHttp } = await import('./off/off.fake');
     return createFakeHttp();
   }

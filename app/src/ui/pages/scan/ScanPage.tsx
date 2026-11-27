@@ -4,7 +4,7 @@
 import { IonContent, IonPage, useIonRouter } from '@ionic/react';
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { addBarcodePath, addKindPath, ROUTES } from '../../../routes';
+import { addBarcodePath, addKindPath, extrasOf, ROUTES } from '../../../routes';
 import { getAppMode } from '../../theme/mode';
 import { ScanScreen, type ScanCallbacks } from './ScanScreen';
 import './ScanPage.css';
@@ -20,7 +20,9 @@ export function ScanPage(props: ScanCallbacks) {
   // (docs/architecture.md 10.1 rule 10, 9.1). Ionic's view events (ionViewWillLeave / DidEnter) are
   // not used: they arrive asynchronously around page transitions, and a late "will leave" during
   // camera start-up released the camera with no "did enter" to start it again (T20 flake fix).
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  // Go-bag G 8.5 rule 2: "Scan into Car kit" scans into that bag.
+  const location = extrasOf(search).location ?? null;
   const active = pathname === ROUTES.scanTab || pathname === ROUTES.scanFull;
   const onScanRoute = active;
   const resumeScan = useRef<(() => void) | null>(null);
@@ -47,12 +49,12 @@ export function ScanPage(props: ScanCallbacks) {
             props.onDetected ??
             ((detection, resume) => {
               resumeScan.current = resume;
-              router.push(addBarcodePath(detection.barcode));
+              router.push(addBarcodePath(detection.barcode, { location }));
             })
           }
           onAddWithoutBarcode={
             props.onAddWithoutBarcode ??
-            ((kind) => router.push(addKindPath(kind === 'waterContainer' ? 'water' : 'item')))
+            ((kind) => router.push(addKindPath(kind === 'waterContainer' ? 'water' : 'item', { location })))
           }
         />
       </IonContent>

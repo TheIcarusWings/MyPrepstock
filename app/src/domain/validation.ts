@@ -10,6 +10,8 @@ import type {
   Category,
   Household,
   KitReview,
+  LabelCorrection,
+  LabelFlagId,
   LocalDate,
   Location,
   Pet,
@@ -130,6 +132,22 @@ export interface LocationContext {
 export function validateLocation(l: Location, ctx: LocationContext = {}): void {
   if ((l.nameKey === null) === (l.name === null)) fail('name', 'exactly one of nameKey and name');
   if (l.name !== null) text('name', l.name, 1, 40);
+  // Go-bag fields (schema version 2, docs/design/go-bag.md G 2.1): required on every location.
+  if (typeof l.isBag !== 'boolean') fail('isBag', 'boolean');
+  if (l.bagType !== 'home' && l.bagType !== 'car') fail('bagType', 'home or car');
+  if (l.keptIn === undefined) fail('keptIn', 'required');
+  optText('keptIn', l.keptIn, 60);
+  int('targetHours', l.targetHours, 1, 720);
+  if (l.people === undefined) fail('people', 'required');
+  if (l.people !== null) {
+    if (typeof l.people !== 'object') fail('people', 'object or null');
+    int('people.adults', l.people.adults, 0, 20);
+    int('people.children', l.people.children, 0, 20);
+    if (l.people.adults + l.people.children < 1) fail('people', 'adults + children >= 1');
+  }
+  if (typeof l.includePets !== 'boolean') fail('includePets', 'boolean');
+  if (typeof l.countsTowardHome !== 'boolean') fail('countsTowardHome', 'boolean');
+  if (l.checklist !== 'preset' && l.checklist !== 'none') fail('checklist', 'preset or none');
   if (l.deletedAt === null && ctx.others?.some((o) => o.id !== l.id && o.deletedAt === null && sameName(o.name, l.name))) {
     fail('name', 'unique');
   }
@@ -171,6 +189,48 @@ export function validateProduct(p: Product, ctx: ProductContext = {}): void {
     const expected = missingDetails(p, ctx.category).length > 0 ? 1 : 0;
     if (p.needsDetails !== expected) fail('needsDetails', 'matches missingDetails');
   }
+  validateLabelFields(p);
+}
+
+const SOURCES = ['off', 'user', 'label', 'preset'] as const;
+const FLAG_IDS: readonly LabelFlagId[] = [
+  'missingSize', 'unitMismatch', 'multipack', 'twoWeights', 'sizeOutlier',
+  'missingEnergy', 'waterHasEnergy', 'maybeKj', 'energyImpossible', 'energyEqualsSize',
+  'perPackEqualsPer100', 'perPackDisagrees', 'densityOutOfClass',
+];
+const ISO_INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
+
+/**
+ * Schema version 3 (docs/design/label-check.md §5.1): the sources of the readiness numbers, the
+ * net/drained kind, the check date and the kept flags, shared by products and label corrections.
+ */
+function validateLabelFields(
+  r: Pick<Product, 'volumeMl' | 'massG' | 'kcalPer100' | 'kcalPerUnit' | 'sizeSource' | 'energySource' | 'massKind' | 'checkedAt' | 'dismissedFlags'>,
+): void {
+  if (r.sizeSource !== null && !SOURCES.includes(r.sizeSource)) fail('sizeSource', 'a number source or null');
+  if (r.energySource !== null && !SOURCES.includes(r.energySource)) fail('energySource', 'a number source or null');
+  if ((r.sizeSource === null) !== (r.massG === null && r.volumeMl === null)) fail('sizeSource', 'null iff no size');
+  if ((r.energySource === null) !== (r.kcalPer100 === null && r.kcalPerUnit === null)) fail('energySource', 'null iff no energy');
+  if (r.massKind !== null && r.massKind !== 'net' && r.massKind !== 'drained') fail('massKind', 'net, drained or null');
+  if (r.massKind !== null && r.massG === null) fail('massKind', 'only with massG');
+  if (r.checkedAt !== null && (typeof r.checkedAt !== 'string' || !ISO_INSTANT.test(r.checkedAt))) fail('checkedAt', 'instant or null');
+  if (!Array.isArray(r.dismissedFlags)) fail('dismissedFlags', 'array');
+  for (const f of r.dismissedFlags) if (!FLAG_IDS.includes(f)) fail('dismissedFlags', 'flag ids');
+  if (new Set(r.dismissedFlags).size !== r.dismissedFlags.length) fail('dismissedFlags', 'unique');
+}
+
+/** §5.2: one row per barcode; the id is the barcode. */
+export function validateLabelCorrection(c: LabelCorrection): void {
+  if (!/^\d{8,14}$/.test(c.barcode)) fail('barcode', '8-14 digits');
+  if (c.id !== c.barcode) fail('id', 'equals barcode');
+  optInt('volumeMl', c.volumeMl, 1, 1_000_000);
+  optInt('massG', c.massG, 1, 1_000_000);
+  optInt('kcalPerUnit', c.kcalPerUnit, 0, 100_000);
+  if (c.kcalPer100 !== null) num('kcalPer100', c.kcalPer100, 0, 900);
+  if ((c.kcalBasis === null) !== (c.kcalPer100 === null)) fail('kcalBasis', 'null iff kcalPer100 is null');
+  if (c.kcalBasis !== null && c.kcalBasis !== 'g' && c.kcalBasis !== 'ml') fail('kcalBasis', 'g or ml');
+  optInt('packCount', c.packCount, 2, 99);
+  validateLabelFields(c);
 }
 
 export interface BatchContext {
@@ -228,6 +288,8 @@ export function validate(table: SyncedTable, record: unknown, ctx: { category?: 
       return validateBatch(record as Batch, ctx.batch);
     case 'kitReviews':
       return validateKitReview(record as KitReview);
+    case 'labelCorrections':
+      return validateLabelCorrection(record as LabelCorrection);
     case 'stockEvents':
       return;
   }

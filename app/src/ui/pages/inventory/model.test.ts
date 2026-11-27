@@ -19,6 +19,7 @@ import {
   flatten,
   groupRows,
   normalize,
+  showGroupTiles,
   sortRows,
   type Filters,
 } from './model';
@@ -237,5 +238,22 @@ describe('search, filters and sort', () => {
     expect(activeFilterCount(f({ locationId: 'loc_pantry' }))).toBe(1);
     expect(activeFilterCount(f({ locationId: 'loc_pantry', toComplete: true }))).toBe(2);
     expect(activeFilterCount(f({ sort: 'name', query: 'x', categoryId: 'cat_food' }))).toBe(0);
+  });
+});
+
+describe('group header photo tiles', () => {
+  it('only in the plain grouped list', () => {
+    expect(showGroupTiles(DEFAULT_FILTERS)).toBe(true);
+    expect(showGroupTiles(f({ sort: 'name' }))).toBe(true);
+    expect(showGroupTiles(f({ query: 'agua' }))).toBe(false);
+    expect(showGroupTiles(f({ query: '   ' }))).toBe(true);
+    expect(showGroupTiles(f({ sort: 'added' }))).toBe(false);
+    expect(showGroupTiles(f({ categoryId: 'cat_water' }))).toBe(false);
+  });
+
+  it('flatten marks the headers', () => {
+    const groups = groupRows(buildRows(input), sampleCategories, SAMPLE_TODAY);
+    expect(flatten(groups).filter((i) => i.kind === 'header' && i.tile)).toHaveLength(0);
+    expect(flatten(groups, true).filter((i) => i.kind === 'header' && i.tile)).toHaveLength(groups.length);
   });
 });

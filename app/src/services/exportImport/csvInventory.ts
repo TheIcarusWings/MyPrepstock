@@ -16,6 +16,7 @@ import type {
   Product,
   UnitId,
 } from '../../domain/types';
+import { LOCATION_BAG_DEFAULTS } from '../../domain/types';
 import { ValidationError, validateBatch, validateProduct } from '../../domain/validation';
 import { guardFormula, parseCsv, unguardFormula, writeCsv } from './csv';
 import type { ImportError, ImportErrorDetail } from './types';
@@ -136,6 +137,7 @@ function emptyData(): ImportData {
     batches: [],
     stockEvents: [],
     kitReviews: [],
+    labelCorrections: [],
   };
 }
 
@@ -206,6 +208,8 @@ export function parseInventoryCsv(text: string, ctx: CsvImportContext): CsvImpor
       nameKey: null,
       name: value,
       sortOrder: liveLocations.length + createdLocations.size,
+      // G 6 rule 3: CSV import creates unknown locations as plain locations.
+      ...LOCATION_BAG_DEFAULTS,
     };
     createdLocations.set(key, created);
     out.locations.push(created);
@@ -282,8 +286,15 @@ export function parseInventoryCsv(text: string, ctx: CsvImportContext): CsvImpor
         petType: null,
         essentialId: null,
         notes: get('notes') || null,
+        sizeSource: null,
+        energySource: null,
+        massKind: null,
+        checkedAt: null,
+        dismissedFlags: [],
       };
       draft.needsDetails = needsDetailsFlag(draft, category);
+      if (draft.volumeMl !== null || draft.massG !== null) draft.sizeSource = 'user';
+      if (draft.kcalPerUnit !== null) draft.energySource = 'user';
 
       // The same product on several rows: product_id, else barcode, else name and category.
       const key = draft.id !== '' ? `id:${draft.id}` : barcode !== null ? `bc:${barcode}` : `nm:${fold(name)}|${category.id}`;

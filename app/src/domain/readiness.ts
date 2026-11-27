@@ -84,15 +84,35 @@ export function isCountable(batch: Pick<Batch, 'deletedAt' | 'quantity' | 'expir
   return batch.deletedAt === null && batch.quantity >= 1 && (batch.expiryDate === null || batch.expiryDate >= today);
 }
 
-export function computeReadiness(input: ReadinessInput): Readiness {
-  const { household, settings, today } = input;
-  const pets = input.pets.filter((p) => p.deletedAt === null).sort((a, b) => a.sortOrder - b.sortOrder || (a.id < b.id ? -1 : 1));
-  const needs = dailyNeeds(household, pets, settings);
-  const categoryById = new Map<Id, Category>(input.categories.map((c) => [c.id, c]));
-  const liveBatches = input.batches.filter((b) => b.deletedAt === null && b.quantity >= 1);
+export interface StockTotals {
+  waterMl: number;
+  kcal: number;
+  /** Per pet type of `petTypes` only. */
+  petFoodG: Partial<Record<PetType, number>>;
+  notCounted: Readiness['notCounted'];
+}
 
-  const petTypes: PetType[] = [];
-  for (const pet of pets) if (!petTypes.includes(pet.type)) petTypes.push(pet.type);
+/**
+ * The per-product classification of §8.2–8.3 over `batches`: countable water, food and pet-food
+ * stock, and the not-counted list. Shared by home readiness and bag readiness (go-bag G 3.2), so
+ * both count exactly the same way. `petTypes` are the household's pet types in card order.
+ */
+export function classifyStock(input: {
+  categories: readonly Category[];
+  products: readonly Product[];
+  batches: readonly Batch[];
+  petTypes: readonly PetType[];
+  today: LocalDate;
+}): StockTotals {
+  const { petTypes, today } = input;
+  const categoryById = new Map<Id, Category>(input.categories.map((c) => [c.id, c]));
+  const batchesOf = new Map<Id, Batch[]>();
+  for (const b of input.batches) {
+    if (b.deletedAt !== null || b.quantity < 1) continue;
+    const list = batchesOf.get(b.productId);
+    if (list) list.push(b);
+    else batchesOf.set(b.productId, [b]);
+  }
   const singlePetType = petTypes.length === 1;
 
   let waterStock = 0;
@@ -104,7 +124,7 @@ export function computeReadiness(input: ReadinessInput): Readiness {
     if (product.deletedAt !== null) continue;
     const role = categoryById.get(product.categoryId)?.role ?? 'other';
     if (role === 'other') continue;
-    const batches = liveBatches.filter((b) => b.productId === product.id);
+    const batches = batchesOf.get(product.id) ?? [];
     if (batches.length === 0) continue; // placeholder: counts nowhere and is not listed
 
     let perUnit: number | null;
@@ -137,6 +157,31 @@ export function computeReadiness(input: ReadinessInput): Readiness {
       if (type !== undefined && petTypes.includes(type)) petStock[type] = (petStock[type] ?? 0) + units * perUnit;
     }
   }
+  return { waterMl: waterStock, kcal: foodStock, petFoodG: petStock, notCounted };
+}
+
+/** Live pets in card order. */
+export function sortedLivePets(pets: readonly Pet[]): Pet[] {
+  return pets.filter((p) => p.deletedAt === null).sort((a, b) => a.sortOrder - b.sortOrder || (a.id < b.id ? -1 : 1));
+}
+
+/** Distinct pet types of the live pets, in card order. */
+export function petTypesOf(pets: readonly Pet[]): PetType[] {
+  const types: PetType[] = [];
+  for (const pet of sortedLivePets(pets)) if (!types.includes(pet.type)) types.push(pet.type);
+  return types;
+}
+
+export function computeReadiness(input: ReadinessInput): Readiness {
+  const { household, settings, today } = input;
+  const pets = sortedLivePets(input.pets);
+  const needs = dailyNeeds(household, pets, settings);
+  const petTypes = petTypesOf(pets);
+  const totals = classifyStock({ categories: input.categories, products: input.products, batches: input.batches, petTypes, today });
+  const waterStock = totals.waterMl;
+  const foodStock = totals.kcal;
+  const petStock = totals.petFoodG;
+  const notCounted = totals.notCounted;
 
   const water = makeCover(waterStock, needs.waterPerDayMl, settings.targetDays);
   const food = makeCover(foodStock, needs.kcalPerDay, settings.targetDays);

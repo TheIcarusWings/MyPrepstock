@@ -2,6 +2,7 @@
 // Text helpers of the item detail screen: names of categories and locations, units, amounts in the
 // display unit system (docs/architecture.md 5.1) and the date forms of 5.2 rule 4.
 import i18n from '../../../i18n';
+import { unitKey, type QuantityForm } from '../../../i18n/format';
 import {
   countText,
   formatDate,
@@ -36,14 +37,14 @@ export function categoryName(category: Pick<Category, 'name' | 'nameKey'>): stri
 }
 
 /** "bottle" / "bottles" (`custom` shows the user's label unchanged). */
-export function unitName(product: Pick<Product, 'unit' | 'unitLabel'>, count: number): string {
+export function unitName(product: Pick<Product, 'unit' | 'unitLabel'>, count: number, form: QuantityForm = 'subject'): string {
   if (product.unit === 'custom') return product.unitLabel ?? '';
-  return dynamic('units', product.unit, { count });
+  return dynamic('units', unitKey(product.unit, form), { count });
 }
 
-/** "12 bottles", "12本". */
-export function quantityText(product: Pick<Product, 'unit' | 'unitLabel'>, count: number): string {
-  return countText(count, unitName(product, count).trim());
+/** "12 bottles", "12本". `object` after a verb: "Use 1 bottle", ru "Использовать 1 бутылку". */
+export function quantityText(product: Pick<Product, 'unit' | 'unitLabel'>, count: number, form: QuantityForm = 'subject'): string {
+  return countText(count, unitName(product, count, form).trim());
 }
 
 function parts(value: number, unit: UnitSymbol): string {

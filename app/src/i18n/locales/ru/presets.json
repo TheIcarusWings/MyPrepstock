@@ -3,10 +3,13 @@
     "name": "Португалия",
     "basedOn": "По рекомендациям ANEPC.",
     "disclaimer": "MyPrepstock не связан с ANEPC.",
-    "sourceTitle": "Землетрясения: как подготовиться и защитить себя (брошюра ANEPC, на португальском языке)"
+    "sourceTitle": "Землетрясения: как подготовиться и защитить себя (брошюра ANEPC, на португальском языке)",
+    "kitName": "Набор ANEPC",
+    "kitBasedOn": "По «kit de emergência» ANEPC."
   },
   "custom": {
-    "name": "Другая / своя"
+    "name": "Другая / своя",
+    "kitName": "Базовый набор"
   },
   "essentials": {
     "water": {

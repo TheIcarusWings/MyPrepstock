@@ -34,7 +34,7 @@ beforeEach(async () => {
 const envelope = (data: ExportFileV1['data']): ExportFileV1 => ({
   format: 'myprepstock-backup',
   formatVersion: 1,
-  schemaVersion: 1,
+  schemaVersion: 3,
   appVersion: '1.0.0',
   kind: 'export',
   exportedAt: '2026-11-24T09:00:00.000Z',
@@ -239,7 +239,7 @@ describe('m3: restore enforces the invariants of the write path', () => {
     const r = await preview((d) => {
       d.products[0]!.usualLocationId = 'nope';
       d.settings[0]!.lastUsedLocationId = 'nope';
-      d.stockEvents.push({ id: 'e1', createdAt: deleted, updatedAt: deleted, deletedAt: null, groupId: 'g', productId: 'ghost', batchId: 'ghost', type: 'use', quantityDelta: -1, quantityBefore: 1, locationId: 'ghost', expiryDate: null, filledOn: null, previousFilledOn: null, previousLocationId: null, occurredAt: deleted } as never);
+      d.stockEvents.push({ id: 'e1', createdAt: deleted, updatedAt: deleted, deletedAt: null, groupId: 'g', productId: 'ghost', batchId: 'ghost', type: 'use', quantityDelta: -1, quantityBefore: 1, locationId: 'ghost', expiryDate: null, filledOn: null, previousFilledOn: null, previousLocationId: null, previousExpiryDate: null, previousExpiryPrecision: null, occurredAt: deleted } as never);
     });
     if (!r.ok) throw new Error(r.error);
     await service.apply(r.token, 'keepNewest');

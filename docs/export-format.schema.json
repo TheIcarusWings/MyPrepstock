@@ -71,6 +71,10 @@
         "kitReviews": {
           "type": "integer",
           "minimum": 0
+        },
+        "labelCorrections": {
+          "type": "integer",
+          "minimum": 0
         }
       },
       "required": [
@@ -82,7 +86,8 @@
         "products",
         "batches",
         "stockEvents",
-        "kitReviews"
+        "kitReviews",
+        "labelCorrections"
       ],
       "additionalProperties": false
     },
@@ -142,6 +147,12 @@
           "items": {
             "$ref": "#/$defs/row_kitReviews"
           }
+        },
+        "labelCorrections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/row_labelCorrections"
+          }
         }
       },
       "required": [
@@ -153,7 +164,8 @@
         "products",
         "batches",
         "stockEvents",
-        "kitReviews"
+        "kitReviews",
+        "labelCorrections"
       ],
       "additionalProperties": false
     }
@@ -565,6 +577,65 @@
         "sortOrder": {
           "type": "integer",
           "minimum": 0
+        },
+        "isBag": {
+          "type": "boolean"
+        },
+        "bagType": {
+          "type": "string",
+          "enum": [
+            "home",
+            "car"
+          ]
+        },
+        "keptIn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "targetHours": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 720
+        },
+        "people": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "adults",
+            "children"
+          ],
+          "properties": {
+            "adults": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            },
+            "children": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 20
+            }
+          }
+        },
+        "includePets": {
+          "type": "boolean"
+        },
+        "countsTowardHome": {
+          "type": "boolean"
+        },
+        "checklist": {
+          "type": "string",
+          "enum": [
+            "preset",
+            "none"
+          ]
         }
       },
       "required": [
@@ -574,7 +645,15 @@
         "deletedAt",
         "nameKey",
         "name",
-        "sortOrder"
+        "sortOrder",
+        "isBag",
+        "bagType",
+        "keptIn",
+        "targetHours",
+        "people",
+        "includePets",
+        "countsTowardHome",
+        "checklist"
       ],
       "additionalProperties": false
     },
@@ -749,6 +828,67 @@
           ],
           "minLength": 1,
           "maxLength": 2000
+        },
+        "sizeSource": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "off",
+            "user",
+            "label",
+            "preset",
+            null
+          ]
+        },
+        "energySource": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "off",
+            "user",
+            "label",
+            "preset",
+            null
+          ]
+        },
+        "massKind": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "net",
+            "drained",
+            null
+          ]
+        },
+        "checkedAt": {
+          "$ref": "#/$defs/InstantOrNull"
+        },
+        "dismissedFlags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "missingSize",
+              "unitMismatch",
+              "multipack",
+              "twoWeights",
+              "sizeOutlier",
+              "missingEnergy",
+              "waterHasEnergy",
+              "maybeKj",
+              "energyImpossible",
+              "energyEqualsSize",
+              "perPackEqualsPer100",
+              "perPackDisagrees",
+              "densityOutOfClass"
+            ]
+          }
         }
       },
       "required": [
@@ -774,7 +914,12 @@
         "suggestionState",
         "petType",
         "essentialId",
-        "notes"
+        "notes",
+        "sizeSource",
+        "energySource",
+        "massKind",
+        "checkedAt",
+        "dismissedFlags"
       ],
       "additionalProperties": false
     },
@@ -896,6 +1041,21 @@
         "previousLocationId": {
           "$ref": "#/$defs/IdOrNull"
         },
+        "previousExpiryDate": {
+          "$ref": "#/$defs/LocalDateOrNull"
+        },
+        "previousExpiryPrecision": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "day",
+            "month",
+            "none",
+            null
+          ]
+        },
         "occurredAt": {
           "$ref": "#/$defs/Instant"
         }
@@ -916,6 +1076,8 @@
         "filledOn",
         "previousFilledOn",
         "previousLocationId",
+        "previousExpiryDate",
+        "previousExpiryPrecision",
         "occurredAt"
       ],
       "additionalProperties": false
@@ -975,6 +1137,159 @@
         "checkIds",
         "done",
         "note"
+      ],
+      "additionalProperties": false
+    },
+    "row_labelCorrections": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^\\d{8,14}$"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/Instant"
+        },
+        "deletedAt": {
+          "$ref": "#/$defs/InstantOrNull"
+        },
+        "barcode": {
+          "type": "string",
+          "pattern": "^\\d{8,14}$"
+        },
+        "volumeMl": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "massG": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "kcalPerUnit": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "kcalPer100": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 900
+        },
+        "kcalBasis": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "g",
+            "ml",
+            null
+          ]
+        },
+        "packCount": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 2,
+          "maximum": 99
+        },
+        "sizeSource": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "off",
+            "user",
+            "label",
+            "preset",
+            null
+          ]
+        },
+        "energySource": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "off",
+            "user",
+            "label",
+            "preset",
+            null
+          ]
+        },
+        "massKind": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "net",
+            "drained",
+            null
+          ]
+        },
+        "checkedAt": {
+          "$ref": "#/$defs/InstantOrNull"
+        },
+        "dismissedFlags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "missingSize",
+              "unitMismatch",
+              "multipack",
+              "twoWeights",
+              "sizeOutlier",
+              "missingEnergy",
+              "waterHasEnergy",
+              "maybeKj",
+              "energyImpossible",
+              "energyEqualsSize",
+              "perPackEqualsPer100",
+              "perPackDisagrees",
+              "densityOutOfClass"
+            ]
+          }
+        }
+      },
+      "required": [
+        "id",
+        "createdAt",
+        "updatedAt",
+        "deletedAt",
+        "barcode",
+        "volumeMl",
+        "massG",
+        "kcalPerUnit",
+        "kcalPer100",
+        "kcalBasis",
+        "packCount",
+        "sizeSource",
+        "energySource",
+        "massKind",
+        "checkedAt",
+        "dismissedFlags"
       ],
       "additionalProperties": false
     }

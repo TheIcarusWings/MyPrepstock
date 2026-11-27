@@ -37,5 +37,31 @@
   },
   "language": {
     "untranslated": "(non tradotto)"
+  },
+  "bag": {
+    "icon": {
+      "a11y": "Zaino"
+    },
+    "target": {
+      "hours": "{count} h",
+      "days": "{count, plural, one {# giorno} other {# giorni}}"
+    },
+    "type": {
+      "home": "Zaino a casa",
+      "car": "Kit di emergenza per l’auto"
+    },
+    "counted": "Conta a casa",
+    "notCounted": "Non conta a casa",
+    "moved": "{count, plural, one {# articolo spostato in «{bag}»} other {# articoli spostati in «{bag}»}}"
+  },
+  "scope": {
+    "atHome": "A casa",
+    "all": "Tutto",
+    "bags": "Zaini",
+    "pick": {
+      "title": "Mostra"
+    },
+    "a11y": "Mostra la preparazione di",
+    "listA11y": "Mostra gli articoli di"
   }
 }

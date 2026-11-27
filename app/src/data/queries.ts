@@ -11,9 +11,11 @@ import {
   type Household,
   type Id,
   type KitReview,
+  type LabelCorrection,
   type Location,
   type Pet,
   type Product,
+  type ScanCacheEntry,
   type Settings,
   type StockEvent,
 } from '../domain/types';
@@ -90,6 +92,17 @@ export async function findProductByBarcode(barcode: Barcode): Promise<Product | 
   return rows.find((p) => p.deletedAt === null) ?? null;
 }
 
+/** The live label correction of a barcode (docs/design/label-check.md §5.2), or `null`. */
+export async function labelCorrectionOf(barcode: Barcode): Promise<LabelCorrection | null> {
+  const row = await getDb().labelCorrections.get(barcode);
+  return row && row.deletedAt === null ? row : null;
+}
+
+/** The scan-cache entry of a barcode (device-local), or `null`. */
+export async function scanCacheOf(barcode: Barcode): Promise<ScanCacheEntry | null> {
+  return (await getDb().scanCache.get(barcode)) ?? null;
+}
+
 export async function currentKitReview(): Promise<KitReview | null> {
   const rows = await getDb().kitReviews.toArray();
   return rows.find((r) => r.deletedAt === null && r.completedOn === null) ?? null;
@@ -129,4 +142,10 @@ export async function isDatabaseEmpty(): Promise<boolean> {
     if (settings && settings.onboardingCompletedAt !== null) return false;
     return (await db.products.filter((p) => p.deletedAt === null).count()) === 0;
   });
+}
+
+/** The split suggestions dismissed on this device: bag id → signature (go-bag G 8.9 item 6). */
+export async function bagSplitDismissed(): Promise<Record<Id, string>> {
+  const row = await getDb().meta.get('bagSplitDismissed');
+  return (row?.value as Record<Id, string> | undefined) ?? {};
 }

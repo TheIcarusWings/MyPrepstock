@@ -7,7 +7,8 @@
     "a11y": "As suas respostas até agora. Toque numa para a alterar",
     "noExpiry": "Sem validade",
     "filled": "Enchida {date}",
-    "container": "{count} × {size} L"
+    "container": "{count} × {size} L",
+    "line": "{quantity} × {date}"
   },
   "resolving": "A procurar este código de barras…",
   "found": {
@@ -21,7 +22,12 @@
     "newBody": "O nome vem do Open Food Facts e fica guardado neste telemóvel. Pode alterá-lo mais tarde.",
     "addMore": "Sim, juntar mais",
     "addIt": "Sim, adicionar",
-    "notThis": "Não é este?"
+    "notThis": "Não é este?",
+    "yourCorrection": "A usar a sua correção",
+    "each": "{value} cada",
+    "checkedOn": "Confirmou isto a {date}. O Open Food Facts indica {value}.",
+    "checkedOnSame": "Confirmou isto a {date}.",
+    "checkDetails": "Ver detalhes"
   },
   "nf": {
     "title": "Ainda não conhecemos este produto",
@@ -71,7 +77,8 @@
     "yearPrev": "Ano anterior",
     "yearNext": "Ano seguinte",
     "none": "Sem validade",
-    "exact": "Data exata"
+    "exact": "Data exata",
+    "titleOthers": "Quando termina a validade dos outros?"
   },
   "day": {
     "title": "Que dia?",
@@ -86,7 +93,8 @@
     "row": "{label} · {date}",
     "refillBy": "renovar até {date}",
     "another": "Outra data",
-    "anotherLabel": "Data de enchimento"
+    "anotherLabel": "Data de enchimento",
+    "titleOthers": "Quando encheu os outros?"
   },
   "qty": {
     "title": "Quantos?",
@@ -101,7 +109,22 @@
       "water": "{count} × {size} L = {total} L, cerca de {days} dias de água. Cada recipiente mantém a sua data de enchimento.",
       "volume": "{quantity} = {total}, cerca de {days} dias de água para o seu agregado.",
       "default": "Pode mudar a unidade em Adicionar detalhes."
-    }
+    },
+    "addDate": "Juntar outra data",
+    "addFillDate": "Juntar outra data de enchimento",
+    "titleFor": "Quantos têm validade {date}?",
+    "titleForFilled": "Quantos encheu a {date}?",
+    "hintFor": "Conte só os que têm esta data.",
+    "thisAdd": "Esta entrada",
+    "thisAddTotal": "{quantity} · {count, plural, one {# data} other {# datas}}",
+    "line": {
+      "a11y": "{date}: {quantity}. Alterar"
+    },
+    "removeDate": {
+      "label": "Remover",
+      "a11y": "Remover a data {date} desta entrada"
+    },
+    "doneTotal": "Concluído · juntar {quantity}"
   },
   "loc": {
     "title": "Onde vai guardar?",
@@ -110,7 +133,8 @@
     "usual": "Sítio habitual",
     "new": "Novo sítio",
     "newLabel": "Nome do novo sítio",
-    "newAdd": "Adicionar"
+    "newAdd": "Adicionar",
+    "bagTag": "Mochila · {target}"
   },
   "saved": {
     "title": "Adicionado",
@@ -164,7 +188,29 @@
       "kept": "{location} continua a ser o sítio habitual."
     },
     "scanNext": "Ler o seguinte",
-    "done": "Concluído"
+    "done": "Concluído",
+    "bag": {
+      "title": "Adicionado a {bag}",
+      "cover": {
+        "hours": "{bag}: {before} → {after} horas de {target}",
+        "days": "{bag}: {before} → {after} dias de {target}"
+      },
+      "water": "Água {before} → {after} de {target} ({hours} h).",
+      "food": "Comida {before} → {after} de {target} kcal ({hours} h).",
+      "limitNow": "{name} é agora o limite, com {hours} h",
+      "limitStill": "{name} continua a ser o limite"
+    },
+    "home": {
+      "water": "Água em casa: {before} → {after} dias",
+      "food": "Comida em casa: {before} → {after} dias",
+      "bagCounts": "{amounts}. {bag} conta na cobertura de casa"
+    },
+    "scanNextInto": "Ler o próximo para {bag}",
+    "splitHeader": "{quantity} de {name}, em {count, plural, one {# lote} other {# lotes}}",
+    "split": {
+      "line": "{date} · {quantity}",
+      "new": "Lote novo · {location}"
+    }
   },
   "details": {
     "title": "Adicionar detalhes",
@@ -181,5 +227,152 @@
     "savedMessage": "Detalhes guardados. Passam a contar a partir de agora.",
     "invalid": "Verifique os campos assinalados.",
     "failed": "Não foi possível guardar. Liberte espaço e tente outra vez."
+  },
+  "chk": {
+    "title": "Confere com a embalagem?",
+    "titleEmpty": "O que diz o rótulo?",
+    "hint": {
+      "food": "Estes dois números decidem quantos dias este artigo acrescenta. Compare-os com o rótulo.",
+      "water": "Este número decide quantos dias de água este artigo acrescenta.",
+      "petFood": "Este número decide quantos dias de comida para animais este artigo acrescenta.",
+      "flag": "Há um ponto a confirmar.",
+      "empty": {
+        "food": "A comida conta para os seus dias quando tem um tamanho e a energia. Escreva os dois a partir da embalagem.",
+        "water": "A água conta para os seus dias quando tem um tamanho. Escreva-o a partir da embalagem.",
+        "petFood": "A comida para animais conta para os seus dias quando tem um peso. Escreva-o a partir da embalagem."
+      }
+    },
+    "size": "Tamanho de cada",
+    "energy": "Energia",
+    "per100": "{kcal} kcal por 100 {basis}",
+    "perPack": "{kcal} kcal na embalagem toda",
+    "notSet": "Por indicar",
+    "result": {
+      "kcal": "Conta como {value} cada",
+      "volume": "Conta como {value} cada",
+      "mass": "Conta como {value} cada",
+      "sum": "{per100} × {size} ÷ 100 = {kcal} kcal cada",
+      "sumLead": "{per100} × {size} ÷ 100 =",
+      "each": "cada",
+      "sumA11y": "{per100} kcal por 100, vezes {size}, dá {kcal} kcal cada",
+      "none": {
+        "food": "Ainda não conta para a autonomia de comida",
+        "water": "Ainda não conta para a autonomia de água",
+        "petFood": "Ainda não conta para a comida dos animais"
+      }
+    },
+    "source": {
+      "off": "Do Open Food Facts",
+      "user": "Escrito por si",
+      "userDevice": "Escrito neste telemóvel",
+      "label": "Lido no rótulo",
+      "preset": "Da lista recomendada",
+      "listedAs": "indicado como «{text}»"
+    },
+    "looksRight": "Está certo",
+    "skip": "Saltar por agora",
+    "foot": "Toque num número para o corrigir. A correção fica neste telemóvel e é usada da próxima vez que ler este código de barras.",
+    "card": {
+      "a11y": "Confirmar o rótulo"
+    },
+    "edit": {
+      "energyLabel": "Energia, como vem no rótulo",
+      "per100": "por 100 {basis}",
+      "wholePack": "na embalagem toda",
+      "unitPer100": "kcal por 100 {basis}",
+      "unitPack": "kcal",
+      "basisA11y": "O número do rótulo é",
+      "foot": "Os rótulos indicam a energia por 100 g, por isso é o que se pede primeiro. Use o valor em kcal, não em kJ.",
+      "sizeFoot": "Escreva como vem na embalagem, por exemplo 400 g, 1,5 L ou 33 cl.",
+      "done": "Concluído",
+      "errorSize": "Escreva um tamanho como 400 g ou 1,5 L.",
+      "errorEnergy": "Escreva um número, por exemplo 98.",
+      "a11y": "{field}: {value}, {source}. Editar"
+    },
+    "flag": {
+      "badge": "Confirmar",
+      "a11y": "A confirmar.",
+      "missingSize": {
+        "title": "Ainda sem tamanho",
+        "body": "Escreva o tamanho de cada um, como vem na embalagem."
+      },
+      "unitMismatch": {
+        "title": "A água conta-se em litros",
+        "body": "{mass} de água são {volume}.",
+        "fix": "Usar {volume}"
+      },
+      "multipack": {
+        "title": "Parece um pack de {n}",
+        "body": "{total} é o pack todo; cada um tem {each}.",
+        "fix": "Unidades soltas · {each} cada",
+        "alt": "Packs inteiros · {total} cada"
+      },
+      "twoWeights": {
+        "title": "Esta embalagem tem dois pesos",
+        "body": "{a} de peso líquido, {b} de peso escorrido. Veja junto à tabela nutricional a qual se referem as kcal.",
+        "fix": "Escorrido · {b} = {kcalB} kcal cada",
+        "fixNoKcal": "Escorrido · {b}",
+        "alt": "Líquido · {a} = {kcalA} kcal cada",
+        "altNoKcal": "Líquido · {a}"
+      },
+      "sizeOutlier": {
+        "title": "Um tamanho invulgar",
+        "body": "{size} é invulgar para cada {unit}. Está certo?"
+      },
+      "missingEnergy": {
+        "title": "Ainda sem energia",
+        "body": "Escreva as kcal da tabela nutricional."
+      },
+      "waterHasEnergy": {
+        "title": "A água não tem energia",
+        "body": "É uma bebida que devia estar em Alimentos?",
+        "fix": "Tirar a energia",
+        "alt": "Passar para Alimentos"
+      },
+      "maybeKj": {
+        "title": "Parece estar em kJ",
+        "body": "{value} parece estar em kJ. Em kcal são {kcal}.",
+        "fix": "Usar {kcal} kcal"
+      },
+      "energyImpossible": {
+        "title": "Mais energia do que um alimento pode ter",
+        "body": "{kcal} kcal é mais do que {size} de qualquer coisa pode ter."
+      },
+      "energyEqualsSize": {
+        "title": "O mesmo número que o peso",
+        "body": "A energia tem o mesmo número que o peso ({n}). O peso foi copiado por engano?"
+      },
+      "perPackEqualsPer100": {
+        "title": "Este é o valor por 100 {basis}",
+        "body": "{kcalPerUnit} kcal é o valor por 100 {basis}. Para {size} dá {computed} kcal.",
+        "fix": "Usar {computed} kcal cada",
+        "alt": "Manter {kcalPerUnit} kcal"
+      },
+      "perPackDisagrees": {
+        "title": "Dois valores que não batem certo",
+        "body": "{kcalPerUnit} kcal na embalagem, ou {kcalPer100} por 100 {basis} × {size} = {computed}.",
+        "fix": "Usar {computed} kcal",
+        "alt": "Usar {kcalPerUnit} kcal"
+      },
+      "densityOutOfClass": {
+        "title": "Confirme as kcal",
+        "bodyLow": "{d} kcal por 100 {basis} é pouco para {densityClass}. Confirme a linha das kcal no rótulo.",
+        "bodyHigh": "{d} kcal por 100 {basis} é muito para {densityClass}. Confirme a linha das kcal no rótulo."
+      }
+    },
+    "fixes": {
+      "typeIt": "Escrever",
+      "edit": "Editar",
+      "keep": "Manter"
+    },
+    "class": {
+      "anyFood": "um alimento",
+      "oilsFats": "óleos e gorduras",
+      "driedStaples": "secos como massa, arroz ou bolachas",
+      "nutsChocolate": "frutos secos e chocolate",
+      "cannedFishMeat": "conservas de peixe e carne",
+      "cannedVeg": "conservas de legumes, leguminosas, sopas e fruta",
+      "drinks": "uma bebida"
+    }
   }
 }

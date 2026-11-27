@@ -27,7 +27,7 @@
   },
   "resource": {
     "water": "Wasser",
-    "food": "Lebensmittel",
+    "food": "Essen",
     "petFood": "{type, select, dog {Hundefutter} cat {Katzenfutter} other {Tierfutter}}"
   },
   "actions": {
@@ -121,5 +121,98 @@
     "checklist": "Mit der empfohlenen Checkliste starten",
     "byHand": "Oder einen Artikel von Hand hinzufügen",
     "saveFailed": "Speichern fehlgeschlagen. Schaffe Speicherplatz und versuche es erneut."
+  },
+  "scope": {
+    "addBag": {
+      "a11y": "Rucksack hinzufügen"
+    }
+  },
+  "meter": {
+    "includesBag": {
+      "water": "Davon {amount} in „{bag}“",
+      "food": "Davon {amount} kcal in „{bag}“",
+      "petFood": "Davon {amount} in „{bag}“"
+    },
+    "includesBags": {
+      "water": "Davon {amount} in {count} Rucksäcken",
+      "food": "Davon {amount} kcal in {count} Rucksäcken",
+      "petFood": "Davon {amount} in {count} Rucksäcken"
+    }
+  },
+  "bag": {
+    "edit": "Rucksack bearbeiten",
+    "keptIn": "Aufbewahrt: {place}",
+    "forPeople": "für {people}",
+    "readinessLabel": "Vorrat im Rucksack",
+    "a11y": "Vorrat in „{bag}“",
+    "headline": {
+      "hours": "Reicht für {hours, plural, one {# Stunde} other {# Stunden}}",
+      "days": "Reicht für {days, plural, one {# Tag} other {# Tage}}"
+    },
+    "ofTarget": {
+      "hours": "von {target} Stunden Ziel",
+      "days": "von {target} Tagen Ziel"
+    },
+    "meterA11y": {
+      "hours": "{covered} von {target} Stunden abgedeckt",
+      "days": "{covered} von {target} Tagen abgedeckt"
+    },
+    "alsoLasts": {
+      "hours": "{name} würde {hours, plural, one {# Stunde} other {# Stunden}} reichen.",
+      "days": "{name} würde {days, plural, one {# Tag} other {# Tage}} reichen."
+    },
+    "inThisBag": "In diesem Rucksack",
+    "row": {
+      "hours": "{value, plural, one {# Stunde} other {# Stunden}}",
+      "days": "{value} Tage"
+    },
+    "arith": {
+      "term": "{item} × {amount} × {duration}",
+      "total": "{terms} = {total}",
+      "food": "{perDay} kcal pro Tag × {duration} = {total} kcal",
+      "duration": {
+        "hours": "{count, plural, one {# Stunde} other {# Stunden}}",
+        "days": "{count, plural, one {# Tag} other {# Tage}}"
+      }
+    },
+    "petFoodOf": "{stock} von {target}",
+    "weight": {
+      "title": "Gewicht",
+      "full": "Etwa {mass}",
+      "sub": "Mit Wasser bis zum Ziel aufgefüllt. Jetzt etwa {mass} gepackt.",
+      "unknown": "{count, plural, one {# Artikel ohne Gewicht} other {# Artikel ohne Gewicht}}",
+      "split": "Das sind etwa {mass} pro erwachsener Person. Ein Rucksack pro Person wäre leichter zu tragen.",
+      "addBag": "Weiteren Rucksack hinzufügen",
+      "dismiss": "Vorschlag ausblenden",
+      "a11y": "Vorschlag"
+    },
+    "countsAtHome": "{water} und {kcal} aus diesem Rucksack zählen auch zum Vorrat zu Hause.",
+    "notCountedAtHome": "Zählt nicht zu Hause: Essen, Wasser und Ausrüstung zählen nur für „{bag}“.",
+    "kit": {
+      "title": "Checkliste für den Rucksack",
+      "count": "{met} von {total}",
+      "missing": "Fehlt",
+      "missingEach": "Fehlt · eins pro Person",
+      "partial": "{have} von {needed}",
+      "partialEach": "{have} von {needed} · eins pro Person",
+      "more": "{count} weitere fehlen",
+      "packed": "Gepackt: {items}. Wasser und Essen zeigen die Anzeigen oben.",
+      "nonePacked": "Wasser und Essen zeigen die Anzeigen oben.",
+      "allPacked": "Alles auf der Checkliste ist gepackt."
+    },
+    "expiring": {
+      "title": "Läuft in diesem Rucksack ab",
+      "seeAll": "{count, plural, one {Den # Artikel in diesem Rucksack ansehen} other {Alle # Artikel in diesem Rucksack ansehen}}"
+    },
+    "empty": {
+      "title": "Noch nichts gepackt",
+      "sub": {
+        "hours": "0 von {target} Stunden abgedeckt",
+        "days": "0 von {target} Tagen abgedeckt"
+      },
+      "scanInto": "In „{bag}“ scannen",
+      "move": "Artikel von zu Hause verschieben",
+      "pack": "Nach der Checkliste packen"
+    }
   }
 }

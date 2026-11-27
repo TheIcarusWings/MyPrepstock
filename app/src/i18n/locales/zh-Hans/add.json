@@ -7,7 +7,8 @@
     "a11y": "你目前的选择。点按可修改",
     "noExpiry": "无到期日",
     "filled": "灌装于{date}",
-    "container": "{count} × {size} L"
+    "container": "{count} × {size} L",
+    "line": "{quantity} × {date}"
   },
   "resolving": "正在查询此条码…",
   "found": {
@@ -21,7 +22,12 @@
     "newBody": "名称来自 Open Food Facts，并保存在这部手机上，之后可以修改。",
     "addMore": "是，继续添加",
     "addIt": "是，添加",
-    "notThis": "不是这个？"
+    "notThis": "不是这个？",
+    "yourCorrection": "正在使用你的更正",
+    "each": "每件{value}",
+    "checkedOn": "你在{date}核对过。Open Food Facts 标的是{value}。",
+    "checkedOnSame": "你在{date}核对过。",
+    "checkDetails": "核对详情"
   },
   "nf": {
     "title": "暂时不认识这件商品",
@@ -71,7 +77,8 @@
     "yearPrev": "上一年",
     "yearNext": "下一年",
     "none": "无到期日",
-    "exact": "精确日期"
+    "exact": "精确日期",
+    "titleOthers": "其余的什么时候到期？"
   },
   "day": {
     "title": "是哪一天？",
@@ -86,7 +93,8 @@
     "row": "{label} · {date}",
     "refillBy": "{date}前换水",
     "another": "其他日期",
-    "anotherLabel": "灌装日期"
+    "anotherLabel": "灌装日期",
+    "titleOthers": "其余的是什么时候装的？"
   },
   "qty": {
     "title": "有多少？",
@@ -101,7 +109,22 @@
       "water": "{count} × {size} L = {total} L，约够喝{days}天。每个容器各自记录灌装日期。",
       "volume": "{quantity} = {total}，全家约够喝{days}天。",
       "default": "单位可在“添加详细信息”中修改。"
-    }
+    },
+    "addDate": "再加一个日期",
+    "addFillDate": "再加一个装水日期",
+    "titleFor": "{date}到期的有几件？",
+    "titleForFilled": "{date}装的有几个？",
+    "hintFor": "只数这个日期的。",
+    "thisAdd": "本次添加",
+    "thisAddTotal": "{quantity} · {count, plural, other {#个日期}}",
+    "line": {
+      "a11y": "{date}：{quantity}。修改"
+    },
+    "removeDate": {
+      "label": "移除",
+      "a11y": "从本次添加中移除日期{date}"
+    },
+    "doneTotal": "完成 · 添加{quantity}"
   },
   "loc": {
     "title": "放在哪里？",
@@ -110,7 +133,8 @@
     "usual": "常用位置",
     "new": "新位置",
     "newLabel": "新位置的名称",
-    "newAdd": "添加"
+    "newAdd": "添加",
+    "bagTag": "应急包 · {target}"
   },
   "saved": {
     "title": "已添加",
@@ -164,7 +188,29 @@
       "kept": "常用位置仍是{location}。"
     },
     "scanNext": "继续扫描",
-    "done": "完成"
+    "done": "完成",
+    "bag": {
+      "title": "已添加到“{bag}”",
+      "cover": {
+        "hours": "{bag}：{before} → {after}小时（目标{target}小时）",
+        "days": "{bag}：{before} → {after}天（目标{target}天）"
+      },
+      "water": "水 {before} → {after}，目标{target}（{hours}小时）。",
+      "food": "食物 {before} → {after}，目标{target}千卡（{hours}小时）。",
+      "limitNow": "现在{name}最先用完，可支撑{hours}小时",
+      "limitStill": "仍是{name}最先用完"
+    },
+    "home": {
+      "water": "家中用水：{before} → {after}天",
+      "food": "家中食物：{before} → {after}天",
+      "bagCounts": "{amounts}。“{bag}”计入家中储备"
+    },
+    "scanNextInto": "继续扫描到“{bag}”",
+    "splitHeader": "{name}{quantity}，分为{count, plural, other {#个批次}}",
+    "split": {
+      "line": "{date} · {quantity}",
+      "new": "新批次 · {location}"
+    }
   },
   "details": {
     "title": "添加详细信息",
@@ -181,5 +227,152 @@
     "savedMessage": "详细信息已保存，从现在起开始计入。",
     "invalid": "请检查标出的字段。",
     "failed": "无法保存。请释放一些存储空间后重试。"
+  },
+  "chk": {
+    "title": "和包装上一致吗？",
+    "titleEmpty": "标签上写的是什么？",
+    "hint": {
+      "food": "这两个数字决定这件物品能增加几天。请和标签对照。",
+      "water": "这个数字决定这件物品能增加几天的水。",
+      "petFood": "这个数字决定这件物品能增加几天的宠物粮。",
+      "flag": "有一处需要核对。",
+      "empty": {
+        "food": "食物有了规格和能量后才计入天数。请照包装填写这两项。",
+        "water": "水有了规格后才计入天数。请照包装填写。",
+        "petFood": "宠物粮有了重量后才计入天数。请照包装填写。"
+      }
+    },
+    "size": "每件规格",
+    "energy": "能量",
+    "per100": "每100{basis} {kcal} kcal",
+    "perPack": "整包{kcal} kcal",
+    "notSet": "未填写",
+    "result": {
+      "kcal": "每件按{value}计",
+      "volume": "每件按{value}计",
+      "mass": "每件按{value}计",
+      "sum": "{per100} × {size} ÷ 100 = 每件{kcal} kcal",
+      "sumLead": "{per100} × {size} ÷ 100 =",
+      "each": "（每件）",
+      "sumA11y": "每100 {per100} kcal，乘以{size}，每件{kcal} kcal",
+      "none": {
+        "food": "尚未计入食物天数",
+        "water": "尚未计入饮水天数",
+        "petFood": "尚未计入宠物粮天数"
+      }
+    },
+    "source": {
+      "off": "来自 Open Food Facts",
+      "user": "你填写的",
+      "userDevice": "在这部手机上填写",
+      "label": "从标签读取",
+      "preset": "来自推荐清单",
+      "listedAs": "标注为“{text}”"
+    },
+    "looksRight": "没问题",
+    "skip": "暂时跳过",
+    "foot": "点一下数字即可更正。更正保存在这部手机上，下次扫描这个条码时会用到。",
+    "card": {
+      "a11y": "核对标签"
+    },
+    "edit": {
+      "energyLabel": "能量（按标签所印）",
+      "per100": "每100{basis}",
+      "wholePack": "整包",
+      "unitPer100": "kcal/100{basis}",
+      "unitPack": "kcal",
+      "basisA11y": "标签上的数字是",
+      "foot": "标签上的能量按每100g标注，所以先问这个。请填 kcal 数值，不要填 kJ。",
+      "sizeFoot": "照包装填写，例如400g、1.5L或33cl。",
+      "done": "完成",
+      "errorSize": "请填写规格，例如400g或1.5L。",
+      "errorEnergy": "请填写数字，例如98。",
+      "a11y": "{field}：{value}，{source}。编辑"
+    },
+    "flag": {
+      "badge": "核对",
+      "a11y": "需要核对。",
+      "missingSize": {
+        "title": "还没有规格",
+        "body": "请照包装填写每件的规格。"
+      },
+      "unitMismatch": {
+        "title": "水按升计算",
+        "body": "{mass}的水就是{volume}。",
+        "fix": "使用{volume}"
+      },
+      "multipack": {
+        "title": "看起来是{n}件装",
+        "body": "{total}是整包；每件是{each}。",
+        "fix": "按单件 · 每件{each}",
+        "alt": "按整包 · 每包{total}"
+      },
+      "twoWeights": {
+        "title": "这个包装有两个重量",
+        "body": "净含量{a}，沥干重{b}。请看营养成分表旁边，能量对应的是哪个重量。",
+        "fix": "沥干重 · {b} = 每件{kcalB} kcal",
+        "fixNoKcal": "沥干重 · {b}",
+        "alt": "净含量 · {a} = 每件{kcalA} kcal",
+        "altNoKcal": "净含量 · {a}"
+      },
+      "sizeOutlier": {
+        "title": "规格不太常见",
+        "body": "每件（{unit}）{size}不太常见。确定吗？"
+      },
+      "missingEnergy": {
+        "title": "还没有能量",
+        "body": "请填写营养成分表上的 kcal。"
+      },
+      "waterHasEnergy": {
+        "title": "水没有能量",
+        "body": "这是应该放在“食物”里的饮料吗？",
+        "fix": "去掉能量",
+        "alt": "移到“食物”"
+      },
+      "maybeKj": {
+        "title": "看起来是 kJ",
+        "body": "{value}看起来是 kJ，换算成 kcal 是{kcal}。",
+        "fix": "使用{kcal} kcal"
+      },
+      "energyImpossible": {
+        "title": "能量超出食物可能的范围",
+        "body": "{kcal} kcal 超过了任何东西{size}所能含有的能量。"
+      },
+      "energyEqualsSize": {
+        "title": "和重量是同一个数字",
+        "body": "能量和重量是同一个数字（{n}）。是不是误抄了重量？"
+      },
+      "perPackEqualsPer100": {
+        "title": "这是每100{basis}的数值",
+        "body": "{kcalPerUnit} kcal 是每100{basis}的数值。{size}就是{computed} kcal。",
+        "fix": "使用每件{computed} kcal",
+        "alt": "保留{kcalPerUnit} kcal"
+      },
+      "perPackDisagrees": {
+        "title": "两个数值对不上",
+        "body": "整包{kcalPerUnit} kcal，或每100{basis} {kcalPer100} × {size} = {computed}。",
+        "fix": "使用{computed} kcal",
+        "alt": "使用{kcalPerUnit} kcal"
+      },
+      "densityOutOfClass": {
+        "title": "请核对 kcal",
+        "bodyLow": "每100{basis} {d} kcal 对{densityClass}来说偏低。请核对标签上的 kcal 一行。",
+        "bodyHigh": "每100{basis} {d} kcal 对{densityClass}来说偏高。请核对标签上的 kcal 一行。"
+      }
+    },
+    "fixes": {
+      "typeIt": "填写",
+      "edit": "编辑",
+      "keep": "保留"
+    },
+    "class": {
+      "anyFood": "食物",
+      "oilsFats": "油脂",
+      "driedStaples": "面条、米、饼干等干货",
+      "nutsChocolate": "坚果和巧克力",
+      "cannedFishMeat": "鱼肉罐头",
+      "cannedVeg": "蔬菜、豆类、汤和水果罐头",
+      "drinks": "饮料"
+    }
   }
 }

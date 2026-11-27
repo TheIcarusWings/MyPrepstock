@@ -95,3 +95,11 @@ export function earliestDue(infos: readonly DueInfo[]): DueInfo | null {
   const sorted = [...infos].sort(compareDue);
   return sorted[0] ?? null;
 }
+
+/**
+ * How many distinct due dates a product's live batches have (label-check.md §6.4): "3 dates · first
+ * Mar 2028". Batches with no date count as one date; places do not matter.
+ */
+export function distinctDueDates(infos: readonly Pick<DueInfo, 'dueDate'>[]): number {
+  return new Set(infos.map((i) => i.dueDate ?? 'none')).size;
+}

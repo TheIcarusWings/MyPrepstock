@@ -6,7 +6,7 @@
 // rows in view plus an overscan. Below the threshold the same code renders everything.
 import type { ReactNode } from 'react';
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { HEADER_HEIGHT, VIRTUALISE_ABOVE, type ListItem } from './model';
+import { HEADER_HEIGHT, HEADER_HEIGHT_TILE, VIRTUALISE_ABOVE, type ListItem } from './model';
 
 const OVERSCAN_PX = 480;
 
@@ -50,7 +50,7 @@ function Slot({
     <div
       ref={ref}
       data-key={item.key}
-      className={`mp-inv-slot mp-inv-slot--${item.kind}`}
+      className={`mp-inv-slot mp-inv-slot--${item.kind}${item.kind === 'header' && item.tile ? ' mp-inv-slot--tile' : ''}`}
       style={{ top }}
     >
       {children}
@@ -106,7 +106,7 @@ function InventoryListImpl({ items, rowHeight, scrollEl, renderItem }: Inventory
     let y = 0;
     items.forEach((item, i) => {
       out[i] = y;
-      y += measured.current.get(item.key) ?? (item.kind === 'header' ? HEADER_HEIGHT : rowHeight);
+      y += measured.current.get(item.key) ?? (item.kind === 'header' ? (item.tile ? HEADER_HEIGHT_TILE : HEADER_HEIGHT) : rowHeight);
     });
     out[items.length] = y;
     return out;

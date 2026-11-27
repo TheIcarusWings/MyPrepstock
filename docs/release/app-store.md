@@ -32,7 +32,7 @@ answers are in [`app-privacy-answers.md`](app-privacy-answers.md).
 | Languages | `Info.plist` (`CFBundleLocalizations`), project known regions | all ten (section G) |
 | App icon, launch screen | `App/Assets.xcassets`, `Base.lproj/LaunchScreen.storyboard` | T23 |
 | Tip products (local test file) | `App/Tips.storekit` | section F |
-| Screenshots | `docs/release/screenshots/ios/{en,pt-PT}/` | 6.9" (1320 × 2868), six per language |
+| Screenshots | `docs/release/screenshots/ios/<code>/` | 6.9" (1320 × 2868), six per language, all ten languages (T34); overview in `docs/release/screenshots/review-sheet-ios.png` |
 | Store texts | `docs/release/app-store-metadata/` | all ten languages (T34) |
 
 ## A. Apple account and agreements (once)
@@ -102,7 +102,12 @@ work for users in Russia).
    again (or ask Claude to).
 3. **[YOU]** On the version page (iOS App → 1.0 Prepare for Submission), for each language:
    - **Screenshots:** iPhone **6.9" Display**: upload the six files of
-     `docs/release/screenshots/ios/en/` (or `pt-PT/`; the other eight languages have no screenshots yet, so use the English set there until they exist) in file-name order (01 to 06). Smaller iPhone
+     `docs/release/screenshots/ios/<code>/`, where `<code>` is the same folder name as the language's
+     texts (`en`, `pt-PT`, `es-ES`, `fr-FR`, `de-DE`, `it`, `pl`, `ru`, `ja`, `zh-Hans`), in file-name order
+     (01 to 06: dashboard, expiring, go-bag, item, label check, privacy). Look at
+     `docs/release/screenshots/review-sheet-ios.png` first: it shows all ten sets side by side.
+     The captions are in `app/scripts/store-captions.json` and the sample product names in
+     `app/tests/fixtures/store/names.json`, if a word needs correcting. Smaller iPhone
      sizes are scaled from these. No iPad screenshots (iPhone only). Regenerate with
      `npm run store:screenshots` in `app/` if the UI changes.
    - **Promotional Text, Description, Keywords, Support URL, Marketing URL:** from the language's

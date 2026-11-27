@@ -20,7 +20,10 @@
   "row": {
     "selfFilled": "{name} (enchido por si)",
     "ofTotal": "{quantity} de {total}",
-    "filled": "Enchido em {date} · renovar a cada {months, plural, one {# mês} other {# meses}}"
+    "filled": "Enchido em {date} · renovar a cada {months, plural, one {# mês} other {# meses}}",
+    "bagTag": {
+      "a11y": "Em {bag}"
+    }
   },
   "badge": {
     "daysAgo": "{count, plural, one {há # dia} other {há # dias}}",

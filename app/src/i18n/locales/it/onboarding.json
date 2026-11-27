@@ -80,5 +80,11 @@
     "imperial": "Imperiali",
     "remindersNote": "I promemoria ti vengono proposti più avanti, quando salvi il primo articolo con una data di scadenza.",
     "finish": "Termina la configurazione"
+  },
+  "prefs": {
+    "goBag": {
+      "label": "Hai uno zaino di emergenza?",
+      "sub": "Aggiunge uno Zaino di emergenza con un obiettivo di 72 ore e la lista del kit."
+    }
   }
 }

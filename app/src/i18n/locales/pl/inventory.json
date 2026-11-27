@@ -17,7 +17,9 @@
     "allLocations": "Wszystkie miejsca",
     "sort": "Sortuj",
     "toComplete": "Tylko do uzupełnienia",
-    "checklist": "Tylko z listy podstawowych rzeczy"
+    "checklist": "Tylko z listy podstawowych rzeczy",
+    "noWeight": "Bez wagi",
+    "notChecked": "Jeszcze niesprawdzone"
   },
   "sort": {
     "name": "Nazwa",
@@ -37,7 +39,10 @@
     "selfFilled": "{name} (własna woda)",
     "batches": "{count, plural, one {# partia} few {# partie} many {# partii} other {# partii}}",
     "noKcal": "brak kcal",
-    "toComplete": "Do uzupełnienia"
+    "toComplete": "Do uzupełnienia",
+    "batchesHere": "{here} z {total} partii",
+    "dates": "{count, plural, one {# data} few {# daty} many {# dat} other {# daty}}",
+    "first": "pierwsza {date}"
   },
   "badge": {
     "expired": "Po terminie",
@@ -63,5 +68,13 @@
     "filtered": "Filtry: {filters}.",
     "essentialMissing": "Jest na Twojej liście podstawowych rzeczy jako brakująca.",
     "clear": "Wyczyść wyszukiwanie i filtry"
+  },
+  "scope": {
+    "bagLinkHours": "{bag}: {covered} z {target} godz.",
+    "bagLinkDays": "{bag}: {covered} z {target} dni",
+    "bagLinkSub": "Lista wyposażenia {met} z {total} · {counted}",
+    "bagLinkSubNoKit": "{counted}",
+    "countsAtHome": "liczony do zapasu w domu",
+    "notCountedAtHome": "nieliczony w domu"
   }
 }

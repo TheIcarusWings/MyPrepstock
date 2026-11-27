@@ -63,7 +63,8 @@
       "nothing": "Nic do zaimportowania",
       "restore": "Przywróć z tej kopii",
       "importing": "Importowanie…"
-    }
+    },
+    "bagSettings": "Ustawienia plecaka „{bag}” pochodzą z pliku."
   },
   "result": {
     "done": "Zaimportowano: nowe {added}, zaktualizowane {updated}.",

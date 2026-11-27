@@ -58,7 +58,20 @@
     "deleteBody": "Nic tu nie jest przechowywane.",
     "deleteAction": "Usuń",
     "moveTitle": "Przenieś {count, plural, one {# partię} few {# partie} many {# partii} other {# partii}} do…",
-    "moveNowhere": "Najpierw dodaj inne miejsce, potem przenieś tam partie."
+    "moveNowhere": "Najpierw dodaj inne miejsce, potem przenieś tam partie.",
+    "rowBags": "Miejsca i plecaki ewakuacyjne",
+    "detailBags": "{count, plural, one {# miejsce} few {# miejsca} many {# miejsc} other {# miejsca}} · {bags, plural, one {# plecak} few {# plecaki} many {# plecaków} other {# plecaka}}",
+    "sub": "Gdzie są przechowywane rzeczy. Każde miejsce może być plecakiem ewakuacyjnym.",
+    "atHome": "W domu",
+    "bags": "Plecaki ewakuacyjne",
+    "addBag": "Dodaj plecak",
+    "batches": "{count, plural, one {# partia} few {# partie} many {# partii} other {# partii}}",
+    "nothingPacked": "nic jeszcze nie spakowano",
+    "forPeople": "{target} dla {count, plural, one {# osoby} few {# osób} many {# osób} other {# osoby}}",
+    "keptIn": "przechowywany: {place}",
+    "notCounted": "nieliczony w domu",
+    "footBags": "Aby zamienić miejsce w plecak, otwórz je i włącz „To jest plecak ewakuacyjny”. Jego rzeczy zostają w Twoim jednym spisie.",
+    "openA11y": "Edytuj: {name}"
   },
   "list": {
     "rename": "Zmień nazwę",
@@ -197,5 +210,110 @@
     "alertBody": "Tego nie można cofnąć. Automatyczne kopie bezpieczeństwa na tym telefonie również zostaną usunięte.",
     "yes": "Tak, usuń",
     "failed": "Nie udało się usunąć wszystkiego. Spróbuj ponownie."
+  },
+  "bag": {
+    "title": {
+      "edit": "Edytuj plecak",
+      "new": "Nowy plecak",
+      "location": "Edytuj miejsce",
+      "newLocation": "Nowe miejsce"
+    },
+    "save": "Zapisz",
+    "name": "Nazwa",
+    "keptIn": "Przechowywany",
+    "keptInPlaceholder": "Opcjonalnie",
+    "flag": "To jest plecak ewakuacyjny",
+    "flagFoot": "Plecak ewakuacyjny to miejsce, które można zabrać ze sobą. Jego rzeczy zostają w Twoim jednym spisie, z tymi samymi datami i przypomnieniami.",
+    "type": {
+      "title": "Rodzaj",
+      "a11y": "Rodzaj plecaka",
+      "home": "Plecak w domu",
+      "car": "Zestaw awaryjny do samochodu",
+      "foot": "Plecak w domu liczy się do zapasu w domu, zestaw do samochodu nie. Możesz to zmienić w sekcji Zapas w domu."
+    },
+    "people": {
+      "title": "Dla kogo",
+      "adults": "Dorośli",
+      "children": "Dzieci",
+      "count": "{count, plural, one {# osoba} few {# osoby} many {# osób} other {# osoby}}",
+      "inHousehold": "W gospodarstwie: {count}",
+      "adultsA11y": "Dorośli, dla których jest ten plecak",
+      "childrenA11y": "Dzieci, dla których jest ten plecak",
+      "foot": "Domyślnie: całe gospodarstwo domowe. Zmniejsz dla plecaka osobistego.",
+      "footPets": "Zwierzęta nie są liczone, chyba że je uwzględnisz."
+    },
+    "pets": {
+      "title": "Uwzględnij zwierzęta",
+      "one": "{pet} · dodaje {water} wody i {food} karmy dziennie",
+      "many": "Zwierzęta ({count}) · dodają {water} wody i {food} karmy dziennie"
+    },
+    "target": {
+      "title": "Cel",
+      "a11y": "Cel plecaka",
+      "h24": "24 h",
+      "h72": "72 h",
+      "d7": "7 dni",
+      "custom": "Własny",
+      "customLabel": "Godziny",
+      "needs": "Ten plecak potrzebuje na {duration}",
+      "water": "woda · {terms}",
+      "food": "jedzenie · {perDay} kcal × {duration}",
+      "term": "{item} × {amount} × {duration}",
+      "petTerm": "+ {pet} {amount} × {duration}",
+      "petFood": "+ {pet} · {amount} × {duration}",
+      "petsFoot": "Ze zwierzętami gotowość plecaka to najniższa wartość z wody, jedzenia i {petFood}.",
+      "petFoodName": "{type, select, dog {karmy dla psa} cat {karmy dla kota} other {karmy dla zwierząt}}",
+      "duration": {
+        "hours": "{count, plural, one {# godzina} few {# godziny} many {# godzin} other {# godziny}}",
+        "days": "{count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}"
+      },
+      "stepperA11y": "Cel w godzinach",
+      "fewer": "12 godzin mniej",
+      "more": "12 godzin więcej"
+    },
+    "checklist": {
+      "title": "Lista",
+      "row": "Lista wyposażenia",
+      "preset": "{source} · {count}",
+      "none": "Bez listy",
+      "viewSource": "Zobacz źródło"
+    },
+    "home": {
+      "title": "Zapas w domu",
+      "switch": "Licz jedzenie i wodę z tego plecaka do zapasu w domu",
+      "footOnDefault": "Włączone, domyślnie dla plecaka w domu: {water} i {kcal} liczą się też do celu {days} dni w domu, a jego wyposażenie odhacza listę domową. Wyłącz dla plecaka trzymanego w samochodzie lub w pracy.",
+      "footOn": "Włączone: {water} i {kcal} liczą się też do celu {days} dni w domu, a jego wyposażenie odhacza listę domową. Wyłącz dla plecaka trzymanego w samochodzie lub w pracy.",
+      "footOffDefault": "Wyłączone, domyślnie dla zestawu do samochodu: jedzenie, woda i wyposażenie liczą się tylko dla tego plecaka, bo samochodu może nie być w domu, gdy będą potrzebne. Włącz, jeśli samochód zawsze stoi przy domu.",
+      "footOff": "Wyłączone: jedzenie, woda i wyposażenie liczą się tylko dla tego plecaka, bo samochodu może nie być w domu, gdy będą potrzebne. Włącz, jeśli samochód zawsze stoi przy domu."
+    },
+    "weight": {
+      "title": "Waga",
+      "full": "Około {mass} z wodą uzupełnioną do celu",
+      "packed": "Teraz spakowano około {mass}",
+      "unknown": "{count, plural, one {# rzecz bez wagi} few {# rzeczy bez wagi} many {# rzeczy bez wagi} other {# rzeczy bez wagi}}",
+      "foot": "Szacunek: woda 1 kg na litr, plus wagi Twoich rzeczy."
+    },
+    "stop": "Przestań używać jako plecak",
+    "stopFoot": "Rzeczy zostają tam, gdzie są, jako zwykłe miejsce.",
+    "stopConfirm": {
+      "title": "Przestać używać „{name}” jako plecaka?",
+      "body": "Rzeczy zostają tam, gdzie są, jako zwykłe miejsce. Włącz ponownie „To jest plecak ewakuacyjny”, aby przywrócić ustawienia.",
+      "action": "Przestań używać"
+    },
+    "delete": "Usuń miejsce",
+    "move": {
+      "title": "Przenieś rzeczy z domu",
+      "into": "Do: {bag}",
+      "button": "{count, plural, =0 {Przenieś rzeczy} one {Przenieś # rzecz} few {Przenieś # rzeczy} many {Przenieś # rzeczy} other {Przenieś # rzeczy}}",
+      "none": "W domu nie ma nic do przeniesienia.",
+      "a11y": "{name}: ile przenieść",
+      "fewer": "O jeden mniej: {name}",
+      "more": "O jeden więcej: {name}",
+      "titleToBag": "Przenieś do plecaka"
+    },
+    "error": {
+      "people": "Plecak jest dla co najmniej jednej osoby.",
+      "save": "Nie udało się zapisać. Spróbuj ponownie."
+    }
   }
 }

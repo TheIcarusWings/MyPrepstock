@@ -43,6 +43,7 @@ import type {
   NotificationState,
   PlannedReminder,
 } from '../../domain/types';
+import { liveBags } from '../../domain/bag';
 import { inventoryItemPath, ROUTES } from '../../routes';
 import { loadNotificationText, reminderText, type TextContext } from './text';
 import type {
@@ -109,13 +110,23 @@ export interface SchedulerOptions {
 /** §10.3.1 rule 4: where a tap goes. */
 export function routeOf(
   draft: PlannedReminderDraft,
-  snapshot: Pick<InventorySnapshot, 'batches'>,
+  snapshot: Pick<InventorySnapshot, 'batches'> & Partial<Pick<InventorySnapshot, 'locations'>>,
 ): string {
   if (draft.kind === 'kitReview') return ROUTES.kitReview;
   if (draft.kind === 'snooze') {
     const batch = snapshot.batches.find((b) => b.id === draft.batchIds[0]);
     if (batch) return inventoryItemPath(batch.productId);
   }
+  // Go-bag G 7.1 rule 5: a reminder whose batches are all in one bag opens Expiring on that bag.
+  const bags = new Set(liveBags(snapshot.locations ?? []).map((b) => b.id));
+  const places = new Set(
+    draft.batchIds.flatMap((id) => {
+      const b = snapshot.batches.find((x) => x.id === id);
+      return b ? [b.locationId] : [];
+    }),
+  );
+  const [only] = [...places];
+  if (places.size === 1 && only !== undefined && bags.has(only)) return `${ROUTES.expiring}?scope=bag:${only}`;
   return ROUTES.expiring;
 }
 

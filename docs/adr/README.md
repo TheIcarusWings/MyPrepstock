@@ -12,4 +12,5 @@ Short records of the decisions behind [`docs/architecture.md`](../architecture.m
 | [0006](0006-notification-scheduling.md) | Plan everything, schedule the soonest 60, reconcile often | Accepted |
 | [0007](0007-export-format.md) | One versioned JSON format for export, snapshot and restore; CSV for spreadsheets | Accepted |
 | [0008](0008-stack-refinements.md) | Refinements to the confirmed stack (no deviations) | Accepted |
-| [0010](0010-sync.md) | Syncing between devices: end-to-end encrypted, no account, over a relay we run (research spike) | **Proposed; waiting for owner decisions** |
+| [0010](0010-sync.md) | Syncing between devices: end-to-end encrypted, no account, over a relay we run | Accepted (27 Nov 2026) |
+| [0011](0011-monetization.md) | Free local app; paid sync and family sharing (App Store, Stripe, Bitcoin) | Accepted |

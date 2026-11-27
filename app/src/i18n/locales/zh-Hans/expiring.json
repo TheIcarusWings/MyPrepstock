@@ -20,7 +20,10 @@
   "row": {
     "selfFilled": "{name}（自装）",
     "ofTotal": "{quantity} / {total}",
-    "filled": "{date}灌装 · 每{months, plural, other {#个月}}换水"
+    "filled": "{date}灌装 · 每{months, plural, other {#个月}}换水",
+    "bagTag": {
+      "a11y": "在“{bag}”中"
+    }
   },
   "badge": {
     "daysAgo": "{count, plural, other {#天前}}",
