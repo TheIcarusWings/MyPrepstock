@@ -39,7 +39,10 @@
     "button": "バーコードなしで追加",
     "sheetTitle": "バーコードなしで追加",
     "item": "アイテム",
-    "water": "自分で汲む水の容器"
+    "water": "自分で汲む水の容器",
+    "essential": "チェックリストの必須アイテム",
+    "essentialLeft": "{count, plural, other {あと#件：{items}}}",
+    "essentialDone": "{count, plural, other {#件すべて完了}}"
   },
   "denied": {
     "title": "カメラへのアクセスがオフです",

@@ -39,7 +39,10 @@
     "button": "Ohne Barcode hinzufügen",
     "sheetTitle": "Ohne Barcode hinzufügen",
     "item": "Ein Artikel",
-    "water": "Ein Wasserbehälter, den du selbst befüllst"
+    "water": "Ein Wasserbehälter, den du selbst befüllst",
+    "essential": "Ein Basisartikel von deiner Checkliste",
+    "essentialLeft": "{count, plural, one {Noch # hinzuzufügen: {items}} other {Noch # hinzuzufügen: {items}}}",
+    "essentialDone": "{count, plural, one {Alle # erledigt} other {Alle # erledigt}}"
   },
   "denied": {
     "title": "Kamerazugriff ist aus",

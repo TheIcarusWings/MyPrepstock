@@ -74,9 +74,9 @@
       "title": "{type, select, dog {犬用フードを{amount}追加} cat {猫用フードを{amount}追加} other {ペットフードを{amount}追加}}"
     },
     "essentials": {
-      "title": "{count, plural, other {必須アイテムが#点不足}}",
-      "item": "{label}：{have} / {needed}",
-      "progress": "{met} / {total}"
+      "title": "{count, plural, other {不足している必須アイテム#件を追加}}",
+      "progress": "{met} / {total}",
+      "names": "{items}ほか{count}件"
     },
     "notCounted": {
       "title": "{kind, select, food {{count, plural, other {集計外の食料（#点）}}} water {{count, plural, other {集計外の水（#点）}}} petFood {{count, plural, other {集計外のペットフード（#点）}}} other {{count, plural, other {集計外のアイテム（#点）}}}}",
@@ -198,7 +198,8 @@
       "more": "ほかに{count}件未準備",
       "packed": "準備済み：{items}。水と食料は上のメーターで確認できます。",
       "nonePacked": "水と食料は上のメーターで確認できます。",
-      "allPacked": "装備チェックリストはすべて準備済みです。"
+      "allPacked": "装備チェックリストはすべて準備済みです。",
+      "addFromList": "装備リストから追加"
     },
     "expiring": {
       "title": "この袋で期限が近いもの",

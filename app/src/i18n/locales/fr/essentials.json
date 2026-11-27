@@ -1,0 +1,84 @@
+{
+  "title": "Ajouter des indispensables",
+  "count": "{met} sur {total} faits",
+  "left": "{count, plural, one {Encore # à ajouter} other {Encore # à ajouter}}",
+  "bag": {
+    "count": "{met} sur {total} dans le sac",
+    "left": "{count, plural, one {Encore # à ranger} other {Encore # à ranger}}",
+    "foot": "Tout ce que vous ajoutez ici va dans : {bag}. L’eau et la nourriture sont suivies par les jauges du sac."
+  },
+  "scope": {
+    "a11y": "Afficher la liste pour",
+    "home": "À la maison"
+  },
+  "search": {
+    "label": "Chercher dans la liste",
+    "bagLabel": "Chercher dans la liste du kit",
+    "onList": "Sur votre liste",
+    "matches": "{count, plural, one {# résultat} other {# résultats}}",
+    "none": "Rien sur la liste ne correspond à « {text} ».",
+    "elseTitle": "Pas sur la liste ?",
+    "addNormal": "Ajouter « {text} » comme article normal",
+    "addNormalSub": "Il est enregistré dans votre inventaire et ne compte pas comme indispensable",
+    "scan": "Scanner un code-barres"
+  },
+  "state": {
+    "missing": "Manquant",
+    "missingEach": "Manquant · un par personne",
+    "partial": "{have} sur {needed}",
+    "partialEach": "{have} sur {needed} · un par personne",
+    "done": "Fait",
+    "packed": "Dans le sac",
+    "days": "{have} sur {target} jours · il manque {short}",
+    "elsewhere": "{quantity} dans : {bag}, non compté à la maison",
+    "linked": "{name} · {quantity} · {location}"
+  },
+  "group": {
+    "have": "Vous l’avez déjà",
+    "packed": "Dans le sac",
+    "counted": "Compté à partir de votre stock"
+  },
+  "suggest": {
+    "text": "{name} ({location}) semble correspondre.",
+    "link": "Associer",
+    "a11y": "Associer {name} à {label}"
+  },
+  "more": {
+    "a11y": "Plus d’options pour {label}",
+    "add": "En ajouter un nouveau",
+    "scan": "Scanner son code-barres",
+    "link": "Associer un article que j’ai",
+    "show": "Voir ce qui compte"
+  },
+  "else": {
+    "title": "Autre chose, hors de la liste",
+    "sub": "Scannez ou ajoutez n’importe quel article comme d’habitude",
+    "bagSub": "Scannez ou ajoutez n’importe quel article dans : {bag}"
+  },
+  "allDone": {
+    "title": "{count, plural, one {# indispensable fait} other {Les # indispensables sont faits}}",
+    "sub": "Il ne manque plus rien.",
+    "review": "Votre prochain contrôle du kit est le {date}.",
+    "spare": "Touchez une ligne pour ajouter une réserve."
+  },
+  "link": {
+    "title": "Associer un article à « {label} »",
+    "sub": "Choisissez un article déjà dans votre inventaire. Il comptera pour cette ligne. Rien d’autre ne change.",
+    "list": {
+      "a11y": "Articles dans {category}"
+    },
+    "other": "Afficher les articles des autres catégories",
+    "confirm": "Associer {name}",
+    "addNew": "En ajouter un nouveau à la place",
+    "toast": "{name} associé à {label}",
+    "failed": "Association impossible. Libérez un peu d’espace et réessayez.",
+    "item": "{quantity} · {location}"
+  },
+  "desktop": {
+    "more": "Faites défiler pour l’eau, la nourriture et les lignes que vous avez déjà.",
+    "add": "Ajouter",
+    "list": "La liste",
+    "need": "Il en faut {needed} · vous en avez {have}",
+    "keys": "Les flèches parcourent la liste."
+  }
+}

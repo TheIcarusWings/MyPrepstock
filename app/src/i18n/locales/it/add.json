@@ -210,6 +210,16 @@
     "split": {
       "line": "{date} · {quantity}",
       "new": "Nuovo lotto · {location}"
+    },
+    "essential": {
+      "done": "{label}: fatto",
+      "partial": "{label}: {have} su {needed}",
+      "count": "Elementi essenziali {before} → {after} su {total}. {left, plural, one {Ne manca #} other {Ne mancano #}}",
+      "bagCount": "Lista del kit ({kit}) {before} → {after} su {total}",
+      "allDone": "{count, plural, one {# elemento essenziale completato} other {Tutti i # elementi essenziali completati}}",
+      "other": "Conta già come {label}",
+      "another": "Aggiungi un altro elemento essenziale",
+      "next": "Il prossimo della lista: {label}"
     }
   },
   "details": {
@@ -373,6 +383,29 @@
       "cannedFishMeat": "pesce e carne in scatola",
       "cannedVeg": "verdure, legumi, zuppe e frutta in scatola",
       "drinks": "una bevanda"
+    }
+  },
+  "essential": {
+    "title": "Aggiungi elemento essenziale",
+    "card": {
+      "home": "Nella tua lista degli elementi essenziali · ne servono {needed}, ne hai {have}",
+      "bag": "Nella lista del kit di: {bag} · ne servono {needed}, ne hai {have}"
+    },
+    "name": {
+      "q": "Come lo chiami?",
+      "hint": "Tieni questo nome o scrivi il tuo, per esempio la marca."
+    },
+    "scan": "Scansiona invece il codice a barre",
+    "different": "Aggiungine uno diverso",
+    "chip": {
+      "a11y": "Collegato alla riga {label} della lista. Modifica"
+    },
+    "unlink": "Non collegare alla lista",
+    "qty": {
+      "each": "Uno per persona: ne servono {needed} e ne hai {have}.",
+      "need": "{needed, plural, one {Ne serve #.} other {Ne servono #.}}",
+      "line": "{label}: {before} → {after} su {needed}.",
+      "completes": "Così è completo."
     }
   }
 }

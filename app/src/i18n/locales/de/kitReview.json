@@ -43,7 +43,8 @@
       "title": "Basis-Checkliste durchgehen",
       "detail": "{met} von {total}",
       "missing": "{met} von {total} · fehlt: {items}",
-      "more": "{items} und {count} weitere"
+      "more": "{items} und {count} weitere",
+      "add": "Fehlende Basisartikel hinzufügen"
     },
     "bag": {
       "sub": "Checkliste {met} von {total} · {covered} · {count, plural, one {# zu tauschen} other {# zu tauschen}}",

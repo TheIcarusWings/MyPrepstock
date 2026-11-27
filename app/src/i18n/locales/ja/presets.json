@@ -54,5 +54,13 @@
     "extinguisher": {
       "label": "消火器"
     }
+  },
+  "groups": {
+    "firstAid": "応急手当と常備薬",
+    "lightPower": "明かり・電源・ラジオ",
+    "documents": "書類とお金",
+    "personal": "衣類と衛生用品",
+    "safety": "道具と安全",
+    "supplies": "水と食料"
   }
 }

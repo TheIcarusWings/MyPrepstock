@@ -43,7 +43,8 @@
       "title": "Passez en revue la liste des indispensables",
       "detail": "{met} sur {total}",
       "missing": "{met} sur {total} · manquent : {items}",
-      "more": "{items} et {count} autres"
+      "more": "{items} et {count} autres",
+      "add": "Ajouter les indispensables manquants"
     },
     "bag": {
       "sub": "Kit {met} sur {total} · {covered} · {count, plural, one {# à renouveler} other {# à renouveler}}",

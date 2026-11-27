@@ -210,6 +210,16 @@
     "split": {
       "line": "{date} · {quantity}",
       "new": "Nowa partia · {location}"
+    },
+    "essential": {
+      "done": "{label}: gotowe",
+      "partial": "{label}: {have} z {needed}",
+      "count": "Podstawowe rzeczy {before} → {after} z {total}. {left, plural, one {Do dodania: #} few {Do dodania: #} many {Do dodania: #} other {Do dodania: #}}",
+      "bagCount": "Lista wyposażenia ({kit}) {before} → {after} z {total}",
+      "allDone": "{count, plural, one {Gotowe: # z #} few {Gotowe: wszystkie #} many {Gotowe: wszystkie #} other {Gotowe: wszystkie #}}",
+      "other": "Już liczy się jako: {label}",
+      "another": "Dodaj kolejną podstawową rzecz",
+      "next": "Następna na liście: {label}"
     }
   },
   "details": {
@@ -373,6 +383,29 @@
       "cannedFishMeat": "konserwy rybne i mięsne",
       "cannedVeg": "konserwy warzywne, strączki, zupy i owoce",
       "drinks": "napój"
+    }
+  },
+  "essential": {
+    "title": "Dodaj podstawową rzecz",
+    "card": {
+      "home": "Na liście podstawowych rzeczy · potrzeba: {needed}, masz: {have}",
+      "bag": "Na liście wyposażenia ({bag}) · potrzeba: {needed}, masz: {have}"
+    },
+    "name": {
+      "q": "Jak to nazywasz?",
+      "hint": "Zostaw tę nazwę albo wpisz własną, na przykład markę."
+    },
+    "scan": "Zamiast tego zeskanuj kod kreskowy",
+    "different": "Dodaj inną",
+    "chip": {
+      "a11y": "Połączone z pozycją listy: {label}. Zmień"
+    },
+    "unlink": "Nie łącz z listą",
+    "qty": {
+      "each": "Po jednym na osobę: potrzeba {needed}, masz {have}.",
+      "need": "{needed, plural, one {Potrzeba: #.} few {Potrzeba: #.} many {Potrzeba: #.} other {Potrzeba: #.}}",
+      "line": "{label}: {before} → {after} z {needed}.",
+      "completes": "To ją uzupełnia."
     }
   }
 }

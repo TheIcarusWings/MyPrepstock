@@ -1,0 +1,84 @@
+{
+  "title": "添加必备物品",
+  "count": "已完成{met}/{total}",
+  "left": "{count, plural, other {还需添加#项}}",
+  "bag": {
+    "count": "已装入{met}/{total}",
+    "left": "{count, plural, other {还需装入#项}}",
+    "foot": "在这里添加的物品都会放入“{bag}”。水和食物由应急包的储备条显示。"
+  },
+  "scope": {
+    "a11y": "显示清单：",
+    "home": "在家"
+  },
+  "search": {
+    "label": "搜索清单",
+    "bagLabel": "搜索装备清单",
+    "onList": "清单中",
+    "matches": "{count, plural, other {#个结果}}",
+    "none": "清单中没有与“{text}”匹配的项目。",
+    "elseTitle": "不在清单上？",
+    "addNormal": "将“{text}”添加为普通物品",
+    "addNormalSub": "保存到库存，不计入必备物品",
+    "scan": "扫描条码"
+  },
+  "state": {
+    "missing": "缺少",
+    "missingEach": "缺少 · 每人一份",
+    "partial": "{have}/{needed}",
+    "partialEach": "{have}/{needed} · 每人一份",
+    "done": "已完成",
+    "packed": "已装入",
+    "days": "{have}/{target}天 · 缺{short}",
+    "elsewhere": "“{bag}”中有{quantity}，不计入在家",
+    "linked": "{name} · {quantity} · {location}"
+  },
+  "group": {
+    "have": "已有",
+    "packed": "已装入",
+    "counted": "按库存计算"
+  },
+  "suggest": {
+    "text": "{name}（{location}）看起来就是这个。",
+    "link": "关联",
+    "a11y": "将{name}关联到{label}"
+  },
+  "more": {
+    "a11y": "{label}的更多选项",
+    "add": "新添加一个",
+    "scan": "扫描它的条码",
+    "link": "关联已有物品",
+    "show": "查看计入的物品"
+  },
+  "else": {
+    "title": "不在清单上的物品",
+    "sub": "照常扫描或添加任何物品",
+    "bagSub": "扫描或添加任何物品到“{bag}”"
+  },
+  "allDone": {
+    "title": "{count, plural, other {#项必备物品全部完成}}",
+    "sub": "没有缺少的物品。",
+    "review": "下次储备检查：{date}。",
+    "spare": "点一下某一行即可添加备用品。"
+  },
+  "link": {
+    "title": "将物品关联到“{label}”",
+    "sub": "选择库存中已有的物品。它将计入这一项，其他信息不变。",
+    "list": {
+      "a11y": "{category}中的物品"
+    },
+    "other": "显示其他类别的物品",
+    "confirm": "关联{name}",
+    "addNew": "改为新添加一个",
+    "toast": "已将{name}关联到{label}",
+    "failed": "无法关联。请释放一些空间后重试。",
+    "item": "{quantity} · {location}"
+  },
+  "desktop": {
+    "more": "向下滚动可查看水、食物和已有的项目。",
+    "add": "添加此项",
+    "list": "清单",
+    "need": "需要{needed} · 已有{have}",
+    "keys": "用方向键在列表中移动。"
+  }
+}

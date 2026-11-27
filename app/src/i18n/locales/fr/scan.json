@@ -39,7 +39,10 @@
     "button": "Ajouter sans code-barres",
     "sheetTitle": "Ajouter sans code-barres",
     "item": "Un article",
-    "water": "Un récipient d’eau que vous remplissez vous-même"
+    "water": "Un récipient d’eau que vous remplissez vous-même",
+    "essential": "Un indispensable de votre liste",
+    "essentialLeft": "{count, plural, one {Encore # à ajouter : {items}} other {Encore # à ajouter : {items}}}",
+    "essentialDone": "{count, plural, one {# fait} other {Les # sont faits}}"
   },
   "denied": {
     "title": "L’accès à l’appareil photo est désactivé",

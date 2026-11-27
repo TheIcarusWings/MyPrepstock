@@ -1,0 +1,84 @@
+{
+  "title": "必須アイテムを追加",
+  "count": "{total}件中{met}件完了",
+  "left": "{count, plural, other {あと#件}}",
+  "bag": {
+    "count": "{total}件中{met}件を収納済み",
+    "left": "{count, plural, other {あと#件}}",
+    "foot": "ここで追加したものは「{bag}」に入ります。水と食料は持ち出し袋のメーターで管理します。"
+  },
+  "scope": {
+    "a11y": "チェックリストの表示先",
+    "home": "自宅"
+  },
+  "search": {
+    "label": "チェックリストを検索",
+    "bagLabel": "装備リストを検索",
+    "onList": "チェックリスト内",
+    "matches": "{count, plural, other {#件}}",
+    "none": "チェックリストに「{text}」に一致する項目はありません。",
+    "elseTitle": "リストにない場合",
+    "addNormal": "「{text}」を通常のアイテムとして追加",
+    "addNormalSub": "在庫に保存され、必須アイテムには数えません",
+    "scan": "バーコードをスキャン"
+  },
+  "state": {
+    "missing": "未準備",
+    "missingEach": "未準備・1人に1つ",
+    "partial": "{needed}中{have}",
+    "partialEach": "{needed}中{have}・1人に1つ",
+    "done": "完了",
+    "packed": "収納済み",
+    "days": "{target}日中{have}日・{short}不足",
+    "elsewhere": "「{bag}」に{quantity}（自宅には含めません）",
+    "linked": "{name}・{quantity}・{location}"
+  },
+  "group": {
+    "have": "準備済み",
+    "packed": "収納済み",
+    "counted": "在庫から計算"
+  },
+  "suggest": {
+    "text": "{name}（{location}）が該当しそうです。",
+    "link": "関連付ける",
+    "a11y": "{name}を{label}に関連付ける"
+  },
+  "more": {
+    "a11y": "{label}のその他の操作",
+    "add": "新しく追加",
+    "scan": "バーコードをスキャン",
+    "link": "手持ちのアイテムを関連付ける",
+    "show": "数えているものを表示"
+  },
+  "else": {
+    "title": "リストにないもの",
+    "sub": "いつもどおりスキャンまたは追加",
+    "bagSub": "「{bag}」にスキャンまたは追加"
+  },
+  "allDone": {
+    "title": "{count, plural, other {必須アイテム#件すべて完了}}",
+    "sub": "足りないものはありません。",
+    "review": "次の備蓄の点検は{date}です。",
+    "spare": "予備を追加するには行をタップしてください。"
+  },
+  "link": {
+    "title": "「{label}」にアイテムを関連付ける",
+    "sub": "在庫にあるものを選んでください。この項目に数えられます。それ以外は何も変わりません。",
+    "list": {
+      "a11y": "{category}のアイテム"
+    },
+    "other": "ほかのカテゴリーのアイテムを表示",
+    "confirm": "{name}を関連付ける",
+    "addNew": "代わりに新しく追加",
+    "toast": "{name}を{label}に関連付けました",
+    "failed": "関連付けできませんでした。空き容量を増やしてもう一度お試しください。",
+    "item": "{quantity}・{location}"
+  },
+  "desktop": {
+    "more": "水と食料、準備済みの項目はスクロールして表示します。",
+    "add": "これを追加",
+    "list": "チェックリスト",
+    "need": "必要{needed}・あり{have}",
+    "keys": "矢印キーでリストを移動します。"
+  }
+}

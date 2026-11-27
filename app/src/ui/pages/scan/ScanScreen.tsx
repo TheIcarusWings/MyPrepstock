@@ -17,9 +17,6 @@ import type { Barcode } from '../../../domain/types';
 import type { ScannerError, ScanSession } from '../../../services/scanner/types';
 import { useOnline } from '../../hooks/useOnline';
 import { useServices } from '../../hooks/useServices';
-import { pickerOrder } from '../../../domain/essentialsPicker';
-import { formatList } from '../../../i18n/format';
-import { useEssentials } from '../../hooks/useReadiness';
 import type { AppMode } from '../../theme/mode';
 import { ManualEntryForm } from './ManualEntryForm';
 import { ScanIcon, ViewfinderCorners } from './ScanIcons';
@@ -47,6 +44,11 @@ export interface ScanCallbacks {
 }
 
 export interface ScanScreenProps extends ScanCallbacks {
+  /**
+   * add-essentials.md E 3 entry 2: the third choice of "Add without barcode", two lines ("An essential
+   * from your checklist" and what is still to add); `null` hides it.
+   */
+  essentialChoice?: string | null;
   /** False while the page is not on screen: the camera is released. */
   active: boolean;
   mode: AppMode;
@@ -75,11 +77,10 @@ export function ScanScreen({
   onDetected,
   onAddWithoutBarcode,
   onClose,
+  essentialChoice = null,
 }: ScanScreenProps) {
   const { t } = useTranslation('scan');
   const { t: tc } = useTranslation('common');
-  const { t: tp } = useTranslation('presets');
-  const essentials = useEssentials();
   const { scanner, platform } = useServices();
   const online = useOnline();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -224,23 +225,6 @@ export function ScanScreen({
       <span>{t(ios || variant === 'outline' ? 'manual.button' : 'manual.buttonMd')}</span>
     </button>
   );
-
-  // "An essential from your checklist", and on a second line what is still to add.
-  const essentialsChoice = (() => {
-    if (!essentials || !essentials.statuses.some((s) => s.item.rule.kind === 'linkedProducts')) return null;
-    const unmet = pickerOrder(essentials.statuses);
-    const sub =
-      unmet.length === 0
-        ? t('noBarcode.essentialDone', { count: essentials.total })
-        : t('noBarcode.essentialLeft', {
-            count: unmet.length,
-            items: formatList(
-              unmet.slice(0, 3).map((s) => (tp as unknown as (k: string) => string)(s.item.labelKey)),
-              'enumeration',
-            ),
-          });
-    return `${t('noBarcode.essential')}\n${sub}`;
-  })();
 
   const noBarcodeButton = (
     <button
@@ -411,10 +395,10 @@ export function ScanScreen({
             htmlAttributes: { 'data-testid': 'no-barcode-water' },
           },
           // add-essentials.md E 3 entry 2: shown while the checklist has a line the flow can fill.
-          ...(essentialsChoice
+          ...(essentialChoice
             ? [
                 {
-                  text: essentialsChoice,
+                  text: essentialChoice,
                   cssClass: 'mp-scan-sheet-two-lines',
                   handler: () => onAddWithoutBarcode?.('essential'),
                   htmlAttributes: { 'data-testid': 'no-barcode-essential' },

@@ -210,6 +210,16 @@
     "split": {
       "line": "{date} · {quantity}",
       "new": "Nouveau lot · {location}"
+    },
+    "essential": {
+      "done": "{label} : fait",
+      "partial": "{label} : {have} sur {needed}",
+      "count": "Indispensables {before} → {after} sur {total}. {left, plural, one {Encore # à ajouter} other {Encore # à ajouter}}",
+      "bagCount": "Liste du kit ({kit}) {before} → {after} sur {total}",
+      "allDone": "{count, plural, one {# indispensable fait} other {Les # indispensables sont faits}}",
+      "other": "Compte déjà pour {label}",
+      "another": "Ajouter un autre indispensable",
+      "next": "Suivant sur la liste : {label}"
     }
   },
   "details": {
@@ -373,6 +383,29 @@
       "cannedFishMeat": "des conserves de poisson et de viande",
       "cannedVeg": "des conserves de légumes, légumineuses, soupes et fruits",
       "drinks": "une boisson"
+    }
+  },
+  "essential": {
+    "title": "Ajouter un indispensable",
+    "card": {
+      "home": "Sur votre liste des indispensables · il en faut {needed}, vous en avez {have}",
+      "bag": "Sur la liste du kit : {bag} · il en faut {needed}, vous en avez {have}"
+    },
+    "name": {
+      "q": "Comment l’appelez-vous ?",
+      "hint": "Gardez ce nom ou tapez le vôtre, par exemple la marque."
+    },
+    "scan": "Scanner plutôt son code-barres",
+    "different": "En ajouter un autre",
+    "chip": {
+      "a11y": "Associé à la ligne {label} de la liste. Modifier"
+    },
+    "unlink": "Ne pas associer à la liste",
+    "qty": {
+      "each": "Un par personne : il en faut {needed} et vous en avez {have}.",
+      "need": "{needed, plural, one {Il en faut #.} other {Il en faut #.}}",
+      "line": "{label} : {before} → {after} sur {needed}.",
+      "completes": "C’est complet."
     }
   }
 }

@@ -3,6 +3,10 @@
 // (/scan). docs/architecture.md 10.1, 11.5. The camera runs only while the page is on screen.
 import { IonContent, IonPage, useIonRouter } from '@ionic/react';
 import { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { pickerOrder } from '../../../domain/essentialsPicker';
+import { formatList } from '../../../i18n/format';
+import { useEssentials } from '../../hooks/useReadiness';
 import { useLocation } from 'react-router-dom';
 import { addBarcodePath, addKindPath, essentialsPath, extrasOf, ROUTES } from '../../../routes';
 import { getAppMode } from '../../theme/mode';
@@ -10,6 +14,29 @@ import { ScanScreen, type ScanCallbacks } from './ScanScreen';
 import './ScanPage.css';
 
 export type { NoBarcodeKind, ScanCallbacks, ScanDetection } from './ScanScreen';
+
+/**
+ * add-essentials.md E 3 entry 2: "An essential from your checklist" and, on a second line, "10 still
+ * to add: …" or "All 14 done"; `null` when the checklist has no line the flow can fill (E 8).
+ */
+function useEssentialChoice(): string | null {
+  const { t } = useTranslation('scan');
+  const { t: tp } = useTranslation('presets');
+  const essentials = useEssentials();
+  if (!essentials || !essentials.statuses.some((s) => s.item.rule.kind === 'linkedProducts')) return null;
+  const unmet = pickerOrder(essentials.statuses);
+  const sub =
+    unmet.length === 0
+      ? t('noBarcode.essentialDone', { count: essentials.total })
+      : t('noBarcode.essentialLeft', {
+          count: unmet.length,
+          items: formatList(
+            unmet.slice(0, 3).map((s) => (tp as unknown as (k: string) => string)(s.item.labelKey)),
+            'enumeration',
+          ),
+        });
+  return `${t('noBarcode.essential')}\n${sub}`;
+}
 
 export function ScanPage(props: ScanCallbacks) {
   const mode = getAppMode();
@@ -23,6 +50,7 @@ export function ScanPage(props: ScanCallbacks) {
   const { pathname, search } = useLocation();
   // Go-bag G 8.5 rule 2: "Scan into Car kit" scans into that bag.
   const location = extrasOf(search).location ?? null;
+  const essentialChoice = useEssentialChoice();
   // add-essentials.md E 4: "Scan its barcode" from a checklist line links what is scanned to it.
   const essential = extrasOf(search).essential ?? null;
   const active = pathname === ROUTES.scanTab || pathname === ROUTES.scanFull;
@@ -45,6 +73,7 @@ export function ScanPage(props: ScanCallbacks) {
         <ScanScreen
           active={active}
           mode={mode}
+          essentialChoice={essentialChoice}
           onClose={props.onClose ?? close}
           // Scan detect and "Add without barcode" open the add flow (T16).
           onDetected={

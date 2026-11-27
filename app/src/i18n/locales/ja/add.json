@@ -210,6 +210,16 @@
     "split": {
       "line": "{date}・{quantity}",
       "new": "新しいロット・{location}"
+    },
+    "essential": {
+      "done": "{label}：完了",
+      "partial": "{label}：{needed}中{have}",
+      "count": "必須アイテム {before} → {after}（全{total}件）。{left, plural, other {あと#件}}",
+      "bagCount": "{kit}の装備 {before} → {after}（全{total}件）",
+      "allDone": "{count, plural, other {必須アイテム#件すべて完了}}",
+      "other": "すでに「{label}」として数えています",
+      "another": "ほかの必須アイテムを追加",
+      "next": "リストの次：{label}"
     }
   },
   "details": {
@@ -373,6 +383,29 @@
       "cannedFishMeat": "魚や肉の缶詰",
       "cannedVeg": "野菜・豆・スープ・果物の缶詰",
       "drinks": "飲み物"
+    }
+  },
+  "essential": {
+    "title": "必須アイテムを追加",
+    "card": {
+      "home": "必須アイテムのチェックリスト・必要{needed}、あり{have}",
+      "bag": "「{bag}」の装備リスト・必要{needed}、あり{have}"
+    },
+    "name": {
+      "q": "名前は？",
+      "hint": "この名前のままでも、ブランド名など自分の名前を入力しても構いません。"
+    },
+    "scan": "代わりにバーコードをスキャン",
+    "different": "別のものを追加",
+    "chip": {
+      "a11y": "チェックリストの項目「{label}」に関連付け済み。変更"
+    },
+    "unlink": "チェックリストに関連付けない",
+    "qty": {
+      "each": "1人に1つ：必要{needed}、あり{have}です。",
+      "need": "{needed, plural, other {必要な数：#}}",
+      "line": "{label}：{before} → {after}（必要{needed}）",
+      "completes": "これでそろいます。"
     }
   }
 }
