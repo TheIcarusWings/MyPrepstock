@@ -64,7 +64,8 @@
       "restore": "Restore from this backup",
       "importing": "Importing…"
     },
-    "bagSettings": "Bag settings for {bag} come from the file."
+    "bagSettings": "Bag settings for {bag} come from the file.",
+    "keepsNewerFields": "This file was made by an older version of MyPrepstock, so the go bag settings and label checks on this phone are kept."
   },
   "result": {
     "done": "Imported {added} new and {updated} updated.",

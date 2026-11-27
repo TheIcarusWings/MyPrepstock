@@ -27,7 +27,13 @@ export type ImportData = ExportFileV1['data'];
 /** What a file contributes. CSV files carry no household, pets, settings, events or reviews. */
 export interface ImportSource {
   kind: 'json' | 'csv';
+  /** The rows, already lifted to the current schema version (data/migrations/rows). */
   data: ImportData;
+  /**
+   * The schema version the JSON file was written at, before the lift. Absent means the current
+   * version. Fields added after it are kept from this phone (FIELDS_SINCE).
+   */
+  schemaVersion?: number;
 }
 
 export interface ImportCounts {
@@ -101,6 +107,8 @@ const CSV_PRODUCT_FIELDS = [
   'notes',
 ] as const satisfies readonly (keyof Product)[];
 
+const sameValue = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
+
 const fold = (s: string): string => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 /** I2: no live product and onboarding not completed. */
@@ -129,15 +137,78 @@ const LOCATION_FIELDS = [
 
 const BAG_FIELDS = ['isBag', 'bagType', 'keptIn', 'targetHours', 'people', 'includePets', 'countsTowardHome', 'checklist'] as const;
 
-const sameValue = (a: unknown, b: unknown): boolean => JSON.stringify(a) === JSON.stringify(b);
+/* ------------------------------------------------------------------ fields an older file never had */
+
+/** The label-check fields of a product (docs/design/label-check.md §5.1). */
+const LABEL_FIELDS = ['sizeSource', 'energySource', 'massKind', 'checkedAt', 'dismissedFlags'] as const;
+
+/**
+ * Owner decision, 27 Nov 2026 (I5): the fields each schema version added to rows a file can write
+ * over. A file written before version n carries only the lifted defaults for them, not a choice the
+ * user made, so a row from that file keeps this phone's value of those fields; every other field
+ * follows the conflict rule as usual. A later version that adds fields adds one entry here.
+ * (Stock events and kit reviews are only ever inserted, and labelCorrections is new in 3.)
+ */
+export const FIELDS_SINCE: Readonly<
+  Record<number, { locations?: readonly (keyof Location)[]; products?: readonly (keyof Product)[] }>
+> = {
+  2: { locations: BAG_FIELDS },
+  3: { products: LABEL_FIELDS },
+};
+
+/** The fields of `table` that a file written at `fileVersion` does not know (empty for a current file). */
+export function fieldsNewerThan(
+  table: 'locations' | 'products',
+  fileVersion: number | undefined,
+): ReadonlySet<string> {
+  const out = new Set<string>();
+  if (fileVersion === undefined) return out;
+  for (const [version, tables] of Object.entries(FIELDS_SINCE)) {
+    if (Number(version) > fileVersion) for (const f of tables[table] ?? []) out.add(f);
+  }
+  return out;
+}
+
+/** `row` from the file with this phone's value of every field the file does not know. */
+function keepLocal<T extends object>(row: T, here: T, unknown: ReadonlySet<string>): T {
+  if (unknown.size === 0) return row;
+  const out = { ...row } as Record<string, unknown>;
+  for (const f of unknown) out[f] = (here as Record<string, unknown>)[f];
+  return out as T;
+}
+
+/**
+ * A product from an older file with the label-check fields of this phone. A kept value that no
+ * longer fits the file's numbers (§5.1 invariants: a source only with a number, net/drained only
+ * with a mass) falls back to the file's lifted value, so the row stays valid.
+ */
+function keepLocalProduct(row: Product, here: Product, unknown: ReadonlySet<string>): Product {
+  const out = keepLocal(row, here, unknown);
+  if (out === row) return row;
+  const hasSize = out.massG !== null || out.volumeMl !== null;
+  const hasEnergy = out.kcalPer100 !== null || out.kcalPerUnit !== null;
+  if ((out.sizeSource === null) === hasSize) out.sizeSource = row.sizeSource;
+  if ((out.energySource === null) === hasEnergy) out.energySource = row.energySource;
+  if (out.massKind !== null && out.massG === null) out.massKind = null;
+  return out;
+}
+
+/** True when `here` holds a value the file's row would have reset to a lifted default. */
+const keepsSomething = (row: object, here: object, unknown: ReadonlySet<string>): boolean =>
+  [...unknown].some((f) => !sameValue((row as Record<string, unknown>)[f], (here as Record<string, unknown>)[f]));
 
 export interface LocationMerge {
-  /** Keep newest: imported rows matched by id that are later than the local row, applied whole. */
+  /**
+   * Keep newest: imported rows matched by id that are later than the local row, applied whole except
+   * the fields the file predates (FIELDS_SINCE), which keep this phone's value.
+   */
   updates: Location[];
   /** Of those, the bags whose bag settings change ("Bag settings for Go-bag come from the file."). */
   bagSettings: Location[];
   /** Imported tombstones of live local locations that are later than the local row (G 6 rule 4). */
   tombstones: Location[];
+  /** Of `updates`, the bags here whose bag settings stay because the file predates them (FIELDS_SINCE). */
+  keptBags: Location[];
 }
 
 /**
@@ -145,8 +216,10 @@ export interface LocationMerge {
  * inserted by `mapNamed`). Only for JSON files: a CSV carries no location rows of its own.
  */
 export function locationMerge(source: ImportSource, local: ImportData): LocationMerge {
-  const out: LocationMerge = { updates: [], bagSettings: [], tombstones: [] };
+  const out: LocationMerge = { updates: [], bagSettings: [], tombstones: [], keptBags: [] };
   if (source.kind !== 'json') return out;
+  const unknown = fieldsNewerThan('locations', source.schemaVersion);
+  const known = LOCATION_FIELDS.filter((f) => !unknown.has(f));
   const localById = new Map(local.locations.filter((l) => l.deletedAt === null).map((l) => [l.id, l]));
   for (const row of source.data.locations) {
     const here = localById.get(row.id);
@@ -155,15 +228,17 @@ export function locationMerge(source: ImportSource, local: ImportData): Location
       if (row.deletedAt > here.updatedAt) out.tombstones.push(here);
       continue;
     }
-    if (LOCATION_FIELDS.every((f) => sameValue(row[f], here[f]))) continue;
+    if (known.every((f) => sameValue(row[f], here[f]))) continue;
     if (row.updatedAt <= here.updatedAt) continue;
     // The write path keeps live names unique: a name another location here already uses stays local.
     const clash = row.name !== null && local.locations.some(
       (l) => l.deletedAt === null && l.id !== row.id && l.name !== null && fold(l.name) === fold(row.name as string),
     );
     if (clash) continue;
-    out.updates.push({ ...row, deletedAt: null });
-    if ((row.isBag || here.isBag) && BAG_FIELDS.some((f) => !sameValue(row[f], here[f]))) out.bagSettings.push(here);
+    const merged = keepLocal({ ...row, deletedAt: null }, here, unknown);
+    out.updates.push(merged);
+    if ((merged.isBag || here.isBag) && BAG_FIELDS.some((f) => !sameValue(merged[f], here[f]))) out.bagSettings.push(here);
+    if (keepsSomething(row, here, unknown)) out.keptBags.push(here);
   }
   return out;
 }
@@ -278,7 +353,12 @@ function mapProduct(p: Product, maps: IdMaps): Product {
  */
 const LIFT_GUESSED: readonly (keyof Product)[] = ['sizeSource', 'energySource'];
 
-function productFieldsEqual(kind: 'json' | 'csv', a: Product, b: Product): boolean {
+function productFieldsEqual(
+  kind: 'json' | 'csv',
+  a: Product,
+  b: Product,
+  unknown: ReadonlySet<string> = new Set(),
+): boolean {
   if (kind === 'csv') {
     if (unitKcal(a) !== unitKcal(b)) return false;
     return CSV_PRODUCT_FIELDS.every((f) => f === 'kcalPerUnit' || a[f] === b[f]);
@@ -286,7 +366,10 @@ function productFieldsEqual(kind: 'json' | 'csv', a: Product, b: Product): boole
   // The same row at the same `updatedAt` was written once (every write moves `updatedAt` on):
   // only a lift can make its guessed fields differ, and that is not a difference to report.
   const sameWrite = a.id === b.id && a.updatedAt === b.updatedAt;
-  return PRODUCT_FIELDS.every((f) => (sameWrite && LIFT_GUESSED.includes(f)) || sameField(a[f], b[f]));
+  // Fields the file predates are kept from this phone, so they are not a difference either.
+  return PRODUCT_FIELDS.every(
+    (f) => unknown.has(f) || (sameWrite && LIFT_GUESSED.includes(f)) || sameField(a[f], b[f]),
+  );
 }
 
 function batchDiffers(imported: Batch, local: Batch, locationId: Id): boolean {
@@ -313,6 +396,7 @@ function groupBy<T>(rows: readonly T[], key: (row: T) => Id): Map<Id, T[]> {
 
 function classify(source: ImportSource, local: ImportData): Classified {
   const maps = mapNamedRows(source.data, local);
+  const unknown = fieldsNewerThan('products', source.schemaVersion);
   const liveLocalProducts = local.products.filter((p) => p.deletedAt === null);
   const byId = new Map(liveLocalProducts.map((p) => [p.id, p]));
   const byBarcode = new Map(liveLocalProducts.flatMap((p) => (p.barcode === null ? [] : [[p.barcode, p] as const])));
@@ -377,7 +461,7 @@ function classify(source: ImportSource, local: ImportData): Classified {
         })),
         tombstones: [],
         localOnly: [],
-        detailsDiffer: deletedLocal !== null && !productFieldsEqual(source.kind, deletedLocal, mapped),
+        detailsDiffer: deletedLocal !== null && !productFieldsEqual(source.kind, deletedLocal, mapped, unknown),
         quantitiesDiffer: deletedLocal !== null,
         // Deleted on this phone: a conflict the rule decides, not "New" (m7).
         klass: deletedLocal === null ? 'new' : 'conflict',
@@ -427,7 +511,7 @@ function classify(source: ImportSource, local: ImportData): Classified {
           p.local === null ||
           batchDiffers(p.imported, p.local, maps.locations.get(p.imported.locationId) ?? p.imported.locationId),
       );
-    const detailsDiffer = !productFieldsEqual(source.kind, lp, mapped);
+    const detailsDiffer = !productFieldsEqual(source.kind, lp, mapped, unknown);
     entries.push({
       imported,
       mapped,
@@ -462,9 +546,20 @@ export function classifyImport(
     conflicts: [],
     restoresSettings: source.kind === 'json' && isEmptyDevice(local),
   };
+  const unknown = fieldsNewerThan('products', source.schemaVersion);
   if (!preview.restoresSettings) {
-    const bags = locationMerge(source, local).bagSettings;
+    const locMerge = locationMerge(source, local);
+    const bags = locMerge.bagSettings;
     if (bags.length > 0) preview.bagSettings = bags.map((l) => ({ locationId: l.id, name: l.name, nameKey: l.nameKey }));
+    // Owner decision, 27 Nov 2026: say so when an older file would have reset bag or label-check settings.
+    const keptProduct = entries.some((e) => {
+      if (e.deletedLocal !== null) return keepsSomething(e.mapped, e.deletedLocal, unknown);
+      return (
+        e.local !== null && !e.deletes && e.detailsDiffer && later(e.imported.updatedAt, e.local.updatedAt) &&
+        keepsSomething(e.mapped, e.local, unknown)
+      );
+    });
+    if (locMerge.keptBags.length > 0 || keptProduct) preview.keepsNewerFields = true;
   }
   for (const e of entries) {
     const here = e.local ?? e.deletedLocal;
@@ -504,6 +599,8 @@ export function buildImportPlan(
   const batchWrites: MergeWrite[] = [];
   const counts: ImportCounts = { added: 0, updated: 0, skipped: 0 };
   const fields = source.kind === 'csv' ? CSV_PRODUCT_FIELDS : PRODUCT_FIELDS;
+  // Fields an older file predates keep this phone's value (FIELDS_SINCE, keepLocalProduct).
+  const unknownProductFields = fieldsNewerThan('products', source.schemaVersion);
 
   for (const c of maps.newCategories) writes.push({ table: 'categories', record: c, op: 'put' });
   for (const l of maps.newLocations) writes.push({ table: 'locations', record: l, op: 'put' });
@@ -568,7 +665,12 @@ export function buildImportPlan(
         continue;
       }
       productIdOf.set(e.imported.id, gone.id);
-      productWrites.push({ table: 'products', record: { ...e.mapped, id: gone.id, deletedAt: null }, op: 'put' });
+      // Both rules: the deleted row's label-check fields stay when the file predates them.
+      productWrites.push({
+        table: 'products',
+        record: keepLocalProduct({ ...e.mapped, id: gone.id, deletedAt: null }, gone, unknownProductFields),
+        op: 'put',
+      });
       for (const pair of e.pairs) {
         if (localDeletionWins(pair)) continue;
         const row = insertBatch(pair.imported, gone.id, true);
@@ -598,14 +700,19 @@ export function buildImportPlan(
     }
 
     let wrote = false;
-    // Product fields: the side with the later updatedAt wins as a whole row (Keep newest); local kept (Keep both).
+    // Product fields: the side with the later updatedAt wins as a whole row (Keep newest), except the
+    // fields an older file predates, which stay as they are here; local kept (Keep both).
     if (rule === 'keepNewest' && e.detailsDiffer && e.imported.updatedAt > lp.updatedAt) {
       const picked: Record<string, unknown> = {};
       for (const f of fields) picked[f] = e.mapped[f];
       // A barcode held by another live product here is not taken over (barcodes are unique).
       const holder = e.mapped.barcode === null ? undefined : liveLocalBarcodes.get(e.mapped.barcode);
       if (holder !== undefined && holder !== lp.id) picked.barcode = lp.barcode;
-      productWrites.push({ table: 'products', record: { ...lp, ...picked } as Product, op: 'put' });
+      productWrites.push({
+        table: 'products',
+        record: keepLocalProduct({ ...lp, ...picked } as Product, lp, unknownProductFields),
+        op: 'put',
+      });
       wrote = true;
     }
 
