@@ -1,12 +1,12 @@
-# Add essentials (pending approval)
+# Add essentials
 
-Status: design for owner approval, 27 Nov 2026. Nothing here is built. A build task
-follows once the owner has answered the questions in E 16.
+Status: approved by the owner on 27 Nov 2026 ("approve add essentials"), with the
+recommended answer to every question in E 16. Built on the `add-essentials` branch.
 
 Owner request, 27 Nov 2026: "the add essentials flow should also be better. I should
 be able to click add essentials, chose what essential I'm adding a follow the flow".
 
-Canvas: row **"Add essentials (pending approval)"**, artboards 75 to 90, on
+Canvas: row **"Add essentials"**, artboards 75 to 90, on
 <https://claude.ai/artifact/Uu8PcFz7djYTs8wFDxzErQ>. Dark by default; every artboard
 has the usual `theme` tweak.
 
@@ -617,9 +617,15 @@ pseudo-locale and `?lang=de` overflow check at 360 px; screenshots of artboards 
 - Sync, sharing, accounts.
 - Moving an item into a bag from the picker. The move sheet of G 5 already exists.
 
-## E 16. Open questions for the owner
+## E 16. Questions for the owner (answered)
 
 Each has a recommendation; the canvas shows the recommended answer.
+
+**Answered 27 Nov 2026:** the owner approved the design ("approve add essentials")
+and took the recommended answer for all twelve: 1 yes; 2 yes, the button opens the
+picker and creates no placeholders; 3 keep; 4 yes; 5 as drawn; 6 shown last, leading
+to Scan; 7 keep; 8 a separate task later (not built here); 9 on, never automatic;
+10 line icons for now; 11 no new unit; 12 no.
 
 1. **Dashboard wording.** The row changes from "10 essentials missing" to "Add 10
    missing essentials". *Recommend: yes.* It matches "Add 17.5 L of water" above it
