@@ -16,6 +16,7 @@
 // fr-FR, de-DE; the others are the app's own codes).
 //
 // Usage:  node scripts/store-screenshots.mjs [--no-build] [--lang=en,de] [--platform=ios,android]
+//   --check-captions only checks that every caption fits in two lines, then stops.
 //   --lang takes app language codes. PW_CHROMIUM_PATH selects the browser; STORE_SHOTS_PORT the
 //   preview port (default 4184).
 // Fonts: Japanese and Chinese need Noto Sans CJK installed (Debian/Ubuntu: fonts-noto-cjk and
@@ -233,11 +234,14 @@ const fontCyrillic = readFileSync(join(root, 'public/fonts/inter-cyrillic-wght.w
   'base64',
 );
 
-/** Lays the screen out under its caption on the store canvas and returns an opaque PNG. */
+/**
+ * Lays the screen out under its caption on the store canvas and returns an opaque PNG. Without a
+ * `shot` it only measures the caption and returns how many lines it takes.
+ */
 async function compose(browser, platform, language, caption, shot) {
   const spec = PLATFORMS[platform];
   const { width, height } = spec.canvas;
-  const image = decodePng(shot);
+  const image = shot ? decodePng(shot) : spec.viewport;
   const shotHeight = Math.round((image.height * spec.shotWidth) / image.width);
   const band = height - shotHeight - spec.bottom;
   const page = await browser.newPage({ viewport: spec.canvas, deviceScaleFactor: 1 });
@@ -257,17 +261,21 @@ async function compose(browser, platform, language, caption, shot) {
       border-radius: ${spec.radius}px; box-shadow: 0 0 0 2px rgba(255,255,255,.14), 0 30px 80px rgba(4,30,25,.45); }
   </style></head><body>
     <div class="band"><h1></h1></div>
-    <img src="data:image/png;base64,${shot.toString('base64')}" alt="">
+    ${shot ? `<img src="data:image/png;base64,${shot.toString('base64')}" alt="">` : ''}
   </body></html>`);
   await page.locator('h1').evaluate((node, text) => (node.textContent = text), caption);
   await page.evaluate(async () => {
     await document.fonts.ready;
-    await document.querySelector('img').decode();
+    await document.querySelector('img')?.decode();
   });
   const lines = await page.locator('h1').evaluate((node) => {
     const style = getComputedStyle(node);
     return Math.round(node.getBoundingClientRect().height / parseFloat(style.lineHeight));
   });
+  if (!shot) {
+    await page.close();
+    return lines;
+  }
   if (lines > 2) throw new Error(`caption is ${lines} lines, shorten it: "${caption}"`);
   const png = decodePng(await page.screenshot());
   await page.close();
@@ -320,6 +328,21 @@ try {
   const browser = await chromium.launch({
     executablePath: process.env.PW_CHROMIUM_PATH || undefined,
   });
+  // Every caption must fit in two lines on every canvas: checked before anything is captured.
+  const tooLong = [];
+  for (const platform of platforms) {
+    for (const language of languages) {
+      for (const screen of SCREENS) {
+        const caption = CAPTIONS[language.code][screen.name];
+        const lines = await compose(browser, platform, language, caption);
+        if (lines > 2) tooLong.push(`${platform} ${language.code} ${screen.name}: ${lines} lines`);
+      }
+    }
+  }
+  if (tooLong.length > 0) {
+    throw new Error(`captions longer than two lines (store-captions.json):\n${tooLong.join('\n')}`);
+  }
+  if (args['check-captions']) process.exit(0);
   for (const platform of platforms) {
     for (const language of languages) {
       const outDir = join(outRoot, platform, language.folder);

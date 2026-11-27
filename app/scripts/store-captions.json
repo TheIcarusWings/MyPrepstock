@@ -38,7 +38,7 @@
     "expiring": "Sieh, was als Nächstes abläuft",
     "item": "Jede Charge mit Ort und Ablaufdatum",
     "goBag": "Ein Notfallrucksack für 72 Stunden",
-    "privacy": "Ohne Konto. Ohne Tracking.\nFunktioniert offline."
+    "privacy": "Kein Konto. Kein Tracking.\nFunktioniert offline."
   },
   "it": {
     "dashboard": "Scopri per quanti giorni sei coperto",
@@ -46,7 +46,7 @@
     "expiring": "Guarda cosa scade per primo",
     "item": "Ogni lotto, con posizione e scadenza",
     "goBag": "Uno zaino di emergenza per 72 ore",
-    "privacy": "Senza account. Senza tracciamento.\nFunziona offline."
+    "privacy": "Funziona offline, senza\naccount né tracciamento."
   },
   "pl": {
     "dashboard": "Sprawdź, na ile dni wystarczą zapasy",
