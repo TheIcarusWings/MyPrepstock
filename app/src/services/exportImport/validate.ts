@@ -12,7 +12,7 @@ import { EXPORT_SCHEMA } from './schema';
 import type { ImportError, ImportErrorDetail } from './types';
 
 export type ParsedBackup =
-  | { ok: true; file: ExportFileV1 }
+  | { ok: true; file: ExportFileV1; fromSchemaVersion: number }
   | { ok: false; error: ImportError; detail?: ImportErrorDetail };
 
 // eslint-disable-next-line no-control-regex
@@ -97,5 +97,5 @@ export function parseJsonBackup(text: string): ParsedBackup {
     const issue = validateSchema(EXPORT_SCHEMA, parsed.file);
     if (issue) return { ok: false, error: 'invalid', detail: detailOf(issue) };
   }
-  return { ok: true, file: parsed.file };
+  return { ok: true, file: parsed.file, fromSchemaVersion: parsed.fromSchemaVersion };
 }

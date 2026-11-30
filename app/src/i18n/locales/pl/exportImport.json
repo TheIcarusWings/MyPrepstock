@@ -64,7 +64,8 @@
       "restore": "Przywróć z tej kopii",
       "importing": "Importowanie…"
     },
-    "bagSettings": "Ustawienia plecaka „{bag}” pochodzą z pliku."
+    "bagSettings": "Ustawienia plecaka „{bag}” pochodzą z pliku.",
+    "keepsNewerFields": "Ten plik utworzyła starsza wersja MyPrepstock, więc ustawienia plecaków ewakuacyjnych i sprawdzone dane z opakowań na tym telefonie zostają bez zmian."
   },
   "result": {
     "done": "Zaimportowano: nowe {added}, zaktualizowane {updated}.",
