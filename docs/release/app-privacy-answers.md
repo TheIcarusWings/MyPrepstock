@@ -27,7 +27,8 @@ the transmitted request in real time." Data processed only on the device is not 
 | What the app does | Leaves the device? | Collected? |
 |---|---|---|
 | Inventory, household, settings, reminders, the automatic safety copy | No. Stored on the device only (IndexedDB and the app's own files). The safety copy is part of the user's own iPhone backup, controlled by the user and Apple, never by us. | No |
-| Camera | No. Frames are decoded on the device to read the barcode; no image is stored or sent. | No |
+| Camera | No. Frames are decoded on the device to read the barcode; "Read from label" reads a still photo on the device (Apple Vision on iPhone) and drops it straight after. No image is stored or sent. | No |
+| Label reading data (§15 N2, ADR-0009) | Only on iPhone for a label language Apple Vision lacks: a one-time `GET` of static engine and language files from our own web origin (app.myprepstock.com). No query, no identifier, no user data; the request carries only what any HTTPS request does. | No: nothing about the user is transmitted, and we keep nothing (static hosting logs only, as for the PWA) |
 | Notifications | No. Local notifications scheduled on the device; no push service, no device token. | No |
 | Export file, CSV, printable sheet | Only where the user sends it with the share sheet. A user action to a destination of their choice, not a transfer to us. | No |
 | Tips (In-App Purchase) | Processed by Apple through StoreKit. We receive no personal data, run no receipt server and store nothing. Apple's own processing is covered by Apple, not by this label. | No |
@@ -53,7 +54,12 @@ This matches the research note ([`../plan/research-2026-11.md`](../plan/research
 an optional lookup that sends a barcode, the app's language and its User-Agent, with no identifiers and no logging
 by us, is "Data Not Collected".
 
-**Caveat:** these answers are only true while §15.1 has a single entry. If analytics, crash
+Re-checked on 27 Nov 2026 for "Read from label" (ADR-0009): the answer stays **Data Not Collected**.
+The photo never leaves the device, and the only new request is a static file download from our own
+origin that carries no user data.
+
+**Caveat:** these answers are only true while §15.1 lists only these entries (N1, and N2's static
+files). If analytics, crash
 reporting, remote configuration, sync, accounts, an Android-style donation link on iOS, or any new
 network call is ever added, the answers change and must be redone before that build is submitted.
 Crash reports collected by Apple itself (TestFlight and "Share with App Developers") are Apple's,
