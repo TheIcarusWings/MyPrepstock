@@ -1689,7 +1689,7 @@ Rules:
 2. **Frame.** The panel is CSS on the `<img>` (`.mp-slot--photo`): the same rounded square as the drawings (15 % corner, `#DBEAE4` light, `#1F3D35` dark), with a soft light behind the object so the pine-green gear separates from the dark panel. No text, logos or faces in any image.
 3. **Markup.** `<img>` with `src` (320), `srcset` in `w` units, `sizes` equal to the slot edge (240, 160, 96, 72 or 56 px), `width` and `height` set, `decoding="async"`, and `loading="lazy"` for the tile sizes. The photograph is a square as tall as the slot, so the layout is the same as with the drawing.
 4. **Offline.** The files are Vite assets (hashed, never inlined, never remote) and are in the PWA precache; nothing is fetched from the network. `tests/e2e/photos.spec.ts` checks it.
-5. **Budget.** All photograph files together ≤ **300 KB**, each ≤ 60 KB; `npm run check:illustrations` checks names, sizes and the budget. The PWA precache budget was raised to 4.5 MB for them (§18.1).
+5. **Budget.** All photograph files together ≤ **300 KB**, each ≤ 60 KB; `npm run check:illustrations` checks names, sizes and the budget. The PWA precache budget was raised to 4.5 MB for them, and later to 5 MB (§18.1).
 6. **Licence.** The photographs are AI-generated, so they are not GPL: they are **generated third-party assets**. The record (tool, date, prompt source, the owner-confirmed terms, the processing of each file) is `ui/illustrations/photo-assets/NOTICE.txt`; Settings > About lists them with the third-party licences (`scripts/licenses.mjs`). A new image needs the same record before it ships.
 
 ---
@@ -1973,7 +1973,7 @@ frame-ancestors 'none'
 | Lazy chunk: pdfmake + fonts | loaded only when a PDF is built |
 | Illustrations | ≤ 300 KB total (§13.5) |
 | Fonts (Inter variable: latin, latin-ext and the lazy Cyrillic cut) | ≤ 120 KB (T31: 80 KB) |
-| PWA precache total | ≤ 4.5 MB (4608 KB; raised from 4 MB on 25 Nov 2026 for the hero photographs, §13.6) |
+| PWA precache total | ≤ 5 MB (5120 KB; raised from 4.5 MB on 30 Nov 2026 for the essentials picker and the label-reading entry points, both needed offline; earlier raised from 4 MB on 25 Nov 2026 for the hero photographs, §13.6) |
 | Hero photographs | ≤ 300 KB total (§13.6) |
 | Cold start to interactive Dashboard, mid-range 2020 Android | ≤ 2.5 s |
 | Cold start, iPhone from the last five years | ≤ 1.5 s |
