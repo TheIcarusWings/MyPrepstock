@@ -270,6 +270,9 @@
       "listedAs": "标注为“{text}”"
     },
     "looksRight": "没问题",
+    "readLabel": "读取标签",
+    "readUnavailable": "读取标签需要下载一次，但这部手机目前没有网络。请先手动填写数字。",
+    "readTypeInstead": "改为手动填写",
     "skip": "暂时跳过",
     "foot": "点一下数字即可更正。更正保存在这部手机上，下次扫描这个条码时会用到。",
     "card": {

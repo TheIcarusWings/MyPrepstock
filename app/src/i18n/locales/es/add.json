@@ -270,6 +270,9 @@
       "listedAs": "aparece como «{text}»"
     },
     "looksRight": "Está bien",
+    "readLabel": "Leer la etiqueta",
+    "readUnavailable": "Leer etiquetas necesita una descarga única, y este teléfono no tiene conexión. Escribe los números por ahora.",
+    "readTypeInstead": "Escribirlo a mano",
     "skip": "Saltar por ahora",
     "foot": "Toca un número para corregirlo. Tu corrección se queda en este teléfono y se usa la próxima vez que escanees este código.",
     "card": {

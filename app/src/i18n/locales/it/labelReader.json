@@ -1,0 +1,138 @@
+{
+  "title": "Leggi l’etichetta",
+  "close": "Chiudi",
+  "back": "Indietro",
+  "typeInstead": "Scrivilo a mano",
+  "privacy": "Letto su questo telefono. La foto non viene salvata e non lo lascia mai.",
+  "download": {
+    "title": "Un solo download, poi funziona offline",
+    "body": "Per leggere le etichette, questo telefono ha bisogno dei dati di lettura per {languages}. Si scaricano una volta e restano sul telefono.",
+    "offlineTitle": "Serve internet una volta",
+    "offline": "I dati di lettura non sono ancora su questo telefono e non c’è connessione. Per ora scrivi i numeri, e leggi le etichette quando sarai di nuovo online.",
+    "sizeLabel": "Dimensione del download",
+    "size": "{size} MB",
+    "sentLabel": "Cosa viene inviato",
+    "sent": "Niente su di te o sulle tue scorte. È un semplice download di file da app.myprepstock.com.",
+    "photosLabel": "Le tue foto",
+    "photos": "Lette su questo telefono e cancellate subito dopo. Mai caricate.",
+    "action": "Scarica {size} MB",
+    "retry": "Riprova · {size} MB",
+    "progress": "Download in corso…",
+    "progressOf": "{done} di {total} MB",
+    "progressLabel": "Avanzamento del download",
+    "progressA11y": "Download in corso, {percent} per cento",
+    "done": "Scaricato. Ora le etichette si possono leggere offline.",
+    "cancel": "Annulla il download",
+    "failed": "Il download non è finito. Ciò che è già stato scaricato resta, quindi riprovando si riparte da lì."
+  },
+  "capture": {
+    "title": "Fotografa l’etichetta",
+    "guide": "Cornice guida. Inquadra al suo interno la tabella nutrizionale.",
+    "instruction": "Inquadra la tabella nutrizionale nella cornice",
+    "sub": "Includi il peso netto se è sullo stesso lato.",
+    "tip": {
+      "close": "Vicino e dritto",
+      "glare": "Niente riflessi",
+      "round": "Lattina tonda: tabella verso di te"
+    },
+    "error": "Non è stata scattata nessuna foto. Riprova.",
+    "torchOn": "Accendi la torcia",
+    "torchOff": "Spegni la torcia",
+    "shutter": "Scatta la foto",
+    "pick": "Scegli invece una foto da questo telefono",
+    "pickLabel": "Scegli una foto",
+    "denied": {
+      "title": "L’accesso alla fotocamera è disattivato",
+      "body": "Puoi comunque scegliere una foto dell’etichetta o scrivere i numeri."
+    },
+    "none": {
+      "title": "Nessuna fotocamera disponibile",
+      "body": "Scegli una foto dell’etichetta o scrivi i numeri."
+    },
+    "busy": {
+      "title": "La fotocamera è già in uso",
+      "body": "Un’altra app la sta usando. Scegli una foto dell’etichetta o scrivi i numeri."
+    }
+  },
+  "reading": {
+    "working": "Lettura… su questo telefono",
+    "slow": "Ci vuole più del solito.",
+    "cancel": "Annulla"
+  },
+  "result": {
+    "title": "Ecco cosa è stato letto",
+    "a11y": "Valori letti sull’etichetta",
+    "energy": "Energia",
+    "size": "Dimensione di uno",
+    "per100": "{kcal} kcal per 100 {basis}",
+    "perPack": "{kcal} kcal ciascuno",
+    "clear": "Letto chiaramente",
+    "clearKj": "Letto chiaramente · corrisponde a {kj} kJ",
+    "check": "Da controllare",
+    "reason": {
+      "faint": "Stampa sbiadita",
+      "kjMismatch": "kJ e kcal non corrispondono",
+      "twoWeights": "Trovati due pesi",
+      "noPer100": "Nessuna colonna per 100 g",
+      "guessed": "Manca la dicitura peso netto"
+    },
+    "notFound": "Non trovato",
+    "typeIt": "Scrivilo",
+    "photoNet": "Fotografa il peso netto",
+    "was": "prima {value}",
+    "edited": "Corretto da te",
+    "rowA11y": "{field}: {value}. {state}. Modifica",
+    "photo": "La tua foto dell’etichetta. {marks}",
+    "photoNone": "La tua foto dell’etichetta.",
+    "mark": "Segno {letter}: {value}.",
+    "pack": {
+      "title": "Una confezione da {n}",
+      "single": "Singoli · {each} ciascuno",
+      "whole": "Confezioni intere · {total} ciascuna"
+    },
+    "counts": "Conta come {value} ciascuno",
+    "use": "Usa questi valori",
+    "retake": "Rifai",
+    "deleted": "Letto su questo telefono. La foto viene cancellata quando lasci questa schermata.",
+    "edit": {
+      "energy": "Energia, kcal per 100 {basis}",
+      "energyPack": "Energia, kcal di ciascuno",
+      "size": "Dimensione di uno, come stampata",
+      "done": "Fatto",
+      "errorEnergy": "Scrivi un numero, per esempio 98.",
+      "errorSize": "Scrivi una dimensione come 400 g o 1,5 L."
+    }
+  },
+  "failed": {
+    "title": "Non è stato possibile leggere l’etichetta",
+    "body": {
+      "nothing": "In quella foto non è stato trovato nessun valore energetico né peso. Non è cambiato nulla e la foto è già stata cancellata.",
+      "timeout": "La lettura ha richiesto troppo tempo ed è stata fermata. Non è cambiato nulla e la foto è già stata cancellata.",
+      "engine": "La lettura non è riuscita ad avviarsi su questo telefono. Non è cambiato nulla e la foto è già stata cancellata."
+    },
+    "helpTitle": "Cosa aiuta di solito",
+    "closer": {
+      "title": "Avvicinati",
+      "line": "La tabella dovrebbe riempire quasi tutta la cornice"
+    },
+    "light": {
+      "title": "Cambia la luce",
+      "line": "Inclina le confezioni lucide per evitare i riflessi, o usa la torcia"
+    },
+    "side": {
+      "title": "Un lato alla volta",
+      "line": "Su una lattina tonda, gira la tabella verso la fotocamera"
+    },
+    "retry": "Riprova",
+    "skip": "Salta per ora",
+    "otherScript": "L’etichetta usa un altro alfabeto"
+  },
+  "script": {
+    "title": "Che alfabeto c’è sull’etichetta?",
+    "body": "Il telefono legge le etichette nella lingua dell’app e in inglese. Un altro alfabeto richiede i suoi dati di lettura, scaricati una volta.",
+    "latin": "Latino",
+    "cyrillic": "Cirillico",
+    "japanese": "Giapponese",
+    "chinese": "Cinese"
+  }
+}
