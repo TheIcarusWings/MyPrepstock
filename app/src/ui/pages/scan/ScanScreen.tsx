@@ -122,14 +122,15 @@ export function ScanScreen({
     };
   }, [platform]);
 
-  const deliver = useCallback(
-    (detection: ScanDetection) => {
-      setResult(detection);
-      const resume = () => setResult(null);
-      onDetected?.(detection, resume);
-    },
-    [onDetected],
-  );
+  // Read through a ref: a parent that re-renders with a new callback (its live queries arriving)
+  // must not restart the camera, which raced getUserMedia and left the camera idle.
+  const onDetectedRef = useRef(onDetected);
+  onDetectedRef.current = onDetected;
+  const deliver = useCallback((detection: ScanDetection) => {
+    setResult(detection);
+    const resume = () => setResult(null);
+    onDetectedRef.current?.(detection, resume);
+  }, []);
 
   // Open the camera while the screen is on screen and in front; release it otherwise.
   useEffect(() => {
