@@ -1,3 +1,3 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 /* Wird von iOS angezeigt, wenn die App zum ersten Mal die Kamera anfragt (Barcode-Scan). */
-"NSCameraUsageDescription" = "MyPrepstock verwendet die Kamera, um die Barcodes deiner Vorräte zu scannen. Die Bilder bleiben auf diesem Gerät.";
+"NSCameraUsageDescription" = "MyPrepstock verwendet die Kamera, um die Barcodes deiner Vorräte zu scannen und auf Wunsch das Etikett zu lesen. Die Bilder werden auf diesem Gerät gelesen und weder gespeichert noch gesendet.";

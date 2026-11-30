@@ -3,5 +3,5 @@
 <resources>
     <string name="app_name">MyPrepstock</string>
     <string name="title_activity_main">MyPrepstock</string>
-    <string name="camera_permission_rationale">O MyPrepstock usa a câmara para ler os códigos de barras dos seus mantimentos. As imagens ficam neste dispositivo.</string>
+    <string name="camera_permission_rationale">O MyPrepstock usa a câmara para ler os códigos de barras dos seus mantimentos e, quando pede, o rótulo. As imagens são lidas neste dispositivo e não são guardadas nem enviadas.</string>
 </resources>
