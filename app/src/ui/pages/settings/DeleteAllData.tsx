@@ -23,7 +23,7 @@ type Step = 'closed' | 'sheet' | 'alert';
 
 export function DeleteAllData() {
   const { t } = useTranslation(['settings', 'common']);
-  const { backup, notifications, platform } = useServices();
+  const { backup, notifications, platform, labelReader } = useServices();
   const ops = useOperations();
   const repos = useRepositories();
   const router = useIonRouter();
@@ -43,6 +43,7 @@ export function DeleteAllData() {
         backup,
         notifications,
         platform,
+        labelReader,
         deleteData: () => ops.deleteAllData({ languages: ENABLED_LANGUAGES }),
       });
       // The new first-run settings decide the language and the appearance. By now the gate may

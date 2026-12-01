@@ -1,0 +1,977 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* "Read from label" (docs/design/label-check.md §4; canvas artboards 51–53, 58, label.css). The
+   camera and the reading are on the dark scan ground in both themes; the download, result and
+   could-not-read screens follow the app theme. A value that needs a check sits on the calm straw
+   ground of the status ladder (--mp-b30*), with an icon and words, never colour alone. Sizes follow
+   --mp-px so large text grows the controls. */
+ion-modal.mp-read-modal {
+  --width: 100%;
+  --height: 100%;
+  --background: var(--mp-bg);
+}
+
+:root[data-layout] ion-modal.mp-read-modal--desk {
+  --width: min(560px, calc(100vw - 64px));
+  --height: min(820px, calc(100vh - 64px));
+  --border-radius: 16px;
+  --background: var(--mp-sheet);
+  --box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
+}
+
+.mp-read {
+  --read-dark: #0c1210;
+  --read-dark-raised: #2b3531;
+  --read-dark-ink: #fff;
+  --read-dark-ink2: #c5cec9;
+  --read-dark-label: #9faca6;
+
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--mp-bg);
+  color: var(--mp-ink);
+  overflow: hidden;
+}
+
+:root[data-layout] .mp-read-modal--desk .mp-read {
+  background: var(--mp-sheet);
+}
+
+.mp-read--dark,
+:root[data-layout] .mp-read-modal--desk .mp-read--dark {
+  background: var(--read-dark);
+  color: var(--read-dark-ink);
+}
+
+.mp-read__svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.mp-read__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- bar */
+.mp-read__bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: calc(env(safe-area-inset-top, 0px) + 4px) 4px 4px 8px;
+}
+
+.mp-read__bar-title {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: calc(15 * var(--mp-px));
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.mp-read__nav,
+.mp-read__icon {
+  min-height: 44px;
+  min-width: 44px;
+  border: 0;
+  background: none;
+  color: var(--mp-pine);
+  font: inherit;
+  font-size: calc(16 * var(--mp-px));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  padding: 0 6px;
+  border-radius: 10px;
+}
+
+.mp-read__nav {
+  max-width: 34%;
+}
+
+.mp-read__nav span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mp-read__nav-spacer {
+  width: 44px;
+  flex: none;
+}
+
+.mp-read--dark .mp-read__nav,
+.mp-read--dark .mp-read__icon {
+  color: var(--read-dark-ink);
+}
+
+.mp-read__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.mp-read__center {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mp-read__spinner {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid var(--mp-line);
+  border-top-color: var(--mp-pine);
+  animation: mp-read-spin 0.9s linear infinite;
+}
+
+.mp-read__spinner--light {
+  border-color: rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+}
+
+@keyframes mp-read-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mp-read__spinner {
+    animation-duration: 3s;
+  }
+}
+
+/* ---------------------------------------------------------------- shared page parts */
+.mp-read__page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 0 calc(env(safe-area-inset-bottom, 0px) + 16px);
+}
+
+.mp-read__lead {
+  padding: 16px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mp-read__badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mp-read__badge--quiet {
+  border-radius: 28px;
+  background: var(--mp-fill);
+  color: var(--mp-ink3);
+}
+
+.mp-read__h {
+  margin: 0;
+  font-size: calc(26 * var(--mp-px));
+  line-height: calc(32 * var(--mp-px));
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  outline: none;
+  overflow-wrap: anywhere;
+}
+
+.mp-read__h--result {
+  font-size: calc(22 * var(--mp-px));
+  line-height: calc(28 * var(--mp-px));
+  padding: 4px 16px 0;
+}
+
+.mp-read__p {
+  margin: 0;
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(21 * var(--mp-px));
+  color: var(--mp-ink2);
+  text-wrap: pretty;
+}
+
+.mp-read__sec {
+  margin: 8px 16px 0;
+  font-size: calc(13 * var(--mp-px));
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--mp-ink2);
+}
+
+.mp-read__group {
+  margin: 0 16px;
+  padding: 0;
+  list-style: none;
+  background: var(--mp-card);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.mp-read__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 16px;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--mp-line);
+  background: none;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+}
+
+.mp-read__row:first-child {
+  border-top: 0;
+}
+
+.mp-read__row dt,
+.mp-read__row > span:last-child {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mp-read__row dd {
+  margin: 0;
+}
+
+.mp-read__t {
+  font-size: calc(16 * var(--mp-px));
+  line-height: calc(21 * var(--mp-px));
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.mp-read__d {
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
+  color: var(--mp-ink2);
+  overflow-wrap: anywhere;
+}
+
+.mp-read__v {
+  font-size: calc(16 * var(--mp-px));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mp-read__ic {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.mp-read__note {
+  margin: 0 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--mp-b30b);
+  color: var(--mp-b30t);
+  font-size: calc(14 * var(--mp-px));
+  line-height: calc(19 * var(--mp-px));
+}
+
+.mp-read__note--dark {
+  margin: 4px 0 0;
+}
+
+.mp-read__actions {
+  margin-top: auto;
+  padding: 12px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mp-read__center-text {
+  text-align: center;
+}
+
+.mp-read__btn {
+  min-height: 50px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+  font: inherit;
+  font-size: calc(17 * var(--mp-px));
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 8px 18px;
+  text-align: center;
+}
+
+.mp-read__btn--tonal {
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+}
+
+.mp-read__btn--text {
+  background: none;
+  color: var(--mp-pine);
+  font-size: calc(15 * var(--mp-px));
+  font-weight: 500;
+  min-height: 44px;
+}
+
+.mp-read__btn--small {
+  min-height: 44px;
+  font-size: calc(15 * var(--mp-px));
+}
+
+.mp-read__btn--light {
+  background: var(--read-dark-raised);
+  color: var(--read-dark-ink);
+}
+
+.md .mp-read__btn {
+  border-radius: 24px;
+  min-height: 48px;
+  font-size: calc(15 * var(--mp-px));
+  font-weight: 500;
+}
+
+.mp-read__link {
+  align-self: center;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: calc(15 * var(--mp-px));
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 0 12px;
+}
+
+.mp-read__link--pine {
+  color: var(--mp-pine);
+}
+
+/* ---------------------------------------------------------------- download */
+.mp-read__progress {
+  margin: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mp-read__progress-text {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: calc(14 * var(--mp-px));
+  color: var(--mp-ink2);
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-read__meter {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--mp-track);
+  overflow: hidden;
+}
+
+.mp-read__meter i {
+  display: block;
+  height: 100%;
+  background: var(--mp-pine);
+  border-radius: 4px;
+}
+
+/* ---------------------------------------------------------------- capture */
+.mp-read__capture {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+}
+
+.mp-read__view {
+  position: relative;
+  flex: 1;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mp-read__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--read-dark);
+}
+
+.mp-read__view::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45));
+}
+
+.mp-read__guide {
+  position: relative;
+  z-index: 1;
+  width: min(318px, 82%);
+  aspect-ratio: 318 / 330;
+  max-height: 90%;
+  color: #fff;
+}
+
+.mp-read__corners {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.mp-read__blocked {
+  position: relative;
+  z-index: 1;
+  max-width: 320px;
+  padding: 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--read-dark-ink2);
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(21 * var(--mp-px));
+}
+
+.mp-read__blocked p {
+  margin: 0;
+}
+
+.mp-read__blocked-title {
+  color: var(--read-dark-ink);
+  font-weight: 600;
+  font-size: calc(17 * var(--mp-px));
+}
+
+.mp-read__hint {
+  padding: 12px 24px 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mp-read__hint p {
+  margin: 0;
+}
+
+.mp-read__hint-title {
+  font-size: calc(17 * var(--mp-px));
+  line-height: calc(22 * var(--mp-px));
+  font-weight: 600;
+}
+
+.mp-read__hint-body {
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
+  color: var(--read-dark-ink2);
+}
+
+.mp-read__tips {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+}
+
+.mp-read__tips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
+  color: var(--read-dark-ink2);
+}
+
+.mp-read__controls {
+  padding: 14px 24px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mp-read__round {
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  border: 0;
+  background: var(--read-dark-raised);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex: none;
+}
+
+.mp-read__round[aria-pressed='true'] {
+  background: #fff;
+  color: var(--read-dark);
+}
+
+.mp-read__round-spacer {
+  width: 56px;
+  flex: none;
+}
+
+.mp-read__shutter {
+  width: 76px;
+  height: 76px;
+  border-radius: 38px;
+  border: 4px solid #fff;
+  background: none;
+  padding: 4px;
+  display: flex;
+  cursor: pointer;
+  flex: none;
+}
+
+.mp-read__shutter span {
+  flex: 1;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.mp-read__shutter:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.mp-read__capture .mp-read__btn--light {
+  margin: 6px 24px 0;
+}
+
+.mp-read__privacy {
+  margin: 0;
+  padding: 0 32px;
+  text-align: center;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
+  color: var(--read-dark-ink2);
+}
+
+:focus-visible.mp-read__shutter,
+.mp-read--dark :focus-visible {
+  outline: 3px solid #7fd1bc;
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- reading */
+.mp-read__reading {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 16px calc(env(safe-area-inset-bottom, 0px) + 16px);
+  gap: 12px;
+}
+
+.mp-read__still {
+  position: relative;
+  flex: 1;
+  min-height: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--read-dark-raised);
+}
+
+.mp-read__still img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mp-read__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(12, 18, 16, 0.6);
+  text-align: center;
+  padding: 24px;
+}
+
+.mp-read__overlay p {
+  margin: 0;
+  color: var(--read-dark-ink2);
+}
+
+.mp-read__working {
+  margin: 0;
+  font-size: calc(17 * var(--mp-px));
+  font-weight: 600;
+  outline: none;
+}
+
+.mp-read__actions--dark {
+  padding: 0;
+  margin-top: 0;
+}
+
+/* ---------------------------------------------------------------- result */
+.mp-read__photo {
+  position: relative;
+  margin: 0 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #efeadc;
+  flex: none;
+  line-height: 0;
+}
+
+.mp-read__photo img {
+  display: block;
+  width: 100%;
+  max-height: 46vh;
+  object-fit: contain;
+}
+
+:root[data-layout] .mp-read__photo img {
+  max-height: 320px;
+}
+
+.mp-read__mark {
+  position: absolute;
+  border-radius: 4px;
+  outline: 2.5px solid #0f5c4d;
+  outline-offset: 1px;
+  background: rgba(191, 227, 216, 0.35);
+}
+
+.mp-read__mark--check {
+  outline-style: dashed;
+  outline-color: #6a4a00;
+  background: rgba(244, 210, 156, 0.4);
+}
+
+.mp-read__mark i {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: #14201c;
+  color: #fff;
+  font-size: 12px;
+  line-height: 20px;
+  font-weight: 700;
+  font-style: normal;
+  text-align: center;
+}
+
+.mp-read__card {
+  margin: 0 16px;
+  background: var(--mp-card);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.mp-read__res {
+  min-height: 68px;
+  padding: 10px 6px 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-top: 1px solid var(--mp-line);
+  background: none;
+  text-align: left;
+  width: 100%;
+  color: var(--mp-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.mp-read__res:first-child {
+  border-top: 0;
+}
+
+.mp-read__res--none {
+  cursor: default;
+  flex-wrap: wrap;
+  padding-right: 16px;
+}
+
+.mp-read__res-g {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mp-read__res-l {
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
+  font-weight: 600;
+  color: var(--mp-ink2);
+}
+
+.mp-read__res-v {
+  font-size: calc(22 * var(--mp-px));
+  line-height: calc(28 * var(--mp-px));
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.mp-read__res-none {
+  font-size: calc(16 * var(--mp-px));
+  color: var(--mp-ink2);
+}
+
+.mp-read__res-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mp-read__chip {
+  min-height: 44px;
+  border-radius: 22px;
+  border: 1.5px solid var(--mp-outline);
+  background: none;
+  color: var(--mp-pine);
+  font: inherit;
+  font-size: calc(14 * var(--mp-px));
+  font-weight: 600;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.mp-read__tag {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--mp-ink);
+  color: var(--mp-bg);
+  font-size: 13px;
+  line-height: 24px;
+  font-weight: 700;
+  text-align: center;
+  flex: none;
+}
+
+.mp-read__cf {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
+  font-weight: 600;
+  color: var(--mp-pined);
+}
+
+.mp-read__cf--check {
+  font-weight: 500;
+}
+
+.mp-read__badge-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: var(--mp-b30b);
+  color: var(--mp-b30t);
+  font-size: calc(12 * var(--mp-px));
+  font-weight: 700;
+}
+
+.mp-read__pen {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--mp-pine);
+  flex: none;
+}
+
+.mp-read__pack {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--mp-line);
+  padding: 10px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mp-read__pack legend {
+  float: left;
+  width: 100%;
+  padding: 0 0 4px;
+  font-size: calc(13 * var(--mp-px));
+  font-weight: 600;
+  color: var(--mp-ink2);
+}
+
+.mp-read__opt {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: calc(15 * var(--mp-px));
+  border-radius: 10px;
+  padding: 0 10px;
+  border: 1.5px solid var(--mp-line);
+  cursor: pointer;
+}
+
+.mp-read__opt.on {
+  border-color: var(--mp-pine);
+  font-weight: 600;
+}
+
+.mp-read__opt input {
+  accent-color: var(--mp-pine);
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+.mp-read__sum {
+  padding: 12px 16px;
+  border-top: 1px solid var(--mp-line);
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+  font-size: calc(16 * var(--mp-px));
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-read__edit {
+  border-top: 1px solid var(--mp-line);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mp-read__edit:first-child {
+  border-top: 0;
+}
+
+.mp-read__edit input {
+  height: 52px;
+  border-radius: 12px;
+  border: 1.5px solid var(--mp-pine);
+  background: var(--mp-bg);
+  color: var(--mp-ink);
+  font: inherit;
+  font-size: calc(22 * var(--mp-px));
+  font-weight: 700;
+  padding: 0 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mp-read__edit .mp-read__note {
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- alphabet */
+.mp-read__pick {
+  cursor: pointer;
+  justify-content: space-between;
+  min-height: 56px;
+}
+
+.mp-read__pick.on {
+  font-weight: 700;
+  box-shadow: inset 4px 0 0 var(--mp-pine);
+}
+
+.mp-read__sample {
+  color: var(--mp-ink2);
+  font-size: calc(15 * var(--mp-px));
+}
+
+/* ---------------------------------------------------------------- desktop */
+:root[data-layout] .mp-read-modal--desk .mp-read__bar {
+  padding-top: 8px;
+}
+
+:root[data-layout] .mp-read-modal--desk .mp-read__view {
+  min-height: 360px;
+}
+
+/* The test-flag camera stub shows its whole photo. */
+img.mp-read__video {
+  object-fit: contain;
+}

@@ -1,0 +1,9 @@
+{
+  "label-en-rice.png": { "kcalPer100": 351, "basis": "g", "net": 1000, "unit": "g", "count": 1 },
+  "label-en-rice-photo.png": { "kcalPer100": 351, "basis": "g", "net": 1000, "unit": "g", "count": 1 },
+  "label-pt-beans.png": { "kcalPer100": 98, "basis": "g", "net": 400, "unit": "g", "count": 1 },
+  "label-pt-beans-photo.png": { "kcalPer100": 98, "basis": "g", "net": 400, "unit": "g", "count": 1 },
+  "label-en-water.png": { "net": 1500, "unit": "ml", "count": 6 },
+  "label-en-water-photo.png": { "net": 1500, "unit": "ml", "count": 6 },
+  "label-blank.png": {}
+}

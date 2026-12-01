@@ -49,3 +49,24 @@ describe('production build', () => {
     expect(html).not.toContain(holder);
   });
 });
+
+describe('production build: the label reader (ADR-0009)', () => {
+  // tesseract.js's own option name only occurs in its API, which lives in ocrEngine-*.js.
+  const marker = 'workerBlobURL';
+
+  it('keeps tesseract.js out of every initial script, in the ocrEngine chunk only', () => {
+    const initial = initialScripts(html).map((p) => p.replace(/^\//, ''));
+    for (const path of initial) expect(readFileSync(join(out, path), 'utf-8'), path).not.toContain(marker);
+    const holders = [...files].filter(([, code]) => code.includes(marker)).map(([path]) => path);
+    expect(holders).toHaveLength(1);
+    expect(holders[0]).toMatch(/^assets\/ocrEngine-[\w-]+\.js$/);
+    expect(html).not.toContain(holders[0]!.replace(/^assets\//, ''));
+  });
+
+  it('never names a CDN for the engine, and leaves the reader out of the precache', () => {
+    for (const [path, code] of files) expect(code, path).not.toMatch(/cdn\.jsdelivr\.net\/npm\/tesseract|unpkg\.com/);
+    const sw = readFileSync(join(out, 'sw.js'), 'utf-8');
+    expect(sw).not.toMatch(/url:"(ocr\/|assets\/(ocrEngine|ocrReader|ReadLabelSheet|labelCamera|labelReader))/);
+    expect(sw).toContain('mp-ocr');
+  });
+});

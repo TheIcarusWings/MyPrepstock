@@ -1,0 +1,138 @@
+{
+  "title": "Etikett lesen",
+  "close": "Schließen",
+  "back": "Zurück",
+  "typeInstead": "Lieber eintippen",
+  "privacy": "Wird auf diesem Telefon gelesen. Das Foto wird nicht gespeichert und verlässt es nie.",
+  "download": {
+    "title": "Einmal herunterladen, dann geht es offline",
+    "body": "Um Etiketten zu lesen, braucht dieses Telefon die Lesedaten für {languages}. Sie werden einmal heruntergeladen und bleiben auf dem Telefon.",
+    "offlineTitle": "Einmal Internet nötig",
+    "offline": "Die Lesedaten sind noch nicht auf diesem Telefon, und es gibt keine Verbindung. Tippe die Zahlen vorerst ein und lies Etiketten, sobald du wieder online bist.",
+    "sizeLabel": "Downloadgröße",
+    "size": "{size} MB",
+    "sentLabel": "Was gesendet wird",
+    "sent": "Nichts über dich oder deinen Vorrat. Es ist ein einfacher Dateidownload von app.myprepstock.com.",
+    "photosLabel": "Deine Fotos",
+    "photos": "Werden auf diesem Telefon gelesen und gleich danach gelöscht. Nie hochgeladen.",
+    "action": "{size} MB herunterladen",
+    "retry": "Erneut versuchen · {size} MB",
+    "progress": "Wird heruntergeladen …",
+    "progressOf": "{done} von {total} MB",
+    "progressLabel": "Downloadfortschritt",
+    "progressA11y": "Wird heruntergeladen, {percent} Prozent",
+    "done": "Heruntergeladen. Etiketten lassen sich jetzt offline lesen.",
+    "cancel": "Download abbrechen",
+    "failed": "Der Download wurde nicht fertig. Was schon geladen ist, bleibt erhalten; ein neuer Versuch macht dort weiter."
+  },
+  "capture": {
+    "title": "Fotografiere das Etikett",
+    "guide": "Rahmen. Bring die Nährwerttabelle hinein.",
+    "instruction": "Bring die Nährwerttabelle in den Rahmen",
+    "sub": "Nimm das Nettogewicht mit, wenn es auf derselben Seite steht.",
+    "tip": {
+      "close": "Nah und gerade",
+      "glare": "Keine Spiegelung",
+      "round": "Runde Dose: Tabelle zu dir"
+    },
+    "error": "Es wurde kein Foto aufgenommen. Versuche es noch einmal.",
+    "torchOn": "Taschenlampe einschalten",
+    "torchOff": "Taschenlampe ausschalten",
+    "shutter": "Foto aufnehmen",
+    "pick": "Stattdessen ein Foto von diesem Telefon wählen",
+    "pickLabel": "Foto wählen",
+    "denied": {
+      "title": "Kamerazugriff ist aus",
+      "body": "Du kannst trotzdem ein Foto des Etiketts wählen oder die Zahlen eintippen."
+    },
+    "none": {
+      "title": "Keine Kamera vorhanden",
+      "body": "Wähle ein Foto des Etiketts oder tippe die Zahlen ein."
+    },
+    "busy": {
+      "title": "Die Kamera wird gerade benutzt",
+      "body": "Eine andere App nutzt sie. Wähle ein Foto des Etiketts oder tippe die Zahlen ein."
+    }
+  },
+  "reading": {
+    "working": "Wird gelesen … auf diesem Telefon",
+    "slow": "Das dauert länger als sonst.",
+    "cancel": "Abbrechen"
+  },
+  "result": {
+    "title": "Das wurde gelesen",
+    "a11y": "Vom Etikett gelesene Werte",
+    "energy": "Energie",
+    "size": "Größe pro Stück",
+    "per100": "{kcal} kcal pro 100 {basis}",
+    "perPack": "{kcal} kcal pro Stück",
+    "clear": "Klar gelesen",
+    "clearKj": "Klar gelesen · passt zu {kj} kJ",
+    "check": "Prüfen",
+    "reason": {
+      "faint": "Blasser Druck",
+      "kjMismatch": "kJ und kcal passen nicht zusammen",
+      "twoWeights": "Zwei Gewichte gefunden",
+      "noPer100": "Keine Spalte pro 100 g",
+      "guessed": "Kein Wort für Nettogewicht gefunden"
+    },
+    "notFound": "Nicht gefunden",
+    "typeIt": "Eintippen",
+    "photoNet": "Nettogewicht fotografieren",
+    "was": "vorher {value}",
+    "edited": "Von dir korrigiert",
+    "rowA11y": "{field}: {value}. {state}. Bearbeiten",
+    "photo": "Dein Foto des Etiketts. {marks}",
+    "photoNone": "Dein Foto des Etiketts.",
+    "mark": "Markiert {letter}: {value}.",
+    "pack": {
+      "title": "Eine Packung mit {n}",
+      "single": "Einzeln · je {each}",
+      "whole": "Ganze Packungen · je {total}"
+    },
+    "counts": "Zählt mit je {value}",
+    "use": "Diese Werte übernehmen",
+    "retake": "Neu aufnehmen",
+    "deleted": "Auf diesem Telefon gelesen. Das Foto wird gelöscht, wenn du diesen Bildschirm verlässt.",
+    "edit": {
+      "energy": "Energie, kcal pro 100 {basis}",
+      "energyPack": "Energie, kcal pro Stück",
+      "size": "Größe pro Stück, wie aufgedruckt",
+      "done": "Fertig",
+      "errorEnergy": "Gib eine Zahl ein, etwa 98.",
+      "errorSize": "Gib eine Größe wie 400 g oder 1,5 L ein."
+    }
+  },
+  "failed": {
+    "title": "Das Etikett konnte nicht gelesen werden",
+    "body": {
+      "nothing": "Auf diesem Foto wurde weder ein Energiewert noch ein Gewicht gefunden. Es wurde nichts geändert, und das Foto ist schon gelöscht.",
+      "timeout": "Das Lesen hat zu lange gedauert und wurde abgebrochen. Es wurde nichts geändert, und das Foto ist schon gelöscht.",
+      "engine": "Das Lesen konnte auf diesem Telefon nicht starten. Es wurde nichts geändert, und das Foto ist schon gelöscht."
+    },
+    "helpTitle": "Was meistens hilft",
+    "closer": {
+      "title": "Näher heran",
+      "line": "Die Tabelle sollte fast den ganzen Rahmen füllen"
+    },
+    "light": {
+      "title": "Anderes Licht",
+      "line": "Glänzende Packungen von der Spiegelung weg kippen oder die Taschenlampe nutzen"
+    },
+    "side": {
+      "title": "Eine Seite nach der anderen",
+      "line": "Bei einer runden Dose die Tabelle zur Kamera drehen"
+    },
+    "retry": "Erneut versuchen",
+    "skip": "Vorerst überspringen",
+    "otherScript": "Das Etikett nutzt eine andere Schrift"
+  },
+  "script": {
+    "title": "Welche Schrift steht auf dem Etikett?",
+    "body": "Das Telefon liest Etiketten in der App-Sprache und auf Englisch. Eine andere Schrift braucht eigene Lesedaten, die einmal heruntergeladen werden.",
+    "latin": "Lateinisch",
+    "cyrillic": "Kyrillisch",
+    "japanese": "Japanisch",
+    "chinese": "Chinesisch"
+  }
+}

@@ -7,7 +7,7 @@
   "cleanUrls": false,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/((?!assets/|icons/|fonts/)[^.]*)", "destination": "/index.html" }
+    { "source": "/((?!assets/|icons/|fonts/|ocr/)[^.]*)", "destination": "/index.html" }
   ],
   "headers": [
     {
@@ -30,6 +30,18 @@
     {
       "source": "/assets/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/ocr/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/ocr/(.*)\\.wasm",
+      "headers": [{ "key": "Content-Type", "value": "application/wasm" }]
+    },
+    {
+      "source": "/ocr/(.*)\\.gz",
+      "headers": [{ "key": "Content-Type", "value": "application/octet-stream" }]
     },
     {
       "source": "/assets/(.*)\\.wasm",

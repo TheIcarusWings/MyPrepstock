@@ -6,5 +6,5 @@
     <string name="package_name" translatable="false">com.myprepstock.app</string>
     <string name="custom_url_scheme" translatable="false">com.myprepstock.app</string>
     <!-- Why the app asks for the camera (same text as iOS NSCameraUsageDescription). -->
-    <string name="camera_permission_rationale">MyPrepstock uses the camera to scan barcodes on your supplies. Images stay on this device.</string>
+    <string name="camera_permission_rationale">MyPrepstock uses the camera to scan barcodes on your supplies and, when you ask, to read the label. Images are read on this device and are not stored or sent.</string>
 </resources>

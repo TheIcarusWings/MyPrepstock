@@ -1,0 +1,11 @@
+**
+!app/
+app/node_modules
+app/dist
+app/android
+app/ios
+app/test-results
+app/playwright-report
+!LICENSE
+!LICENSE-APPSTORE-EXCEPTION.md
+!selfhost/nginx/

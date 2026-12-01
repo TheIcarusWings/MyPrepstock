@@ -28,6 +28,12 @@ import {
   type FakePurchasesOptions,
 } from './purchases/purchases.fake';
 import { REPOSITORIES } from './runtime';
+import { createFakeLabelCamera } from './labelReader/labelCamera.fake';
+import {
+  createFakeLabelReader,
+  type FakeLabelReader,
+  type FakeLabelReaderOptions,
+} from './labelReader/labelReader.fake';
 import { createFakeScanner, type FakeScannerOptions } from './scanner/scanner.fake';
 import type { Services } from './types';
 
@@ -37,6 +43,7 @@ export interface FakeServices extends Services {
   http: FakeHttp;
   notificationBackend: FakeNotificationBackend;
   purchases: FakePurchases;
+  labelReader: FakeLabelReader;
 }
 
 export function createFakeServices(
@@ -46,6 +53,7 @@ export function createFakeServices(
     scanner?: FakeScannerOptions;
     notifications?: FakeNotificationOptions;
     purchases?: FakePurchasesOptions;
+    labelReader?: FakeLabelReaderOptions;
     /** Local wall-clock time; default: the fake clock's instant read as local `YYYY-MM-DDTHH:mm` (UTC). */
     time?: LocalTime;
   } = {},
@@ -94,6 +102,8 @@ export function createFakeServices(
       available: platform.capabilities.tips,
       ...options.purchases,
     }),
+    labelReader: createFakeLabelReader(options.labelReader),
+    labelCamera: createFakeLabelCamera(),
     files,
     http,
     notificationBackend,

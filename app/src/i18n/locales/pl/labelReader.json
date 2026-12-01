@@ -1,0 +1,138 @@
+{
+  "title": "Odczytaj etykietę",
+  "close": "Zamknij",
+  "back": "Wstecz",
+  "typeInstead": "Wpisz ręcznie",
+  "privacy": "Odczytywane na tym telefonie. Zdjęcie nie jest zapisywane i nigdy go nie opuszcza.",
+  "download": {
+    "title": "Jedno pobranie, potem działa offline",
+    "body": "Aby odczytywać etykiety, ten telefon potrzebuje danych do odczytu dla: {languages}. Pobierają się raz i zostają na telefonie.",
+    "offlineTitle": "Potrzebny internet jeden raz",
+    "offline": "Danych do odczytu nie ma jeszcze na tym telefonie, a nie ma połączenia. Na razie wpisz liczby, a etykiety odczytuj, gdy znów będziesz online.",
+    "sizeLabel": "Rozmiar pobierania",
+    "size": "{size} MB",
+    "sentLabel": "Co jest wysyłane",
+    "sent": "Nic o Tobie ani o Twoich zapasach. To zwykłe pobranie plików z app.myprepstock.com.",
+    "photosLabel": "Twoje zdjęcia",
+    "photos": "Odczytywane na tym telefonie i od razu usuwane. Nigdy nie są wysyłane.",
+    "action": "Pobierz {size} MB",
+    "retry": "Spróbuj ponownie · {size} MB",
+    "progress": "Pobieranie…",
+    "progressOf": "{done} z {total} MB",
+    "progressLabel": "Postęp pobierania",
+    "progressA11y": "Pobieranie, {percent} procent",
+    "done": "Pobrano. Etykiety można teraz odczytywać offline.",
+    "cancel": "Anuluj pobieranie",
+    "failed": "Pobieranie się nie skończyło. To, co już pobrano, zostaje, więc ponowna próba zacznie od tego miejsca."
+  },
+  "capture": {
+    "title": "Zrób zdjęcie etykiety",
+    "guide": "Ramka. Zmieść w niej tabelę wartości odżywczych.",
+    "instruction": "Zmieść tabelę wartości odżywczych w ramce",
+    "sub": "Uwzględnij masę netto, jeśli jest po tej samej stronie.",
+    "tip": {
+      "close": "Blisko i prosto",
+      "glare": "Bez odblasków",
+      "round": "Okrągła puszka: tabela do Ciebie"
+    },
+    "error": "Nie zrobiono zdjęcia. Spróbuj ponownie.",
+    "torchOn": "Włącz latarkę",
+    "torchOff": "Wyłącz latarkę",
+    "shutter": "Zrób zdjęcie",
+    "pick": "Wybierz zamiast tego zdjęcie z tego telefonu",
+    "pickLabel": "Wybierz zdjęcie",
+    "denied": {
+      "title": "Dostęp do aparatu jest wyłączony",
+      "body": "Nadal możesz wybrać zdjęcie etykiety albo wpisać liczby."
+    },
+    "none": {
+      "title": "Brak aparatu",
+      "body": "Wybierz zdjęcie etykiety albo wpisz liczby."
+    },
+    "busy": {
+      "title": "Aparat jest zajęty",
+      "body": "Używa go inna aplikacja. Wybierz zdjęcie etykiety albo wpisz liczby."
+    }
+  },
+  "reading": {
+    "working": "Odczytywanie… na tym telefonie",
+    "slow": "Trwa to dłużej niż zwykle.",
+    "cancel": "Anuluj"
+  },
+  "result": {
+    "title": "Oto, co odczytano",
+    "a11y": "Wartości odczytane z etykiety",
+    "energy": "Energia",
+    "size": "Rozmiar sztuki",
+    "per100": "{kcal} kcal na 100 {basis}",
+    "perPack": "{kcal} kcal na sztukę",
+    "clear": "Odczytane wyraźnie",
+    "clearKj": "Odczytane wyraźnie · zgadza się z {kj} kJ",
+    "check": "Sprawdź",
+    "reason": {
+      "faint": "Blady druk",
+      "kjMismatch": "kJ i kcal się nie zgadzają",
+      "twoWeights": "Znaleziono dwie wagi",
+      "noPer100": "Brak kolumny na 100 g",
+      "guessed": "Brak słowa „masa netto”"
+    },
+    "notFound": "Nie znaleziono",
+    "typeIt": "Wpisz",
+    "photoNet": "Sfotografuj masę netto",
+    "was": "było {value}",
+    "edited": "Poprawione przez Ciebie",
+    "rowA11y": "{field}: {value}. {state}. Edytuj",
+    "photo": "Twoje zdjęcie etykiety. {marks}",
+    "photoNone": "Twoje zdjęcie etykiety.",
+    "mark": "Oznaczono {letter}: {value}.",
+    "pack": {
+      "title": "Opakowanie zbiorcze: {n}",
+      "single": "Pojedyncze sztuki · po {each}",
+      "whole": "Całe opakowania · po {total}"
+    },
+    "counts": "Liczy się jako {value} na sztukę",
+    "use": "Użyj tych wartości",
+    "retake": "Powtórz",
+    "deleted": "Odczytane na tym telefonie. Zdjęcie zostanie usunięte, gdy opuścisz ten ekran.",
+    "edit": {
+      "energy": "Energia, kcal na 100 {basis}",
+      "energyPack": "Energia, kcal na sztukę",
+      "size": "Rozmiar sztuki, jak na etykiecie",
+      "done": "Gotowe",
+      "errorEnergy": "Wpisz liczbę, np. 98.",
+      "errorSize": "Wpisz rozmiar, np. 400 g lub 1,5 L."
+    }
+  },
+  "failed": {
+    "title": "Nie udało się odczytać etykiety",
+    "body": {
+      "nothing": "Na tym zdjęciu nie znaleziono ani wartości energetycznej, ani wagi. Nic nie zostało zmienione, a zdjęcie jest już usunięte.",
+      "timeout": "Odczyt trwał zbyt długo i został przerwany. Nic nie zostało zmienione, a zdjęcie jest już usunięte.",
+      "engine": "Odczytu nie udało się uruchomić na tym telefonie. Nic nie zostało zmienione, a zdjęcie jest już usunięte."
+    },
+    "helpTitle": "Co zwykle pomaga",
+    "closer": {
+      "title": "Podejdź bliżej",
+      "line": "Tabela powinna wypełniać prawie całą ramkę"
+    },
+    "light": {
+      "title": "Zmień światło",
+      "line": "Przechyl błyszczące opakowania od odblasku albo użyj latarki"
+    },
+    "side": {
+      "title": "Jedna strona naraz",
+      "line": "Na okrągłej puszce obróć tabelę w stronę aparatu"
+    },
+    "retry": "Spróbuj ponownie",
+    "skip": "Pomiń na razie",
+    "otherScript": "Etykieta używa innego alfabetu"
+  },
+  "script": {
+    "title": "Jaki alfabet jest na etykiecie?",
+    "body": "Telefon odczytuje etykiety w języku aplikacji i po angielsku. Inny alfabet potrzebuje własnych danych do odczytu, pobieranych raz.",
+    "latin": "Łaciński",
+    "cyrillic": "Cyrylica",
+    "japanese": "Japoński",
+    "chinese": "Chiński"
+  }
+}

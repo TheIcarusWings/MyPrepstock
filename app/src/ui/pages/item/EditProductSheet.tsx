@@ -131,6 +131,8 @@ export function EditProductSheet({
   onClose,
   onSaved,
   onOpenProduct,
+  stock,
+  onDelete,
   focus = null,
 }: {
   open: boolean;
@@ -143,6 +145,13 @@ export function EditProductSheet({
   onClose(): void;
   onSaved(): void;
   onOpenProduct(id: Id): void;
+  /** What "Delete item" says goes: the number of live batches and their quantity as text. */
+  stock: { batches: number; quantity: string };
+  /**
+   * "Delete" was confirmed. The sheet only asks: the screen closes it first, then deletes (a sheet
+   * that is torn down while open would leave the page behind it hidden from assistive technology).
+   */
+  onDelete(): void;
   /** The field to focus when the sheet opens ("Add the weight to count it"). */
   focus?: EditFocus | null;
 }) {
@@ -192,6 +201,8 @@ export function EditProductSheet({
               settings={settings}
               onSaved={onSaved}
               onOpenProduct={onOpenProduct}
+              stock={stock}
+              onDelete={onDelete}
             />
           )}
         </div>
@@ -210,6 +221,8 @@ function EditForm({
   settings,
   onSaved,
   onOpenProduct,
+  stock,
+  onDelete,
 }: {
   saveRef: MutableRefObject<(() => void) | null>;
   focus: EditFocus | null;
@@ -220,9 +233,15 @@ function EditForm({
   settings: Settings;
   onSaved(): void;
   onOpenProduct(id: Id): void;
+  stock: { batches: number; quantity: string };
+  onDelete(): void;
 }) {
   const { t } = useTranslation('item');
   const repositories = useRepositories();
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const keepRef = useRef<HTMLButtonElement>(null);
+  const deleteRef = useRef<HTMLButtonElement>(null);
+  const confirmRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const [form, setForm] = useState<Form>(() => toForm(product));
   const [errors, setErrors] = useState<Errors>({});
@@ -248,7 +267,39 @@ function EditForm({
     return () => clearTimeout(timer);
   }, [focus]);
 
+  const refocusDelete = useRef(false);
+  const cancelDelete = () => {
+    refocusDelete.current = true;
+    setConfirmDelete(false);
+  };
+  // The confirm opens on its safe choice, and Escape closes only the confirm (not the sheet);
+  // focus goes back to the button that opened it.
+  useEffect(() => {
+    if (!confirmDelete) return undefined;
+    keepRef.current?.focus();
+    const el = confirmRef.current;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      event.stopPropagation();
+      cancelDelete();
+    };
+    el?.addEventListener('keydown', onKey);
+    return () => el?.removeEventListener('keydown', onKey);
+  }, [confirmDelete]);
+  useEffect(() => {
+    if (confirmDelete || !refocusDelete.current) return;
+    refocusDelete.current = false;
+    deleteRef.current?.focus();
+  }, [confirmDelete]);
+
   const set = <K extends keyof Form>(key: K, value: Form[K]) => setForm((f) => ({ ...f, [key]: value }));
+
+  const removeItem = () => {
+    if (busy) return;
+    setBusy(true);
+    onDelete();
+  };
   const selfFilled = product.kind === 'waterContainer';
   const category = categories.find((c) => c.id === form.categoryId);
   const role = category?.role ?? 'other';
@@ -684,6 +735,51 @@ function EditForm({
         )}
       </Field>
 
+      {confirmDelete ? (
+        <div
+          ref={confirmRef}
+          className="mp-item__confirm"
+          role="alertdialog"
+          aria-labelledby="item-delete-confirm"
+          data-testid="item-delete-confirm"
+        >
+          <p id="item-delete-confirm">
+            {stock.batches > 0
+              ? t('editSheet.delete.confirm', { name: product.name, batches: stock.batches, quantity: stock.quantity })
+              : t('editSheet.delete.confirmEmpty', { name: product.name })}
+          </p>
+          <div className="mp-item__inline">
+            <button
+              type="button"
+              ref={keepRef}
+              className="mp-item__btn mp-item__btn--tonal mp-item__grow"
+              onClick={cancelDelete}
+              data-testid="item-delete-keep"
+            >
+              {t('editSheet.delete.keep')}
+            </button>
+            <button
+              type="button"
+              className="mp-item__btn mp-item__btn--danger mp-item__grow"
+              disabled={busy}
+              onClick={removeItem}
+              data-testid="item-delete-yes"
+            >
+              {t('editSheet.delete.yes')}
+            </button>
+          </div>
+        </div>
+      ) : (
+        <button
+          type="button"
+          ref={deleteRef}
+          className="mp-item__btn mp-item__btn--text mp-item__btn--danger-text"
+          onClick={() => setConfirmDelete(true)}
+          data-testid="item-delete"
+        >
+          {t('editSheet.delete.action')}
+        </button>
+      )}
     </form>
   );
 }

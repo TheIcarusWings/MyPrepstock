@@ -132,7 +132,7 @@ describe('Settings: the rows of the artboards', () => {
       'Off: every new barcode is named by hand',
     );
     expect(screen.getByTestId('privacy-text')).toHaveTextContent(
-      'Your inventory stays on this device. There is no account and no analytics. To look up a product name, the app sends Open Food Facts the barcode number, the app’s language, name and version, and the usual technical data of a web request. Never your inventory.',
+      'Your inventory stays on this device. There is no account and no analytics. To look up a product name, the app sends Open Food Facts the barcode number, the app’s language, name and version, and the usual technical data of a web request. Never your inventory. Labels are read on this phone; the photo is never kept or sent. The reading data is downloaded once from app.myprepstock.com, and nothing about you is sent.',
     );
     const page = screen.getByTestId('page-settings').textContent ?? '';
     expect(page).not.toMatch(/sync|coming soon|backup, coming/i);

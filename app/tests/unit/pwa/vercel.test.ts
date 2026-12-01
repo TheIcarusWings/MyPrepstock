@@ -89,6 +89,17 @@ describe('app/vercel.json', () => {
     expect(headersFor('/assets/zxing_reader-x1.wasm')['Content-Type']).toBe('application/wasm');
   });
 
+  it('serves the label reader files (versioned paths) as immutable, wasm typed, .gz as bytes', () => {
+    const wasm = '/ocr/engine-7.0.0-core-7.0.0/tesseract-core-simd-lstm.wasm';
+    const lang = '/ocr/lang-4.0.0_best_int/eng.traineddata.gz';
+    for (const path of [wasm, lang, '/ocr/engine-7.0.0-core-7.0.0/worker.min.js']) {
+      expect(headersFor(path)['Cache-Control'], path).toBe('public, max-age=31536000, immutable');
+      expect(rewritten(path), path).toBe(false);
+    }
+    expect(headersFor(wasm)['Content-Type']).toBe('application/wasm');
+    expect(headersFor(lang)['Content-Type']).toBe('application/octet-stream');
+  });
+
   it('rewrites client routes to index.html but never files', () => {
     expect(config.rewrites.every((r) => r.destination === '/index.html')).toBe(true);
     for (const path of ['/', '/inventory', '/item/12', '/settings/about']) {

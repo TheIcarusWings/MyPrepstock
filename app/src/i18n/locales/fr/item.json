@@ -184,7 +184,8 @@
     "removed": "Lot supprimé ({location})",
     "saveFailed": "Enregistrement impossible. Libérez de l’espace et réessayez.",
     "usedFrom": "{quantity} utilisé(s) du lot du {date}",
-    "joined": "Fusionné avec le lot existant, {location} ({date})"
+    "joined": "Fusionné avec le lot existant, {location} ({date})",
+    "deleted": "{name} supprimé"
   },
   "batchSheet": {
     "title": "Modifier le lot",
@@ -272,6 +273,13 @@
     "needsSize": {
       "mass": "Pour le compter, ajoutez plus haut le poids d’une unité, ou bien l’énergie d’une unité.",
       "volume": "Pour le compter, ajoutez plus haut le volume d’une unité, ou bien l’énergie d’une unité."
+    },
+    "delete": {
+      "action": "Supprimer l’article",
+      "confirm": "Supprimer {name} ? {batches, plural, one {Son lot ({quantity}) sortira} other {Ses # lots ({quantity}) sortiront}} de votre stock.",
+      "confirmEmpty": "Supprimer {name} ? Il n’a aucun lot : votre stock ne change pas.",
+      "yes": "Supprimer",
+      "keep": "Conserver"
     }
   },
   "batch": {

@@ -383,7 +383,7 @@ const pl: typeof en = {
 
   legal: {
     updated: 'Ostatnia aktualizacja',
-    updatedDate: '24 listopada 2026',
+    updatedDate: '27 listopada 2026',
     draft: 'Wersja robocza: ta polityka musi zostać sprawdzona przez właściciela projektu przed premierą.',
     back: 'Wróć do strony głównej',
   },
@@ -416,7 +416,7 @@ const pl: typeof en = {
           '<strong>Bez konta.</strong> Aplikacja nigdy nie prosi o imię, adres e-mail ani hasło.',
           '<strong>Bez analityki.</strong> Aplikacja nie zawiera kodu analitycznego, reklamowego ani śledzącego ani zewnętrznych SDK, które wysyłałyby dane z urządzenia.',
           '<strong>Powiadomienia są lokalne.</strong> Przypomnienia o terminach ważności i przeglądzie zapasów są planowane przez aplikację na Twoim urządzeniu. Nie przechodzą przez serwer push.',
-          '<strong>Aparat.</strong> Aparat służy wyłącznie do odczytu kodów kreskowych. Obrazy są przetwarzane na urządzeniu i nie są zapisywane ani wysyłane.',
+          '<strong>Aparat.</strong> Aparat służy wyłącznie do odczytu kodów kreskowych oraz, gdy o to poprosisz, energii i wagi z etykiety. Obrazy są przetwarzane na urządzeniu i nie są zapisywane ani wysyłane.',
           '<strong>Kopia bezpieczeństwa i kopie zapasowe urządzenia.</strong> Aplikacja trzyma automatyczną kopię bezpieczeństwa Twojego spisu w swojej prywatnej pamięci. Na iPhonie ta kopia jest zawarta w Twojej własnej kopii zapasowej iPhone’a (iCloud lub komputer), jeśli masz ją włączoną; ta kopia należy do Ciebie i jest obsługiwana przez Apple w ramach Twojego konta Apple, a nie przez nas. Na Androidzie kopia jest przenoszona tylko przez bezpośredni transfer z urządzenia na urządzenie na nowy telefon. Nigdy nie jest wysyłana do Google Drive ani do żadnej innej kopii w chmurze.',
           '<strong>Pliki eksportu.</strong> Gdy eksportujesz spis lub drukujesz kartkę ze spisem, plik jest tworzony na Twoim urządzeniu i trafia tylko tam, gdzie go wyślesz przez menu udostępniania.',
         ],
@@ -427,7 +427,7 @@ const pl: typeof en = {
           `Poza wczytywaniem własnych plików aplikacji webowej (zobacz „Aplikacja webowa” poniżej) to jedyne zapytanie sieciowe, jakie wykonuje aplikacja. Gdy zeskanujesz kod kreskowy, którego aplikacja jeszcze nie widziała, pyta <a href="${OFF}" rel="noopener">Open Food Facts</a> o nazwę produktu. To zapytanie zawiera numer kodu kreskowego, język, nazwę i wersję aplikacji oraz listę żądanych danych produktu (w aplikacjach na telefon nazwa i wersja są w identyfikatorze, który podaje też ogólny adres kontaktowy). Jak każde zapytanie internetowe, Twój adres IP i zwykłe dane techniczne docierają do ich serwerów; w aplikacji webowej obejmują one identyfikator Twojej przeglądarki i preferowane języki. Nie zawiera niczego o Twoim gospodarstwie domowym ani Twoim spisie.`,
           'Wyniki są zapisywane na Twoim urządzeniu, więc ten sam produkt nie jest wyszukiwany ponownie przez miesiące: kod kreskowy, którego Open Food Facts nie znał, jest sprawdzany znowu po 30 dniach, a znany produkt jest odświeżany, gdy zapisane dane mają 180 dni.',
           'Możesz wyłączyć wyszukiwanie produktów w ustawieniach aplikacji. Skanowanie nadal działa, a nowe produkty nazywasz ręcznie.',
-          '<strong>Aplikacja webowa.</strong> Jeśli używasz MyPrepstock w przeglądarce, jej pliki są wczytywane z app.myprepstock.com, hostowanej przez Vercel Inc. Jak każdy dostawca hostingu, Vercel otrzymuje dane techniczne tych zapytań, takie jak Twój adres IP, typ przeglądarki i godzina, oraz przechowuje logi serwera ze względów bezpieczeństwa i niezawodności. Twojego spisu nigdy w nich nie ma. Aplikacje na telefon nie wczytują niczego z Vercel.',
+          '<strong>Aplikacja webowa.</strong> Jeśli używasz MyPrepstock w przeglądarce, jej pliki są wczytywane z app.myprepstock.com, hostowanej przez Vercel Inc. Jak każdy dostawca hostingu, Vercel otrzymuje dane techniczne tych zapytań, takie jak Twój adres IP, typ przeglądarki i godzina, oraz przechowuje logi serwera ze względów bezpieczeństwa i niezawodności. Twojego spisu nigdy w nich nie ma. Poza tym aplikacje na telefon nie wczytują niczego z Vercel. Jedynym wyjątkiem są dane do „Odczytaj etykietę”: na Androidzie, a na iPhonie dla języka etykiety, którego nie zna wbudowany czytnik, pobierają się raz z app.myprepstock.com przy pierwszym odczycie etykiety. To pobranie jest zwykłym żądaniem plików i nie wysyła nic o Tobie ani o Twoich zapasach.',
           'Open Food Facts to niezależny projekt non-profit. Sposób, w jaki obsługuje zapytania, opisuje jego <a href="https://world.openfoodfacts.org/privacy" rel="noopener">polityka prywatności</a>.',
         ],
       },

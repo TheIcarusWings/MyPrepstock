@@ -1,3 +1,3 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 /* Mostrato da iOS quando l’app chiede la fotocamera per la prima volta (lettura dei codici a barre). */
-"NSCameraUsageDescription" = "MyPrepstock usa la fotocamera per leggere i codici a barre delle tue scorte. Le immagini restano su questo dispositivo.";
+"NSCameraUsageDescription" = "MyPrepstock usa la fotocamera per leggere i codici a barre delle tue scorte e, quando lo chiedi, l’etichetta. Le immagini vengono lette su questo dispositivo e non vengono salvate né inviate.";

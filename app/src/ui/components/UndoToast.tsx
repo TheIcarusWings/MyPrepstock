@@ -78,7 +78,7 @@ export function UndoToast({
 
   const toast = (
     <div className={`mp-toast-host mp-toast-host--${mode}`}>
-      <div className={`mp-toast mp-toast--${mode}`} role="status" data-testid="undo-toast">
+      <div className={`mp-toast mp-toast--${mode}`} role="status" aria-live="polite" data-testid="undo-toast">
         {mode === 'ios' && (
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" className="mp-toast__tick">
             <path d="m5 12.5 4.5 4.5L19 7.5" />

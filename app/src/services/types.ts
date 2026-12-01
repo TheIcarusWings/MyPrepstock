@@ -23,6 +23,7 @@ import type {
 import type { BackupService } from './backup/types';
 import type { NotificationScheduler } from './notifications/types';
 import type { ExportImportService } from './exportImport/types';
+import type { LabelCamera, LabelReaderService } from './labelReader/types';
 import type { LookupQueue, OffClient } from './off/types';
 import type { PdfService } from './pdf/types';
 import type { PurchasesService } from './purchases/types';
@@ -61,6 +62,10 @@ export interface Services extends BaseServices {
   pdf: PdfService;
   /** The iOS tip jar (§10.7); `available: false` elsewhere. */
   purchases: PurchasesService;
+  /** "Read from label" (ADR-0009): Apple Vision on iPhone, tesseract.js elsewhere; lazy. */
+  labelReader: LabelReaderService;
+  /** The still camera of "Read from label"; lazy. */
+  labelCamera: LabelCamera;
 }
 
 export type { Clock } from '../data/clock';
@@ -77,6 +82,8 @@ export type {
 } from './exportImport/types';
 export type { LookupQueue, OffClient } from './off/types';
 export type { NotificationScheduler } from './notifications/types';
+export type { LabelReaderService } from './labelReader/types';
+export type { LabelCamera, CameraSession } from './labelReader/types';
 export type { PdfService } from './pdf/types';
 export type {
   LoadProductsResult,

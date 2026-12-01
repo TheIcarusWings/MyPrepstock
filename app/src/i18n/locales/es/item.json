@@ -184,7 +184,8 @@
     "removed": "Lote de {location} quitado",
     "saveFailed": "No se pudo guardar. Libera espacio e inténtalo de nuevo.",
     "usedFrom": "Usado {quantity} del lote de {date}",
-    "joined": "Unido a tu lote de {location} ({date})"
+    "joined": "Unido a tu lote de {location} ({date})",
+    "deleted": "{name} eliminado"
   },
   "batchSheet": {
     "title": "Editar lote",
@@ -272,6 +273,13 @@
     "needsSize": {
       "mass": "Para contarlo, añade arriba el peso de uno, o bien la energía de uno.",
       "volume": "Para contarlo, añade arriba el volumen de uno, o bien la energía de uno."
+    },
+    "delete": {
+      "action": "Eliminar artículo",
+      "confirm": "¿Eliminar {name}? {batches, plural, one {Su lote ({quantity}) saldrá} other {Sus # lotes ({quantity}) saldrán}} de tus existencias.",
+      "confirmEmpty": "¿Eliminar {name}? No tiene lotes, así que tus existencias no cambian.",
+      "yes": "Eliminar",
+      "keep": "Conservar"
     }
   },
   "batch": {

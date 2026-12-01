@@ -13,6 +13,7 @@ import { initI18n, setLanguage } from '../../../i18n';
 import { addBatchPath } from '../../../routes';
 import { createFakeServices, type FakeServices } from '../../../services/services.fake';
 import { loadSample, setupData, type Harness } from '../../../test/dataHarness';
+import { DeletedItemToast } from '../../components/DeletedItemToast';
 import { ServicesProvider } from '../../hooks/useServices';
 import { setAppMode } from '../../theme/mode';
 import { ItemDetail } from './ItemDetail';
@@ -40,6 +41,7 @@ let services: FakeServices;
 const onBack = vi.fn();
 const onAddBatch = vi.fn();
 const onOpenProduct = vi.fn();
+const onDeleted = vi.fn();
 
 beforeAll(async () => {
   await initI18n('en');
@@ -55,6 +57,7 @@ beforeEach(async () => {
   onBack.mockReset();
   onAddBatch.mockReset();
   onOpenProduct.mockReset();
+  onDeleted.mockReset();
 });
 
 afterEach(async () => {
@@ -72,6 +75,7 @@ function open(productId: string, wrap: (children: ReactNode) => ReactNode = (c) 
           onBack={onBack}
           onAddBatch={onAddBatch}
           onOpenProduct={onOpenProduct}
+          onDeleted={onDeleted}
         />,
       )}
     </ServicesProvider>,
@@ -106,6 +110,7 @@ describe('header photo tile (docs/design/photo-tiles.md)', () => {
           onBack={onBack}
           onAddBatch={onAddBatch}
           onOpenProduct={onOpenProduct}
+          onDeleted={onDeleted}
           pane={{ closeLabel: 'Close' }}
         />
       </ServicesProvider>,
@@ -342,6 +347,85 @@ describe('Edit (§4.6, E4)', () => {
 // The owner's iPhone report (26 Nov 2026): "Tostas de trigo" (Continente, 5601312178866) with
 // 389 kcal per 100 g and no weight said "Not counted, add the kcal in Edit", and Edit "stayed in
 // edit mode always".
+describe('Delete item (owner report, 27 Nov 2026)', () => {
+  const openEdit = async (productId: string, name: string) => {
+    open(productId, (c) => (
+      <>
+        {c}
+        <DeletedItemToast />
+      </>
+    ));
+    await screen.findByRole('heading', { name });
+    fireEvent.click(screen.getByTestId('item-edit'));
+    return screen.findByTestId('item-delete');
+  };
+
+  it('the button is the last thing in the Edit sheet; the confirm says what goes, with the plural', async () => {
+    const del = await openEdit('p_agua15', 'Água mineral 1.5 L');
+    expect(del).toHaveTextContent('Delete item');
+    const form = screen.getByTestId('edit-sheet').querySelector('form');
+    expect(form?.lastElementChild).toBe(del);
+    fireEvent.click(del);
+    const confirm = screen.getByTestId('item-delete-confirm');
+    expect(confirm).toHaveAttribute('role', 'alertdialog');
+    expect(confirm).toHaveTextContent('Delete Água mineral 1.5 L? Its 2 batches (18 bottles) will leave your stock.');
+    expect(screen.getByTestId('item-delete-keep')).toHaveFocus();
+  });
+
+  it('one batch says "1 batch"; no batches says so and nothing is promised to leave', async () => {
+    const del = await openEdit('p_atum', 'Atum em azeite 120 g');
+    fireEvent.click(del);
+    expect(screen.getByTestId('item-delete-confirm')).toHaveTextContent('Its 1 batch (10 cans) will leave your stock.');
+    cleanup();
+    await dataOps.removeBatch('b_mel', 'use');
+    fireEvent.click(await openEdit('p_mel', 'Mel 500 g'));
+    expect(screen.getByTestId('item-delete-confirm')).toHaveTextContent('Delete Mel 500 g? It has no batches, so your stock does not change.');
+  });
+
+  it('Escape closes only the confirm and focus returns to the button; Keep does the same', async () => {
+    const del = await openEdit('p_atum', 'Atum em azeite 120 g');
+    fireEvent.click(del);
+    fireEvent.keyDown(screen.getByTestId('item-delete-keep'), { key: 'Escape' });
+    expect(screen.queryByTestId('item-delete-confirm')).toBeNull();
+    expect(screen.getByTestId('edit-sheet')).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByTestId('item-delete')).toHaveFocus());
+    fireEvent.click(screen.getByTestId('item-delete'));
+    fireEvent.click(screen.getByTestId('item-delete-keep'));
+    await waitFor(() => expect(screen.getByTestId('item-delete')).toHaveFocus());
+    expect((await services.repositories.products.get('p_atum'))?.deletedAt).toBeNull();
+    expect(onDeleted).not.toHaveBeenCalled();
+  });
+
+  it('Delete leaves quietly: no "not here" page, one toast "Deleted …" with Undo that brings it back', async () => {
+    fireEvent.click(await openEdit('p_atum', 'Atum em azeite 120 g'));
+    fireEvent.click(screen.getByTestId('item-delete-yes'));
+    await waitFor(() => expect(onDeleted).toHaveBeenCalledTimes(1));
+    expect(screen.queryByTestId('item-not-found')).toBeNull();
+    expect(screen.queryByText('This item is not here any more')).toBeNull();
+    expect((await liveBatches('p_atum')).length).toBe(0);
+    expect((await h.db.products.get('p_atum'))?.deletedAt).not.toBeNull();
+
+    const toast = await screen.findByTestId('undo-toast');
+    expect(screen.getAllByTestId('undo-toast')).toHaveLength(1);
+    expect(toast).toHaveAttribute('role', 'status');
+    expect(toast).toHaveAttribute('aria-live', 'polite');
+    expect(toast).toHaveTextContent('Deleted Atum em azeite 120 g');
+    fireEvent.click(within(toast).getByRole('button', { name: 'Undo' }));
+    await waitFor(() => expect(screen.queryByTestId('undo-toast')).toBeNull());
+    expect((await h.db.products.get('p_atum'))?.deletedAt).toBeNull();
+    expect((await liveBatches('p_atum')).map((b) => [b.id, b.quantity])).toEqual([['b_atum', 10]]);
+  });
+
+  it('a failed delete closes the sheet and says so; nothing is deleted and the screen stays', async () => {
+    fireEvent.click(await openEdit('p_atum', 'Atum em azeite 120 g'));
+    vi.spyOn(dataOps, 'deleteProduct').mockRejectedValueOnce(new Error('quota'));
+    fireEvent.click(screen.getByTestId('item-delete-yes'));
+    expect(await screen.findByText('Could not save. Free some space and try again.')).toBeInTheDocument();
+    expect(onDeleted).not.toHaveBeenCalled();
+    expect((await h.db.products.get('p_atum'))?.deletedAt).toBeNull();
+  });
+});
+
 describe('kcal per 100 g without a size (owner report, 26 Nov 2026)', () => {
   const K100 = 'Energy per 100 g or 100 ml (kcal)';
 

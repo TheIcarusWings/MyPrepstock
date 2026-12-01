@@ -41,11 +41,10 @@ export interface CheckCardProps {
   onChange(draft: LabelDraft, reason: CheckChange): void;
   /** R7 "Move to Food". */
   onEffect?(effect: FixEffect): void;
-  /**
-   * The place a later build puts its "Read from label" entry (§4.1). Nothing is rendered when it is
-   * not given: this build has no camera reading and shows no trace of it.
-   */
+  /** The "Read from label" entry under the card (§4.1, components/LabelCheck/ReadFromLabel). */
   readSlot?: ReactNode;
+  /** Opens the inline edit of a field from outside ("Type it instead" of the reader); bump `seq`. */
+  requestEdit?: { field: LabelField; seq: number } | null;
   disabled?: boolean;
 }
 
@@ -216,6 +215,13 @@ export function CheckCard(props: CheckCardProps) {
   const { t: tt } = useTranslation('add');
   const t = tt as unknown as Tf;
   const [editing, setEditing] = useState<LabelField | null>(null);
+  const requested = props.requestEdit ?? null;
+  useEffect(() => {
+    if (!requested) return;
+    // Energy is a food row only; any other request edits the size.
+    setEditing(requested.field === 'energy' && role !== 'food' ? 'size' : requested.field);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- a new request is a new `seq`
+  }, [requested?.seq]);
   const flags = useMemo(() => draftFlags(draft, role), [draft, role]);
   const flagOf = (field: LabelField) => flags.find((f) => f.field === field) ?? null;
   const unitWord = props.unit ? unitName(props.unit, 1) : unitName({ unit: 'unit', unitLabel: null }, 1);
