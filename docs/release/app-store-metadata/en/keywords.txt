@@ -1,1 +1,1 @@
-prepper,preparedness,pantry,stockpile,expiry,inventory,water,food,kit,barcode,rotation,first aid
+prepper,pantry,stockpile,expiry,inventory,water,food,kit,barcode,rotation,first aid,go bag

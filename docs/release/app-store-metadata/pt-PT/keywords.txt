@@ -1,1 +1,1 @@
-mantimentos,validade,despensa,inventário,água,comida,kit,código de barras,proteção civil,stock
+mochila,validade,despensa,inventário,água,comida,kit,código de barras,proteção civil,stock

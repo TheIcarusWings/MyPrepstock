@@ -38,8 +38,7 @@ website's language codes (`/es`, `/fr`, `/de`, `/it`, `/pl`, `/ru`, `/ja`, `/zh`
 
 `es-ES` to `zh-Hans` were written from the English text, following the app glossaries
 (`docs/i18n/glossary-*.md`: expiry words, "covered for X days", rotation, kit review and so on), not word
-for word. They say the same as the English and claim nothing more: in particular no go-bag mode, which
-is not built yet. The keywords are not translated word for word; they are what people in that market
+for word. They say the same as the English and claim nothing more. The keywords are not translated word for word; they are what people in that market
 search for. Every description says that the translations other than English and Portuguese are not
 reviewed by native speakers yet and that corrections are welcome ("community review welcome"; the
 same flag is `reviewed: false` in `app/src/domain/languages.ts`). Native review is still open.
@@ -67,7 +66,8 @@ on any problem.
 ## Fixed answers (all languages)
 
 - **Category:** primary **Utilities**, secondary **Lifestyle**.
-- **Price:** Free. In-App Purchases: the three tips of [`../app-store.md`](../app-store.md) section F.
+- **Price:** Free. In-App Purchases: the three tips of [`../app-store.md`](../app-store.md) section F
+  (v1). The sync subscriptions of section K come with the sync release, not v1.
 - **Copyright:** `2026 ` followed by your name as the App Store shows it as seller (owner's choice).
 - **Age rating:** see [`../app-store.md`](../app-store.md) section C, step 6. Expected result **4+**.
 - **App Privacy:** [`../app-privacy-answers.md`](../app-privacy-answers.md). Expected result
@@ -84,7 +84,9 @@ on any problem.
 - Every feature named must exist in the build being submitted (guideline 2.3.1). Re-read the
   description against the release notes (`CHANGELOG.md` once T26 adds it) before each release.
 - Keywords: pick words people search for in that market. Do not repeat the name or subtitle words
-  (Apple indexes them already) and do not use brand names. Never add the go-bag mode to any text until
-  it is built.
+  (Apple indexes them already) and do not use brand names.
+- **v1 texts say nothing about sync, plans or prices.** Paid sync is a later release (ADR-0011); its
+  wording and the subscription terms are added then (see [`../app-store.md`](../app-store.md) section K).
+  The app is still free in every v1 feature, and the tip jar stays.
 - Add a language here only when the app ships that language (see
   [`../app-store.md`](../app-store.md) section G).

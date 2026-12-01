@@ -1,1 +1,1 @@
-prepper,dispensa,scadenza,inventario,acqua,cibo,kit,codice a barre,pronto soccorso,provviste
+prepper,dispensa,scadenza,inventario,acqua,cibo,kit,codice a barre,pronto soccorso,zaino
