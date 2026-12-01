@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Builds the self-hosted image (selfhost/Dockerfile) for linux/amd64 and linux/arm64, smoke-tests
-# it, and on a version tag publishes it to GHCR (ADR-0012). Uses only the built-in GITHUB_TOKEN.
+# it, and publishes it to GHCR (ADR-0012) on a version tag, or on a manual run from main with
+# "publish" ticked (an image without a full app release). Uses only the built-in GITHUB_TOKEN.
 # The owner makes the GHCR package public once, after the first push (docs/selfhost/releasing.md).
 name: Self-hosted image
 
@@ -10,6 +11,11 @@ on:
   push:
     tags: ['v*.*.*']  # the same release tag as android-release.yml
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish ghcr.io/<owner>/myprepstock:<app/package.json version> (main only)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -32,16 +38,23 @@ jobs:
         run: selfhost/test/smoke.sh myprepstock:test
 
       - name: Version
-        if: startsWith(github.ref, 'refs/tags/v')
         id: v
         run: |
-          tag="${GITHUB_REF_NAME#v}"
           pkg="$(node -p "require('./app/package.json').version")"
-          if [ "$tag" != "$pkg" ]; then echo "tag v$tag does not match app/package.json $pkg"; exit 1; fi
-          echo "version=$tag" >> "$GITHUB_OUTPUT"
+          publish=false
+          if [ "${GITHUB_REF_TYPE}" = tag ]; then
+            tag="${GITHUB_REF_NAME#v}"
+            if [ "$tag" != "$pkg" ]; then echo "tag v$tag does not match app/package.json $pkg"; exit 1; fi
+            publish=true
+          elif [ "${{ github.event_name }}" = workflow_dispatch ] && [ "${{ inputs.publish }}" = true ]; then
+            if [ "${GITHUB_REF}" != refs/heads/main ]; then echo "publish only from main"; exit 1; fi
+            publish=true
+          fi
+          echo "version=$pkg" >> "$GITHUB_OUTPUT"
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
 
       - name: Log in to GHCR
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: steps.v.outputs.publish == 'true'
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
@@ -49,11 +62,13 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build and push (amd64 + arm64)
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: steps.v.outputs.publish == 'true'
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/myprepstock"
           docker buildx build --push --platform linux/amd64,linux/arm64 \
             --build-arg VERSION=${{ steps.v.outputs.version }} \
             -f selfhost/Dockerfile -t "$image:${{ steps.v.outputs.version }}" .
           echo "### Published" >> "$GITHUB_STEP_SUMMARY"
-          docker buildx imagetools inspect "$image:${{ steps.v.outputs.version }}" | head -3 >> "$GITHUB_STEP_SUMMARY"
+          digest="$(docker buildx imagetools inspect "$image:${{ steps.v.outputs.version }}" --format '{{json .Manifest.Digest}}' | tr -d '"')"
+          echo "\`$image:${{ steps.v.outputs.version }}@$digest\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "Next: \`selfhost/set-image.sh ${{ steps.v.outputs.version }} $digest\`" >> "$GITHUB_STEP_SUMMARY"

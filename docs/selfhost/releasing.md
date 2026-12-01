@@ -13,7 +13,12 @@ The image is `ghcr.io/theicaruswings/myprepstock:<version>`, for amd64 and arm64
 as the Android release. `.github/workflows/selfhost-image.yml` smoke-tests and pushes the image
 using the built-in `GITHUB_TOKEN`. The job summary shows the digest.
 
-**From the Mac, meanwhile:**
+**Image only, without an app release:** Actions → "Self-hosted image" → Run workflow on `main`,
+with **publish** ticked. It publishes `app/package.json`'s version and creates no tag and no
+GitHub Release. A later `v<version>` tag rebuilds and re-points the same tag. Manifests pinned by
+digest keep the image they were tested with, because GHCR keeps the old version untagged.
+
+**From the Mac:**
 
 ```sh
 # once: Docker Desktop with buildx; log in with a GitHub token that has write:packages
