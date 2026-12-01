@@ -1,6 +1,6 @@
 # Sync screens: design spec (task S7 of ADR-0010)
 
-**Status:** design for owner approval, 1 Dec 2026. Nothing here is built. Task S8 builds it once the owner approves the canvas row and answers the questions in Y 12.
+**Status:** approved by the owner on 1 Dec 2026 (canvas row "Sync between devices", artboards 91 to 128), with every recommendation in Y 12. Nothing here is built. Task S8 builds it after v1 is in the stores.
 
 **Basis.** [`../sync/spec.md`](../sync/spec.md) (accepted 1 Dec 2026, binding; rules `SYNC-n`, states `ST-n`), [ADR-0010](../adr/0010-sync.md) sections 1 and 11.1, [ADR-0011](../adr/0011-monetization.md) (plans, section 4, D5, D12, D13, D15, task 7), [`desktop-web.md`](desktop-web.md) (dialogs) and `CLAUDE.md`. Where this document and the sync spec differ, the sync spec wins and the difference is a bug in this document.
 
@@ -756,7 +756,9 @@ Each item is a test S8 must add. "Reachable" means a test can put the app in tha
 41. Accessibility: axe passes on every screen; the keyboard-only path completes turn-on, linking by text, restore by words and reset on desktop; focus returns to the opener after each dialog.
 42. No secret (words, code, household secret) appears in a URL, a log line, React state dumps, the share cache or a notification.
 
-## Y 12. Open questions for the owner
+## Y 12. Owner decisions (1 Dec 2026)
+
+The owner approved the design and every recommendation below. They are binding for S8.
 
 | # | Question | Recommendation |
 |---|---|---|
