@@ -4,9 +4,12 @@ export interface Budgets {
   fonts: number;
   precache: number;
   desktopChunkGzip: number;
+  ocrEngineGzip: number;
 }
 export const BUDGETS: Budgets;
 export function desktopChunks(files: string[]): string[];
+export function ocrEngineChunks(files: string[]): string[];
+export function ocrEngineFiles(ocrDir: string): { worker: number; core: number };
 export function initialScripts(html: string): string[];
 export function precacheUrls(swSource: string): string[];
 export function measure(distDir: string): {
@@ -15,6 +18,7 @@ export function measure(distDir: string): {
   precache: number;
   precacheEntries: number;
   desktopChunkGzip: number;
+  ocrEngineGzip: number;
 };
 export function check(
   distDir: string,

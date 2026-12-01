@@ -1,0 +1,138 @@
+{
+  "title": "读取标签",
+  "close": "关闭",
+  "back": "返回",
+  "typeInstead": "改为手动填写",
+  "privacy": "在这部手机上读取。照片不会保存，也不会离开手机。",
+  "download": {
+    "title": "下载一次，之后可离线使用",
+    "body": "要读取标签，这部手机需要{languages}的识别数据。只需下载一次，之后保存在手机上。",
+    "offlineTitle": "需要联网一次",
+    "offline": "这部手机上还没有识别数据，而且现在没有网络。请先手动填写数字，联网后再读取标签。",
+    "sizeLabel": "下载大小",
+    "size": "{size} MB",
+    "sentLabel": "会发送什么",
+    "sent": "不会发送任何关于你或你的物资的信息。这只是从 app.myprepstock.com 下载文件。",
+    "photosLabel": "你的照片",
+    "photos": "在这部手机上读取后立即删除，绝不上传。",
+    "action": "下载 {size} MB",
+    "retry": "重试 · {size} MB",
+    "progress": "正在下载…",
+    "progressOf": "{done} / {total} MB",
+    "progressLabel": "下载进度",
+    "progressA11y": "正在下载，百分之{percent}",
+    "done": "已下载。现在可以离线读取标签了。",
+    "cancel": "取消下载",
+    "failed": "下载没有完成。已下载的部分会保留，重试时会从那里继续。"
+  },
+  "capture": {
+    "title": "拍摄标签",
+    "guide": "取景框。请把营养成分表放进框内。",
+    "instruction": "把营养成分表放进框内",
+    "sub": "如果净含量在同一面，也一起拍进去。",
+    "tip": {
+      "close": "靠近并拍正",
+      "glare": "避免反光",
+      "round": "圆罐：让成分表朝向你"
+    },
+    "error": "没有拍到照片，请重试。",
+    "torchOn": "打开手电筒",
+    "torchOff": "关闭手电筒",
+    "shutter": "拍照",
+    "pick": "改为从这部手机选择照片",
+    "pickLabel": "选择照片",
+    "denied": {
+      "title": "相机权限已关闭",
+      "body": "你仍可以选择标签照片，或手动填写数字。"
+    },
+    "none": {
+      "title": "没有可用的相机",
+      "body": "请选择标签照片，或手动填写数字。"
+    },
+    "busy": {
+      "title": "相机正在使用中",
+      "body": "另一个应用正在使用相机。请选择标签照片，或手动填写数字。"
+    }
+  },
+  "reading": {
+    "working": "正在这部手机上读取…",
+    "slow": "比平时用时更长。",
+    "cancel": "取消"
+  },
+  "result": {
+    "title": "读取结果",
+    "a11y": "从标签读取的数值",
+    "energy": "能量",
+    "size": "每件规格",
+    "per100": "每100{basis} {kcal} kcal",
+    "perPack": "每件{kcal} kcal",
+    "clear": "读取清晰",
+    "clearKj": "读取清晰 · 与{kj} kJ一致",
+    "check": "请核对",
+    "reason": {
+      "faint": "印刷模糊",
+      "kjMismatch": "kJ和kcal对不上",
+      "twoWeights": "发现两个重量",
+      "noPer100": "没有每100g一栏",
+      "guessed": "未找到“净含量”字样"
+    },
+    "notFound": "未找到",
+    "typeIt": "填写",
+    "photoNet": "拍摄净含量",
+    "was": "原为{value}",
+    "edited": "已由你更正",
+    "rowA11y": "{field}：{value}。{state}。编辑",
+    "photo": "你拍的标签照片。{marks}",
+    "photoNone": "你拍的标签照片。",
+    "mark": "标记{letter}：{value}。",
+    "pack": {
+      "title": "{n}件装",
+      "single": "按单件 · 每件{each}",
+      "whole": "按整包 · 每包{total}"
+    },
+    "counts": "每件按{value}计",
+    "use": "使用这些数值",
+    "retake": "重拍",
+    "deleted": "在这部手机上读取。离开此页面时照片会被删除。",
+    "edit": {
+      "energy": "能量，每100{basis}的kcal",
+      "energyPack": "能量，每件的kcal",
+      "size": "每件规格（按包装所印）",
+      "done": "完成",
+      "errorEnergy": "请填写数字，例如98。",
+      "errorSize": "请填写规格，例如400g或1.5L。"
+    }
+  },
+  "failed": {
+    "title": "无法读取标签",
+    "body": {
+      "nothing": "这张照片里没有找到能量或重量。没有做任何更改，照片也已删除。",
+      "timeout": "读取用时过长，已停止。没有做任何更改，照片也已删除。",
+      "engine": "这部手机无法启动读取。没有做任何更改，照片也已删除。"
+    },
+    "helpTitle": "通常有帮助的做法",
+    "closer": {
+      "title": "靠近一些",
+      "line": "让成分表占满取景框的大部分"
+    },
+    "light": {
+      "title": "换个光线",
+      "line": "倾斜反光的包装避开反光，或打开手电筒"
+    },
+    "side": {
+      "title": "一次拍一面",
+      "line": "圆罐请把成分表转向相机"
+    },
+    "retry": "重试",
+    "skip": "暂时跳过",
+    "otherScript": "标签使用另一种文字"
+  },
+  "script": {
+    "title": "标签上是哪种文字？",
+    "body": "手机可读取应用语言和英文的标签。其他文字需要单独的识别数据，下载一次即可。",
+    "latin": "拉丁字母",
+    "cyrillic": "西里尔字母",
+    "japanese": "日文",
+    "chinese": "中文"
+  }
+}

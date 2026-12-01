@@ -1,16 +1,17 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // The size and energy of the item screen (docs/design/label-check.md §3.6, §3.7; canvas artboard
 // 55): the check card with where each number came from, inline edits that apply at once, "Looks
-// right" while the product is not checked, "Checked by you on …" afterwards, "Use the Open Food
+// right" while the product is not checked, "Read from label" (§4.1), "Checked by you on …" afterwards, "Use the Open Food
 // Facts values" when a correction replaced them, and a plain "Fix this on Open Food Facts" link
 // that opens the product page in the browser (owner decision 11: nothing is uploaded).
 // Additional permission for app-store distribution: see LICENSE-APPSTORE-EXCEPTION.md.
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { contextOf, correctionDiffers, draftFromProduct, type CheckRole } from '../../../domain/labelCheck';
+import { contextOf, correctionDiffers, draftFromProduct, type CheckRole, type LabelField } from '../../../domain/labelCheck';
 import type { LabelDraft, Product, UnitSystem } from '../../../domain/types';
 import { formatDate } from '../../../i18n/format';
 import { CheckCard, type CheckChange } from '../../components/LabelCheck/CheckCard';
+import { ReadFromLabel } from '../../components/LabelCheck/ReadFromLabel';
 import { useOperations, useRepositories } from '../../hooks/useOperations';
 import { useLabelSources } from '../../hooks/useProduct';
 import { localDateOfInstant } from './format';
@@ -36,6 +37,7 @@ export function LabelSection({
   const repositories = useRepositories();
   const sources = useLabelSources(product.barcode);
   const [busy, setBusy] = useState(false);
+  const [editRequest, setEditRequest] = useState<{ field: LabelField; seq: number } | null>(null);
   const draft = draftFromProduct(product, contextOf(sources?.cache));
 
   const run = async (work: () => Promise<unknown>) => {
@@ -73,6 +75,18 @@ export function LabelSection({
         unit={product}
         disabled={busy}
         onChange={change}
+        requestEdit={editRequest}
+        readSlot={
+          // §3.6: "Read from label" sits with the card; the values read apply at once, like an edit.
+          <ReadFromLabel
+            draft={draft}
+            role={role}
+            system={system}
+            disabled={busy}
+            onUse={(next) => change(next, 'edit')}
+            onTypeInstead={(field) => setEditRequest((r) => ({ field, seq: (r?.seq ?? 0) + 1 }))}
+          />
+        }
         onEffect={(effect) => {
           // R7 "Move to Food": the drink belongs under Food, with its energy.
           if (effect.kind === 'moveToFood') void run(() => repositories.products.update(product.id, { categoryId: 'cat_food' }));

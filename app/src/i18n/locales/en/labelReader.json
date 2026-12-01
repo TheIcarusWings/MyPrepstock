@@ -1,0 +1,138 @@
+{
+  "title": "Read from label",
+  "close": "Close",
+  "back": "Back",
+  "typeInstead": "Type it instead",
+  "privacy": "Read on this phone. The photo is not saved and never leaves it.",
+  "download": {
+    "title": "One download, then it works offline",
+    "body": "To read labels, this phone needs the reading data for {languages}. It is downloaded once and kept on the phone.",
+    "offlineTitle": "Needs internet once",
+    "offline": "The reading data is not on this phone yet, and there is no connection. Type the numbers for now, and read labels once you are online again.",
+    "sizeLabel": "Download size",
+    "size": "{size} MB",
+    "sentLabel": "What is sent",
+    "sent": "Nothing about you or your stock. It is a plain file download from app.myprepstock.com.",
+    "photosLabel": "Your photos",
+    "photos": "Read on this phone and deleted straight after. Never uploaded.",
+    "action": "Download {size} MB",
+    "retry": "Try again · {size} MB",
+    "progress": "Downloading…",
+    "progressOf": "{done} of {total} MB",
+    "progressLabel": "Download progress",
+    "progressA11y": "Downloading, {percent} per cent",
+    "done": "Downloaded. Labels can now be read offline.",
+    "cancel": "Cancel download",
+    "failed": "The download did not finish. What was already downloaded is kept, so trying again continues from there."
+  },
+  "capture": {
+    "title": "Take a photo of the label",
+    "guide": "Frame guide. Fit the nutrition table inside it.",
+    "instruction": "Fit the nutrition table in the frame",
+    "sub": "Include the net weight if it is on the same side.",
+    "tip": {
+      "close": "Close and straight",
+      "glare": "No glare",
+      "round": "Round tin: table facing you"
+    },
+    "error": "No photo was taken. Try again.",
+    "torchOn": "Turn torch on",
+    "torchOff": "Turn torch off",
+    "shutter": "Take the photo",
+    "pick": "Choose a photo from this phone instead",
+    "pickLabel": "Choose a photo",
+    "denied": {
+      "title": "Camera access is off",
+      "body": "You can still choose a photo of the label, or type the numbers."
+    },
+    "none": {
+      "title": "No camera here",
+      "body": "Choose a photo of the label, or type the numbers."
+    },
+    "busy": {
+      "title": "The camera is in use",
+      "body": "Another app is using it. Choose a photo of the label, or type the numbers."
+    }
+  },
+  "reading": {
+    "working": "Reading… on this phone",
+    "slow": "This is taking longer than usual.",
+    "cancel": "Cancel"
+  },
+  "result": {
+    "title": "Here is what was read",
+    "a11y": "Values read from the label",
+    "energy": "Energy",
+    "size": "Size of one",
+    "per100": "{kcal} kcal per 100 {basis}",
+    "perPack": "{kcal} kcal for one",
+    "clear": "Read clearly",
+    "clearKj": "Read clearly · matches {kj} kJ",
+    "check": "Check this",
+    "reason": {
+      "faint": "Faint print",
+      "kjMismatch": "kJ and kcal do not agree",
+      "twoWeights": "Two weights found",
+      "noPer100": "No per 100 g column",
+      "guessed": "No net weight word found"
+    },
+    "notFound": "Not found",
+    "typeIt": "Type it",
+    "photoNet": "Photograph the net weight",
+    "was": "was {value}",
+    "edited": "Corrected by you",
+    "rowA11y": "{field}: {value}. {state}. Edit",
+    "photo": "Your photo of the label. {marks}",
+    "photoNone": "Your photo of the label.",
+    "mark": "Marked {letter}: {value}.",
+    "pack": {
+      "title": "A pack of {n}",
+      "single": "Single ones · {each} each",
+      "whole": "Whole packs · {total} each"
+    },
+    "counts": "Counts as {value} each",
+    "use": "Use these",
+    "retake": "Retake",
+    "deleted": "Read on this phone. The photo is deleted when you leave this screen.",
+    "edit": {
+      "energy": "Energy, kcal per 100 {basis}",
+      "energyPack": "Energy, kcal for one",
+      "size": "Size of one, as printed",
+      "done": "Done",
+      "errorEnergy": "Type a number, like 98.",
+      "errorSize": "Type a size like 400 g or 1.5 L."
+    }
+  },
+  "failed": {
+    "title": "The label could not be read",
+    "body": {
+      "nothing": "No energy figure or weight was found in that photo. Nothing was changed, and the photo is already deleted.",
+      "timeout": "Reading took too long, so it was stopped. Nothing was changed, and the photo is already deleted.",
+      "engine": "The reader could not start on this phone. Nothing was changed, and the photo is already deleted."
+    },
+    "helpTitle": "What usually helps",
+    "closer": {
+      "title": "Move closer",
+      "line": "The table should fill most of the frame"
+    },
+    "light": {
+      "title": "Change the light",
+      "line": "Tilt shiny packs away from the glare, or use the torch"
+    },
+    "side": {
+      "title": "One side at a time",
+      "line": "On a round tin, turn the table to face the camera"
+    },
+    "retry": "Try again",
+    "skip": "Skip for now",
+    "otherScript": "The label uses another alphabet"
+  },
+  "script": {
+    "title": "Which alphabet is on the label?",
+    "body": "The phone reads the labels of your app language and English. Another alphabet needs its own reading data, downloaded once.",
+    "latin": "Latin",
+    "cyrillic": "Cyrillic",
+    "japanese": "Japanese",
+    "chinese": "Chinese"
+  }
+}

@@ -3,8 +3,9 @@
 Status: **approved by the owner on 26 Nov 2026** (§14). Built on the `label-check` branch: the check
 step and card, rules R1–R13, label corrections (schema version 3), sources on the item screen, "Not
 checked yet" with its Inventory filter, and batches with several dates (§3, §5, §6). Reading the label
-with the camera (§4) is **not built** yet: the check card leaves a slot for its entry point and
-renders nothing there, so no text in this build mentions the camera.
+with the camera (§4) is built on the `label-ocr` branch (27 Nov 2026, ADR-0009 "Implementation"):
+the entry point sits in the card's slot, and §4.6 follows the owner decisions of §14 (no bundled
+data: a download on first use on Android and the web; Apple Vision on iPhone).
 
 Canvas: https://claude.ai/artifact/Uu8PcFz7djYTs8wFDxzErQ, rows
 "Add flow: check and read the label (pending approval)" (artboards 47 to 58) and

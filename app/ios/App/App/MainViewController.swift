@@ -7,5 +7,7 @@ import UIKit
 class MainViewController: CAPBridgeViewController {
     override open func capacitorDidLoad() {
         bridge?.registerPluginInstance(AppSettingsPlugin())
+        // "Read from label" with Apple Vision (ADR-0009); iOS only, like AppSettings.
+        bridge?.registerPluginInstance(LabelReaderPlugin())
     }
 }

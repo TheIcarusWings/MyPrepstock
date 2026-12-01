@@ -270,6 +270,9 @@
       "listedAs": "indiqué « {text} »"
     },
     "looksRight": "C’est bon",
+    "readLabel": "Lire l’étiquette",
+    "readUnavailable": "La lecture des étiquettes demande un téléchargement unique, et ce téléphone est hors ligne. Saisissez les nombres pour l’instant.",
+    "readTypeInstead": "Saisir à la main",
     "skip": "Passer pour l’instant",
     "foot": "Touchez un nombre pour le corriger. Votre correction reste sur ce téléphone et sert au prochain scan de ce code-barres.",
     "card": {

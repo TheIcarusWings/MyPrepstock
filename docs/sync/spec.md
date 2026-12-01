@@ -814,7 +814,7 @@ Applied in this branch, each marked **Sync (1.x)** so a reader of the v1 spec is
 | new §4.16 | "Sync (1.x): data-model changes" summarising SYNC-91, SYNC-90, SYNC-96, SYNC-111, SYNC-160 |
 | §7 intro and §7.4 | a pointer: the "future sync" of §7.4 is now specified here; where they differ this spec governs for 1.x |
 | new §7.5 | "Sync (1.x)": the rules that change §7.2 to §7.4 (stamp, quantity as a sum, pruning, no echo) |
-| §15.1 | new **§15.4 Sync (1.x)** with calls N2 (relay) and N3 (entitlement); "There is no N2" stays true for v1 and says so |
+| §15.1 | new **§15.4 Sync (1.x)** with calls N3 (relay) and N4 (entitlement); N2 is the label-reading download (ADR-0009) |
 | §15.2 | the Content Security Policy additions, in §15.4 |
 | §15.3 | the privacy-policy statements that change, in §15.4 |
 

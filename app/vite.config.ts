@@ -6,6 +6,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { languageAssetName, languagePacks } from './scripts/language-packs.ts';
+import { OCR_CHUNK_GLOBS, ocrAssets } from './scripts/ocr-assets.ts';
 import { thirdPartyLicenses } from './scripts/licenses.mjs';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf-8')) as {
@@ -43,6 +44,8 @@ export default defineConfig({
       localesDir: fileURLToPath(new URL('./src/i18n/locales', import.meta.url)),
       pdfFontsDir: fileURLToPath(new URL('./src/services/pdf/fonts', import.meta.url)),
     }),
+    // The label reader's engine and language data, under dist/ocr/ (ADR-0009): own origin, no CDN.
+    ocrAssets({ appRoot: fileURLToPath(new URL('.', import.meta.url)) }),
     VitePWA({
       // A new worker waits until the person taps Reload (architecture 16.4 E18); services/pwa/update.ts.
       registerType: 'prompt',
@@ -58,8 +61,27 @@ export default defineConfig({
         // Languages beyond en and pt-PT (assets/i18n/<lang>/, with the Cyrillic PDF font) and the
         // Cyrillic Inter cut are not precached: the app caches the active language's files when it is
         // chosen (i18n/packs.ts), and this route serves them from that cache offline (architecture 14.1).
-        globIgnores: ['**/node_modules/**/*', 'assets/i18n/**', 'fonts/inter-cyrillic-*'],
+        // The label reader is not precached either (ADR-0009): its files (ocr/: engine about 1.1 MB
+        // gz, language data 0.7–3 MB each) are downloaded on the first "Read from label", after the
+        // size is shown, and its own chunks (screens, strings, service, tesseract.js API, camera)
+        // load with them. All of it goes into the `mp-ocr` cache that the route below serves
+        // offline. Offline before that, the check step itself says a download is needed once.
+        globIgnores: [
+          '**/node_modules/**/*',
+          'assets/i18n/**',
+          'fonts/inter-cyrillic-*',
+          'ocr/**',
+          ...OCR_CHUNK_GLOBS,
+        ],
         runtimeCaching: [
+          {
+            urlPattern: ({ url, sameOrigin }) =>
+              sameOrigin &&
+              (url.pathname.startsWith('/ocr/') ||
+                /^\/assets\/(?:ReadLabelSheet|ocrReader|ocrEngine|labelCamera|labelReader)[.-][^/]*\.(?:js|css)$/.test(url.pathname)),
+            handler: 'CacheFirst',
+            options: { cacheName: 'mp-ocr' },
+          },
           {
             urlPattern: ({ url }) =>
               url.pathname.includes('/assets/i18n/') ||
