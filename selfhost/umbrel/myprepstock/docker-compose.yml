@@ -8,7 +8,7 @@ services:
       PROXY_AUTH_ADD: "false"
 
   web:
-    image: ghcr.io/theicaruswings/myprepstock:0.1.0@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    image: ghcr.io/theicaruswings/myprepstock:0.1.0@sha256:6ff0e70017b275bcd6894f7a4a5d427e1d6596ef43f6bf9b145513c700a9955d
     restart: on-failure
     read_only: true
     tmpfs:
