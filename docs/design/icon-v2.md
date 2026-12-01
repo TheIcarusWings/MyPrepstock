@@ -25,6 +25,9 @@ The owner chose **2E**: `docs/site/gear-originals/tins.png` as it is. No new ima
 - A photograph cannot be one colour, so the Android themed icon, the notification icon and the iOS
   tinted icon use a drawn tin stack on the old 100 x 100 box. The notification icon drops the label
   bands so it stays legible at 24 dp.
+- PWA precache: the photo icons are about 275 KB heavier than the old ones and broke the 4.5 MB
+  budget. The 512 px, maskable and apple-touch icons are left out of the precache (the browser only
+  reads them at install); `icon-192.png` stays in, because the reminders sheet shows it offline.
 - Licence: the picture is a generated third-party asset, not GPL (`app/resources/NOTICE.txt`).
 
 ## Not done here
