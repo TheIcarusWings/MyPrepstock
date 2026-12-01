@@ -380,7 +380,7 @@ const pt: typeof en = {
 
   legal: {
     updated: 'Última atualização',
-    updatedDate: '24 de novembro de 2026',
+    updatedDate: '27 de novembro de 2026',
     draft: 'Rascunho: esta política tem de ser revista pelo responsável do projeto antes do lançamento.',
     back: 'Voltar à página inicial',
   },
@@ -413,7 +413,7 @@ const pt: typeof en = {
           '<strong>Sem conta.</strong> A aplicação nunca pede nome, endereço de email ou palavra-passe.',
           '<strong>Sem estatísticas.</strong> A aplicação não contém código de análise, publicidade ou rastreio, nem SDK de terceiros que enviem dados para fora do dispositivo.',
           '<strong>As notificações são locais.</strong> Os lembretes de validade e de revisão do kit são agendados pela aplicação no seu dispositivo. Não passam por nenhum servidor de notificações.',
-          '<strong>Câmara.</strong> A câmara é usada apenas para ler códigos de barras. As imagens são processadas no dispositivo e não são guardadas nem enviadas.',
+          '<strong>Câmara.</strong> A câmara é usada apenas para ler códigos de barras e, quando pede, a energia e o peso de um rótulo. As imagens são processadas no dispositivo e não são guardadas nem enviadas.',
           '<strong>Cópia de segurança automática e cópias do dispositivo.</strong> A aplicação guarda uma cópia de segurança automática do inventário no seu armazenamento privado. No iPhone, essa cópia é incluída na sua cópia de segurança do iPhone (iCloud ou computador), se a tiver ativa; essa cópia pertence-lhe e é gerida pela Apple na sua conta Apple, não por nós. No Android, a cópia passa apenas por transferência direta de dispositivo para dispositivo para um telemóvel novo. Nunca é enviada para o Google Drive nem para qualquer outra cópia de segurança na nuvem.',
           '<strong>Ficheiros de exportação.</strong> Quando exporta o inventário ou imprime a folha de inventário, o ficheiro é criado no seu dispositivo e vai apenas para onde o enviar através do menu de partilha.',
         ],
@@ -424,7 +424,7 @@ const pt: typeof en = {
           `Além do carregamento dos ficheiros da aplicação web (ver “A aplicação web” abaixo), este é o único pedido de rede que a aplicação faz. Quando lê um código de barras que a aplicação ainda não conhece, esta pede o nome do produto ao <a href="${OFF}" rel="noopener">Open Food Facts</a>. O pedido contém o número do código de barras, o idioma, o nome e a versão da aplicação, e a lista dos detalhes do produto pedidos (nas aplicações para telemóvel, o nome e a versão seguem num identificador que indica também um endereço de contacto genérico). Como em qualquer pedido pela internet, o seu endereço IP e os dados técnicos habituais chegam aos servidores deles; na aplicação web, incluem o identificador do seu navegador e os idiomas preferidos. Não contém nada sobre o seu agregado ou o seu inventário.`,
           'Os resultados ficam guardados no dispositivo, para que o mesmo produto não volte a ser pesquisado durante meses: um código que o Open Food Facts não conhecia é tentado de novo passados 30 dias, e um produto conhecido é atualizado quando os detalhes guardados têm 180 dias.',
           'Pode desligar a pesquisa de produtos nas definições da aplicação. A leitura continua a funcionar e os produtos novos são nomeados à mão.',
-          '<strong>A aplicação web.</strong> Se usar o MyPrepstock num navegador, os ficheiros são carregados de app.myprepstock.com, alojado na Vercel Inc. Como qualquer serviço de alojamento, a Vercel recebe os dados técnicos desses pedidos, como o endereço IP, o tipo de navegador e a hora, e mantém registos de servidor por razões de segurança e fiabilidade. O seu inventário nunca está neles. As aplicações para telemóvel não carregam nada da Vercel.',
+          '<strong>A aplicação web.</strong> Se usar o MyPrepstock num navegador, os ficheiros são carregados de app.myprepstock.com, alojado na Vercel Inc. Como qualquer serviço de alojamento, a Vercel recebe os dados técnicos desses pedidos, como o endereço IP, o tipo de navegador e a hora, e mantém registos de servidor por razões de segurança e fiabilidade. O seu inventário nunca está neles. As aplicações para telemóvel não carregam mais nada da Vercel. A única exceção são os dados de leitura de «Ler o rótulo»: no Android, e num iPhone para uma língua de rótulo que o seu leitor incorporado não tenha, são transferidos uma vez de app.myprepstock.com na primeira vez que lê um rótulo. Essa transferência é um simples pedido de ficheiros e não envia nada sobre si nem sobre o seu inventário.',
           'O Open Food Facts é um projeto independente sem fins lucrativos. O tratamento que dá aos pedidos está descrito na sua <a href="https://world.openfoodfacts.org/privacy" rel="noopener">política de privacidade</a>.',
         ],
       },

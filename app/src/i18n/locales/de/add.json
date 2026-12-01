@@ -280,6 +280,9 @@
       "listedAs": "angegeben als „{text}“"
     },
     "looksRight": "Stimmt so",
+    "readLabel": "Etikett lesen",
+    "readUnavailable": "Zum Lesen von Etiketten ist einmal ein Download nötig, und dieses Telefon ist offline. Tippe die Zahlen vorerst ein.",
+    "readTypeInstead": "Lieber eintippen",
     "skip": "Vorerst überspringen",
     "foot": "Tippe auf eine Zahl, um sie zu korrigieren. Deine Korrektur bleibt auf diesem Telefon und wird beim nächsten Scan dieses Barcodes verwendet.",
     "card": {

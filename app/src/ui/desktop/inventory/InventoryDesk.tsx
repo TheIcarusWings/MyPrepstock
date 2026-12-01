@@ -16,6 +16,7 @@ import { withNamespaces } from '../../../i18n';
 import { formatNumber, formatQuantity } from '../../../i18n/format';
 import { addDialogPath, inventoryItemPath, ROUTES } from '../../../routes';
 import { ExpiryBadge } from '../../components/ExpiryBadge';
+import { DeletedItemToast } from '../../components/DeletedItemToast';
 import { UndoToast } from '../../components/UndoToast';
 import { ImageSlot } from '../../illustrations/ImageSlot';
 import { useCategories, useCounts, useInventory, useLocations } from '../../hooks/useInventory';
@@ -640,6 +641,12 @@ export default function InventoryDesk() {
                   key={selected}
                   productId={selected}
                   onBack={closePane}
+                  onDeleted={() => {
+                    // The row is going away: close the pane and put focus on the search (§7.5).
+                    if (closeOp(location.state) === 'back') history.goBack();
+                    else history.push(BASE);
+                    searchField.current?.focus();
+                  }}
                   onAddBatch={(id) => history.push(addDialogPath(location, `product:${id}`))}
                   onOpenProduct={(id) => select(id, 'pointer')}
                   pane={{ closeLabel: td('pane.close'), headingRef: heading, actionsRef: actions }}
@@ -653,6 +660,7 @@ export default function InventoryDesk() {
       {gone > 0 && (
         <UndoToast key={gone} message={td('pane.gone')} onDismiss={() => setGone(0)} />
       )}
+      <DeletedItemToast />
     </IonPage>
   );
 }

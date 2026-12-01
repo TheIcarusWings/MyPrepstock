@@ -383,7 +383,7 @@ const es: typeof en = {
 
   legal: {
     updated: 'Última actualización',
-    updatedDate: '24 de noviembre de 2026',
+    updatedDate: '27 de noviembre de 2026',
     draft: 'Borrador: esta política debe ser revisada por el responsable del proyecto antes del lanzamiento.',
     back: 'Volver al inicio',
   },
@@ -416,7 +416,7 @@ const es: typeof en = {
           '<strong>Sin cuenta.</strong> La app nunca pide un nombre, un correo electrónico ni una contraseña.',
           '<strong>Sin analítica.</strong> La app no contiene código de analítica, publicidad ni rastreo, ni SDK de terceros que envíen datos fuera del dispositivo.',
           '<strong>Las notificaciones son locales.</strong> Los recordatorios de caducidad y de revisión del kit los programa la app en tu dispositivo. No pasan por un servidor push.',
-          '<strong>Cámara.</strong> La cámara se usa solo para leer códigos de barras. Las imágenes se procesan en el dispositivo y no se guardan ni se envían.',
+          '<strong>Cámara.</strong> La cámara se usa solo para leer códigos de barras y, cuando lo pides, la energía y el peso de una etiqueta. Las imágenes se procesan en el dispositivo y no se guardan ni se envían.',
           '<strong>Copia de seguridad y copias del dispositivo.</strong> La app guarda una copia de seguridad automática de tu inventario en su almacenamiento privado. En iPhone, esa copia se incluye en tu propia copia del iPhone (iCloud o un ordenador) si la tienes activada; esa copia es tuya y la gestiona Apple con tu cuenta de Apple, no nosotros. En Android, la copia solo se traslada mediante una transferencia directa de dispositivo a dispositivo a un teléfono nuevo. Nunca se envía a Google Drive ni a ninguna otra copia en la nube.',
           '<strong>Archivos de exportación.</strong> Cuando exportas tu inventario o imprimes la hoja de inventario, el archivo se crea en tu dispositivo y solo va a donde lo envíes con el menú de compartir.',
         ],
@@ -427,7 +427,7 @@ const es: typeof en = {
           `Aparte de cargar los propios archivos de la app web (consulta «La app web» más abajo), esta es la única petición de red que hace la app. Cuando escaneas un código de barras que la app no había visto, le pide a <a href="${OFF}" rel="noopener">Open Food Facts</a> el nombre del producto. Esa petición contiene el número del código de barras, el idioma, el nombre y la versión de la app y la lista de datos del producto que se piden (en las apps para teléfono, el nombre y la versión van en un identificador que también indica una dirección de contacto genérica). Como cualquier petición de internet, tu dirección IP y los datos técnicos habituales llegan a sus servidores; en la app web incluyen el identificador de tu navegador y tus idiomas preferidos. No contiene nada sobre tu hogar ni tu inventario.`,
           'Los resultados se guardan en tu dispositivo, de modo que el mismo producto no se vuelve a buscar durante meses: un código que Open Food Facts no conocía se intenta de nuevo a los 30 días, y un producto conocido se actualiza cuando sus datos guardados tienen 180 días.',
           'Puedes desactivar la búsqueda de productos en los ajustes de la app. El escaneo sigue funcionando y los productos nuevos les pones nombre a mano.',
-          '<strong>La app web.</strong> Si usas MyPrepstock en un navegador, sus archivos se cargan desde app.myprepstock.com, alojado en Vercel Inc. Como cualquier servicio de alojamiento, Vercel recibe los datos técnicos de esas peticiones, como tu dirección IP, el tipo de navegador y la hora, y guarda registros del servidor por seguridad y fiabilidad. Tu inventario nunca está en ellos. Las apps para teléfono no cargan nada de Vercel.',
+          '<strong>La app web.</strong> Si usas MyPrepstock en un navegador, sus archivos se cargan desde app.myprepstock.com, alojado en Vercel Inc. Como cualquier servicio de alojamiento, Vercel recibe los datos técnicos de esas peticiones, como tu dirección IP, el tipo de navegador y la hora, y guarda registros del servidor por seguridad y fiabilidad. Tu inventario nunca está en ellos. Las apps para teléfono no cargan nada más de Vercel. La única excepción son los datos de lectura de «Leer la etiqueta»: en Android, y en un iPhone para un idioma de etiqueta que su lector integrado no tenga, se descargan una vez de app.myprepstock.com la primera vez que lees una etiqueta. Esa descarga es una simple petición de archivos y no envía nada sobre ti ni sobre tu inventario.',
           'Open Food Facts es un proyecto independiente sin ánimo de lucro. Su tratamiento de las peticiones se describe en su <a href="https://world.openfoodfacts.org/privacy" rel="noopener">política de privacidad</a>.',
         ],
       },

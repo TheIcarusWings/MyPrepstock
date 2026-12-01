@@ -42,7 +42,7 @@ afterEach(() => {
 const open = (productId: string) =>
   render(
     <ServicesProvider services={services}>
-      <ItemDetail productId={productId} onBack={() => undefined} onAddBatch={() => undefined} onOpenProduct={() => undefined} />
+      <ItemDetail productId={productId} onBack={() => undefined} onAddBatch={() => undefined} onOpenProduct={() => undefined} onDeleted={() => undefined} />
     </ServicesProvider>,
   );
 const liveBatches = async (productId: string) =>

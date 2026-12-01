@@ -158,7 +158,7 @@
     "printDetail": "PDF, A4, nach Lagerort gruppiert"
   },
   "privacy": {
-    "text": "Dein Vorrat bleibt auf diesem Gerät. Es gibt kein Konto und keine Analyse. Um einen Produktnamen nachzuschlagen, sendet die App an Open Food Facts die Barcode-Nummer, Sprache, Name und Version der App und die üblichen technischen Daten einer Internetanfrage. Nie deinen Vorrat.",
+    "text": "Dein Vorrat bleibt auf diesem Gerät. Es gibt kein Konto und keine Analyse. Um einen Produktnamen nachzuschlagen, sendet die App an Open Food Facts die Barcode-Nummer, Sprache, Name und Version der App und die üblichen technischen Daten einer Internetanfrage. Nie deinen Vorrat. Etiketten werden auf diesem Telefon gelesen; das Foto wird nie gespeichert oder gesendet. Die Lesedaten werden einmal von app.myprepstock.com geladen, ohne etwas über dich zu senden.",
     "lookup": "Produktnamen online nachschlagen",
     "lookupDetail": "Aus: Jeder neue Barcode wird von Hand benannt"
   },

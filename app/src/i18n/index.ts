@@ -136,6 +136,12 @@ const LAZY = {
     en: () => import('./locales/en/support.json'),
     'pt-PT': () => import('./locales/pt-PT/support.json'),
   },
+  // "Read from label" (ADR-0009): loaded with the reader's lazy chunk, which the PWA caches with the
+  // reading data instead of precaching it (vite.config.ts).
+  labelReader: {
+    en: () => import('./locales/en/labelReader.json'),
+    'pt-PT': () => import('./locales/pt-PT/labelReader.json'),
+  },
   // The desktop web layout (docs/design/desktop-web.md §9 rule 5): loaded with the desktop chunk.
   desktop: {
     en: () => import('./locales/en/desktop.json'),
@@ -170,6 +176,7 @@ type AllResources = (typeof resources)['en'] & {
   support: typeof import('./locales/en/support.json');
   desktop: typeof import('./locales/en/desktop.json');
   essentials: typeof import('./locales/en/essentials.json');
+  labelReader: typeof import('./locales/en/labelReader.json');
 };
 declare module 'i18next' {
   interface CustomTypeOptions {

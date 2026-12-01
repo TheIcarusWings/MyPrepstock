@@ -36,6 +36,25 @@ Devices:
 | P5 | Re-enable in Settings, return to the app: the camera starts without restarting the app | not yet run | not yet run | |
 | P6 | Camera in use by another app shows "The camera is busy" (R3) | not yet run | not yet run | |
 
+## Read from label (ADR-0009)
+
+The container has no Xcode and no camera: the Apple Vision plugin (`ios/App/App/LabelReaderPlugin.swift`)
+and the native downloads were written blind and must be checked here first. The web engine is
+covered end to end (`tests/e2e/label-ocr.spec.ts`).
+
+| # | Check | Real iPhone | De-Googled Android | Notes |
+|---|---|---|---|---|
+| L1 | The app builds with `LabelReaderPlugin.swift` (Xcode, iOS 15 target) and `npx cap sync` lists no new plugin; the Android APK contains no `public/ocr/` folder (`unzip -l app.apk \| grep ocr/`) | not yet run | not yet run | `scripts/strip-native-ocr.mjs` runs as `capacitor:copy:after` |
+| L2 | iPhone: "Read from label" opens the camera with no download screen; Vision reads a pt-PT or en label; the values and their outlines match the photo | not yet run | n/a | Vision, accurate level |
+| L3 | iPhone: `supportedRecognitionLanguages` on the oldest supported iOS; a Russian label falls back to the download screen (WASM engine) when `ru-RU` is missing | not yet run | n/a | |
+| L4 | Android: first tap shows the size, then progress; the files land in the app's data folder; airplane mode afterwards: reading still works | not yet run | not yet run | Downloads from app.myprepstock.com |
+| L5 | Android, airplane mode before the first download: the screen says it needs internet once and offers typing | n/a | not yet run | |
+| L6 | Android camera: preview, torch, shutter; the frame-guide crop keeps small print readable (a 400 g tin, a 1.5 L bottle) | not yet run | not yet run | |
+| L7 | Choose a photo (gallery) instead of the camera | not yet run | not yet run | |
+| L8 | Reading time on a mid-range phone (budget: about 3 s; after 10 s "Type it instead" appears; at 15 s it stops) | not yet run | not yet run | |
+| L9 | Settings → Delete all data removes the downloaded files (Android: `files/ocr/` gone) | n/a | not yet run | |
+| L10 | Field test: 30 real label photos, `npm run field-test -- <folder> --lang <app language>`; target ≥ 80 % of fields | not yet run | not yet run | Owner's photos, not committed |
+
 ## Notifications (T17)
 
 Local notifications only: nothing goes through a server, FCM or Play Services (§10.3, ADR-0006).

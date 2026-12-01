@@ -112,12 +112,15 @@ describe('deleteEverything (E19, M4)', () => {
 
   it('removes snapshots, data, pending and delivered notifications and the share cache', async () => {
     const { notifications, scheduler, platform } = await setup();
+    const labelReader = { cleared: 0, clearData: async () => void (labelReader.cleared += 1) };
     await deleteEverything({
       backup,
       notifications: scheduler,
       platform,
+      labelReader,
       deleteData: () => deleteAllData({ language: 'en' }),
     });
+    expect(labelReader.cleared).toBe(1);
     expect(files.files.size).toBe(0);
     expect(await products()).toBe(0);
     expect(notifications.pending.size).toBe(0);

@@ -40,7 +40,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>MyPrepstock uses the camera to scan barcodes on your supplies. Images stay on this device.</string>
+	<string>MyPrepstock uses the camera to scan barcodes on your supplies and, when you ask, to read the label. Images are read on this device and are not stored or sent.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

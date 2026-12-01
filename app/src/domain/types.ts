@@ -495,6 +495,12 @@ export interface MetaValues {
    * `splitSignature` when dismissed. A changed signature (people or target) shows it again.
    */
   bagSplitDismissed: Record<Id, string>;
+  /**
+   * Item deletions that can still be undone on this device: the Undo group of `deleteProduct` →
+   * the product and its tombstone's `updatedAt` (to refuse an Undo after a later write). Entries
+   * older than a day are dropped by the next deletion.
+   */
+  deletedProducts: Record<Id, { productId: Id; updatedAt: IsoInstant; at: IsoInstant }>;
 }
 export interface MetaRow<K extends keyof MetaValues = keyof MetaValues> {
   key: K;

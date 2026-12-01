@@ -7,6 +7,9 @@
 //     raised on 30 Nov 2026 for the essentials picker; 4 MB to 4.5 MB on 25 Nov 2026 for photos)
 //   - The desktop web layout's lazy chunk (gzip), assets/desktopLayout-*.js, <= 25 KB
 //     (docs/design/desktop-web.md §12 rule 6)
+//   - The lazy OCR engine (gzip), loaded on the first label read (ADR-0009), <= 1.3 MB: the
+//     tesseract.js chunk (assets/ocrEngine-*.js), its worker (ocr/engine-*/worker.min.js) and the
+//     largest core build (glue script plus .wasm). The language data is downloaded separately.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -18,7 +21,34 @@ export const BUDGETS = {
   fonts: 120 * KB,
   precache: 5120 * KB,
   desktopChunkGzip: 25 * KB,
+  ocrEngineGzip: 1300 * KB,
 };
+
+/** The tesseract.js API chunk (src/services/labelReader/ocrEngine.ts), by its file name. */
+export function ocrEngineChunks(files) {
+  return files.filter((f) => /^ocrEngine-[\w-]+\.js$/.test(f));
+}
+
+/**
+ * The engine files under dist/ocr/engine-*: the worker, and per core build (`tesseract-core-…-lstm`)
+ * its glue script and .wasm. Returns the worker's gzip size and the largest build's.
+ */
+export function ocrEngineFiles(ocrDir) {
+  if (!existsSync(ocrDir)) return { worker: 0, core: 0 };
+  const gz = (p) => gzipSync(readFileSync(p), { level: 9 }).length;
+  let worker = 0;
+  let core = 0;
+  for (const dir of readdirSync(ocrDir).filter((d) => d.startsWith('engine-'))) {
+    const files = readdirSync(join(ocrDir, dir));
+    if (files.includes('worker.min.js')) worker = Math.max(worker, gz(join(ocrDir, dir, 'worker.min.js')));
+    for (const glue of files.filter((f) => /^tesseract-core-.*lstm\.js$/.test(f))) {
+      const wasm = glue.replace(/\.js$/, '.wasm');
+      const size = gz(join(ocrDir, dir, glue)) + (files.includes(wasm) ? gz(join(ocrDir, dir, wasm)) : 0);
+      core = Math.max(core, size);
+    }
+  }
+  return { worker, core };
+}
 
 /** The desktop layout chunk (src/ui/desktop/desktopLayout.tsx), by its file name. */
 export function desktopChunks(files) {
@@ -67,7 +97,16 @@ export function measure(distDir) {
       )
     : 0;
 
-  return { initialJsGzip, fonts, precache, precacheEntries: urls.length, desktopChunkGzip };
+  const engine = ocrEngineFiles(join(distDir, 'ocr'));
+  const ocrApiGzip = existsSync(assetsDir)
+    ? ocrEngineChunks(readdirSync(assetsDir)).reduce(
+        (sum, f) => sum + gzipSync(readFileSync(join(assetsDir, f))).length,
+        0,
+      )
+    : 0;
+  const ocrEngineGzip = ocrApiGzip + engine.worker + engine.core;
+
+  return { initialJsGzip, fonts, precache, precacheEntries: urls.length, desktopChunkGzip, ocrEngineGzip };
 }
 
 export function check(distDir, budgets = BUDGETS) {
@@ -81,6 +120,7 @@ export function check(distDir, budgets = BUDGETS) {
       limit: budgets.precache,
     },
     { name: 'Desktop layout chunk (gzip)', value: m.desktopChunkGzip, limit: budgets.desktopChunkGzip },
+    { name: 'Lazy OCR engine (gzip)', value: m.ocrEngineGzip, limit: budgets.ocrEngineGzip },
   ];
   return rows.map((r) => ({ ...r, ok: r.value <= r.limit }));
 }

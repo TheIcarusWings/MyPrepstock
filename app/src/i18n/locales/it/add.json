@@ -280,6 +280,9 @@
       "listedAs": "indicato come «{text}»"
     },
     "looksRight": "È giusto",
+    "readLabel": "Leggi l’etichetta",
+    "readUnavailable": "Per leggere le etichette serve un download una tantum, e questo telefono è offline. Per ora scrivi i numeri.",
+    "readTypeInstead": "Scrivilo a mano",
     "skip": "Salta per ora",
     "foot": "Tocca un numero per correggerlo. La correzione resta su questo telefono e viene usata alla prossima scansione di questo codice.",
     "card": {

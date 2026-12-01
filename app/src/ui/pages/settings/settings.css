@@ -79,6 +79,9 @@
   line-height: calc(21 * var(--mp-px));
   color: var(--mp-ink3);
   text-wrap: pretty;
+  /* "app.myprepstock.com" is one long word at 200 % text. */
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 .mp-set-seg {

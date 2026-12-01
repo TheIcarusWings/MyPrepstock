@@ -184,7 +184,8 @@
     "removed": "{location}のロットを削除しました",
     "saveFailed": "保存できませんでした。空き容量を確保してから、もう一度お試しください。",
     "usedFrom": "{date}のロットから{quantity}を使いました",
-    "joined": "{location}のロット（{date}）にまとめました"
+    "joined": "{location}のロット（{date}）にまとめました",
+    "deleted": "「{name}」を削除しました"
   },
   "batchSheet": {
     "title": "ロットを編集",
@@ -272,6 +273,13 @@
     "needsSize": {
       "mass": "集計するには、上の「1個あたりの重さ」か「1個あたりのエネルギー」を入力してください。",
       "volume": "集計するには、上の「1個あたりの容量」か「1個あたりのエネルギー」を入力してください。"
+    },
+    "delete": {
+      "action": "アイテムを削除",
+      "confirm": "「{name}」を削除しますか？{batches, plural, other {#ロット}}（{quantity}）が在庫から外れます。",
+      "confirmEmpty": "「{name}」を削除しますか？ロットがないため、在庫は変わりません。",
+      "yes": "削除",
+      "keep": "残す"
     }
   },
   "batch": {

@@ -1,0 +1,242 @@
+{
+  "derivation": {
+    "householdSecret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "salt": {
+      "utf8": "myprepstock-sync-v1",
+      "hex": "6d797072657073746f636b2d73796e632d7631"
+    },
+    "mailbox": {
+      "info": "mps/sync/v1/mailbox-key/0",
+      "secretKey": "7dc614ac84ad60e4fe3d7dc181809765069a032d6b284a580803e9ea37451112",
+      "publicKeyXOnly": "4c587fc1a7be9bc2a19af322433c614f10ba51305904c082cfd939ffb7d7483f"
+    },
+    "contentKey": {
+      "info": "mps/sync/v1/content-key",
+      "key": "60edb9375de7a0d34f89492764176d56f063f6d376d88512d1d05a97ba52e3b0"
+    },
+    "addressKey": {
+      "info": "mps/sync/v1/address-key",
+      "key": "abe9cb8edb7f24db5f118452a5ad01dcb5f72e71668ff5b2d0826851e8159bb2"
+    },
+    "fingerprint": {
+      "info": "mps/sync/v1/fingerprint",
+      "bytes": "a5bed706",
+      "shown": "A5BE-D706"
+    }
+  },
+  "recoveryCode": {
+    "householdSecret": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+    "bip39ChecksumByte": "63",
+    "words": [
+      "abandon",
+      "amount",
+      "liar",
+      "amount",
+      "expire",
+      "adjust",
+      "cage",
+      "candy",
+      "arch",
+      "gather",
+      "drum",
+      "bullet",
+      "absurd",
+      "math",
+      "era",
+      "live",
+      "bid",
+      "rhythm",
+      "alien",
+      "crouch",
+      "range",
+      "attend",
+      "journey",
+      "unaware"
+    ],
+    "qr": {
+      "check": "509a1759",
+      "payload": "01000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f509a1759",
+      "text": "MPSR1:AEAACAQDAQCQMBYIBEFAWDANBYHRAEISCMKBKFQXDAMRUGY4DUPB6UE2C5MQ"
+    }
+  },
+  "addresses": [
+    {
+      "label": "head/0193a5e0-7c1e-7000-8000-00000000000a",
+      "d": "ce4542c601589f9b3cf7c219bed2377e"
+    },
+    {
+      "label": "seg/0193a5e0-7c1e-7000-8000-00000000000a/1",
+      "d": "43a41eb9fbd26034ff60dab9bb265c05"
+    },
+    {
+      "label": "ckpt/0193a5e0-7c1e-7000-8000-00000000000a/1/0",
+      "d": "f4786958dd6b64eb8bb9f39f491402a9"
+    },
+    {
+      "label": "rot/0193a5e0-7c1e-7000-8000-00000000000b",
+      "d": "4b75e79d962d55a81b969cbbcc5ad5b2"
+    },
+    {
+      "label": "retired",
+      "d": "515c8e5c23900c7ce712b20f2e121b5a"
+    }
+  ],
+  "segmentEnvelope": {
+    "d": "43a41eb9fbd26034ff60dab9bb265c05",
+    "type": 2,
+    "codec": 0,
+    "nonce": "a0a1a2a3a4a5a6a7a8a9aaab",
+    "aad": "6d70732f73796e632f76312f6161640001023433613431656239666264323630333466663630646162396262323635633035",
+    "json": "{\"v\":1,\"sv\":4,\"device\":\"0193a5e0-7c1e-7000-8000-00000000000a\",\"epoch\":1,\"seg\":1,\"rev\":1,\"closed\":false,\"firstSeq\":1,\"lastSeq\":1,\"rows\":[[\"stockEvents\",{\"id\":\"0193a5e0-7c1e-7000-8000-0000000000e1\",\"createdAt\":\"2026-11-27T10:00:00.000Z\",\"updatedAt\":\"2026-11-27T10:00:00.000Z\",\"updatedBy\":\"0193a5e0-7c1e-7000-8000-00000000000a\",\"deletedAt\":null,\"groupId\":\"0193a5e0-7c1e-7000-8000-0000000000f1\",\"productId\":\"0193a5e0-7c1e-7000-8000-0000000000c1\",\"batchId\":\"0193a5e0-7c1e-7000-8000-0000000000d1\",\"type\":\"use\",\"quantityDelta\":-1,\"quantityBefore\":12,\"locationId\":\"loc_garage\",\"expiryDate\":\"2027-11-30\",\"filledOn\":null,\"previousFilledOn\":null,\"previousLocationId\":null,\"previousExpiryDate\":null,\"previousExpiryPrecision\":null,\"occurredAt\":\"2026-11-27T10:00:00.000Z\"}]]}",
+    "bodyLength": 762,
+    "paddedLength": 1024,
+    "envelopeLength": 1054,
+    "envelopeSha256": "cd9b6034da0a3b2bb4e5479d955269adce35959b7aaaf4818e82cd7666960d67",
+    "envelopeFirst48": "0102a0a1a2a3a4a5a6a7a8a9aaab395dc2350e0143fcac419b54c1e4b3317337ea26f206545844d4246d476f932642b9",
+    "tag": "b1caaa98f709788b13d159359c03eee2",
+    "contentBase64Length": 1408,
+    "contentBase64": "AQKgoaKjpKWmp6ipqqs5XcI1DgFD/KxBm1TB5LMxczfqJvIGVFhE1CRtR2+TJkK5Gy2tfnXnxAg7d9Fp3grsUZkPNoGZtO8vhVpVMUPGi05XbLdcLCYOsIo7crYv0aLiSLecGdkI7Kyc1NCl8HIH71QEfDz5NE+kyU/AJLpQV17kIbDn5Wx3ht/4BWB+gTCXNJbruWfh2QLf73Kjdi2+u7oy35w19yo94TX9j0gZ8nG7kxd/NkUeNvMPBEaFeUiH1rJQKjK/HtdIqt0ZkcXyrSFeJntfcZhBc3jB8hRm8JXilCdGlx8sO/XYaTj42QIPxTQ8Xnx1gpUowo/oyQec4odzOGrxmk3sc3/kji7aGCTxfu3SaqoYJl3/c9OU0KCKTI1FuMo6KjLeAZdwP9V9tzRliSA49PzI3tk5KoXkWcrPx5we9goTyA0scXKkn/EMfJdu2n4fWaXnMAcA/FSJi4sApNiOIpMXFrfo5JgMJYGHPWrjadfYN85NHWOzRaAmFxkwFiy722cpiLakx7jPlg7QDfWJCf8mLSIQAXzhlItLPUT2yqWjKP07nWN1MBkEytujCtQ//mEiSaK3R7A4x02I0DnbTCP4NiIqxiafrAeDqzaLVstooP2tZNQshluRpJU/ZiOonugYrMcfgCwy2D98K2z/YRoXYIxcf1sc+zh9ohMz8eQasPf35LYVfKL0dcT66CCqUXv+riO7OrH6px6eanBPH1+qbMTAVmcpk/Q1CR5OtAiUx2KrvlBK57Gjohg1Cd76xgev3TsOmsf1lq+8YKmwlzHRWCXTo5DfaZhrtMk49QLWSEZ+R/wjRqMsnSciKf5si2rAi1majj1c3kmcgpnpszflsdzqhE6K71Tj/T3dFuSh0j8osi9igALO3bruUz81WSG4AE5fSLTOTBm8YP4FFMesRG4B+zCa9PDJwFow0LWf6CZzuWOivw3Bm9HwA9T3iscRfhtv6fIvhx6f9nl64wlqLO5R7J7BFdzzNMnfN8q3O2nRskTdibD6mANuZpssduEO1jAFyIT/uTClT/IlZoz2skbgsJSSmKnkhEhpHv2F9phyLCBI+9TCGUSwTnNxO2EYflqop3nRN3Wds9XXvVgj+hwLn1FEUnD64mebikjkm16tsIrO2SUE840XNpsN/jaL1Sow/f/p96Hg45DnPEI6Aprt1RJt1OcxDyCVEzSpXcCxARTVjec1XhRJ/qYSi7mJNMkmmks0QHfhFzmHP2djuFqC90+EdxgxSLUf4urcp4nY6e+uDRkEP7o3jDWERUE3i4Ssegwoj3V/HO5KeM+vbn6+ild0i+ogwC1dvpi5nxkipatTjJQcvbSUe0L4u8r5H3QRwxTNIJaCaUUqDhQHGaCgA49yscqqmPcJeIsT0Vk1nAPu4g==",
+    "mustFail": {
+      "alteredByteAt100": true,
+      "wrongKey": true,
+      "movedToAnotherAddress": true
+    }
+  },
+  "compressedEnvelope": {
+    "d": "ce4542c601589f9b3cf7c219bed2377e",
+    "type": 1,
+    "codec": 1,
+    "nonce": "b0b1b2b3b4b5b6b7b8b9babb",
+    "json": "{\"v\":1,\"sv\":4,\"household\":\"0193a5e0-7c1e-7000-8000-0000000000aa\",\"device\":\"0193a5e0-7c1e-7000-8000-00000000000a\",\"epoch\":1,\"rev\":7,\"name\":\"Test phone\",\"segFirst\":1,\"segOpen\":1,\"segRev\":1,\"ckpt\":null,\"seen\":{\"0193a5e0-7c1e-7000-8000-00000000000b\":{\"seg\":3,\"rev\":2}}}",
+    "deflateRaw": "8d8e410ac2301045af227f9d426a956a0ee056102f10d34f53ac4968da6c4aef2eb1eabab318863f6f98372341950231411d04ac9f22adef1b28c8f25ce92365519b92452da52c4eb9c97f690d8186a933dcc4cbcc3378633f3f0726a85ac0e957bebf338ebb60bd230422db4b37c47195637b0d74bff9c6d5d93cc308e5a6becf71decf5b241e998b6ca1aaafc37e599637",
+    "paddedLength": 1024,
+    "contentBase64": "AQGwsbKztLW2t7i5urutKVl4C41/Oz3ABsu2zvwKCRCjr9aqzbQ8jSVFVGCB0cqYp2dFQgFMQrQ2vY3EQ06Oe1yRn2qIJ2jt7Pdivy9kMcfalYDMBI+brBAOjNke0glGsplEDaaHqTJnVXnM0PB+HACRrJIPR7gcUJsXrFyY37JKeFzHybjWcpronXXQ40g+qdfqgAHH9iCjCupe0yqnPOno1VMotcYp/X6T08EVPH//ZzU9NQGsWMCpyJASogNe1N3LspUiytTmJPS5Gg38DXX/ay1lukKlRG2ULv7KRQ5J5fyjih+ottb//rCc7eMjesC7beLat13VdCw/bqiIfSIW/AR0raCfPhTS8Qhymnb35tWFwctUVQY50nj2hTnzyjp5ybhdZ89wUbLDBOVmrEIQjlcJAjvqmyixL5EGvYcFkjzeXbUJwuRppaMg16k3gB4x87zcDTOpY++/RWcljvNMwSm5xdm7tB1gKQYkqlB3G92SCR6v54AvhqT+aLGYFPyO7u4ee3wKV+g/B+GkhGmLVprXxNXM+oBy+xJpLEXNT88FJxqXJkNIxolDfH0M9b+47ygTJ+GrQqPOMBp72XwFBz40yRFfnuqKypePIgylP278LqLhBF+q8oN0mNq/Svmu9Seva0/4D9ZY30rr0C62aSwRkBC2nB1fsVMXMh5SzZC5LcgNvEzUgoqOLbZJgJ9ruVglUcAxP/INonZHwJGpKoD8XL+oPQGGyYcyaTm9k0MW2VXW8L/yjSw6QnbmrEmAXaEuemHCHrOBchQjwmh+wLA6k2G0vyEW2EGFlJ3t9t12Nc6Kude2er0Sz2BlTOyCWiLgU4wi34TLZRC6DVae2sqvu5Kes2370KLJ/ffsDjiakRWs+oxqOuYGSN5Ct0jSbYg0aH3UENaqyxT3+ekcWp1Y8ahz9s0lWjKcS3b4/AILNc+xnesMkiUCv8uKxqzQpxh2Yl61FdaV5dFAjPohMkYBAgIdQU2aF484KyhvP6OQpaBIofxBU0yTNw7FKigdw+mR6XgG11hf+sKhbIwUOekOfYrW8nNtdHhwmeMb4w/Hf9iBUjw/+IoWDRBl96dlZjr7ALeq3pNCp2P6Ca/Q95ePksB4/RomFGmPE7pW2iXSRZ5YXwucT6p09pRMSAej/fOJFChCbx5NHb5szr9kfy7OGa6Rj8dmYF+wukE6NbFPl/ILpTv8ljmfJZ29KFqqpc3rwgsllaxdyLilcfnrtDzllJQ3fAJXrvNd8+B+4o6cvS3jiRFuef/wmeyWDKopzxImI6M1DgANnxze/2xxB7wYh3MPOib8BixEQd6sT4erfQd+lSbIq7wz+bd1JCsxAkSutmrM73oV1HrahJSd2HIn2uKburPo7w/lTnSCKxw3HLxi0axN3e7Kiw=="
+  },
+  "segmentEvent": {
+    "auxRand": "0000000000000000000000000000000000000000000000000000000000000000",
+    "created_at": 1795773600,
+    "kind": 30078,
+    "tags": [
+      [
+        "d",
+        "43a41eb9fbd26034ff60dab9bb265c05"
+      ]
+    ],
+    "id": "aa1dd779da5e30fe9d0bc0d14499d3269f621a6489da6aa4d298fc713d1bea1a",
+    "pubkey": "4c587fc1a7be9bc2a19af322433c614f10ba51305904c082cfd939ffb7d7483f",
+    "sig": "c00d7adc8bcf0e1f1caf093d6428683d3db11188ca20fb7a82d82f4b75821b9b6059a14adc4ef47404856f805fd22acec5a8422f437bded61ce21efbda1ca116"
+  },
+  "emptyEvent": {
+    "serialized": "[0,\"4c587fc1a7be9bc2a19af322433c614f10ba51305904c082cfd939ffb7d7483f\",1795773600,30078,[[\"d\",\"example-empty-address\"]],\"\"]",
+    "event": {
+      "id": "1ee45dcd34bbf491a8133f1ec9d122af656eb2d907018668251a71d2bd50153e",
+      "pubkey": "4c587fc1a7be9bc2a19af322433c614f10ba51305904c082cfd939ffb7d7483f",
+      "created_at": 1795773600,
+      "kind": 30078,
+      "tags": [
+        [
+          "d",
+          "example-empty-address"
+        ]
+      ],
+      "content": "",
+      "sig": "c69efeba11afc4807ff5afa58936d4a535d52254d2ae3d65a56a60be96ea907792ffc04514b89b9eb308107193606308a76b3c6396c71bc43ff41667bf9d9204"
+    }
+  },
+  "authEvent": {
+    "serialized": "[0,\"4c587fc1a7be9bc2a19af322433c614f10ba51305904c082cfd939ffb7d7483f\",1795773600,22242,[[\"relay\",\"wss://relay.example.org\"],[\"challenge\",\"c0ffee00c0ffee00c0ffee00c0ffee00\"]],\"\"]",
+    "event": {
+      "id": "bd4ac559e150a84734b4b3b4863ec00eee2c8600896ae8d1ea7abd3148698c45",
+      "pubkey": "4c587fc1a7be9bc2a19af322433c614f10ba51305904c082cfd939ffb7d7483f",
+      "created_at": 1795773600,
+      "kind": 22242,
+      "tags": [
+        [
+          "relay",
+          "wss://relay.example.org"
+        ],
+        [
+          "challenge",
+          "c0ffee00c0ffee00c0ffee00c0ffee00"
+        ]
+      ],
+      "content": "",
+      "sig": "8d93587343463562c28797bc0e49b4013e56128e5f6f97385b1c24212721d744b0946de8193aaee1a62b8127233c48f81ef3797041f291eb0e9e8cb5ba484c87"
+    }
+  },
+  "pairing": {
+    "token": "f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+    "created": 1795773600,
+    "newDevice": {
+      "privateScalar": "1111111111111111111111111111111111111111111111111111111111111111",
+      "publicRaw": "040217e617f0b6443928278f96999e69a23a4f2c152bdf6d6cdf66e5b80282d4ed194a7debcb97712d2dda3ca85aa8765a56f45fc758599652f2897c65306e5794",
+      "deviceId": "0193a5e0-7c1e-7000-8000-00000000000b",
+      "name": "MacBook, Chrome"
+    },
+    "linkedDeviceEphemeral": {
+      "privateScalar": "2222222222222222222222222222222222222222222222222222222222222222",
+      "publicRaw": "04d65a93977caa3d1b081852ff57a79e465f1660577304baead505dd3a48589cf350185e895372df6221ea3a137557e473fddb6755f05bd507c3c533fce9c91285"
+    },
+    "relay": "wss://relay.example.org",
+    "qr": {
+      "payload": "01f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff6b0954a0040217e617f0b6443928278f96999e69a23a4f2c152bdf6d6cdf66e5b80282d4ed194a7debcb97712d2dda3ca85aa8765a56f45fc758599652f2897c65306e57940193a5e07c1e7000800000000000000b0f4d6163426f6f6b2c204368726f6d65177773733a2f2f72656c61792e6578616d706c652e6f7267",
+      "text": "MPSP1:AHYPD4XT6T27N57Y7H5PX7H5737WWCKUUACAEF7GC7YLMRBZFATY7FUZTZU2EOSPFQKSXX3NNTPWNZNYAKBNJ3IZJJ66XS4XOEWS3WR4VBNKQ5S2K32F7R2YLGLFF4UJPRSTA3SXSQAZHJPAPQPHAAEAAAAAAAAAAAFQ6TLBMNBG633LFQQEG2DSN5WWKF3XONZTULZPOJSWYYLZFZSXQYLNOBWGKLTPOJTQ",
+      "characters": 234
+    },
+    "pairingNostrKey": {
+      "info": "mps/sync/v1/pairing-nostr-key/0",
+      "secretKey": "678e16b207b318b8ca03ee96c971f62ff1623d3e5d9e3d758b9f933dc8e69cd7",
+      "publicKeyXOnly": "d5151e009369bb7d44bf256c4ca08851930520ca4e0a61a31349f7f707db7d50"
+    },
+    "address": "a36a69d4e01038aa8158cea9609830cb",
+    "ecdhSharedSecret": "ccfc261f58193c98ca4ad4a53bbac6f0ee29bc4d48438090446908622ca79af6",
+    "hkdfSalt": "f0f1f2f3f4f5f6f7f8f9fafbfcfdfeff",
+    "pairingKey": {
+      "info": "utf8(\"mps/sync/v1/pairing-key\") || 0x00 || newDevicePublicRaw || linkedDevicePublicRaw",
+      "key": "a29a9afb389175c381d51aba2d2f3a3e19439dfb879e5d2cfbd03fae3909d25e"
+    },
+    "sas": {
+      "info": "utf8(\"mps/sync/v1/pairing-sas\") || 0x00 || newDevicePublicRaw || linkedDevicePublicRaw",
+      "bytes": "7baa4dff",
+      "code": "758655"
+    },
+    "response": {
+      "nonce": "c0c1c2c3c4c5c6c7c8c9cacb",
+      "json": "{\"v\":1,\"hs\":\"AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=\",\"epoch\":1,\"household\":\"0193a5e0-7c1e-7000-8000-0000000000aa\",\"relays\":[\"wss://relay.example.org\"],\"from\":\"0193a5e0-7c1e-7000-8000-00000000000a\",\"device\":\"0193a5e0-7c1e-7000-8000-00000000000b\"}",
+      "paddedLength": 1024,
+      "contentBase64": "AQTAwcLDxMXGx8jJyssE1lqTl3yqPRsIGFL/V6eeRl8WYFdzBLrq1QXdOkhYnPNQGF6JU3LfYiHqOhN1V+Rz/dtnVfBb1QfDxTP86ckShRUS/TtWGv9m8lfomQou1KAXB6wT1z+Ycty8eYTWPaP6Fj3ym2pwdBmwZN6k50sw2ZasW64bkYhTSks4bQG4KwbhfVtxTRIJEfcpdQFhMqx+O4A1mThWxcD0Kn3BKMZrMIDnFP+KpOLOojbClm4vVkhFtoQLXkfNkRiQB5eolod4yRmtDkGfYgfS2bkicB/wSx6ntMeHJEfr13slkKD5Tbs4kqb/XY8jvKPWvKZvqL0qPUKWQEuHGge52WKJovhOmWV47StsSHQhXgK5IfMXvh9wZjHsep2g3BkyCKSLRbfxM6H0nDMRPc+FoqIJKgb+++1P+Hv/uEStygPdjtvRCSgmwALYqaVDGFvz9S+jt4keiXKFFJbu1UxTFtVz0rahFyW/D22IS8yXdshDwJ8JGTaMhRSuup1p72U8PtdGGdn9MbuSm9JC8WNCAZTuIcwQ3E1IRL+wwDcgNKYg0euH5UzYtdDWKxy2ssQo9Kb5qpQu4d3m6oaBTI7Jg9uQXSc/Hjf49R3Hpqt/yTKzWG6wg2tlJxsx9/cEzU1yttnhkeBm1Tb5CW0Be+yA2PFRmDTkehe7/XKLkfQc/lgpG2pXMPLbF5K6SIrTGlNIcDI2FJfr3sEIMg/U2uU6SMQ12h0nati3sGxWpm8QvO6XYJKRiN+R57vuoLtXEDfSGLbBx3Rm2Ynqn/r/pwTX77VRLia1Ft6XGrMDwsw5PQca7JpcO2gOgzzb5XjVc5pQ5k7Q0VY71WzCbA/L0GJjxaFrD0alNjHTST7HOTtWmB/9543lpmk7Z5qjN00DgAL3myya2B6y5wCNFjXTTfyrtMeMRCGijsWD34hgSQgW4KHXwGyR0nAGUbjTfZgiCeNR5U7nYWDnbu6YpM5hvy/6yWIEupf3y45idDWLZDChf9sEuwOTMt7c+/oUVA6lqjgyr5HiCHQeOz/RVFQagb0hyN0xG9QvBcnGOhJQytKXsWGCtVkk+T35P/JdyF+YJY5/79d39UJxztA5sSSBw/ZoDwPIV6sRoaPL0MV5YKWPpOmvR6zJ8OQOFcNIzV1te2mVt2RvSIafJhloKyUdgSZejPo8PzYz2zYdaFRN4RPl0ZS5kpuIa0ofrZRrl1oKFDcAXgpgyQ7Aay/4G6tNyV10cREKYE34JTCP5ZGTn4xG1jwv0gh1VdwlDc9ANsY7qpzZH4CD7xHtRCx5SqSlWM2VWNkHE6grWxgasEluoOFpvuG1pGpY9URTRb9LUzn92ifEmUyyus86SDT5dIjv3BSH8c6cBM77+oY52b8/Qck+lbNtuuP20alWAahf8pNsNmLNQ2+DVpVfEPWxLosBOknA6slq4bb/PD2WxCjYOEzVLAEuLL/AnuJkerV3Hy2lUE0IypR/4K/f",
+      "event": {
+        "id": "9ec0894ce8b83b71725470788be591571e60e8e14e076bfd067e4495b242eeec",
+        "tags": [
+          [
+            "d",
+            "a36a69d4e01038aa8158cea9609830cb"
+          ],
+          [
+            "p",
+            "d5151e009369bb7d44bf256c4ca08851930520ca4e0a61a31349f7f707db7d50"
+          ],
+          [
+            "expiration",
+            "1795774230"
+          ]
+        ],
+        "created_at": 1795773630,
+        "sig": "0d902312558c3cc9063d20ebbbd35dd7e2dd1aa849f93e40a51436b54ad81bfc41309880350c5dca4306741bcb54242258e75c2986e70fdc157964381e66c40c"
+      }
+    }
+  },
+  "entitlement": {
+    "activationCode": {
+      "shown": "MPS-ABCDE-FGHJK-MNPQR-STVWX-YZ234",
+      "normalized": "MPSABCDEFGHJKMNPQRSTVWXYZ234",
+      "hashInput": "mps/entitlement/v1/code:MPSABCDEFGHJKMNPQRSTVWXYZ234",
+      "sha256": "cae6ad5be114ad98e1549a935703a3180fb64791b264418ebfaffd5c47b202c2"
+    },
+    "apple": {
+      "originalTransactionId": "2000000123456789",
+      "hashInput": "mps/entitlement/v1/apple:2000000123456789",
+      "sha256": "8e29794a9da53ae2458dfe14e40d12b68ecfc7552610505bf6a77b20366ba0a5"
+    }
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "title": "Leer la etiqueta",
+  "close": "Cerrar",
+  "back": "Atrás",
+  "typeInstead": "Escribirlo a mano",
+  "privacy": "Se lee en este teléfono. La foto no se guarda y nunca sale de él.",
+  "download": {
+    "title": "Una descarga y después funciona sin conexión",
+    "body": "Para leer etiquetas, este teléfono necesita los datos de lectura de {languages}. Se descargan una vez y se quedan en el teléfono.",
+    "offlineTitle": "Necesita internet una vez",
+    "offline": "Los datos de lectura aún no están en este teléfono y no hay conexión. Escribe los números por ahora y lee etiquetas cuando vuelvas a tener conexión.",
+    "sizeLabel": "Tamaño de la descarga",
+    "size": "{size} MB",
+    "sentLabel": "Qué se envía",
+    "sent": "Nada sobre ti ni sobre tus suministros. Es una simple descarga de archivos desde app.myprepstock.com.",
+    "photosLabel": "Tus fotos",
+    "photos": "Se leen en este teléfono y se borran justo después. Nunca se suben.",
+    "action": "Descargar {size} MB",
+    "retry": "Reintentar · {size} MB",
+    "progress": "Descargando…",
+    "progressOf": "{done} de {total} MB",
+    "progressLabel": "Progreso de la descarga",
+    "progressA11y": "Descargando, {percent} por ciento",
+    "done": "Descargado. Ya puedes leer etiquetas sin conexión.",
+    "cancel": "Cancelar la descarga",
+    "failed": "La descarga no terminó. Lo ya descargado se conserva, así que al reintentar sigue desde ahí."
+  },
+  "capture": {
+    "title": "Haz una foto de la etiqueta",
+    "guide": "Marco guía. Encaja dentro la tabla nutricional.",
+    "instruction": "Encaja la tabla nutricional en el marco",
+    "sub": "Incluye el peso neto si está en el mismo lado.",
+    "tip": {
+      "close": "Cerca y recto",
+      "glare": "Sin reflejos",
+      "round": "Lata redonda: tabla hacia ti"
+    },
+    "error": "No se hizo ninguna foto. Inténtalo de nuevo.",
+    "torchOn": "Encender la linterna",
+    "torchOff": "Apagar la linterna",
+    "shutter": "Hacer la foto",
+    "pick": "Elegir mejor una foto de este teléfono",
+    "pickLabel": "Elegir una foto",
+    "denied": {
+      "title": "El acceso a la cámara está desactivado",
+      "body": "Aún puedes elegir una foto de la etiqueta o escribir los números."
+    },
+    "none": {
+      "title": "No hay cámara",
+      "body": "Elige una foto de la etiqueta o escribe los números."
+    },
+    "busy": {
+      "title": "La cámara está en uso",
+      "body": "Otra app la está usando. Elige una foto de la etiqueta o escribe los números."
+    }
+  },
+  "reading": {
+    "working": "Leyendo… en este teléfono",
+    "slow": "Está tardando más de lo normal.",
+    "cancel": "Cancelar"
+  },
+  "result": {
+    "title": "Esto es lo que se ha leído",
+    "a11y": "Valores leídos en la etiqueta",
+    "energy": "Energía",
+    "size": "Tamaño de cada uno",
+    "per100": "{kcal} kcal por 100 {basis}",
+    "perPack": "{kcal} kcal cada uno",
+    "clear": "Leído con claridad",
+    "clearKj": "Leído con claridad · coincide con {kj} kJ",
+    "check": "Revisar",
+    "reason": {
+      "faint": "Impresión débil",
+      "kjMismatch": "kJ y kcal no coinciden",
+      "twoWeights": "Hay dos pesos",
+      "noPer100": "Sin columna por 100 g",
+      "guessed": "No aparece la palabra peso neto"
+    },
+    "notFound": "No encontrado",
+    "typeIt": "Escribirlo",
+    "photoNet": "Fotografiar el peso neto",
+    "was": "antes {value}",
+    "edited": "Corregido por ti",
+    "rowA11y": "{field}: {value}. {state}. Editar",
+    "photo": "Tu foto de la etiqueta. {marks}",
+    "photoNone": "Tu foto de la etiqueta.",
+    "mark": "Marcado {letter}: {value}.",
+    "pack": {
+      "title": "Un pack de {n}",
+      "single": "Por unidades · {each} cada uno",
+      "whole": "Packs enteros · {total} cada uno"
+    },
+    "counts": "Cuenta como {value} cada uno",
+    "use": "Usar estos valores",
+    "retake": "Repetir",
+    "deleted": "Leído en este teléfono. La foto se borra al salir de esta pantalla.",
+    "edit": {
+      "energy": "Energía, kcal por 100 {basis}",
+      "energyPack": "Energía, kcal de cada uno",
+      "size": "Tamaño de cada uno, como está impreso",
+      "done": "Listo",
+      "errorEnergy": "Escribe un número, por ejemplo 98.",
+      "errorSize": "Escribe un tamaño como 400 g o 1,5 L."
+    }
+  },
+  "failed": {
+    "title": "No se pudo leer la etiqueta",
+    "body": {
+      "nothing": "No se encontró ningún valor de energía ni peso en esa foto. No ha cambiado nada y la foto ya se ha borrado.",
+      "timeout": "La lectura tardó demasiado y se detuvo. No ha cambiado nada y la foto ya se ha borrado.",
+      "engine": "La lectura no pudo iniciarse en este teléfono. No ha cambiado nada y la foto ya se ha borrado."
+    },
+    "helpTitle": "Lo que suele ayudar",
+    "closer": {
+      "title": "Acércate más",
+      "line": "La tabla debe ocupar casi todo el marco"
+    },
+    "light": {
+      "title": "Cambia la luz",
+      "line": "Inclina los envases brillantes para evitar reflejos, o usa la linterna"
+    },
+    "side": {
+      "title": "Un lado cada vez",
+      "line": "En una lata redonda, gira la tabla hacia la cámara"
+    },
+    "retry": "Reintentar",
+    "skip": "Saltar por ahora",
+    "otherScript": "La etiqueta usa otro alfabeto"
+  },
+  "script": {
+    "title": "¿Qué alfabeto tiene la etiqueta?",
+    "body": "El teléfono lee etiquetas en el idioma de la app y en inglés. Otro alfabeto necesita sus propios datos de lectura, que se descargan una vez.",
+    "latin": "Latino",
+    "cyrillic": "Cirílico",
+    "japanese": "Japonés",
+    "chinese": "Chino"
+  }
+}

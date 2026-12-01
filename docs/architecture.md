@@ -175,6 +175,8 @@ General rules:
 4. **Validation** runs in `domain/validation.ts` on every write and on every imported row. An invalid write throws `ValidationError(field, rule)`; it is a programming error in the app and a rejected row in an import.
 5. Strings are trimmed; empty strings are stored as `null` for nullable fields.
 
+> **Sync (1.x), not in v1.** Sync adds a writer field to every synced row, makes some fields derived and adds a `devices` store. The changes are summarised in §4.16 and specified in [`sync/spec.md`](sync/spec.md). Everything else in this section describes v1 and stays true with sync on.
+
 ### 4.1 Household (store `household`, one row, id `household`, sync)
 
 | Field | Type | Default | Invariant |
@@ -302,13 +304,15 @@ One row per batch touched by a user action. Rows of one action share `groupId`. 
 | `use` | Use button, "Used" swipe | − used |
 | `replace` | "Replaced" swipe (the removal; the new stock is a separate `add`) | − removed |
 | `donate` | More → Donate | − removed |
-| `discard` | item detail → Remove batch | − removed |
+| `discard` | item detail → Remove batch; Edit item → Delete item (one per live batch) | − removed |
 | `refill` | "Refilled today" on a self-filled batch | 0; `previousFilledOn` set |
 | `move` | batch edit → location changed | 0; `previousLocationId` set |
 | `adjust` | batch edit → quantity corrected | ± difference |
 | `import` | import, for each batch inserted or changed | ± difference |
 
 **Undo** (toast, 6 s): `operations/undo(groupId)` restores each batch to `quantityBefore` (and `filledOn`, `locationId`, `deletedAt = null`) and tombstones the group's events. Undo is refused (toast "Could not undo") if any touched batch has a later `updatedAt` than the event.
+
+**Delete item** (`operations/deleteProduct(productId)`, Edit item → "Delete item", after a confirm that names the batch count and quantity): in one transaction the product and every live batch are tombstoned (batches with quantity 0, as above), each batch gets a `discard` event, and all share one `groupId`, which is returned. The product's tombstone and the group are remembered in `meta.deletedProducts` (device-local, entries older than a day are dropped) so that `undo(groupId)` can bring the product back even when it had no batch, and refuses (`changed`) if the product was written after the delete, its barcode now belongs to another live product, or its category is gone; a usual place that was deleted meanwhile becomes `null`. Undo then restores each batch as above. `labelCorrections` are per barcode and are not touched. Reminders follow the usual data-change reconcile (§10.3.4); the item screen asks for one at once. The item screen leaves without the "no longer here" notice and the Inventory screen shows "Deleted <name>" with Undo (`ui/components/DeletedItemToast`).
 
 History lines (item detail) are live events of the product, newest first: "Added 12 bottles · Garage · expires 30 Nov 2027 · 12 Sep 2026", "Used 2 bottles · From the Pantry batch (oldest) · 3 Aug 2026".
 
@@ -337,11 +341,29 @@ See §7.3.
 
 ### 4.14 Meta (store `meta`, key `key`, device-local)
 
-Key-value rows typed by `MetaValues`: `deviceId`, `initialisedAt`, `notificationState`, `snapshot` (`SnapshotMeta`), `lastExportAt`, `storagePersisted`, `offBackoffUntil`, `syncCursor`.
+Key-value rows typed by `MetaValues`: `deviceId`, `initialisedAt`, `notificationState`, `snapshot` (`SnapshotMeta`), `lastExportAt`, `storagePersisted`, `offBackoffUntil`, `syncCursor`, `bagSplitDismissed`, `deletedProducts`.
+
+**Sync (1.x), not in v1:** adds `syncState` (on/off, household id, epoch, relay list, cursors, last sync, cached plan status; [`sync/spec.md`](sync/spec.md) SYNC-170). It holds no secret: on iOS and Android the keys are in secure storage, on the web in a separate wrapped-key database (SYNC-27).
 
 ### 4.15 CountryPreset and EssentialItem (static data in `presets/`, not stored)
 
 Shape in `types.ts`. T6 supplies the Portugal values (`waterMlPerPersonPerDay`, the essentials list, the source title, URL and verification date) from official ANEPC guidance; this spec treats them as **inputs** and invents none. The canvas shows an 8-item list with "Battery radio" and "Whistle" among them. The `custom` preset has `countryCode: null`, `source: null`, 3000 ml, 7 days and a neutral essentials list that T6 proposes. From T35 each preset also has a `kit` list for go-bags (Portugal: the 11 non-food lines of the ANEPC "kit de emergência"; custom: its 6 linked essentials), sharing ids and labels with `essentials` ([`design/go-bag.md`](design/go-bag.md) G 3.5, sources in [`presets.md`](presets.md)).
+
+### 4.16 Sync (1.x): data-model changes
+
+**Not in v1.** Made by task S2 in one schema version (`SYNC_BASE`), all additive; binding text in [`sync/spec.md`](sync/spec.md) sections 6 and 8.
+
+| Change | Rule |
+|---|---|
+| `SyncFields` gains `updatedBy: Id \| null`, the device that wrote this version. A row's **stamp** is `(updatedAt, updatedBy)`. | SYNC-91 |
+| **Authored and derived fields.** Only authored fields are sent and merged. Derived, recalculated after every write and merge: `batches.quantity`, `batches.deletedAt`, `batches.mergedInto`, `batches.countCheck`; `products.mergedInto`, `products.needsDetails`; `kitReviews.mergedInto`. | SYNC-90 |
+| **Batch quantity is the sum of its stock-event deltas.** A change of quantity writes an event and no new batch version. A sum of 0 tombstones the batch, a later positive sum revives it, a negative sum shows 0 and "Check the count". A one-time migration writes an `adjust` event where the stored quantity and the sum differ. | SYNC-98 to SYNC-100 |
+| `mergedInto` (Product, Batch, KitReview): a derived pointer from a duplicate to its survivor (the lowest id). Live queries treat a row with `mergedInto` as not live. An edit that makes two batches share a merge key (§8.6 rule 7) writes only the edit; the fold is derived. | SYNC-103, SYNC-104, SYNC-106 |
+| `Settings` gains `fieldStamps` and merges per field; `Household` merges as a whole row. The per-device fields (§4.3) are never sent. | SYNC-96 |
+| `KitReview` gains `undone` beside `done`, so an untick survives a merge; while sync is on a review gets the extra check `recoveryCode`. | SYNC-111, SYNC-48 |
+| Rows may carry `eraStamps`, used only when devices on different schema versions edit the same row (the sync form of the import rule "keep fields an older file predates"). | SYNC-95 |
+| New synced store `devices` (id = `deviceId`): `name`, `platform`, `deviceKey`, `addedOn`, `lastSeenOn`, `removedAt`, `memberId`. | SYNC-160 |
+| `ChangeLogEntry` gains `origin: 'local' \| 'remote' \| 'repair'`. | SYNC-117 |
 
 ---
 
@@ -434,6 +456,8 @@ In one transaction, if `meta['initialisedAt']` is missing: write `deviceId` (UUI
 
 Nothing here talks to a server. It fixes the shapes a later sync needs so that v1 data never has to be migrated for it.
 
+> **Sync (1.x), not in v1.** The sync that §7.4 anticipates is now specified in [`sync/spec.md`](sync/spec.md) (ADR-0010, ADR-0011). §7.1 to §7.4 describe v1 as built; §7.5 lists what the sync release changes in them. Where §7.4 and the sync spec differ, the sync spec governs for 1.x.
+
 ### 7.1 Ids
 
 - `data/ids.ts` exports `newId(): Id`, UUIDv7 (RFC 9562) from the `uuid` package (`v7`), lower-case. Monotonic within a millisecond.
@@ -480,6 +504,18 @@ Semantics:
 3. **Batches** are the one place where LWW loses information (two devices each use one can). A sync design may replay `stockEvents` (which are immutable apart from Undo) to rebuild quantities; that is why events store `quantityDelta` and a `groupId`.
 4. **Per-device fields** (`language`, `appearance`, `remindersEnabled`, `notificationTime`, `lastUsedLocationId`, `onboardingCompletedAt`) and all local stores are excluded.
 5. **Uniqueness after merge:** two devices may create a product for the same barcode, or two batches with the same merge key. A sync must run the product de-duplication of §10.5 rule I3 and the batch merge of §8.6.
+
+### 7.5 Sync (1.x): what changes in this section
+
+**Not in v1.** Rule numbers are those of [`sync/spec.md`](sync/spec.md).
+
+1. **Write path (§7.2).** `write` also sets `updatedBy = deviceId`. Recomputing a derived field (a batch's quantity, liveness or `mergedInto`) writes neither a stamp nor a change-log entry (SYNC-90, SYNC-98). Rows applied from another device go through the same path, keep their own stamp, and are logged with `origin: 'remote'` so they are not published back (SYNC-117).
+2. **Change log (§7.3).** Still a list of dirty rows. Pruning (rule 2) may freely delete entries at or below `meta.syncCursor`; if it has to delete an unpublished entry, the device sets `checkpointDue` and its next publish is a full copy (SYNC-86).
+3. **Push (§7.4 rule 1)** becomes a journal of encrypted segments per device plus periodic checkpoints (SYNC-68 to SYNC-79).
+4. **Merge (§7.4 rule 2).** Last writer wins on the stamp `(updatedAt, updatedBy)`, whole row, for pets, categories, locations, products, label corrections, devices and the household row; per field for settings (SYNC-93 to SYNC-96). A row stamped more than 24 hours in the future is held, not applied (SYNC-92).
+5. **Batches (§7.4 rule 3).** Decided: quantity is the sum of stock-event deltas; events are merged as a set and Undo tombstones them (SYNC-97 to SYNC-101).
+6. **Uniqueness (§7.4 rule 5).** Duplicate products and batches are folded by a derived `mergedInto` pointer to the lowest id; duplicate category and location names, and rows left pointing at something deleted, are fixed by deterministic repairs (SYNC-103 to SYNC-108).
+7. **A device with data that joins a household** chooses between taking the household's data and adding its own items (SYNC-114).
 
 ---
 
@@ -1464,6 +1500,18 @@ export interface PlatformService {
 7. **Back button (Android):** closes the top sheet or modal, else goes back in the add flow (§9.4 `back`), else navigates back, else (on a root tab) minimises the app. As built in T20 (`ui/components/AppShell/back.ts`, Ionic's own hardware-back handling off): app sheets register a handler while open (`useBackClose`), Ionic overlays are dismissed by the shell; with no history left a page goes to the Dashboard; the press is declined only on the Dashboard root and Welcome, and the platform then minimises the app. The behaviour table is `back.test.ts` (unit) and `tests/e2e/native-polish.spec.ts` (end to end).
 8. **Status bar and splash:** `@capacitor/status-bar`, `@capacitor/splash-screen`; the splash is hidden after the start-up gate finishes.
 
+### 10.9 Label reader ("Read from label")
+
+Decision record: [ADR-0009](adr/0009-label-ocr.md); design: [label-check.md §4](design/label-check.md). `services/labelReader/`, the same shape as the scanner:
+
+1. **Contract** (`types.ts`): `status(langs)` (what must be downloaded), `download(langs, onProgress, signal)`, `read(photo, langs, signal)` → a page of lines and words with boxes and confidence, `clearData()`. Created lazily (`index.ts`): nothing is in the initial JS.
+2. **Engines:** iPhone uses Apple Vision through the app's own iOS-only plugin `LabelReader` (`ios/App/App/LabelReaderPlugin.swift`, registered in `MainViewController` like AppSettings; `VNRecognizeTextRequest`, accurate level). Its languages are read at run time; a label language Vision lacks is read by the WebAssembly engine instead. Android and the PWA use tesseract.js 7 (LSTM only, relaxed-SIMD/SIMD/plain core chosen at run time) in a Web Worker.
+3. **One engine at a time**, terminated after every reading; a reading stops after 15 s and ends as "could not read" (`reader.ts`).
+4. **Files:** `dist/ocr/` (engine about 1.1 MB gz, language data 0.7–3 MB each), versioned paths, checked against the SHA-256 recorded at build time. Never a CDN: `workerPath`, `corePath` and `langPath` are always our own. PWA: left out of the precache and cached at run time in `mp-ocr`, with the reader's own chunks. Native: downloaded on first use from the web app's origin (`OCR_ORIGIN`, https://app.myprepstock.com) into `Directory.Data/ocr/` and loaded back through Capacitor's file URL on the WebView's own origin; `scripts/strip-native-ocr.mjs` keeps `ocr/` out of the binaries.
+5. **Languages:** the app language plus English at first use; another alphabet (Cyrillic, Japanese, Chinese) from the could-not-read screen, downloaded when needed.
+6. **Preprocessing** before Tesseract (`preprocess.ts`, pure): grayscale, 3×3 median, auto-contrast, deskew by projection profile of the ink edges, scale only when the print is small; single-block segmentation. No adaptive threshold.
+7. **The photo** lives in memory from the shutter to the end of the result screen and is never stored or sent. The values go through `domain/labelRead.ts` to the result screen, and only the confirmed ones reach the check card (source `label`), where rules R1–R13 run.
+
 ---
 
 ## 11. State management and UI data flow
@@ -1797,7 +1845,9 @@ Preset **data** (`presets/pt.ts`) holds numbers, ids, the source URL and i18n **
 |---|---|---|---|---|
 | N1 | `GET https://world.openfoodfacts.org/api/v3.6/product/{barcode}.json?fields=…` | a barcode unknown to this device is scanned or typed, or the pending queue drains; only while "Look up product names online" is on | the barcode; the app language (`lc`) and the field list; the app name and version (User-Agent with a generic contact address on native, query parameters on the PWA); the IP address and the HTTP stack's own headers (on the PWA the browser's User-Agent, `Accept-Language`, `Origin`), as with any request. A barcode is sent again only after months: "not found" is retried after 30 days, a found entry is refreshed once at 180 days | all |
 
-That is the complete list for the native apps. **There is no N2.**
+| N2 | `GET https://app.myprepstock.com/ocr/{engine or language file}` (static files, versioned paths) | the first "Read from label" that needs them, after the screen showed the size and the user tapped Download; never again once they are on the device | nothing but the request itself (no query, no identifier, no cookie); the IP address and the HTTP stack's own headers, as with any request | Android; iPhone only for a label language Apple Vision lacks; the PWA loads the same files from its own origin |
+
+That is the complete list for the native apps. The sync release (1.x) adds two calls, made only after the user switches sync on; they are listed in §15.4.
 
 The PWA additionally loads **its own files** from its own origin (`app.myprepstock.com`): the app shell, and service-worker update checks. That is hosting, not an app feature, and the privacy policy mentions it.
 
@@ -1825,7 +1875,7 @@ form-action 'none';
 frame-ancestors 'none'
 ```
 
-- `'wasm-unsafe-eval'` is needed to compile the bundled scanner module. `'unsafe-inline'` for styles is needed by Ionic's component styles; scripts get no inline allowance.
+- `'wasm-unsafe-eval'` is needed to compile the bundled scanner module and the label reader's engine. The reader's worker and files come from `'self'` (the PWA's own origin, or the native app's file URL on the WebView origin), so "Read from label" needs no change to this policy (ADR-0009). `'unsafe-inline'` for styles is needed by Ionic's component styles; scripts get no inline allowance.
 - On native, the Open Food Facts call goes through the native HTTP bridge and is not subject to `connect-src`; the host stays listed for the PWA. The WebView origins (`capacitor://localhost`, `https://localhost`) are `'self'`.
 - Development builds add the staging host through an environment-specific policy; production never contains it.
 - Other PWA headers (T25): `Permissions-Policy: camera=(self), microphone=(), geolocation=()`, `Referrer-Policy: no-referrer`, `X-Content-Type-Options: nosniff`.
@@ -1835,13 +1885,47 @@ frame-ancestors 'none'
 1. All inventory, household and settings data is stored only on the device. There is no account and no server run by the project.
 2. No analytics, advertising, tracking or crash reporting. The app collects nothing.
 3. The one exception: when a barcode new to the device is scanned, its number is sent to Open Food Facts (a third party, with its own terms and privacy policy) to fetch the product name, size and nutrition values. Open Food Facts receives the barcode, the app's name and version, and the device's IP address. This can be switched off in Settings; nothing is sent while the device is offline or the switch is off.
-4. Camera: used only to read barcodes, on the device; no image is stored or sent.
+4. Camera: used to read barcodes and, when you ask, the text of a label, on the device; no image is stored or sent.
+4a. "Read from label" needs reading data once (Android, and an iPhone for a label language its own reader lacks): it is downloaded from app.myprepstock.com, our own site, as plain files; nothing about the user is sent.
 5. Notifications are created on the device; no push service is involved.
 6. Backups: export files go only where the user sends them through the share sheet. On iPhone and Android the app keeps an automatic safety copy in its private storage, which is included in the user's own iPhone backup (iCloud or computer) if they have one enabled. On Android it is carried only by a direct transfer to a new phone; it is never sent to Google Drive or any other cloud backup.
 7. Tips on iOS are processed by Apple; the project receives no personal data from them. The Android donation link opens an external site.
 8. Web app: the hosting provider (Vercel) receives the usual request data (IP address, user agent) when the app's files are loaded.
 9. Deleting the app, or "Delete all data", removes everything.
 10. App Store privacy label: **Data Not Collected**.
+
+### 15.4 Sync (1.x): additions to this section
+
+**Not in v1.** These apply from the first build that contains sync, and only for a user who switched sync on. Until then §15.1 to §15.3 are complete. Specified in [`sync/spec.md`](sync/spec.md); task S10 applies them to the policy and store texts.
+
+**Calls.**
+
+| # | Call | When | Sent | Platforms |
+|---|---|---|---|---|
+| N3 | A secure WebSocket (`wss://`) to the household's relay: the project relay `relay.myprepstock.com`, or a relay the user typed | while the app is open and sync is on; never in the background | encrypted envelopes that only the household's devices can open, under a random mailbox key; opaque addresses; padded sizes; the time of writing; the IP address, as with any connection (SYNC-65, sync spec section 9.3). No product, quantity, date, place, name, barcode or device name is readable by the relay | all |
+| N4 | `https://relay.myprepstock.com/v1/entitlement…` | at most once an hour at sync start, and when a plan is activated or moved; **never** with a user's own relay | a request signed by the mailbox key; on activation an App Store signed transaction or an activation code, of which the relay keeps only a hash, the plan and the expiry (SYNC-140 to SYNC-142) | all |
+
+Pairing a new device uses N3 on the relay named in the pairing code (SYNC-50 to SYNC-55). With "Use my own relay", no project host is contacted for sync (SYNC-151).
+
+**Content Security Policy.** `connect-src` becomes:
+
+```
+connect-src 'self' https://world.openfoodfacts.org https://relay.myprepstock.com wss://relay.myprepstock.com wss:;
+```
+
+- `wss:` (any host) is needed because a user may name their own relay (ADR-0010 decision 7). It widens where a compromised page could send data; the sync spec records this as threat T-9. No `https:` wildcard is added: the web app does not fetch a user relay's information document (SYNC-123).
+- The native WebViews open the WebSocket themselves, so the same `connect-src` applies to them through the `<meta>` policy.
+- `form-action 'none'` stays; the "save to password manager" form never navigates (SYNC-44).
+- The "no request to another host" test (§15.1) allows exactly: the Open Food Facts host, the relay host over `wss` and `https`, and, in the own-relay test, the test relay.
+
+**Privacy policy** (replacing or adding to §15.3 for users who sync):
+
+1. Statement 1 becomes: data is stored on the device; **if sync is switched on**, an end-to-end encrypted copy is also stored on the sync relay (run by the project in the EU, or the user's own), which cannot read it.
+2. What the relay can see: that a mailbox exists, its approximate size, when it is written, and the connecting IP address while connected, which is not logged (SYNC-126).
+3. Retention: the encrypted copy is deleted 90 days after a plan ends, or at once with "Stop syncing and delete synced data"; backups of the relay keep deleted data for up to 30 days (SYNC-125, SYNC-127, SYNC-165).
+4. Payment: the relay keeps a hash of the purchase, the plan and its expiry. A code paid by card can be connected to the buyer's email at the payment provider for as long as the refund record is kept (SYNC-152; the period is an owner decision).
+5. Recovery: only the user's recovery code or a linked device can restore synced data; the project cannot (SYNC-46).
+6. Statement 10 becomes: App Store privacy label **Data Not Linked to You: User Content** (ADR-0010 decision 9), plus Purchases as handled by Apple.
 
 ---
 
@@ -1970,6 +2054,7 @@ frame-ancestors 'none'
 |---|---|
 | Initial JS (app shell, gzip), excluding lazy chunks | ≤ 350 KB |
 | Lazy chunks: scanner (JS + `.wasm`) | ≤ 1.2 MB, loaded on first Scan or when idle |
+| Lazy OCR engine (tesseract.js chunk, worker, core `.js` + `.wasm`, gzip) | ≤ 1.3 MB gz, loaded on first label read (ADR-0009); not in the precache. Measured 1.10 MB. Language data is extra (0.7–3 MB per language) |
 | Lazy chunk: pdfmake + fonts | loaded only when a PDF is built |
 | Illustrations | ≤ 300 KB total (§13.5) |
 | Fonts (Inter variable: latin, latin-ext and the lazy Cyrillic cut) | ≤ 120 KB (T31: 80 KB) |
@@ -1987,7 +2072,7 @@ frame-ancestors 'none'
 | Snapshot write, 2,000 batches | ≤ 300 ms, off the interaction path |
 | Lookup wait in the add flow | ≤ 4 s, then continue |
 
-CI (T2) fails the build when the initial JS or the precache total exceeds its budget.
+CI (T2) fails the build when the initial JS, the precache total or the lazy OCR engine exceeds its budget (`scripts/check-budget.mjs`).
 
 ### 18.2 Accessibility
 

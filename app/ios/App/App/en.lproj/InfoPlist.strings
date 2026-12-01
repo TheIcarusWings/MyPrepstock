@@ -1,3 +1,3 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 /* Shown by iOS when the app first asks for the camera (barcode scanning, ADR-0003). */
-"NSCameraUsageDescription" = "MyPrepstock uses the camera to scan barcodes on your supplies. Images stay on this device.";
+"NSCameraUsageDescription" = "MyPrepstock uses the camera to scan barcodes on your supplies and, when you ask, to read the label. Images are read on this device and are not stored or sent.";

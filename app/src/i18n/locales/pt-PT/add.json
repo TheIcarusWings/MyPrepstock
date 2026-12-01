@@ -280,6 +280,9 @@
       "listedAs": "indicado como «{text}»"
     },
     "looksRight": "Está certo",
+    "readLabel": "Ler o rótulo",
+    "readUnavailable": "Ler rótulos precisa de uma transferência única, e este telemóvel está sem internet. Escreva os números por agora.",
+    "readTypeInstead": "Escrever à mão",
     "skip": "Saltar por agora",
     "foot": "Toque num número para o corrigir. A correção fica neste telemóvel e é usada da próxima vez que ler este código de barras.",
     "card": {

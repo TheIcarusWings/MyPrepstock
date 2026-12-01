@@ -280,6 +280,9 @@
       "listedAs": "podane jako „{text}”"
     },
     "looksRight": "Zgadza się",
+    "readLabel": "Odczytaj etykietę",
+    "readUnavailable": "Odczyt etykiet wymaga jednorazowego pobrania, a ten telefon jest offline. Na razie wpisz liczby.",
+    "readTypeInstead": "Wpisz ręcznie",
     "skip": "Pomiń na razie",
     "foot": "Dotknij liczby, aby ją poprawić. Poprawka zostaje na tym telefonie i jest używana przy następnym skanowaniu tego kodu.",
     "card": {

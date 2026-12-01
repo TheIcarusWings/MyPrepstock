@@ -1,0 +1,138 @@
+{
+  "title": "Ler o rótulo",
+  "close": "Fechar",
+  "back": "Voltar",
+  "typeInstead": "Escrever à mão",
+  "privacy": "Lido neste telemóvel. A fotografia não é guardada e nunca sai dele.",
+  "download": {
+    "title": "Uma transferência e depois funciona sem internet",
+    "body": "Para ler rótulos, este telemóvel precisa dos dados de leitura para {languages}. São transferidos uma vez e ficam no telemóvel.",
+    "offlineTitle": "Precisa de internet uma vez",
+    "offline": "Os dados de leitura ainda não estão neste telemóvel e não há ligação. Escreva os números por agora e leia rótulos quando voltar a ter internet.",
+    "sizeLabel": "Tamanho da transferência",
+    "size": "{size} MB",
+    "sentLabel": "O que é enviado",
+    "sent": "Nada sobre si nem sobre os seus mantimentos. É uma simples transferência de ficheiros de app.myprepstock.com.",
+    "photosLabel": "As suas fotografias",
+    "photos": "Lidas neste telemóvel e apagadas logo a seguir. Nunca são enviadas.",
+    "action": "Transferir {size} MB",
+    "retry": "Tentar de novo · {size} MB",
+    "progress": "A transferir…",
+    "progressOf": "{done} de {total} MB",
+    "progressLabel": "Progresso da transferência",
+    "progressA11y": "A transferir, {percent} por cento",
+    "done": "Transferido. Já pode ler rótulos sem internet.",
+    "cancel": "Cancelar a transferência",
+    "failed": "A transferência não terminou. O que já foi transferido fica guardado, por isso tentar de novo continua daí."
+  },
+  "capture": {
+    "title": "Fotografe o rótulo",
+    "guide": "Moldura. Enquadre a tabela nutricional dentro dela.",
+    "instruction": "Enquadre a tabela nutricional na moldura",
+    "sub": "Inclua o peso líquido se estiver do mesmo lado.",
+    "tip": {
+      "close": "Perto e a direito",
+      "glare": "Sem reflexos",
+      "round": "Lata redonda: tabela virada para si"
+    },
+    "error": "Não foi tirada nenhuma fotografia. Tente de novo.",
+    "torchOn": "Ligar a lanterna",
+    "torchOff": "Desligar a lanterna",
+    "shutter": "Tirar a fotografia",
+    "pick": "Escolher antes uma fotografia deste telemóvel",
+    "pickLabel": "Escolher uma fotografia",
+    "denied": {
+      "title": "O acesso à câmara está desligado",
+      "body": "Pode escolher uma fotografia do rótulo ou escrever os números."
+    },
+    "none": {
+      "title": "Não há câmara aqui",
+      "body": "Escolha uma fotografia do rótulo ou escreva os números."
+    },
+    "busy": {
+      "title": "A câmara está a ser usada",
+      "body": "Outra aplicação está a usá-la. Escolha uma fotografia do rótulo ou escreva os números."
+    }
+  },
+  "reading": {
+    "working": "A ler… neste telemóvel",
+    "slow": "Está a demorar mais do que o habitual.",
+    "cancel": "Cancelar"
+  },
+  "result": {
+    "title": "Isto é o que foi lido",
+    "a11y": "Valores lidos no rótulo",
+    "energy": "Energia",
+    "size": "Tamanho de cada",
+    "per100": "{kcal} kcal por 100 {basis}",
+    "perPack": "{kcal} kcal cada",
+    "clear": "Lido com clareza",
+    "clearKj": "Lido com clareza · confere com {kj} kJ",
+    "check": "Confirmar",
+    "reason": {
+      "faint": "Impressão fraca",
+      "kjMismatch": "kJ e kcal não batem certo",
+      "twoWeights": "Encontrados dois pesos",
+      "noPer100": "Sem coluna por 100 g",
+      "guessed": "Sem a indicação de peso líquido"
+    },
+    "notFound": "Não encontrado",
+    "typeIt": "Escrever",
+    "photoNet": "Fotografar o peso líquido",
+    "was": "era {value}",
+    "edited": "Corrigido por si",
+    "rowA11y": "{field}: {value}. {state}. Editar",
+    "photo": "A sua fotografia do rótulo. {marks}",
+    "photoNone": "A sua fotografia do rótulo.",
+    "mark": "Marcado {letter}: {value}.",
+    "pack": {
+      "title": "Uma embalagem de {n}",
+      "single": "Unidades · {each} cada",
+      "whole": "Embalagens inteiras · {total} cada"
+    },
+    "counts": "Conta como {value} cada",
+    "use": "Usar estes valores",
+    "retake": "Repetir",
+    "deleted": "Lido neste telemóvel. A fotografia é apagada quando sair deste ecrã.",
+    "edit": {
+      "energy": "Energia, kcal por 100 {basis}",
+      "energyPack": "Energia, kcal de cada",
+      "size": "Tamanho de cada, como vem impresso",
+      "done": "Concluído",
+      "errorEnergy": "Escreva um número, por exemplo 98.",
+      "errorSize": "Escreva um tamanho como 400 g ou 1,5 L."
+    }
+  },
+  "failed": {
+    "title": "Não foi possível ler o rótulo",
+    "body": {
+      "nothing": "Não foi encontrado nenhum valor de energia nem peso nessa fotografia. Nada foi alterado e a fotografia já foi apagada.",
+      "timeout": "A leitura demorou demasiado e foi parada. Nada foi alterado e a fotografia já foi apagada.",
+      "engine": "Não foi possível iniciar a leitura neste telemóvel. Nada foi alterado e a fotografia já foi apagada."
+    },
+    "helpTitle": "O que costuma ajudar",
+    "closer": {
+      "title": "Aproxime-se",
+      "line": "A tabela deve ocupar quase toda a moldura"
+    },
+    "light": {
+      "title": "Mude a luz",
+      "line": "Incline as embalagens brilhantes para fugir aos reflexos, ou use a lanterna"
+    },
+    "side": {
+      "title": "Um lado de cada vez",
+      "line": "Numa lata redonda, rode a tabela para a câmara"
+    },
+    "retry": "Tentar de novo",
+    "skip": "Saltar por agora",
+    "otherScript": "O rótulo usa outro alfabeto"
+  },
+  "script": {
+    "title": "Que alfabeto tem o rótulo?",
+    "body": "O telemóvel lê rótulos na língua da aplicação e em inglês. Outro alfabeto precisa dos seus próprios dados de leitura, transferidos uma vez.",
+    "latin": "Latino",
+    "cyrillic": "Cirílico",
+    "japanese": "Japonês",
+    "chinese": "Chinês"
+  }
+}

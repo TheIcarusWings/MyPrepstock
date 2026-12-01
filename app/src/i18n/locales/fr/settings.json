@@ -158,7 +158,7 @@
     "printDetail": "PDF, A4, regroupé par lieu"
   },
   "privacy": {
-    "text": "Votre inventaire reste sur cet appareil. Il n’y a ni compte ni outil d’analyse. Pour rechercher le nom d’un produit, l’app envoie à Open Food Facts le numéro du code-barres, la langue, le nom et la version de l’app, et les données techniques habituelles d’une requête web. Jamais votre inventaire.",
+    "text": "Votre inventaire reste sur cet appareil. Il n’y a ni compte ni outil d’analyse. Pour rechercher le nom d’un produit, l’app envoie à Open Food Facts le numéro du code-barres, la langue, le nom et la version de l’app, et les données techniques habituelles d’une requête web. Jamais votre inventaire. Les étiquettes sont lues sur ce téléphone ; la photo n’est jamais conservée ni envoyée. Les données de lecture sont téléchargées une fois depuis app.myprepstock.com, sans rien envoyer sur vous.",
     "lookup": "Rechercher les noms de produits en ligne",
     "lookupDetail": "Désactivé : chaque nouveau code-barres est nommé à la main"
   },
