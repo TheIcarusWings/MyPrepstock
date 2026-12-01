@@ -80,7 +80,7 @@ describe('bundle budget', () => {
     expect(rows.find((r) => r.name === 'Fonts')?.ok).toBe(false);
   });
 
-  it('fails when the precache exceeds 4.5 MB', () => {
+  it('fails when the precache exceeds 5 MB', () => {
     const rows = check(fakeDist({ jsBytes: 1000, fontBytes: 1000, lazyBytes: BUDGETS.precache }));
     expect(rows.find((r) => r.name.startsWith('PWA precache'))?.ok).toBe(false);
   });
@@ -100,7 +100,7 @@ describe('bundle budget', () => {
     expect(BUDGETS).toEqual({
       initialJsGzip: 350 * 1024,
       fonts: 120 * 1024,
-      precache: 4608 * 1024,
+      precache: 5120 * 1024,
       desktopChunkGzip: 25 * 1024,
       ocrEngineGzip: 1300 * 1024,
     });

@@ -28,6 +28,7 @@ The owner chose **2E**: `docs/site/gear-originals/tins.png` as it is. No new ima
 - PWA precache: the photo icons are about 275 KB heavier than the old ones and broke the 4.5 MB
   budget. The 512 px, maskable and apple-touch icons are left out of the precache (the browser only
   reads them at install); `icon-192.png` stays in, because the reminders sheet shows it offline.
+  The owner then raised the budget to 5 MB (1 Dec 2026); the precache is about 4.6 MB.
 - Licence: the picture is a generated third-party asset, not GPL (`app/resources/NOTICE.txt`).
 
 ## Not done here
