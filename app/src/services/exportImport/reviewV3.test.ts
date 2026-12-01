@@ -186,3 +186,81 @@ describe('a correction in a file', () => {
     expect(await productsRepository.get('p_atum')).toEqual(here);
   });
 });
+
+describe('a backup from an older version keeps the settings it predates (owner decision, 27 Nov 2026)', () => {
+  const BAG_FIELDS = ['isBag', 'bagType', 'keptIn', 'targetHours', 'people', 'includePets', 'countsTowardHome', 'checklist'];
+  type Rows = Record<string, Array<Record<string, unknown>>>;
+
+  /** `text` (a version 3 export) as version `v` wrote it: the later fields removed. */
+  function olderFile(text: string, v: 1 | 2, edit: (data: Rows) => void): string {
+    const file = JSON.parse(text) as { schemaVersion: number; counts: Record<string, number>; data: Rows };
+    file.schemaVersion = v;
+    const { data } = file;
+    for (const p of data.products ?? []) for (const f of LABEL_FIELDS) delete p[f];
+    for (const e of data.stockEvents ?? []) {
+      delete e.previousExpiryDate;
+      delete e.previousExpiryPrecision;
+    }
+    delete data.labelCorrections;
+    delete file.counts.labelCorrections;
+    if (v === 1) for (const l of data.locations ?? []) for (const f of BAG_FIELDS) delete l[f];
+    edit(data);
+    return JSON.stringify(file);
+  }
+
+  it.each([1, 2] as const)('a version %i file newer than this phone, then a round trip', async (v) => {
+    const h = await setupData();
+    await loadSample();
+    const service = createExportImportService({ clock: h.clock, appVersion: '1.2.0', suspendBackup: (fn) => fn() });
+    await saveLocation({ id: 'loc_go_bag', isBag: true, targetHours: 48, keptIn: 'Hall', people: { adults: 1, children: 0 } });
+    const tuna = (await productsRepository.get('p_atum')) as Product;
+    await saveLabel(
+      'p_atum',
+      { ...draftFromProduct(tuna), massKind: 'drained', sizeSource: 'label', dismissedFlags: ['sizeOutlier'] },
+      { confirm: true },
+    );
+    const checkedHere = (await productsRepository.get('p_atum')) as Product;
+    expect(checkedHere).toMatchObject({ massKind: 'drained', checkedAt: expect.any(String) });
+    const bagHere = await h.db.locations.get('loc_go_bag');
+    expect(bagHere).toMatchObject({ isBag: true, targetHours: 48, keptIn: 'Hall' });
+    const { text } = await service.exportJson();
+
+    // Another phone on the older version renamed both, later.
+    const later = '2030-01-01T00:00:00.000Z';
+    const old = olderFile(text, v, (data) => {
+      const bag = data.locations?.find((l) => l.id === 'loc_go_bag') as Record<string, unknown>;
+      Object.assign(bag, { nameKey: null, name: 'Mochila', updatedAt: later });
+      if (v === 2) bag.targetHours = 96;
+      const p = data.products?.find((x) => x.id === 'p_atum') as Record<string, unknown>;
+      Object.assign(p, { name: 'Atum ao natural', updatedAt: later });
+    });
+    const r = await service.preview({ name: `v${v}.json`, text: old });
+    if (!r.ok) throw new Error(`rejected: ${r.error} ${JSON.stringify(r.detail)}`);
+    expect(r.preview.keepsNewerFields).toBe(true);
+    // A version 1 file never claims the bag settings; a version 2 file applies them as usual.
+    expect(r.preview.bagSettings).toEqual(v === 1 ? undefined : [{ locationId: 'loc_go_bag', name: null, nameKey: 'goBag' }]);
+    await service.apply(r.token, 'keepNewest');
+
+    const { updatedAt: _u, ...bagSettings } = bagHere as NonNullable<typeof bagHere>;
+    void _u;
+    expect(await h.db.locations.get('loc_go_bag')).toMatchObject({
+      ...bagSettings,
+      name: 'Mochila',
+      nameKey: null,
+      targetHours: v === 1 ? 48 : 96,
+    });
+    const product = (await productsRepository.get('p_atum')) as Product;
+    expect(product.name).toBe('Atum ao natural');
+    for (const f of LABEL_FIELDS) expect(product[f]).toEqual(checkedHere[f]);
+
+    // Round trip: the export now carries what the phone kept, and importing it changes nothing.
+    const after = await readAll();
+    const again = await service.exportJson();
+    const back = await service.preview({ name: 'again.json', text: again.text });
+    if (!back.ok) throw new Error(back.error);
+    expect(back.preview.conflicts).toEqual([]);
+    expect(back.preview.keepsNewerFields).toBeUndefined();
+    await service.apply(back.token, 'keepNewest');
+    expect(await readAll()).toEqual(after);
+  });
+});

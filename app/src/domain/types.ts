@@ -860,6 +860,11 @@ export interface ImportPreview {
    * Go-bag come from the file."). Absent when there are none.
    */
   bagSettings?: Array<{ locationId: Id; name: string | null; nameKey: string | null }>;
+  /**
+   * Owner decision, 27 Nov 2026: the file is from an older schema version and a matched row here has
+   * go-bag or label-check settings the file predates; they are kept. Absent otherwise.
+   */
+  keepsNewerFields?: true;
 }
 
 /* ------------------------------------------------------------------ */
