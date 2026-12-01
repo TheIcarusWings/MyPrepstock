@@ -30,6 +30,7 @@ async function serviceWorkerReady(page: Page) {
 }
 
 async function openScan(page: Page, mode: 'ios' | 'md' = 'ios') {
+  await freezeClock(page);
   await page.goto(`${FLAGS}/?seed=sample&fake=off&mode=${mode}`);
   await expect(page.getByTestId('page-dashboard')).toBeVisible();
   if (mode === 'ios') await page.getByTestId('tab-scan').click();
