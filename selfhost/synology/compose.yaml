@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# MyPrepstock for Synology Container Manager (Project) or any Docker Compose host.
+# Setup, HTTPS through the DSM reverse proxy, and updates: docs/selfhost/synology.md.
+# The app serves static files only; each household's data stays in each device's browser,
+# so there is no volume to back up. Nothing here contacts a MyPrepstock server.
+services:
+  myprepstock:
+    image: ghcr.io/theicaruswings/myprepstock:0.1.0@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    container_name: myprepstock
+    restart: unless-stopped
+    # Only the NAS itself reaches this port; people open the app through the DSM reverse proxy
+    # over HTTPS (service workers and the camera need a secure context).
+    ports:
+      - "127.0.0.1:7737:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

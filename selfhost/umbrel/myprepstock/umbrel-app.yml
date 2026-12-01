@@ -1,0 +1,46 @@
+manifestVersion: 2.0
+id: myprepstock
+category: files
+name: MyPrepstock
+version: "0.1.0"
+tagline: Keep track of your household's emergency supplies
+description: >-
+  MyPrepstock keeps track of the food, water and supplies your household keeps for emergencies: how many days you are covered for, what expires soon, and what is still missing from your go-bag.
+
+
+  Each person opens MyPrepstock from your Umbrel once and installs it to their phone's home screen. After that it works fully offline. Your inventory lives on each device, in the browser; the Umbrel only serves the app and stores nothing about you.
+
+
+  Important: phones need to trust your Umbrel's HTTPS certificate once (Settings, HTTPS access) so the app can work offline and use the camera to scan barcodes.
+
+
+  - Inventory with expiry dates and "covered for X days"
+
+  - Expiry reminders on the device
+
+  - Barcode scanning, with optional product lookups on Open Food Facts
+
+  - Go-bag checklist and printable checklist
+
+  - JSON backups you can move between devices
+
+
+  No account, no tracking, no analytics. This package talks to no server run by the MyPrepstock project.
+releaseNotes: ""
+
+developer: MyPrepstock
+website: https://myprepstock.com
+dependencies: []
+repo: https://github.com/TheIcarusWings/MyPrepstock
+support: https://github.com/TheIcarusWings/MyPrepstock/issues
+
+port: 7737
+gallery: []
+path: ""
+requiresHttps: true
+
+defaultUsername: ""
+defaultPassword: ""
+
+submitter: MyPrepstock
+submission: ""
