@@ -304,13 +304,15 @@ One row per batch touched by a user action. Rows of one action share `groupId`. 
 | `use` | Use button, "Used" swipe | − used |
 | `replace` | "Replaced" swipe (the removal; the new stock is a separate `add`) | − removed |
 | `donate` | More → Donate | − removed |
-| `discard` | item detail → Remove batch | − removed |
+| `discard` | item detail → Remove batch; Edit item → Delete item (one per live batch) | − removed |
 | `refill` | "Refilled today" on a self-filled batch | 0; `previousFilledOn` set |
 | `move` | batch edit → location changed | 0; `previousLocationId` set |
 | `adjust` | batch edit → quantity corrected | ± difference |
 | `import` | import, for each batch inserted or changed | ± difference |
 
 **Undo** (toast, 6 s): `operations/undo(groupId)` restores each batch to `quantityBefore` (and `filledOn`, `locationId`, `deletedAt = null`) and tombstones the group's events. Undo is refused (toast "Could not undo") if any touched batch has a later `updatedAt` than the event.
+
+**Delete item** (`operations/deleteProduct(productId)`, Edit item → "Delete item", after a confirm that names the batch count and quantity): in one transaction the product and every live batch are tombstoned (batches with quantity 0, as above), each batch gets a `discard` event, and all share one `groupId`, which is returned. The product's tombstone and the group are remembered in `meta.deletedProducts` (device-local, entries older than a day are dropped) so that `undo(groupId)` can bring the product back even when it had no batch, and refuses (`changed`) if the product was written after the delete, its barcode now belongs to another live product, or its category is gone; a usual place that was deleted meanwhile becomes `null`. Undo then restores each batch as above. `labelCorrections` are per barcode and are not touched. Reminders follow the usual data-change reconcile (§10.3.4); the item screen asks for one at once. The item screen leaves without the "no longer here" notice and the Inventory screen shows "Deleted <name>" with Undo (`ui/components/DeletedItemToast`).
 
 History lines (item detail) are live events of the product, newest first: "Added 12 bottles · Garage · expires 30 Nov 2027 · 12 Sep 2026", "Used 2 bottles · From the Pantry batch (oldest) · 3 Aug 2026".
 
@@ -339,7 +341,7 @@ See §7.3.
 
 ### 4.14 Meta (store `meta`, key `key`, device-local)
 
-Key-value rows typed by `MetaValues`: `deviceId`, `initialisedAt`, `notificationState`, `snapshot` (`SnapshotMeta`), `lastExportAt`, `storagePersisted`, `offBackoffUntil`, `syncCursor`.
+Key-value rows typed by `MetaValues`: `deviceId`, `initialisedAt`, `notificationState`, `snapshot` (`SnapshotMeta`), `lastExportAt`, `storagePersisted`, `offBackoffUntil`, `syncCursor`, `bagSplitDismissed`, `deletedProducts`.
 
 **Sync (1.x), not in v1:** adds `syncState` (on/off, household id, epoch, relay list, cursors, last sync, cached plan status; [`sync/spec.md`](sync/spec.md) SYNC-170). It holds no secret: on iOS and Android the keys are in secure storage, on the web in a separate wrapped-key database (SYNC-27).
 

@@ -2,13 +2,15 @@
 // Operations (docs/architecture.md 9.7, 8.5, 8.6, 8.8, 8.13, 4.8) on the canvas sample household.
 import { beforeEach, describe, expect, it } from 'vitest';
 import { type Harness, loadSample, setupData } from '../../test/dataHarness';
-import { productWithBatches } from '../queries';
+import { computeReadiness } from '../../domain/readiness';
+import { inventorySnapshot, productWithBatches } from '../queries';
 import { productsRepository } from '../repositories';
 import { metaRepository, pendingLookupsRepository, scanCacheRepository } from '../repositories/local';
 import {
   addStock,
   applyImport,
   deleteAllData,
+  deleteProduct,
   editBatch,
   expiringAction,
   moveBatch,
@@ -343,5 +345,138 @@ describe('deleteAllData and applyImport', () => {
     ).rejects.toBeTruthy();
     expect((await batch('b_atum'))?.quantity).toBe(10);
     expect(await h.db.changeLog.count()).toBe(n);
+  });
+});
+
+describe('deleteProduct and its Undo (§4.6, §4.7, §4.8)', () => {
+  /** Two dated batches in the pantry plus a snoozed one in the go-bag: several dates and bags. */
+  async function leiteWithBag() {
+    await h.db.batches.put({
+      ...(await batch('b_leite_a'))!,
+      id: 'b_leite_bag',
+      locationId: 'loc_go_bag',
+      quantity: 5,
+      expiryDate: '2027-05-31',
+      expiryPrecision: 'month',
+      snoozedUntil: '2026-12-01',
+    });
+  }
+  const readiness = async () => {
+    const snap = await inventorySnapshot();
+    return computeReadiness({ ...snap, today: h.clock.today() });
+  };
+
+  it('tombstones the product and every live batch in one transaction, with one event per batch', async () => {
+    await leiteWithBag();
+    const log = await h.db.changeLog.count();
+    const groupId = await deleteProduct('p_leite');
+    const product = await h.db.products.get('p_leite');
+    expect(product?.deletedAt).not.toBeNull();
+    for (const id of ['b_leite_a', 'b_leite_b', 'b_leite_bag']) {
+      const b = await batch(id);
+      expect(b?.deletedAt).not.toBeNull();
+      expect(b?.quantity).toBe(0);
+    }
+    expect(await liveOf('p_leite')).toHaveLength(0);
+    const events = await eventsOf(groupId);
+    expect(events.map((e) => [e.batchId, e.type, e.quantityBefore, e.quantityDelta]).sort()).toEqual([
+      ['b_leite_a', 'discard', 2, -2],
+      ['b_leite_b', 'discard', 4, -4],
+      ['b_leite_bag', 'discard', 5, -5],
+    ]);
+    // The change log: 1 product + 3 batches + 3 events, all as the write path logs them.
+    const entries = (await h.db.changeLog.toArray()).slice(log);
+    expect(entries.map((e) => [e.table, e.op]).sort()).toEqual([
+      ['batches', 'delete'], ['batches', 'delete'], ['batches', 'delete'],
+      ['products', 'delete'],
+      ['stockEvents', 'put'], ['stockEvents', 'put'], ['stockEvents', 'put'],
+    ]);
+    expect(await productWithBatches('p_leite')).toBeNull();
+  });
+
+  it('leaves the remembered label corrections of its barcode alone', async () => {
+    const before = await h.db.labelCorrections.toArray();
+    await deleteProduct('p_leite');
+    expect(await h.db.labelCorrections.toArray()).toEqual(before);
+  });
+
+  it('an unknown or already deleted product is refused and writes nothing', async () => {
+    await expect(deleteProduct('nope')).rejects.toMatchObject({ code: 'notFound' });
+    await deleteProduct('p_mel');
+    const n = await h.db.changeLog.count();
+    await expect(deleteProduct('p_mel')).rejects.toMatchObject({ code: 'notFound' });
+    expect(await h.db.changeLog.count()).toBe(n);
+  });
+
+  it('Undo restores the product and every batch exactly (dates, precision, places, snooze)', async () => {
+    await leiteWithBag();
+    const product = await h.db.products.get('p_leite');
+    const batches = await liveOf('p_leite');
+    const groupId = await deleteProduct('p_leite');
+    expect(await undo(groupId)).toEqual({ ok: true });
+    const restored = await h.db.products.get('p_leite');
+    const { updatedAt: _p, ...productFields } = product!;
+    expect(restored).toMatchObject({ ...productFields, deletedAt: null });
+    const after = await liveOf('p_leite');
+    expect(after.map(({ updatedAt: _u, ...b }) => b).sort((a, b) => a.id.localeCompare(b.id))).toEqual(
+      batches.map(({ updatedAt: _u, ...b }) => b).sort((a, b) => a.id.localeCompare(b.id)),
+    );
+    expect(await eventsOf(groupId).then((e) => e.filter((x) => x.deletedAt === null))).toHaveLength(0);
+    expect((await productWithBatches('p_leite'))?.batches).toHaveLength(3);
+    // A second Undo has nothing to do.
+    expect(await undo(groupId)).toEqual({ ok: false, reason: 'notFound' });
+  });
+
+  it('a product with no batch deletes and comes back too', async () => {
+    await removeBatch('b_mel', 'use'); // honey: now a placeholder
+    expect(await liveOf('p_mel')).toHaveLength(0);
+    const groupId = await deleteProduct('p_mel');
+    expect(await eventsOf(groupId)).toHaveLength(0);
+    expect((await h.db.products.get('p_mel'))?.deletedAt).not.toBeNull();
+    expect(await undo(groupId)).toEqual({ ok: true });
+    expect((await h.db.products.get('p_mel'))?.deletedAt).toBeNull();
+    expect(await liveOf('p_mel')).toHaveLength(0);
+  });
+
+  it('Undo is refused when the item was written after the delete, or its barcode taken', async () => {
+    const groupId = await deleteProduct('p_leite');
+    const gone = (await h.db.products.get('p_leite'))!;
+    h.clock.advance(1000);
+    await h.db.products.put({ ...gone, updatedAt: '2030-01-01T00:00:00.000Z' });
+    expect(await undo(groupId)).toEqual({ ok: false, reason: 'changed' });
+    await h.db.products.put(gone);
+
+    const barcode = gone.barcode;
+    if (barcode !== null) {
+      await h.db.products.put({ ...(await h.db.products.get('p_mel'))!, id: 'p_clone', barcode });
+      expect(await undo(groupId)).toEqual({ ok: false, reason: 'changed' });
+    }
+    expect((await h.db.products.get('p_leite'))?.deletedAt).not.toBeNull();
+    expect(await liveOf('p_leite')).toHaveLength(0);
+  });
+
+  it('the item stops counting at once: readiness, expiring and counts; Undo counts it again', async () => {
+    const before = await readiness();
+    const countsBefore = await h.db.products.filter((p) => p.deletedAt === null).count();
+    const groupId = await deleteProduct('p_agua15');
+    const after = await readiness();
+    expect(after.water.stock).toBe(before.water.stock - 18 * 1500);
+    expect(after.water.stock).toBeLessThan(before.water.stock);
+    expect((await inventorySnapshot()).products.map((p) => p.id)).not.toContain('p_agua15');
+    expect((await inventorySnapshot()).batches.some((b) => b.productId === 'p_agua15')).toBe(false);
+    expect(await h.db.products.filter((p) => p.deletedAt === null).count()).toBe(countsBefore - 1);
+    await undo(groupId);
+    expect(await readiness()).toEqual(before);
+  });
+
+  it('forgets entries older than a day when it deletes again', async () => {
+    const first = await deleteProduct('p_mel');
+    h.clock.advance(25 * 3600 * 1000);
+    await deleteProduct('p_atum');
+    const row = await metaRepository.get('deletedProducts');
+    expect(Object.keys(row ?? {})).not.toContain(first);
+    // Its batches stay deleted: the stale group is refused, not thrown.
+    expect(await undo(first)).toEqual({ ok: false, reason: 'changed' });
+    expect(await liveOf('p_mel')).toHaveLength(0);
   });
 });
