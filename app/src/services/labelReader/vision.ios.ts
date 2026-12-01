@@ -34,7 +34,13 @@ export interface LabelReaderPlugin {
 
 export async function loadVisionPlugin(): Promise<LabelReaderPlugin> {
   const { registerPlugin } = await import('@capacitor/core');
-  return registerPlugin<LabelReaderPlugin>('LabelReader');
+  const plugin = registerPlugin<LabelReaderPlugin>('LabelReader');
+  // Never resolve a promise with the plugin itself: Capacitor's proxy answers every property,
+  // `then` included, so awaiting it calls a native "then" that never settles and the sheet hangs.
+  return {
+    supportedLanguages: () => plugin.supportedLanguages(),
+    recognize: (options) => plugin.recognize(options),
+  };
 }
 
 export function toPixels(b: VisionBox, width: number, height: number): OcrBox {

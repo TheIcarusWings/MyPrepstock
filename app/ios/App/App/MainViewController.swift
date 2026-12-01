@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// The app's bridge view controller (Main.storyboard). It registers the app's own local plugins,
-// which ship inside the app target rather than as npm packages.
+// The app's bridge view controller (created by SceneDelegate; Main.storyboard names it too). It
+// registers the app's own local plugins, which ship inside the app target rather than as npm packages.
 import Capacitor
 import UIKit
 
