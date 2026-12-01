@@ -76,5 +76,13 @@
     "bagLinkSubNoKit": "{counted}",
     "countsAtHome": "conta nella copertura di casa",
     "notCountedAtHome": "non conta a casa"
+  },
+  "checklistCard": {
+    "title": "Lista degli elementi essenziali",
+    "sub": "{count, plural, one {Ne manca #.} other {Ne mancano #.}} Qui sotto ci sono gli articoli che hai.",
+    "add": "Aggiungi elementi essenziali",
+    "a11y": "{met} elementi essenziali su {total} completati",
+    "count": "{met} su {total}",
+    "allDone": "{count, plural, one {# completato.} other {Tutti i # completati.}} Qui sotto ci sono gli articoli che hai."
   }
 }

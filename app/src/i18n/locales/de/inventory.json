@@ -76,5 +76,13 @@
     "bagLinkSubNoKit": "{counted}",
     "countsAtHome": "zählt zum Vorrat zu Hause",
     "notCountedAtHome": "zählt nicht zu Hause"
+  },
+  "checklistCard": {
+    "title": "Basis-Checkliste",
+    "sub": "{count, plural, one {Noch # hinzuzufügen.} other {Noch # hinzuzufügen.}} Unten stehen die Artikel, die du schon hast.",
+    "add": "Basisartikel hinzufügen",
+    "a11y": "{met} von {total} Basisartikeln erledigt",
+    "count": "{met} von {total}",
+    "allDone": "{count, plural, one {Alle # erledigt.} other {Alle # erledigt.}} Unten stehen die Artikel, die du schon hast."
   }
 }

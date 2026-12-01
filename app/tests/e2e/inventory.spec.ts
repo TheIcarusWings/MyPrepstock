@@ -113,7 +113,8 @@ test('the Dashboard links open Inventory filtered', async ({ page }) => {
   await expect(page.getByTestId('inventory-row')).toHaveCount(2);
 
   await page.getByRole('tab', { name: 'Dashboard' }).click();
+  // add-essentials.md E 3 entry 1: the essentials row opens the picker, not the Inventory.
   await page.getByTestId('gap-essentials').click();
-  await expect(page.getByTestId('page-inventory')).toBeVisible();
-  await expect(page.getByTestId('inventory-row')).toHaveCount(3);
+  await expect(page.getByTestId('page-essentials')).toBeVisible();
+  await expect(page).toHaveURL(/\/essentials$/);
 });

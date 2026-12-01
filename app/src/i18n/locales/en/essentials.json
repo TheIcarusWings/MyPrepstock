@@ -1,0 +1,82 @@
+{
+  "title": "Add essentials",
+  "count": "{met} of {total} done",
+  "left": "{count, plural, one {# still to add} other {# still to add}}",
+  "bag": {
+    "count": "{met} of {total} packed",
+    "left": "{count, plural, one {# still to pack} other {# still to pack}}",
+    "foot": "Everything you add here goes into the {bag}. Water and food are tracked by the bag's meters."
+  },
+  "scope": {
+    "a11y": "Show the checklist for",
+    "home": "At home"
+  },
+  "search": {
+    "label": "Search the checklist",
+    "bagLabel": "Search the kit list",
+    "onList": "On your checklist",
+    "matches": "{count, plural, one {# match} other {# matches}}",
+    "none": "Nothing on the checklist matches “{text}”.",
+    "elseTitle": "Not on the checklist?",
+    "addNormal": "Add “{text}” as a normal item",
+    "addNormalSub": "It is saved to your inventory and does not count as an essential",
+    "scan": "Scan a barcode"
+  },
+  "state": {
+    "missing": "Missing",
+    "missingEach": "Missing · one for each person",
+    "partial": "{have} of {needed}",
+    "partialEach": "{have} of {needed} · one for each person",
+    "done": "Done",
+    "packed": "Packed",
+    "days": "{have} of {target} days · {short} short",
+    "elsewhere": "{quantity} in the {bag}, not counted at home",
+    "linked": "{name} · {quantity} · {location}"
+  },
+  "group": {
+    "have": "Have already",
+    "packed": "Packed",
+    "counted": "Counted from your stock"
+  },
+  "suggest": {
+    "text": "{name} in the {location} looks like this.",
+    "link": "Link it",
+    "a11y": "Link {name} to {label}"
+  },
+  "more": {
+    "a11y": "More options for {label}",
+    "add": "Add a new one",
+    "scan": "Scan its barcode",
+    "link": "Link an item I have",
+    "show": "Show what counts"
+  },
+  "else": {
+    "title": "Something not on the list",
+    "sub": "Scan or add any item the usual way",
+    "bagSub": "Scan or add any item into the {bag}"
+  },
+  "allDone": {
+    "title": "{count, plural, other {All # essentials done}}",
+    "sub": "Nothing left to add.",
+    "review": "Your next kit review is on {date}.",
+    "spare": "Tap a line to add a spare."
+  },
+  "link": {
+    "title": "Link an item to “{label}”",
+    "sub": "Pick something already in your inventory. It then counts for this line. Nothing else about it changes.",
+    "list": {
+      "a11y": "Items in {category}"
+    },
+    "other": "Show items in other categories",
+    "confirm": "Link {name}",
+    "addNew": "Add a new one instead",
+    "toast": "Linked {name} to {label}",
+    "failed": "Could not link. Free some space and try again.",
+    "item": "{quantity} · {location}"
+  },
+  "desktop": {
+    "add": "Add this",
+    "need": "Need {needed} · have {have}",
+    "keys": "Arrow keys move through the list."
+  }
+}

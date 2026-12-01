@@ -74,9 +74,9 @@
       "title": "{type, select, dog {Juntar {amount} de ração para cão} cat {Juntar {amount} de ração para gato} other {Juntar {amount} de ração para animal}}"
     },
     "essentials": {
-      "title": "{count, plural, one {Falta # essencial} other {Faltam # essenciais}}",
-      "item": "{label}: {have} de {needed}",
-      "progress": "{met} de {total}"
+      "title": "{count, plural, one {Adicionar # essencial em falta} other {Adicionar # essenciais em falta}}",
+      "progress": "{met} de {total}",
+      "names": "{items} e mais {count}"
     },
     "notCounted": {
       "title": "{kind, select, food {{count, plural, one {# alimento não contado} other {# alimentos não contados}}} water {{count, plural, one {# artigo de água não contado} other {# artigos de água não contados}}} petFood {{count, plural, one {# artigo de ração não contado} other {# artigos de ração não contados}}} other {{count, plural, one {# artigo não contado} other {# artigos não contados}}}}",
@@ -198,7 +198,8 @@
       "more": "Mais {count} em falta",
       "packed": "Arrumado: {items}. A água e a comida são acompanhadas pelos medidores acima.",
       "nonePacked": "A água e a comida são acompanhadas pelos medidores acima.",
-      "allPacked": "Está tudo o que consta da lista do kit."
+      "allPacked": "Está tudo o que consta da lista do kit.",
+      "addFromList": "Adicionar da lista do kit"
     },
     "expiring": {
       "title": "A expirar nesta mochila",

@@ -84,8 +84,14 @@ describe('Dashboard switch (G 8.1 item 1)', () => {
       'Usual medication',
       'Personal hygiene products',
       'Change of clothes',
+      expect.stringContaining('5 more missing'),
+      'Add from the kit list',
     ]);
+    // add-essentials.md E 3 entry 4: "5 more missing" and "Add from the kit list" open the picker
+    // for this bag; the named rows still go straight into the flow.
     expect(text(screen.getByTestId('bag-kit-more'))).toContain('5 more missing');
+    expect(screen.getByTestId('bag-kit-more')).toHaveAttribute('href', '/essentials?location=loc_go_bag');
+    expect(screen.getByTestId('bag-kit-picker')).toHaveAttribute('href', '/essentials?location=loc_go_bag');
     expect(text(screen.getByTestId('bag-kit-packed'))).toBe(
       'Packed: First-aid kit, Torch, Copies of important documents. Water and food are tracked by the meters above.',
     );

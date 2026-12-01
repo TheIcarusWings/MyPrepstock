@@ -7,6 +7,7 @@ import type {
   AddFlowState,
   AddResult,
   Category,
+  LiveBag,
   Location,
   Readiness,
   Settings,
@@ -42,6 +43,29 @@ export interface SavedStepProps {
   /** "Scan next", or "Scan next into Go-bag" (keeps the bag: go-bag G 8.5 rule 3). */
   onScanNext: (locationId?: string) => void;
   onDone: () => void;
+  /** add-essentials.md E 7.4: the add was for a checklist line. */
+  essential?: SavedEssential | null;
+}
+
+/** What Saved says about the checklist line an add was for (E 7.4, artboard 85). */
+export interface SavedEssential {
+  label: string;
+  /** The bag whose kit list the line is on; `null` for the home checklist. */
+  bag: LiveBag | null;
+  /** Lines met before and after the save, of `total`. */
+  before: number;
+  after: number;
+  total: number;
+  have: number;
+  needed: number;
+  /** The line is met. */
+  done: boolean;
+  /** A scanned product that already counts for another line keeps it: that line's label. */
+  other: string | null;
+  /** "Next on the list"; `null` when no other line is unmet. */
+  next: { id: string; label: string } | null;
+  onAnother?: (() => void) | undefined;
+  onNext?: ((id: string) => void) | undefined;
 }
 
 const kcalText = formatKcal;
@@ -223,6 +247,42 @@ export function SavedStep(props: SavedStepProps) {
   // The tile behind the tick: the saved product's category illustration, else `clipboard` (§13.3).
   const art = data && category ? productIllustration(data, category) : 'clipboard';
 
+  /* add-essentials.md E 7.4: the checklist row and its buttons */
+  const essential = props.essential ?? null;
+  const allEssentials = essential !== null && essential.after >= essential.total;
+  let essentialTitle = '';
+  let essentialSub = '';
+  if (essential) {
+    essentialTitle = allEssentials
+      ? t('saved.essential.allDone', { count: essential.total })
+      : essential.other
+        ? t('saved.essential.other', { label: essential.other })
+        : essential.done
+          ? t('saved.essential.done', { label: essential.label })
+          : t('saved.essential.partial', {
+              label: essential.label,
+              have: formatNumber(essential.have),
+              needed: formatNumber(essential.needed),
+            });
+    essentialSub = essential.bag
+      ? t('saved.essential.bagCount', {
+          kit: locationName(essential.bag),
+          before: formatNumber(essential.before),
+          after: formatNumber(essential.after),
+          total: formatNumber(essential.total),
+        })
+      : t('saved.essential.count', {
+          before: formatNumber(essential.before),
+          after: formatNumber(essential.after),
+          total: formatNumber(essential.total),
+          left: essential.total - essential.after,
+        });
+  }
+  // The cover row stays only when the add changed water or food cover (a barcode scan of food).
+  const coverChanged = cover.type === 'water' || cover.type === 'food';
+  const showCover = !essential || coverChanged;
+  const showBag = bagCover !== null && (!essential || coverChanged);
+
   const asked = result.askUsualPlace && state.usualAnswer === null;
   const answered = result.askUsualPlace && state.usualAnswer !== null;
 
@@ -280,7 +340,7 @@ export function SavedStep(props: SavedStepProps) {
         </div>
           </>
         )}
-        {bagCover ? (
+        {showBag && bagCover ? (
           <>
             <div className="mp-add__row" data-testid="saved-bag">
               <span className="mp-add__bagic" aria-hidden="true">
@@ -313,7 +373,7 @@ export function SavedStep(props: SavedStepProps) {
               </div>
             )}
           </>
-        ) : (
+        ) : showCover ? (
           <div className="mp-add__row">
             <span className="mp-add__g">
               <span className="mp-add__t mp-add__num" data-testid="saved-cover">
@@ -324,6 +384,26 @@ export function SavedStep(props: SavedStepProps) {
               </span>
             </span>
           </div>
+        ) : null}
+        {essential && (
+          <button
+            type="button"
+            className="mp-add__row mp-add__row--link"
+            onClick={essential.onAnother ?? props.onDone}
+            data-testid="saved-essential"
+          >
+            <span className="mp-add__eic" aria-hidden="true">
+              <ChecklistGlyph />
+            </span>
+            <span className="mp-add__g">
+              <span className="mp-add__t mp-add__t--strong" data-testid="saved-essential-title">
+                {essentialTitle}
+              </span>
+              <span className="mp-add__d mp-add__num" data-testid="saved-essential-count">
+                {essentialSub}
+              </span>
+            </span>
+          </button>
         )}
       </div>
       {asked && (
@@ -350,18 +430,49 @@ export function SavedStep(props: SavedStepProps) {
       )}
       {data && <DetailsPanel product={data} batch={batch} category={category} />}
       <div className="mp-add__bar">
-        <button
-          type="button"
-          className="mp-add__btn"
-          onClick={() => props.onScanNext(bagCover ? bagCover.bagId : undefined)}
-          data-testid="scan-next"
-        >
-          {bagCover ? t('saved.scanNextInto', { bag: bagName }) : t('saved.scanNext')}
-        </button>
+        {essential ? (
+          !allEssentials && (
+            <>
+              {essential.onAnother && (
+                <button type="button" className="mp-add__btn" onClick={essential.onAnother} data-testid="saved-another">
+                  <ChecklistGlyph />
+                  {t('saved.essential.another')}
+                </button>
+              )}
+              {essential.next && essential.onNext && (
+                <button
+                  type="button"
+                  className="mp-add__btn mp-add__btn--tonal"
+                  onClick={() => essential.next && essential.onNext?.(essential.next.id)}
+                  data-testid="saved-next"
+                >
+                  {t('saved.essential.next', { label: essential.next.label })}
+                </button>
+              )}
+            </>
+          )
+        ) : (
+          <button
+            type="button"
+            className="mp-add__btn"
+            onClick={() => props.onScanNext(bagCover ? bagCover.bagId : undefined)}
+            data-testid="scan-next"
+          >
+            {bagCover ? t('saved.scanNextInto', { bag: bagName }) : t('saved.scanNext')}
+          </button>
+        )}
         <button type="button" className="mp-add__btn mp-add__btn--text" onClick={props.onDone} data-testid="saved-done">
           {t('saved.done')}
         </button>
       </div>
     </div>
+  );
+}
+
+function ChecklistGlyph() {
+  return (
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">
+      <path d="m4 7 1.5 1.5L8 6M4 13l1.5 1.5L8 12M4 19l1.5 1.5L8 18M11 7.5h9M11 13.5h9M11 19.5h9" />
+    </svg>
   );
 }

@@ -76,5 +76,13 @@
     "bagLinkSubNoKit": "{counted}",
     "countsAtHome": "liczony do zapasu w domu",
     "notCountedAtHome": "nieliczony w domu"
+  },
+  "checklistCard": {
+    "title": "Lista podstawowych rzeczy",
+    "sub": "{count, plural, one {Do dodania: #.} few {Do dodania: #.} many {Do dodania: #.} other {Do dodania: #.}} Poniżej są rzeczy, które już masz.",
+    "add": "Dodaj podstawowe rzeczy",
+    "a11y": "Gotowe podstawowe rzeczy: {met} z {total}",
+    "count": "{met} z {total}",
+    "allDone": "{count, plural, one {Gotowe: # z #.} few {Gotowe: wszystkie #.} many {Gotowe: wszystkie #.} other {Gotowe: wszystkie #.}} Poniżej są rzeczy, które już masz."
   }
 }

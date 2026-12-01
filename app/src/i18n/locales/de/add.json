@@ -210,6 +210,16 @@
     "split": {
       "line": "{date} · {quantity}",
       "new": "Neue Charge · {location}"
+    },
+    "essential": {
+      "done": "{label}: erledigt",
+      "partial": "{label}: {have} von {needed}",
+      "count": "Basisartikel {before} → {after} von {total}. {left, plural, one {Noch # hinzuzufügen} other {Noch # hinzuzufügen}}",
+      "bagCount": "Checkliste {kit}: {before} → {after} von {total}",
+      "allDone": "{count, plural, one {Alle # Basisartikel erledigt} other {Alle # Basisartikel erledigt}}",
+      "other": "Zählt schon als {label}",
+      "another": "Weiteren Basisartikel hinzufügen",
+      "next": "Als Nächstes auf der Liste: {label}"
     }
   },
   "details": {
@@ -376,6 +386,29 @@
       "cannedFishMeat": "Fisch- und Fleischkonserven",
       "cannedVeg": "Gemüse-, Hülsenfrucht-, Suppen- und Obstkonserven",
       "drinks": "ein Getränk"
+    }
+  },
+  "essential": {
+    "title": "Basisartikel hinzufügen",
+    "card": {
+      "home": "Auf deiner Basis-Checkliste · benötigt {needed}, vorhanden {have}",
+      "bag": "Auf der Checkliste für: {bag} · benötigt {needed}, vorhanden {have}"
+    },
+    "name": {
+      "q": "Wie nennst du es?",
+      "hint": "Behalte diesen Namen oder gib deinen eigenen ein, zum Beispiel die Marke."
+    },
+    "scan": "Stattdessen Barcode scannen",
+    "different": "Einen anderen hinzufügen",
+    "chip": {
+      "a11y": "Mit der Checklisten-Zeile {label} verknüpft. Ändern"
+    },
+    "unlink": "Nicht mit der Checkliste verknüpfen",
+    "qty": {
+      "each": "Eins pro Person: du brauchst {needed} und hast {have}.",
+      "need": "{needed, plural, one {Du brauchst #.} other {Du brauchst #.}}",
+      "line": "{label}: {before} → {after} von {needed}.",
+      "completes": "Damit ist es vollständig."
     }
   }
 }

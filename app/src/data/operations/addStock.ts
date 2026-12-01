@@ -22,6 +22,7 @@ import {
   type LabelDraft,
   type Product,
   type ScanCacheEntry,
+  type UnitId,
 } from '../../domain/types';
 import { getClock, getDb, nextId } from '../context';
 import { DataError } from '../errors';
@@ -48,8 +49,14 @@ export interface AddStockInput {
    */
   lines?: AddLine[];
   locationId: Id;
-  /** A kit gap row: the checklist line a new product is linked to (go-bag G 8.1 item 3). */
+  /**
+   * A kit gap row or the essentials picker: the checklist line the product is linked to (go-bag G 8.1
+   * item 3). A new product takes it; an existing one takes it only while it has no line
+   * (add-essentials.md E 4).
+   */
   essentialId?: string | null;
+  /** add-essentials.md E 7.2: the unit of a new product created from a checklist line. */
+  unit?: UnitId | null;
   /**
    * The check card's numbers (label-check.md §3): always for a new product, for an existing one only
    * when the check was answered in this flow. `checked` sets `checkedAt`.
@@ -76,6 +83,7 @@ export function addStockInputFromFlow(state: AddFlowState): AddStockInput {
     lines: allLines(state),
     locationId: state.locationId,
     essentialId: state.essentialId,
+    unit: state.presetUnit,
     label: state.kind === 'known' && !state.labelAnswered ? null : state.label,
   };
 }
@@ -128,7 +136,8 @@ async function createProduct(input: AddStockInput): Promise<Product> {
   const barcode = input.barcode ?? null;
   const cache = input.kind === 'foundNew' && barcode ? await db.scanCache.get(barcode) : undefined;
   const label = input.label ? productPatchFromDraft(input.label, getClock().now()) : {};
-  return write('products', { ...base, barcode, categoryId: input.categoryId, ...offFields(cache), ...label });
+  const unit = input.kind === 'manual' && input.unit ? { unit: input.unit } : {};
+  return write('products', { ...base, ...unit, barcode, categoryId: input.categoryId, ...offFields(cache), ...label });
 }
 
 /** An existing product gets the numbers of a check answered in this flow. */
@@ -160,6 +169,11 @@ export async function addStock(input: AddStockInput): Promise<AddStockResult> {
     if (!product) product = await createProduct(input);
     else {
       if (input.label) product = await applyLabel(product, input.label);
+      // add-essentials.md E 4: a scanned or known product added for a line is linked to it, unless
+      // it already counts for another line (it keeps that one; Saved says so).
+      if (input.essentialId && product.essentialId === null) {
+        product = await write('products', { ...product, essentialId: input.essentialId });
+      }
       if (product.usualLocationId === null) {
         // §8.7: a product without a usual place takes the chosen one without a question.
         product = await write('products', { ...product, usualLocationId: input.locationId });

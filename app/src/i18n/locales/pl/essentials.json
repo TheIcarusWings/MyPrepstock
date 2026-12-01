@@ -1,0 +1,82 @@
+{
+  "title": "Dodaj podstawowe rzeczy",
+  "count": "Gotowe: {met} z {total}",
+  "left": "{count, plural, one {Do dodania: #} few {Do dodania: #} many {Do dodania: #} other {Do dodania: #}}",
+  "bag": {
+    "count": "Spakowane: {met} z {total}",
+    "left": "{count, plural, one {Do spakowania: #} few {Do spakowania: #} many {Do spakowania: #} other {Do spakowania: #}}",
+    "foot": "Wszystko, co tu dodasz, trafia do: {bag}. Wodę i jedzenie śledzą wskaźniki plecaka."
+  },
+  "scope": {
+    "a11y": "Pokaż listę dla",
+    "home": "W domu"
+  },
+  "search": {
+    "label": "Szukaj na liście",
+    "bagLabel": "Szukaj na liście wyposażenia",
+    "onList": "Na twojej liście",
+    "matches": "{count, plural, one {# wynik} few {# wyniki} many {# wyników} other {# wyniku}}",
+    "none": "Nic na liście nie pasuje do „{text}”.",
+    "elseTitle": "Nie ma tego na liście?",
+    "addNormal": "Dodaj „{text}” jako zwykłą pozycję",
+    "addNormalSub": "Trafi do zapasów i nie liczy się jako podstawowa rzecz",
+    "scan": "Zeskanuj kod kreskowy"
+  },
+  "state": {
+    "missing": "Brak",
+    "missingEach": "Brak · po jednym na osobę",
+    "partial": "{have} z {needed}",
+    "partialEach": "{have} z {needed} · po jednym na osobę",
+    "done": "Gotowe",
+    "packed": "Spakowane",
+    "days": "{have} z {target} dni · brakuje: {short}",
+    "elsewhere": "W miejscu {bag}: {quantity}, nie liczy się w domu",
+    "linked": "{name} · {quantity} · {location}"
+  },
+  "group": {
+    "have": "Już masz",
+    "packed": "Spakowane",
+    "counted": "Liczone z twoich zapasów"
+  },
+  "suggest": {
+    "text": "{name} ({location}) wygląda na to.",
+    "link": "Połącz",
+    "a11y": "Połącz: {name} z pozycją {label}"
+  },
+  "more": {
+    "a11y": "Więcej opcji: {label}",
+    "add": "Dodaj nową",
+    "scan": "Zeskanuj jej kod kreskowy",
+    "link": "Połącz z tym, co mam",
+    "show": "Pokaż, co się liczy"
+  },
+  "else": {
+    "title": "Coś spoza listy",
+    "sub": "Zeskanuj lub dodaj dowolną pozycję jak zwykle",
+    "bagSub": "Zeskanuj lub dodaj dowolną pozycję do: {bag}"
+  },
+  "allDone": {
+    "title": "{count, plural, one {Gotowe: # z #} few {Gotowe: wszystkie #} many {Gotowe: wszystkie #} other {Gotowe: wszystkie #}}",
+    "sub": "Niczego nie brakuje.",
+    "review": "Następny przegląd zapasów: {date}.",
+    "spare": "Dotknij pozycji, aby dodać zapasową."
+  },
+  "link": {
+    "title": "Połącz rzecz z pozycją „{label}”",
+    "sub": "Wybierz coś, co już jest w zapasach. Będzie liczyć się do tej pozycji. Nic innego się nie zmieni.",
+    "list": {
+      "a11y": "Pozycje w kategorii: {category}"
+    },
+    "other": "Pokaż pozycje z innych kategorii",
+    "confirm": "Połącz: {name}",
+    "addNew": "Zamiast tego dodaj nową",
+    "toast": "Połączono: {name} → {label}",
+    "failed": "Nie udało się połączyć. Zwolnij trochę miejsca i spróbuj ponownie.",
+    "item": "{quantity} · {location}"
+  },
+  "desktop": {
+    "add": "Dodaj",
+    "need": "Potrzeba: {needed} · masz: {have}",
+    "keys": "Strzałki przesuwają po liście."
+  }
+}

@@ -210,6 +210,16 @@
     "split": {
       "line": "{date} · {quantity}",
       "new": "新批次 · {location}"
+    },
+    "essential": {
+      "done": "{label}：已完成",
+      "partial": "{label}：{have}/{needed}",
+      "count": "必备物品 {before} → {after}/{total}。{left, plural, other {还需添加#项}}",
+      "bagCount": "{kit}装备 {before} → {after}/{total}",
+      "allDone": "{count, plural, other {#项必备物品全部完成}}",
+      "other": "已计为“{label}”",
+      "another": "再添加一项必备物品",
+      "next": "清单下一项：{label}"
     }
   },
   "details": {
@@ -376,6 +386,29 @@
       "cannedFishMeat": "鱼肉罐头",
       "cannedVeg": "蔬菜、豆类、汤和水果罐头",
       "drinks": "饮料"
+    }
+  },
+  "essential": {
+    "title": "添加必备物品",
+    "card": {
+      "home": "在你的必备物品清单上 · 需要{needed}，已有{have}",
+      "bag": "在“{bag}”的装备清单上 · 需要{needed}，已有{have}"
+    },
+    "name": {
+      "q": "你怎么称呼它？",
+      "hint": "保留此名称，或输入你自己的名称，例如品牌。"
+    },
+    "scan": "改为扫描条码",
+    "different": "添加另一个",
+    "chip": {
+      "a11y": "已关联到清单项“{label}”。更改"
+    },
+    "unlink": "不关联到清单",
+    "qty": {
+      "each": "每人一份：需要{needed}，已有{have}。",
+      "need": "{needed, plural, other {需要#。}}",
+      "line": "{label}：{before} → {after}/{needed}。",
+      "completes": "这样就齐了。"
     }
   }
 }

@@ -39,7 +39,10 @@
     "button": "Dodaj bez kodu kreskowego",
     "sheetTitle": "Dodaj bez kodu kreskowego",
     "item": "Pozycja",
-    "water": "Pojemnik na wodę, który napełniasz sam"
+    "water": "Pojemnik na wodę, który napełniasz sam",
+    "essential": "Podstawowa rzecz z twojej listy",
+    "essentialLeft": "{count, plural, one {Do dodania: # · {items}} few {Do dodania: # · {items}} many {Do dodania: # · {items}} other {Do dodania: # · {items}}}",
+    "essentialDone": "{count, plural, one {Gotowe: # z #} few {Gotowe: wszystkie #} many {Gotowe: wszystkie #} other {Gotowe: wszystkie #}}"
   },
   "denied": {
     "title": "Dostęp do aparatu jest wyłączony",

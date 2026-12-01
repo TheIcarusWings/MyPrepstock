@@ -26,5 +26,13 @@
     "documents": { "label": "重要证件复印件" },
     "cash": { "label": "现金" },
     "extinguisher": { "label": "灭火器" }
+  },
+  "groups": {
+    "firstAid": "急救和药品",
+    "lightPower": "照明、电源和收音机",
+    "documents": "证件和现金",
+    "personal": "衣物和卫生用品",
+    "safety": "工具和安全",
+    "supplies": "水和食物"
   }
 }

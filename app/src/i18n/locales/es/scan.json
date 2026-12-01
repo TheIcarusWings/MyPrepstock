@@ -39,7 +39,10 @@
     "button": "Añadir sin código",
     "sheetTitle": "Añadir sin código",
     "item": "Un artículo",
-    "water": "Un envase de agua que llenas tú"
+    "water": "Un envase de agua que llenas tú",
+    "essential": "Un imprescindible de tu lista",
+    "essentialLeft": "{count, plural, one {Falta #: {items}} other {Faltan #: {items}}}",
+    "essentialDone": "{count, plural, one {# listo} other {Los #, listos}}"
   },
   "denied": {
     "title": "El acceso a la cámara está desactivado",

@@ -45,6 +45,7 @@ export function FoundSheet({
   brand,
   onNext,
   onNotThis,
+  notThisLabel,
   correction = null,
   onCheckDetails,
 }: {
@@ -59,6 +60,8 @@ export function FoundSheet({
   brand: string | null;
   onNext: () => void;
   onNotThis: () => void;
+  /** add-essentials.md E 7.1: "Add a different one" when the product was opened from its line. */
+  notThisLabel?: string | undefined;
   correction?: FoundCorrection | null;
   /** "Check details": opens the check step (§3.2), for the roles that are checked. */
   onCheckDetails?: () => void;
@@ -138,7 +141,7 @@ export function FoundSheet({
             )}
             {kind === 'known' && (
               <button type="button" className="mp-add__tx" onClick={onNotThis} data-testid="found-not-this">
-                {t('found.notThis')}
+                {notThisLabel ?? t('found.notThis')}
               </button>
             )}
           </div>

@@ -74,9 +74,9 @@
       "title": "{type, select, dog {Add {amount} of dog food} cat {Add {amount} of cat food} other {Add {amount} of pet food}}"
     },
     "essentials": {
-      "title": "{count, plural, one {# essential missing} other {# essentials missing}}",
-      "item": "{label}: {have} of {needed}",
-      "progress": "{met} of {total}"
+      "title": "{count, plural, one {Add # missing essential} other {Add # missing essentials}}",
+      "progress": "{met} of {total}",
+      "names": "{items} and {count} more"
     },
     "notCounted": {
       "title": "{kind, select, food {{count, plural, one {# food item not counted} other {# food items not counted}}} water {{count, plural, one {# water item not counted} other {# water items not counted}}} petFood {{count, plural, one {# pet food item not counted} other {# pet food items not counted}}} other {{count, plural, one {# item not counted} other {# items not counted}}}}",
@@ -198,7 +198,8 @@
       "more": "{count} more missing",
       "packed": "Packed: {items}. Water and food are tracked by the meters above.",
       "nonePacked": "Water and food are tracked by the meters above.",
-      "allPacked": "Everything on the kit checklist is packed."
+      "allPacked": "Everything on the kit checklist is packed.",
+      "addFromList": "Add from the kit list"
     },
     "expiring": {
       "title": "Expiring in this bag",

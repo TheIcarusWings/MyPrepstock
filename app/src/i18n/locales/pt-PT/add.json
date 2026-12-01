@@ -210,6 +210,16 @@
     "split": {
       "line": "{date} · {quantity}",
       "new": "Lote novo · {location}"
+    },
+    "essential": {
+      "done": "{label}: completo",
+      "partial": "{label}: {have} de {needed}",
+      "count": "Essenciais {before} → {after} de {total}. {left, plural, one {Falta #} other {Faltam #}}",
+      "bagCount": "Kit de {kit} {before} → {after} de {total}",
+      "allDone": "{count, plural, other {Os # essenciais estão completos}}",
+      "other": "Já conta como {label}",
+      "another": "Adicionar outro essencial",
+      "next": "A seguir na lista: {label}"
     }
   },
   "details": {
@@ -376,6 +386,29 @@
       "cannedFishMeat": "conservas de peixe e carne",
       "cannedVeg": "conservas de legumes, leguminosas, sopas e fruta",
       "drinks": "uma bebida"
+    }
+  },
+  "essential": {
+    "title": "Adicionar essencial",
+    "card": {
+      "home": "Na sua lista de essenciais · precisa de {needed}, tem {have}",
+      "bag": "Na lista do kit de {bag} · precisa de {needed}, tem {have}"
+    },
+    "name": {
+      "q": "Como lhe chama?",
+      "hint": "Mantenha este nome ou escreva o seu, por exemplo a marca."
+    },
+    "scan": "Ler antes o código de barras",
+    "different": "Adicionar outro diferente",
+    "chip": {
+      "a11y": "Associado à linha {label} da lista. Alterar"
+    },
+    "unlink": "Não associar à lista",
+    "qty": {
+      "each": "Uma por pessoa: precisa de {needed} e tem {have}.",
+      "need": "{needed, plural, one {Precisa de #.} other {Precisa de #.}}",
+      "line": "{label}: {before} → {after} de {needed}.",
+      "completes": "Fica completo."
     }
   }
 }

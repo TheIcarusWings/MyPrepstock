@@ -3,7 +3,7 @@
 // Additional permission for app-store distribution: see LICENSE-APPSTORE-EXCEPTION.md.
 
 import { describe, expect, it } from 'vitest';
-import type { BuiltInCategoryId, IllustrationId } from '../domain/types';
+import type { BuiltInCategoryId, EssentialGroup, IllustrationId, UnitId } from '../domain/types';
 import en from '../i18n/locales/en/presets.json';
 import ptPT from '../i18n/locales/pt-PT/presets.json';
 import {
@@ -22,6 +22,10 @@ const ILLUSTRATION_IDS = [
   'goBag', 'waterTank', 'bottledWater', 'cans', 'riceBucket', 'firstAidKit', 'batteries', 'headlamp',
   'radio', 'stove', 'waterFilter', 'clipboard', 'petFood', 'toolbox',
 ] as const satisfies readonly IllustrationId[];
+const GROUPS = ['firstAid', 'lightPower', 'documents', 'personal', 'safety', 'supplies'] as const satisfies readonly EssentialGroup[];
+const UNIT_IDS = [
+  'unit', 'bottle', 'can', 'carton', 'pack', 'jar', 'bar', 'bag', 'box', 'tablet', 'kit', 'cartridge', 'battery', 'roll', 'container',
+] as const satisfies readonly UnitId[];
 // Compile-time exhaustiveness: fails to type-check if types.ts gains a value not listed above.
 type Missing<A, B extends readonly unknown[]> = Exclude<A, B[number]>;
 const _cats: [Missing<BuiltInCategoryId, typeof CATEGORY_IDS>] extends [never] ? true : never = true;
@@ -126,6 +130,12 @@ describe.each(presets.map((p) => [p.id, p] as const))('preset %s', (id, preset) 
         expect([e.base, e.perPerson], `${e.id}: quantities are ignored for target rules`).toEqual([0, 0]);
         expect(e.categoryId).toBe(e.rule.kind === 'waterTarget' ? 'cat_water' : 'cat_food');
       }
+      // add-essentials.md E 10: the picker's group, the expiry question and the unit of a new product.
+      expect(GROUPS as readonly string[], `${e.id}.group`).toContain(e.group);
+      expectString(`groups.${e.group}`);
+      expect(typeof e.expires, `${e.id}.expires`).toBe('boolean');
+      expect(UNIT_IDS as readonly string[], `${e.id}.unit`).toContain(e.unit);
+      if (e.rule.kind !== 'linkedProducts') expect(e.group, `${e.id}: target lines are water and food`).toBe('supplies');
     }
   });
 

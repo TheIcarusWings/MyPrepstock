@@ -54,5 +54,13 @@
     "extinguisher": {
       "label": "Gaśnica"
     }
+  },
+  "groups": {
+    "firstAid": "Pierwsza pomoc i leki",
+    "lightPower": "Światło, zasilanie i radio",
+    "documents": "Dokumenty i pieniądze",
+    "personal": "Odzież i higiena",
+    "safety": "Narzędzia i bezpieczeństwo",
+    "supplies": "Woda i jedzenie"
   }
 }

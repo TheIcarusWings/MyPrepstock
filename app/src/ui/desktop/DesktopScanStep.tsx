@@ -8,6 +8,9 @@
 // dialog closes or the tab is hidden.
 import { useCallback, useEffect, useId, useRef, useState, type ClipboardEvent, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { pickerOrder } from '../../domain/essentialsPicker';
+import { formatList } from '../../i18n/format';
+import { useEssentials } from '../hooks/useReadiness';
 import { hasValidCheckDigit, normaliseBarcode } from '../../domain/barcode';
 import type { Barcode } from '../../domain/types';
 import type { ScannerError, ScanSession } from '../../services/scanner/types';
@@ -18,6 +21,8 @@ import { cameraWanted, setCameraWanted } from './prefs';
 export interface DesktopScanStepProps {
   onBarcode(barcode: Barcode): void;
   onKind(kind: 'item' | 'water'): void;
+  /** add-essentials.md E 3 entry 2: "An essential from your checklist" opens the picker. */
+  onEssentials?: () => void;
   /** No camera: the dialog narrows to one column. */
   onCameraAvailable(available: boolean): void;
 }
@@ -46,9 +51,13 @@ async function hasVideoInput(): Promise<boolean> {
   }
 }
 
-export function DesktopScanStep({ onBarcode, onKind, onCameraAvailable }: DesktopScanStepProps) {
+export function DesktopScanStep({ onBarcode, onKind, onEssentials, onCameraAvailable }: DesktopScanStepProps) {
   const { t } = useTranslation('desktop');
   const { t: ts } = useTranslation('scan');
+  const { t: tp } = useTranslation('presets');
+  const essentials = useEssentials();
+  const hasLines = essentials?.statuses.some((s) => s.item.rule.kind === 'linkedProducts') ?? false;
+  const unmet = essentials ? pickerOrder(essentials.statuses) : [];
   const { scanner } = useServices();
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
@@ -232,6 +241,27 @@ export function DesktopScanStep({ onBarcode, onKind, onCameraAvailable }: Deskto
             </span>
             <span>{ts('noBarcode.water')}</span>
           </button>
+          {onEssentials && hasLines && essentials && (
+            <button type="button" className="mp-desk-list__row" onClick={onEssentials} data-testid="desktop-add-essential">
+              <span className="mp-desk-list__ic" aria-hidden="true">
+                <Icon name="firstAid" size={18} />
+              </span>
+              <span className="mp-desk-list__two">
+                <span>{ts('noBarcode.essential')}</span>
+                <span className="mp-desk-list__sub">
+                  {unmet.length === 0
+                    ? ts('noBarcode.essentialDone', { count: essentials.total })
+                    : ts('noBarcode.essentialLeft', {
+                        count: unmet.length,
+                        items: formatList(
+                          unmet.slice(0, 3).map((s) => (tp as unknown as (k: string) => string)(s.item.labelKey)),
+                          'enumeration',
+                        ),
+                      })}
+                </span>
+              </span>
+            </button>
+          )}
         </div>
       </section>
 

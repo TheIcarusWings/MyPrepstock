@@ -2,12 +2,15 @@
 // The route `/add` (docs/architecture.md 11.5): a page over the current tab. A lazy chunk loaded with
 // its `add` strings (AppShell). Query: `?barcode=` (Scan detect), `?productId=` (item detail "Add
 // batch", a known product), `?kind=item|water` ("Add without barcode"); bare `/add` is an item by hand.
+// `?essential=` and `?location=` combine as docs/design/add-essentials.md E 4 says; `?name=` presets
+// the name of an item by hand (the picker's "Add “…” as a normal item").
 import { IonContent, IonPage, useIonRouter } from '@ionic/react';
 import { useCallback, useMemo } from 'react';
 import { useLocation } from 'react-router-dom';
 import { normaliseBarcode } from '../../../domain/barcode';
-import { ROUTES, scanPath } from '../../../routes';
+import { addKindPath, essentialsPath, extrasOf, ROUTES, scanPath } from '../../../routes';
 import { getAppMode } from '../../theme/mode';
+import { markOpenedFromPicker, openedFromPickerAt } from '../essentials/linking';
 import { AddFlow, type AddEntry } from './AddFlow';
 
 export function parseAddEntry(search: string): AddEntry {
@@ -15,17 +18,19 @@ export function parseAddEntry(search: string): AddEntry {
   // Go-bag G 8.5 rule 2: `location` presets the bag; `essential` links a kit gap row's new product.
   const location = params.get('location');
   const essential = params.get('essential');
+  const name = extrasOf(search).name;
   const preset = { ...(location ? { locationId: location } : {}), ...(essential ? { essentialId: essential } : {}) };
   const barcode = params.get('barcode');
   if (barcode !== null) return { type: 'barcode', barcode: normaliseBarcode(barcode) ?? barcode, ...preset };
   const productId = params.get('productId');
   if (productId) return { type: 'product', productId, ...preset };
-  return { type: 'kind', kind: params.get('kind') === 'water' ? 'water' : 'item', ...preset };
+  const kind = params.get('kind') === 'water' ? 'water' : 'item';
+  return { type: 'kind', kind, ...preset, ...(kind === 'item' && name ? { name } : {}) };
 }
 
 export function AddPage() {
   const router = useIonRouter();
-  const { search } = useLocation();
+  const { pathname, search } = useLocation();
   const entry = useMemo(() => parseAddEntry(search), [search]);
   const fromScan = entry.type === 'barcode';
 
@@ -48,11 +53,44 @@ export function AddPage() {
     },
     [fromScan, router, entry],
   );
+  // add-essentials.md E 7.4: back to the picker this add came from, or the picker in its place, so
+  // Back from the picker never returns to Saved.
+  const anotherEssential = useCallback(
+    (locationId?: string) => {
+      const here = `${pathname}${search}`;
+      if (openedFromPickerAt() === here && router.canGoBack()) router.goBack();
+      else router.push(essentialsPath({ location: locationId ?? null }), 'none', 'replace');
+    },
+    [pathname, search, router],
+  );
+  // "Next on the list" takes this add's place; the picker behind it stays the one to go back to.
+  const nextEssential = useCallback(
+    (essentialId: string, locationId?: string) => {
+      const next = addKindPath('item', { essential: essentialId, location: locationId ?? null });
+      if (openedFromPickerAt() === `${pathname}${search}`) markOpenedFromPicker(next);
+      router.push(next, 'forward', 'replace');
+    },
+    [pathname, search, router],
+  );
+  const scanEssential = useCallback(
+    (essentialId: string, locationId?: string) =>
+      router.push(scanPath(getAppMode(), { essential: essentialId, location: locationId ?? null }), 'forward', 'replace'),
+    [router],
+  );
 
   return (
     <IonPage data-testid="page-add" className="mp-add-page">
       <IonContent className="mp-add__content" scrollY>
-        <AddFlow key={search} entry={entry} onLeave={leave} onClose={close} onScanNext={scanNext} />
+        <AddFlow
+          key={search}
+          entry={entry}
+          onLeave={leave}
+          onClose={close}
+          onScanNext={scanNext}
+          onAddAnotherEssential={anotherEssential}
+          onNextEssential={nextEssential}
+          onScanEssential={scanEssential}
+        />
       </IonContent>
     </IonPage>
   );

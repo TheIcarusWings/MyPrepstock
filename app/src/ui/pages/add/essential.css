@@ -1,0 +1,70 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+/* An add for a checklist line (docs/design/add-essentials.md E 7, artboards 83 to 85): the title in
+   the nav, the line card on the first step, the live line under the quantity, the Saved row. */
+.mp-add__navtitle {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.mp-add__ecard {
+  margin: 6px 16px 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--mp-card);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mp-add__eicon {
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.mp-add__eline {
+  margin: 14px 16px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--mp-fill);
+  color: var(--mp-ink3);
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
+}
+
+.mp-add__actions .mp-add__btn svg,
+.mp-add__bar .mp-add__btn svg {
+  margin-right: 6px;
+}
+
+.mp-add__eic {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--mp-pinet);
+  color: var(--mp-pined);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.mp-add__row--link {
+  color: var(--mp-ink);
+  text-decoration: none;
+  border: 0;
+  border-top: 1px solid var(--mp-line);
+  background: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}

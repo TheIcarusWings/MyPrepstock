@@ -13,6 +13,7 @@ import {
   type AddFlowCtx,
 } from '../../../domain/addFlow';
 import { cacheValues, isCheckRole } from '../../../domain/labelCheck';
+import { linkCandidates, nextLine, startQuantity } from '../../../domain/essentialsPicker';
 import type {
   AddEvent,
   AddFlowState,
@@ -20,7 +21,9 @@ import type {
   Barcode,
   CategoryRole,
   Id,
+  EssentialStatus,
   LabelCorrection,
+  LiveBag,
   Product,
   ScanCacheEntry,
 } from '../../../domain/types';
@@ -30,7 +33,14 @@ import { draftSizeText } from '../../components/LabelCheck/CheckCard';
 import { localDateOfInstant, massText, volumeText } from '../item/format';
 import { CheckStep } from './CheckStep';
 import { SummaryChips, type SummaryChipItem } from '../../components/SummaryChips';
-import { useCategories, useLocations, useSettings } from '../../hooks/useInventory';
+import { useCategories, useInventory, useLocations, useSettings } from '../../hooks/useInventory';
+import { useEssentialsScope } from '../../hooks/useEssentialsScope';
+import { useEssentials } from '../../hooks/useReadiness';
+import { essentialIcon } from '../../components/essentialIcon';
+import { announceLink, linkProduct } from '../essentials/linking';
+import { LinkSheet } from '../essentials/LinkSheet';
+import { MoreMenu } from '../essentials/MoreMenu';
+import { englishLabel } from '../essentials/model';
 import { useOperations, useRepositories } from '../../hooks/useOperations';
 import { useOnline } from '../../hooks/useOnline';
 import { useProduct } from '../../hooks/useProduct';
@@ -54,11 +64,16 @@ import {
   useQuantityHelper,
 } from './steps';
 import './add.css';
+import './essential.css';
 
-/** Go-bag G 8.5 rule 2: a bag chosen before the flow starts, and a kit gap row's checklist line. */
+/**
+ * Go-bag G 8.5 rule 2: a bag chosen before the flow starts, and a kit gap row's (or the essentials
+ * picker's) checklist line; add-essentials.md E 4: a name typed in the picker's search.
+ */
 interface EntryPreset {
   locationId?: Id;
   essentialId?: string;
+  name?: string;
 }
 
 export type AddEntry =
@@ -74,10 +89,26 @@ export interface AddFlowProps {
   onClose(): void;
   /** "Scan next" on Saved; with a bag ("Scan next into Go-bag") the next flow keeps it. */
   onScanNext(locationId?: Id): void;
+  /** add-essentials.md E 7.4: "Add another essential", back to the picker (for this bag). */
+  onAddAnotherEssential?(locationId?: Id): void;
+  /** E 7.4: "Next on the list", the add flow for the next line. */
+  onNextEssential?(essentialId: string, locationId?: Id): void;
+  /** E 7.1: "Scan its barcode instead", the scanner for this line. */
+  onScanEssential?(essentialId: string, locationId?: Id): void;
+}
+
+/** The checklist line an add is for, in its scope (add-essentials.md E 4 table). */
+export interface LineContext {
+  status: EssentialStatus;
+  /** The bag whose kit list the line is on; `null` for the home checklist. */
+  bag: LiveBag | null;
+  statuses: EssentialStatus[];
+  met: number;
+  total: number;
 }
 
 const entryKey = (entry: AddEntry): string =>
-  `${entry.type === 'barcode' ? `b:${entry.barcode}` : entry.type === 'product' ? `p:${entry.productId}` : `k:${entry.kind}`}|${entry.locationId ?? ''}|${entry.essentialId ?? ''}`;
+  `${entry.type === 'barcode' ? `b:${entry.barcode}` : entry.type === 'product' ? `p:${entry.productId}` : `k:${entry.kind}`}|${entry.locationId ?? ''}|${entry.essentialId ?? ''}|${entry.name ?? ''}`;
 
 const OFF_PRODUCT_URL = 'https://world.openfoodfacts.org/product/';
 
@@ -93,7 +124,7 @@ const SELECTION_EVENTS: ReadonlySet<AddEvent['type']> = new Set<AddEvent['type']
   'pickLocation',
 ]);
 
-export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
+export function AddFlow({ entry, onLeave, onClose, onScanNext, onAddAnotherEssential, onNextEssential, onScanEssential }: AddFlowProps) {
   const { t } = useTranslation('add');
   const { t: tp } = useTranslation('presets');
   const { t: tc } = useTranslation();
@@ -106,6 +137,28 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
   const categories = useCategories();
   const locations = useLocations();
   const readiness = useReadiness();
+  const inventory = useInventory();
+  const { t: te, i18n } = useTranslation('essentials');
+  // add-essentials.md E 4: the line is looked up in the bag's kit list, then in the home checklist.
+  const scoped = useEssentialsScope(entry.locationId ?? null);
+  const homeView = useEssentials();
+  const findLine = useCallback(
+    (id: string | null | undefined): LineContext | null => {
+      if (!id || !scoped || !homeView) return null;
+      const inScope = scoped.statuses.find((s) => s.item.id === id);
+      if (inScope) return { status: inScope, bag: scoped.bag, statuses: scoped.statuses, met: scoped.met, total: scoped.total };
+      const home = homeView.statuses.find((s) => s.item.id === id);
+      return home ? { status: home, bag: null, statuses: homeView.statuses, met: homeView.met, total: homeView.total } : null;
+    },
+    [scoped, homeView],
+  );
+  const lineReady = !entry.essentialId || (scoped !== undefined && homeView !== undefined);
+  const startLine = useRef<LineContext | null>(null);
+  startLine.current = findLine(entry.essentialId);
+  /** The line before the save, for "Essentials 4 → 5 of 14" (E 7.4). */
+  const lineBefore = useRef<{ have: number; met: number } | null>(null);
+  const [linkOpen, setLinkOpen] = useState(false);
+  const [unlinkOpen, setUnlinkOpen] = useState(false);
 
   const ctx: AddFlowCtx = { today };
   const [state, dispatch] = useReducer(
@@ -153,6 +206,7 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
   /* ---------------------------------------------------------------- how the flow starts */
   const started = useRef<string | null>(null);
   useEffect(() => {
+    if (!lineReady) return;
     const key = entryKey(entry);
     if (started.current === key) return;
     started.current = key;
@@ -181,30 +235,37 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
           begin({ type: 'start', kind: 'water', defaultName: waterDefault(), ...where });
           return;
         }
-        // A kit gap row: the product linked to that line if there is exactly one, else a new one
-        // named after the line, in its category and linked to it.
+        // A kit gap row or the essentials picker: the product linked to that line if there is exactly
+        // one, else a new one named after the line, in its category and unit, linked to it
+        // (add-essentials.md E 7). The quantity starts at what the line still needs; a line that does
+        // not expire skips the expiry question. A target line or an unknown id is a plain add.
         if (entry.essentialId) {
           const settingsRow = await repositories.settings.get();
           const preset = getPreset(settingsRow.countryPresetId);
-          const item = [...preset.kit, ...preset.essentials].find((e) => e.id === entry.essentialId);
-          const linked = (await repositories.products.list()).filter((p) => p.essentialId === entry.essentialId);
-          if (linked.length === 1 && linked[0]) {
-            begin({ ...(await knownStart(linked[0], linked[0].barcode)), ...where });
-            return;
-          }
-          if (item) {
+          const line = startLine.current;
+          const item = line?.status.item ?? [...preset.kit, ...preset.essentials].find((e) => e.id === entry.essentialId);
+          if (item && item.rule.kind === 'linkedProducts') {
+            const quantity = line ? { quantity: startQuantity(line.status) } : {};
+            const linked = (await repositories.products.list()).filter(
+              (p) => p.deletedAt === null && p.essentialId === entry.essentialId,
+            );
+            if (linked.length === 1 && linked[0]) {
+              begin({ ...(await knownStart(linked[0], linked[0].barcode)), ...quantity, skipExpiry: !item.expires, ...where });
+              return;
+            }
             const name = (tp as unknown as (k: string) => string)(item.labelKey);
             begin({
               type: 'start',
               kind: 'manual',
-              preset: { name, categoryId: item.categoryId, essentialId: item.id },
+              preset: { name, categoryId: item.categoryId, essentialId: item.id, skipExpiry: !item.expires, unit: item.unit },
               role: await roleOf(item.categoryId),
+              ...quantity,
               ...where,
             });
             return;
           }
         }
-        begin({ type: 'start', kind: 'manual', ...where });
+        begin({ type: 'start', kind: 'manual', ...(entry.name ? { name: entry.name } : {}), ...where });
         return;
       }
       if (entry.type === 'product') {
@@ -216,6 +277,8 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
         begin({ ...(await knownStart(product, product.barcode)), ...where });
         return;
       }
+      // add-essentials.md E 4: "Scan its barcode" links the scanned product to the line on save.
+      const line = entry.essentialId ? { essentialId: entry.essentialId } : {};
       const resolved = await off.resolveBarcode(entry.barcode);
       if (!mounted.current) return;
       switch (resolved.kind) {
@@ -223,7 +286,7 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
           onLeave();
           return;
         case 'known':
-          begin({ ...(await knownStart(resolved.product, entry.barcode)), ...where });
+          begin({ ...(await knownStart(resolved.product, entry.barcode)), ...line, ...where });
           return;
         case 'foundNew': {
           // §3.7: no live product, so a remembered correction is laid over the cache values.
@@ -236,13 +299,14 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
             cache: resolved.cache,
             role: await roleOf(resolved.cache.categoryHint),
             ...(correction ? { correction } : {}),
+            ...line,
             ...where,
           });
           return;
         }
         default: {
           const correction = await correctionOf(entry.barcode);
-          begin({ type: 'start', kind: resolved.kind, barcode: entry.barcode, ...(correction ? { correction } : {}), ...where });
+          begin({ type: 'start', kind: resolved.kind, barcode: entry.barcode, ...(correction ? { correction } : {}), ...line, ...where });
         }
       }
     })();
@@ -263,7 +327,7 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
         ...(last ? { lastQuantity: Math.abs(last.quantityDelta) } : {}),
       };
     }
-  }, [entry, off, repositories, onLeave, waterDefault, tp]);
+  }, [entry, off, repositories, onLeave, waterDefault, tp, lineReady]);
 
   /* ---------------------------------------------------------------- restart and back leave the flow */
   useEffect(() => {
@@ -274,6 +338,8 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
   useEffect(() => {
     if (!needsSave(state) || saving.current) return;
     saving.current = true;
+    const before = findLine(state.essentialId);
+    lineBefore.current = before ? { have: before.status.have, met: before.met } : null;
     setSaveFailed(false);
     void (async () => {
       try {
@@ -295,7 +361,7 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
         saving.current = false;
       }
     })();
-  }, [state, ops, lookupQueue, attempt, notifications, platform]);
+  }, [state, ops, lookupQueue, attempt, notifications, platform, findLine]);
 
   /* ---------------------------------------------------------------- the reminder ask (§10.3.5) */
   const answerAsk = useCallback(
@@ -342,7 +408,10 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
   const savedProduct = useProduct(state.result?.productId ?? '');
   const category = categories?.find((c) => c.id === state.categoryId);
   const usualLocation = locations?.find((l) => l.id === state.usualLocationId);
-  const unitProduct = productRow ?? { unit: state.kind === 'water' ? ('container' as const) : ('unit' as const), unitLabel: null };
+  const unitProduct = productRow ?? {
+    unit: state.kind === 'water' ? ('container' as const) : (state.presetUnit ?? ('unit' as const)),
+    unitLabel: null,
+  };
 
   const quantityText = formatQuantity(state.quantity, unitProduct.unit, unitProduct.unitLabel);
   const helper = useQuantityHelper({
@@ -421,6 +490,101 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
     chipItems.push({ id: 'barcode', label: t('name.barcode', { barcode: state.barcode }) });
   }
 
+  /* ---------------------------------------------------------------- the checklist line (E 7) */
+  const line = findLine(state.essentialId);
+  const lineItem = line?.status.item ?? null;
+  const lineLabel = lineItem ? (tp as unknown as (k: string) => string)(lineItem.labelKey) : '';
+  const lineCandidates =
+    line && lineItem && inventory
+      ? linkCandidates(
+          lineItem,
+          inventory.products,
+          inventory.batches,
+          line.bag ? { kind: 'bag', bagId: line.bag.id } : { kind: 'home', locations: inventory.locations },
+          [lineLabel, englishLabel(lineItem) ?? ''],
+          i18n.language,
+        )
+      : null;
+  const canLink = lineCandidates !== null && lineCandidates.inCategory.length + lineCandidates.other.length > 0;
+  if (line && lineItem && state.step !== 'name') {
+    chipItems.unshift({
+      id: 'essential',
+      label: lineLabel,
+      a11y: t('essential.chip.a11y', { label: lineLabel }),
+      icon: <ChecklistGlyph />,
+      tint: true,
+      onSelect: () => setUnlinkOpen(true),
+    });
+  }
+  const essentialCard =
+    line && lineItem
+      ? {
+          label: lineLabel,
+          text: line.bag
+            ? t('essential.card.bag', {
+                bag: locationName(line.bag),
+                needed: formatNumber(line.status.needed),
+                have: formatNumber(line.status.have),
+              })
+            : t('essential.card.home', { needed: formatNumber(line.status.needed), have: formatNumber(line.status.have) }),
+          illustrationId: lineItem.illustrationId,
+          icon: essentialIcon(lineItem),
+          onScan: onScanEssential ? () => onScanEssential(lineItem.id, entry.locationId) : undefined,
+          onLink: canLink ? () => setLinkOpen(true) : undefined,
+        }
+      : undefined;
+  const qtyTotal = state.lines.reduce((n, l) => n + l.quantity, 0) + state.quantity;
+  const essentialQty =
+    line && lineItem && !line.status.met
+      ? {
+          hint:
+            lineItem.perPerson > 0
+              ? t('essential.qty.each', { needed: formatNumber(line.status.needed), have: formatNumber(line.status.have) })
+              : t('essential.qty.need', { needed: line.status.needed }),
+          line: [
+            t('essential.qty.line', {
+              label: lineLabel,
+              before: formatNumber(line.status.have),
+              after: formatNumber(line.status.have + qtyTotal),
+              needed: formatNumber(line.status.needed),
+            }),
+            line.status.have + qtyTotal >= line.status.needed ? t('essential.qty.completes') : '',
+          ]
+            .filter((x) => x !== '')
+            .join(' '),
+        }
+      : line
+        ? { hint: null, line: null }
+        : undefined;
+  const otherLineLabel = (() => {
+    const linkedTo = savedProduct?.product.essentialId ?? null;
+    if (!state.essentialId || !linkedTo || linkedTo === state.essentialId || !settings) return null;
+    const preset = getPreset(settings.countryPresetId);
+    const other = [...preset.essentials, ...preset.kit].find((e) => e.id === linkedTo);
+    return other ? (tp as unknown as (k: string) => string)(other.labelKey) : null;
+  })();
+  const next = line ? nextLine(line.statuses, line.status.item.id) : null;
+  const essentialSaved =
+    line && lineItem
+      ? {
+          label: lineLabel,
+          bag: line.bag,
+          before: lineBefore.current?.met ?? line.met,
+          after: line.met,
+          total: line.total,
+          have: line.status.have,
+          needed: line.status.needed,
+          done: line.status.met,
+          other: otherLineLabel,
+          next:
+            next && line.met < line.total
+              ? { id: next.item.id, label: (tp as unknown as (k: string) => string)(next.item.labelKey) }
+              : null,
+          onAnother: onAddAnotherEssential ? () => onAddAnotherEssential(line.bag?.id ?? undefined) : undefined,
+          onNext: onNextEssential ? (id: string) => onNextEssential(id, line.bag?.id ?? entry.locationId) : undefined,
+        }
+      : null;
+
   const showNav = ['name', 'cat', 'chk', 'exp', 'day', 'qty', 'loc'].includes(state.step);
   const system = settings?.unitSystem ?? 'metric';
   const checkable = isCheckRole(state.role) && state.kind !== 'water';
@@ -472,7 +636,24 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
           totalQuantity={(known?.batches ?? []).reduce((n, b) => n + b.quantity, 0)}
           brand={productRow?.brand ?? null}
           onNext={() => send({ type: 'next' })}
-          onNotThis={() => send({ type: 'start', kind: 'manual' })}
+          onNotThis={() =>
+            line && lineItem
+              ? send({
+                  type: 'start',
+                  kind: 'manual',
+                  preset: {
+                    name: lineLabel,
+                    categoryId: lineItem.categoryId,
+                    essentialId: lineItem.id,
+                    skipExpiry: !lineItem.expires,
+                    unit: lineItem.unit,
+                  },
+                  quantity: startQuantity(line.status),
+                  ...(state.presetLocationId ? { locationId: state.presetLocationId } : {}),
+                })
+              : send({ type: 'start', kind: 'manual' })
+          }
+          notThisLabel={line && state.kind === 'known' ? t('essential.different') : undefined}
           correction={foundCorrection}
           onCheckDetails={
             checkable && (state.productChecked || state.labelAnswered) ? () => send({ type: 'jump', to: 'chk' }) : undefined
@@ -511,6 +692,7 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
             onUsual={(a) => void answerUsual(a)}
             onScanNext={onScanNext}
             onDone={onClose}
+            essential={essentialSaved}
           />
         ) : (
           <div className="mp-add__saving" role={saveFailed ? 'alert' : 'status'} data-testid="add-saving">
@@ -534,7 +716,7 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
         );
       break;
     case 'name':
-      body = <NameStep state={state} send={send} />;
+      body = <NameStep state={state} send={send} essential={essentialCard} />;
       break;
     case 'cat':
       body = <CategoryStep state={state} send={send} categories={categories ?? []} />;
@@ -563,6 +745,7 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
           unitText={unitName(unitProduct, state.quantity)}
           helper={helper}
           lineTexts={lineTexts}
+          essential={essentialQty}
         />
       );
       break;
@@ -598,16 +781,56 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
               </svg>
               {t('nav.back')}
             </button>
+            {line && (
+              <span className="mp-add__navtitle" data-testid="add-essential-title">
+                {t('essential.title')}
+              </span>
+            )}
             <button type="button" className="mp-add__nb" onClick={() => send({ type: 'restart' })} data-testid="add-start-over">
               {t('nav.startOver')}
             </button>
           </div>
-          <SummaryChips items={chipItems} label={t('chips.a11y')} />
+          {/* add-essentials.md E 7.1: on the first step the line card says it all (artboard 83). */}
+          {!(line && state.step === 'name') && <SummaryChips items={chipItems} label={t('chips.a11y')} />}
         </>
       )}
       <div className="mp-add__step" key={state.step === 'day' ? 'exp' : state.step}>
         {body}
       </div>
+      {unlinkOpen && (
+        <MoreMenu
+          title={lineLabel}
+          actions={[{ id: 'unlink', label: t('essential.unlink'), run: () => send({ type: 'unlinkEssential' }) }]}
+          cancelLabel={tc('actions.cancel')}
+          onClose={() => setUnlinkOpen(false)}
+        />
+      )}
+      {linkOpen && lineItem && lineCandidates && (
+        <LinkSheet
+          label={lineLabel}
+          candidates={lineCandidates}
+          categories={categories ?? []}
+          locations={locations ?? []}
+          categoryId={lineItem.categoryId}
+          onLink={(candidate) => {
+            setLinkOpen(false);
+            void (async () => {
+              try {
+                await linkProduct(repositories.products, candidate.product.id, lineItem.id);
+                announceLink({
+                  productId: candidate.product.id,
+                  message: te('link.toast', { name: candidate.product.name, label: lineLabel }),
+                });
+                onLeave();
+              } catch {
+                /* the sheet closes; nothing was written */
+              }
+            })();
+          }}
+          onAddNew={() => setLinkOpen(false)}
+          onClose={() => setLinkOpen(false)}
+        />
+      )}
       {ask && state.step === 'saved' && settings && (
         <PrePermissionSheet
           preview={ask.preview}
@@ -618,5 +841,14 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext }: AddFlowProps) {
         />
       )}
     </div>
+  );
+}
+
+/** The checklist glyph of the line chip (artboard 84). */
+function ChecklistGlyph() {
+  return (
+    <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24">
+      <path d="m4 7 1.5 1.5L8 6M4 13l1.5 1.5L8 12M4 19l1.5 1.5L8 18M11 7.5h9M11 13.5h9M11 19.5h9" />
+    </svg>
   );
 }
