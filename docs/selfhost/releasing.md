@@ -60,7 +60,10 @@ For an update, set `releaseNotes` in the generated `umbrel-app.yml` before commi
 3. Open a PR with: the app and version, upstream repository, image source
    (`selfhost/Dockerfile`), the testing you did, screenshots, and the logo (Umbrel makes the
    store art). Explain `PROXY_AUTH_ADD: "false"`: public static files, no server-side data,
-   family members install it without the Umbrel password.
+   family members install it without the Umbrel password. Explain `security_opt:
+   [no-new-privileges:true]` too (the linter warns `access.security_opt`): it only takes rights
+   away; the nginx process can never gain privileges, on top of `cap_drop: ALL`, a read-only root
+   and a non-root user.
 4. Put the PR URL in `submission:` in both copies, the fork and `selfhost/umbrel/`.
 5. For updates: a PR that bumps `version` and the image tag and digest together, with
    `releaseNotes`.

@@ -34,6 +34,7 @@ import { useLayout } from '../../hooks/useLayout';
 import { useOnline } from '../../hooks/useOnline';
 import { useServices } from '../../hooks/useServices';
 import { kcalText, massText, volumeText } from '../../pages/item/format';
+import { APP_HOST, SELF_HOSTED } from '../../../hosting';
 import './readLabel.css';
 
 type Tf = (key: string, options?: Record<string, unknown>) => string;
@@ -577,7 +578,7 @@ export function DownloadView({
         <div className="mp-read__row">
           <dt>
             <span className="mp-read__t">{t('download.sentLabel')}</span>
-            <span className="mp-read__d">{t('download.sent')}</span>
+            <span className="mp-read__d">{SELF_HOSTED ? t('download.sentSelfHosted') : t('download.sent', { host: APP_HOST })}</span>
           </dt>
         </div>
         <div className="mp-read__row">

@@ -13,6 +13,9 @@ ENV NODE_EXTRA_CA_CERTS=/run/secrets/ca
 RUN --mount=type=secret,id=ca,required=false npm ci --no-audit --no-fund
 COPY app/ ./
 # The output is plain static files, so one build serves every target architecture.
+# VITE_SELF_HOSTED: the build names no MyPrepstock host; the privacy texts say "this server" and
+# every file comes from this origin (ADR-0012 §5, app/src/hosting.ts).
+ENV VITE_SELF_HOSTED=1
 RUN --mount=type=secret,id=ca,required=false npm run build
 
 FROM ghcr.io/nginx/nginx-unprivileged:stable-alpine@sha256:00dd7b9d89a7683b2681184cbaa9535aa98d93d3a138ddd9ad323a16f000e35c

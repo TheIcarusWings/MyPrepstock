@@ -91,8 +91,14 @@ store and StartOS use `selfhost/assets/icon.svg`, which must stay ≤ 40 KiB for
 
 The self-hosted build contacts no MyPrepstock server. The only outside requests are the
 user-chosen Open Food Facts lookups (already in the CSP and switchable off in Settings). Label
-reading language data comes from the home server (section 2). `selfhost/test/smoke.sh` checks
-that the built JavaScript contains no `myprepstock.com` host. `selfhost/test/offline.mjs` checks
+reading language data comes from the home server (section 2). The image is built with
+`VITE_SELF_HOSTED=1` (`selfhost/Dockerfile`, `app/src/hosting.ts`, owner decision 1 Dec 2026): the
+privacy texts say "this server" instead of naming app.myprepstock.com, in all ten languages, and
+every file comes from the same origin; the public build is unchanged. `selfhost/test/smoke.sh` runs
+`selfhost/test/no-host.sh` in the image (BusyBox, so no `grep --include`), which fails when the
+built JavaScript, JSON or HTML names any `myprepstock.com` host; the contact address in the Open
+Food Facts User-Agent is not a host. Umbrel's and Synology's compose files set
+`no-new-privileges`; StartOS 0.4 subcontainers have no such option in the SDK. `selfhost/test/offline.mjs` checks
 in Chromium that loading the app requests nothing from another origin, that the service worker
 precaches the app, and that it reloads offline.
 

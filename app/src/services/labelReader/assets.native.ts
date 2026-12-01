@@ -16,7 +16,12 @@
 // Additional permission for app-store distribution: see LICENSE-APPSTORE-EXCEPTION.md.
 import { matchesFile, type AssetStore, type FileOutcome } from './assets';
 
-export const OCR_ORIGIN: string = import.meta.env['VITE_OCR_ORIGIN'] || 'https://app.myprepstock.com';
+// A self-hosted build (`VITE_SELF_HOSTED=1`, ADR-0012) names no MyPrepstock host: its files come
+// from the page's own origin. The condition is resolved at build time.
+export const OCR_ORIGIN: string =
+  import.meta.env.VITE_SELF_HOSTED === '1'
+    ? (globalThis.location?.origin ?? '')
+    : import.meta.env['VITE_OCR_ORIGIN'] || 'https://app.myprepstock.com';
 const DIR = 'ocr';
 
 type FilesystemModule = typeof import('@capacitor/filesystem');

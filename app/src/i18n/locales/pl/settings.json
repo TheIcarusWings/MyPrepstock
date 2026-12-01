@@ -158,7 +158,9 @@
     "printDetail": "PDF, A4, pogrupowany według miejsc"
   },
   "privacy": {
-    "text": "Twoje zapasy zostają na tym urządzeniu. Nie ma konta ani analityki. Aby wyszukać nazwę produktu, aplikacja wysyła do Open Food Facts numer kodu kreskowego, język, nazwę i wersję aplikacji oraz zwykłe dane techniczne żądania internetowego. Nigdy Twoich zapasów. Etykiety są odczytywane na tym telefonie; zdjęcie nigdy nie jest zapisywane ani wysyłane. Dane do odczytu pobierają się raz z app.myprepstock.com i nic o Tobie nie jest wysyłane.",
+    "text": "Twoje zapasy zostają na tym urządzeniu. Nie ma konta ani analityki. Aby wyszukać nazwę produktu, aplikacja wysyła do Open Food Facts numer kodu kreskowego, język, nazwę i wersję aplikacji oraz zwykłe dane techniczne żądania internetowego. Nigdy Twoich zapasów. Etykiety są odczytywane na tym telefonie; zdjęcie nigdy nie jest zapisywane ani wysyłane. {reading}",
+    "reading": "Dane do odczytu pobierają się raz z {host} i nic o Tobie nie jest wysyłane.",
+    "readingSelfHosted": "Dane do odczytu pobierają się raz z tego serwera i nic o Tobie nie jest wysyłane.",
     "lookup": "Wyszukuj nazwy produktów online",
     "lookupDetail": "Wyłączone: każdy nowy kod kreskowy nazywasz ręcznie"
   },

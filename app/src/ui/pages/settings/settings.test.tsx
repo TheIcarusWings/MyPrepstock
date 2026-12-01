@@ -300,6 +300,13 @@ describe('Support row (docs/architecture.md 10.7 rules 6 and 7)', () => {
     ).toBeNull();
   });
 
+  it('iOS: the privacy text names no download (the iPhone reads labels with Apple Vision)', async () => {
+    await openSettings({ platform: { platform: 'ios', capabilities: NATIVE_CAPABILITIES.ios }, purchases: createFakePurchases() });
+    const text = screen.getByTestId('privacy-text').textContent ?? '';
+    expect(text.endsWith('Labels are read on this phone; the photo is never kept or sent.')).toBe(true);
+    expect(text).not.toMatch(/download|myprepstock\.com/);
+  });
+
   it('iOS: the row opens the tip-jar sheet', async () => {
     await openSettings({
       platform: { platform: 'ios', capabilities: NATIVE_CAPABILITIES.ios },
