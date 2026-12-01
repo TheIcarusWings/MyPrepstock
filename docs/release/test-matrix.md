@@ -68,8 +68,8 @@ covered end to end (`tests/e2e/label-ocr.spec.ts`).
 | L19 | iPhone: close the sheet while "Reading…" shows, ten times in a row, then read once more: no crash, the last reading works | not yet run | n/a | The Vision request cannot be cancelled; it ends on its own |
 | L20 | iPhone: hold the phone in landscape and upside down while taking the photo: the outlines on the result still sit on the numbers | not yet run | n/a | The photo reaches Vision as upright pixels (`.up`) |
 | L21 | Camera permission texts name both uses (barcodes and labels) in every app language; the photo picker needs no photo-library permission prompt | not yet run | not yet run | `NSCameraUsageDescription`, `InfoPlist.strings` |
-| L23 | Android: install a build whose engine or language folder differs from the one on the phone (or copy an old `files/ocr/engine-…/` folder in with `adb`), open "Read from label": the old folder is gone afterwards, the current files stay, and a reading started at once still works | n/a | not yet run | Review Dec 2026: pruning after an update; the PWA side is covered by unit tests |
 | L22 | A label that prints the unit first ("Energia kJ 1552 / kcal 366", common on Italian packs): the kcal figure is read, not the kJ one | not yet run | not yet run | Review Dec 2026, `labelText.ts` |
+| L23 | Android: install a build whose engine or language folder differs from the one on the phone (or copy an old `files/ocr/engine-…/` folder in with `adb`), open "Read from label": the old folder is gone afterwards, the current files stay, and a reading started at once still works | n/a | not yet run | Review Dec 2026: pruning after an update; the PWA side is covered by unit tests |
 
 ## Notifications (T17)
 
