@@ -15,6 +15,7 @@ import type { LocalTime } from '../services/notifications/scheduler';
 import { createFakeHttp } from '../services/off/off.fake';
 import type { PurchasesService } from '../services/purchases/types';
 import type { LabelReaderService } from '../services/labelReader/types';
+import { trackTestApp } from './liveApps';
 import { startServices } from '../services/runtime';
 import { countingIds } from './dataHarness';
 import { createFakeClock, type FakeClock } from './fakeClock';
@@ -73,6 +74,7 @@ export function testBoot(
           labelReader: options.labelReader,
         });
         if (started.status === 'ok') {
+          trackTestApp(started.services);
           const { settings } = started.services.repositories;
           if (options.onboarded) await settings.update({ onboardingCompletedAt: clock.now() });
           if (options.language) await settings.update({ language: options.language });

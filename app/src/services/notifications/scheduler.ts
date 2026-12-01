@@ -371,6 +371,19 @@ export function createNotificationScheduler(options: SchedulerOptions): Notifica
       }, delayMs);
       return waiting.promise;
     },
+    cancelPending() {
+      if (debounce) clearTimeout(debounce);
+      debounce = null;
+      // Whoever waits for it is not left hanging: nothing more will run for it.
+      debounced?.resolve();
+      debounced = null;
+    },
+    async whenIdle() {
+      while (running || debounced) {
+        if (debounced) await debounced.promise;
+        if (running) await running;
+      }
+    },
     getPermission: checkPermission,
     async enableReminders() {
       if (!backend.supportsSystemNotifications) return 'unsupported';

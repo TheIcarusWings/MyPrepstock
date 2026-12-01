@@ -3,7 +3,7 @@
 // Appearance, language and units applied at once, the lookup switch and its queue, category and
 // location CRUD including E7, the country source note, the Support row per platform, the battery
 // row, About and its generated licence list, the Reminders layout wired to settings, and E19.
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import App, { type Boot } from '../../../App';
 import { getDb } from '../../../data/context';
@@ -23,6 +23,7 @@ import { createFakeLabelReader } from '../../../services/labelReader/labelReader
 import { createFakeScanner } from '../../../services/scanner/scanner.fake';
 import type { Services } from '../../../services/types';
 import { testBoot, type TestBoot } from '../../../test/boot';
+import { settleTestApps } from '../../../test/liveApps';
 import { setAppearance } from '../../theme/appearance';
 import { setAppMode, type AppMode } from '../../theme/mode';
 import { thresholdChoices } from './RemindersPage';
@@ -35,6 +36,10 @@ beforeAll(async () => {
 });
 
 afterEach(async () => {
+  // Unmount the app first (setup.ts would do it after this hook), so resetting the language and
+  // the appearance does not run through a live app and its services.
+  cleanup();
+  await settleTestApps();
   vi.unstubAllEnvs();
   window.history.pushState({}, '', '/');
   setAppearance('system');

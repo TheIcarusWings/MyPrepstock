@@ -3,7 +3,7 @@
 // fake PurchasesService: prices only from the service, a spinner until they load, buy → finish →
 // thanks, cancel, failure (E17), Ask to Buy, the App Store unreachable (O5), and proof that a
 // purchase stores nothing and unlocks nothing.
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import App, { type Boot } from '../../../App';
 import { getDb } from '../../../data/context';
@@ -18,6 +18,7 @@ import {
 import { createFakeScanner } from '../../../services/scanner/scanner.fake';
 import type { Services } from '../../../services/types';
 import { testBoot } from '../../../test/boot';
+import { settleTestApps } from '../../../test/liveApps';
 import { setAppMode } from '../../theme/mode';
 import { resetSupportSession } from './SupportSheet';
 
@@ -26,6 +27,10 @@ beforeAll(async () => {
 });
 
 afterEach(async () => {
+  // Unmount the app first (setup.ts would do it after this hook), so resetting the language and
+  // the address does not run through a live app and its services.
+  cleanup();
+  await settleTestApps();
   resetSupportSession();
   window.history.pushState({}, '', '/');
   await setLanguage('en');
@@ -75,7 +80,12 @@ async function persistedState() {
 }
 
 /** The persisted state once the start-up bookkeeping (backup, notification reconcile) is done. */
-async function settledState() {
+async function settledState(services: Services) {
+  // The start-up snapshot and reminder reconcile first; then nothing may change for a while.
+  await act(async () => {
+    await services.backup.whenIdle();
+    await services.notifications.whenIdle();
+  });
   let previous = JSON.stringify(await persistedState());
   for (let i = 0; i < 40; i++) {
     await act(() => new Promise((r) => setTimeout(r, 100)));
@@ -127,7 +137,7 @@ describe('Support sheet (iOS tip jar)', () => {
   it('buy → finish → thanks, with no stored state and nothing unlocked', async () => {
     const { purchases, platform, services } = await openSheet();
     await screen.findByText('€0.99');
-    const before = await settledState();
+    const before = await settledState(services());
     const capabilities = { ...services().platform.capabilities };
 
     await buy('medium');

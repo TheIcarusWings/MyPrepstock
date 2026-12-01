@@ -384,6 +384,20 @@ describe('taps, delete all data, serialisation', () => {
     ]);
     expect(backend.calls.scheduled.length).toBe(1);
   });
+
+  it('cancelPending drops a waiting reconcile (no timer outlives the app); whenIdle waits for one', async () => {
+    await allow();
+    const waiting = scheduler.reconcileSoon('dataChange', 50);
+    scheduler.cancelPending();
+    await waiting;
+    await scheduler.whenIdle();
+    await new Promise((r) => setTimeout(r, 80));
+    expect(backend.calls.scheduled).toEqual([]);
+    const soon = scheduler.reconcileSoon('dataChange', 5);
+    await scheduler.whenIdle();
+    await soon;
+    expect(backend.calls.scheduled.length).toBe(1);
+  });
 });
 
 describe('triggers (§10.3.4)', () => {

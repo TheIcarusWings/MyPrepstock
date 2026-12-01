@@ -139,5 +139,7 @@ export function attachNotificationTriggers(
   return () => {
     if (timer) clearTimeout(timer);
     for (const stop of stops.splice(0)) stop();
+    // No reconcile scheduled by these triggers may fire after they stop.
+    scheduler.cancelPending();
   };
 }
