@@ -1544,3 +1544,17 @@
   position: static;
   padding: 0;
 }
+
+/* add-essentials.md E 3 entry 2: the scan step row with a second line. */
+:root[data-layout] .mp-desk-list__two {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+:root[data-layout] .mp-desk-list__sub {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--mp-ink2);
+}

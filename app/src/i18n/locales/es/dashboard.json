@@ -74,9 +74,9 @@
       "title": "{type, select, dog {Añade {amount} de comida para perros} cat {Añade {amount} de comida para gatos} other {Añade {amount} de comida para mascotas}}"
     },
     "essentials": {
-      "title": "{count, plural, one {Falta # imprescindible} other {Faltan # imprescindibles}}",
-      "item": "{label}: {have} de {needed}",
-      "progress": "{met} de {total}"
+      "title": "{count, plural, one {Añadir # imprescindible que falta} other {Añadir # imprescindibles que faltan}}",
+      "progress": "{met} de {total}",
+      "names": "{items} y {count} más"
     },
     "notCounted": {
       "title": "{kind, select, food {{count, plural, one {# alimento sin contar} other {# alimentos sin contar}}} water {{count, plural, one {# artículo de agua sin contar} other {# artículos de agua sin contar}}} petFood {{count, plural, one {# artículo de comida para mascotas sin contar} other {# artículos de comida para mascotas sin contar}}} other {{count, plural, one {# artículo sin contar} other {# artículos sin contar}}}}",
@@ -198,7 +198,8 @@
       "more": "Faltan {count} más",
       "packed": "Guardado: {items}. El agua y la comida se siguen en los medidores de arriba.",
       "nonePacked": "El agua y la comida se siguen en los medidores de arriba.",
-      "allPacked": "Está todo lo de la lista del kit."
+      "allPacked": "Está todo lo de la lista del kit.",
+      "addFromList": "Añadir de la lista del kit"
     },
     "expiring": {
       "title": "Caduca en esta mochila",

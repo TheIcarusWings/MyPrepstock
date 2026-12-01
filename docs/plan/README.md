@@ -32,23 +32,41 @@ requirements needs a native UI toolkit.
 ## 2. Backend and hosting
 
 **v1 has no backend.** The data lives on the device. Export and import cover
-backup and moving to a new phone.
+backup and moving to a new phone. Every v1 feature stays free, with no account
+([ADR-0011](../adr/0011-monetization.md) D1).
 
-| What | Where |
-|---|---|
-| Landing page, `/privacy`, `/support` | Vercel project `myprepstock` → **myprepstock.com** (done; the site is being built in a separate session) |
-| PWA | Second Vercel project → **app.myprepstock.com** (task T25) |
-| Android APK | GitHub Releases, indexed by Zapstore |
-| iOS | App Store |
+**Hosting decision (owner, 27 Nov 2026, ADR-0011 D7): Vercel to the owner's
+Hetzner VPS in the EU, managed with Coolify.** The move is **in progress**.
+The website and the PWA move first, as static builds from Git; the sync relay
+and the checkout follow with sync. Until DNS is switched, the table shows what
+is live today. No private server details (addresses, hostnames, layout) are
+kept in this repository (ADR-0011 D8, section 6).
 
-Constraint: on the Vercel Hobby plan, nothing hosted there asks for
-donations (owner decision, option 1). Revisit before launch: Vercel Pro, or
-move the static hosting to the owner's EU VPS.
+| What | Today | After the move |
+|---|---|---|
+| Landing page, `/privacy`, `/support` | Vercel project `myprepstock` → **myprepstock.com** | the owner's VPS (Coolify), same domain |
+| PWA | Vercel project → **app.myprepstock.com** (task T25) | the owner's VPS (Coolify), same domain; cache headers for `index.html` and `sw.js` must behave as on Vercel |
+| Self-hosted packages (Umbrel, StartOS, Synology) | a container image the household runs; depends on no server of ours ([ADR-0012](../adr/0012-self-hosted-packages.md)) | unchanged |
+| Sync relay, entitlement service, website checkout (1.x) | not built | the same VPS, after sync works |
+| Android APK | GitHub Releases, indexed by Zapstore | unchanged |
+| iOS | App Store | unchanged |
 
-**Later (v2, needs separate approval):** optional sync and sharing on the
-owner's **Hetzner VPS in the EU**, with automatic encrypted database backups
-to separate storage. Nostr login is a candidate. The v1 data model is built
-for this.
+The rule "no donation asks on Vercel-hosted pages" (Hobby plan, option 1)
+ends once the move is done. Vercel Hobby is non-commercial, so the move must
+finish before any checkout goes live. The tip jar on iOS and the donation link
+on Android stay permanently next to the paid plans (ADR-0011 D12).
+
+**Money and sync (accepted, nothing built yet).** The free app is local-first.
+Paid, opt-in sync between a household's devices (and later family sharing) is
+a service, not a feature lock: [ADR-0011](../adr/0011-monetization.md)
+(monetization) and [ADR-0010](../adr/0010-sync.md) with
+[`../sync/spec.md`](../sync/spec.md) (sync design and rules). Sync is built
+after v1 is in the stores; nothing is sold before it works end to end. "Use
+your own relay" is a free setting in every build.
+
+**Self-hosted packages (ADR-0012).** One image serves the PWA from a home
+server for Umbrel, StartOS and Synology, with no dependency on our servers.
+When sync ships, the packages add a private relay that is used by default.
 
 ## 3. Build plan
 
@@ -130,6 +148,41 @@ for this.
 | T28 | QA: Playwright end-to-end flows in offline mode, accessibility audit (VoiceOver/TalkBack, contrast, 44/48 px), test matrix on a real iPhone and a de-Googled Android | Sonnet | all features |
 | T29 | **Final review** of risky areas: data durability and migrations, notification scheduling, import/merge, release and signing pipeline, privacy claims vs actual network calls | Fable | T28 |
 
+### After v1: sync (1.x) and monetization
+
+Sync is a 1.x feature built after v1 is in the stores. The design is done:
+the spec (task S1, [`../sync/spec.md`](../sync/spec.md)) and the screens (task S7,
+[`../design/sync-screens.md`](../design/sync-screens.md)) are approved. Task
+numbers and acceptance criteria are in ADR-0010 section 10; the brief index is in
+spec section 12.
+
+| # | Task | Model | Depends on |
+|---|---|---|---|
+| S2 | Sync data-model migration (`updatedBy`, derived quantities, `devices` store, export version) | Opus | v1 shipped |
+| S3 | Merge engine: pure functions and property tests | Opus | S2 |
+| S4 | Keys and encryption (WebCrypto envelopes, secure storage) | Opus | S2 |
+| S5 | Relay client | Opus | S4 |
+| S6 | Journal and checkpoints | Opus | S3, S5 |
+| S7 | Sync design (pairing, recovery code, device list, status) | Fable | **done**, approved 1 Dec 2026 |
+| S8 | Sync screens in all 10 languages | Sonnet | S6, S7 |
+| S9 | Relay deployment on the owner's VPS (strfry, backups, no IP logs, runbook) | Opus | hosting move |
+| S10 | Policy and store updates for sync (privacy policy, App Privacy answers, network inventory) | Sonnet | S8, S9 |
+| S11 | QA: multi-device suite against a relay, fault tests, real-device matrix | Sonnet | S8, S9 |
+| S12 | Final review of crypto, key storage, merge and privacy claims | Fable | S11 |
+
+ADR-0011 tasks, after sync works (nothing is sold before). Tasks 0 to 2 of that ADR
+(Lightning runbook, hosting move, sync) run earlier or are the rows above.
+
+| # | Task | Model | Depends on |
+|---|---|---|---|
+| M3 | Entitlement on the relay (Apple signed transaction or activation code) | Opus | S9 |
+| M4 | iOS subscriptions (products, purchase screen, Restore Purchases, code entry) | Opus | S8, M3 |
+| M5 | Website checkout (Stripe and BTCPay, activation codes) | Opus | M3, hosting move |
+| M6 | Android and web app "Buy a code" and "Enter code" screens; iOS link on US and EU storefronts only | Sonnet | M5 |
+| M7 | Paywall and checkout design, subscription terms in all languages | Fable | M3 |
+
+M3 to M7 are tasks 3 to 7 of ADR-0011 section 8; M8 (docs) is this update.
+
 ### Languages (owner decision, 25 Nov 2026)
 v1 targets **10 languages**: English, Portuguese (Portugal), Spanish, French, German, Italian, Polish, Russian, Japanese, Chinese (Simplified). Brazilian Portuguese is not planned. **All 10 are enabled in production builds** (the `VITE_LANGS` default); the eight machine-translated ones carry the community review note.
 
@@ -157,7 +210,7 @@ Notes: Russian-language users can't tip on iOS in Russia (Apple restrictions), a
 
 ## 4. Open items for the owner
 - [ ] Confirm this plan (packaging, stack, task list) before T1 starts.
-- [ ] Vercel donations: Hobby without donation asks for now. Decide Pro vs VPS before launch if the website should ask for donations.
+- [x] Vercel donations: decided, hosting moves to the owner's VPS (ADR-0011 D7). Hobby without donation asks until the move is done.
 - [ ] Review the privacy policy draft (on the landing page) before launch.
 - [ ] Set up email forwarding for `hello@myprepstock.com` (App Store support contact, Open Food Facts User-Agent).
 - [ ] Choose the Android donation destination (e.g. Lightning address or zaps, Liberapay).

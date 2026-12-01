@@ -43,7 +43,8 @@
       "title": "Revisa la lista de imprescindibles",
       "detail": "{met} de {total}",
       "missing": "{met} de {total} · faltan: {items}",
-      "more": "{items} y {count} más"
+      "more": "{items} y {count} más",
+      "add": "Añadir los imprescindibles que faltan"
     },
     "bag": {
       "sub": "Kit {met} de {total} · {covered} · {count, plural, one {# para renovar} other {# para renovar}}",

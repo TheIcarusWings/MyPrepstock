@@ -19,6 +19,9 @@ const item = (
   perPerson,
   rule: { kind: 'linkedProducts' },
   illustrationId,
+  group: categoryId === 'cat_medicine' ? 'firstAid' : categoryId === 'cat_light_power' ? 'lightPower' : 'safety',
+  expires: categoryId === 'cat_medicine',
+  unit: 'unit',
 });
 
 /** Eight items. With the sample household six are met; the radio and the whistle have no stock. */

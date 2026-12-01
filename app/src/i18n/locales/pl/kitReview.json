@@ -43,7 +43,8 @@
       "title": "Przejrzyj listę podstawowych rzeczy",
       "detail": "{met} z {total}",
       "missing": "{met} z {total} · brakuje: {items}",
-      "more": "{items} i {count} więcej"
+      "more": "{items} i {count} więcej",
+      "add": "Dodaj brakujące podstawowe rzeczy"
     },
     "bag": {
       "sub": "Lista {met} z {total} · {covered} · {count, plural, one {# do wymiany} few {# do wymiany} many {# do wymiany} other {# do wymiany}}",

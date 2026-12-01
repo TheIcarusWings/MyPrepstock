@@ -40,9 +40,13 @@ const ItemPage = lazy(() =>
 // The add flow is a lazy chunk with its own strings, loaded on first use (docs/architecture.md 18.1).
 // It brings the reminder ask (`reminders` strings) with it (docs/architecture.md 10.3.5).
 const AddPage = lazy(() =>
-  withNamespaces(['add', 'reminders'], () => import('../../pages/add/AddPage')),
+  withNamespaces(['add', 'reminders', 'essentials'], () => import('../../pages/add/AddPage')),
 );
 
+// The essentials picker (docs/design/add-essentials.md E 4): a lazy chunk with its strings.
+const EssentialsPage = lazy(() =>
+  withNamespaces(['essentials'], () => import('../../pages/essentials/EssentialsPage')),
+);
 // The Kit review is a modal over the current tab, so its own chunk (docs/architecture.md 11.5, 18.1).
 const KitReviewPage = lazy(() =>
   withNamespaces(['kitReview', 'inventory'], () => import('../../pages/kitReview/KitReviewPage')),
@@ -440,6 +444,19 @@ function Shell({ home }: { home: string }) {
             ) : (
               <Suspense fallback={null}>
                 <AddPage />
+              </Suspense>
+            ),
+          )}
+        />
+        <Route
+          exact
+          path={ROUTES.essentials}
+          render={gated(() =>
+            desktop ? (
+              <Redirect to={resolveOverlayPath(`${ROUTES.essentials}${window.location.search}`)} />
+            ) : (
+              <Suspense fallback={null}>
+                <EssentialsPage />
               </Suspense>
             ),
           )}

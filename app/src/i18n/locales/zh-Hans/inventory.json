@@ -76,5 +76,13 @@
     "bagLinkSubNoKit": "{counted}",
     "countsAtHome": "计入家中储备",
     "notCountedAtHome": "不计入家中"
+  },
+  "checklistCard": {
+    "title": "必备物品清单",
+    "sub": "{count, plural, other {还需添加#项。}}下面是你已有的物品。",
+    "add": "添加必备物品",
+    "a11y": "必备物品已完成{met}/{total}",
+    "count": "{met}/{total}",
+    "allDone": "{count, plural, other {#项全部完成。}}下面是你已有的物品。"
   }
 }

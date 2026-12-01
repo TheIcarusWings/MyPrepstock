@@ -76,5 +76,13 @@
     "bagLinkSubNoKit": "{counted}",
     "countsAtHome": "compte dans la couverture de la maison",
     "notCountedAtHome": "non compté à la maison"
+  },
+  "checklistCard": {
+    "title": "Liste des indispensables",
+    "sub": "{count, plural, one {Encore # à ajouter.} other {Encore # à ajouter.}} Les articles ci-dessous sont ceux que vous avez.",
+    "add": "Ajouter des indispensables",
+    "a11y": "{met} indispensables faits sur {total}",
+    "count": "{met} sur {total}",
+    "allDone": "{count, plural, one {# fait.} other {Les # sont faits.}} Les articles ci-dessous sont ceux que vous avez."
   }
 }

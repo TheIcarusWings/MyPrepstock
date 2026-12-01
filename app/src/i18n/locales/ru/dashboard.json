@@ -74,9 +74,9 @@
       "title": "{type, select, dog {Добавьте корма для собак: {amount}} cat {Добавьте корма для кошек: {amount}} other {Добавьте корма для питомцев: {amount}}}"
     },
     "essentials": {
-      "title": "Не хватает {count, plural, one {# позиции} few {# позиций} many {# позиций} other {# позиции}} из списка необходимого",
-      "item": "{label}: {have} из {needed}",
-      "progress": "{met} из {total}"
+      "title": "Добавить {count, plural, one {# недостающую позицию} few {# недостающие позиции} many {# недостающих позиций} other {# недостающей позиции}} из списка необходимого",
+      "progress": "{met} из {total}",
+      "names": "{items} и ещё {count}"
     },
     "notCounted": {
       "title": "{kind, select, food {Не учитывается: {count, plural, one {# продукт} few {# продукта} many {# продуктов} other {# продукта}}} water {Не учитывается: {count, plural, one {# позиция с водой} few {# позиции с водой} many {# позиций с водой} other {# позиции с водой}}} petFood {Не учитывается: {count, plural, one {# позиция корма} few {# позиции корма} many {# позиций корма} other {# позиции корма}}} other {Не учитывается: {count, plural, one {# позиция} few {# позиции} many {# позиций} other {# позиции}}}}",
@@ -198,7 +198,8 @@
       "more": "Не хватает ещё: {count}",
       "packed": "Уложено: {items}. Воду и еду показывают шкалы выше.",
       "nonePacked": "Воду и еду показывают шкалы выше.",
-      "allPacked": "Всё из списка снаряжения уложено."
+      "allPacked": "Всё из списка снаряжения уложено.",
+      "addFromList": "Добавить из списка снаряжения"
     },
     "expiring": {
       "title": "Истекает в этом чемоданчике",

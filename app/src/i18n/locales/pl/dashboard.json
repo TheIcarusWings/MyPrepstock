@@ -74,9 +74,9 @@
       "title": "{type, select, dog {Dodaj {amount} karmy dla psa} cat {Dodaj {amount} karmy dla kota} other {Dodaj {amount} karmy dla zwierząt}}"
     },
     "essentials": {
-      "title": "{count, plural, one {Brakuje # rzeczy z listy} few {Brakuje # rzeczy z listy} many {Brakuje # rzeczy z listy} other {Brakuje # rzeczy z listy}}",
-      "item": "{label}: {have} z {needed}",
-      "progress": "{met} z {total}"
+      "title": "{count, plural, one {Dodaj brakującą rzecz z listy (#)} few {Dodaj # brakujące rzeczy z listy} many {Dodaj # brakujących rzeczy z listy} other {Dodaj # brakującej rzeczy z listy}}",
+      "progress": "{met} z {total}",
+      "names": "{items} i {count} więcej"
     },
     "notCounted": {
       "title": "{kind, select, food {{count, plural, one {# produkt żywnościowy niewliczany} few {# produkty żywnościowe niewliczane} many {# produktów żywnościowych niewliczanych} other {# produktu żywnościowego niewliczanego}}} water {{count, plural, one {# pozycja z wodą niewliczana} few {# pozycje z wodą niewliczane} many {# pozycji z wodą niewliczanych} other {# pozycji z wodą niewliczanej}}} petFood {{count, plural, one {# pozycja z karmą niewliczana} few {# pozycje z karmą niewliczane} many {# pozycji z karmą niewliczanych} other {# pozycji z karmą niewliczanej}}} other {{count, plural, one {# pozycja niewliczana} few {# pozycje niewliczane} many {# pozycji niewliczanych} other {# pozycji niewliczanej}}}}",
@@ -198,7 +198,8 @@
       "more": "Brakuje jeszcze: {count}",
       "packed": "Spakowano: {items}. Wodę i jedzenie pokazują wskaźniki powyżej.",
       "nonePacked": "Wodę i jedzenie pokazują wskaźniki powyżej.",
-      "allPacked": "Wszystko z listy wyposażenia jest spakowane."
+      "allPacked": "Wszystko z listy wyposażenia jest spakowane.",
+      "addFromList": "Dodaj z listy wyposażenia"
     },
     "expiring": {
       "title": "Kończy się w tym plecaku",

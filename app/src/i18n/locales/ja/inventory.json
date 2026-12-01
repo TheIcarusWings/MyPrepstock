@@ -76,5 +76,13 @@
     "bagLinkSubNoKit": "{counted}",
     "countsAtHome": "自宅の備えに含める",
     "notCountedAtHome": "自宅に含めない"
+  },
+  "checklistCard": {
+    "title": "必須アイテムのチェックリスト",
+    "sub": "{count, plural, other {あと#件。}}下に表示されているのは手持ちのアイテムです。",
+    "add": "必須アイテムを追加",
+    "a11y": "必須アイテム{total}件中{met}件完了",
+    "count": "{total}件中{met}件",
+    "allDone": "{count, plural, other {#件すべて完了。}}下に表示されているのは手持ちのアイテムです。"
   }
 }

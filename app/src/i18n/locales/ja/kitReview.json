@@ -43,7 +43,8 @@
       "title": "必須アイテムのチェックリストを見直す",
       "detail": "{met} / {total}",
       "missing": "{met} / {total}・不足：{items}",
-      "more": "{items}ほか{count}件"
+      "more": "{items}ほか{count}件",
+      "add": "不足している必須アイテムを追加"
     },
     "bag": {
       "sub": "装備 {total}中{met}・{covered}・{count, plural, other {入れ替え#件}}",

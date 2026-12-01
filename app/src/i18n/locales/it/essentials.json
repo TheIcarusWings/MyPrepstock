@@ -1,0 +1,82 @@
+{
+  "title": "Aggiungi elementi essenziali",
+  "count": "{met} su {total} completati",
+  "left": "{count, plural, one {Ne manca #} other {Ne mancano #}}",
+  "bag": {
+    "count": "{met} su {total} nello zaino",
+    "left": "{count, plural, one {Ne manca # da mettere} other {Ne mancano # da mettere}}",
+    "foot": "Tutto ciò che aggiungi qui va in: {bag}. Acqua e cibo sono seguiti dagli indicatori dello zaino."
+  },
+  "scope": {
+    "a11y": "Mostra la lista per",
+    "home": "A casa"
+  },
+  "search": {
+    "label": "Cerca nella lista",
+    "bagLabel": "Cerca nella lista del kit",
+    "onList": "Nella tua lista",
+    "matches": "{count, plural, one {# risultato} other {# risultati}}",
+    "none": "Niente nella lista corrisponde a «{text}».",
+    "elseTitle": "Non è nella lista?",
+    "addNormal": "Aggiungi «{text}» come articolo normale",
+    "addNormalSub": "Va nel tuo inventario e non conta come elemento essenziale",
+    "scan": "Scansiona un codice a barre"
+  },
+  "state": {
+    "missing": "Manca",
+    "missingEach": "Manca · uno per persona",
+    "partial": "{have} su {needed}",
+    "partialEach": "{have} su {needed} · uno per persona",
+    "done": "Fatto",
+    "packed": "Nello zaino",
+    "days": "{have} su {target} giorni · mancano {short}",
+    "elsewhere": "{quantity} in: {bag}, non contato a casa",
+    "linked": "{name} · {quantity} · {location}"
+  },
+  "group": {
+    "have": "Già presenti",
+    "packed": "Nello zaino",
+    "counted": "Contati dalle tue scorte"
+  },
+  "suggest": {
+    "text": "{name} ({location}) sembra questo.",
+    "link": "Collega",
+    "a11y": "Collega {name} a {label}"
+  },
+  "more": {
+    "a11y": "Altre opzioni per {label}",
+    "add": "Aggiungine uno nuovo",
+    "scan": "Scansiona il codice a barre",
+    "link": "Collega un articolo che ho già",
+    "show": "Mostra cosa conta"
+  },
+  "else": {
+    "title": "Qualcosa che non è nella lista",
+    "sub": "Scansiona o aggiungi un articolo come al solito",
+    "bagSub": "Scansiona o aggiungi un articolo in: {bag}"
+  },
+  "allDone": {
+    "title": "{count, plural, one {# elemento essenziale completato} other {Tutti i # elementi essenziali completati}}",
+    "sub": "Non manca niente.",
+    "review": "La prossima revisione del kit è il {date}.",
+    "spare": "Tocca una riga per aggiungerne uno di scorta."
+  },
+  "link": {
+    "title": "Collega un articolo a «{label}»",
+    "sub": "Scegli qualcosa che è già nel tuo inventario. Conterà per questa riga. Nient’altro cambia.",
+    "list": {
+      "a11y": "Articoli in {category}"
+    },
+    "other": "Mostra articoli di altre categorie",
+    "confirm": "Collega {name}",
+    "addNew": "Aggiungine invece uno nuovo",
+    "toast": "{name} collegato a {label}",
+    "failed": "Impossibile collegare. Libera un po’ di spazio e riprova.",
+    "item": "{quantity} · {location}"
+  },
+  "desktop": {
+    "add": "Aggiungi questo",
+    "need": "Ne servono {needed} · ne hai {have}",
+    "keys": "Le frecce scorrono la lista."
+  }
+}

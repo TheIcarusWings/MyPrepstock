@@ -40,6 +40,8 @@ export function initialAddFlowState(): AddFlowState {
     result: null,
     presetLocationId: null,
     essentialId: null,
+    skipExpiry: false,
+    presetUnit: null,
     role: null,
     productChecked: false,
     label: null,
@@ -52,7 +54,7 @@ export function initialAddFlowState(): AddFlowState {
 export const MAX_LINES = 6;
 
 type OrderState = Pick<AddFlowState, 'kind' | 'usualLocationId' | 'categoryHint'> &
-  Partial<Pick<AddFlowState, 'presetLocationId' | 'role' | 'productChecked'>>;
+  Partial<Pick<AddFlowState, 'presetLocationId' | 'role' | 'productChecked' | 'skipExpiry'>>;
 
 /**
  * label-check.md §3.1: `chk` is asked for the roles that feed readiness, once per product: always for
@@ -73,6 +75,9 @@ export function stepOrder(state: OrderState): AddStep[] {
     const i = order.indexOf('exp');
     order = [...order.slice(0, i), 'chk', ...order.slice(i)];
   }
+  // add-essentials.md E 7.2 rule 3: a line that does not expire skips the expiry question (its
+  // answer is "No expiry", shown as a chip that still opens the step).
+  if (state.skipExpiry) order = order.filter((s) => s !== 'exp');
   // Go-bag G 8.5 rule 2: a location chosen before the flow started is not asked again.
   return state.presetLocationId ? order.filter((s) => s !== 'loc') : order;
 }
@@ -182,7 +187,7 @@ function begin(event: Extract<AddEvent, { type: 'start' }>): AddFlowState {
       state.categoryId = product?.categoryId ?? null;
       state.locationId = product?.usualLocationId ?? null;
       state.usualLocationId = product?.usualLocationId ?? null;
-      state.quantity = Math.max(1, Math.floor(event.lastQuantity ?? 1));
+      state.quantity = Math.max(1, Math.floor(event.quantity ?? event.lastQuantity ?? 1));
       state.productChecked = product ? product.checkedAt !== null : false;
       state.label = product ? draftFromProduct(product, contextOf(cache)) : emptyDraft();
       break;
@@ -202,11 +207,20 @@ function begin(event: Extract<AddEvent, { type: 'start' }>): AddFlowState {
         state.categoryId = event.preset.categoryId;
         state.categoryHint = event.preset.categoryId;
         state.essentialId = event.preset.essentialId;
+        state.skipExpiry = event.preset.skipExpiry === true;
+        state.presetUnit = event.preset.unit ?? null;
+      } else if (event.name) {
+        state.name = event.name.trim().slice(0, 80);
       }
+      if (event.quantity !== undefined) state.quantity = Math.max(1, Math.floor(event.quantity));
       break;
     default:
       break;
   }
+  // add-essentials.md E 4, E 7.1: a known or scanned product added for a checklist line.
+  if (state.essentialId === null && event.essentialId) state.essentialId = event.essentialId;
+  if (kind === 'known' && event.skipExpiry) state.skipExpiry = true;
+  if (state.skipExpiry) state.expiry = { type: 'none' };
   // No match, lookup off, offline, by hand (§3.5): empty rows, or pre-filled from a correction.
   if (state.label === null) state.label = event.correction ? draftFromCache(null, event.correction) : emptyDraft();
   const correction = event.correction;
@@ -347,6 +361,8 @@ export function addFlowReducer(state: AddFlowState, event: AddEvent, ctx: AddFlo
       return { ...state, step: 'saved', returnTo: null, result: event.result };
     case 'answerUsual':
       return { ...state, usualAnswer: event.answer };
+    case 'unlinkEssential':
+      return state.step === 'saved' ? state : { ...state, essentialId: null };
   }
 }
 
@@ -436,8 +452,12 @@ export function fillDateRows(today: LocalDate, rotationMonths: number): FillRow[
   });
 }
 
-/** Pack chips (§9.4 detail 4); a multipack's pack size from R3 comes first (§6.1 rule 6). */
-export function packChips(kind: AddKind | null, packCount: number | null = null): readonly number[] {
+/**
+ * Pack chips (§9.4 detail 4); a multipack's pack size from R3 comes first (§6.1 rule 6). None for an
+ * add from a checklist line (add-essentials.md E 7.3).
+ */
+export function packChips(kind: AddKind | null, packCount: number | null = null, essential = false): readonly number[] {
+  if (essential) return [];
   const base = kind === 'water' ? [1, 2, 4] : [6, 12, 24];
   return packCount !== null && packCount >= 1 ? [packCount, ...base.filter((n) => n !== packCount)] : base;
 }

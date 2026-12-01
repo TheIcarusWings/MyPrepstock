@@ -20,6 +20,7 @@ import { useServices } from '../../hooks/useServices';
 import type { AppMode } from '../../theme/mode';
 import { ManualEntryForm } from './ManualEntryForm';
 import { ScanIcon, ViewfinderCorners } from './ScanIcons';
+import './noBarcode.css';
 
 export interface ScanDetection {
   barcode: Barcode;
@@ -30,7 +31,8 @@ export interface ScanDetection {
   checkDigitValid: boolean;
 }
 
-export type NoBarcodeKind = 'item' | 'waterContainer';
+/** `essential`: the essentials picker (docs/design/add-essentials.md E 3 entry 2). */
+export type NoBarcodeKind = 'item' | 'waterContainer' | 'essential';
 
 export interface ScanCallbacks {
   /** A barcode was read or typed. Scanning stays paused until `resume` is called. */
@@ -42,6 +44,11 @@ export interface ScanCallbacks {
 }
 
 export interface ScanScreenProps extends ScanCallbacks {
+  /**
+   * add-essentials.md E 3 entry 2: the third choice of "Add without barcode", two lines ("An essential
+   * from your checklist" and what is still to add); `null` hides it.
+   */
+  essentialChoice?: string | null;
   /** False while the page is not on screen: the camera is released. */
   active: boolean;
   mode: AppMode;
@@ -70,6 +77,7 @@ export function ScanScreen({
   onDetected,
   onAddWithoutBarcode,
   onClose,
+  essentialChoice = null,
 }: ScanScreenProps) {
   const { t } = useTranslation('scan');
   const { t: tc } = useTranslation('common');
@@ -114,14 +122,15 @@ export function ScanScreen({
     };
   }, [platform]);
 
-  const deliver = useCallback(
-    (detection: ScanDetection) => {
-      setResult(detection);
-      const resume = () => setResult(null);
-      onDetected?.(detection, resume);
-    },
-    [onDetected],
-  );
+  // Read through a ref: a parent that re-renders with a new callback (its live queries arriving)
+  // must not restart the camera, which raced getUserMedia and left the camera idle.
+  const onDetectedRef = useRef(onDetected);
+  onDetectedRef.current = onDetected;
+  const deliver = useCallback((detection: ScanDetection) => {
+    setResult(detection);
+    const resume = () => setResult(null);
+    onDetectedRef.current?.(detection, resume);
+  }, []);
 
   // Open the camera while the screen is on screen and in front; release it otherwise.
   useEffect(() => {
@@ -386,6 +395,17 @@ export function ScanScreen({
             handler: () => onAddWithoutBarcode?.('waterContainer'),
             htmlAttributes: { 'data-testid': 'no-barcode-water' },
           },
+          // add-essentials.md E 3 entry 2: shown while the checklist has a line the flow can fill.
+          ...(essentialChoice
+            ? [
+                {
+                  text: essentialChoice,
+                  cssClass: 'mp-scan-sheet-two-lines',
+                  handler: () => onAddWithoutBarcode?.('essential'),
+                  htmlAttributes: { 'data-testid': 'no-barcode-essential' },
+                },
+              ]
+            : []),
           { text: tc('actions.cancel'), role: 'cancel' },
         ]}
       />

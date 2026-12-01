@@ -26,5 +26,13 @@
     "documents": { "label": "Copies of important documents" },
     "cash": { "label": "Cash" },
     "extinguisher": { "label": "Fire extinguisher" }
+  },
+  "groups": {
+    "firstAid": "First aid and medicine",
+    "lightPower": "Light, power and radio",
+    "documents": "Documents and money",
+    "personal": "Clothing and hygiene",
+    "safety": "Tools and safety",
+    "supplies": "Water and food"
   }
 }

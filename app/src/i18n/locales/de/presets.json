@@ -26,5 +26,13 @@
     "documents": { "label": "Kopien wichtiger Dokumente" },
     "cash": { "label": "Bargeld" },
     "extinguisher": { "label": "Feuerlöscher" }
+  },
+  "groups": {
+    "firstAid": "Erste Hilfe und Medikamente",
+    "lightPower": "Licht, Strom und Radio",
+    "documents": "Dokumente und Geld",
+    "personal": "Kleidung und Hygiene",
+    "safety": "Werkzeug und Sicherheit",
+    "supplies": "Wasser und Lebensmittel"
   }
 }

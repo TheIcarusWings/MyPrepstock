@@ -43,7 +43,8 @@
       "title": "查看必备物品清单",
       "detail": "{met} / {total}",
       "missing": "{met} / {total} · 缺少：{items}",
-      "more": "{items}等，另有{count}项"
+      "more": "{items}等，另有{count}项",
+      "add": "添加缺少的必备物品"
     },
     "bag": {
       "sub": "装备{met}/{total} · {covered} · {count, plural, other {#件需轮换}}",

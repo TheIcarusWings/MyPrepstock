@@ -74,9 +74,9 @@
       "title": "{type, select, dog {Ajouter {amount} de nourriture pour chiens} cat {Ajouter {amount} de nourriture pour chats} other {Ajouter {amount} de nourriture pour animaux}}"
     },
     "essentials": {
-      "title": "{count, plural, one {# indispensable manquant} other {# indispensables manquants}}",
-      "item": "{label} : {have} sur {needed}",
-      "progress": "{met} sur {total}"
+      "title": "{count, plural, one {Ajouter # indispensable manquant} other {Ajouter # indispensables manquants}}",
+      "progress": "{met} sur {total}",
+      "names": "{items} et {count} autres"
     },
     "notCounted": {
       "title": "{kind, select, food {{count, plural, one {# aliment non comptabilisé} other {# aliments non comptabilisés}}} water {{count, plural, one {# article d’eau non comptabilisé} other {# articles d’eau non comptabilisés}}} petFood {{count, plural, one {# aliment pour animaux non comptabilisé} other {# aliments pour animaux non comptabilisés}}} other {{count, plural, one {# article non comptabilisé} other {# articles non comptabilisés}}}}",
@@ -198,7 +198,8 @@
       "more": "{count} autres manquants",
       "packed": "Rangé : {items}. L’eau et la nourriture sont suivies par les jauges ci-dessus.",
       "nonePacked": "L’eau et la nourriture sont suivies par les jauges ci-dessus.",
-      "allPacked": "Tout ce qui figure sur la liste du kit est rangé."
+      "allPacked": "Tout ce qui figure sur la liste du kit est rangé.",
+      "addFromList": "Ajouter depuis la liste du kit"
     },
     "expiring": {
       "title": "Arrive à échéance dans ce sac",

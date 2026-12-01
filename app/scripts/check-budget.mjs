@@ -4,7 +4,7 @@
 //   - Initial JS (gzip): every script and modulepreload referenced by dist/index.html, <= 350 KB
 //   - Fonts: dist/fonts/*.woff2, <= 120 KB
 //   - PWA precache total: every file listed in the generated service worker, <= 5 MB (5120 KB;
-//     raised from 4.5 MB on 1 Dec 2026 by the owner, with the photograph app icon)
+//     raised on 30 Nov 2026 for the essentials picker; 4 MB to 4.5 MB on 25 Nov 2026 for photos)
 //   - The desktop web layout's lazy chunk (gzip), assets/desktopLayout-*.js, <= 25 KB
 //     (docs/design/desktop-web.md §12 rule 6)
 //   - The lazy OCR engine (gzip), loaded on the first label read (ADR-0009), <= 1.3 MB: the

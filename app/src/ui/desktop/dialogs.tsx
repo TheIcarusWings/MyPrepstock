@@ -11,15 +11,31 @@ import { useHistory, useLocation } from 'react-router-dom';
 import { withNamespaces } from '../../i18n';
 import { normaliseBarcode } from '../../domain/barcode';
 import type { Barcode } from '../../domain/types';
-import { ADD_PARAM, DIALOG_PARAM, KIT_REVIEW_DIALOG, splitAddValue, withParam } from '../../routes';
+import {
+  ADD_PARAM,
+  addKindPath,
+  DIALOG_PARAM,
+  ESSENTIALS_DIALOG,
+  essentialsPath,
+  KIT_REVIEW_DIALOG,
+  splitAddValue,
+  withParam,
+} from '../../routes';
 import type { AddEntry } from '../pages/add/AddFlow';
 import { DesktopScanStep } from './DesktopScanStep';
 import { DialogHead } from './DialogHead';
 import { Embedded } from './Embedded';
 
 const AddFlow = lazy(() =>
-  withNamespaces(['add', 'reminders', 'scan'], () => import('../pages/add/AddFlow')).then((m) => ({
+  withNamespaces(['add', 'reminders', 'scan', 'essentials'], () => import('../pages/add/AddFlow')).then((m) => ({
     default: m.AddFlow,
+  })),
+);
+
+// The essentials picker (docs/design/add-essentials.md E 9): its own chunk with its strings.
+const EssentialsScreen = lazy(() =>
+  withNamespaces(['essentials'], () => import('../pages/essentials/EssentialsScreen')).then((m) => ({
+    default: m.EssentialsScreen,
   })),
 );
 
@@ -37,6 +53,8 @@ export function entryOf(raw: string): AddEntry | null {
     ...(extras.essential ? { essentialId: extras.essential } : {}),
   };
   if (value === 'scan') return null;
+  // add-essentials.md E 4: "Add “candles” as a normal item" presets the name.
+  if (value === 'item' && extras.name) return { type: 'kind', kind: 'item', ...preset, name: extras.name };
   if (value.startsWith('barcode:')) {
     const code = value.slice('barcode:'.length);
     return { type: 'barcode', barcode: normaliseBarcode(code) ?? code, ...preset };
@@ -48,6 +66,11 @@ export function entryOf(raw: string): AddEntry | null {
 /** The bag a `?add=scan|location=…` value scans into. */
 function scanLocationOf(raw: string | null): string | undefined {
   return raw ? (splitAddValue(raw).extras.location ?? undefined) : undefined;
+}
+
+/** The checklist line a `?add=scan|essential=…` value scans for (add-essentials.md E 4). */
+function scanEssentialOf(raw: string | null): string | undefined {
+  return raw ? (splitAddValue(raw).extras.essential ?? undefined) : undefined;
 }
 
 /**
@@ -118,12 +141,14 @@ export function AddDialog() {
               key={run}
               onBarcode={(barcode: Barcode) => {
                 const locationId = scanLocationOf(value);
-                go({ type: 'barcode', barcode, ...(locationId ? { locationId } : {}) });
+                const essentialId = scanEssentialOf(value);
+                go({ type: 'barcode', barcode, ...(locationId ? { locationId } : {}), ...(essentialId ? { essentialId } : {}) });
               }}
               onKind={(kind) => {
                 const locationId = scanLocationOf(value);
                 go({ type: 'kind', kind, ...(locationId ? { locationId } : {}) });
               }}
+              onEssentials={() => history.replace(essentialsPath({ location: scanLocationOf(value) ?? null }))}
               onCameraAvailable={setCamera}
             />
           </div>
@@ -142,6 +167,14 @@ export function AddDialog() {
                     if (bag) history.replace(withParam(location, ADD_PARAM, `scan|location=${bag}`));
                     else go(null);
                   }}
+                  // add-essentials.md E 9: the essentials dialog and the add steps swap in place.
+                  onAddAnotherEssential={(bag) => history.replace(essentialsPath({ location: bag ?? null }))}
+                  onNextEssential={(id, bag) => history.replace(addKindPath('item', { essential: id, location: bag ?? null }))}
+                  onScanEssential={(id, bag) =>
+                    history.replace(
+                      withParam(location, ADD_PARAM, `scan|${bag ? `location=${bag}|` : ''}essential=${id}`),
+                    )
+                  }
                 />
               </Suspense>
             </IonContent>
@@ -153,6 +186,50 @@ export function AddDialog() {
       </div>
     </IonModal>
   );
+}
+
+/** `?dialog=essentials` (with `|location=<bag>`): the essentials picker (add-essentials.md E 9). */
+export function EssentialsDialog() {
+  const location = useLocation();
+  const history = useHistory();
+  const raw = new URLSearchParams(location.search).get(DIALOG_PARAM);
+  const open = raw !== null && splitAddValue(raw).base === ESSENTIALS_DIALOG;
+  const bagId = open && raw ? (splitAddValue(raw).extras.location ?? null) : null;
+  const previous = usePreviousWithout(DIALOG_PARAM);
+  const close = useCloseDialog(DIALOG_PARAM, previous);
+  return (
+    <IonModal
+      isOpen={open}
+      className="mp-desk-modal mp-desk-modal--essentials"
+      backdropDismiss
+      onDidDismiss={() => {
+        const now = new URLSearchParams(window.location.search).get(DIALOG_PARAM);
+        if (now !== null && splitAddValue(now).base === ESSENTIALS_DIALOG) close();
+      }}
+      aria-labelledby="mp-essentials-title"
+    >
+      {open && (
+        <div className="mp-desk-dialog" data-testid="essentials-dialog">
+          <Suspense fallback={null}>
+            <EssentialsScreen
+              desk={{ head: (title) => <DialogHead titleId="mp-essentials-title" title={title} onClose={close} /> }}
+              bagId={bagId}
+              onNavigate={(path) => history.replace(path)}
+              onScope={(id) => history.replace(essentialsPath({ location: id }))}
+              onNoLines={() => history.replace(withParam(withoutDialog(location), ADD_PARAM, 'item'))}
+            />
+          </Suspense>
+        </div>
+      )}
+    </IonModal>
+  );
+}
+
+function withoutDialog(location: { pathname: string; search: string }): { pathname: string; search: string } {
+  const params = new URLSearchParams(location.search);
+  params.delete(DIALOG_PARAM);
+  const query = params.toString();
+  return { pathname: location.pathname, search: query ? `?${query}` : '' };
 }
 
 export function KitReviewDialog() {

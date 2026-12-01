@@ -43,7 +43,8 @@
       "title": "Просмотрите список необходимого",
       "detail": "{met} из {total}",
       "missing": "{met} из {total} · не хватает: {items}",
-      "more": "{items} и ещё {count}"
+      "more": "{items} и ещё {count}",
+      "add": "Добавить недостающее"
     },
     "bag": {
       "sub": "Список {met} из {total} · {covered} · {count, plural, one {# заменить} few {# заменить} many {# заменить} other {# заменить}}",

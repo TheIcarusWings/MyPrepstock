@@ -11,8 +11,14 @@ AÑADE SUMINISTROS RÁPIDO
 • Escanea el código de barras de un envase con la cámara, o escribe el número.
 • Los productos que ya has escaneado se rellenan desde tu teléfono, incluso sin conexión.
 • Para un código nuevo, la app puede buscar el nombre del producto en Open Food Facts, una base de datos libre y abierta. Puedes desactivarlo en Ajustes.
-• Guarda varios lotes del mismo producto con distintas fechas de caducidad, en los sitios donde los almacenas.
+• Guarda varios lotes del mismo producto con distintas fechas de caducidad, en los sitios donde los almacenas. Añade todas las fechas en un solo paso.
+• Añade los imprescindibles desde una lista ya preparada y mira qué te falta.
+• La app te pide que compruebes el tamaño y la energía de un producto con su etiqueta, porque los datos del código de barras no siempre son correctos. Puedes leerlos con la cámara: la foto se lee en tu teléfono y no se guarda.
 • Los envases de agua que llenas tú mismo tienen sus propias fechas de renovación.
+
+MOCHILA DE EMERGENCIA Y KIT DEL COCHE
+• Prepara una mochila de emergencia, o un kit para el coche, con su propio objetivo en horas. El resumen alterna entre el hogar y la mochila.
+• Mira lo preparada que está cada mochila y una estimación de su peso.
 
 ROTA ANTES DE QUE CADUQUE
 • La lista de Caducidades muestra lo que se acerca, y al usar un artículo se toma primero el lote más antiguo.
@@ -25,7 +31,7 @@ TUS DATOS, TU ARCHIVO
 
 PRIVADA POR DISEÑO
 • Sin cuenta, sin anuncios, sin analítica, sin rastreo.
-• La única petición que hace la app es la búsqueda de un producto en Open Food Facts, y solo mientras está activada: el número del código de barras, el idioma, el nombre y la versión de la app, y los datos técnicos habituales de una petición web. Nunca tu inventario.
+• La app hace solo dos tipos de petición. Una búsqueda de producto en Open Food Facts, y solo mientras está activada: el número del código de barras, el idioma, el nombre y la versión de la app, y los datos técnicos habituales de una petición web. Y, para leer etiquetas en algunos idiomas, una descarga única de datos de lectura: un simple archivo que no envía nada sobre ti. Nunca tu inventario.
 
 Disponible en inglés, portugués (Portugal), español, francés, alemán, italiano, polaco, ruso, japonés y chino simplificado. Las traducciones distintas del inglés y el portugués aún no las han revisado hablantes nativos; las correcciones son bienvenidas.
 

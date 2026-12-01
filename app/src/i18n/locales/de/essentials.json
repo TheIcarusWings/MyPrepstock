@@ -1,0 +1,82 @@
+{
+  "title": "Basisartikel hinzufügen",
+  "count": "{met} von {total} erledigt",
+  "left": "{count, plural, one {Noch # hinzuzufügen} other {Noch # hinzuzufügen}}",
+  "bag": {
+    "count": "{met} von {total} eingepackt",
+    "left": "{count, plural, one {Noch # einzupacken} other {Noch # einzupacken}}",
+    "foot": "Alles, was du hier hinzufügst, kommt in diese Tasche: {bag}. Wasser und Lebensmittel zeigen die Anzeigen der Tasche."
+  },
+  "scope": {
+    "a11y": "Checkliste anzeigen für",
+    "home": "Zu Hause"
+  },
+  "search": {
+    "label": "Checkliste durchsuchen",
+    "bagLabel": "Rucksack-Checkliste durchsuchen",
+    "onList": "Auf deiner Checkliste",
+    "matches": "{count, plural, one {# Treffer} other {# Treffer}}",
+    "none": "Nichts auf der Checkliste passt zu „{text}“.",
+    "elseTitle": "Nicht auf der Checkliste?",
+    "addNormal": "„{text}“ als normalen Artikel hinzufügen",
+    "addNormalSub": "Er kommt in deinen Vorrat und zählt nicht als Basisartikel",
+    "scan": "Barcode scannen"
+  },
+  "state": {
+    "missing": "Fehlt",
+    "missingEach": "Fehlt · eins pro Person",
+    "partial": "{have} von {needed}",
+    "partialEach": "{have} von {needed} · eins pro Person",
+    "done": "Erledigt",
+    "packed": "Eingepackt",
+    "days": "{have} von {target} Tagen · {short} fehlen",
+    "elsewhere": "{quantity} in: {bag}, zu Hause nicht eingerechnet",
+    "linked": "{name} · {quantity} · {location}"
+  },
+  "group": {
+    "have": "Schon vorhanden",
+    "packed": "Eingepackt",
+    "counted": "Aus deinem Vorrat gezählt"
+  },
+  "suggest": {
+    "text": "{name} ({location}) sieht danach aus.",
+    "link": "Verknüpfen",
+    "a11y": "{name} mit {label} verknüpfen"
+  },
+  "more": {
+    "a11y": "Weitere Optionen für {label}",
+    "add": "Neu hinzufügen",
+    "scan": "Barcode scannen",
+    "link": "Vorhandenen Artikel verknüpfen",
+    "show": "Zeigen, was zählt"
+  },
+  "else": {
+    "title": "Etwas, das nicht auf der Liste steht",
+    "sub": "Wie gewohnt scannen oder hinzufügen",
+    "bagSub": "Scannen oder hinzufügen, in: {bag}"
+  },
+  "allDone": {
+    "title": "{count, plural, one {Alle # Basisartikel erledigt} other {Alle # Basisartikel erledigt}}",
+    "sub": "Es fehlt nichts mehr.",
+    "review": "Dein nächster Vorratscheck ist am {date}.",
+    "spare": "Tippe auf eine Zeile, um Ersatz hinzuzufügen."
+  },
+  "link": {
+    "title": "Artikel mit „{label}“ verknüpfen",
+    "sub": "Wähle etwas aus deinem Vorrat. Es zählt dann für diese Zeile. Sonst ändert sich nichts daran.",
+    "list": {
+      "a11y": "Artikel in {category}"
+    },
+    "other": "Artikel aus anderen Kategorien zeigen",
+    "confirm": "{name} verknüpfen",
+    "addNew": "Stattdessen neu hinzufügen",
+    "toast": "{name} mit {label} verknüpft",
+    "failed": "Verknüpfen hat nicht geklappt. Gib etwas Speicher frei und versuche es noch einmal.",
+    "item": "{quantity} · {location}"
+  },
+  "desktop": {
+    "add": "Hinzufügen",
+    "need": "Benötigt {needed} · vorhanden {have}",
+    "keys": "Mit den Pfeiltasten bewegst du dich durch die Liste."
+  }
+}

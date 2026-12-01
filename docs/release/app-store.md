@@ -120,7 +120,8 @@ work for users in Russia).
    support pages are live and say what [`app-privacy-answers.md`](app-privacy-answers.md) says.
 5. **[YOU]** **App Privacy:** answer exactly as in
    [`app-privacy-answers.md`](app-privacy-answers.md) section 1 → **"Data Not Collected"**, then
-   Publish.
+   Publish. This is right for v1 only. The label changes when sync ships (ADR-0010 decision 9,
+   amended by ADR-0011): see section K.
 6. **[YOU]** **Age Rating** (App Information → Age Rating → Edit). Expected result: **4+**.
    - Every content question (violence, horror, mature or suggestive themes, profanity, alcohol,
      tobacco or drugs, simulated gambling, sexual content or nudity): **None**.
@@ -207,6 +208,9 @@ npx cap open ios       # opens ios/App/App.xcodeproj in Xcode
 The app's tip jar (`app/src/services/purchases/`, `docs/architecture.md` §10.7) asks the App Store
 for exactly these three product ids. A product whose id differs by one character never appears in
 the app. Tips unlock nothing: there is no entitlement, no restore button and no receipt server.
+
+The tip jar stays for good, next to the paid sync plans of section K (ADR-0011 D12). Tips never
+unlock anything and never appear in the subscription group.
 
 ### F.1 Create the three consumables in App Store Connect **[YOU]**
 
@@ -390,3 +394,79 @@ reason code for that use.
 3. **[YOU]** App Store Connect → **+ Version** → the new version number; paste What's New.
 4. **[YOU]** Section D (build, archive, upload with a higher build number), then section E steps
    1 to 3 and 5 to 7 (TestFlight, choose the build, submit).
+
+## K. Subscriptions for the sync release (1.x), not v1
+
+**Nothing in this section applies to v1.** v1 has no subscriptions, no sync and no account, and
+every v1 feature is free ([ADR-0011](../adr/0011-monetization.md) D1). Do not create these
+products, change the privacy answers or add the metadata below until the sync release is built
+and working end to end: the paid feature must be fully usable when submitted, with no "coming
+soon" (guidelines 2.1 and 4.2). The sync design is in [`../sync/spec.md`](../sync/spec.md) and
+[`../design/sync-screens.md`](../design/sync-screens.md).
+
+### K.1 App Privacy label changes **[YOU]**
+
+Before the first sync build is submitted, re-answer App Privacy
+([`app-privacy-answers.md`](app-privacy-answers.md)). ADR-0010 decision 9 and ADR-0011 section 5
+expect **"Data Not Linked to You: User Content"** for households that turn sync on, plus
+**Purchases** (handled by Apple). Update `PrivacyInfo.xcprivacy` (section H) to match. The
+website privacy policy gets its sync, Stripe and BTCPay sections in the same release; it says
+today only that paid sync is planned.
+TODO(owner): confirm the final label answers and the encryption export-compliance answer at the
+first sync build (ADR-0010 decision 12).
+
+### K.2 Subscription products **[YOU]**
+
+One subscription group, auto-renewable, created in App Store Connect (ADR-0011 task 4):
+
+| Product id | Plan | Period | Introductory offer | Indicative price (ADR-0011 section 3) |
+|---|---|---|---|---|
+| `com.myprepstock.app.sync.personal.yearly` | Personal | 1 year | **14 days free** | €19.99 |
+| `com.myprepstock.app.sync.personal.monthly` | Personal | 1 month | none | €2.99 |
+| `com.myprepstock.app.sync.family.yearly` | Family | 1 year | none until Family ships | €32.99 |
+| `com.myprepstock.app.sync.family.monthly` | Family | 1 month | none until Family ships | €3.99 |
+
+- **Only Personal is on sale in the first sync release** (sync-screens Y 12 question 1): selling
+  Family before invites exist would be a paid "coming soon". Create or submit the two Family
+  products when family sharing ships, with an upgrade path in the same group.
+- **The 14-day introductory offer is on the yearly plan only** (Y 12 question 2). It is a free
+  trial offer for new subscribers, shown by StoreKit; the app shows the trial line only when
+  the offer is available to that Apple account.
+- Prices are the owner's choice and can change before launch; the website card price is the base
+  and App Store prices are about 30% higher (D13). TODO(owner): confirm the price points.
+- The subscription belongs to the household, not to a device. There is no account: the relay
+  checks Apple's signed transaction (ADR-0011 section 4.3).
+
+### K.3 Review rules for subscriptions (guideline 3.1.2)
+
+- **Restore Purchases** is on the purchase screen.
+- Price, period and what the plan contains are shown clearly before purchase; the prices come
+  from StoreKit.
+- **Terms of Use (EULA) and Privacy Policy links** are in the app (purchase screen) and in the
+  App Store metadata: Privacy Policy URL in App Information, and the EULA link either as a custom
+  EULA or in the description. TODO(owner): the Terms of Use page does not exist yet; ADR-0011
+  section 6 lists it among the owner's legal tasks.
+- "I have a code" lets a household bought on the website use the app. This is allowed by guideline
+  3.1.3(b) only because the same plan is also sold as an In-App Purchase.
+- The paid feature works fully at submission. Give App Review a sandbox way to see it in the
+  review notes (`review-notes.txt`); never a real code.
+
+### K.4 Website link and prices **[BOTH]**
+
+- **The iOS app does not mention the website price, Bitcoin or the Bitcoin discount** in the app,
+  the screenshots, the description or the review notes (guideline 3.1.1; ADR-0011 section 4.1).
+- **Storefront rule for the website link (D13):** the link to the website checkout appears only
+  on the **US storefront** at launch, if the court ruling that lets apps link out still stands on
+  that day (Y 12 question 7), and on **EU storefronts** later, after Apple's link entitlement and
+  disclosure sheet are in place. Everywhere else there is no link. The app checks the storefront
+  on the device. Check Apple's current terms on the day of submission.
+- Android and the web app may show the website prices (Y 12 question 3). Never iOS.
+
+### K.5 Metadata for the sync release
+
+- Add the sync and plan sentences to the descriptions only in the sync release, in all ten
+  languages, with the subscription terms (period, renewal, how to cancel) and the EULA and
+  privacy links. The v1 texts in [`app-store-metadata/`](app-store-metadata/README.md) say
+  nothing about sync, plans or prices, and the `ru` texts still must not mention tips.
+- Re-run `npm run check:store-metadata` in `app/` after every edit.
+- Screenshots for the plan screens are new work for that release (design by Fable).

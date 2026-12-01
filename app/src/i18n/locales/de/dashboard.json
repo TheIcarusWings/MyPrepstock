@@ -74,9 +74,9 @@
       "title": "{type, select, dog {{amount} Hundefutter hinzufügen} cat {{amount} Katzenfutter hinzufügen} other {{amount} Tierfutter hinzufügen}}"
     },
     "essentials": {
-      "title": "{count, plural, one {# Basisartikel fehlt} other {# Basisartikel fehlen}}",
-      "item": "{label}: {have} von {needed}",
-      "progress": "{met} von {total}"
+      "title": "{count, plural, one {# fehlenden Basisartikel hinzufügen} other {# fehlende Basisartikel hinzufügen}}",
+      "progress": "{met} von {total}",
+      "names": "{items} und {count} weitere"
     },
     "notCounted": {
       "title": "{kind, select, food {{count, plural, one {# Lebensmittel nicht eingerechnet} other {# Lebensmittel nicht eingerechnet}}} water {{count, plural, one {# Wasserartikel nicht eingerechnet} other {# Wasserartikel nicht eingerechnet}}} petFood {{count, plural, one {# Tierfutter nicht eingerechnet} other {# Tierfutter nicht eingerechnet}}} other {{count, plural, one {# Artikel nicht eingerechnet} other {# Artikel nicht eingerechnet}}}}",
@@ -198,7 +198,8 @@
       "more": "{count} weitere fehlen",
       "packed": "Gepackt: {items}. Wasser und Essen zeigen die Anzeigen oben.",
       "nonePacked": "Wasser und Essen zeigen die Anzeigen oben.",
-      "allPacked": "Alles auf der Checkliste ist gepackt."
+      "allPacked": "Alles auf der Checkliste ist gepackt.",
+      "addFromList": "Aus der Checkliste hinzufügen"
     },
     "expiring": {
       "title": "Läuft in diesem Rucksack ab",

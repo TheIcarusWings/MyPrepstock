@@ -39,7 +39,10 @@
     "button": "Add without barcode",
     "sheetTitle": "Add without barcode",
     "item": "An item",
-    "water": "A water container you fill yourself"
+    "water": "A water container you fill yourself",
+    "essential": "An essential from your checklist",
+    "essentialLeft": "{count, plural, one {# still to add: {items}} other {# still to add: {items}}}",
+    "essentialDone": "{count, plural, other {All # done}}"
   },
   "denied": {
     "title": "Camera access is off",

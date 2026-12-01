@@ -13,6 +13,7 @@ import type { EssentialStatus, IllustrationId, LiveBag, Pet, PetType, Product, S
 import { formatDate, formatKcal, formatList, formatNumber, formatQuantity, formatVolume, joinSentences } from '../../../i18n/format';
 import { inventoryItemPath } from '../../../routes';
 import { coverInUnit, formatWeight, targetInUnit } from '../../components/bagText';
+import { essentialIcon } from '../../components/essentialIcon';
 import { ExpiryBadge } from '../../components/ExpiryBadge';
 import { Icon, type IconName } from '../../components/Icon';
 import { Meter } from '../../components/Meter';
@@ -53,6 +54,8 @@ export interface BagViewProps {
     noWeight: string;
     inventory: string;
     kitLine: (essentialId: string) => string;
+    /** The essentials picker scoped to this bag (add-essentials.md E 3 entry 4). */
+    picker: string;
   };
   onDismissSplit: () => void;
   onMove: () => void;
@@ -391,22 +394,18 @@ function petCount(pets: readonly Pet[], type: PetType): number {
 
 const KIT_SHOWN = 3;
 
-function kitIcon(status: EssentialStatus): IconName {
-  switch (status.item.categoryId) {
-    case 'cat_medicine':
-      return 'firstAid';
-    case 'cat_light_power':
-      return status.item.id === 'radio' ? 'radio' : status.item.id === 'powerBank' ? 'battery' : 'light';
-    default:
-      return status.item.id === 'documents' || status.item.id === 'contacts' ? 'clipboard' : 'toolbox';
-  }
-}
+const kitIcon = (status: EssentialStatus): IconName => essentialIcon(status.item);
 
+/**
+ * The missing kit lines: the first three go straight into the add flow; "N more missing" and the
+ * last row "Add from the kit list" open the essentials picker for this bag (add-essentials.md E 3
+ * entry 4).
+ */
 function KitRows({ props, statuses, all }: { props: BagViewProps; statuses: EssentialStatus[]; all: boolean }) {
   const { t } = useTranslation('dashboard');
-  const [open, setOpen] = useState(false);
-  const shown = all || open ? statuses : statuses.slice(0, KIT_SHOWN);
-  const rest = statuses.slice(KIT_SHOWN);
+  const shown = all ? statuses : statuses.slice(0, KIT_SHOWN);
+  const rest = all ? [] : statuses.slice(KIT_SHOWN);
+  const picker = props.paths.picker;
   return (
     <>
       {shown.map((s) => {
@@ -433,8 +432,8 @@ function KitRows({ props, statuses, all }: { props: BagViewProps; statuses: Esse
           </a>
         );
       })}
-      {!all && !open && rest.length > 0 && (
-        <button type="button" className="mp-row mp-bag__more" data-testid="bag-kit-more" aria-expanded={false} onClick={() => setOpen(true)}>
+      {rest.length > 0 && (
+        <a className="mp-row mp-bag__more" href={picker} data-testid="bag-kit-more" onClick={link(props.onNavigate, picker)}>
           <span className="mp-ic mp-bag__miss">
             <DashboardIcon name="checklist" size={18} />
           </span>
@@ -447,8 +446,17 @@ function KitRows({ props, statuses, all }: { props: BagViewProps; statuses: Esse
               <DashboardIcon name="chevron" />
             </span>
           )}
-        </button>
+        </a>
       )}
+      <a className="mp-row mp-row--link mp-bag__fromlist" href={picker} data-testid="bag-kit-picker" onClick={link(props.onNavigate, picker)}>
+        <DashboardIcon name="plus" size={20} />
+        <span className="mp-t mp-t--strong mp-row__grow">{t('bag.kit.addFromList')}</span>
+        {props.mode === 'ios' && (
+          <span className="mp-ch">
+            <DashboardIcon name="chevron" />
+          </span>
+        )}
+      </a>
     </>
   );
 }

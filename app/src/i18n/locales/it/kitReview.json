@@ -43,7 +43,8 @@
       "title": "Rivedi la lista degli elementi essenziali",
       "detail": "{met} su {total}",
       "missing": "{met} su {total} · mancano: {items}",
-      "more": "{items} e altri {count}"
+      "more": "{items} e altri {count}",
+      "add": "Aggiungi gli elementi essenziali mancanti"
     },
     "bag": {
       "sub": "Kit {met} su {total} · {covered} · {count, plural, one {# da rinnovare} other {# da rinnovare}}",

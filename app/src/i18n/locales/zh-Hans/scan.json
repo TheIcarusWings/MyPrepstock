@@ -39,7 +39,10 @@
     "button": "无条码添加",
     "sheetTitle": "无条码添加",
     "item": "一件物品",
-    "water": "自行灌装的储水容器"
+    "water": "自行灌装的储水容器",
+    "essential": "清单上的必备物品",
+    "essentialLeft": "{count, plural, other {还需添加#项：{items}}}",
+    "essentialDone": "{count, plural, other {#项全部完成}}"
   },
   "denied": {
     "title": "相机权限已关闭",

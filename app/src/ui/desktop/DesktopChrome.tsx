@@ -9,7 +9,7 @@ import { addDialogPath, ROUTES } from '../../routes';
 import { TOAST_HOST_ID, toastHostChanged } from '../components/UndoToast';
 import type { Layout } from '../hooks/useLayout';
 import { useShortcuts } from '../shortcuts/useShortcuts';
-import { AddDialog, KitReviewDialog } from './dialogs';
+import { AddDialog, EssentialsDialog, KitReviewDialog } from './dialogs';
 import { focusVisiblePage, focusInventorySearch } from './focus';
 import { useShortcutsEnabled } from './prefs';
 import { ShortcutsDialog } from './ShortcutsDialog';
@@ -93,6 +93,7 @@ export function DesktopChrome({ layout, badge }: { layout: Exclude<Layout, 'comp
       />
       <AddDialog />
       <KitReviewDialog />
+      <EssentialsDialog />
       <ShortcutsDialog open={help} onClose={closeHelp} />
       <div id={TOAST_HOST_ID} className="mp-desk-toasts" />
     </>
