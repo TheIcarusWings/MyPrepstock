@@ -6,7 +6,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { type Harness, loadSample, setupData } from '../../test/dataHarness';
 import { saveLocation } from './bags';
-import { addStock, moveUnits, undo, useStock } from '.';
+import { addStock, deleteProduct, moveUnits, undo, useStock } from '.';
 
 let h: Harness;
 beforeEach(async () => {
@@ -44,6 +44,30 @@ describe('Undo of one action with several events on one batch', () => {
     h.clock.advance(3_000);
     expect(await undo(groupId)).toEqual({ ok: true });
     expect(await shape('p_atum')).toEqual(before);
+  });
+
+  it('deleting an item after a multi-line move: its Undo restores the moved state, the older move is then refused', async () => {
+    await tuna('loc_pantry', 3);
+    await tuna('loc_garage', 4);
+    const before = await shape('p_atum');
+    const lines = (await liveOf('p_atum'))
+      .filter((b) => b.expiryDate === '2030-01-31')
+      .map((b) => ({ batchId: b.id, count: b.quantity }));
+    h.clock.advance(60_000);
+    const moved = await moveUnits(lines, 'loc_go_bag');
+    const afterMove = await shape('p_atum');
+    h.clock.advance(60_000);
+    const deleted = await deleteProduct('p_atum');
+    expect(await liveOf('p_atum')).toHaveLength(0);
+    h.clock.advance(1_000);
+    expect(await undo(deleted)).toEqual({ ok: true });
+    expect(await shape('p_atum')).toEqual(afterMove);
+    // The batches were written again by the delete and its Undo, so the older move is refused
+    // (changed), not half applied; nothing moves.
+    h.clock.advance(1_000);
+    expect(await undo(moved)).toEqual({ ok: false, reason: 'changed' });
+    expect(await shape('p_atum')).toEqual(afterMove);
+    expect(before).not.toEqual(afterMove);
   });
 
   it('three places merged into one bag batch: Undo neither duplicates nor loses a unit', async () => {

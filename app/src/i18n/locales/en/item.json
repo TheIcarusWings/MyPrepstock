@@ -184,7 +184,8 @@
     "removed": "Removed the {location} batch",
     "saveFailed": "Could not save. Free some space and try again.",
     "usedFrom": "Used {quantity} from the {date} batch",
-    "joined": "Joined into your {location} batch ({date})"
+    "joined": "Joined into your {location} batch ({date})",
+    "deleted": "Deleted {name}"
   },
   "batchSheet": {
     "title": "Edit batch",
@@ -272,6 +273,13 @@
     "needsSize": {
       "mass": "To count it, add the weight of one above, or the energy of one instead.",
       "volume": "To count it, add the volume of one above, or the energy of one instead."
+    },
+    "delete": {
+      "action": "Delete item",
+      "confirm": "Delete {name}? Its {batches, plural, one {# batch} other {# batches}} ({quantity}) will leave your stock.",
+      "confirmEmpty": "Delete {name}? It has no batches, so your stock does not change.",
+      "yes": "Delete",
+      "keep": "Keep"
     }
   },
   "batch": {

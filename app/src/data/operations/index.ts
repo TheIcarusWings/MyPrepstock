@@ -4,6 +4,7 @@
 export { addStock, addStockInputFromFlow, type AddStockInput, type AddStockResult } from './addStock';
 export { forgetLabelCorrection, restoreOffValues, saveLabel } from './label';
 export {
+  deleteProduct,
   editBatch,
   editTarget,
   expiringAction,

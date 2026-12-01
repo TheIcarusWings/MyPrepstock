@@ -184,7 +184,8 @@
     "removed": "Removeu o lote de {location}",
     "saveFailed": "Não foi possível guardar. Liberte espaço e tente de novo.",
     "usedFrom": "Usou {quantity} do lote de {date}",
-    "joined": "Juntado ao seu lote de {location} ({date})"
+    "joined": "Juntado ao seu lote de {location} ({date})",
+    "deleted": "Eliminou {name}"
   },
   "batchSheet": {
     "title": "Editar lote",
@@ -272,6 +273,13 @@
     "needsSize": {
       "mass": "Para contar, indique acima o peso de cada, ou então a energia de cada.",
       "volume": "Para contar, indique acima o volume de cada, ou então a energia de cada."
+    },
+    "delete": {
+      "action": "Eliminar artigo",
+      "confirm": "Eliminar {name}? {batches, plural, one {O seu lote ({quantity}) deixa} other {Os seus # lotes ({quantity}) deixam}} o seu stock.",
+      "confirmEmpty": "Eliminar {name}? Não tem lotes, por isso o seu stock não muda.",
+      "yes": "Eliminar",
+      "keep": "Manter"
     }
   },
   "batch": {

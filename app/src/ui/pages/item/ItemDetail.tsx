@@ -13,10 +13,12 @@ import { formatDate, formatNumber } from '../../../i18n/format';
 import type { Batch, Id } from '../../../domain/types';
 import { ImageSlot } from '../../illustrations/ImageSlot';
 import { productIllustration } from '../../illustrations/registry';
+import { announceDeletedItem } from '../../components/DeletedItemToast';
 import { UndoToast } from '../../components/UndoToast';
 import { useInventory } from '../../hooks/useInventory';
 import { useOperations } from '../../hooks/useOperations';
 import { useOrder, useProduct } from '../../hooks/useProduct';
+import { useReconcile } from '../../hooks/useReconcile';
 import { useServices } from '../../hooks/useServices';
 import { useToday } from '../../hooks/useToday';
 import { getAppMode } from '../../theme/mode';
@@ -45,6 +47,12 @@ export interface ItemDetailProps {
   onAddBatch(productId: Id): void;
   onOpenProduct(productId: Id): void;
   /**
+   * The item was deleted from the Edit sheet: leave the screen (phone: back to Inventory; desktop:
+   * close the pane). The "Deleted <name>" toast with Undo is announced here, before this is called,
+   * and shown by the Inventory screen.
+   */
+  onDeleted(): void;
+  /**
    * The desktop detail pane (docs/design/desktop-web.md §4.2 rule 5): Close instead of Back, the
    * title is an `<h2>` that takes focus, and the keyboard shortcuts reach Edit and Use.
    */
@@ -70,7 +78,7 @@ interface ToastState {
   was: WasValues | null;
 }
 
-export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, pane }: ItemDetailProps) {
+export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, onDeleted, pane }: ItemDetailProps) {
   const { t } = useTranslation('item');
   const { t: tc } = useTranslation();
   const mode = getAppMode();
@@ -80,6 +88,10 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, pane 
   const product = useProduct(productId);
   const order = useOrder(productId);
   const inventory = useInventory();
+  const reconcile = useReconcile();
+  /** Set once the item is deleted: the screen shows its empty frame (never "not here any more") while it leaves. */
+  const [leaving, setLeaving] = useState(false);
+  const deleting = useRef(false);
 
   const [amount, setAmount] = useState(1);
   const [busy, setBusy] = useState(false);
@@ -181,7 +193,7 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, pane 
   );
 
   // Loading: the frame with no numbers (11.1 rule 6).
-  if (product === undefined || order === undefined || !inventory || (product && !model)) {
+  if (leaving || product === undefined || order === undefined || !inventory || (product && !model)) {
     return (
       <>
         {header}
@@ -297,6 +309,34 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, pane 
     setEditOpen(true);
   };
 
+  // Delete: the Edit sheet closes first (Ionic must dismiss it while this screen is still there),
+  // then the item is deleted and the screen leaves. The close is awaited through the sheet's own
+  // dismissal, with a timer as a fallback.
+  const deleteAfterClose = async () => {
+    if (!deleting.current) return;
+    deleting.current = false;
+    try {
+      platform.haptic('warning');
+      const groupId = await ops.deleteProduct(p.id);
+      setLeaving(true);
+      announceDeletedItem({
+        message: t('toast.deleted', { name: p.name }),
+        groupId,
+        undoFailedMessage: t('toast.undoFailed'),
+      });
+      // §10.3.4: the item's reminders are cancelled by the next reconcile; do not wait for the 2 s top-up.
+      void reconcile('dataChange');
+      onDeleted();
+    } catch {
+      fail(); // E11
+    }
+  };
+  const askDelete = () => {
+    deleting.current = true;
+    setEditOpen(false);
+    setTimeout(() => void deleteAfterClose(), 600);
+  };
+
   const onBatchDone = (outcome: BatchOutcome) => {
     setEditing(null);
     if (outcome.message !== '')
@@ -398,8 +438,13 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, pane 
         products={products}
         settings={settings}
         focus={editFocus}
-        onClose={() => setEditOpen(false)}
+        onClose={() => {
+          setEditOpen(false);
+          void deleteAfterClose();
+        }}
         onSaved={() => setEditOpen(false)}
+        stock={{ batches: model.rows.length, quantity: quantityText(p, model.total) }}
+        onDelete={askDelete}
         onOpenProduct={(id) => {
           setEditOpen(false);
           onOpenProduct(id);
