@@ -86,7 +86,7 @@ const html = `<!doctype html><html><head><style>
   .phone img { position: absolute; height: 780px; left: 50%; transform: translateX(-50%); }
 </style></head><body>
   <h1>MyPrepstock: icon and splash</h1>
-  <div>Mark: one bay of the storage rack. Pine #0F5C4D, items in mint, white and amber.</div>
+  <div>Icon: the tin-stack photograph. One-colour variants: the drawn tin stack.</div>
   <h2>App icon (iOS mask preview)</h2>
   <div class="row">
     ${iosIcon(icon, 1024, '1024 px')}${iosIcon(icon, 180, '180 px')}${iosIcon(icon, 60, '60 px')}${iosIcon(icon, 29, '29 px')}
@@ -95,8 +95,8 @@ const html = `<!doctype html><html><head><style>
   </div>
   <h2>Android adaptive icon, notification icon, PWA</h2>
   <div class="row">
-    ${adaptive(foreground, '50%', '#0F5C4D', 'Circle')}
-    ${adaptive(foreground, '28%', '#0F5C4D', 'Squircle')}
+    ${adaptive(foreground, '50%', '#DDDCDD', 'Circle')}
+    ${adaptive(foreground, '28%', '#DDDCDD', 'Squircle')}
     ${adaptive(monochrome, '50%', '#D7E8DE', 'Themed (light)', 'brightness(0) invert(0.18)')}
     ${adaptive(monochrome, '50%', '#2A3531', 'Themed (dark)', 'brightness(0) invert(0.85)')}
     <figure><div style="background:#14201C;padding:24px;border-radius:12px;display:flex;gap:24px;align-items:center">

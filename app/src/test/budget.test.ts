@@ -80,7 +80,7 @@ describe('bundle budget', () => {
     expect(rows.find((r) => r.name === 'Fonts')?.ok).toBe(false);
   });
 
-  it('fails when the precache exceeds 4.5 MB', () => {
+  it('fails when the precache exceeds 5 MB', () => {
     const rows = check(fakeDist({ jsBytes: 1000, fontBytes: 1000, lazyBytes: BUDGETS.precache }));
     expect(rows.find((r) => r.name.startsWith('PWA precache'))?.ok).toBe(false);
   });
