@@ -36,7 +36,23 @@ export const FORBIDDEN_GROUPS = [
  * Folders whose local `.jar` / `.aar` files (`fileTree('libs')`, `flatDir`) never appear in the
  * dependency report. They must stay empty: a binary there could carry anything.
  */
-export const LOCAL_LIBRARY_DIRS = ['app/libs', 'capacitor-cordova-android-plugins/libs'];
+export const LOCAL_LIBRARY_DIRS = [
+  'app/libs',
+  'capacitor-cordova-android-plugins/libs',
+  // The plugins' own `fileTree('libs')` (relative to app/android).
+  '../node_modules/@capacitor/file-transfer/android/libs',
+];
+
+/**
+ * What the release classpath must contain: the label reader's downloads go through
+ * `@capacitor/file-transfer` (ADR-0009), whose native library is checked with the rest.
+ */
+export const REQUIRED_DEPENDENCIES = ['project :capacitor-file-transfer', 'io.ionic.libs:ionfiletransfer-android'];
+
+/** Required entries missing from a `gradle dependencies` report. */
+export function findMissingDependencies(report, required = REQUIRED_DEPENDENCIES) {
+  return required.filter((r) => !report.includes(r));
+}
 
 /** Files in the local library folders of an Android project (relative paths); empty = pass. */
 export function findLocalLibraries(androidDir, dirs = LOCAL_LIBRARY_DIRS) {
@@ -172,6 +188,9 @@ export function runChecks(androidDir, { initScript } = {}) {
   }
   for (const dep of findForbiddenDependencies(report)) {
     problems.push(`releaseRuntimeClasspath contains ${dep}`);
+  }
+  for (const dep of findMissingDependencies(report)) {
+    problems.push(`releaseRuntimeClasspath lacks ${dep} (capacitor.config.ts android.includePlugins)`);
   }
   console.log(`Checked releaseRuntimeClasspath (${report.split('\n').length} report lines).`);
 

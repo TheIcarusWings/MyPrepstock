@@ -1,16 +1,18 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// The label reader's files on Android (and on an iPhone whose Vision lacks a label's language):
-// downloaded once from app.myprepstock.com (owner decisions 3 and 5) into the app's private data
-// folder, `Directory.Data/ocr/`, and kept for offline use. The WebView loads them back from its own
-// origin through Capacitor's file URL (`https://localhost/_capacitor_file_/…` on Android,
-// `capacitor://localhost/_capacitor_file_/…` on iOS), so the CSP (`'self'`) does not change.
+// The label reader's files on Android (the iPhone reads with Apple Vision and downloads nothing,
+// owner decision of 1 Dec 2026): downloaded once from app.myprepstock.com (owner decisions 3 and 5)
+// into the app's private data folder, `Directory.Data/ocr/`, and kept for offline use. The WebView
+// loads them back from its own origin through Capacitor's file URL
+// (`https://localhost/_capacitor_file_/…`), so the CSP (`'self'`) does not change.
 //
 // How the native app finds the origin: the files are the PWA's own `dist/ocr/` files, so they are
 // fetched from the web app's origin, `OCR_ORIGIN` (https://app.myprepstock.com; a build may set
 // VITE_OCR_ORIGIN for a staging host). The paths carry the engine and model versions, so a native
 // build keeps asking for exactly the files it was built and hashed with. The download runs in the
-// native Filesystem plugin (not subject to the WebView's `connect-src`) and sends nothing about the
-// user. @capacitor/* is imported dynamically: the PWA bundle never carries the bridge.
+// native `@capacitor/file-transfer` plugin (Filesystem's `downloadFile` is deprecated; the plugin
+// and its library link no Google-only code, checked by scripts/check-android-deps.mjs), is not
+// subject to the WebView's `connect-src`, and sends nothing about the user. @capacitor/* is
+// imported dynamically: the PWA bundle never carries the bridge.
 // Additional permission for app-store distribution: see LICENSE-APPSTORE-EXCEPTION.md.
 import { matchesFile, type AssetStore, type FileOutcome } from './assets';
 
@@ -19,9 +21,11 @@ const DIR = 'ocr';
 
 type FilesystemModule = typeof import('@capacitor/filesystem');
 type CoreModule = typeof import('@capacitor/core');
+type FileTransferModule = typeof import('@capacitor/file-transfer');
 
 export interface FileStoreDeps {
   filesystem?: () => Promise<FilesystemModule>;
+  fileTransfer?: () => Promise<FileTransferModule>;
   core?: () => Promise<CoreModule>;
   fetchImpl?: typeof fetch;
   isOnline?: () => boolean;
@@ -31,6 +35,7 @@ export interface FileStoreDeps {
 export function createFileStore(deps: FileStoreDeps = {}): AssetStore {
   const fs = deps.filesystem ?? (() => import('@capacitor/filesystem'));
   const core = deps.core ?? (() => import('@capacitor/core'));
+  const transfer = deps.fileTransfer ?? (() => import('@capacitor/file-transfer'));
   const fetchImpl = deps.fetchImpl ?? ((input: RequestInfo | URL, init?: RequestInit) => fetch(input, init));
   const isOnline = deps.isOnline ?? (() => (typeof navigator === 'undefined' ? true : navigator.onLine));
   const origin = deps.origin ?? OCR_ORIGIN;
@@ -57,18 +62,21 @@ export function createFileStore(deps: FileStoreDeps = {}): AssetStore {
     },
     async fetchFile(file, onBytes, signal): Promise<FileOutcome> {
       const { Filesystem, Directory } = await fs();
+      const { FileTransfer } = await transfer();
       const url = `${origin}/ocr/${file.path}`;
       const part = `${DIR}/${file.path}.part`;
       const target = `${DIR}/${file.path}`;
-      const handle = await Filesystem.addListener('progress', (p) => {
-        if (p.url === url) onBytes(p.bytes);
+      const handle = await FileTransfer.addListener('progress', (p) => {
+        if (p.type === 'download' && p.url === url) onBytes(p.bytes);
       });
       const drop = () => Filesystem.deleteFile({ path: part, directory: Directory.Data }).catch(() => undefined);
       try {
-        // Android's downloadFile opens the file as it is and does not create its folder
-        // (`recursive` is honoured on iOS only), so the folder is made first; it may exist already.
+        // The folder is made first, so the download never depends on the plugin creating it; it
+        // may exist already.
         await Filesystem.mkdir({ path: part.slice(0, part.lastIndexOf('/')), directory: Directory.Data, recursive: true }).catch(() => undefined);
-        const result = await Filesystem.downloadFile({ url, path: part, directory: Directory.Data, recursive: true, progress: true });
+        // FileTransfer takes a full file URI.
+        const { uri } = await Filesystem.getUri({ path: part, directory: Directory.Data });
+        const result = await FileTransfer.downloadFile({ url, path: uri, progress: true });
         if (signal?.aborted) {
           await drop();
           return 'cancelled';

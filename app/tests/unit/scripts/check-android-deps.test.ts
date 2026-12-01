@@ -11,6 +11,7 @@ import {
   declaredPermissions,
   findForbiddenDependencies,
   findLocalLibraries,
+  findMissingDependencies,
 } from '../../../scripts/check-android-deps.mjs';
 
 // Paths are relative to app/ (vitest runs from there).
@@ -136,6 +137,18 @@ describe('committed native configuration', () => {
     expect(config.ios?.includePlugins).toContain('cordova-plugin-purchase');
     expect(config.android?.includePlugins).not.toContain('cordova-plugin-purchase');
     expect(config.includePlugins).not.toContain('cordova-plugin-purchase');
+  });
+
+  it('file-transfer (label reader downloads) on Android only, and required in the release classpath', () => {
+    expect(config.android?.includePlugins).toContain('@capacitor/file-transfer');
+    expect(config.ios?.includePlugins).not.toContain('@capacitor/file-transfer');
+    expect(findMissingDependencies(CLEAN_REPORT)).toEqual(['project :capacitor-file-transfer', 'io.ionic.libs:ionfiletransfer-android']);
+    const withPlugin = `${CLEAN_REPORT}+--- project :capacitor-file-transfer
+|    \\--- io.ionic.libs:ionfiletransfer-android:2.0.0
+|         \\--- androidx.core:core-ktx:1.16.0
+`;
+    expect(findMissingDependencies(withPlugin)).toEqual([]);
+    expect(findForbiddenDependencies(withPlugin)).toEqual([]);
   });
 
   it('Android manifest: permissions, exact alarms removed, backup rules, portrait', () => {
