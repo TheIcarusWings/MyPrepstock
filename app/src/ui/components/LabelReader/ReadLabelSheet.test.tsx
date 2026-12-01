@@ -13,7 +13,7 @@ import type { LabelDraft } from '../../../domain/types';
 import { initI18n, loadNamespaces } from '../../../i18n';
 import type { DownloadProgress } from '../../../services/labelReader/types';
 import { setAppMode } from '../../theme/mode';
-import { DownloadView, ResultView, type Photo } from './ReadLabelSheet';
+import { DownloadView, photoFrom, ResultView, type Photo } from './ReadLabelSheet';
 
 beforeAll(async () => {
   await initI18n('en');
@@ -177,6 +177,46 @@ describe('the result review (§4.4)', () => {
     expect(size).toHaveTextContent('Not found');
     expect(screen.getByTestId('read-type-size')).toHaveTextContent('Type it');
     expect(screen.getByTestId('read-photo-net')).toHaveTextContent('Photograph the net weight');
+  });
+});
+
+describe('the photo is never left behind (§4.7)', () => {
+  const fakeCanvas = () => {
+    let done: (blob: Blob | null) => void = () => undefined;
+    const canvas = { width: 400, height: 200, toBlob: (cb: (blob: Blob | null) => void) => (done = cb) } as unknown as HTMLCanvasElement;
+    return { canvas, finish: () => done(new Blob(['jpeg'])) };
+  };
+
+  it('a sheet closed while the photo copy is made drops the copy and the pixels', async () => {
+    const create = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mp/1');
+    const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
+    try {
+      const { canvas, finish } = fakeCanvas();
+      const closed = new AbortController();
+      const making = photoFrom(canvas, closed.signal);
+      closed.abort();
+      finish();
+      await expect(making).resolves.toBeNull();
+      expect(create).toHaveBeenCalledOnce();
+      expect(revoke).toHaveBeenCalledWith('blob:mp/1');
+      expect(canvas.width).toBe(0);
+    } finally {
+      create.mockRestore();
+      revoke.mockRestore();
+    }
+  });
+
+  it('an open sheet gets the photo with its URL', async () => {
+    const create = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mp/2');
+    try {
+      const { canvas, finish } = fakeCanvas();
+      const making = photoFrom(canvas, new AbortController().signal);
+      finish();
+      await expect(making).resolves.toEqual({ canvas, url: 'blob:mp/2' });
+      expect(canvas.width).toBe(400);
+    } finally {
+      create.mockRestore();
+    }
   });
 });
 
