@@ -1,6 +1,6 @@
 # Sync spec and threat model (task S1 of ADR-0010)
 
-**Status:** proposed, 27 Nov 2026. Binding for tasks S2 to S12 once the owner has answered section 13. **Sync is a 1.x feature: nothing in this file is part of v1.**
+**Status:** accepted, 1 Dec 2026: the owner approved every recommendation in section 13. Binding for tasks S2 to S12. **Sync is a 1.x feature: nothing in this file is part of v1.**
 
 **Basis.** [ADR-0010](../adr/0010-sync.md) (option B, accepted 27 Nov 2026, section 11.1) and [ADR-0011](../adr/0011-monetization.md) (sync is paid; the relay checks entitlement per household; "use your own relay" is free; the relay runs on the owner's server). Recovery is by code only: no email, nothing held by the project.
 
@@ -841,7 +841,9 @@ Each brief cites these rules and must pass these acceptance tests. "All of secti
 
 ---
 
-## 13. Open points for the owner
+## 13. Owner decisions
+
+The owner approved all six recommendations below on 1 Dec 2026. They are binding.
 
 | # | Question | Recommendation |
 |---|---|---|
