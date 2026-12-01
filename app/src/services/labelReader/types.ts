@@ -81,7 +81,7 @@ export interface LabelReaderService {
   ): Promise<DownloadOutcome>;
   /** Reads one photo. Box coordinates in the result are in the photo's own pixels. */
   read(image: ReaderImage, langs: readonly OcrLang[], signal?: AbortSignal): Promise<ReadOutcome>;
-  /** "Delete all data": removes the downloaded engine and language data. */
+  /** "Delete all data": removes the downloaded engine and language data; rejects if it cannot. */
   clearData(): Promise<void>;
 }
 

@@ -146,6 +146,34 @@ describe('deleteEverything (E19, M4)', () => {
     expect(platform.calls.shareCacheCleared).toBe(1);
   });
 
+  it('the label reader data that cannot be removed is reported, and the rest of the wipe still finishes', async () => {
+    const { notifications, scheduler, platform } = await setup();
+    const labelReader = {
+      clearData: async () => {
+        throw new Error('folder in use');
+      },
+    };
+    const result = await deleteEverything({
+      backup,
+      notifications: scheduler,
+      platform,
+      labelReader,
+      deleteData: () => deleteAllData({ language: 'en' }),
+    });
+    expect(result).toEqual({ labelReader: 'failed' });
+    expect(files.files.size).toBe(0);
+    expect(await products()).toBe(0);
+    expect(notifications.pending.size).toBe(0);
+    expect(platform.calls.shareCacheCleared).toBe(1);
+  });
+
+  it('reports the label reader data as cleared when it was (or there was none)', async () => {
+    const { scheduler, platform } = await setup();
+    await expect(
+      deleteEverything({ backup, notifications: scheduler, platform, labelReader: { clearData: async () => undefined }, deleteData: () => deleteAllData({ language: 'en' }) }),
+    ).resolves.toEqual({ labelReader: 'cleared' });
+  });
+
   it('a share cache that cannot be emptied fails it too', async () => {
     const { scheduler, platform } = await setup();
     platform.clearShareCache = async () => {

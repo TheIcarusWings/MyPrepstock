@@ -139,7 +139,16 @@ export function createFileStore(deps: FileStoreDeps = {}): AssetStore {
     },
     async clear() {
       const { Filesystem, Directory } = await fs();
-      await Filesystem.rmdir({ path: DIR, directory: Directory.Data, recursive: true }).catch(() => undefined);
+      try {
+        await Filesystem.rmdir({ path: DIR, directory: Directory.Data, recursive: true });
+      } catch (error) {
+        // A folder that is not there is already clear; one that is still there could not be removed.
+        const left = await Filesystem.stat({ path: DIR, directory: Directory.Data }).then(
+          () => true,
+          () => false,
+        );
+        if (left) throw error;
+      }
     },
   };
 }

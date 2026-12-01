@@ -56,7 +56,7 @@ covered end to end (`tests/e2e/label-ocr.spec.ts`).
 | L6 | Android camera: preview, torch, shutter; the frame-guide crop keeps small print readable (a 400 g tin, a 1.5 L bottle) | not yet run | not yet run | |
 | L7 | Choose a photo (gallery) instead of the camera | not yet run | not yet run | |
 | L8 | Reading time on a mid-range phone (budget: about 3 s; after 10 s "Type it instead" appears; at 15 s it stops) | not yet run | not yet run | |
-| L9 | Settings → Delete all data removes the downloaded files (Android: `files/ocr/` gone) | n/a | not yet run | |
+| L9 | Settings → Delete all data removes the downloaded files (Android: `files/ocr/` gone). If they cannot be removed, the wipe still finishes and Welcome shows a short notice saying so | n/a | not yet run | Review Dec 2026: the failure is reported, not swallowed |
 | L10 | Field test: 30 real label photos, `npm run field-test -- <folder> --lang <app language>`; target ≥ 80 % of fields | not yet run | not yet run | Owner's photos, not committed |
 | L11 | Android, a fresh install: the very first download ends in the camera, not in "Download failed" (`files/ocr/engine-…/` and `files/ocr/lang-…/` did not exist before) | n/a | not yet run | Review Dec 2026: the Android `downloadFile` does not create the folder; `assets.native.ts` now makes it first |
 | L12 | Android: the worker and the core start from the Capacitor file URL (`https://localhost/_capacitor_file_/…/ocr/…`): no MIME or CSP error in `chrome://inspect`, a reading returns values | n/a | not yet run | The worker gets no CSP from a file URL, so also do L13 |

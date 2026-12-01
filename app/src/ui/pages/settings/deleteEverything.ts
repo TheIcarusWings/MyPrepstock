@@ -6,8 +6,11 @@
 //   2. every pending notification is cancelled and every delivered one removed from the tray;
 //   3. the share cache (the last exported backup or PDF) is emptied;
 //   4. the label reader's downloaded engine and language data are removed (ADR-0009, §4.6).
-// Any failure rejects; the page says so and "Yes, delete" runs everything again (each step is safe
-// to repeat). The appearance and language mirrors are reset by the page from the new settings.
+// A failure of steps 1 to 3 rejects; the page says so and "Yes, delete" runs everything again (each
+// step is safe to repeat). Step 4 runs after the rest has finished, and its failure does not undo
+// the wipe: it is reported in the result, and a short notice says so after the wipe (owner
+// decision, 1 Dec 2026), instead of being swallowed. The appearance and language mirrors are reset
+// by the page from the new settings.
 import type { BackupService } from '../../../services/backup/types';
 import type { LabelReaderService } from '../../../services/labelReader/types';
 import type { NotificationScheduler } from '../../../services/notifications/types';
@@ -22,9 +25,19 @@ export interface DeleteEverythingDeps {
   labelReader?: Pick<LabelReaderService, 'clearData'>;
 }
 
-export async function deleteEverything(deps: DeleteEverythingDeps): Promise<void> {
+export interface DeleteEverythingResult {
+  /** The label reader's files: removed (or none), or still there. */
+  labelReader: 'cleared' | 'failed';
+}
+
+export async function deleteEverything(deps: DeleteEverythingDeps): Promise<DeleteEverythingResult> {
   await deps.backup.wipe(deps.deleteData);
   await deps.notifications.cancelAll();
   await deps.platform.clearShareCache();
-  await deps.labelReader?.clearData();
+  try {
+    await deps.labelReader?.clearData();
+    return { labelReader: 'cleared' };
+  } catch {
+    return { labelReader: 'failed' };
+  }
 }

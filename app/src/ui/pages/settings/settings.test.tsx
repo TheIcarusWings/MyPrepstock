@@ -18,6 +18,8 @@ import type { FakeNotificationOptions } from '../../../services/notifications/ba
 import { NATIVE_CAPABILITIES } from '../../../services/platform/platform.native';
 import { createFakePurchases } from '../../../services/purchases/purchases.fake';
 import type { PurchasesService } from '../../../services/purchases/types';
+import type { LabelReaderService } from '../../../services/labelReader/types';
+import { createFakeLabelReader } from '../../../services/labelReader/labelReader.fake';
 import { createFakeScanner } from '../../../services/scanner/scanner.fake';
 import type { Services } from '../../../services/types';
 import { testBoot, type TestBoot } from '../../../test/boot';
@@ -53,6 +55,7 @@ function open(
     onboarded?: boolean;
     notifications?: FakeNotificationOptions;
     purchases?: PurchasesService;
+    labelReader?: LabelReaderService;
   } = {},
 ): Opened {
   setAppMode(options.mode ?? 'ios');
@@ -62,6 +65,7 @@ function open(
     seed: options.seed,
     notifications: options.notifications,
     purchases: options.purchases,
+    labelReader: options.labelReader,
   });
   let started: Services | undefined;
   const capture: Boot = async (base) => {
@@ -888,6 +892,26 @@ describe('Delete all data (E19)', () => {
     expect(root).not.toHaveClass('theme-dark');
     expect(await screen.findByRole('button', { name: 'Get started' })).toBeInTheDocument();
     expect(screen.getAllByTestId('page-welcome')).toHaveLength(1);
+  });
+
+  it('label reader data that cannot be removed: the wipe finishes and Welcome says so', async () => {
+    const labelReader = createFakeLabelReader();
+    labelReader.clearData = async () => {
+      throw new Error('folder in use');
+    };
+    const app = await openSettings({ seed: 'sample', labelReader });
+    clickId('delete-all');
+    fireEvent.click(await screen.findByTestId('delete-confirm'));
+    await act(async () => {
+      fireEvent.click(await screen.findByTestId('delete-yes'));
+    });
+    await screen.findByTestId('page-welcome');
+    expect(await screen.findByTestId('undo-toast')).toHaveTextContent(
+      'Your data was deleted, but the label reading data could not be removed. Try “Delete all data” again later.',
+    );
+    expect(await app.services().repositories.products.list()).toHaveLength(0);
+    expect(app.platform.calls.shareCacheCleared).toBe(1);
+    expect(screen.queryByText('Could not delete everything. Try again.')).toBeNull();
   });
 
   it('cancels every pending notification', async () => {

@@ -48,18 +48,16 @@ function lazy(platform: 'ios' | 'android' | 'web', load: () => Promise<LabelRead
       // "Delete all data" must not depend on the reader's chunk (the PWA caches it with the data,
       // so it may be missing offline): on the web the cache is deleted directly.
       // Never load the reader's chunk just to clear it: without Cache Storage there is nothing to clear.
+      // Nothing to remove is not a failure; a store that cannot be removed rejects, and the caller
+      // says so (deleteEverything.ts).
       if (platform === 'web') {
-        if (typeof caches !== 'undefined') await caches.delete(OCR_CACHE_NAME).catch(() => false);
+        if (typeof caches !== 'undefined') await caches.delete(OCR_CACHE_NAME);
         return;
       }
-      try {
-        // Native: only the small file store, not the reader with its manifest and engine glue. On
-        // iPhone this removes what an earlier build may have downloaded; current builds keep nothing.
-        const { createFileStore } = await import('./assets.native');
-        await createFileStore().clear();
-      } catch {
-        // Nothing to remove, or the folder is already gone.
-      }
+      // Native: only the small file store, not the reader with its manifest and engine glue. On
+      // iPhone this removes what an earlier build may have downloaded; current builds keep nothing.
+      const { createFileStore } = await import('./assets.native');
+      await createFileStore().clear();
     },
   };
 }

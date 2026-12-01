@@ -142,7 +142,8 @@ export function createCacheStore(options: CacheStoreOptions = {}): AssetStore {
     async clear() {
       checked.clear();
       const store = options.cachesImpl ?? (typeof caches === 'undefined' ? undefined : caches);
-      await store?.delete(OCR_CACHE).catch(() => false);
+      // Rejects when the cache cannot be removed ("Delete all data" says so).
+      await store?.delete(OCR_CACHE);
     },
   };
 }

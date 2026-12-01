@@ -2,11 +2,21 @@
   "welcome": {
     "title": "Wisse, was du hast und wie viele Tage es reicht.",
     "body": "Behalte den Notvorrat deines Haushalts im Blick, sieh, was du vor dem Ablauf verbrauchen solltest, und vergleiche deine Versorgung mit deinem Ziel.",
-    "noAccount": { "lead": "Kein Konto nötig.", "rest": "Öffnen und loslegen." },
-    "offline": { "lead": "Funktioniert offline.", "rest": "Alles, jeden Tag." },
-    "private": { "lead": "Dein Vorrat bleibt auf diesem Gerät.", "rest": "Nur Barcode-Abfragen gehen online." },
+    "noAccount": {
+      "lead": "Kein Konto nötig.",
+      "rest": "Öffnen und loslegen."
+    },
+    "offline": {
+      "lead": "Funktioniert offline.",
+      "rest": "Alles, jeden Tag."
+    },
+    "private": {
+      "lead": "Dein Vorrat bleibt auf diesem Gerät.",
+      "rest": "Nur Barcode-Abfragen gehen online."
+    },
     "start": "Los geht’s",
-    "footer": "Kostenlos und Open Source. Keine Werbung, keine Analyse."
+    "footer": "Kostenlos und Open Source. Keine Werbung, keine Analyse.",
+    "wipeReaderFailed": "Deine Daten wurden gelöscht, aber die Lesedaten für Etiketten ließen sich nicht entfernen. Versuche „Alle Daten löschen“ später noch einmal."
   },
   "step": "Schritt {step} von {total}",
   "household": {
