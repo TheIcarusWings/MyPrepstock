@@ -13,7 +13,7 @@ import type { LabelDraft } from '../../../domain/types';
 import { initI18n, loadNamespaces } from '../../../i18n';
 import type { DownloadProgress } from '../../../services/labelReader/types';
 import { setAppMode } from '../../theme/mode';
-import { DownloadView, photoFrom, ResultView, type Photo } from './ReadLabelSheet';
+import { downloadError, DownloadView, photoFrom, ResultView, type Photo } from './ReadLabelSheet';
 
 beforeAll(async () => {
   await initI18n('en');
@@ -247,6 +247,17 @@ describe('the first-use download (§4.6)', () => {
     expect(screen.queryByTestId('read-download-start')).toBeNull();
     fireEvent.click(screen.getByTestId('read-type'));
     expect(onType).toHaveBeenCalledOnce();
+  });
+
+  it('a download cut off by a lost connection can be started again once back online', () => {
+    // The attempt ended as "offline"; the offline screen has no button, so it must not stay.
+    expect(downloadError('offline', false)).toBe('offline');
+    expect(downloadError('offline', true)).toBeNull();
+    expect(downloadError('failed', true)).toBe('failed');
+    expect(downloadError('failed', false)).toBe('offline');
+    expect(downloadError(null, true)).toBeNull();
+    render(<Download bytes={3_000_000} progress={null} error={downloadError('offline', true)} />);
+    expect(screen.getByTestId('read-download-start')).toHaveTextContent('3.0 MB');
   });
 
   it('a failed download keeps what it has and offers to try again', () => {

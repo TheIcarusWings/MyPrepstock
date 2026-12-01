@@ -93,6 +93,16 @@ export async function photoFrom(canvas: HTMLCanvasElement, signal: AbortSignal):
   return photo;
 }
 
+/**
+ * What the download screen says. Offline is the device's state now, not the outcome of the last
+ * attempt: a download cut off by a lost connection must offer the button again once the device is
+ * back online (the offline screen has none).
+ */
+export function downloadError(last: 'offline' | 'failed' | null, online: boolean): 'offline' | 'failed' | null {
+  if (!online) return 'offline';
+  return last === 'offline' ? null : last;
+}
+
 const photoOf = (phase: Phase): Photo | null => (phase.kind === 'reading' || phase.kind === 'result' ? phase.photo : null);
 
 const MB = 1_000_000;
@@ -368,7 +378,7 @@ export default function ReadLabelSheet(props: ReadLabelSheetProps) {
           titleRef={titleRef}
           bytes={phase.bytes}
           progress={phase.progress}
-          error={phase.error ?? (online ? null : 'offline')}
+          error={phase.progress ? phase.error : downloadError(phase.error, online)}
           languages={languageNames(langs, appLanguage)}
           onDownload={() => void startDownload()}
           onCancel={() => {
