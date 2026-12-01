@@ -11,8 +11,14 @@ SCHNELL ERFASSEN
 • Scanne den Barcode einer Packung mit der Kamera oder tippe die Nummer ein.
 • Produkte, die du schon gescannt hast, werden von deinem Handy ausgefüllt, auch offline.
 • Bei einem neuen Barcode kann die App den Produktnamen in Open Food Facts nachschlagen, einer freien, offenen Datenbank. Du kannst das in den Einstellungen abschalten.
-• Lege mehrere Chargen desselben Produkts mit unterschiedlichen Ablaufdaten an, an den Orten, wo du sie lagerst.
+• Lege mehrere Chargen desselben Produkts mit unterschiedlichen Ablaufdaten an, an den Orten, wo du sie lagerst. Trage alle Daten in einem Schritt ein.
+• Füge die Basisartikel aus einer fertigen Checkliste hinzu und sieh, was noch fehlt.
+• Die App bittet dich, Größe und Energie eines Produkts mit dem Etikett abzugleichen, denn Barcode-Daten stimmen nicht immer. Du kannst sie mit der Kamera lesen: Das Foto wird auf deinem Handy gelesen und nicht gespeichert.
 • Wasserbehälter, die du selbst befüllst, haben ihre eigenen Erneuerungsdaten.
+
+NOTFALLRUCKSACK UND AUTOKIT
+• Richte einen Notfallrucksack oder ein Autokit mit eigenem Ziel in Stunden ein. Die Übersicht wechselt zwischen Zuhause und Rucksack.
+• Sieh, wie bereit jeder Rucksack ist, samt geschätztem Gewicht.
 
 ROTIERE VOR DEM ABLAUF
 • Die Liste „Ablauf“ zeigt, was bald ansteht, und beim Verbrauchen eines Artikels kommt die älteste Charge zuerst dran.
@@ -25,7 +31,7 @@ DEINE DATEN, DEINE DATEI
 
 PRIVAT VON GRUND AUF
 • Kein Konto, keine Werbung, keine Analyse, kein Tracking.
-• Die einzige Anfrage der App ist eine Produktsuche bei Open Food Facts, und nur solange sie eingeschaltet ist: die Barcode-Nummer, die Sprache, Name und Version der App sowie die üblichen technischen Daten einer Webanfrage. Niemals dein Inventar.
+• Die App stellt nur zwei Arten von Anfragen. Eine Produktsuche bei Open Food Facts, nur solange sie eingeschaltet ist: die Barcode-Nummer, die Sprache, Name und Version der App sowie die üblichen technischen Daten einer Webanfrage. Und, um Etiketten in manchen Sprachen zu lesen, ein einmaliger Download von Lesedaten: eine einfache Datei, die nichts über dich sendet. Niemals dein Inventar.
 
 Verfügbar auf Englisch, Portugiesisch (Portugal), Spanisch, Französisch, Deutsch, Italienisch, Polnisch, Russisch, Japanisch und Chinesisch (vereinfacht). Die Übersetzungen außer Englisch und Portugiesisch wurden noch nicht von Muttersprachlern geprüft; Korrekturen sind willkommen.
 

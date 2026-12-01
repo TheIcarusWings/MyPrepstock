@@ -1,1 +1,1 @@
-prepper,spiżarnia,spis,woda,żywność,apteczka,kod kreskowy,rotacja,zapas,partia,data ważności
+prepper,spiżarnia,spis,woda,żywność,apteczka,kod kreskowy,rotacja,plecak,partia,data ważności
