@@ -40,6 +40,11 @@ export function createCacheStore(options: CacheStoreOptions = {}): AssetStore {
     }
   };
   const urlOf = (file: OcrFile) => `${origin}/ocr/${file.path}`;
+  // The service worker's `mp-ocr` route (CacheFirst) keeps every 200 response it fetched under the
+  // same URL, before the hash check below and whatever its result. So an entry counts only once
+  // its bytes matched the hash in this session; one that does not match is removed, or the route
+  // would keep answering the next download with it.
+  const checked = new Set<string>();
 
   return {
     async baseUrl() {
@@ -48,8 +53,19 @@ export function createCacheStore(options: CacheStoreOptions = {}): AssetStore {
     async has(file) {
       const cache = await open();
       if (!cache) return false;
-      const hit = await cache.match(urlOf(file)).catch(() => undefined);
-      return hit !== undefined;
+      const url = urlOf(file);
+      const hit = await cache.match(url).catch(() => undefined);
+      if (hit === undefined) return false;
+      if (checked.has(url)) return true;
+      let ok = false;
+      try {
+        ok = await matchesFile(file, new Uint8Array(await hit.arrayBuffer()));
+      } catch {
+        ok = false;
+      }
+      if (ok) checked.add(url);
+      else await cache.delete(url).catch(() => false);
+      return ok;
     },
     async fetchFile(file, onBytes, signal): Promise<FileOutcome> {
       const cache = await open();
@@ -88,7 +104,11 @@ export function createCacheStore(options: CacheStoreOptions = {}): AssetStore {
         return isOnline() ? 'failed' : 'offline';
       }
       const bytes = concat(chunks, received);
-      if (!(await matchesFile(file, bytes))) return 'failed';
+      if (!(await matchesFile(file, bytes))) {
+        checked.delete(urlOf(file));
+        await cache.delete(urlOf(file)).catch(() => false);
+        return 'failed';
+      }
       try {
         await cache.put(
           urlOf(file),
@@ -97,9 +117,11 @@ export function createCacheStore(options: CacheStoreOptions = {}): AssetStore {
       } catch {
         return 'failed';
       }
+      checked.add(urlOf(file));
       return 'done';
     },
     async clear() {
+      checked.clear();
       const store = options.cachesImpl ?? (typeof caches === 'undefined' ? undefined : caches);
       await store?.delete(OCR_CACHE).catch(() => false);
     },
