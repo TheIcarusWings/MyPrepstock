@@ -22,8 +22,8 @@ const BUNDLED_EXTRAS = [
 
 /**
  * The photographs: hero moments and tiles, goBag included (src/ui/illustrations/photo-assets,
- * docs/architecture.md 13.6). They are
- * generated third-party assets, not GPL: see NOTICE.txt in that folder. The link is the record of
+ * docs/architecture.md 13.6), and the app icon (resources/, the tin stack). They are
+ * generated third-party assets, not GPL: see NOTICE.txt in those folders. The link is the record of
  * the prompts.
  */
 const GENERATED_PHOTOS = {
