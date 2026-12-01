@@ -2,6 +2,11 @@
 !app/
 app/node_modules
 app/dist
+app/dist-testflags
+# Local env files are git-ignored, so a "clean checkout" can still hold one: its VITE_ values
+# would be built into the published app, and nothing in it belongs in a build stage.
+app/.env
+app/.env.*
 app/android
 app/ios
 app/test-results
