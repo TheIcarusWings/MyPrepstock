@@ -12,7 +12,8 @@
     "sizeLabel": "Taille du téléchargement",
     "size": "{size} Mo",
     "sentLabel": "Ce qui est envoyé",
-    "sent": "Rien sur vous ni sur vos provisions. C’est un simple téléchargement de fichiers depuis app.myprepstock.com.",
+    "sent": "Rien sur vous ni sur vos provisions. C’est un simple téléchargement de fichiers depuis {host}.",
+    "sentSelfHosted": "Rien sur vous ni sur vos provisions. C’est un simple téléchargement de fichiers depuis ce serveur.",
     "photosLabel": "Vos photos",
     "photos": "Lues sur ce téléphone et supprimées aussitôt après. Jamais envoyées.",
     "action": "Télécharger {size} Mo",
@@ -108,7 +109,8 @@
     "body": {
       "nothing": "Aucune valeur énergétique ni aucun poids n’ont été trouvés sur cette photo. Rien n’a été modifié et la photo est déjà supprimée.",
       "timeout": "La lecture a pris trop de temps et a été arrêtée. Rien n’a été modifié et la photo est déjà supprimée.",
-      "engine": "La lecture n’a pas pu démarrer sur ce téléphone. Rien n’a été modifié et la photo est déjà supprimée."
+      "engine": "La lecture n’a pas pu démarrer sur ce téléphone. Rien n’a été modifié et la photo est déjà supprimée.",
+      "language": "La version d’iOS de cet iPhone ne sait pas lire cet alphabet ; iOS 16 ou ultérieur le peut. Rien n’a été modifié et la photo est déjà supprimée."
     },
     "helpTitle": "Ce qui aide en général",
     "closer": {
@@ -130,6 +132,7 @@
   "script": {
     "title": "Quel alphabet sur l’étiquette ?",
     "body": "Le téléphone lit les étiquettes dans la langue de l’app et en anglais. Un autre alphabet demande ses propres données de lecture, téléchargées une fois.",
+    "bodyVision": "Le téléphone lit les étiquettes dans la langue de l’app et en anglais. Choisissez l’alphabet imprimé sur l’étiquette.",
     "latin": "Latin",
     "cyrillic": "Cyrillique",
     "japanese": "Japonais",

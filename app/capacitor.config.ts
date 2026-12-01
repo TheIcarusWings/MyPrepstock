@@ -28,7 +28,10 @@ const config: CapacitorConfig = {
     includePlugins: [...SHARED_PLUGINS, 'cordova-plugin-purchase'],
   },
   android: {
-    includePlugins: SHARED_PLUGINS,
+    // `@capacitor/file-transfer`: the label reader's downloads (ADR-0009). Android only: the
+    // iPhone reads with Apple Vision and downloads nothing. Its native library is checked for
+    // Google-only dependencies by scripts/check-android-deps.mjs like the rest.
+    includePlugins: [...SHARED_PLUGINS, '@capacitor/file-transfer'],
     // No mixed content and no cleartext: the only network call is HTTPS (section 15.1).
     allowMixedContent: false,
   },

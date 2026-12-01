@@ -55,8 +55,18 @@ want="$(node -e "const v=require('$ROOT/app/vercel.json');const h=v.headers.find
 got="$(hdr / | sed -n 's/^[Cc]ontent-[Ss]ecurity-[Pp]olicy: //p')"
 check "CSP equals app/vercel.json" "[ \"\$got\" = \"\$want\" ]"
 
-# No request to any MyPrepstock server is built into the app (ADR-0012).
-check "no myprepstock.com host in the JS" "! docker exec $NAME sh -c 'grep -rl \"myprepstock\\.com\" /usr/share/nginx/html --include=*.js'"
+# No MyPrepstock host is named in the app (ADR-0012 §5): no request to our servers and no
+# app.myprepstock.com in the privacy texts. The image is BusyBox: its grep has no --include, so
+# selfhost/test/no-host.sh lists the files with find, and only grep's "no match" (exit 1) passes;
+# a hit (0) or an error (2) fails. The contact address in the Open Food Facts User-Agent
+# (hello@…) is not a host and is allowed.
+if hits="$(docker exec -i "$NAME" sh -s /usr/share/nginx/html < "$ROOT/selfhost/test/no-host.sh" 2>&1)"; then
+  echo "ok   no myprepstock.com host in the built JS, JSON or HTML"
+else
+  echo "FAIL no myprepstock.com host in the built JS, JSON or HTML"
+  printf '%s\n' "$hits" | sed 's/^/     /'
+  fail=1
+fi
 
 check "root filesystem is read-only" "! docker exec $NAME touch /usr/share/nginx/html/x"
 

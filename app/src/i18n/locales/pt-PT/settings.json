@@ -158,7 +158,9 @@
     "printDetail": "PDF, A4, agrupado por local"
   },
   "privacy": {
-    "text": "O seu inventário fica neste dispositivo. Não há conta nem análises. Para procurar o nome de um produto, a app envia ao Open Food Facts o número do código de barras, o idioma, o nome e a versão da app, e os dados técnicos habituais de um pedido na internet. Nunca o seu inventário. Os rótulos são lidos neste telemóvel; a fotografia nunca é guardada nem enviada. Os dados de leitura são transferidos uma vez de app.myprepstock.com, sem enviar nada sobre si.",
+    "text": "O seu inventário fica neste dispositivo. Não há conta nem análises. Para procurar o nome de um produto, a app envia ao Open Food Facts o número do código de barras, o idioma, o nome e a versão da app, e os dados técnicos habituais de um pedido na internet. Nunca o seu inventário. Os rótulos são lidos neste telemóvel; a fotografia nunca é guardada nem enviada. {reading}",
+    "reading": "Os dados de leitura são transferidos uma vez de {host}, sem enviar nada sobre si.",
+    "readingSelfHosted": "Os dados de leitura são transferidos uma vez deste servidor, sem enviar nada sobre si.",
     "lookup": "Procurar nomes de produtos online",
     "lookupDetail": "Desligado: cada código novo é nomeado à mão"
   },

@@ -13,7 +13,7 @@ import type { LabelDraft } from '../../../domain/types';
 import { initI18n, loadNamespaces } from '../../../i18n';
 import type { DownloadProgress } from '../../../services/labelReader/types';
 import { setAppMode } from '../../theme/mode';
-import { downloadError, DownloadView, photoFrom, ResultView, type Photo } from './ReadLabelSheet';
+import { downloadError, DownloadView, FailedView, failedWhy, photoFrom, ResultView, type Photo } from './ReadLabelSheet';
 
 beforeAll(async () => {
   await initI18n('en');
@@ -264,5 +264,24 @@ describe('the first-use download (§4.6)', () => {
     render(<Download bytes={3_000_000} progress={null} error="failed" />);
     expect(screen.getByRole('alert')).toHaveTextContent('What was already downloaded is kept');
     expect(screen.getByTestId('read-download-start')).toHaveTextContent('Try again · 3.0 MB');
+  });
+});
+
+describe('could not read', () => {
+  function Failed({ why }: { why: Parameters<typeof FailedView>[0]['why'] }) {
+    const { t } = useTranslation('labelReader');
+    const ref = useRef<HTMLHeadingElement>(null);
+    return <FailedView t={t as unknown as Tf} titleRef={ref} why={why} onRetry={() => undefined} onType={() => undefined} onOtherScript={() => undefined} />;
+  }
+
+  it('an iPhone whose iOS lacks the alphabet: says so and offers typing, no download', () => {
+    expect(failedWhy('unsupported')).toBe('language');
+    expect(failedWhy('timeout')).toBe('timeout');
+    expect(failedWhy('engineFailed')).toBe('engine');
+    render(<Failed why="language" />);
+    expect(screen.getByTestId('read-failed').dataset['why']).toBe('language');
+    expect(screen.getByText(/iOS 16 or later can/)).toBeTruthy();
+    expect(screen.getByTestId('read-type').textContent).toBe('Type it instead');
+    expect(screen.queryByTestId('read-download-start')).toBeNull();
   });
 });

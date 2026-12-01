@@ -3,7 +3,7 @@
 // Appearance, language and units applied at once, the lookup switch and its queue, category and
 // location CRUD including E7, the country source note, the Support row per platform, the battery
 // row, About and its generated licence list, the Reminders layout wired to settings, and E19.
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import App, { type Boot } from '../../../App';
 import { getDb } from '../../../data/context';
@@ -18,9 +18,12 @@ import type { FakeNotificationOptions } from '../../../services/notifications/ba
 import { NATIVE_CAPABILITIES } from '../../../services/platform/platform.native';
 import { createFakePurchases } from '../../../services/purchases/purchases.fake';
 import type { PurchasesService } from '../../../services/purchases/types';
+import type { LabelReaderService } from '../../../services/labelReader/types';
+import { createFakeLabelReader } from '../../../services/labelReader/labelReader.fake';
 import { createFakeScanner } from '../../../services/scanner/scanner.fake';
 import type { Services } from '../../../services/types';
 import { testBoot, type TestBoot } from '../../../test/boot';
+import { settleTestApps } from '../../../test/liveApps';
 import { setAppearance } from '../../theme/appearance';
 import { setAppMode, type AppMode } from '../../theme/mode';
 import { thresholdChoices } from './RemindersPage';
@@ -33,6 +36,10 @@ beforeAll(async () => {
 });
 
 afterEach(async () => {
+  // Unmount the app first (setup.ts would do it after this hook), so resetting the language and
+  // the appearance does not run through a live app and its services.
+  cleanup();
+  await settleTestApps();
   vi.unstubAllEnvs();
   window.history.pushState({}, '', '/');
   setAppearance('system');
@@ -53,6 +60,7 @@ function open(
     onboarded?: boolean;
     notifications?: FakeNotificationOptions;
     purchases?: PurchasesService;
+    labelReader?: LabelReaderService;
   } = {},
 ): Opened {
   setAppMode(options.mode ?? 'ios');
@@ -62,6 +70,7 @@ function open(
     seed: options.seed,
     notifications: options.notifications,
     purchases: options.purchases,
+    labelReader: options.labelReader,
   });
   let started: Services | undefined;
   const capture: Boot = async (base) => {
@@ -298,6 +307,13 @@ describe('Support row (docs/architecture.md 10.7 rules 6 and 7)', () => {
     expect(
       supportRow({ tips: false, donationLink: false }, 'https://example.org/donate'),
     ).toBeNull();
+  });
+
+  it('iOS: the privacy text names no download (the iPhone reads labels with Apple Vision)', async () => {
+    await openSettings({ platform: { platform: 'ios', capabilities: NATIVE_CAPABILITIES.ios }, purchases: createFakePurchases() });
+    const text = screen.getByTestId('privacy-text').textContent ?? '';
+    expect(text.endsWith('Labels are read on this phone; the photo is never kept or sent.')).toBe(true);
+    expect(text).not.toMatch(/download|myprepstock\.com/);
   });
 
   it('iOS: the row opens the tip-jar sheet', async () => {
@@ -881,6 +897,26 @@ describe('Delete all data (E19)', () => {
     expect(root).not.toHaveClass('theme-dark');
     expect(await screen.findByRole('button', { name: 'Get started' })).toBeInTheDocument();
     expect(screen.getAllByTestId('page-welcome')).toHaveLength(1);
+  });
+
+  it('label reader data that cannot be removed: the wipe finishes and Welcome says so', async () => {
+    const labelReader = createFakeLabelReader();
+    labelReader.clearData = async () => {
+      throw new Error('folder in use');
+    };
+    const app = await openSettings({ seed: 'sample', labelReader });
+    clickId('delete-all');
+    fireEvent.click(await screen.findByTestId('delete-confirm'));
+    await act(async () => {
+      fireEvent.click(await screen.findByTestId('delete-yes'));
+    });
+    await screen.findByTestId('page-welcome');
+    expect(await screen.findByTestId('undo-toast')).toHaveTextContent(
+      'Your data was deleted, but the label reading data could not be removed. Try “Delete all data” again later.',
+    );
+    expect(await app.services().repositories.products.list()).toHaveLength(0);
+    expect(app.platform.calls.shareCacheCleared).toBe(1);
+    expect(screen.queryByText('Could not delete everything. Try again.')).toBeNull();
   });
 
   it('cancels every pending notification', async () => {

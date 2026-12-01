@@ -15,7 +15,8 @@
       "rest": "Online są tylko wyszukiwania kodów kreskowych."
     },
     "start": "Zaczynamy",
-    "footer": "Darmowa i otwartoźródłowa. Bez reklam, bez analityki."
+    "footer": "Darmowa i otwartoźródłowa. Bez reklam, bez analityki.",
+    "wipeReaderFailed": "Twoje dane zostały usunięte, ale nie udało się usunąć danych do odczytu etykiet. Spróbuj później ponownie „Usuń wszystkie dane”."
   },
   "step": "Krok {step} z {total}",
   "household": {

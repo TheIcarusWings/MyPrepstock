@@ -2,7 +2,7 @@
 // LabelReaderService contract (ADR-0009; docs/design/label-check.md §4): reads the energy and the
 // net quantity of a label photo on the device. The same shape on every platform:
 //   - iPhone: Apple Vision through the app's own plugin (ios/App/App/LabelReaderPlugin.swift),
-//     nothing to download; a language Vision lacks falls back to the WebAssembly engine;
+//     nothing ever downloaded; a language Vision lacks on this iOS ends as "could not read";
 //   - Android and the PWA: tesseract.js in a Web Worker, its files downloaded once from our own
 //     origin (the size shown first) and kept for offline use.
 // One engine at a time, terminated after each reading; a reading that takes more than 15 s ends
@@ -38,7 +38,7 @@ export interface OcrAssets {
 
 /** What a reading in some languages still needs on this device. */
 export interface PackStatus {
-  /** True when nothing has to be downloaded (always on iPhone for Vision's languages). */
+  /** True when nothing has to be downloaded (always on iPhone). */
   ready: boolean;
   /** Bytes still to download, as served (gzip); 0 when ready. */
   downloadBytes: number;
@@ -59,7 +59,9 @@ export type ReadError =
   | 'engineFailed'
   | 'cancelled'
   /** The language data is not on the device yet (download first). */
-  | 'needsDownload';
+  | 'needsDownload'
+  /** iPhone: Apple Vision on this iOS lacks a language of the label (nothing is downloaded instead). */
+  | 'unsupported';
 
 export type ReadOutcome = { ok: true; page: OcrPage; engine: 'vision' | 'wasm' } | { ok: false; error: ReadError };
 
@@ -79,7 +81,7 @@ export interface LabelReaderService {
   ): Promise<DownloadOutcome>;
   /** Reads one photo. Box coordinates in the result are in the photo's own pixels. */
   read(image: ReaderImage, langs: readonly OcrLang[], signal?: AbortSignal): Promise<ReadOutcome>;
-  /** "Delete all data": removes the downloaded engine and language data. */
+  /** "Delete all data": removes the downloaded engine and language data; rejects if it cannot. */
   clearData(): Promise<void>;
 }
 

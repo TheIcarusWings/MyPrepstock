@@ -17,6 +17,18 @@ export interface AssetStore {
   fetchFile(file: OcrFile, onBytes: (received: number) => void, signal?: AbortSignal): Promise<FileOutcome>;
   /** Removes every kept file ("Delete all data"). */
   clear(): Promise<void>;
+  /**
+   * Removes the kept files whose path (under `ocr/`) is not in `keep`: the engine and language files
+   * of an earlier app version after an update. Returns how many entries were removed. The caller
+   * never runs it while a reading or a download is running.
+   */
+  prune(keep: ReadonlySet<string>): Promise<number>;
+}
+
+/** Every file path of this build's manifest: the files an app update keeps (all variants, all languages). */
+export function currentPaths(assets: OcrAssets): Set<string> {
+  const all = [assets.worker, ...Object.values(assets.cores).flat(), ...Object.values(assets.langs)];
+  return new Set(all.map((f) => f.path));
 }
 
 /** The files a reading in `langs` loads: the worker, the core build and each language. */

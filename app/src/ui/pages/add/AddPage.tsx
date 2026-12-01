@@ -11,6 +11,7 @@ import { normaliseBarcode } from '../../../domain/barcode';
 import { addKindPath, essentialsPath, extrasOf, ROUTES, scanPath } from '../../../routes';
 import { getAppMode } from '../../theme/mode';
 import { markOpenedFromPicker, openedFromPickerAt, setScanLine } from '../essentials/linking';
+import { setScanPlace } from '../scan/scanPlace';
 import { AddFlow, type AddEntry } from './AddFlow';
 
 export function parseAddEntry(search: string): AddEntry {
@@ -50,6 +51,8 @@ export function AddPage() {
       // "Scan next" is offered when the add was not for a checklist line (or was unlinked from it):
       // the scanner behind this page must not link the next product to that line.
       setScanLine(null);
+      // "Scan next into Go-bag" keeps the bag for the next scan (go-bag G 8.5 rule 3).
+      setScanPlace(into);
       // Back to the scanner behind this page when it already scans into the same place.
       if (fromScan && router.canGoBack() && into === (entry.locationId ?? null)) router.goBack();
       else router.push(scanPath(getAppMode(), { location: into }));
@@ -78,6 +81,7 @@ export function AddPage() {
   const scanEssential = useCallback(
     (essentialId: string, locationId?: string) => {
       setScanLine(essentialId);
+      setScanPlace(locationId ?? null);
       router.push(scanPath(getAppMode(), { essential: essentialId, location: locationId ?? null }), 'forward', 'replace');
     },
     [router],

@@ -2,8 +2,8 @@
 // Capacitor hook `capacitor:copy:after` (package.json; also runs inside `cap sync`): removes the
 // label reader's engine and language data (dist/ocr/, about 25 MB) from the copy of the web app
 // inside the native projects. Owner decision 3 (ADR-0009): on Android the files are downloaded on
-// first use from app.myprepstock.com, not bundled; iPhone reads with Apple Vision and downloads
-// only for a language Vision lacks. The PWA keeps serving dist/ocr/ from its own origin.
+// first use from app.myprepstock.com, not bundled; iPhone reads with Apple Vision only and never
+// downloads them (owner decision, 1 Dec 2026). The PWA keeps serving dist/ocr/ from its own origin.
 import { existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';

@@ -28,7 +28,7 @@ the transmitted request in real time." Data processed only on the device is not 
 |---|---|---|
 | Inventory, household, settings, reminders, the automatic safety copy | No. Stored on the device only (IndexedDB and the app's own files). The safety copy is part of the user's own iPhone backup, controlled by the user and Apple, never by us. | No |
 | Camera | No. Frames are decoded on the device to read the barcode; "Read from label" reads a still photo on the device (Apple Vision on iPhone) and drops it straight after. No image is stored or sent. | No |
-| Label reading data (§15 N2, ADR-0009) | Only on iPhone for a label language Apple Vision lacks: a one-time `GET` of static engine and language files from our own web origin (app.myprepstock.com). No query, no identifier, no user data; the request carries only what any HTTPS request does. | No: nothing about the user is transmitted, and we keep nothing (static hosting logs only, as for the PWA) |
+| Label reading data (§15 N2, ADR-0009) | No, never on iPhone: Apple Vision reads on the device and the iPhone app downloads no reading engine or language files (owner decision, 1 Dec 2026). N2 is Android and PWA only. | No |
 | Notifications | No. Local notifications scheduled on the device; no push service, no device token. | No |
 | Export file, CSV, printable sheet | Only where the user sends it with the share sheet. A user action to a destination of their choice, not a transfer to us. | No |
 | Tips (In-App Purchase) | Processed by Apple through StoreKit. We receive no personal data, run no receipt server and store nothing. Apple's own processing is covered by Apple, not by this label. | No |

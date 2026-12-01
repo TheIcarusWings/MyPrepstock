@@ -27,13 +27,14 @@ import { unitKcal } from '../../../domain/product';
 import type { LabelDraft, UnitSystem } from '../../../domain/types';
 import { formatList, formatNumber, unitSymbol } from '../../../i18n/format';
 import { LABEL_SCRIPTS, languagesFor, languagesForScript, type LabelScript, type OcrLang } from '../../../domain/labelLanguages';
-import type { CameraSession, DownloadProgress } from '../../../services/labelReader/types';
+import type { CameraSession, DownloadProgress, ReadError } from '../../../services/labelReader/types';
 import { useBackClose } from '../../hooks/useBackClose';
 import { useSettings } from '../../hooks/useInventory';
 import { useLayout } from '../../hooks/useLayout';
 import { useOnline } from '../../hooks/useOnline';
 import { useServices } from '../../hooks/useServices';
 import { kcalText, massText, volumeText } from '../../pages/item/format';
+import { APP_HOST, SELF_HOSTED } from '../../../hosting';
 import './readLabel.css';
 
 type Tf = (key: string, options?: Record<string, unknown>) => string;
@@ -56,7 +57,7 @@ type Phase =
   | { kind: 'capture' }
   | { kind: 'reading'; photo: Photo }
   | { kind: 'result'; photo: Photo; read: LabelRead; choice: ReadChoice }
-  | { kind: 'failed'; why: 'nothing' | 'timeout' | 'engine' }
+  | { kind: 'failed'; why: FailedWhy }
   | { kind: 'script' };
 
 export interface Photo {
@@ -101,6 +102,17 @@ export async function photoFrom(canvas: HTMLCanvasElement, signal: AbortSignal):
 export function downloadError(last: 'offline' | 'failed' | null, online: boolean): 'offline' | 'failed' | null {
   if (!online) return 'offline';
   return last === 'offline' ? null : last;
+}
+
+/** Why "could not read": `language` is an iPhone whose iOS lacks the label's alphabet. */
+export type FailedWhy = 'nothing' | 'timeout' | 'engine' | 'language';
+
+/** The failure screen for a reading that ended without a page. */
+export function failedWhy(error: ReadError): FailedWhy {
+  if (error === 'timeout') return 'timeout';
+  // iPhone: Vision on this iOS lacks the label's language; nothing is downloaded instead.
+  if (error === 'unsupported') return 'language';
+  return 'engine';
 }
 
 const photoOf = (phase: Phase): Photo | null => (phase.kind === 'reading' || phase.kind === 'result' ? phase.photo : null);
@@ -326,7 +338,7 @@ export default function ReadLabelSheet(props: ReadLabelSheetProps) {
         void check(langs);
         return;
       }
-      setPhase({ kind: 'failed', why: outcome.error === 'timeout' ? 'timeout' : 'engine' });
+      setPhase({ kind: 'failed', why: failedWhy(outcome.error) });
       setAnnounce(t('failed.title'));
       return;
     }
@@ -459,6 +471,7 @@ export default function ReadLabelSheet(props: ReadLabelSheetProps) {
           titleRef={titleRef}
           current={langs}
           appLanguage={appLanguage}
+          vision={labelReader.engine === 'vision'}
           onPick={(picked) => {
             setScript(picked);
             // The alphabet already in use changes no language, so nothing else would leave this screen.
@@ -565,7 +578,7 @@ export function DownloadView({
         <div className="mp-read__row">
           <dt>
             <span className="mp-read__t">{t('download.sentLabel')}</span>
-            <span className="mp-read__d">{t('download.sent')}</span>
+            <span className="mp-read__d">{SELF_HOSTED ? t('download.sentSelfHosted') : t('download.sent', { host: APP_HOST })}</span>
           </dt>
         </div>
         <div className="mp-read__row">
@@ -1173,7 +1186,7 @@ function RowEdit({
 
 /* ------------------------------------------------------------------ could not read (artboard 53) */
 
-function FailedView({
+export function FailedView({
   t,
   titleRef,
   why,
@@ -1184,7 +1197,7 @@ function FailedView({
 }: {
   t: Tf;
   titleRef: RefObject<HTMLHeadingElement>;
-  why: 'nothing' | 'timeout' | 'engine';
+  why: FailedWhy;
   onRetry(): void;
   onType(): void;
   onSkip?: () => void;
@@ -1239,12 +1252,15 @@ function ScriptView({
   titleRef,
   current,
   appLanguage,
+  vision,
   onPick,
 }: {
   t: Tf;
   titleRef: RefObject<HTMLHeadingElement>;
   current: readonly OcrLang[];
   appLanguage: Language;
+  /** iPhone: Apple Vision has every alphabet it can read built in; nothing to download. */
+  vision: boolean;
   onPick(script: LabelScript): void;
 }) {
   return (
@@ -1253,7 +1269,7 @@ function ScriptView({
         <h2 ref={titleRef} tabIndex={-1} className="mp-read__h">
           {t('script.title')}
         </h2>
-        <p className="mp-read__p">{t('script.body')}</p>
+        <p className="mp-read__p">{t(vision ? 'script.bodyVision' : 'script.body')}</p>
       </div>
       <div className="mp-read__group" role="group" aria-label={t('script.title')}>
         {LABEL_SCRIPTS.map((script) => {

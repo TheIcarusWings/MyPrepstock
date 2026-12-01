@@ -120,10 +120,30 @@ export function createCacheStore(options: CacheStoreOptions = {}): AssetStore {
       checked.add(urlOf(file));
       return 'done';
     },
+    async prune(keep) {
+      const cache = await open();
+      if (!cache) return 0;
+      let removed = 0;
+      for (const request of await cache.keys().catch(() => [] as readonly Request[])) {
+        let path: string;
+        try {
+          path = new URL(request.url).pathname;
+        } catch {
+          continue;
+        }
+        // Only the engine and language files; the reader's own chunks in this cache are left alone.
+        if (!path.startsWith('/ocr/')) continue;
+        if (keep.has(path.slice('/ocr/'.length))) continue;
+        if (await cache.delete(request).catch(() => false)) removed += 1;
+        checked.delete(request.url);
+      }
+      return removed;
+    },
     async clear() {
       checked.clear();
       const store = options.cachesImpl ?? (typeof caches === 'undefined' ? undefined : caches);
-      await store?.delete(OCR_CACHE).catch(() => false);
+      // Rejects when the cache cannot be removed ("Delete all data" says so).
+      await store?.delete(OCR_CACHE);
     },
   };
 }

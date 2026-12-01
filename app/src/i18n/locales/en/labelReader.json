@@ -12,7 +12,8 @@
     "sizeLabel": "Download size",
     "size": "{size} MB",
     "sentLabel": "What is sent",
-    "sent": "Nothing about you or your stock. It is a plain file download from app.myprepstock.com.",
+    "sent": "Nothing about you or your stock. It is a plain file download from {host}.",
+    "sentSelfHosted": "Nothing about you or your stock. It is a plain file download from this server.",
     "photosLabel": "Your photos",
     "photos": "Read on this phone and deleted straight after. Never uploaded.",
     "action": "Download {size} MB",
@@ -108,7 +109,8 @@
     "body": {
       "nothing": "No energy figure or weight was found in that photo. Nothing was changed, and the photo is already deleted.",
       "timeout": "Reading took too long, so it was stopped. Nothing was changed, and the photo is already deleted.",
-      "engine": "The reader could not start on this phone. Nothing was changed, and the photo is already deleted."
+      "engine": "The reader could not start on this phone. Nothing was changed, and the photo is already deleted.",
+      "language": "This iPhone’s version of iOS cannot read this alphabet; iOS 16 or later can. Nothing was changed, and the photo is already deleted."
     },
     "helpTitle": "What usually helps",
     "closer": {
@@ -130,6 +132,7 @@
   "script": {
     "title": "Which alphabet is on the label?",
     "body": "The phone reads the labels of your app language and English. Another alphabet needs its own reading data, downloaded once.",
+    "bodyVision": "The phone reads the labels of your app language and English. Pick the alphabet printed on the label.",
     "latin": "Latin",
     "cyrillic": "Cyrillic",
     "japanese": "Japanese",

@@ -14,6 +14,8 @@ import {
 import type { LocalTime } from '../services/notifications/scheduler';
 import { createFakeHttp } from '../services/off/off.fake';
 import type { PurchasesService } from '../services/purchases/types';
+import type { LabelReaderService } from '../services/labelReader/types';
+import { trackTestApp } from './liveApps';
 import { startServices } from '../services/runtime';
 import { countingIds } from './dataHarness';
 import { createFakeClock, type FakeClock } from './fakeClock';
@@ -44,6 +46,8 @@ export function testBoot(
     notifications?: FakeNotificationOptions;
     /** The tip-jar service; default: the composition root's choice for the platform. */
     purchases?: PurchasesService;
+    /** The label reader; default: the composition root's choice for the platform. */
+    labelReader?: LabelReaderService;
   } = {},
 ): TestBoot {
   let backend: FakeNotificationBackend | undefined;
@@ -67,8 +71,10 @@ export function testBoot(
           })),
           localTime: fakeLocalTime(clock),
           purchases: options.purchases,
+          labelReader: options.labelReader,
         });
         if (started.status === 'ok') {
+          trackTestApp(started.services);
           const { settings } = started.services.repositories;
           if (options.onboarded) await settings.update({ onboardingCompletedAt: clock.now() });
           if (options.language) await settings.update({ language: options.language });

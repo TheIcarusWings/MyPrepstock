@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 import { essentialsLocationOf, essentialsPath, ROUTES } from '../../../routes';
 import { EssentialsScreen } from './EssentialsScreen';
+import { noteScanPath } from '../scan/scanPlace';
 
 export function EssentialsPage() {
   const router = useIonRouter();
@@ -29,7 +30,11 @@ export function EssentialsPage() {
   }, [router]);
   // A row that leads to a tab switches to it, as the Dashboard's rows do; the rest push.
   const navigate = useCallback(
-    (path: string) => router.push(path, path.startsWith(`${ROUTES.tabs}/`) ? 'none' : 'forward'),
+    (path: string) => {
+      // A scan into this bag counts for that scan only (scanPlace.ts).
+      noteScanPath(path);
+      router.push(path, path.startsWith(`${ROUTES.tabs}/`) ? 'none' : 'forward');
+    },
     [router],
   );
   const scope = useCallback(

@@ -2,11 +2,21 @@
   "welcome": {
     "title": "Sabe qué tienes y para cuántos días te alcanza.",
     "body": "Lleva el control de los suministros de emergencia de tu hogar, mira qué usar antes de que caduque y compara tu cobertura con tu objetivo.",
-    "noAccount": { "lead": "Sin cuenta.", "rest": "Ábrela y empieza." },
-    "offline": { "lead": "Funciona sin conexión.", "rest": "Todo, cada día." },
-    "private": { "lead": "Tu inventario se queda en este dispositivo.", "rest": "Solo las búsquedas de códigos usan internet." },
+    "noAccount": {
+      "lead": "Sin cuenta.",
+      "rest": "Ábrela y empieza."
+    },
+    "offline": {
+      "lead": "Funciona sin conexión.",
+      "rest": "Todo, cada día."
+    },
+    "private": {
+      "lead": "Tu inventario se queda en este dispositivo.",
+      "rest": "Solo las búsquedas de códigos usan internet."
+    },
     "start": "Empezar",
-    "footer": "Gratis y de código abierto. Sin anuncios ni analíticas."
+    "footer": "Gratis y de código abierto. Sin anuncios ni analíticas.",
+    "wipeReaderFailed": "Tus datos se han borrado, pero no se pudieron quitar los datos de lectura de etiquetas. Vuelve a probar «Borrar todos los datos» más tarde."
   },
   "step": "Paso {step} de {total}",
   "household": {
