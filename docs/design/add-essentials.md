@@ -130,6 +130,13 @@ E 7.3): the scanned product is linked to the line when it is saved, if its
 and the Saved screen says so ("Already counts as Torch"). `scanPath` already carries
 both parameters.
 
+The line in the scanner's address counts only for the scan it was asked for (review,
+Dec 2026). The Scan tab reopens at its last address, so `?essential=` alone would link
+every later scan to that line. The tap on "Scan its barcode" sets the line
+(`essentials/linking.ts`, `setScanLine`); the scanner clears it when it is left for
+anything but the add flow in front of it, and "Scan next" clears it too. An id that is
+no line of linked products in the household's lists links nothing (`linkableLine`).
+
 ## E 5. The picker
 
 ### E 5.1 Scope and status maths

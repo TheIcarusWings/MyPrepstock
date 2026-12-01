@@ -10,7 +10,7 @@ import { useLocation } from 'react-router-dom';
 import { normaliseBarcode } from '../../../domain/barcode';
 import { addKindPath, essentialsPath, extrasOf, ROUTES, scanPath } from '../../../routes';
 import { getAppMode } from '../../theme/mode';
-import { markOpenedFromPicker, openedFromPickerAt } from '../essentials/linking';
+import { markOpenedFromPicker, openedFromPickerAt, setScanLine } from '../essentials/linking';
 import { AddFlow, type AddEntry } from './AddFlow';
 
 export function parseAddEntry(search: string): AddEntry {
@@ -47,6 +47,9 @@ export function AddPage() {
   const scanNext = useCallback(
     (locationId?: string) => {
       const into = locationId ?? entry.locationId ?? null;
+      // "Scan next" is offered when the add was not for a checklist line (or was unlinked from it):
+      // the scanner behind this page must not link the next product to that line.
+      setScanLine(null);
       // Back to the scanner behind this page when it already scans into the same place.
       if (fromScan && router.canGoBack() && into === (entry.locationId ?? null)) router.goBack();
       else router.push(scanPath(getAppMode(), { location: into }));
@@ -73,8 +76,10 @@ export function AddPage() {
     [pathname, search, router],
   );
   const scanEssential = useCallback(
-    (essentialId: string, locationId?: string) =>
-      router.push(scanPath(getAppMode(), { essential: essentialId, location: locationId ?? null }), 'forward', 'replace'),
+    (essentialId: string, locationId?: string) => {
+      setScanLine(essentialId);
+      router.push(scanPath(getAppMode(), { essential: essentialId, location: locationId ?? null }), 'forward', 'replace');
+    },
     [router],
   );
 

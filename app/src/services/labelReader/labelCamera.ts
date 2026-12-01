@@ -4,7 +4,7 @@
 // (ADR-0009: small print is lost when the whole frame is downscaled). Same getUserMedia path and
 // error mapping as the barcode scanner (services/scanner); no decoding runs on the stream.
 import { cameraErrorOf } from '../scanner/scanner.web';
-import { guideCrop } from './preprocess';
+import { guideCrop, photoSize } from './preprocess';
 import type { LabelCamera } from './types';
 
 export type { CameraSession, CameraStart, LabelCamera } from './types';
@@ -89,9 +89,15 @@ export async function canvasFromFile(file: Blob): Promise<HTMLCanvasElement | nu
   try {
     const bitmap = await createImageBitmap(file);
     const canvas = document.createElement('canvas');
-    canvas.width = bitmap.width;
-    canvas.height = bitmap.height;
-    canvas.getContext('2d')?.drawImage(bitmap, 0, 0);
+    const size = photoSize(bitmap.width, bitmap.height);
+    canvas.width = size.width;
+    canvas.height = size.height;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(bitmap, 0, 0, size.width, size.height);
+    }
     bitmap.close();
     return canvas;
   } catch {

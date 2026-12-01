@@ -240,8 +240,9 @@ describe('the PWA cache store', () => {
   function fakeCaches() {
     const entries = new Map<string, Response>();
     const cache = {
-      match: async (url: string) => entries.get(url),
+      match: async (url: string) => entries.get(url)?.clone(),
       put: async (url: string, res: Response) => void entries.set(url, res),
+      delete: async (url: string) => entries.delete(url),
     } as unknown as Cache;
     const deleted: string[] = [];
     const storage = {
@@ -279,6 +280,35 @@ describe('the PWA cache store', () => {
     const store = createCacheStore({ origin: 'https://app.test', fetchImpl: (async () => new Response('abc')) as unknown as typeof fetch, cachesImpl: storage });
     await expect(store.fetchFile(f, () => undefined)).resolves.toBe('failed');
     expect(await store.has(f)).toBe(false);
+  });
+
+  it('an entry the service worker kept unchecked counts only if it matches its hash', async () => {
+    // The `mp-ocr` route (CacheFirst) keeps every 200 it fetched, before the hash check here.
+    const good = new TextEncoder().encode('worker code');
+    const f: OcrFile = { path: 'e/worker.min.js', bytes: good.length, gz: 5, sha256: await sha256Hex(good) };
+    const url = 'https://app.test/ocr/e/worker.min.js';
+    const { storage, entries } = fakeCaches();
+    const fetchImpl = vi.fn(async () => new Response('<!doctype html>'));
+    const store = createCacheStore({ origin: 'https://app.test', fetchImpl: fetchImpl as unknown as typeof fetch, cachesImpl: storage });
+    entries.set(url, new Response('<!doctype html>'));
+    expect(await store.has(f)).toBe(false);
+    // The bad copy is gone, so the next download asks the network again.
+    expect(entries.has(url)).toBe(false);
+    entries.set(url, new Response(good));
+    expect(await store.has(f)).toBe(true);
+  });
+
+  it('a download that fails its hash check removes the copy the service worker kept', async () => {
+    const f: OcrFile = { path: 'e/s.wasm', bytes: 3, gz: 3, sha256: 'not-the-hash' };
+    const url = 'https://app.test/ocr/e/s.wasm';
+    const { storage, entries } = fakeCaches();
+    const fetchImpl = async () => {
+      entries.set(url, new Response('abc'));
+      return new Response('abc');
+    };
+    const store = createCacheStore({ origin: 'https://app.test', fetchImpl: fetchImpl as unknown as typeof fetch, cachesImpl: storage });
+    await expect(store.fetchFile(f, () => undefined)).resolves.toBe('failed');
+    expect(entries.has(url)).toBe(false);
   });
 
   it('a network error while offline is offline', async () => {

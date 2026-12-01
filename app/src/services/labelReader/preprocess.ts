@@ -224,6 +224,18 @@ export function lineHeight(g: Gray): number | null {
 
 /** Bounds of the processed image, so one photo never takes more than ~12 MP of memory. */
 export const MAX_SIDE = 4000;
+export const MAX_PIXELS = 12_000_000;
+
+/**
+ * The size a picked photo is read at: its own, or scaled down to `MAX_SIDE` and `MAX_PIXELS`. A
+ * phone's library holds 24 and 48 MP photos; WebKit draws nothing on a canvas above 16.7 MP (the
+ * reading would find no text), and such a canvas with its copies exhausts a small phone's memory.
+ */
+export function photoSize(width: number, height: number): { width: number; height: number } {
+  const s = Math.min(1, MAX_SIDE / Math.max(width, height, 1), Math.sqrt(MAX_PIXELS / Math.max(width * height, 1)));
+  if (s >= 1) return { width, height };
+  return { width: Math.max(1, Math.floor(width * s)), height: Math.max(1, Math.floor(height * s)) };
+}
 
 /**
  * The scale for Tesseract: up when the x-height (about half a text line) is under 20 px, down when

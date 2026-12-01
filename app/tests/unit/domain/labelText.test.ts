@@ -413,3 +413,26 @@ describe('OCR noise seen on the tilted synthetic photos (tests/fixtures/labels)'
   });
 });
 
+describe('the unit printed before its number', () => {
+  it('"Energia kJ 247 kcal 59": the kJ figure is never taken for kcal', () => {
+    const r = parseLabelText('Valori medi per 100 g\nEnergia kJ 247 kcal 59\nGrassi 0,5 g');
+    expect(r).toMatchObject({ kcalPer100: 59, kjPer100: 247, kcalBasis: 'g' });
+    expect(r.warnings).toEqual([]);
+  });
+
+  it('"Energia kJ 1552 / kcal 366" with a slash, and each unit on its own row', () => {
+    expect(parseLabelText('per 100 g\nEnergia kJ 1552 / kcal 366')).toMatchObject({ kcalPer100: 366, kjPer100: 1552 });
+    expect(parseLabelText('per 100 g\nEnergy (kJ) 380\nEnergy (kcal) 90\nFat 1 g')).toMatchObject({ kcalPer100: 90, kjPer100: 380 });
+  });
+
+  it('"kJ 380 kcal" with the kcal number lost: no value rather than 380 kcal', () => {
+    expect(parseLabelText('per 100 g\nEnergy kJ 380 kcal\nFat 1 g').kcalPer100).toBeNull();
+  });
+
+  it('the usual order is read as before, with a trailing %RI', () => {
+    expect(parseLabelText('per 100 g\nEnergy 1530 kJ / 366 kcal 18 %')).toMatchObject({ kcalPer100: 366, kjPer100: 1530 });
+    expect(parseLabelText('per 100 g\nEnergy kJ/kcal 1530/366')).toMatchObject({ kcalPer100: 366, kjPer100: 1530 });
+    expect(parseLabelText('per 100 g\nEnergy kJ 366 kcal 459 kJ 110 kcal').kcalPer100).toBe(366);
+  });
+});
+

@@ -72,6 +72,37 @@ function dropPhoto(photo: Photo | null | undefined): void {
   photo.canvas.height = 0;
 }
 
+/**
+ * The photo for the reading and result screens: its canvas and an object URL of a JPEG copy.
+ * Making the copy takes a moment; if the sheet was closed meanwhile (`signal`), nothing will ever
+ * show or drop this photo, so it is dropped here and `null` is returned.
+ */
+export async function photoFrom(canvas: HTMLCanvasElement, signal: AbortSignal): Promise<Photo | null> {
+  const url = await new Promise<string | null>((resolve) => {
+    try {
+      canvas.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : null), 'image/jpeg', 0.9);
+    } catch {
+      resolve(null);
+    }
+  });
+  const photo: Photo = { canvas, url };
+  if (signal.aborted) {
+    dropPhoto(photo);
+    return null;
+  }
+  return photo;
+}
+
+/**
+ * What the download screen says. Offline is the device's state now, not the outcome of the last
+ * attempt: a download cut off by a lost connection must offer the button again once the device is
+ * back online (the offline screen has none).
+ */
+export function downloadError(last: 'offline' | 'failed' | null, online: boolean): 'offline' | 'failed' | null {
+  if (!online) return 'offline';
+  return last === 'offline' ? null : last;
+}
+
 const photoOf = (phase: Phase): Photo | null => (phase.kind === 'reading' || phase.kind === 'result' ? phase.photo : null);
 
 const MB = 1_000_000;
@@ -280,14 +311,8 @@ export default function ReadLabelSheet(props: ReadLabelSheetProps) {
     stopWork();
     const controller = new AbortController();
     work.current = controller;
-    const url = await new Promise<string | null>((resolve) => {
-      try {
-        canvas.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : null), 'image/jpeg', 0.9);
-      } catch {
-        resolve(null);
-      }
-    });
-    const photo: Photo = { canvas, url };
+    const photo = await photoFrom(canvas, controller.signal);
+    if (!photo) return;
     setPhase({ kind: 'reading', photo });
     setAnnounce(t('reading.working'));
     const outcome = await labelReader.read(canvas, langs, controller.signal);
@@ -353,7 +378,7 @@ export default function ReadLabelSheet(props: ReadLabelSheetProps) {
           titleRef={titleRef}
           bytes={phase.bytes}
           progress={phase.progress}
-          error={phase.error ?? (online ? null : 'offline')}
+          error={phase.progress ? phase.error : downloadError(phase.error, online)}
           languages={languageNames(langs, appLanguage)}
           onDownload={() => void startDownload()}
           onCancel={() => {
@@ -434,7 +459,11 @@ export default function ReadLabelSheet(props: ReadLabelSheetProps) {
           titleRef={titleRef}
           current={langs}
           appLanguage={appLanguage}
-          onPick={(picked) => setScript(picked)}
+          onPick={(picked) => {
+            setScript(picked);
+            // The alphabet already in use changes no language, so nothing else would leave this screen.
+            if (languagesForScript(picked, appLanguage).join('+') === langsKey) void check(langs);
+          }}
         />
       );
       break;

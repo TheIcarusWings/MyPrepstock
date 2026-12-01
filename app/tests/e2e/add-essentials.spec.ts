@@ -205,6 +205,36 @@ test.describe('phone, 390×844', () => {
     await expect(line(page, 'radio')).toHaveAttribute('data-state', 'missing');
   });
 
+  test('"Scan its barcode" links that scan only: the Scan tab opened later scans plainly', async ({
+    page,
+    context,
+  }) => {
+    await openOffline(page, context, '/essentials', '&mode=ios');
+    await picker(page).getByTestId('es-more-radio').click();
+    await page.getByTestId('es-menu-scan').click();
+    await expect(page.getByTestId('page-scan')).toBeVisible();
+    const typeBarcode = async (barcode: string) => {
+      await page.getByTestId('scan-manual').click();
+      await page.getByLabel('Barcode number').fill(barcode);
+      await page.getByRole('button', { name: 'Continue' }).click();
+      await expect(page.getByTestId('page-add')).toBeVisible();
+    };
+    // From the line: the add is for Radio.
+    await typeBarcode('96385074');
+    await expect(page).toHaveURL(/\/add\?barcode=96385074.*essential=radio/);
+    await page.getByTestId('nf-scan-again').click();
+    await expect(page.getByTestId('page-scan')).toBeVisible();
+    // Leave the scanner, then come back through the tab bar: Ionic reopens the tab at its last
+    // address, which still names the line. A product scanned now is not for Radio.
+    await page.getByTestId('tab-inventory').click();
+    await expect(page.getByTestId('page-inventory')).toBeVisible();
+    await page.getByTestId('tab-scan').click();
+    await expect(page.getByTestId('page-scan')).toBeVisible();
+    await typeBarcode('96385074');
+    await expect(page).toHaveURL(/\/add\?barcode=96385074/);
+    expect(page.url()).not.toContain('essential=');
+  });
+
   test('search "candles" → Add “candles” as a normal item → the name step shows it', async ({
     page,
     context,

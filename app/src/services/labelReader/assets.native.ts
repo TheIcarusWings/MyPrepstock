@@ -65,6 +65,9 @@ export function createFileStore(deps: FileStoreDeps = {}): AssetStore {
       });
       const drop = () => Filesystem.deleteFile({ path: part, directory: Directory.Data }).catch(() => undefined);
       try {
+        // Android's downloadFile opens the file as it is and does not create its folder
+        // (`recursive` is honoured on iOS only), so the folder is made first; it may exist already.
+        await Filesystem.mkdir({ path: part.slice(0, part.lastIndexOf('/')), directory: Directory.Data, recursive: true }).catch(() => undefined);
         const result = await Filesystem.downloadFile({ url, path: part, directory: Directory.Data, recursive: true, progress: true });
         if (signal?.aborted) {
           await drop();
@@ -77,6 +80,8 @@ export function createFileStore(deps: FileStoreDeps = {}): AssetStore {
           await drop();
           return 'failed';
         }
+        // A leftover of another size under the same name (`has` said it is missing) would block the move.
+        await Filesystem.deleteFile({ path: target, directory: Directory.Data }).catch(() => undefined);
         await Filesystem.rename({ from: part, to: target, directory: Directory.Data, toDirectory: Directory.Data });
         return 'done';
       } catch {
