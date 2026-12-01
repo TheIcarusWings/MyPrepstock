@@ -26,6 +26,7 @@ Devices:
 | S11 | No Google: scanning works with no Play Services installed | n/a | not yet run | |
 | S12 | Essentials → a line → "Scan its barcode" → scan it → Done; then open Scan from the tab bar and scan another product: its add flow shows no checklist line and the product is not linked | not yet run | not yet run | The iOS tab bar reopens Scan at its last address (review Dec 2026) |
 | S13 | Scan stays live while the Dashboard or Inventory under it refreshes (add an item on another screen, come back): the camera preview does not freeze or restart | not yet run | not yet run | The detection callback is read through a ref (PR #64) |
+| S14 | A go-bag → "Scan into <bag>" (or the picker's "Scan something else" for the bag) → scan → Done; then open Scan from the tab bar and scan another product: its add flow asks for a place, it does not go into the bag | not yet run | not yet run | Same rule as S12, for `?location=` (review Dec 2026) |
 
 ## Camera permission (T14)
 
