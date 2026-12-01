@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: GPL-3.0-only
+export const short = {
+  en_US:
+    'Household emergency supplies tracker that works offline on every phone',
+  es_ES:
+    'Control de los suministros de emergencia del hogar que funciona sin conexión en cada teléfono',
+  de_DE:
+    'Verwaltung der Notvorräte im Haushalt, die auf jedem Handy offline funktioniert',
+  pl_PL:
+    'Ewidencja domowych zapasów awaryjnych działająca offline na każdym telefonie',
+  fr_FR:
+    "Suivi des réserves d'urgence du foyer, qui fonctionne hors ligne sur chaque téléphone",
+  pt_PT:
+    'Controlo dos mantimentos de emergência da casa, que funciona offline em cada telemóvel',
+}
+
+export const long = {
+  en_US:
+    'MyPrepstock keeps track of the food, water and supplies your household keeps for emergencies: how many days you are covered for, what expires soon, and what is still missing from your go-bag. It includes an inventory with expiry dates, expiry reminders on the device, barcode scanning with optional product lookups on Open Food Facts, a go-bag checklist and printable checklist, and JSON backups you can move between devices. Each person opens MyPrepstock from your server once and installs it to their home screen; after that it works fully offline. Your inventory lives on each device, in the browser: the server only serves the app and stores nothing about you. No account, no tracking, no analytics, and this package talks to no server run by the MyPrepstock project.',
+  es_ES:
+    'MyPrepstock lleva el control de la comida, el agua y los suministros que tu hogar guarda para emergencias: para cuántos días estáis cubiertos, qué caduca pronto y qué falta aún en la mochila de emergencia. Incluye un inventario con fechas de caducidad, avisos de caducidad en el propio dispositivo, escaneo de códigos de barras con consulta opcional de productos en Open Food Facts, una lista para la mochila de emergencia y una lista imprimible, y copias de seguridad en JSON que puedes mover entre dispositivos. Cada persona abre MyPrepstock desde tu servidor una vez y lo instala en su pantalla de inicio; a partir de ahí funciona totalmente sin conexión. Tu inventario vive en cada dispositivo, en el navegador: el servidor solo sirve la app y no guarda nada sobre ti. Sin cuenta, sin rastreo, sin analíticas, y este paquete no se comunica con ningún servidor del proyecto MyPrepstock.',
+  de_DE:
+    'MyPrepstock behält die Lebensmittel, das Wasser und die Vorräte im Blick, die dein Haushalt für Notfälle bereithält: für wie viele Tage ihr versorgt seid, was bald abläuft und was im Notfallrucksack noch fehlt. Dazu gehören ein Inventar mit Ablaufdaten, Erinnerungen an Ablaufdaten auf dem Gerät, Barcode-Scan mit optionaler Produktsuche bei Open Food Facts, eine Checkliste für den Notfallrucksack und eine druckbare Checkliste sowie JSON-Sicherungen, die du zwischen Geräten mitnehmen kannst. Jede Person öffnet MyPrepstock einmal von deinem Server und installiert es auf dem Startbildschirm; danach funktioniert es vollständig offline. Dein Inventar liegt auf jedem Gerät im Browser: Der Server liefert nur die App aus und speichert nichts über dich. Kein Konto, kein Tracking, keine Analysen, und dieses Paket spricht mit keinem Server des MyPrepstock-Projekts.',
+  pl_PL:
+    'MyPrepstock pilnuje żywności, wody i zapasów, które Twoje gospodarstwo domowe trzyma na wypadek sytuacji awaryjnych: na ile dni wystarczą, co wkrótce traci ważność i czego jeszcze brakuje w plecaku ewakuacyjnym. Zawiera spis zapasów z datami ważności, przypomnienia o terminach ważności na urządzeniu, skanowanie kodów kreskowych z opcjonalnym wyszukiwaniem produktów w Open Food Facts, listę do plecaka ewakuacyjnego i listę do wydruku oraz kopie zapasowe JSON, które można przenosić między urządzeniami. Każda osoba otwiera MyPrepstock z Twojego serwera raz i instaluje go na ekranie głównym; potem działa całkowicie offline. Spis zapasów jest przechowywany na każdym urządzeniu, w przeglądarce: serwer tylko udostępnia aplikację i nie przechowuje żadnych danych o Tobie. Bez konta, bez śledzenia, bez analityki, a ten pakiet nie łączy się z żadnym serwerem projektu MyPrepstock.',
+  fr_FR:
+    "MyPrepstock suit la nourriture, l'eau et les fournitures que votre foyer garde pour les situations d'urgence : pour combien de jours vous êtes couverts, ce qui arrive bientôt à expiration et ce qui manque encore dans votre sac d'évacuation. Il comprend un inventaire avec dates de péremption, des rappels de péremption sur l'appareil, la lecture de codes-barres avec recherche facultative des produits sur Open Food Facts, une liste pour le sac d'évacuation et une liste imprimable, ainsi que des sauvegardes JSON que vous pouvez déplacer d'un appareil à l'autre. Chaque personne ouvre MyPrepstock une fois depuis votre serveur et l'installe sur son écran d'accueil ; ensuite, il fonctionne entièrement hors ligne. Votre inventaire reste sur chaque appareil, dans le navigateur : le serveur ne fait que servir l'application et ne stocke rien sur vous. Pas de compte, pas de pistage, pas de statistiques, et ce paquet ne communique avec aucun serveur du projet MyPrepstock.",
+  pt_PT:
+    'O MyPrepstock acompanha a comida, a água e os mantimentos que a sua casa guarda para emergências: para quantos dias estão cobertos, o que expira em breve e o que ainda falta na mochila de emergência. Inclui um inventário com datas de validade, lembretes de validade no próprio dispositivo, leitura de códigos de barras com pesquisa opcional de produtos no Open Food Facts, uma lista para a mochila de emergência e uma lista para imprimir, e cópias de segurança em JSON que pode passar entre dispositivos. Cada pessoa abre o MyPrepstock a partir do seu servidor uma vez e instala-o no ecrã principal; a partir daí funciona totalmente offline. O seu inventário fica em cada dispositivo, no navegador: o servidor só disponibiliza a app e não guarda nada sobre si. Sem conta, sem rastreio, sem estatísticas, e este pacote não comunica com nenhum servidor do projeto MyPrepstock.',
+}

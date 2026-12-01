@@ -14,3 +14,4 @@ Short records of the decisions behind [`docs/architecture.md`](../architecture.m
 | [0008](0008-stack-refinements.md) | Refinements to the confirmed stack (no deviations) | Accepted |
 | [0010](0010-sync.md) | Syncing between devices: end-to-end encrypted, no account, over a relay we run | Accepted (27 Nov 2026) |
 | [0011](0011-monetization.md) | Free local app; paid sync and family sharing (App Store, Stripe, Bitcoin) | Accepted |
+| [0012](0012-self-hosted-packages.md) | Self-hosted packages for Umbrel, StartOS and Synology; no dependency on project servers | Accepted (1 Dec 2026) |

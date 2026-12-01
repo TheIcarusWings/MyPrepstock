@@ -31,6 +31,8 @@ First version of MyPrepstock: household emergency supplies, offline, with no acc
 - Photographs of the gear on the Welcome screen, the empty states, the kit review and the
   "Added" confirmation. They are bundled with the app and work offline.
 - Installable web app (PWA) at app.myprepstock.com.
+- Self-hosted packages for Umbrel, StartOS and Synology (Container Manager): the web app served
+  from your own home server, with no dependency on any MyPrepstock server.
 
 ### Privacy
 - No account, no analytics, no tracking. Your data stays on your device. The only network

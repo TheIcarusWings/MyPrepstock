@@ -1,0 +1,17 @@
+services:
+  app_proxy:
+    environment:
+      APP_HOST: myprepstock_web_1
+      APP_PORT: 8080
+      # The app is public static files; every household's data stays in each device's browser,
+      # and family members install it without the Umbrel password (ADR-0012).
+      PROXY_AUTH_ADD: "false"
+
+  web:
+    image: ghcr.io/theicaruswings/myprepstock:0.1.0@sha256:0000000000000000000000000000000000000000000000000000000000000000
+    restart: on-failure
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
