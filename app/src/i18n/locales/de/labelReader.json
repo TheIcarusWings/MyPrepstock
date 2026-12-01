@@ -108,7 +108,8 @@
     "body": {
       "nothing": "Auf diesem Foto wurde weder ein Energiewert noch ein Gewicht gefunden. Es wurde nichts geändert, und das Foto ist schon gelöscht.",
       "timeout": "Das Lesen hat zu lange gedauert und wurde abgebrochen. Es wurde nichts geändert, und das Foto ist schon gelöscht.",
-      "engine": "Das Lesen konnte auf diesem Telefon nicht starten. Es wurde nichts geändert, und das Foto ist schon gelöscht."
+      "engine": "Das Lesen konnte auf diesem Telefon nicht starten. Es wurde nichts geändert, und das Foto ist schon gelöscht.",
+      "language": "Die iOS-Version dieses iPhones kann diese Schrift nicht lesen; ab iOS 16 geht es. Es wurde nichts geändert, und das Foto ist schon gelöscht."
     },
     "helpTitle": "Was meistens hilft",
     "closer": {
@@ -130,6 +131,7 @@
   "script": {
     "title": "Welche Schrift steht auf dem Etikett?",
     "body": "Das Telefon liest Etiketten in der App-Sprache und auf Englisch. Eine andere Schrift braucht eigene Lesedaten, die einmal heruntergeladen werden.",
+    "bodyVision": "Das Telefon liest Etiketten in der App-Sprache und auf Englisch. Wähle die Schrift, die auf dem Etikett steht.",
     "latin": "Lateinisch",
     "cyrillic": "Kyrillisch",
     "japanese": "Japanisch",

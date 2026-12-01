@@ -53,7 +53,8 @@ function lazy(platform: 'ios' | 'android' | 'web', load: () => Promise<LabelRead
         return;
       }
       try {
-        // Native: only the small file store, not the reader with its manifest and engine glue.
+        // Native: only the small file store, not the reader with its manifest and engine glue. On
+        // iPhone this removes what an earlier build may have downloaded; current builds keep nothing.
         const { createFileStore } = await import('./assets.native');
         await createFileStore().clear();
       } catch {
@@ -73,6 +74,8 @@ export function createLabelReader(platform: 'ios' | 'android' | 'web', fake: Rea
       return reader;
     });
   }
+  // iPhone: Apple Vision only; the WebAssembly reader and its manifest are never loaded there.
+  if (platform === 'ios') return lazy(platform, async () => (await import('./visionReader')).createPlatformVisionReader());
   return lazy(platform, async () => (await import('./ocrReader')).createPlatformReader(platform));
 }
 

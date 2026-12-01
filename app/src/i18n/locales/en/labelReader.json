@@ -108,7 +108,8 @@
     "body": {
       "nothing": "No energy figure or weight was found in that photo. Nothing was changed, and the photo is already deleted.",
       "timeout": "Reading took too long, so it was stopped. Nothing was changed, and the photo is already deleted.",
-      "engine": "The reader could not start on this phone. Nothing was changed, and the photo is already deleted."
+      "engine": "The reader could not start on this phone. Nothing was changed, and the photo is already deleted.",
+      "language": "This iPhone’s version of iOS cannot read this alphabet; iOS 16 or later can. Nothing was changed, and the photo is already deleted."
     },
     "helpTitle": "What usually helps",
     "closer": {
@@ -130,6 +131,7 @@
   "script": {
     "title": "Which alphabet is on the label?",
     "body": "The phone reads the labels of your app language and English. Another alphabet needs its own reading data, downloaded once.",
+    "bodyVision": "The phone reads the labels of your app language and English. Pick the alphabet printed on the label.",
     "latin": "Latin",
     "cyrillic": "Cyrillic",
     "japanese": "Japanese",

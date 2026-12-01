@@ -41,15 +41,16 @@ Devices:
 ## Read from label (ADR-0009)
 
 The container has no Xcode and no camera: the Apple Vision plugin (`ios/App/App/LabelReaderPlugin.swift`)
-and the native downloads were written blind and must be checked here first. The web engine is
+and the Android downloads were written blind and must be checked here first. The iPhone never downloads
+the reading engine (owner decision, 1 Dec 2026). The web engine is
 covered end to end (`tests/e2e/label-ocr.spec.ts`).
 
 | # | Check | Real iPhone | De-Googled Android | Notes |
 |---|---|---|---|---|
-| L1 | The app builds with `LabelReaderPlugin.swift` (Xcode, iOS 15 target) and `npx cap sync` lists no new plugin; the Android APK contains no `public/ocr/` folder (`unzip -l app.apk \| grep ocr/`) | not yet run | not yet run | `scripts/strip-native-ocr.mjs` runs as `capacitor:copy:after` |
+| L1 | The app builds with `LabelReaderPlugin.swift` (Xcode, iOS 15 target); `npx cap sync` lists `@capacitor/file-transfer` for Android only; neither the IPA nor the APK contains a `public/ocr/` folder (`unzip -l app.apk \| grep ocr/`); `node scripts/check-android-deps.mjs` passes | not yet run | not yet run | `scripts/strip-native-ocr.mjs` runs as `capacitor:copy:after`; file-transfer from 1 Dec 2026 |
 | L2 | iPhone: "Read from label" opens the camera with no download screen; Vision reads a pt-PT or en label; the values and their outlines match the photo | not yet run | n/a | Vision, accurate level |
-| L3 | iPhone: `supportedRecognitionLanguages` on the oldest supported iOS; a Russian label falls back to the download screen (WASM engine) when `ru-RU` is missing | not yet run | n/a | |
-| L4 | Android: first tap shows the size, then progress; the files land in the app's data folder; airplane mode afterwards: reading still works | not yet run | not yet run | Downloads from app.myprepstock.com |
+| L3 | iPhone on iOS 15 (or the oldest available): a Russian or Japanese label ends on "The label could not be read" saying iOS 16 or later can read it, with "Type it instead"; no download screen ever appears. On iOS 16 or later: Russian, Japanese, Chinese and Polish labels are read by Vision | not yet run | n/a | Owner decision 1 Dec 2026: the iPhone never downloads the engine |
+| L4 | Android: first tap shows the size, then progress (the bar moves during a large file); the files land in the app's data folder; airplane mode afterwards: reading still works | n/a | not yet run | Downloads from app.myprepstock.com through `@capacitor/file-transfer` |
 | L5 | Android, airplane mode before the first download: the screen says it needs internet once and offers typing | n/a | not yet run | |
 | L6 | Android camera: preview, torch, shutter; the frame-guide crop keeps small print readable (a 400 g tin, a 1.5 L bottle) | not yet run | not yet run | |
 | L7 | Choose a photo (gallery) instead of the camera | not yet run | not yet run | |
@@ -58,8 +59,8 @@ covered end to end (`tests/e2e/label-ocr.spec.ts`).
 | L10 | Field test: 30 real label photos, `npm run field-test -- <folder> --lang <app language>`; target ≥ 80 % of fields | not yet run | not yet run | Owner's photos, not committed |
 | L11 | Android, a fresh install: the very first download ends in the camera, not in "Download failed" (`files/ocr/engine-…/` and `files/ocr/lang-…/` did not exist before) | n/a | not yet run | Review Dec 2026: the Android `downloadFile` does not create the folder; `assets.native.ts` now makes it first |
 | L12 | Android: the worker and the core start from the Capacitor file URL (`https://localhost/_capacitor_file_/…/ocr/…`): no MIME or CSP error in `chrome://inspect`, a reading returns values | n/a | not yet run | The worker gets no CSP from a file URL, so also do L13 |
-| L13 | Behind a logging proxy (or `adb logcat` with network tracing): the first download asks only `app.myprepstock.com/ocr/…`; a reading afterwards makes no request at all, in particular none to `cdn.jsdelivr.net` | not yet run (Cyrillic label) | not yet run | tesseract.js keeps CDN defaults in `worker.min.js`; all three paths are always given |
-| L14 | Download interrupted: airplane mode at about half, then the app sent to the background for a minute, then back online → "Try again" finishes with only the missing files; no `.part` file is left in `files/ocr/` | not yet run (Cyrillic label) | not yet run | |
+| L13 | Behind a logging proxy (or `adb logcat` with network tracing): the first download asks only `app.myprepstock.com/ocr/…`; a reading afterwards makes no request at all, in particular none to `cdn.jsdelivr.net`. iPhone: reading any label (also Cyrillic) makes no request at all | not yet run | not yet run | tesseract.js keeps CDN defaults in `worker.min.js`; all three paths are always given |
+| L14 | Download interrupted: airplane mode at about half, then the app sent to the background for a minute, then back online → "Try again" finishes with only the missing files; no `.part` file is left in `files/ocr/` | n/a | not yet run | |
 | L15 | Storage almost full (under 5 MB free): the download ends in "Download failed", the app stays usable, and it succeeds after space is freed | n/a | not yet run | |
 | L16 | Low-end Android (2 GB RAM): three readings in a row from the camera and one from a 12 MP or larger gallery photo; the WebView does not reload and the app does not close | n/a | not yet run | A picked photo is scaled to 12 MP at most; the camera asks for up to 3840×2160 |
 | L17 | A slow first reading (cold start right after the download): at 15 s the screen says it could not read, even if the engine is still starting; "Try again" then works | not yet run | not yet run | |

@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // LabelReaderService with mock parts: the files a reading needs and their download (progress, hash
-// check, offline, resume), Apple Vision through a mock of the iOS plugin, and the fall back to the
-// WebAssembly engine for a language Vision lacks on this iPhone.
+// check, offline, resume), and Apple Vision through a mock of the iOS plugin, which never falls
+// back to a download (a language Vision lacks ends as "could not read").
 import { describe, expect, it, vi } from 'vitest';
 import { downloadFiles, filesFor, servedSize, sha256Hex, type AssetStore, type FileOutcome } from './assets';
 import { createCacheStore, OCR_CACHE } from './assets.web';
 import { languagesFor, languagesForScript, visionLanguages } from '../../domain/labelLanguages';
 import type { OcrEngine } from './reader';
 import { createReaderService } from './ocrReader';
+import { createVisionReaderService } from './visionReader';
 import type { OcrAssets, OcrFile, ReaderImage } from './types';
 import { createVisionBridge, visionPage, type LabelReaderPlugin, type VisionResult } from './vision.ios';
 
@@ -181,58 +182,49 @@ describe('Apple Vision (iPhone) with a mock of the plugin', () => {
 
   it('reads on the device with Vision, nothing to download', async () => {
     const p = plugin(['en-US', 'pt-BR', 'fr-FR']);
-    const store = memoryStore();
-    const createWasmEngine = vi.fn(async () => wasmEngine());
-    const service = createReaderService({
-      assets: ASSETS,
-      store,
-      vision: createVisionBridge(async () => p),
-      createWasmEngine,
-      detectVariant: async () => 'simd',
-      isOnline: () => false,
-    });
+    const service = createVisionReaderService({ vision: createVisionBridge(async () => p) });
     expect(service.engine).toBe('vision');
     expect(await service.status(['por', 'eng'])).toEqual({ ready: true, downloadBytes: 0 });
     const out = await service.read(image, ['por', 'eng']);
     expect(out).toMatchObject({ ok: true, engine: 'vision' });
     expect(p.recognize).toHaveBeenCalledWith({ image: 'QUJD', languages: ['pt-BR', 'en-US'] });
-    expect(createWasmEngine).not.toHaveBeenCalled();
-    expect(store.fetched).toEqual([]);
   });
 
-  it('a language Vision lacks on this iPhone falls back to the WebAssembly engine', async () => {
-    const p = plugin(['en-US', 'fr-FR']);
-    const store = memoryStore();
-    const engine = wasmEngine();
-    const service = createReaderService({
-      assets: ASSETS,
-      store,
-      vision: createVisionBridge(async () => p),
-      createWasmEngine: async () => engine,
-      detectVariant: async () => 'simd',
-      isOnline: () => true,
-    });
-    expect((await service.status(['rus', 'eng'])).ready).toBe(false);
-    await service.download(['rus', 'eng'], () => undefined);
-    await expect(service.read(image, ['rus', 'eng'])).resolves.toMatchObject({ ok: true, engine: 'wasm' });
-    expect(engine.calls).toEqual([['rus', 'eng']]);
+  it('Polish reads with the English model', async () => {
+    const p = plugin(['en-US', 'de-DE']);
+    const service = createVisionReaderService({ vision: createVisionBridge(async () => p) });
+    await expect(service.read(image, ['pol', 'eng'])).resolves.toMatchObject({ ok: true, engine: 'vision' });
+    expect(p.recognize).toHaveBeenCalledWith({ image: 'QUJD', languages: ['en-US'] });
+  });
+
+  it('a language Vision lacks on this iOS: "could not read", never a download', async () => {
+    // iOS 15: no Russian, Japanese or Chinese.
+    const p = plugin(['en-US', 'fr-FR', 'it-IT', 'de-DE', 'es-ES', 'pt-BR']);
+    const service = createVisionReaderService({ vision: createVisionBridge(async () => p) });
+    expect(await service.status(['rus', 'eng'])).toEqual({ ready: true, downloadBytes: 0 });
+    const progress: unknown[] = [];
+    await expect(service.download(['rus', 'eng'], (x) => progress.push(x))).resolves.toBe('done');
+    expect(progress).toEqual([{ done: 0, total: 0 }]);
+    await expect(service.read(image, ['rus', 'eng'])).resolves.toEqual({ ok: false, error: 'unsupported' });
+    await expect(service.read(image, ['jpn', 'eng'])).resolves.toEqual({ ok: false, error: 'unsupported' });
     expect(p.recognize).not.toHaveBeenCalled();
   });
 
-  it('a plugin that cannot list its languages falls back too', async () => {
+  it('a plugin that cannot list its languages: the reader could not start', async () => {
     const p: LabelReaderPlugin = {
       supportedLanguages: async () => Promise.reject(new Error('not implemented')),
       recognize: async () => RESULT,
     };
-    const service = createReaderService({
-      assets: ASSETS,
-      store: memoryStore(),
-      vision: createVisionBridge(async () => p),
-      createWasmEngine: async () => wasmEngine(),
-      detectVariant: async () => 'simd',
-      isOnline: () => true,
-    });
-    expect((await service.status(['eng'])).ready).toBe(false);
+    const service = createVisionReaderService({ vision: createVisionBridge(async () => p) });
+    expect((await service.status(['eng'])).ready).toBe(true);
+    await expect(service.read(image, ['eng'])).resolves.toEqual({ ok: false, error: 'engineFailed' });
+  });
+
+  it('the iPhone module carries no WebAssembly reader', async () => {
+    const source: string = (await import('./visionReader.ts?raw')).default;
+    const imports = source.split('\n').filter((l) => /^import|import\(/.test(l)).join('\n');
+    expect(imports).toMatch(/vision\.ios/);
+    expect(imports).not.toMatch(/ocrReader|ocrEngine|tesseract|mp-ocr-assets|assets\.native|wasm-feature-detect/);
   });
 });
 

@@ -108,7 +108,8 @@
     "body": {
       "nothing": "No se encontró ningún valor de energía ni peso en esa foto. No ha cambiado nada y la foto ya se ha borrado.",
       "timeout": "La lectura tardó demasiado y se detuvo. No ha cambiado nada y la foto ya se ha borrado.",
-      "engine": "La lectura no pudo iniciarse en este teléfono. No ha cambiado nada y la foto ya se ha borrado."
+      "engine": "La lectura no pudo iniciarse en este teléfono. No ha cambiado nada y la foto ya se ha borrado.",
+      "language": "La versión de iOS de este iPhone no puede leer este alfabeto; iOS 16 o posterior sí puede. No ha cambiado nada y la foto ya se ha borrado."
     },
     "helpTitle": "Lo que suele ayudar",
     "closer": {
@@ -130,6 +131,7 @@
   "script": {
     "title": "¿Qué alfabeto tiene la etiqueta?",
     "body": "El teléfono lee etiquetas en el idioma de la app y en inglés. Otro alfabeto necesita sus propios datos de lectura, que se descargan una vez.",
+    "bodyVision": "El teléfono lee etiquetas en el idioma de la app y en inglés. Elige el alfabeto impreso en la etiqueta.",
     "latin": "Latino",
     "cyrillic": "Cirílico",
     "japanese": "Japonés",

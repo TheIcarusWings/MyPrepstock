@@ -108,7 +108,8 @@
     "body": {
       "nothing": "Não foi encontrado nenhum valor de energia nem peso nessa fotografia. Nada foi alterado e a fotografia já foi apagada.",
       "timeout": "A leitura demorou demasiado e foi parada. Nada foi alterado e a fotografia já foi apagada.",
-      "engine": "Não foi possível iniciar a leitura neste telemóvel. Nada foi alterado e a fotografia já foi apagada."
+      "engine": "Não foi possível iniciar a leitura neste telemóvel. Nada foi alterado e a fotografia já foi apagada.",
+      "language": "A versão do iOS deste iPhone não consegue ler este alfabeto; o iOS 16 ou posterior consegue. Nada foi alterado e a fotografia já foi apagada."
     },
     "helpTitle": "O que costuma ajudar",
     "closer": {
@@ -130,6 +131,7 @@
   "script": {
     "title": "Que alfabeto tem o rótulo?",
     "body": "O telemóvel lê rótulos na língua da aplicação e em inglês. Outro alfabeto precisa dos seus próprios dados de leitura, transferidos uma vez.",
+    "bodyVision": "O telemóvel lê rótulos na língua da aplicação e em inglês. Escolha o alfabeto impresso no rótulo.",
     "latin": "Latino",
     "cyrillic": "Cirílico",
     "japanese": "Japonês",
