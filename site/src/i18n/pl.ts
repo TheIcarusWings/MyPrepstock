@@ -383,7 +383,7 @@ const pl: typeof en = {
 
   legal: {
     updated: 'Ostatnia aktualizacja',
-    updatedDate: '27 listopada 2026',
+    updatedDate: '1 grudnia 2026',
     draft: 'Wersja robocza: ta polityka musi zostać sprawdzona przez właściciela projektu przed premierą.',
     back: 'Wróć do strony głównej',
   },
@@ -427,7 +427,7 @@ const pl: typeof en = {
           `Poza wczytywaniem własnych plików aplikacji webowej (zobacz „Aplikacja webowa” poniżej) to jedyne zapytanie sieciowe, jakie wykonuje aplikacja. Gdy zeskanujesz kod kreskowy, którego aplikacja jeszcze nie widziała, pyta <a href="${OFF}" rel="noopener">Open Food Facts</a> o nazwę produktu. To zapytanie zawiera numer kodu kreskowego, język, nazwę i wersję aplikacji oraz listę żądanych danych produktu (w aplikacjach na telefon nazwa i wersja są w identyfikatorze, który podaje też ogólny adres kontaktowy). Jak każde zapytanie internetowe, Twój adres IP i zwykłe dane techniczne docierają do ich serwerów; w aplikacji webowej obejmują one identyfikator Twojej przeglądarki i preferowane języki. Nie zawiera niczego o Twoim gospodarstwie domowym ani Twoim spisie.`,
           'Wyniki są zapisywane na Twoim urządzeniu, więc ten sam produkt nie jest wyszukiwany ponownie przez miesiące: kod kreskowy, którego Open Food Facts nie znał, jest sprawdzany znowu po 30 dniach, a znany produkt jest odświeżany, gdy zapisane dane mają 180 dni.',
           'Możesz wyłączyć wyszukiwanie produktów w ustawieniach aplikacji. Skanowanie nadal działa, a nowe produkty nazywasz ręcznie.',
-          '<strong>Aplikacja webowa.</strong> Jeśli używasz MyPrepstock w przeglądarce, jej pliki są wczytywane z app.myprepstock.com, hostowanej przez Vercel Inc. Jak każdy dostawca hostingu, Vercel otrzymuje dane techniczne tych zapytań, takie jak Twój adres IP, typ przeglądarki i godzina, oraz przechowuje logi serwera ze względów bezpieczeństwa i niezawodności. Twojego spisu nigdy w nich nie ma. Poza tym aplikacje na telefon nie wczytują niczego z Vercel. Jedynym wyjątkiem są dane do „Odczytaj etykietę”: na Androidzie, a na iPhonie dla języka etykiety, którego nie zna wbudowany czytnik, pobierają się raz z app.myprepstock.com przy pierwszym odczycie etykiety. To pobranie jest zwykłym żądaniem plików i nie wysyła nic o Tobie ani o Twoich zapasach.',
+          '<strong>Aplikacja webowa.</strong> Jeśli używasz MyPrepstock w przeglądarce, jej pliki są wczytywane z app.myprepstock.com, udostępnianej przez naszego dostawcę hostingu. Jak każdy dostawca hostingu, otrzymuje on dane techniczne tych zapytań, takie jak Twój adres IP, typ przeglądarki i godzina, oraz przechowuje logi serwera ze względów bezpieczeństwa i niezawodności. Twojego spisu nigdy w nich nie ma. Poza tym aplikacje na telefon nie wczytują stamtąd niczego. Jedynym wyjątkiem są dane do „Odczytaj etykietę”: na Androidzie, a na iPhonie dla języka etykiety, którego nie zna wbudowany czytnik, pobierają się raz z app.myprepstock.com przy pierwszym odczycie etykiety. To pobranie jest zwykłym żądaniem plików i nie wysyła nic o Tobie ani o Twoich zapasach.',
           'Open Food Facts to niezależny projekt non-profit. Sposób, w jaki obsługuje zapytania, opisuje jego <a href="https://world.openfoodfacts.org/privacy" rel="noopener">polityka prywatności</a>.',
         ],
       },
@@ -442,7 +442,7 @@ const pl: typeof en = {
         p: [
           '<strong>Bez plików cookie, bez analityki.</strong> myprepstock.com nie ustawia plików cookie, nie używa analityki i nie ładuje niczego od osób trzecich. Czcionki i skrypty są serwowane z tej strony.',
           '<strong>Twój wybór motywu.</strong> Jeśli używasz przełącznika jasny/ciemny, Twój wybór jest zapamiętywany w lokalnej pamięci przeglądarki. Nigdy nie opuszcza Twojej przeglądarki.',
-          '<strong>Hosting.</strong> Stronę hostuje Vercel Inc. Jak każdy hosting, Vercel przetwarza dane techniczne potrzebne do dostarczenia stron, takie jak Twój adres IP, typ przeglądarki i czas zapytania, oraz przechowuje logi serwera ze względów bezpieczeństwa i niezawodności. Zobacz <a href="https://vercel.com/legal/privacy-policy" rel="noopener">politykę prywatności Vercel</a>.',
+          '<strong>Hosting.</strong> Stronę udostępnia dostawca hostingu. Jak każdy hosting, przetwarza on dane techniczne potrzebne do dostarczenia stron, takie jak Twój adres IP, typ przeglądarki i czas zapytania, oraz przechowuje logi serwera ze względów bezpieczeństwa i niezawodności.',
           '<strong>Linki.</strong> Linki do Open Food Facts, tekstu licencji i sklepów z aplikacjami prowadzą do stron z własnymi politykami.',
         ],
       },
@@ -455,13 +455,13 @@ const pl: typeof en = {
       {
         h: 'Twoje prawa',
         p: [
-          'Na mocy RODO masz prawo dostępu do danych osobowych, ich sprostowania lub usunięcia, ograniczenia ich przetwarzania lub sprzeciwu wobec niego oraz wniesienia skargi do organu ochrony danych (w Portugalii jest to CNPD). Ponieważ Twój spis nigdy nie opuszcza Twojego urządzenia, kontrolujesz go bezpośrednio: usunięcie aplikacji lub jej danych usuwa wszystko. W sprawie danych przechowywanych przez Vercel lub Open Food Facts możesz skontaktować się z nimi lub z nami pod powyższym adresem.',
+          'Na mocy RODO masz prawo dostępu do danych osobowych, ich sprostowania lub usunięcia, ograniczenia ich przetwarzania lub sprzeciwu wobec niego oraz wniesienia skargi do organu ochrony danych (w Portugalii jest to CNPD). Ponieważ Twój spis nigdy nie opuszcza Twojego urządzenia, kontrolujesz go bezpośrednio: usunięcie aplikacji lub jej danych usuwa wszystko. W sprawie danych przechowywanych przez naszego dostawcę hostingu lub Open Food Facts możesz skontaktować się z nimi lub z nami pod powyższym adresem.',
         ],
       },
       {
         h: 'Zmiany',
         p: [
-          'Jeśli aplikacja w przyszłości zyska opcjonalną funkcję synchronizacji lub kopii zapasowej, będzie ona dobrowolna, a ta polityka zostanie zaktualizowana przed jej wydaniem. Historia tej strony będzie publiczna w repozytorium projektu po opublikowaniu kodu.',
+          'Planowana jest opcjonalna, płatna synchronizacja; ta polityka zostanie zaktualizowana przed jej uruchomieniem. Historia tej strony będzie publiczna w repozytorium projektu po opublikowaniu kodu.',
         ],
       },
     ],

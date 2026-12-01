@@ -396,7 +396,7 @@ const fr: typeof en = typo({
 
   legal: {
     updated: 'Dernière mise à jour',
-    updatedDate: '27 novembre 2026',
+    updatedDate: '1 décembre 2026',
     draft: 'Brouillon : cette politique doit être relue par le responsable du projet avant le lancement.',
     back: 'Retour à l’accueil',
   },
@@ -440,7 +440,7 @@ const fr: typeof en = typo({
           `Hormis le chargement des fichiers de l’application web elle-même (voir « L’application web » ci-dessous), c’est la seule requête réseau que fait l’application. Lorsque vous scannez un code-barres que l’application n’a pas encore vu, elle demande à <a href="${OFF}" rel="noopener">Open Food Facts</a> le nom du produit. Cette requête contient le numéro du code-barres, la langue, le nom et la version de l’application et la liste des informations produit demandées (dans les applications pour téléphone, le nom et la version figurent dans un identifiant qui indique aussi une adresse de contact générique). Comme toute requête internet, votre adresse IP et les données techniques habituelles parviennent à leurs serveurs ; dans l’application web, elles comprennent l’identifiant de votre navigateur et vos langues préférées. Elle ne contient rien sur votre foyer ou votre inventaire.`,
           'Les résultats sont enregistrés sur votre appareil, de sorte que le même produit n’est pas recherché à nouveau pendant des mois : un code-barres qu’Open Food Facts ne connaissait pas est réessayé après 30 jours, et un produit connu est actualisé quand ses informations enregistrées ont 180 jours.',
           'Vous pouvez désactiver la recherche de produits dans les réglages de l’application. Le scan fonctionne toujours, et vous nommez les nouveaux produits à la main.',
-          '<strong>L’application web.</strong> Si vous utilisez MyPrepstock dans un navigateur, ses fichiers sont chargés depuis app.myprepstock.com, hébergé par Vercel Inc. Comme tout hébergeur, Vercel reçoit les données techniques de ces requêtes, comme votre adresse IP, le type de navigateur et l’heure, et conserve des journaux serveur pour la sécurité et la fiabilité. Votre inventaire n’y figure jamais. Les applications pour téléphone ne chargent rien d’autre depuis Vercel. Seule exception : les données de lecture de « Lire l’étiquette ». Sur Android, et sur un iPhone pour une langue d’étiquette que son lecteur intégré ne connaît pas, elles sont téléchargées une fois depuis app.myprepstock.com la première fois que vous lisez une étiquette. Ce téléchargement est une simple demande de fichiers et n’envoie rien sur vous ni sur votre inventaire.',
+          '<strong>L’application web.</strong> Si vous utilisez MyPrepstock dans un navigateur, ses fichiers sont chargés depuis app.myprepstock.com, servi par notre hébergeur web. Comme tout hébergeur, il reçoit les données techniques de ces requêtes, comme votre adresse IP, le type de navigateur et l’heure, et conserve des journaux serveur pour la sécurité et la fiabilité. Votre inventaire n’y figure jamais. Les applications pour téléphone ne chargent rien d’autre depuis celui-ci. Seule exception : les données de lecture de « Lire l’étiquette ». Sur Android, et sur un iPhone pour une langue d’étiquette que son lecteur intégré ne connaît pas, elles sont téléchargées une fois depuis app.myprepstock.com la première fois que vous lisez une étiquette. Ce téléchargement est une simple demande de fichiers et n’envoie rien sur vous ni sur votre inventaire.',
           'Open Food Facts est un projet indépendant à but non lucratif. Sa façon de traiter les requêtes est décrite dans sa <a href="https://world.openfoodfacts.org/privacy" rel="noopener">politique de confidentialité</a>.',
         ],
       },
@@ -455,7 +455,7 @@ const fr: typeof en = typo({
         p: [
           '<strong>Pas de cookies, pas d’analyse.</strong> myprepstock.com ne dépose pas de cookies, n’utilise pas d’analyse et ne charge rien de tiers. Les polices et les scripts sont servis depuis ce site.',
           '<strong>Votre choix de thème.</strong> Si vous utilisez l’interrupteur clair/sombre, votre choix est mémorisé dans le stockage local de votre navigateur. Il ne quitte jamais votre navigateur.',
-          '<strong>Hébergement.</strong> Le site est hébergé par Vercel Inc. Comme tout hébergeur, Vercel traite les données techniques nécessaires pour fournir les pages, comme votre adresse IP, le type de navigateur et l’heure de la requête, et conserve des journaux de serveur pour la sécurité et la fiabilité. Voir <a href="https://vercel.com/legal/privacy-policy" rel="noopener">la politique de confidentialité de Vercel</a>.',
+          '<strong>Hébergement.</strong> Le site est servi par un hébergeur web. Comme tout hébergeur, il traite les données techniques nécessaires pour fournir les pages, comme votre adresse IP, le type de navigateur et l’heure de la requête, et conserve des journaux de serveur pour la sécurité et la fiabilité.',
           '<strong>Liens.</strong> Les liens vers Open Food Facts, le texte de la licence et les boutiques d’applications vous mènent vers des sites qui ont leurs propres politiques.',
         ],
       },
@@ -468,13 +468,13 @@ const fr: typeof en = typo({
       {
         h: 'Vos droits',
         p: [
-          'En vertu du RGPD, vous avez le droit d’accéder à vos données personnelles, de les rectifier ou de les effacer, de limiter leur traitement ou de vous y opposer, et de déposer une plainte auprès de votre autorité de protection des données (au Portugal, la CNPD). Comme votre inventaire ne quitte jamais votre appareil, vous le contrôlez directement : supprimer l’application, ou effacer ses données, supprime tout. Pour les données détenues par Vercel ou Open Food Facts, vous pouvez les contacter ou nous contacter à l’adresse ci-dessus.',
+          'En vertu du RGPD, vous avez le droit d’accéder à vos données personnelles, de les rectifier ou de les effacer, de limiter leur traitement ou de vous y opposer, et de déposer une plainte auprès de votre autorité de protection des données (au Portugal, la CNPD). Comme votre inventaire ne quitte jamais votre appareil, vous le contrôlez directement : supprimer l’application, ou effacer ses données, supprime tout. Pour les données détenues par notre hébergeur ou Open Food Facts, vous pouvez les contacter ou nous contacter à l’adresse ci-dessus.',
         ],
       },
       {
         h: 'Modifications',
         p: [
-          'Si l’application reçoit à l’avenir une fonction facultative de synchronisation ou de sauvegarde, elle sera sur option et cette politique sera mise à jour avant sa sortie. L’historique de cette page sera public dans le dépôt du projet une fois le code publié.',
+          'Une synchronisation facultative et payante est prévue ; cette politique sera mise à jour avant son lancement. L’historique de cette page sera public dans le dépôt du projet une fois le code publié.',
         ],
       },
     ],

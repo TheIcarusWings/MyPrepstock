@@ -1,0 +1,23 @@
+App icon photograph: generated third-party asset (not GPL)
+==========================================================
+
+Files: the picture embedded in icon.svg, icon-tile.svg, icon-dark.svg, icon-foreground.svg,
+icon-maskable.svg, mark.svg and mark-dark.svg in this folder, in selfhost/assets/icon.svg and
+icon-512.png, and every icon and splash file generated from them (scripts/gen-icons.mjs).
+
+The picture is NOT covered by the GPL-3.0-only licence of the code around it. It is an AI-generated
+image; an image generator's output cannot be licensed like the source code, so it is recorded here as
+a generated third-party asset. The SVG wrappers, the scripts and the drawn one-colour mark
+(icon-monochrome.svg, icon-tinted.svg, notification.svg) are GPL-3.0-only.
+
+Original  docs/site/gear-originals/tins.png (1024 x 1024), used whole or cut out from its backdrop
+          (scripts/gen-icon-sources.py; rembg, model isnet-general-use; build-time only).
+Tool      Grok CLI (Grok Build 1.0.70), `image_gen` tool. The CLI did not report the image model.
+Date      Generated on 2026-11-25. Chosen as the app icon by the owner on 2026-12-01.
+Prompt    docs/site/gear-originals/SOURCES.md.
+Terms     The owner confirmed on 2026-11-25 that the image tool's terms allow commercial use of its
+          output. The image is used under those terms.
+Content   Checked for logos, brand labels, readable text and people: none.
+
+No new image was generated for the icon. It is listed for the people using the app with the other
+photographs: Settings > About > Third-party licences (scripts/licenses.mjs).

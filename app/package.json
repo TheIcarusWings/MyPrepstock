@@ -26,6 +26,7 @@
     "test:e2e": "playwright test --trace off",
     "budget": "node scripts/check-budget.mjs",
     "screenshots": "node scripts/screenshots.mjs",
+    "gen:icon-sources": "python3 scripts/gen-icon-sources.py",
     "gen:icons": "node scripts/gen-icons.mjs",
     "check:icons": "node scripts/check-adaptive-icon.mjs",
     "store:screenshots": "node scripts/store-screenshots.mjs && node scripts/store-review-sheet.mjs",

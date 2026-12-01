@@ -11,8 +11,14 @@ DODAWAJ ZAPASY SZYBKO
 • Zeskanuj kod kreskowy opakowania aparatem albo wpisz numer.
 • Produkty, które już skanowałeś, uzupełniają się z telefonu, nawet offline.
 • Przy nowym kodzie aplikacja może wyszukać nazwę produktu w Open Food Facts, wolnej i otwartej bazie danych. Możesz to wyłączyć w Ustawieniach.
-• Zapisuj kilka partii tego samego produktu z różnymi terminami ważności, w miejscach, gdzie je przechowujesz.
+• Zapisuj kilka partii tego samego produktu z różnymi terminami ważności, w miejscach, gdzie je przechowujesz. Dodaj wszystkie daty w jednym kroku.
+• Dodawaj podstawowe rzeczy z gotowej listy i zobacz, czego jeszcze brakuje.
+• Aplikacja prosi o sprawdzenie rozmiaru i wartości energetycznej produktu z etykietą, bo dane z kodu kreskowego nie zawsze są trafne. Możesz je odczytać aparatem: zdjęcie jest odczytywane na Twoim telefonie i nie jest zapisywane.
 • Pojemniki z wodą, które napełniasz samodzielnie, mają własne daty wymiany.
+
+PLECAK EWAKUACYJNY I ZESTAW DO SAMOCHODU
+• Przygotuj plecak ewakuacyjny lub zestaw do samochodu z własnym celem w godzinach. Pulpit przełącza się między domem a plecakiem.
+• Zobacz, jak gotowy jest każdy plecak, wraz z szacunkową wagą.
 
 ROTUJ PRZED UPŁYWEM TERMINU
 • Lista Terminy ważności pokazuje, co się zbliża, a przy zużyciu produktu najpierw schodzi najstarsza partia.
@@ -25,7 +31,7 @@ TWOJE DANE, TWÓJ PLIK
 
 PRYWATNA Z ZAŁOŻENIA
 • Bez konta, bez reklam, bez analityki, bez śledzenia.
-• Jedyne zapytanie, jakie wysyła aplikacja, to wyszukanie produktu w Open Food Facts, i to tylko gdy ta opcja jest włączona: numer kodu kreskowego, język, nazwa i wersja aplikacji oraz zwykłe dane techniczne zapytania sieciowego. Nigdy Twoje zapasy.
+• Aplikacja wysyła tylko dwa rodzaje zapytań. Wyszukanie produktu w Open Food Facts, i to tylko gdy ta opcja jest włączona: numer kodu kreskowego, język, nazwa i wersja aplikacji oraz zwykłe dane techniczne zapytania sieciowego. Oraz, by czytać etykiety w niektórych językach, jednorazowe pobranie danych do odczytu: zwykły plik, który nic o Tobie nie wysyła. Nigdy Twoje zapasy.
 
 Dostępna po angielsku, portugalsku (Portugalia), hiszpańsku, francusku, niemiecku, włosku, polsku, rosyjsku, japońsku i chińsku uproszczonym. Tłumaczenia inne niż angielskie i portugalskie nie zostały jeszcze sprawdzone przez rodzimych użytkowników języka; poprawki są mile widziane.
 

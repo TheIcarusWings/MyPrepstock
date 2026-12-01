@@ -11,8 +11,14 @@ ADD SUPPLIES QUICKLY
 • Scan the barcode on a pack with the camera, or type the number.
 • Products you have scanned before fill in from your phone, even offline.
 • For a new barcode, the app can look up the product name in Open Food Facts, a free and open database. You can switch this off in Settings.
-• Keep several batches of the same product with different expiry dates, in the places where you store them.
+• Keep several batches of the same product with different expiry dates, in the places where you store them. Add all the dates in one step.
+• Add the essentials from a ready-made checklist and see what is still missing.
+• The app asks you to check a product's size and energy against its label, because barcode data is not always right. You can read them with the camera: the photo is read on your phone and is not saved.
 • Water containers you fill yourself get their own refill dates.
+
+GO-BAG AND CAR KIT
+• Set up a go-bag, or a car kit, with its own target in hours. The dashboard switches between home and bag.
+• See how ready each bag is, and an estimate of its weight.
 
 ROTATE BEFORE IT EXPIRES
 • The Expiring list shows what is coming up, and using an item takes the oldest batch first.
@@ -25,7 +31,7 @@ YOUR DATA, YOUR FILE
 
 PRIVATE BY DESIGN
 • No account, no ads, no analytics, no tracking.
-• The only request the app makes is a product lookup on Open Food Facts, and only while it is switched on: the barcode number, the app's language, name and version, and the usual technical data of a web request. Never your inventory.
+• The app makes only two kinds of request. A product lookup on Open Food Facts, only while it is switched on: the barcode number, the app's language, name and version, and the usual technical data of a web request. And, for reading labels in some languages, a one-time download of reading data: a plain file that sends nothing about you. Never your inventory.
 
 Available in English, Portuguese (Portugal), Spanish, French, German, Italian, Polish, Russian, Japanese and Simplified Chinese. The translations other than English and Portuguese have not been reviewed by native speakers yet; corrections are welcome.
 

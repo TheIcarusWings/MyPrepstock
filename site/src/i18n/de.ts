@@ -383,7 +383,7 @@ const de: typeof en = {
 
   legal: {
     updated: 'Zuletzt aktualisiert',
-    updatedDate: '27. November 2026',
+    updatedDate: '1. Dezember 2026',
     draft: 'Entwurf: Diese Erklärung muss vor dem Start vom Projektinhaber geprüft werden.',
     back: 'Zurück zur Startseite',
   },
@@ -427,7 +427,7 @@ const de: typeof en = {
           `Abgesehen vom Laden der eigenen Dateien der Web-App (siehe „Die Web-App“ unten) ist das die einzige Netzwerkanfrage, die die App stellt. Wenn du einen Barcode scannst, den die App noch nicht kennt, fragt sie <a href="${OFF}" rel="noopener">Open Food Facts</a> nach dem Namen des Produkts. Diese Anfrage enthält die Barcode-Nummer, Sprache, Name und Version der App und die Liste der gewünschten Produktangaben (in den Telefon-Apps stehen Name und Version in einer Kennung, die auch eine allgemeine Kontaktadresse nennt). Wie bei jeder Internetanfrage erreichen deine IP-Adresse und die üblichen technischen Daten deren Server; in der Web-App gehören dazu die Kennung deines Browsers und deine bevorzugten Sprachen. Sie enthält nichts über deinen Haushalt oder dein Inventar.`,
           'Ergebnisse werden auf deinem Gerät gespeichert, daher wird dasselbe Produkt monatelang nicht erneut gesucht: Ein Barcode, den Open Food Facts nicht kannte, wird nach 30 Tagen erneut versucht, und ein bekanntes Produkt wird aktualisiert, wenn seine gespeicherten Angaben 180 Tage alt sind.',
           'Du kannst die Produktsuche in den Einstellungen der App ausschalten. Das Scannen funktioniert weiterhin, und neue Produkte benennst du von Hand.',
-          '<strong>Die Web-App.</strong> Wenn du MyPrepstock im Browser nutzt, werden ihre Dateien von app.myprepstock.com geladen, das bei Vercel Inc. gehostet wird. Wie jeder Webhoster erhält Vercel die technischen Daten dieser Anfragen, etwa deine IP-Adresse, den Browsertyp und die Uhrzeit, und speichert Serverprotokolle für Sicherheit und Zuverlässigkeit. Dein Inventar ist nie darin enthalten. Sonst laden die Telefon-Apps nichts von Vercel. Die einzige Ausnahme sind die Lesedaten für „Etikett lesen“: Auf Android, und auf einem iPhone für eine Etikettsprache, die sein eingebauter Leser nicht kennt, werden sie beim ersten Lesen eines Etiketts einmal von app.myprepstock.com heruntergeladen. Dieser Download ist eine einfache Dateianfrage und sendet nichts über dich oder deinen Vorrat.',
+          '<strong>Die Web-App.</strong> Wenn du MyPrepstock im Browser nutzt, werden ihre Dateien von app.myprepstock.com geladen, das von unserem Hosting-Anbieter ausgeliefert wird. Wie jeder Webhoster erhält der Anbieter die technischen Daten dieser Anfragen, etwa deine IP-Adresse, den Browsertyp und die Uhrzeit, und speichert Serverprotokolle für Sicherheit und Zuverlässigkeit. Dein Inventar ist nie darin enthalten. Sonst laden die Telefon-Apps nichts von dort. Die einzige Ausnahme sind die Lesedaten für „Etikett lesen“: Auf Android, und auf einem iPhone für eine Etikettsprache, die sein eingebauter Leser nicht kennt, werden sie beim ersten Lesen eines Etiketts einmal von app.myprepstock.com heruntergeladen. Dieser Download ist eine einfache Dateianfrage und sendet nichts über dich oder deinen Vorrat.',
           'Open Food Facts ist ein unabhängiges, gemeinnütziges Projekt. Der Umgang mit Anfragen ist in seiner <a href="https://world.openfoodfacts.org/privacy" rel="noopener">Datenschutzerklärung</a> beschrieben.',
         ],
       },
@@ -442,7 +442,7 @@ const de: typeof en = {
         p: [
           '<strong>Keine Cookies, keine Analyse.</strong> myprepstock.com setzt keine Cookies, nutzt keine Analyse und lädt nichts von Dritten. Schriften und Skripte werden von dieser Website ausgeliefert.',
           '<strong>Deine Designwahl.</strong> Wenn du den Hell/Dunkel-Schalter nutzt, wird deine Wahl im lokalen Speicher deines Browsers gemerkt. Sie verlässt nie deinen Browser.',
-          '<strong>Hosting.</strong> Die Website wird von Vercel Inc. gehostet. Wie jeder Webhoster verarbeitet Vercel technische Daten, die zum Ausliefern der Seiten nötig sind, etwa deine IP-Adresse, den Browsertyp und den Zeitpunkt der Anfrage, und führt Server-Logs für Sicherheit und Zuverlässigkeit. Siehe <a href="https://vercel.com/legal/privacy-policy" rel="noopener">die Datenschutzerklärung von Vercel</a>.',
+          '<strong>Hosting.</strong> Die Website wird von einem Hosting-Anbieter ausgeliefert. Wie jeder Webhoster verarbeitet er technische Daten, die zum Ausliefern der Seiten nötig sind, etwa deine IP-Adresse, den Browsertyp und den Zeitpunkt der Anfrage, und führt Server-Logs für Sicherheit und Zuverlässigkeit.',
           '<strong>Links.</strong> Links zu Open Food Facts, zum Lizenztext und zu den App-Stores führen dich zu Websites mit eigenen Richtlinien.',
         ],
       },
@@ -455,13 +455,13 @@ const de: typeof en = {
       {
         h: 'Deine Rechte',
         p: [
-          'Nach der DSGVO hast du das Recht, auf personenbezogene Daten zuzugreifen, sie zu berichtigen oder zu löschen, ihre Verarbeitung einzuschränken oder ihr zu widersprechen und dich bei deiner Datenschutzbehörde zu beschweren (in Portugal bei der CNPD). Weil dein Inventar dein Gerät nie verlässt, hast du es direkt unter Kontrolle: Das Löschen der App oder ihrer Daten entfernt alles. Für Daten, die Vercel oder Open Food Facts hält, kannst du sie oder uns unter der obigen Adresse kontaktieren.',
+          'Nach der DSGVO hast du das Recht, auf personenbezogene Daten zuzugreifen, sie zu berichtigen oder zu löschen, ihre Verarbeitung einzuschränken oder ihr zu widersprechen und dich bei deiner Datenschutzbehörde zu beschweren (in Portugal bei der CNPD). Weil dein Inventar dein Gerät nie verlässt, hast du es direkt unter Kontrolle: Das Löschen der App oder ihrer Daten entfernt alles. Für Daten, die unser Hosting-Anbieter oder Open Food Facts hält, kannst du sie oder uns unter der obigen Adresse kontaktieren.',
         ],
       },
       {
         h: 'Änderungen',
         p: [
-          'Wenn die App künftig eine optionale Sync- oder Backup-Funktion erhält, wird sie freiwillig sein, und diese Erklärung wird vor der Auslieferung aktualisiert. Der Verlauf dieser Seite wird öffentlich im Repository des Projekts einsehbar sein, sobald der Code veröffentlicht ist.',
+          'Eine optionale, kostenpflichtige Synchronisierung ist geplant; diese Erklärung wird vor ihrem Start aktualisiert. Der Verlauf dieser Seite wird öffentlich im Repository des Projekts einsehbar sein, sobald der Code veröffentlicht ist.',
         ],
       },
     ],

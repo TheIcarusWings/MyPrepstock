@@ -11,8 +11,14 @@ AGGIUNGI LE SCORTE IN FRETTA
 • Scansiona il codice a barre di una confezione con la fotocamera, oppure digita il numero.
 • I prodotti che hai già scansionato si compilano dal tuo telefono, anche offline.
 • Per un codice a barre nuovo, l’app può cercare il nome del prodotto in Open Food Facts, un database libero e aperto. Puoi disattivarlo nelle Impostazioni.
-• Tieni più lotti dello stesso prodotto con scadenze diverse, nei posti in cui li conservi.
+• Tieni più lotti dello stesso prodotto con scadenze diverse, nei posti in cui li conservi. Aggiungi tutte le date in un solo passaggio.
+• Aggiungi gli elementi essenziali da una lista già pronta e vedi cosa manca ancora.
+• L’app ti chiede di controllare dimensione ed energia di un prodotto con l’etichetta, perché i dati del codice a barre non sono sempre corretti. Puoi leggerle con la fotocamera: la foto viene letta sul tuo telefono e non viene salvata.
 • I contenitori d’acqua che riempi tu hanno le loro date di ricambio.
+
+ZAINO DI EMERGENZA E KIT PER L’AUTO
+• Prepara uno zaino di emergenza, o un kit per l’auto, con un obiettivo in ore tutto suo. La panoramica passa da casa allo zaino.
+• Vedi quanto è pronto ogni zaino e una stima del suo peso.
 
 RUOTA PRIMA CHE SCADA
 • L’elenco Scadenze mostra cosa sta per scadere e, quando usi un articolo, si parte dal lotto più vecchio.
@@ -25,7 +31,7 @@ I TUOI DATI, IL TUO FILE
 
 PRIVATA PER SCELTA
 • Nessun account, nessuna pubblicità, nessuna analisi, nessun tracciamento.
-• L’unica richiesta che l’app fa è la ricerca di un prodotto su Open Food Facts, e solo finché è attiva: il numero del codice a barre, la lingua, il nome e la versione dell’app e i consueti dati tecnici di una richiesta web. Mai il tuo inventario.
+• L’app fa solo due tipi di richiesta. La ricerca di un prodotto su Open Food Facts, e solo finché è attiva: il numero del codice a barre, la lingua, il nome e la versione dell’app e i consueti dati tecnici di una richiesta web. E, per leggere le etichette in alcune lingue, un download unico dei dati di lettura: un semplice file che non invia nulla su di te. Mai il tuo inventario.
 
 Disponibile in inglese, portoghese (Portogallo), spagnolo, francese, tedesco, italiano, polacco, russo, giapponese e cinese semplificato. Le traduzioni diverse dall’inglese e dal portoghese non sono ancora state riviste da madrelingua; le correzioni sono benvenute.
 

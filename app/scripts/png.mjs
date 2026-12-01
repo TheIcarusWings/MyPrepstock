@@ -30,8 +30,8 @@ function chunk(type, data) {
 /**
  * Encodes RGBA pixels as a PNG. With `alpha: false` the alpha channel is dropped (App Store icons
  * and screenshots must not have one); the pixels are expected to be opaque already.
- * Each row uses the "up" filter when it is cheaper than no filter: flat artwork then deflates to
- * almost nothing.
+ * Each row uses whichever PNG filter leaves the smallest residue: flat artwork then deflates to
+ * almost nothing, and photographs (the app icon) come out smaller too.
  */
 export function encodePng({ width, height, data }, { alpha = true } = {}) {
   const channels = alpha ? 4 : 3;
@@ -39,7 +39,7 @@ export function encodePng({ width, height, data }, { alpha = true } = {}) {
   const raw = Buffer.alloc((stride + 1) * height);
   let previous = Buffer.alloc(stride);
   const row = Buffer.alloc(stride);
-  const up = Buffer.alloc(stride);
+  const candidates = Array.from({ length: 5 }, () => Buffer.alloc(stride));
   for (let y = 0; y < height; y++) {
     for (let x = 0; x < width; x++) {
       const s = (y * width + x) * 4;
@@ -49,17 +49,38 @@ export function encodePng({ width, height, data }, { alpha = true } = {}) {
       row[d + 2] = data[s + 2];
       if (alpha) row[d + 3] = data[s + 3];
     }
-    let sumNone = 0;
-    let sumUp = 0;
-    for (let i = 0; i < stride; i++) {
-      up[i] = (row[i] - previous[i]) & 0xff;
-      sumNone += row[i] < 128 ? row[i] : 256 - row[i];
-      sumUp += up[i] < 128 ? up[i] : 256 - up[i];
+    // Candidates: none, sub, up, average, Paeth (filter types 0 to 4).
+    let best = 0;
+    let bestSum = Infinity;
+    for (let type = 0; type < 5; type++) {
+      const out = candidates[type];
+      let sum = 0;
+      for (let i = 0; i < stride; i++) {
+        const left = i >= channels ? row[i - channels] : 0;
+        const above = previous[i];
+        const corner = i >= channels ? previous[i - channels] : 0;
+        const predicted =
+          type === 1
+            ? left
+            : type === 2
+              ? above
+              : type === 3
+                ? (left + above) >> 1
+                : type === 4
+                  ? paeth(left, above, corner)
+                  : 0;
+        const value = (row[i] - predicted) & 0xff;
+        out[i] = value;
+        sum += value < 128 ? value : 256 - value;
+      }
+      if (sum < bestSum) {
+        bestSum = sum;
+        best = type;
+      }
     }
     const offset = y * (stride + 1);
-    const useUp = sumUp < sumNone;
-    raw[offset] = useUp ? 2 : 0;
-    (useUp ? up : row).copy(raw, offset + 1);
+    raw[offset] = best;
+    candidates[best].copy(raw, offset + 1);
     previous = Buffer.from(row);
   }
   const header = Buffer.alloc(13);
