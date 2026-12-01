@@ -5,9 +5,9 @@
 // download reports progress on the plugin's `progress` event. The WebView's read-back of the file
 // is a fake `fetch`.
 import { describe, expect, it } from 'vitest';
-import { sha256Hex } from './assets';
+import { currentPaths, sha256Hex } from './assets';
 import { createFileStore, type FileStoreDeps } from './assets.native';
-import type { OcrFile } from './types';
+import type { OcrAssets, OcrFile } from './types';
 
 const BASE = '/data/user/0/app/files';
 const text = (s: string) => new TextEncoder().encode(s);
@@ -49,6 +49,14 @@ function androidLike(served: Record<string, Uint8Array>, options: { online?: boo
     },
     async deleteFile({ path }: { path: string }) {
       if (!files.delete(abs(path))) throw new Error('File does not exist');
+    },
+    async readdir({ path }: { path: string }) {
+      const target = abs(path);
+      if (!dirs.has(target)) throw new Error('Folder does not exist');
+      const entries: Array<{ name: string; type: 'file' | 'directory' }> = [];
+      for (const d of dirs) if (parent(d) === target) entries.push({ name: d.slice(target.length + 1), type: 'directory' });
+      for (const f of files.keys()) if (parent(f) === target) entries.push({ name: f.slice(target.length + 1), type: 'file' });
+      return { files: entries };
     },
     async rmdir({ path }: { path: string }) {
       const target = abs(path);
@@ -176,5 +184,37 @@ describe('the native file store (Android-like filesystem)', () => {
     const outcome = createFileStore(deps).fetchFile(f, () => stop.abort(), stop.signal);
     await expect(outcome).resolves.toBe('cancelled');
     expect(files.size).toBe(0);
+  });
+
+  it("after an app update, prunes the earlier version's folders and a stale .part, keeping this version's files", async () => {
+    const { deps, files, dirs } = androidLike({});
+    const put = (path: string) => {
+      const full = `${BASE}/ocr/${path}`;
+      for (let d = full.slice(0, full.lastIndexOf('/')); !dirs.has(d); d = d.slice(0, d.lastIndexOf('/'))) dirs.add(d);
+      files.set(full, text(path));
+    };
+    const f = (path: string): OcrFile => ({ path, bytes: 1, gz: 1, sha256: 'x' });
+    const assets: OcrAssets = {
+      versions: { tesseract: '7.0.0', core: '7.0.0', model: 'm' },
+      worker: f('engine-7/worker.min.js'),
+      cores: { relaxedsimd: [f('engine-7/r.js'), f('engine-7/r.wasm')], simd: [f('engine-7/s.js'), f('engine-7/s.wasm')], plain: [f('engine-7/p.js'), f('engine-7/p.wasm')] },
+      langs: Object.fromEntries(['eng', 'por', 'spa', 'fra', 'deu', 'ita', 'pol', 'rus', 'jpn', 'chi_sim'].map((l) => [l, f(`lang-4/${l}.traineddata.gz`)])) as OcrAssets['langs'],
+      langDir: 'lang-4',
+      engineDir: 'engine-7',
+    };
+    for (const p of ['engine-7/worker.min.js', 'engine-7/s.wasm', 'engine-7/s.wasm.part', 'lang-4/eng.traineddata.gz', 'engine-6/worker.min.js', 'engine-6/s.wasm', 'lang-3/eng.traineddata.gz']) put(p);
+    await expect(createFileStore(deps).prune(currentPaths(assets))).resolves.toBe(3);
+    expect([...files.keys()].sort()).toEqual([
+      `${BASE}/ocr/engine-7/s.wasm`,
+      `${BASE}/ocr/engine-7/worker.min.js`,
+      `${BASE}/ocr/lang-4/eng.traineddata.gz`,
+    ]);
+    expect(dirs.has(`${BASE}/ocr/engine-6`)).toBe(false);
+    expect(dirs.has(`${BASE}/ocr/lang-3`)).toBe(false);
+  });
+
+  it('pruning with no ocr folder yet removes nothing', async () => {
+    const { deps } = androidLike({});
+    await expect(createFileStore(deps).prune(new Set(['engine-7/worker.min.js']))).resolves.toBe(0);
   });
 });

@@ -3,7 +3,7 @@
 // check, offline, resume), and Apple Vision through a mock of the iOS plugin, which never falls
 // back to a download (a language Vision lacks ends as "could not read").
 import { describe, expect, it, vi } from 'vitest';
-import { downloadFiles, filesFor, servedSize, sha256Hex, type AssetStore, type FileOutcome } from './assets';
+import { currentPaths, downloadFiles, filesFor, servedSize, sha256Hex, type AssetStore, type FileOutcome } from './assets';
 import { createCacheStore, OCR_CACHE } from './assets.web';
 import { languagesFor, languagesForScript, visionLanguages } from '../../domain/labelLanguages';
 import type { OcrEngine } from './reader';
@@ -38,12 +38,21 @@ const ASSETS: OcrAssets = {
   engineDir: 'e',
 };
 
-function memoryStore(options: { fail?: string; offlineAt?: string } = {}) {
+function memoryStore(options: { fail?: string; offlineAt?: string; pruneGate?: Promise<void> } = {}) {
   const kept = new Set<string>();
   const fetched: string[] = [];
-  const store: AssetStore & { kept: Set<string>; fetched: string[] } = {
+  const pruned: string[][] = [];
+  const store: AssetStore & { kept: Set<string>; fetched: string[]; pruned: string[][] } = {
     kept,
     fetched,
+    pruned,
+    async prune(keep) {
+      await options.pruneGate;
+      const gone = [...kept].filter((p) => !keep.has(p));
+      for (const p of gone) kept.delete(p);
+      pruned.push(gone);
+      return gone.length;
+    },
     baseUrl: async () => 'https://app.test/ocr/',
     has: async (f) => kept.has(f.path),
     async fetchFile(f, onBytes): Promise<FileOutcome> {
@@ -155,6 +164,75 @@ describe('the files a reading needs and their download', () => {
   });
 });
 
+describe("after an app update: the earlier version's files are pruned", () => {
+  const service = (store: ReturnType<typeof memoryStore>, engine: OcrEngine = wasmEngine()) =>
+    createReaderService({ assets: ASSETS, store, createWasmEngine: async () => engine, detectVariant: async () => 'simd', isOnline: () => true });
+
+  it('every path of this version is kept, all variants and languages', () => {
+    const keep = currentPaths(ASSETS);
+    expect(keep.size).toBe(1 + 6 + 10);
+    expect(keep.has('e/r.wasm') && keep.has('l/chi_sim.traineddata.gz')).toBe(true);
+  });
+
+  it('lazily, once, after the first status check; current files stay', async () => {
+    const store = memoryStore();
+    store.kept.add('old-engine/worker.min.js');
+    store.kept.add('old-lang/eng.traineddata.gz');
+    const s = service(store);
+    expect(store.pruned).toEqual([]);
+    await s.download(['eng'], () => undefined);
+    expect(store.pruned).toEqual([]);
+    await s.status(['eng']);
+    await s.prune();
+    expect(store.pruned).toEqual([['old-engine/worker.min.js', 'old-lang/eng.traineddata.gz']]);
+    expect(store.kept).toEqual(new Set(['e/worker.min.js', 'e/s.js', 'e/s.wasm', 'l/eng.traineddata.gz']));
+    await s.status(['eng']);
+    await s.prune();
+    expect(store.pruned).toHaveLength(1);
+  });
+
+  it('never while a reading runs: it waits for the reading to end', async () => {
+    const store = memoryStore();
+    for (const p of ['e/worker.min.js', 'e/s.js', 'e/s.wasm', 'l/eng.traineddata.gz', 'old/x']) store.kept.add(p);
+    let finish: () => void = () => undefined;
+    let started: () => void = () => undefined;
+    const running = new Promise<void>((r) => (started = r));
+    const engine: OcrEngine = {
+      recognize: () =>
+        new Promise((resolve) => {
+          started();
+          finish = () => resolve({ width: 1, height: 1, lines: [] });
+        }),
+      terminate: async () => undefined,
+    };
+    const s = service(store, engine);
+    const reading = s.read(image, ['eng']);
+    await running;
+    await s.status(['eng']);
+    expect(store.pruned).toEqual([]);
+    finish();
+    await expect(reading).resolves.toMatchObject({ ok: true });
+    await vi.waitFor(() => expect(store.pruned).toEqual([['old/x']]));
+  });
+
+  it('a reading that starts while pruning waits for it', async () => {
+    let open: () => void = () => undefined;
+    const gate = new Promise<void>((r) => (open = r));
+    const store = memoryStore({ pruneGate: gate });
+    for (const p of ['e/worker.min.js', 'e/s.js', 'e/s.wasm', 'l/eng.traineddata.gz', 'old/x']) store.kept.add(p);
+    const engine = wasmEngine();
+    const s = service(store, engine);
+    await s.status(['eng']);
+    const reading = s.read(image, ['eng']);
+    await Promise.resolve();
+    expect(engine.calls).toEqual([]);
+    open();
+    await expect(reading).resolves.toMatchObject({ ok: true });
+    expect(store.pruned).toEqual([['old/x']]);
+    expect(engine.calls).toEqual([['eng']]);
+  });
+});
+
 describe('Apple Vision (iPhone) with a mock of the plugin', () => {
   const RESULT: VisionResult = {
     lines: [
@@ -234,7 +312,8 @@ describe('the PWA cache store', () => {
     const cache = {
       match: async (url: string) => entries.get(url)?.clone(),
       put: async (url: string, res: Response) => void entries.set(url, res),
-      delete: async (url: string) => entries.delete(url),
+      delete: async (key: string | Request) => entries.delete(typeof key === 'string' ? key : key.url),
+      keys: async () => [...entries.keys()].map((url) => new Request(url)),
     } as unknown as Cache;
     const deleted: string[] = [];
     const storage = {
@@ -247,6 +326,24 @@ describe('the PWA cache store', () => {
     } as unknown as CacheStorage;
     return { storage, entries, deleted };
   }
+
+  it("prunes an earlier version's engine and language files, never the reader's chunks", async () => {
+    const { storage, entries } = fakeCaches();
+    for (const url of [
+      'https://app.test/ocr/e/worker.min.js',
+      'https://app.test/ocr/l/eng.traineddata.gz',
+      'https://app.test/ocr/engine-6.0.0-core-6.0.0/worker.min.js',
+      'https://app.test/ocr/lang-old/eng.traineddata.gz',
+      'https://app.test/assets/ocrReader-abc123.js',
+    ]) entries.set(url, new Response('x'));
+    const store = createCacheStore({ origin: 'https://app.test', cachesImpl: storage });
+    await expect(store.prune(currentPaths(ASSETS))).resolves.toBe(2);
+    expect([...entries.keys()]).toEqual([
+      'https://app.test/ocr/e/worker.min.js',
+      'https://app.test/ocr/l/eng.traineddata.gz',
+      'https://app.test/assets/ocrReader-abc123.js',
+    ]);
+  });
 
   it('fetches from our own origin, checks the SHA-256 and keeps the file', async () => {
     const body = new TextEncoder().encode('worker code');

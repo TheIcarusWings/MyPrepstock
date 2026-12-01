@@ -105,6 +105,38 @@ export function createFileStore(deps: FileStoreDeps = {}): AssetStore {
         await handle.remove().catch(() => undefined);
       }
     },
+    async prune(keep) {
+      const { Filesystem, Directory } = await fs();
+      const list = async (path: string) => {
+        try {
+          return (await Filesystem.readdir({ path, directory: Directory.Data })).files;
+        } catch {
+          return [];
+        }
+      };
+      // The folders of this version (`engine-…`, `lang-…`); anything else under `ocr/` is old.
+      const folders = new Set([...keep].map((p) => p.slice(0, p.indexOf('/'))));
+      let removed = 0;
+      for (const entry of await list(DIR)) {
+        const path = `${DIR}/${entry.name}`;
+        if (entry.type === 'directory' && folders.has(entry.name)) {
+          // A current folder: drop only what this version does not list (a `.part` left behind).
+          for (const file of await list(path)) {
+            if (keep.has(`${entry.name}/${file.name}`)) continue;
+            const gone = file.type === 'directory'
+              ? Filesystem.rmdir({ path: `${path}/${file.name}`, directory: Directory.Data, recursive: true })
+              : Filesystem.deleteFile({ path: `${path}/${file.name}`, directory: Directory.Data });
+            if (await gone.then(() => true, () => false)) removed += 1;
+          }
+          continue;
+        }
+        const gone = entry.type === 'directory'
+          ? Filesystem.rmdir({ path, directory: Directory.Data, recursive: true })
+          : Filesystem.deleteFile({ path, directory: Directory.Data });
+        if (await gone.then(() => true, () => false)) removed += 1;
+      }
+      return removed;
+    },
     async clear() {
       const { Filesystem, Directory } = await fs();
       await Filesystem.rmdir({ path: DIR, directory: Directory.Data, recursive: true }).catch(() => undefined);

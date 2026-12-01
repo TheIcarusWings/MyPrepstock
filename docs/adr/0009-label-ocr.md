@@ -188,6 +188,12 @@ above, this section is the record.
   `virtual:mp-ocr-assets`; NOTICE and the Apache-2.0 text beside them). Versioned paths, so a native
   build asks for exactly the files it was built with; an engine upgrade must keep the old folder on
   the site for as long as older native builds are in use.
+- **After an app update** (owner decision, 1 Dec 2026) the device keeps only the files of the
+  current version: on the web the older `ocr/` entries of the `mp-ocr` cache are deleted (the
+  reader's own chunks there are left alone), on Android the older folders under
+  `Directory.Data/ocr/` and any file the current version does not list (a stale `.part`). It runs
+  lazily, once a session after the first status check of "Read from label", never while a reading
+  or a download runs; one that starts meanwhile waits for it (`ocrReader.ts`, `AssetStore.prune`).
 - **How Android finds the origin:** the web app's own origin, `OCR_ORIGIN` =
   https://app.myprepstock.com (a build may set `VITE_OCR_ORIGIN` for staging). The download runs in
   the `@capacitor/file-transfer` plugin (owner decision, 1 Dec 2026, replacing the deprecated
