@@ -270,6 +270,9 @@
       "listedAs": "listed as “{text}”"
     },
     "looksRight": "Looks right",
+    "readLabel": "Read from label",
+    "readUnavailable": "Reading labels needs a one-time download, and this phone is offline. Type the numbers for now.",
+    "readTypeInstead": "Type it instead",
     "skip": "Skip for now",
     "foot": "Tap a number to correct it. Your correction stays on this phone and is used the next time you scan this barcode.",
     "card": {

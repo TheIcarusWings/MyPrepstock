@@ -11,6 +11,7 @@ import {
   check,
   desktopChunks,
   initialScripts,
+  ocrEngineChunks,
   measure,
   precacheUrls,
 } from '../../scripts/check-budget.mjs';
@@ -101,6 +102,30 @@ describe('bundle budget', () => {
       fonts: 120 * 1024,
       precache: 4608 * 1024,
       desktopChunkGzip: 25 * 1024,
+      ocrEngineGzip: 1300 * 1024,
     });
+  });
+
+  it('measures the lazy OCR engine: API chunk, worker and the largest core build (ADR-0009)', () => {
+    expect(ocrEngineChunks(['ocrEngine-AbC_1.js', 'ocrReader-x.js', 'ocrEngine-a.css'])).toEqual(['ocrEngine-AbC_1.js']);
+    const dist = fakeDist({ jsBytes: 1000, fontBytes: 1000 });
+    const engine = join(dist, 'ocr', 'engine-7.0.0-core-7.0.0');
+    mkdirSync(engine, { recursive: true });
+    writeFileSync(join(dist, 'assets', 'ocrEngine-abc.js'), noise(10 * 1024));
+    writeFileSync(join(engine, 'worker.min.js'), noise(30 * 1024));
+    writeFileSync(join(engine, 'tesseract-core-simd-lstm.js'), noise(20 * 1024));
+    writeFileSync(join(engine, 'tesseract-core-simd-lstm.wasm'), noise(900 * 1024));
+    writeFileSync(join(engine, 'tesseract-core-lstm.js'), noise(20 * 1024));
+    writeFileSync(join(engine, 'tesseract-core-lstm.wasm'), noise(100 * 1024));
+    const m = measure(dist);
+    // Only the largest build counts: a device downloads one.
+    expect(m.ocrEngineGzip).toBeGreaterThan(955 * 1024);
+    expect(m.ocrEngineGzip).toBeLessThan(990 * 1024);
+    expect(check(dist).find((r) => r.name.startsWith('Lazy OCR engine'))?.ok).toBe(true);
+    writeFileSync(join(engine, 'tesseract-core-lstm.wasm'), noise(BUDGETS.ocrEngineGzip));
+    expect(check(dist).find((r) => r.name.startsWith('Lazy OCR engine'))?.ok).toBe(false);
+    // The engine is never part of the initial JS or the precache.
+    expect(measure(dist).initialJsGzip).toBeLessThan(2 * 1024);
+    expect(measure(dist).precacheEntries).toBe(4);
   });
 });

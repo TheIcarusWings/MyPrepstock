@@ -41,6 +41,8 @@ import type { OffHttp } from './off/types';
 import { createOffDataPorts } from './offPorts';
 import { createPdfService } from './pdf/service';
 import { createPurchasesService } from './purchases';
+import { createLabelCameraService, createLabelReader } from './labelReader';
+import type { LabelReaderService } from './labelReader/types';
 import type { PurchasesService } from './purchases/types';
 import type { ShareResult } from './platform/types';
 import type { BaseServices, Repositories, Services } from './types';
@@ -61,6 +63,8 @@ export interface StartServicesOptions {
   localTime?: LocalTime;
   /** Tests: the tip-jar service (the fake). */
   purchases?: PurchasesService;
+  /** Tests: the label reader (the fake). */
+  labelReader?: LabelReaderService;
   storage?: StorageManagerLike | null;
   /** Another tab opened a newer version of the database (this connection is closed). */
   onVersionChange?: () => void;
@@ -208,6 +212,8 @@ export async function startServices(
     notifications,
     pdf: createPdfService({ clock }),
     purchases: options.purchases ?? createPurchasesService(platform, options.fake),
+    labelReader: options.labelReader ?? createLabelReader(platform.platform, options.fake),
+    labelCamera: createLabelCameraService(options.fake),
   };
 
   return {

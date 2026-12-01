@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Stock movements: use (§8.5), remove a whole batch (use / replace / donate / discard), refill
-// (§8.8), move and edit a batch (§8.6 rule 7), the Expiring-list actions (§8.13) and Undo (§4.8).
+// (§8.8), delete an item, move and edit a batch (§8.6 rule 7), the Expiring-list actions (§8.13) and Undo (§4.8).
 // Each function is one read-write transaction; every batch it touches gets one StockEvent, and the
 // events of one action share a groupId, which is what Undo takes.
 import { addDays } from '../../domain/dates';
@@ -11,6 +11,8 @@ import {
   type ExpiryAnswer,
   type Id,
   type LocalDate,
+  type MetaValues,
+  type Product,
   type StockEvent,
   type StockEventType,
 } from '../../domain/types';
@@ -59,6 +61,39 @@ export async function removeBatch(batchId: Id, type: RemoveBatchType): Promise<I
     const groupId = nextId();
     const written = await saveBatch(b, 0);
     await writeEvent({ groupId, batch: written, type, quantityBefore: b.quantity, quantityDelta: -b.quantity });
+    return groupId;
+  });
+}
+
+/* ------------------------------------------------------------------ delete an item */
+
+/** How long an item deletion stays undoable on this device (the toast lasts seconds; this only prunes). */
+const DELETED_KEEP_MS = 24 * 3600 * 1000;
+
+/**
+ * Deletes an item: tombstones the product and every live batch in one transaction (the batches
+ * with quantity 0, §4.7, plus one `discard` event each, all in one group). Remembered label
+ * corrections are per barcode and stay. Returns the group Undo restores: `undo(groupId)` brings
+ * back the product and each batch exactly. A product with no live batch has no events; its group
+ * is remembered in `meta.deletedProducts`.
+ */
+export async function deleteProduct(productId: Id): Promise<Id> {
+  return runWrite(async () => {
+    const db = getDb();
+    const product = await db.products.get(productId);
+    if (!product || product.deletedAt !== null) throw new DataError('notFound', `products/${productId}`);
+    const groupId = nextId();
+    for (const b of await liveBatchesOf(productId)) {
+      const written = await saveBatch(b, 0);
+      await writeEvent({ groupId, batch: written, type: 'discard', quantityBefore: b.quantity, quantityDelta: -b.quantity });
+    }
+    const gone = await write('products', product, 'delete');
+    const now = Date.parse(getClock().now());
+    const kept: MetaValues['deletedProducts'] = {};
+    const previous = (await db.meta.get('deletedProducts'))?.value as MetaValues['deletedProducts'] | undefined;
+    for (const [id, entry] of Object.entries(previous ?? {})) if (now - Date.parse(entry.at) < DELETED_KEEP_MS) kept[id] = entry;
+    kept[groupId] = { productId, updatedAt: gone.updatedAt, at: getClock().now() };
+    await db.meta.put({ key: 'deletedProducts', value: kept });
     return groupId;
   });
 }
@@ -251,7 +286,24 @@ export async function undo(groupId: Id): Promise<UndoResult> {
   return runWrite(async () => {
     const db = getDb();
     const events = (await db.stockEvents.where('groupId').equals(groupId).toArray()).filter((e) => e.deletedAt === null);
-    if (events.length === 0) return { ok: false, reason: 'notFound' };
+    const deletions = (await db.meta.get('deletedProducts'))?.value as MetaValues['deletedProducts'] | undefined;
+    const deletion = deletions?.[groupId];
+    if (events.length === 0 && !deletion) return { ok: false, reason: 'notFound' };
+    // An item deletion (deleteProduct): the product comes back first, then its batches below.
+    let revived: Product | null = null;
+    if (deletion) {
+      const product = await db.products.get(deletion.productId);
+      if (!product) return { ok: false, reason: 'notFound' };
+      if (product.deletedAt === null || product.updatedAt > deletion.updatedAt) return { ok: false, reason: 'changed' };
+      const category = await db.categories.get(product.categoryId);
+      if (!category || category.deletedAt !== null) return { ok: false, reason: 'changed' };
+      if (product.barcode !== null) {
+        const same = await db.products.where('barcode').equals(product.barcode).toArray();
+        if (same.some((p) => p.id !== product.id && p.deletedAt === null)) return { ok: false, reason: 'changed' };
+      }
+      const usual = product.usualLocationId === null ? null : await db.locations.get(product.usualLocationId);
+      revived = { ...product, usualLocationId: usual && usual.deletedAt === null ? product.usualLocationId : null };
+    }
     // One action can write several events on one batch (two lines of a move or of an add that
     // merge into the same batch). They are taken back newest first, so the oldest one decides; the
     // batch is compared with the newest, the only one that describes it as it is now.
@@ -291,6 +343,12 @@ export async function undo(groupId: Id): Promise<UndoResult> {
     }
     // The restored state must keep the merge-key invariant (§4.7).
     const productIds = new Set([...restored.values()].map((b) => b.productId));
+    // Units cannot come back to a deleted item unless this undo brings the item back (a stale group).
+    for (const productId of productIds) {
+      const owner = revived?.id === productId ? revived : await db.products.get(productId);
+      const back = [...restored.values()].some((b) => b.productId === productId && b.quantity > 0);
+      if (back && (!owner || (owner.deletedAt !== null && revived?.id !== productId))) return { ok: false, reason: 'changed' };
+    }
     for (const productId of productIds) {
       const current = await liveBatchesOf(productId);
       const after = new Map(current.map((b) => [b.id, b]));
@@ -311,8 +369,19 @@ export async function undo(groupId: Id): Promise<UndoResult> {
           }
         }
     }
+    if (revived) {
+      for (const b of restored.values()) {
+        const place = await db.locations.get(b.locationId);
+        if (b.quantity > 0 && (!place || place.deletedAt !== null)) return { ok: false, reason: 'changed' };
+      }
+      await write('products', revived, 'put');
+    }
     for (const b of restored.values()) await write('batches', b, b.quantity === 0 ? 'delete' : 'put');
     for (const e of events) await write('stockEvents', e, 'delete');
+    if (deletion && deletions) {
+      const { [groupId]: _done, ...rest } = deletions;
+      await db.meta.put({ key: 'deletedProducts', value: rest });
+    }
     return { ok: true };
   });
 }

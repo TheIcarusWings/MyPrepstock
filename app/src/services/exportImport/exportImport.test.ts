@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getDb } from '../../data/context';
 import { readAll } from '../../data/dump';
-import { deleteAllData } from '../../data/operations';
+import { deleteAllData, deleteProduct } from '../../data/operations';
 import { initI18n } from '../../i18n';
 import { type Harness, loadSample, setupData } from '../../test/dataHarness';
 import { fixtureBackup } from '../../../tests/fixtures/import/build';
@@ -124,6 +124,42 @@ describe('restore (export → delete all → import)', () => {
     const { token } = await ok('b.json', text);
     await service.apply(token, 'keepBoth');
     expect(await readAll()).toEqual(before);
+  });
+});
+
+describe('a deleted item (deleteProduct)', () => {
+  it('the tombstones and discard events are exported and a restore brings back the same rows', async () => {
+    await deleteProduct('p_leite');
+    const before = await readAll();
+    const { text } = await service.exportJson();
+    const file = JSON.parse(text) as { data: { products: Array<{ id: string; deletedAt: string | null }>; batches: Array<{ productId: string; deletedAt: string | null; quantity: number }> } };
+    expect(file.data.products.find((p) => p.id === 'p_leite')?.deletedAt).not.toBeNull();
+    const batches = file.data.batches.filter((b) => b.productId === 'p_leite');
+    expect(batches).toHaveLength(2);
+    expect(batches.every((b) => b.deletedAt !== null && b.quantity === 0)).toBe(true);
+    expect(validateSchema(EXPORT_SCHEMA, file)).toBeNull();
+    await deleteAllData({ language: 'en', countryPresetId: 'custom' });
+    const { token } = await ok('b.json', text);
+    await service.apply(token, 'keepNewest');
+    expect(await readAll()).toEqual(before);
+  });
+
+  it('on a phone that still has the item, the later tombstone is carried by Keep newest', async () => {
+    const { text: live } = await service.exportJson();
+    h.clock.advance(60_000);
+    await deleteProduct('p_leite');
+    const { text: gone } = await service.exportJson();
+    // A second phone: restore the file from before the delete, then import the one after it.
+    await deleteAllData({ language: 'en', countryPresetId: 'custom' });
+    await service.apply((await ok('a.json', live)).token, 'keepNewest');
+    expect((await getDb().products.get('p_leite'))?.deletedAt).toBeNull();
+
+    const { preview, token } = await ok('b.json', gone);
+    expect(preview.conflicts.map((c) => c.name)).toContain('Leite UHT meio-gordo 1 L');
+    await service.apply(token, 'keepNewest');
+    expect((await getDb().products.get('p_leite'))?.deletedAt).not.toBeNull();
+    const batches = (await getDb().batches.where('productId').equals('p_leite').toArray());
+    expect(batches.every((b) => b.deletedAt !== null)).toBe(true);
   });
 });
 

@@ -33,6 +33,18 @@ const GENERATED_PHOTOS = {
   url: 'https://github.com/TheIcarusWings/MyPrepstock/blob/main/docs/site/gear-originals/SOURCES.md',
 };
 
+/**
+ * The label reader's language data (ADR-0009), downloaded from our own origin on first use; listed
+ * while the app depends on tesseract.js. The npm packaging (@tesseract.js-data/*) is MIT; the data
+ * itself is Apache-2.0 (NOTICE in dist/ocr/).
+ */
+const OCR_DATA = {
+  name: 'Tesseract OCR language data (tessdata_best, integer models 4.0.0)',
+  version: '',
+  license: 'Apache-2.0',
+  url: 'https://github.com/tesseract-ocr/tessdata_best',
+};
+
 /** Listed only while the app depends on `pdfmake`, whose `vfs_fonts` the inventory PDF embeds. */
 const PDF_FONT = {
   name: 'Roboto (PDF sheet font, from pdfmake: latin and cyrillic cuts)',
@@ -118,7 +130,11 @@ export function collectLicenses(appRoot = root) {
   };
   for (const dep of Object.keys(app.dependencies ?? {})) visit(dep, appRoot);
   const bundled = [...BUNDLED_EXTRAS, GENERATED_PHOTOS];
-  const extras = app.dependencies?.pdfmake ? [...bundled, PDF_FONT] : bundled;
+  const extras = [
+    ...bundled,
+    ...(app.dependencies?.pdfmake ? [PDF_FONT] : []),
+    ...(app.dependencies?.['tesseract.js'] ? [OCR_DATA] : []),
+  ];
   const list = [...seen.values(), ...extras];
   return list.sort((a, b) => a.name.localeCompare(b.name) || a.version.localeCompare(b.version));
 }

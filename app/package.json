@@ -32,7 +32,10 @@
     "version:apply": "node scripts/version.mjs apply",
     "version:check": "node scripts/version.mjs check",
     "changelog": "node scripts/changelog.mjs",
-    "check:store-metadata": "node scripts/check-store-metadata.mjs"
+    "check:store-metadata": "node scripts/check-store-metadata.mjs",
+    "capacitor:copy:after": "node scripts/strip-native-ocr.mjs",
+    "field-test": "node scripts/field-test.mjs",
+    "gen:label-fixtures": "node scripts/gen-label-fixtures.mjs"
   },
   "dependencies": {
     "@capacitor/android": "8.6.2",
@@ -47,6 +50,16 @@
     "@capacitor/status-bar": "8.0.4",
     "@ionic/react": "8.8.21",
     "@ionic/react-router": "8.8.21",
+    "@tesseract.js-data/chi_sim": "1.0.0",
+    "@tesseract.js-data/deu": "1.0.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/fra": "1.0.0",
+    "@tesseract.js-data/ita": "1.0.0",
+    "@tesseract.js-data/jpn": "1.0.0",
+    "@tesseract.js-data/pol": "1.0.0",
+    "@tesseract.js-data/por": "1.0.0",
+    "@tesseract.js-data/rus": "1.0.0",
+    "@tesseract.js-data/spa": "1.0.0",
     "barcode-detector": "3.2.5",
     "cordova-plugin-purchase": "13.20.0",
     "dexie": "4.4.7",
@@ -60,7 +73,10 @@
     "react-i18next": "18.0.3",
     "react-router": "5.3.4",
     "react-router-dom": "5.3.4",
+    "tesseract.js": "7.0.0",
+    "tesseract.js-core": "7.0.0",
     "uuid": "14.0.3",
+    "wasm-feature-detect": "1.10.1",
     "zxing-wasm": "3.1.8"
   },
   "devDependencies": {

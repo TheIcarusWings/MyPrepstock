@@ -184,7 +184,8 @@
     "removed": "Charge in {location} entfernt",
     "saveFailed": "Speichern fehlgeschlagen. Schaffe Speicherplatz und versuche es erneut.",
     "usedFrom": "{quantity} aus der Charge {date} entnommen",
-    "joined": "Mit deiner Charge in {location} zusammengeführt ({date})"
+    "joined": "Mit deiner Charge in {location} zusammengeführt ({date})",
+    "deleted": "{name} gelöscht"
   },
   "batchSheet": {
     "title": "Charge bearbeiten",
@@ -272,6 +273,13 @@
     "needsSize": {
       "mass": "Damit es eingerechnet wird, oben das Gewicht von einem ergänzen – oder stattdessen die Energie von einem.",
       "volume": "Damit es eingerechnet wird, oben das Volumen von einem ergänzen – oder stattdessen die Energie von einem."
+    },
+    "delete": {
+      "action": "Artikel löschen",
+      "confirm": "{name} löschen? {batches, plural, one {Seine # Charge ({quantity}) verschwindet} other {Seine # Chargen ({quantity}) verschwinden}} aus deinem Vorrat.",
+      "confirmEmpty": "{name} löschen? Es gibt keine Chargen, dein Vorrat ändert sich nicht.",
+      "yes": "Löschen",
+      "keep": "Behalten"
     }
   },
   "batch": {

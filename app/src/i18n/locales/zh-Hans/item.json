@@ -184,7 +184,8 @@
     "removed": "已移除{location}的批次",
     "saveFailed": "无法保存。请释放一些存储空间后重试。",
     "usedFrom": "已从{date}的批次取用{quantity}",
-    "joined": "已并入你在{location}的批次（{date}）"
+    "joined": "已并入你在{location}的批次（{date}）",
+    "deleted": "已删除{name}"
   },
   "batchSheet": {
     "title": "编辑批次",
@@ -272,6 +273,13 @@
     "needsSize": {
       "mass": "如需计入，请在上方填写单个重量，或填写单个热量。",
       "volume": "如需计入，请在上方填写单个容量，或填写单个热量。"
+    },
+    "delete": {
+      "action": "删除物品",
+      "confirm": "要删除{name}吗？其中的{batches, plural, other {#个批次}}（{quantity}）将从库存中扣除。",
+      "confirmEmpty": "要删除{name}吗？它没有批次，库存不会变化。",
+      "yes": "删除",
+      "keep": "保留"
     }
   },
   "batch": {

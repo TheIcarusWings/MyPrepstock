@@ -4,7 +4,7 @@
 // (stale cancelled, missing added, unchanged untouched), permission denied → nothing scheduled and
 // rows `inApp`, the pre-permission rules, the in-app list, taps, delete all data, the text.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { deleteAllData } from '../../data/operations';
+import { deleteAllData, deleteProduct, undo } from '../../data/operations';
 import { metaRepository, remindersRepository, settingsRepository } from '../../data/repositories';
 import type { Batch } from '../../domain/types';
 import { setLanguage } from '../../i18n';
@@ -202,6 +202,23 @@ describe('reconcile with permission granted', () => {
     expect(backend.pending.size).toBe(60);
     const after = [...backend.pending.values()].map((i) => i.at.getTime());
     expect(Math.min(...after)).toBeGreaterThan(firstBefore);
+  });
+});
+
+describe('deleting an item (§10.3.4 data change)', () => {
+  it('cancels the item\'s reminders on the next reconcile; Undo schedules them again', async () => {
+    await allow();
+    await scheduler.reconcile('start');
+    expect(pendingKeys()).toContain('exp:2027-03-31:30');
+    const groupId = await deleteProduct('p_agua15');
+    await scheduler.reconcile('dataChange');
+    expect(pendingKeys().filter((k) => String(k).startsWith('exp:2027-03-31'))).not.toContain('exp:2027-03-31:30');
+    expect(pendingKeys().some((k) => String(k).startsWith('exp:2027-11-30'))).toBe(false);
+    expect(pendingKeys()).toContain('kit:2027-03-12');
+    expect((await remindersRepository.list()).every((r) => !String(r.key).includes('2027-11-30'))).toBe(true);
+    expect(await undo(groupId)).toEqual({ ok: true });
+    await scheduler.reconcile('dataChange');
+    expect(pendingKeys()).toContain('exp:2027-03-31:30');
   });
 });
 

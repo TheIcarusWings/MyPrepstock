@@ -184,7 +184,8 @@
     "removed": "Usunięto partię: {location}",
     "saveFailed": "Nie udało się zapisać. Zwolnij miejsce i spróbuj ponownie.",
     "usedFrom": "Zużyto: {quantity} z partii {date}",
-    "joined": "Scalono z partią w miejscu: {location} ({date})"
+    "joined": "Scalono z partią w miejscu: {location} ({date})",
+    "deleted": "Usunięto pozycję: {name}"
   },
   "batchSheet": {
     "title": "Edytuj partię",
@@ -272,6 +273,13 @@
     "needsSize": {
       "mass": "Aby to wliczyć, dodaj powyżej wagę jednej sztuki albo energię jednej sztuki.",
       "volume": "Aby to wliczyć, dodaj powyżej objętość jednej sztuki albo energię jednej sztuki."
+    },
+    "delete": {
+      "action": "Usuń pozycję",
+      "confirm": "Usunąć {name}? {batches, plural, one {Jej # partia ({quantity}) zniknie} few {Jej # partie ({quantity}) znikną} many {Jej # partii ({quantity}) zniknie} other {Jej # partii ({quantity}) zniknie}} z zapasów.",
+      "confirmEmpty": "Usunąć {name}? Nie ma partii, więc twoje zapasy się nie zmienią.",
+      "yes": "Usuń",
+      "keep": "Zostaw"
     }
   },
   "batch": {
