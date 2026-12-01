@@ -24,6 +24,8 @@ Devices:
 | S9 | Leaving Scan (other tab, background, lock) releases the camera (indicator off) | not yet run | not yet run | |
 | S10 | "Enter barcode manually": bad check digit shows the error and "Use it anyway" | not yet run | not yet run | |
 | S11 | No Google: scanning works with no Play Services installed | n/a | not yet run | |
+| S12 | Essentials → a line → "Scan its barcode" → scan it → Done; then open Scan from the tab bar and scan another product: its add flow shows no checklist line and the product is not linked | not yet run | not yet run | The iOS tab bar reopens Scan at its last address (review Dec 2026) |
+| S13 | Scan stays live while the Dashboard or Inventory under it refreshes (add an item on another screen, come back): the camera preview does not freeze or restart | not yet run | not yet run | The detection callback is read through a ref (PR #64) |
 
 ## Camera permission (T14)
 
@@ -54,6 +56,18 @@ covered end to end (`tests/e2e/label-ocr.spec.ts`).
 | L8 | Reading time on a mid-range phone (budget: about 3 s; after 10 s "Type it instead" appears; at 15 s it stops) | not yet run | not yet run | |
 | L9 | Settings → Delete all data removes the downloaded files (Android: `files/ocr/` gone) | n/a | not yet run | |
 | L10 | Field test: 30 real label photos, `npm run field-test -- <folder> --lang <app language>`; target ≥ 80 % of fields | not yet run | not yet run | Owner's photos, not committed |
+| L11 | Android, a fresh install: the very first download ends in the camera, not in "Download failed" (`files/ocr/engine-…/` and `files/ocr/lang-…/` did not exist before) | n/a | not yet run | Review Dec 2026: the Android `downloadFile` does not create the folder; `assets.native.ts` now makes it first |
+| L12 | Android: the worker and the core start from the Capacitor file URL (`https://localhost/_capacitor_file_/…/ocr/…`): no MIME or CSP error in `chrome://inspect`, a reading returns values | n/a | not yet run | The worker gets no CSP from a file URL, so also do L13 |
+| L13 | Behind a logging proxy (or `adb logcat` with network tracing): the first download asks only `app.myprepstock.com/ocr/…`; a reading afterwards makes no request at all, in particular none to `cdn.jsdelivr.net` | not yet run (Cyrillic label) | not yet run | tesseract.js keeps CDN defaults in `worker.min.js`; all three paths are always given |
+| L14 | Download interrupted: airplane mode at about half, then the app sent to the background for a minute, then back online → "Try again" finishes with only the missing files; no `.part` file is left in `files/ocr/` | not yet run (Cyrillic label) | not yet run | |
+| L15 | Storage almost full (under 5 MB free): the download ends in "Download failed", the app stays usable, and it succeeds after space is freed | n/a | not yet run | |
+| L16 | Low-end Android (2 GB RAM): three readings in a row from the camera and one from a 12 MP or larger gallery photo; the WebView does not reload and the app does not close | n/a | not yet run | A picked photo is scaled to 12 MP at most; the camera asks for up to 3840×2160 |
+| L17 | A slow first reading (cold start right after the download): at 15 s the screen says it could not read, even if the engine is still starting; "Try again" then works | not yet run | not yet run | |
+| L18 | iPhone 15 or later: pick a 24 MP or 48 MP photo of a label from the library; Vision reads it (not "could not read") | not yet run | n/a | WebKit draws nothing on a canvas above 16.7 MP |
+| L19 | iPhone: close the sheet while "Reading…" shows, ten times in a row, then read once more: no crash, the last reading works | not yet run | n/a | The Vision request cannot be cancelled; it ends on its own |
+| L20 | iPhone: hold the phone in landscape and upside down while taking the photo: the outlines on the result still sit on the numbers | not yet run | n/a | The photo reaches Vision as upright pixels (`.up`) |
+| L21 | Camera permission texts name both uses (barcodes and labels) in every app language; the photo picker needs no photo-library permission prompt | not yet run | not yet run | `NSCameraUsageDescription`, `InfoPlist.strings` |
+| L22 | A label that prints the unit first ("Energia kJ 1552 / kcal 366", common on Italian packs): the kcal figure is read, not the kJ one | not yet run | not yet run | Review Dec 2026, `labelText.ts` |
 
 ## Notifications (T17)
 
