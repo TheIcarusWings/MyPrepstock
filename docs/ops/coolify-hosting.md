@@ -47,20 +47,26 @@ instance settings, other projects).
 
 ## 2. Create the applications in Coolify (owner, in the Coolify UI)
 
-1. Projects > New project `MyPrepstock` (or the project the owner's conventions name), environment
-   `production`.
-2. Add resource > Private repository (GitHub App) or Public repository > `TheIcarusWings/MyPrepstock`,
-   branch `main`.
-3. Build pack **Dockerfile**. Base directory `/site`, Dockerfile location `/Dockerfile`. Ports
-   exposes `80`. Name `myprepstock-site`.
-4. Domains: `https://staging.myprepstock.com` (the `https://` makes Coolify request a certificate).
-5. Leave "Strip prefixes" and basic auth off. No environment variables are needed: both builds
-   are public static files.
+0. Source (once): Integrations > Sources > New > GitHub App, name `myprepstock-coolify`, not
+   system wide. Start "Register with GitHub" from Coolify's **public** URL (`<COOLIFY_PUBLIC_URL>`),
+   signed in there: GitHub returns to that URL, and the hand-off is lost if that session is not
+   signed in. Install the App on **Only select repositories** > `TheIcarusWings/MyPrepstock`. The
+   App's keys stay in Coolify; nobody copies them.
+1. Projects > New project `MyPrepstock`, environment `production`.
+2. Add resource > Git Repository (with GitHub App) > `myprepstock-coolify` >
+   `TheIcarusWings/MyPrepstock`, branch `main` (the staging run used the PR branch).
+3. Build pack **Dockerfile**. Base directory `/site`, Dockerfile location `/Dockerfile` (it is
+   relative to the base directory: `/site/Dockerfile` would resolve to `/site/site/Dockerfile`).
+   Edit Networking > Ports exposes `80`, no port mapping. Name `myprepstock-site`.
+4. Domains: remove the generated sslip.io address; Add Domain `https` + `staging.myprepstock.com`,
+   port 80. Coolify also adds a `www.` twin: remove it (it has no DNS record, and a name that cannot
+   be validated can hold up the certificate). When removing, leave "delete the DNS record" off.
+5. Leave basic auth off. No environment variables are needed: both builds are public static files.
 6. Healthcheck: the image has one (`wget` on `/`); Coolify can use it as is.
 7. Repeat for `myprepstock-app` with base directory `/app` and domain
    `https://app-staging.myprepstock.com`.
-8. Enable **Auto deploy** on both (the GitHub App sends a webhook on every push to `main`). Pull
-   request previews are optional; if enabled, they use the Coolify wildcard preview domain.
+8. Auto deploy is on by default for GitHub App sources (a webhook on every push to the branch).
+   The server builds one deployment at a time, so the second app queues behind the first.
 
 ## 3. DNS for staging (owner, at the DNS provider)
 

@@ -3,7 +3,11 @@
 # Checks a deployment of the website and the PWA (docs/ops/coolify-hosting.md).
 # Usage: scripts/check-hosting.sh https://<site-host> https://<app-host>
 # Exits non-zero if any check fails. Read-only: it only sends GET and HEAD requests.
+# Right after a DNS change, a local resolver may still cache the old answer: pass curl options in
+# CURL_ARGS, e.g. CURL_ARGS="--resolve staging.example.com:443:<VPS_IPV4>".
 set -u
+CURL_ARGS=${CURL_ARGS:-}
+curl() { command curl $CURL_ARGS "$@"; }
 SITE=${1:?site base URL}
 APP=${2:?app base URL}
 fail=0
