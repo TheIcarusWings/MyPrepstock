@@ -10,9 +10,13 @@ set -eu
 
 OUT="${1:?usage: make-community-store.sh <store-checkout>}"
 SRC="$(cd "$(dirname "$0")" && pwd)/myprepstock"
-ICON_URL="https://raw.githubusercontent.com/TheIcarusWings/MyPrepstock/main/selfhost/assets/icon.svg"
+# The icon is copied into the public store repository and served from there, so it does not
+# depend on this repository being public.
+ICON_URL="https://raw.githubusercontent.com/TheIcarusWings/myprepstock-umbrel/main/icon.svg"
 
 mkdir -p "$OUT/myprepstock-app"
+cp "$(dirname "$SRC")/../assets/icon.svg" "$OUT/icon.svg"
+cp "$(dirname "$SRC")/../../LICENSE" "$OUT/LICENSE"
 cat > "$OUT/umbrel-app-store.yml" <<'EOF'
 id: myprepstock
 name: MyPrepstock
