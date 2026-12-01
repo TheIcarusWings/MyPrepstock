@@ -40,7 +40,7 @@ import { ImageSlot } from '../../illustrations/ImageSlot';
 import { isTypingTarget } from '../../shortcuts/guard';
 import { getAppMode } from '../../theme/mode';
 import { localDateOfInstant, locationName } from '../item/format';
-import { linkProduct, markOpenedFromPicker, takeLinkNotice } from './linking';
+import { linkProduct, markOpenedFromPicker, setScanLine, takeLinkNotice } from './linking';
 import { LinkSheet } from './LinkSheet';
 import { MoreMenu } from './MoreMenu';
 import { hasCandidates, usePickerModel, type LineRow } from './model';
@@ -194,6 +194,11 @@ export function EssentialsScreen(props: EssentialsScreenProps) {
   };
   const scanFor = (row: LineRow | null) =>
     scanPath(mode, row && !row.target ? { essential: row.item.id, location } : { location });
+  /** "Scan its barcode" on a line: the scanner links what it reads to this line until it is left. */
+  const goScan = (row: LineRow) => {
+    setScanLine(row.target ? null : row.item.id);
+    go(scanFor(row));
+  };
   const link = async (row: LineRow, candidate: LinkCandidate) => {
     setLinking(null);
     setFailed(false);
@@ -240,7 +245,7 @@ export function EssentialsScreen(props: EssentialsScreenProps) {
     if (typing || !shortcutsEnabled()) return;
     const key = e.key.toLowerCase();
     if (key === '/') search.current?.focus();
-    else if (key === 'b' && current && !current.target) go(scanFor(current));
+    else if (key === 'b' && current && !current.target) goScan(current);
     else if (key === 'l' && current && hasCandidates(current)) setLinking(current);
     else return;
     e.preventDefault();
@@ -622,7 +627,7 @@ export function EssentialsScreen(props: EssentialsScreenProps) {
               <button
                 type="button"
                 className="mp-desk-btn"
-                onClick={() => go(scanFor(current))}
+                onClick={() => goScan(current)}
                 data-testid="es-scan-this"
               >
                 {t('more.scan')}
@@ -658,7 +663,7 @@ export function EssentialsScreen(props: EssentialsScreenProps) {
             onClose={() => setMenu(null)}
             actions={[
               { id: 'add', label: t('more.add'), run: () => go(menu.path) },
-              { id: 'scan', label: t('more.scan'), run: () => go(scanFor(menu)) },
+              { id: 'scan', label: t('more.scan'), run: () => goScan(menu) },
               ...(hasCandidates(menu)
                 ? [{ id: 'link', label: t('more.link'), run: () => setLinking(menu) }]
                 : []),

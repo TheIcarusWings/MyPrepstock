@@ -35,6 +35,22 @@ export function takeLinkNotice(): LinkNotice | null {
 }
 
 /**
+ * "Scan its barcode" from a checklist line (E 4): what is scanned next is linked to this line. The
+ * line is also in the scanner's address (`?essential=`), but the Scan tab remembers its last
+ * address, so the address alone would link every later scan to it. The scanner trusts the address
+ * only while the line is set here: set by the tap, cleared when the scanner is left.
+ */
+let scanLine: string | null = null;
+
+export function setScanLine(essentialId: string | null): void {
+  scanLine = essentialId;
+}
+
+export function scanLineIs(essentialId: string | null): boolean {
+  return essentialId !== null && scanLine === essentialId;
+}
+
+/**
  * The picker opened the add flow at this path: "Add another essential" goes back to it instead of
  * stacking a second picker (E 7.4 button 1).
  */

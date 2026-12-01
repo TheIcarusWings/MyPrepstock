@@ -10,6 +10,7 @@ import { useEssentials } from '../../hooks/useReadiness';
 import { useLocation } from 'react-router-dom';
 import { addBarcodePath, addKindPath, essentialsPath, extrasOf, ROUTES } from '../../../routes';
 import { getAppMode } from '../../theme/mode';
+import { scanLineIs, setScanLine } from '../essentials/linking';
 import { ScanScreen, type ScanCallbacks } from './ScanScreen';
 import './ScanPage.css';
 
@@ -52,8 +53,15 @@ export function ScanPage(props: ScanCallbacks) {
   const location = extrasOf(search).location ?? null;
   const essentialChoice = useEssentialChoice();
   // add-essentials.md E 4: "Scan its barcode" from a checklist line links what is scanned to it.
-  const essential = extrasOf(search).essential ?? null;
+  // The Scan tab remembers its last address, `?essential=` included, so the address counts only
+  // while the line was set by that tap (linking.ts); leaving the scanner for anything but the add
+  // flow in front of it clears the line, and later scans are plain scans again.
+  const lineInAddress = extrasOf(search).essential ?? null;
+  const essential = scanLineIs(lineInAddress) ? lineInAddress : null;
   const active = pathname === ROUTES.scanTab || pathname === ROUTES.scanFull;
+  useEffect(() => {
+    if (!active && pathname !== ROUTES.add) setScanLine(null);
+  }, [active, pathname]);
   const onScanRoute = active;
   const resumeScan = useRef<(() => void) | null>(null);
   useEffect(() => {

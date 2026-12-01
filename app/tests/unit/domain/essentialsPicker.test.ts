@@ -14,6 +14,7 @@ import { essentialsCounts, essentialsStatus } from '../../../src/domain/essentia
 import {
   GROUP_ORDER,
   lineState,
+  linkableLine,
   linkCandidates,
   nameSuggestion,
   nextLine,
@@ -379,5 +380,22 @@ describe('Portugal preset fields (E 7.2, E 16 Q4 and Q11)', () => {
     expect(units['firstAidKit']).toBe('kit');
     expect(units['medication']).toBe('box');
     expect(units['clothes']).toBe('unit');
+  });
+});
+
+describe('the line a scanned product may be linked to (E 4, "unknown id")', () => {
+  const lists = [...PT.kit, ...PT.essentials];
+
+  it('a line of linked products of this checklist', () => {
+    expect(linkableLine('radio', lists)).toBe('radio');
+  });
+
+  it('an unknown id, a target line and no id link nothing', () => {
+    const target = PT.essentials.find((e) => e.rule.kind !== 'linkedProducts');
+    expect(target).toBeDefined();
+    expect(linkableLine('not-a-line', lists)).toBeNull();
+    expect(linkableLine(target?.id, lists)).toBeNull();
+    expect(linkableLine(null, lists)).toBeNull();
+    expect(linkableLine('', lists)).toBeNull();
   });
 });

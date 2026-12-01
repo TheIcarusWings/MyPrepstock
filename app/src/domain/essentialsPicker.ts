@@ -86,6 +86,20 @@ export function stillToAdd(statuses: readonly EssentialStatus[]): number {
   return statuses.filter((s) => !s.met).length;
 }
 
+/**
+ * E 4 table, "unknown id": the checklist line an add may be linked to, or `null`. Only a line of
+ * linked products of the given lists counts; a target line, a line of another country's list or
+ * any other text from the address links nothing (a product holding such an id would count for no
+ * line and could never be linked to one).
+ */
+export function linkableLine(
+  essentialId: string | null | undefined,
+  items: ReadonlyArray<Pick<EssentialItem, 'id' | 'rule'>>,
+): string | null {
+  if (!essentialId) return null;
+  return items.some((item) => item.id === essentialId && isLinkedLine(item)) ? essentialId : null;
+}
+
 /* ------------------------------------------------------------------ search (E 5.6) */
 
 /** Case and accents ignored: NFD, combining marks stripped, lower case in the app language. */
