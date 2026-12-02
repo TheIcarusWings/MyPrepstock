@@ -79,6 +79,24 @@ export interface DashboardData {
     food: string | null;
     petFood: Partial<Record<PetType, string | null>>;
   };
+  /**
+   * The shopping list row under the gap card (docs/design/shopping-list.md SL 4 entry 1, artboard
+   * 129), counted with scope All. Absent while it loads.
+   */
+  shopping?: ShoppingRowData;
+}
+
+export interface ShoppingRowData {
+  toBuy: number;
+  basket: number;
+  total: number;
+  gaps: number;
+  replace: number;
+  essentials: number;
+  yours: number;
+  mode: 'plan' | 'shop';
+  /** The list, the list in shop mode, and "Add what you bought". */
+  paths: { list: string; shop: string; bought: string };
 }
 
 export interface DashboardViewProps {
@@ -228,6 +246,7 @@ function Populated(props: DashboardViewProps) {
 
       <Blk on={desk} name="gaps">
         <GapCard {...props} />
+        <ShoppingRow {...props} />
       </Blk>
 
       <Blk on={desk} name="expiring">
@@ -700,6 +719,58 @@ function GapItem({ gap, data, mode, onNavigate, essentialLabel }: { gap: GapRow 
 }
 
 /* ------------------------------------------------------------------ */
+/* Shopping list row (docs/design/shopping-list.md SL 4 entry 1)       */
+/* ------------------------------------------------------------------ */
+
+function ShoppingRow({ data, mode, onNavigate }: DashboardViewProps) {
+  const { t } = useTranslation('dashboard');
+  const s = data.shopping;
+  if (!s) return null;
+  let detail: string;
+  let to = s.paths.list;
+  if (s.mode === 'shop') {
+    detail = t('shopping.continue', { done: s.basket, total: s.total });
+    to = s.paths.shop;
+  } else if (s.basket > 0) {
+    detail = t('shopping.bought', { count: s.basket });
+    to = s.paths.bought;
+  } else if (s.toBuy === 0) {
+    detail = t('shopping.nothing');
+  } else {
+    const parts = [
+      s.gaps > 0 ? t('shopping.parts.gaps', { count: s.gaps }) : null,
+      s.replace > 0 ? t('shopping.parts.replace', { count: s.replace }) : null,
+      s.essentials > 0 ? t('shopping.parts.essentials', { count: s.essentials }) : null,
+      s.yours > 0 ? t('shopping.parts.yours', { count: s.yours }) : null,
+    ].filter((x): x is string => x !== null);
+    detail = t('shopping.summary', { count: s.toBuy, parts: formatList(parts, 'enumeration') });
+  }
+  return (
+    <>
+      <div className="mp-grp mp-dash__shop">
+        <a className="mp-row mp-dash__shoprow" href={to} data-testid="dashboard-shopping" onClick={link(onNavigate, to)}>
+          <span className="mp-ic mp-dash__shopic">
+            <Icon name="cart" size={18} />
+          </span>
+          <span className="mp-g">
+            <span className="mp-t mp-t--strong">{t('shopping.title')}</span>
+            <span className="mp-d mp-num" data-testid="dashboard-shopping-detail">
+              {detail}
+            </span>
+          </span>
+          {mode === 'ios' && (
+            <span className="mp-ch">
+              <DashboardIcon name="chevron" />
+            </span>
+          )}
+        </a>
+      </div>
+      <p className="mp-dash__foot">{t('shopping.foot')}</p>
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Expiring soon (§8.4)                                                */
 /* ------------------------------------------------------------------ */
 
@@ -884,6 +955,7 @@ function Empty({ data, mode, onNavigate, onStartChecklist, checklist, desktopTit
           </p>
         )}
       </div>
+      <ShoppingRow data={data} mode={mode} onNavigate={onNavigate} essentialLabel={(k) => k} onStartChecklist={onStartChecklist} checklist={checklist} />
       </Blk>
     </>
   );

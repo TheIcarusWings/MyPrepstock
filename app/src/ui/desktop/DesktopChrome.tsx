@@ -16,10 +16,11 @@ import { ShortcutsDialog } from './ShortcutsDialog';
 import { SideNav } from './SideNav';
 import './desktop.css';
 
-const SECTION: Record<'dashboard' | 'inventory' | 'expiring' | 'settings', string> = {
+const SECTION: Record<'dashboard' | 'inventory' | 'expiring' | 'shopping' | 'settings', string> = {
   dashboard: ROUTES.dashboard,
   inventory: ROUTES.inventory,
   expiring: ROUTES.expiring,
+  shopping: ROUTES.shoppingDesk,
   settings: ROUTES.settings,
 };
 

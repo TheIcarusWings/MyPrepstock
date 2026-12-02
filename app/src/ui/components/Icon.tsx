@@ -27,7 +27,13 @@ export type IconName =
   | 'car'
   | 'weight'
   | 'moveIn'
-  | 'pencil';
+  | 'pencil'
+  | 'cart'
+  | 'share'
+  | 'plus'
+  | 'print'
+  | 'copy'
+  | 'sun';
 
 const PATHS: Record<IconName, ReactNode> = {
   dashboard: (
@@ -141,6 +147,29 @@ const PATHS: Record<IconName, ReactNode> = {
   weight: <path d="M9.5 7a2.5 2.5 0 1 1 5 0M7 7h10l2.5 13h-15z" />,
   moveIn: <path d="M5 12h14M13 6l6 6-6 6" />,
   pencil: <path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4" />,
+  // The shopping list (artboards 129 to 145).
+  cart: (
+    <>
+      <path d="M3 4h2.5l2.2 10.5h10.2L20 7H7" />
+      <circle cx="9.5" cy="19" r="1.4" />
+      <circle cx="17" cy="19" r="1.4" />
+    </>
+  ),
+  share: <path d="M12 15V4M8 8l4-4 4 4M6 12v7a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-7" />,
+  plus: <path d="M12 5v14M5 12h14" />,
+  print: <path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v6H7z" />,
+  copy: (
+    <>
+      <rect x="8" y="8" width="12" height="12" rx="2" />
+      <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" />
+    </>
+  ),
+  sun: (
+    <>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" />
+    </>
+  ),
 };
 
 export interface IconProps {

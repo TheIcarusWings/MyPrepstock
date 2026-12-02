@@ -13,6 +13,9 @@ export interface PageKeys {
   use?(): boolean;
   replaced?(): boolean;
   edit?(): boolean;
+  /** The shopping list: A adds an item, P prints (docs/design/shopping-list.md SL 4). */
+  add?(): boolean;
+  print?(): boolean;
   /** Close the pane, else clear the search. */
   escape?(): boolean;
 }
@@ -40,6 +43,8 @@ export function usePageKeys(prefix: string, keys: PageKeys): void {
       use: () => latest.current.use?.() ?? false,
       replaced: () => latest.current.replaced?.() ?? false,
       edit: () => latest.current.edit?.() ?? false,
+      add: () => latest.current.add?.() ?? false,
+      print: () => latest.current.print?.() ?? false,
       escape: () => latest.current.escape?.() ?? false,
     };
     pages.set(prefix, proxy);
@@ -54,7 +59,9 @@ export interface GlobalActions {
   pathname: () => string;
   /** The shortcuts dialog is open: only Esc and ? act. */
   helpOpen: () => boolean;
-  run(action: Exclude<ShortcutAction, 'down' | 'up' | 'open' | 'use' | 'replaced' | 'edit' | 'escape'>): void;
+  run(
+    action: Exclude<ShortcutAction, 'down' | 'up' | 'open' | 'use' | 'replaced' | 'edit' | 'escape' | 'pageAdd' | 'pagePrint'>,
+  ): void;
   closeHelp(): void;
 }
 
@@ -105,6 +112,10 @@ export function handleKey(event: KeyboardEvent, actions: GlobalActions, doc: Doc
       return page?.replaced?.() ?? false;
     case 'edit':
       return page?.edit?.() ?? false;
+    case 'pageAdd':
+      return page?.add?.() ?? false;
+    case 'pagePrint':
+      return page?.print?.() ?? false;
     default:
       if (NEEDS_DEFAULT_PREVENTED.has(action)) event.preventDefault();
       actions.run(action);

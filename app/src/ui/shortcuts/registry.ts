@@ -9,6 +9,7 @@ export type ShortcutAction =
   | 'dashboard'
   | 'inventory'
   | 'expiring'
+  | 'shopping'
   | 'settings'
   | 'help'
   | 'escape'
@@ -17,7 +18,9 @@ export type ShortcutAction =
   | 'open'
   | 'use'
   | 'replaced'
-  | 'edit';
+  | 'edit'
+  | 'pageAdd'
+  | 'pagePrint';
 
 export type ShortcutGroup = 'anywhere' | 'inList' | 'onItem';
 
@@ -34,7 +37,8 @@ export const SHORTCUTS: readonly Shortcut[] = [
   { keys: ['1'], action: 'dashboard', group: 'anywhere' },
   { keys: ['2'], action: 'inventory', group: 'anywhere' },
   { keys: ['3'], action: 'expiring', group: 'anywhere' },
-  { keys: ['4'], action: 'settings', group: 'anywhere' },
+  { keys: ['4'], action: 'shopping', group: 'anywhere' },
+  { keys: ['5'], action: 'settings', group: 'anywhere' },
   { keys: ['?'], action: 'help', group: 'anywhere' },
   { keys: ['Escape'], action: 'escape', group: 'anywhere' },
   { keys: ['j', 'ArrowDown'], action: 'down', group: 'inList' },
@@ -43,6 +47,9 @@ export const SHORTCUTS: readonly Shortcut[] = [
   { keys: ['u'], action: 'use', group: 'onItem' },
   { keys: ['r'], action: 'replaced', group: 'onItem' },
   { keys: ['e'], action: 'edit', group: 'onItem' },
+  // The shopping list page (docs/design/shopping-list.md SL 4): A adds an item, P prints.
+  { keys: ['a'], action: 'pageAdd', group: 'inList' },
+  { keys: ['p'], action: 'pagePrint', group: 'inList' },
 ];
 
 const BY_KEY = new Map<string, ShortcutAction>();
@@ -67,7 +74,9 @@ export interface HelpRow {
     | 'shortcuts.use'
     | 'shortcuts.replaced'
     | 'shortcuts.edit'
-    | 'shortcuts.undo';
+    | 'shortcuts.undo'
+    | 'shortcuts.shoppingAdd'
+    | 'shortcuts.shoppingPrint';
   caps: readonly string[];
   group: ShortcutGroup;
 }
@@ -75,12 +84,14 @@ export interface HelpRow {
 export const HELP_ROWS: readonly HelpRow[] = [
   { labelKey: 'shortcuts.add', caps: ['N'], group: 'anywhere' },
   { labelKey: 'shortcuts.search', caps: ['/'], group: 'anywhere' },
-  { labelKey: 'shortcuts.sections', caps: ['1', '2', '3', '4'], group: 'anywhere' },
+  { labelKey: 'shortcuts.sections', caps: ['1', '2', '3', '4', '5'], group: 'anywhere' },
   { labelKey: 'shortcuts.help', caps: ['?'], group: 'anywhere' },
   { labelKey: 'shortcuts.escape', caps: ['Esc'], group: 'anywhere' },
   { labelKey: 'shortcuts.move', caps: ['J', 'K'], group: 'inList' },
   { labelKey: 'shortcuts.moveArrows', caps: ['↓', '↑'], group: 'inList' },
   { labelKey: 'shortcuts.open', caps: ['Enter'], group: 'inList' },
+  { labelKey: 'shortcuts.shoppingAdd', caps: ['A'], group: 'inList' },
+  { labelKey: 'shortcuts.shoppingPrint', caps: ['P'], group: 'inList' },
   { labelKey: 'shortcuts.use', caps: ['U'], group: 'onItem' },
   { labelKey: 'shortcuts.replaced', caps: ['R'], group: 'onItem' },
   { labelKey: 'shortcuts.edit', caps: ['E'], group: 'onItem' },
@@ -94,6 +105,7 @@ export const HELP_FOR_ACTION: Record<ShortcutAction, HelpRow['labelKey']> = {
   dashboard: 'shortcuts.sections',
   inventory: 'shortcuts.sections',
   expiring: 'shortcuts.sections',
+  shopping: 'shortcuts.sections',
   settings: 'shortcuts.sections',
   help: 'shortcuts.help',
   escape: 'shortcuts.escape',
@@ -103,4 +115,6 @@ export const HELP_FOR_ACTION: Record<ShortcutAction, HelpRow['labelKey']> = {
   use: 'shortcuts.use',
   replaced: 'shortcuts.replaced',
   edit: 'shortcuts.edit',
+  pageAdd: 'shortcuts.shoppingAdd',
+  pagePrint: 'shortcuts.shoppingPrint',
 };

@@ -61,6 +61,11 @@ export interface BagViewProps {
   onMove: () => void;
   /** Desktop: the blocks of the 12-column grid, and the Edit button inside the hero card. */
   desktop?: { onEdit: () => void } | undefined;
+  /**
+   * docs/design/shopping-list.md SL 4 entry 5 and SL 17 question 3: a bag's water and food join the
+   * shopping list on request; the row asks, or says they are on it and opens the list.
+   */
+  shopping?: { requested: boolean; onRequest: () => void; onOpen: () => void } | undefined;
 }
 
 type T = ReturnType<typeof useTranslation<'dashboard'>>['t'];
@@ -108,6 +113,7 @@ export function BagView(props: BagViewProps) {
       </Blk>
       <Blk on={desk} name="bag-in">
         <InThisBag {...props} />
+        <BagShopping {...props} />
       </Blk>
       <Blk on={desk} name="bag-kit">
         <KitCard {...props} />
@@ -116,6 +122,39 @@ export function BagView(props: BagViewProps) {
         <BagExpiring {...props} />
       </Blk>
     </>
+  );
+}
+
+/* ------------------------------------------------------------------ shopping list (SL 4 entry 5) */
+
+function BagShopping({ data, shopping, mode }: BagViewProps) {
+  const { t } = useTranslation('dashboard');
+  if (!shopping) return null;
+  const { water, food } = data.readiness;
+  if (water.met && food.met && !shopping.requested) return null;
+  return (
+    <div className="mp-grp mp-dash__shop" data-testid="bag-shopping">
+      <button
+        type="button"
+        className="mp-row"
+        onClick={shopping.requested ? shopping.onOpen : shopping.onRequest}
+        data-testid={shopping.requested ? 'bag-shopping-open' : 'bag-shopping-request'}
+      >
+        <span className="mp-ic mp-dash__shopic">
+          <Icon name="cart" size={18} />
+        </span>
+        <span className="mp-g">
+          <span className="mp-t">{t(shopping.requested ? 'shopping.bagRequested' : 'shopping.bagRequest')}</span>
+        </span>
+        {mode === 'ios' && (
+          <span className="mp-ch">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">
+              <path d="m9 6 6 6-6 6" />
+            </svg>
+          </span>
+        )}
+      </button>
+    </div>
   );
 }
 
