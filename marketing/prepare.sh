@@ -16,11 +16,11 @@ mkdir -p "$M/assets"
 cp docs/site/gear-originals/*.png "$M/assets/"
 cp app/public/icons/icon-512.png "$M/assets/icon.png"
 cp app/tests/screenshots/label-ocr/phone-light-4-result.png "$M/assets/"
-# 3. B-roll clips to graded 1080x1920 frame sequences (145 frames at 24 fps expected by stage.html).
+# 3. B-roll clips to 1080x1920 frame sequences (193 frames, 8 s at 24 fps, expected by stage.html; the clips are already graded dark pine).
 for f in "$M"/broll-in/broll-*.mp4; do
   [ -e "$f" ] || continue
   name=$(basename "$f" .mp4); name=${name#broll-}
   rm -rf "$M/broll/$name"; mkdir -p "$M/broll/$name"
-  ffmpeg -y -loglevel error -i "$f" -vf "huesaturation=hue=28:saturation=-0.12:intensity=-0.22:colors=g,scale=1080:1964:flags=lanczos,crop=1080:1920,unsharp=5:5:0.5" -q:v 3 "$M/broll/$name/%03d.jpg"
+  ffmpeg -y -loglevel error -i "$f" -vf "scale=1080:1964:flags=lanczos,crop=1080:1920,unsharp=5:5:0.5" -q:v 3 "$M/broll/$name/%03d.jpg"
   echo "$name: $(ls "$M/broll/$name" | wc -l) frames"
 done

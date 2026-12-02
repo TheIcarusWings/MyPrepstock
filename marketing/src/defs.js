@@ -16,7 +16,7 @@ function story(l, o) {
   if (o.outro) { const s = pick(o.outro.cap); const c0 = pT1 - 0.1; outro = { clip: o.outro.clip, t0: pT1 - 0.3, cap: { t0: c0, t1: c0 + dur(s), s, step: 'Relief' } }; script.push(outro.cap); t = outro.cap.t1 + 0.1; outro.t1 = t + 0.1; }
   const endT = (outro ? outro.t1 : pT1) - 0.15; script.push({ t0: endT + 0.6, t1: endT + 3.6, s: VO_END[l], step: 'Invitation', voOnly: true });
   return { dur: endT + 3.8, cover: open[0].t1 - 0.4, script, build: (k) => {
-    k.clip(o.clip, { t0: 0, t1: clipEnd, rate: Math.min(1.3, 5.9 / clipEnd) });
+    k.clip(o.clip, { t0: 0, t1: clipEnd, rate: Math.min(1.3, 7.9 / clipEnd) });
     open.forEach((e) => k.text(e.s, { t0: e.t0, t1: e.t1, y: 290, size: 108, maxH: 380, onClip: true }));
     beats.forEach((b) => k.text(b.capE.s, { t0: b.capE.t0, t1: b.capE.t1 }));
     k.phone({ t0: pT0, t1: pT1, beats: beats.map((b) => { const { cap, capE, step, ...rest } = b; for (const key of ['cy', 'ring']) if (rest[key] && rest[key].en) rest[key] = rest[key][l === 'en' ? 'en' : 'pt']; return rest; }) });
