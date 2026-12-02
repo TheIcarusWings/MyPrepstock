@@ -1582,6 +1582,8 @@ ItemDetailPage shows UndoToast(groupId) for 6 s ──▶ ops.undo(groupId)
 
 Tab bar on iOS: Dashboard / Inventory / Scan (centre) / Expiring / Settings. Android: a four-destination navigation bar (Dashboard / Inventory / Expiring / Settings) plus an extended "Scan" FAB on Dashboard and Inventory.
 
+Navigation during a page transition: `@ionic/react-router` 8 drops a navigation that arrives while an earlier transition of the same outlet is still running or queued (Back, then two tab taps within the animation), which leaves the URL and tab bar on one screen and another on display. `app/scripts/ionic-router-patch.ts` fixes that one check when the app is built (and in the dev server); it fails the build and a unit test if the library's code changes, so it is re-checked on every `@ionic/react-router` update. `app/tests/e2e/tab-switch-race.spec.ts` covers it.
+
 ---
 
 ## 12. Theming

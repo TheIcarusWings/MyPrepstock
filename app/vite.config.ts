@@ -6,6 +6,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 import { languageAssetName, languagePacks } from './scripts/language-packs.ts';
+import { ionicRouterPatch } from './scripts/ionic-router-patch.ts';
 import { OCR_CHUNK_GLOBS, ocrAssets } from './scripts/ocr-assets.ts';
 import { thirdPartyLicenses } from './scripts/licenses.mjs';
 
@@ -37,6 +38,8 @@ export default defineConfig({
   plugins: [
     react(),
     devCsp(),
+    // Navigation during a page transition must not leave the wrong page on screen.
+    ionicRouterPatch(),
     // Settings > About lists the third-party licences, read from node_modules at build time.
     thirdPartyLicenses(),
     // VITE_LANGS: the languages this build offers; their files beyond en and pt-PT (architecture 14.1).
@@ -125,6 +128,8 @@ export default defineConfig({
     },
     sourcemap: false,
   },
+  // The dev server pre-bundles dependencies without the plugins above: patch there too.
+  optimizeDeps: { rolldownOptions: { plugins: [ionicRouterPatch({ required: false })] } },
   server: { host: 'localhost' },
   test: {
     environment: 'jsdom',
