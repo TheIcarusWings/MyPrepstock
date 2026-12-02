@@ -86,6 +86,18 @@ export function ShoppingScreen(props: ShoppingScreenProps) {
   const shop = meta?.mode === 'shop';
   const awake = useKeepAwake(shop);
 
+  // Android back (SL 4): a sheet closes itself first (useBackClose); in the shop, back leaves the
+  // mode and keeps the ticks; otherwise the page goes back as usual.
+  const latestSetQuery = useRef(setQuery);
+  latestSetQuery.current = setQuery;
+  useEffect(() => {
+    if (!shop) return undefined;
+    return platform.onBackButton(() => {
+      void ops.setShoppingMeta({ mode: 'plan', startedAt: null }).then(() => latestSetQuery.current({ mode: null }));
+      return true;
+    });
+  }, [shop, platform, ops]);
+
   // `?mode=shop` from a link: the device enters shop mode (SL 7).
   useEffect(() => {
     if (meta && model.urlMode === 'shop' && meta.mode !== 'shop') void ops.setShoppingMeta({ mode: 'shop', startedAt: clock.now() });
