@@ -34,7 +34,7 @@ async function preview(name: string, text: string) {
 }
 
 describe('export and import with go-bags (G 6)', () => {
-  it('export carries schemaVersion 3 and the bag fields; export → delete all → import restores the bags', async () => {
+  it('export carries the current schemaVersion and the bag fields; export → delete all → import restores the bags', async () => {
     const before = await readAll();
     const { text } = await service.exportJson();
     const file = JSON.parse(text) as { schemaVersion: number; data: { locations: Array<Record<string, unknown>> } };

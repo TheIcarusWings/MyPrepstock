@@ -41,7 +41,7 @@ async function correctAgua() {
 }
 
 describe('label corrections in the JSON backup (§5.2)', () => {
-  it('export carries schemaVersion 3, the corrections and the sources; a restore brings them back', async () => {
+  it('export carries the current schemaVersion, the corrections and the sources; a restore brings them back', async () => {
     await correctAgua();
     const before = await readAll();
     const { text } = await service.exportJson();
