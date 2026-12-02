@@ -456,6 +456,7 @@ Order: publish all chunks, verify them by reading back their ids, publish the he
 | `stockEvents` | grow-only set with tombstones | SYNC-97 |
 | `batches` | authored attributes last-writer-wins; quantity and liveness derived | SYNC-98 to SYNC-101 |
 | `kitReviews` | per-check registers | SYNC-111 |
+| `shoppingItems` | last writer wins per field group (content, basket) | SYNC-SL1 to SYNC-SL6 |
 
 **SYNC-94. Last writer wins, whole row.** Of two versions of one id the greater stamp wins, entirely. A tombstone is a version like any other (`deletedAt` is an authored field in these stores). A row that exists on one side only is inserted, tombstone or not.
 
@@ -535,7 +536,40 @@ Repairs are published like any local write. They must reach a fixed point: apply
 
 **SYNC-112. Pets.** Whole row by stamp. No automatic folding: two devices that each added a dog cannot be told from two dogs. The join rule (SYNC-114) prevents the common case.
 
-**SYNC-113. Never synced.** `scanCache`, `pendingLookups`, `reminders`, `changeLog`, `meta` (including `syncState`, `deletedProducts`, `bagSplitDismissed`, `notificationState`), the snapshot files, the per-device settings fields.
+**SYNC-113. Never synced.** `scanCache`, `pendingLookups`, `reminders`, `changeLog`, `meta` (including `syncState`, `deletedProducts`, `bagSplitDismissed`, `notificationState`, `shopping`), the snapshot files, the per-device settings fields.
+
+**Shopping list (schema version 4), sync (1.x).** The shopping list shipped in v1 without sync
+([`../design/shopping-list.md`](../design/shopping-list.md) SL 9, built 2 Dec 2026); these are the rules
+the sync release applies to its store, as SL 9.4 proposed. Not built until sync is.
+
+**SYNC-SL1. Class.** `shoppingItems` is last writer wins **per field group**, two groups per row, each
+with its own stamp (the mechanism of SYNC-96 for settings):
+
+| Group | Fields |
+|---|---|
+| content | `kind`, `name`, `categoryId`, `productId`, `anyProduct`, `quantity`, `replacesBatchId`, `deletedAt` |
+| basket | `checkedAt`, `leftOut` |
+
+Two people in the same shop tick different lines: different rows, no conflict. One ticks a line while
+the other changes its amount: different groups, both kept. Both tick the same line: the later stamp,
+same result.
+
+**SYNC-SL2. Fixed ids.** `auto` rows have the same id on every device (`water_home`, `rep_<productId>`,
+`ess_<essentialId>`, `water_<bagId>`), so two devices ticking "water" merge into one row instead of two.
+
+**SYNC-SL3. Nothing worked out travels.** Each device computes the lines from the merged stock. Two
+devices can differ for a moment (one has not received an add yet, or is a day ahead); they agree once
+the stock has merged.
+
+**SYNC-SL4. Repairs.** A `product` row whose product is tombstoned after a merge is tombstoned (a
+deterministic repair, SYNC-108). A row pointing at a folded product (`mergedInto`, SYNC-103) is read as
+pointing at the survivor.
+
+**SYNC-SL5. Clean-up** of stale `auto` rows (SL 9.1) is an ordinary write. The 24-hour age keeps a
+device whose date is a day behind from deleting a tick another device just made.
+
+**SYNC-SL6. Never synced:** `meta['shopping']` (which phone is in shop mode, its scope and the queue
+size).
 
 ### 6.5 Joining, import, versions
 

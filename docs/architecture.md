@@ -341,7 +341,7 @@ See §7.3.
 
 ### 4.14 Meta (store `meta`, key `key`, device-local)
 
-Key-value rows typed by `MetaValues`: `deviceId`, `initialisedAt`, `notificationState`, `snapshot` (`SnapshotMeta`), `lastExportAt`, `storagePersisted`, `offBackoffUntil`, `syncCursor`, `bagSplitDismissed`, `deletedProducts`.
+Key-value rows typed by `MetaValues`: `deviceId`, `initialisedAt`, `notificationState`, `snapshot` (`SnapshotMeta`), `lastExportAt`, `storagePersisted`, `offBackoffUntil`, `syncCursor`, `bagSplitDismissed`, `deletedProducts`, `shopping` (the shopping list's plan or shop mode, scope and queue size on this device, §4.17).
 
 **Sync (1.x), not in v1:** adds `syncState` (on/off, household id, epoch, relay list, cursors, last sync, cached plan status; [`sync/spec.md`](sync/spec.md) SYNC-170). It holds no secret: on iOS and Android the keys are in secure storage, on the web in a separate wrapped-key database (SYNC-27).
 
@@ -364,6 +364,26 @@ Shape in `types.ts`. T6 supplies the Portugal values (`waterMlPerPersonPerDay`, 
 | Rows may carry `eraStamps`, used only when devices on different schema versions edit the same row (the sync form of the import rule "keep fields an older file predates"). | SYNC-95 |
 | New synced store `devices` (id = `deviceId`): `name`, `platform`, `deviceKey`, `addedOn`, `lastSeenOn`, `removedAt`, `memberId`. | SYNC-160 |
 | `ChangeLogEntry` gains `origin: 'local' \| 'remote' \| 'repair'`. | SYNC-117 |
+
+### 4.17 ShoppingItem (store `shoppingItems`, sync, schema version 4)
+
+The shopping list ([`design/shopping-list.md`](design/shopping-list.md), binding like this document; owner approval 2 Dec 2026). The list is **worked out, not stored**: water, food and pet-food gaps as whole packs, replacements for what is expired or due within the middle reminder threshold, buyable checklist and kit lines, and a bag's water and food on request are computed by `domain/shopping.ts` from the same rows as the Dashboard every time the list is shown. The store holds only what the user chose:
+
+| Field | Type | Default | Invariant |
+|---|---|---|---|
+| `kind` | `'manual' \| 'product' \| 'auto'` | | never changes |
+| `name` | string \| null | null | `manual`: 1–120 chars; else null |
+| `categoryId` | id \| null | null | `manual` only; a live category or null (the aisle) |
+| `productId` | id \| null | null | `product`: an existing product. `auto`: the pack choice of a `water_*`, `food_*` or `pet_*` line |
+| `anyProduct` | 0 \| 1 | 0 | `auto` gap lines only ("Any water / food"; then `productId` is null) |
+| `quantity` | int \| null | null | `manual`, `product`: 1–9,999 or null; `auto`: null |
+| `replacesBatchId` | id \| null | null | `product` only (added from Expiring) |
+| `checkedAt` | instant \| null | null | set by a tick ("in the basket") |
+| `leftOut` | 0 \| 1 | 0 | `auto` only ("Not this trip") |
+
+Ids: the user's own lines are UUIDv7; an `auto` row's id is its line id (`water_home`, `food_home`, `pet_<type>_home`, `rep_<productId>`, `ess_<essentialId>`, `water_<bagId>`, `food_<bagId>`), so two devices name a line the same way. An `auto` row exists only while it carries something; one that carries nothing is tombstoned, and a later write revives the same id. A bag's `water_<bagId>` / `food_<bagId>` rows are the request itself. When the list opens and on resume, `auto` rows whose line is no longer worked out and that are more than 24 hours old, and `product` rows whose product is gone, are tombstoned in one transaction; "Delete item" tombstones the product's rows. No index beyond the key (tens of rows, filtered in memory). Operations: `data/operations/shopping.ts`.
+
+`EssentialItem` gains the static field `shop: boolean` (preset data, not stored): `false` for `documents`, `contacts`, `cash` and `clothes`, which are prepared rather than bought and are named under the list instead (owner, 2 Dec 2026).
 
 ---
 
@@ -430,6 +450,8 @@ Decision record: [ADR-0002](adr/0002-dexie-with-snapshot-file.md). Database name
 | `meta` | `key` | local |
 
 **Version 3** (label check and batches): `STORES_V3` = `STORES_V2` plus `labelCorrections: 'id'` (one synced row per barcode, its id is the barcode). The upgrade gives every product its number sources (`off` when the product came from Open Food Facts and the value equals this device's scan cache, else `user`), `massKind: null`, `checkedAt: null`, `dismissedFlags: []`, and every stock event `previousExpiryDate` / `previousExpiryPrecision: null`; `ROW_MIGRATIONS[3]` (`liftV2toV3`) lifts v2 files the same way (a file has no cache: an Open Food Facts product's size and per-100 energy count as `off`) and adds an empty `labelCorrections`. Like version 2 it bumps no `updatedAt`. Details: [`design/label-check.md`](design/label-check.md) §5, §6.5.
+
+**Version 4** (the shopping list): `STORES_V4` = `STORES_V3` plus `shoppingItems: 'id'` (§4.17). The upgrade is additive: it creates the empty store and touches no existing row, bumps no `updatedAt` and writes no change-log row. `ROW_MIGRATIONS[4]` (`liftV3toV4`) adds an empty `shoppingItems` list to a v3 file, and `TABLE_SINCE.shoppingItems = 4` lets older files leave it out. Details: [`design/shopping-list.md`](design/shopping-list.md) SL 9.2.
 
 **Version 2** (T35, go-bags): `STORES_V2` equals `STORES_V1` (no index change); its upgrade adds the bag fields to every `locations` row with `ROW_MIGRATIONS[2]` (`liftV1toV2`), the same transform that lifts v1 export files. The lift is deterministic, so it bumps no `updatedAt` and writes no change-log row (a refinement of §6.2 rule 3 for deterministic lifts). Details: [`design/go-bag.md`](design/go-bag.md) G 2.3.
 
@@ -1329,7 +1351,7 @@ Sharing: the screen passes the result to `platform.shareFile(fileName, text, mim
 {
   "format": "myprepstock-backup",
   "formatVersion": 1,
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "appVersion": "1.0.0",
   "kind": "export",
   "exportedAt": "2026-11-24T10:15:30.123Z",
@@ -1337,7 +1359,8 @@ Sharing: the screen passes the result to `platform.shareFile(fileName, text, mim
   "counts": { "household": 1, "pets": 1, "settings": 1, "categories": 7, "locations": 4,
               "products": 20, "batches": 27, "stockEvents": 61, "kitReviews": 1 },
   "data": { "household": [], "pets": [], "settings": [], "categories": [], "locations": [],
-            "products": [], "batches": [], "stockEvents": [], "kitReviews": [], "labelCorrections": [] }
+            "products": [], "batches": [], "stockEvents": [], "kitReviews": [], "labelCorrections": [],
+            "shoppingItems": [] }
 }
 ```
 
@@ -1411,6 +1434,7 @@ Numbers use `.` and no thousands separators in every language. A text cell that 
 - Everything is one transaction through `data/write.ts`; any failure rolls back and shows "Nothing was imported".
 - The button text comes from the counts: "Import 3 new and 2 updated". With no new and no conflicts: "Nothing to import" (disabled).
 - "Nothing on this phone changes until you tap Import."
+- **Shopping list** (schema version 4, [`design/shopping-list.md`](design/shopping-list.md) SL 9.3): the list is history-like, a union by id. A row whose id is not on this device is inserted (both rules; a tombstone that exists only in the file is not). A row on both sides: under Keep newest the later `updatedAt` wins as a whole row (a tombstone is a version); under Keep both the local row is kept. `productId`, `categoryId` and `replacesBatchId` are remapped with the matching of I3; a `product` row whose product is not live after the import is dropped, a missing aisle or replaced batch becomes `null`, and a pack choice whose product is gone is forgotten. List rows never make a product a conflict and are not in the I4 counts; when the file adds any, the preview footer says "Also adds 3 shopping list items." `FIELDS_SINCE[4]` names every shopping field, so a file written before version 4 never writes over a list line here. Restore mode (I2) replaces the list with everything else.
 - **Locations and their bag settings** (schema version 2): matched by id, the later `updatedAt` wins as a whole row under Keep newest (from a v1 file, the bag fields stay local, as above); matched by name only, the local row is kept; a location tombstone is applied only when no live batch is left in it. Full rows: [`design/go-bag.md`](design/go-bag.md) G 6. v1 files are lifted first (§6.2 rule 7).
 
 #### 10.5.4 Validation
@@ -1423,6 +1447,8 @@ Per row: the JSON Schema, then `domain/validation.ts` invariants (§4), then ref
 export interface PdfService {
   /** Builds the A4 inventory sheet. Lazy-loads pdfmake and its fonts on first call. */
   buildInventorySheet(): Promise<{ fileName: string; blob: Blob }>;   // MyPrepstock-inventory-YYYY-MM-DD.pdf
+  /** The shopping list in `scope` (all, home, bag:<id>), by aisle with tick boxes (shopping-list.md SL 10). */
+  buildShoppingList(scope?: string): Promise<{ fileName: string; blob: Blob }>; // MyPrepstock-shopping-YYYY-MM-DD.pdf
 }
 ```
 
@@ -1438,6 +1464,7 @@ Content, per the Print-Sheet artboard (light only, A4 portrait, 15 mm margins, b
 8. Statuses are words, never colour. Text is in the app language; numbers and dates use §14.4.
 9. **Fonts:** pdfmake's bundled Roboto, cut to Latin (`services/pdf/fonts/`), which covers Portuguese and the other Latin-script languages. pdfmake and the font file are a separate lazy chunk (§18.1). Russian uses a Latin + Cyrillic cut loaded as a ru language file; Japanese and Simplified Chinese print as HTML instead of a PDF (§14.7).
 10. The screen passes the blob to `platform.shareFile`; for the HTML sheet (ja, zh-Hans) it calls `platform.printHtml` (§10.8, §14.7).
+11. **The shopping list** (`services/pdf/shopping.ts`) reuses the page frame, fonts, header style and footer: title "Shopping list", the household line, "14 lines to buy. Amounts are rounded up…", then one table per aisle (category `sortOrder`) with the columns **Got** (an empty box) · **Item** · **Qty** · **Unit** · **Why**. Only what is still to buy (not ticked, not left out). Japanese and Chinese print it as HTML like the inventory sheet.
 
 ### 10.7 Purchases (iOS tip jar)
 
@@ -1483,6 +1510,9 @@ export interface PlatformService {
   // leaving the app
   shareFile(fileName: string, data: string | Blob, mimeType: string): Promise<'shared' | 'saved' | 'cancelled' | 'failed'>;
   printHtml(html: string, fileName: string): Promise<'printed' | 'shared' | 'saved' | 'cancelled' | 'failed'>;  // §14.7
+  shareText(text: string, title?: string): Promise<'shared' | 'copied' | 'cancelled' | 'failed'>;           // rule 9
+  copyText(text: string): Promise<boolean>;                                                                // rule 9
+  keepAwake(on: boolean): Promise<boolean>;                                                                // rule 10
   openExternal(url: string): Promise<void>;
   openAppSettings(): Promise<void>;
   // chrome
@@ -1499,6 +1529,8 @@ export interface PlatformService {
 6. **openAppSettings:** opens the app's page in system Settings (native only).
 7. **Back button (Android):** closes the top sheet or modal, else goes back in the add flow (§9.4 `back`), else navigates back, else (on a root tab) minimises the app. As built in T20 (`ui/components/AppShell/back.ts`, Ionic's own hardware-back handling off): app sheets register a handler while open (`useBackClose`), Ionic overlays are dismissed by the shell; with no history left a page goes to the Dashboard; the press is declined only on the Dashboard root and Welcome, and the platform then minimises the app. The behaviour table is `back.test.ts` (unit) and `tests/e2e/native-polish.spec.ts` (end to end).
 8. **Status bar and splash:** `@capacitor/status-bar`, `@capacitor/splash-screen`; the splash is hidden after the start-up gate finishes.
+9. **shareText / copyText** (the shopping list, [`design/shopping-list.md`](design/shopping-list.md) SL 10): native `Share.share({ text })`; web `navigator.share({ text })` when the browser has it, else the clipboard (`'copied'`). The app sends nothing itself.
+10. **keepAwake** (shopping list SL 7, "in the shop"): web, the Screen Wake Lock API, feature-detected, else `false`; iOS, `UIApplication.shared.isIdleTimerDisabled` through the app's own `KeepAwake` plugin (`ios/App/App/KeepAwakePlugin.swift`, registered in `MainViewController`); Android, `FLAG_KEEP_SCREEN_ON` on the activity window through the same plugin (`KeepAwakePlugin.java`, registered in `MainActivity`; no permission, no Gradle dependency, no Play Services). Requested when shop mode opens, released on leaving it, on pause and after 30 minutes without a touch; asked again on resume. "Screen stays on" is shown only when it returned `true`.
 
 ### 10.9 Label reader ("Read from label")
 
@@ -1579,6 +1611,8 @@ ItemDetailPage shows UndoToast(groupId) for 6 s ──▶ ops.undo(groupId)
 | `/tabs/settings/about` | Licences, attributions, version | Settings (About group) |
 | `/kit-review` (modal) | Kit review | Kit-Review |
 | `/restore` | Restore (start-up gate only) | — (uses the Empty-state layout) |
+| `/shopping` (page over the current tab; `?scope=`, `?mode=shop`, `?line=`) · `/shopping/bought` | Shopping list, "Add what you bought" ([`design/shopping-list.md`](design/shopping-list.md) SL 4) | 129–145 |
+| `/tabs/shopping`, `/tabs/shopping/bought` (desktop: a sidebar section, key 4; Settings is key 5) | Shopping list on the desktop layout | 145 |
 
 Tab bar on iOS: Dashboard / Inventory / Scan (centre) / Expiring / Settings. Android: a four-destination navigation bar (Dashboard / Inventory / Expiring / Settings) plus an extended "Scan" FAB on Dashboard and Inventory.
 
@@ -1847,7 +1881,7 @@ Preset **data** (`presets/pt.ts`) holds numbers, ids, the source URL and i18n **
 
 | N2 | `GET https://app.myprepstock.com/ocr/{engine or language file}` (static files, versioned paths) | the first "Read from label" that needs them, after the screen showed the size and the user tapped Download; never again once they are on the device | nothing but the request itself (no query, no identifier, no cookie); the IP address and the HTTP stack's own headers, as with any request | Android only (never iPhone, which reads with Apple Vision); the PWA loads the same files from its own origin |
 
-That is the complete list for the native apps. The sync release (1.x) adds two calls, made only after the user switches sync on; they are listed in §15.4.
+That is the complete list for the native apps. The shopping list (schema version 4) adds **no** network call: it is worked out on the device, sharing goes through the user's own share sheet or clipboard, printing through the on-device PDF, and keeping the screen on is a local platform call. The sync release (1.x) adds two calls, made only after the user switches sync on; they are listed in §15.4.
 
 The PWA additionally loads **its own files** from its own origin (`app.myprepstock.com`): the app shell, and service-worker update checks. That is hosting, not an app feature, and the privacy policy mentions it.
 
@@ -2304,6 +2338,10 @@ Decided by the owner for T35; the spec is [`design/go-bag.md`](design/go-bag.md)
 | Q24 | Placeholder UI. | None anywhere ("coming soon" included). | G 8 |
 | Q25 | Open after T35's spec (owner to confirm). | (a) The canvas shows the split advice on the 3-person 72-hour Hall bag; under Q20 it does not appear there (about 27.6 kg full ≤ 30 kg). Keep Q20 as written, or count only adults as carriers? (b) The upgrade flags the seeded, unrenamed Go-bag location as a bag for existing users. (c) Bag setup's type control, single pets switch and weight row need a canvas pass before build. | G 3.6, G 2.3, G 12 |
 | Q25 resolved (26 Nov 2026) | | (a) Only adults carry: over 10 kg per adult (B15 shows the suggestion); a dismissed suggestion returns when the bag's people or target change. (b) Yes, only while it exists and is not renamed. (c) Done (design pass, G 8.9); the artboards win over older text; the pets row is "Include pets"; kit gaps in kit order. | G 3.6, G 8.9, G 13 |
+
+### Shopping list decisions (owner, 2 Dec 2026)
+
+The owner approved [`design/shopping-list.md`](design/shopping-list.md) with all of its recommendations (SL 17): no new tab (a Dashboard row on phones, a sidebar item on desktop); the replacement horizon is expired plus the middle reminder threshold (30 days); a bag's water and food join the list on request only, kit lines are automatic; documents, contacts, cash and a change of clothes stay off the list; the expired batch is removed on save, with Undo; food is one product plus "or any food with N kcal"; no shop reminder notification; the screen is kept on by a small in-repo plugin; no "keep at least N" for now.
 
 Settled by the owner during T1 and therefore not open: no product photos and no 3D in the app; illustrations arrive through T30 into the slots of §13.
 

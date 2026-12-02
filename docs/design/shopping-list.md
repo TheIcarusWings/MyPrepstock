@@ -1,7 +1,8 @@
 # Shopping list
 
-Status: **design, pending owner approval.** Nothing here is built. A build task follows
-once the owner approves this document and answers SL 17.
+Status: **approved by the owner on 2 Dec 2026, with every recommendation of SL 17** (the
+answers are recorded there). Built on 2 Dec 2026, branch `shopping-list`: schema version 4,
+export `schemaVersion` 4. Where the build differs from this text, SL 19 says so.
 
 Owner request, 1 Dec 2026: "something that is missing in this product. a shopping list
 so people know what they need to buy when they are in the store".
@@ -464,8 +465,9 @@ export const STORES_V4 = { ...STORES_V3, shoppingItems: 'id' } as const;
   `categoryId` or `replacesBatchId` becomes `null` (the repair rule of §10.5.4).
 - Shopping rows never make a product a conflict and are not in the I4 counts. When the
   file adds any, the preview footer says "Also adds 3 shopping list items."
-- A v1 to v3 file has no list; nothing on the device changes (no `FIELDS_SINCE` entry is
-  needed: this is a new store, not a new field).
+- A v1 to v3 file has no list; nothing on the device changes. `FIELDS_SINCE` still gains an
+  entry, `4: { shoppingItems: every field }` (build brief, 2 Dec 2026): a file written before
+  version 4 never writes over a list line on this phone, whatever it carries.
 
 ### SL 9.4 Sync: proposed merge rule
 
@@ -796,10 +798,23 @@ names are data and are never translated.
 38. Budget (§18.1): the page is its own lazy chunk; initial JS does not grow by more than
     the Dashboard row.
 
-## SL 17. Open questions for the owner
+## SL 17. Questions for the owner (answered 2 Dec 2026)
 
-Each has a recommendation; approving the document without answers takes the
-recommendations.
+The owner approved the design on **2 Dec 2026 with all of the recommendations**:
+
+| # | Question | Owner's answer, 2 Dec 2026 |
+|---|---|---|
+| 1 | A tab? | No new tab: a Dashboard row on phones, a sidebar item on desktop (Settings moves to key 5) |
+| 2 | How far ahead to replace? | Expired plus the middle reminder threshold (30 days by default) |
+| 3 | A bag's water and food | On request only ("Add this bag's water and food to the list"); kit lines are automatic |
+| 4 | Things to prepare, not buy | Copies of documents, contacts on paper, cash and a change of clothes stay off the list and are named under it (`EssentialItem.shop = false` for `documents`, `contacts`, `cash`, `clothes` in both presets) |
+| 5 | Expired batch on "Add what I bought" | Removed in the same save, with Undo |
+| 6 | Food as one product | One product plus "or any food with N kcal" |
+| 7 | A reminder before a planned shop | No notification |
+| 8 | Keeping the screen on | A small plugin in this repository (`KeepAwake`, iOS and Android), the Screen Wake Lock API on the PWA |
+| 9 | "Keep at least N" per item | Not now |
+
+The questions as they were put:
 
 1. **A tab?** *Recommendation: no.* A Dashboard row on phones (five tabs stay), a sidebar
    item on desktop (Settings moves from key 4 to 5). Alternative: replace a tab, which I
@@ -839,3 +854,28 @@ recommendations.
 - Changes to the gap list, the essentials maths, the Expiring actions or the add flow's
   steps. The add flow gains only the `shopping` and `quantity` parameters and the queue
   header and buttons on Saved.
+
+## SL 19. As built (2 Dec 2026)
+
+Where the build differs from the text above, and why:
+
+1. **`FIELDS_SINCE`** gains entry 4 for the new store (SL 9.3 said none was needed): the build
+   brief asked for it, so an older file can never reset a local list line. Older files carry no
+   list rows after the lift, so nothing else changes.
+2. **`includePlugins`**: the `KeepAwake` plugin is a local plugin inside the app targets
+   (`ios/App/App/KeepAwakePlugin.swift` registered in `MainViewController`,
+   `android/.../KeepAwakePlugin.java` registered in `MainActivity`), like `AppSettings` and
+   `LabelReader`. `capacitor.config.ts` `includePlugins` lists npm packages only; naming the local
+   plugin there would make `scripts/check-android-deps.mjs` look for a Gradle dependency that does
+   not exist, so it is not listed. No new npm package and no new Gradle dependency.
+3. **Routes on desktop**: the list is `/tabs/shopping` (a sidebar section, so the chrome stays);
+   `/shopping` redirects there on the desktop layout, and `/tabs/shopping` redirects to `/shopping`
+   on the phone layout. "Add what you bought" is `/shopping/bought` (desktop `/tabs/shopping/bought`).
+4. **Item detail, More**: a More button beside Edit opens "Add to shopping list", "Add a batch" and
+   "Edit item" (artboard 131); "Delete item" stays in the Edit sheet as before.
+5. **Queue scanning on desktop**: "Scan them instead" carries the queue on the phone scanner; the
+   desktop scan step adds a scanned product as a plain add.
+6. **Swipe in the queue** also has a visible × button per row ("Take <name> off the list"), the
+   second way SL 14 rule 10 asks for.
+7. **Manual lines in the queue** open the add flow with the typed name and amount; the aisle is not
+   carried (the add flow asks the category as for any item by hand).
