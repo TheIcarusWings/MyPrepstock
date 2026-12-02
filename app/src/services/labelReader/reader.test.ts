@@ -86,10 +86,69 @@ describe('createReaderCore', () => {
       await vi.advanceTimersByTimeAsync(READ_TIMEOUT_MS);
       arrive(engine);
       await expect(reading).resolves.toEqual({ ok: false, error: 'timeout' });
+      await vi.advanceTimersByTimeAsync(0);
       expect(engine.terminated).toBe(1);
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it('the 15 s limit holds while the engine is still starting; the next reading waits for it to end', async () => {
+    vi.useFakeTimers();
+    try {
+      const slow = mockEngine();
+      const next = mockEngine();
+      let arrive: (e: OcrEngine) => void = () => undefined;
+      let started = 0;
+      const core = createReaderCore({
+        kind: 'wasm',
+        createEngine: () => {
+          started += 1;
+          return started === 1 ? new Promise<OcrEngine>((r) => (arrive = r)) : Promise.resolve(next);
+        },
+      });
+      let outcome: unknown = null;
+      void core.read(image, ['eng']).then((o) => (outcome = o));
+      await vi.advanceTimersByTimeAsync(READ_TIMEOUT_MS);
+      // The slow engine has not arrived: the reading has ended all the same.
+      expect(outcome).toEqual({ ok: false, error: 'timeout' });
+      expect(core.busy).toBe(true);
+      const second = core.read(image, ['eng']);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(started).toBe(1);
+      arrive(slow);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(slow.terminated).toBe(1);
+      expect(started).toBe(2);
+      next.finish();
+      await expect(second).resolves.toMatchObject({ ok: true });
+      await vi.advanceTimersByTimeAsync(0);
+      expect(core.busy).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('a reading waiting for the engine before it can be cancelled and starts no engine', async () => {
+    let started = 0;
+    const core = createReaderCore({
+      kind: 'wasm',
+      createEngine: () => {
+        started += 1;
+        return new Promise<OcrEngine>(() => undefined);
+      },
+    });
+    const first = new AbortController();
+    const a = core.read(image, ['eng'], first.signal);
+    await tick();
+    first.abort();
+    await expect(a).resolves.toEqual({ ok: false, error: 'cancelled' });
+    const stop = new AbortController();
+    const b = core.read(image, ['eng'], stop.signal);
+    await tick();
+    stop.abort();
+    await expect(b).resolves.toEqual({ ok: false, error: 'cancelled' });
+    expect(started).toBe(1);
   });
 
   it('one engine at a time: a new reading cancels the one before and waits for its worker to end', async () => {

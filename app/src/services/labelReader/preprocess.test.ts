@@ -2,14 +2,18 @@
 // The preprocessing maths (ADR-0009 prototype "p2"), on synthetic images: grayscale, median,
 // auto-contrast, skew found and undone, line height and scale, and boxes mapped back to the photo.
 import { describe, expect, it } from 'vitest';
+import { canvasFromFile } from './labelCamera';
 import {
   autoContrast,
   estimateSkew,
   guideCrop,
   lineHeight,
   mapBox,
+  MAX_PIXELS,
+  MAX_SIDE,
   median3,
   otsu,
+  photoSize,
   rotateGray,
   scaleFor,
   toGray,
@@ -116,6 +120,38 @@ describe('boxes back onto the photo', () => {
     const b = mapBox({ x: 60, y: 50, w: 10, h: 2 }, t);
     expect(b.w).toBeCloseTo(2);
     expect(b.h).toBeCloseTo(10);
+  });
+});
+
+describe('a picked photo', () => {
+  it('a 24 MP or 48 MP library photo is brought under the canvas limit, shape kept', () => {
+    // WebKit draws nothing on a canvas above 16.7 MP; a 48 MP canvas alone is 190 MB of pixels.
+    for (const [w, h] of [
+      [5712, 4284],
+      [8064, 6048],
+      [4284, 5712],
+    ] as const) {
+      const size = photoSize(w, h);
+      expect(size.width * size.height).toBeLessThanOrEqual(MAX_PIXELS);
+      expect(Math.max(size.width, size.height)).toBeLessThanOrEqual(MAX_SIDE);
+      expect(size.width / size.height).toBeCloseTo(w / h, 2);
+    }
+  });
+
+  it('a photo already small enough keeps its pixels', () => {
+    expect(photoSize(4000, 3000)).toEqual({ width: 4000, height: 3000 });
+    expect(photoSize(1200, 1600)).toEqual({ width: 1200, height: 1600 });
+  });
+
+  it('the picker hands over a canvas of that size', async () => {
+    const before = globalThis.createImageBitmap;
+    globalThis.createImageBitmap = (async () => ({ width: 5712, height: 4284, close: () => undefined })) as unknown as typeof createImageBitmap;
+    try {
+      const canvas = await canvasFromFile(new Blob(['jpeg']));
+      expect(canvas && { width: canvas.width, height: canvas.height }).toEqual(photoSize(5712, 4284));
+    } finally {
+      globalThis.createImageBitmap = before;
+    }
   });
 });
 

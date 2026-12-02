@@ -382,11 +382,14 @@ export default {
 
   legal: {
     updated: 'Last updated',
-    updatedDate: '27 November 2026',
+    updatedDate: '1 December 2026',
     draft: 'Draft: this policy must be reviewed by the project owner before launch.',
     back: 'Back to the home page',
   },
 
+  // TODO(owner): the hosting provider is named neutrally on purpose, so the text stays true before and after
+  // the move from Vercel to the EU VPS (ADR-0011 D7). Once the move is done, decide whether to name the
+  // provider and say "hosted in the EU", and update all 10 languages and the date of the policy.
   privacyPage: {
     metaTitle: 'Privacy policy · MyPrepstock',
     metaDescription:
@@ -426,7 +429,7 @@ export default {
           `Apart from loading the web app’s own files (see “The web app” below), this is the only network request the app makes. When you scan a barcode the app has not seen before, it asks <a href="${OFF}" rel="noopener">Open Food Facts</a> for the product’s name. That request contains the barcode number, the app’s language, name and version, and the list of product details wanted (in the phone apps the name and version travel in an identifier that also gives a generic contact address). As with any internet request, your IP address and the usual technical data of a web request reach their servers; in the web app these include your browser’s own identifier and preferred languages. It contains nothing about your household or your inventory.`,
           'Results are saved on your device, so the same product is not looked up again for months: a barcode Open Food Facts did not know is tried again after 30 days, and a known product is refreshed once its saved details are 180 days old.',
           'You can turn product lookup off in the app’s settings. Scanning still works, and you name new products by hand.',
-          '<strong>The web app.</strong> If you use MyPrepstock in a browser, its files are loaded from app.myprepstock.com, which is hosted by Vercel Inc. Like any web host, Vercel receives the technical data of those requests, such as your IP address, browser type and the time, and keeps server logs for security and reliability. Your inventory is never in them. The phone apps load nothing else from Vercel. The one exception is the reading data for “Read from label”: on Android, and on an iPhone for a label language its built-in reader lacks, it is downloaded once from app.myprepstock.com the first time you read a label. That download is a plain file request and sends nothing about you or your inventory.',
+          '<strong>The web app.</strong> If you use MyPrepstock in a browser, its files are loaded from app.myprepstock.com, which is served by our web hosting provider. Like any web host, the provider receives the technical data of those requests, such as your IP address, browser type and the time, and keeps server logs for security and reliability. Your inventory is never in them. The phone apps load nothing else from it. The one exception is the reading data for “Read from label”: on Android it is downloaded once from app.myprepstock.com the first time you read a label. That download is a plain file request and sends nothing about you or your inventory. On iPhone, labels are read by the phone’s built-in reader and nothing is downloaded.',
           'Open Food Facts is an independent non-profit project. Its handling of requests is described in its <a href="https://world.openfoodfacts.org/privacy" rel="noopener">privacy policy</a>.',
         ],
       },
@@ -441,7 +444,7 @@ export default {
         p: [
           '<strong>No cookies, no analytics.</strong> myprepstock.com does not set cookies, does not use analytics and loads nothing from third parties. Fonts and scripts are served from this site.',
           '<strong>Your theme choice.</strong> If you use the light/dark switch, your choice is remembered in your browser’s local storage. It never leaves your browser.',
-          '<strong>Hosting.</strong> The site is hosted by Vercel Inc. Like any web host, Vercel processes technical data needed to deliver pages, such as your IP address, browser type and the time of the request, and keeps server logs for security and reliability. See <a href="https://vercel.com/legal/privacy-policy" rel="noopener">Vercel’s privacy policy</a>.',
+          '<strong>Hosting.</strong> The site is served by a web hosting provider. Like any web host, it processes technical data needed to deliver pages, such as your IP address, browser type and the time of the request, and keeps server logs for security and reliability.',
           '<strong>Links.</strong> Links to Open Food Facts, the licence text and the app stores take you to sites with their own policies.',
         ],
       },
@@ -454,13 +457,13 @@ export default {
       {
         h: 'Your rights',
         p: [
-          'Under the GDPR you have the right to access, correct or erase personal data, to restrict or object to its processing, and to complain to your data protection authority (in Portugal, the CNPD). Because your inventory never leaves your device, you control it directly: deleting the app, or clearing its data, removes everything. For data held by Vercel or Open Food Facts, you can contact them or us at the address above.',
+          'Under the GDPR you have the right to access, correct or erase personal data, to restrict or object to its processing, and to complain to your data protection authority (in Portugal, the CNPD). Because your inventory never leaves your device, you control it directly: deleting the app, or clearing its data, removes everything. For data held by our hosting provider or Open Food Facts, you can contact them or us at the address above.',
         ],
       },
       {
         h: 'Changes',
         p: [
-          'If the app gains an optional sync or backup feature in the future, it will be opt-in and this policy will be updated before it ships. The history of this page will be public in the project’s repository once the code is published.',
+          'Optional paid sync is planned; this policy will be updated before it launches. The history of this page will be public in the project’s repository once the code is published.',
         ],
       },
     ],

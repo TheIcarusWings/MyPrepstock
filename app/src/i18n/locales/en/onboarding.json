@@ -2,11 +2,21 @@
   "welcome": {
     "title": "Know what you have, and how many days it lasts.",
     "body": "Track your household's emergency supplies, see what to use before it expires, and check your cover against your target.",
-    "noAccount": { "lead": "No account needed.", "rest": "Open it and start." },
-    "offline": { "lead": "Works offline.", "rest": "Everything, every day." },
-    "private": { "lead": "Your inventory stays on this device.", "rest": "Only barcode lookups go online." },
+    "noAccount": {
+      "lead": "No account needed.",
+      "rest": "Open it and start."
+    },
+    "offline": {
+      "lead": "Works offline.",
+      "rest": "Everything, every day."
+    },
+    "private": {
+      "lead": "Your inventory stays on this device.",
+      "rest": "Only barcode lookups go online."
+    },
     "start": "Get started",
-    "footer": "Free and open source. No ads, no analytics."
+    "footer": "Free and open source. No ads, no analytics.",
+    "wipeReaderFailed": "Your data was deleted, but the label reading data could not be removed. Try “Delete all data” again later."
   },
   "step": "Step {step} of {total}",
   "household": {

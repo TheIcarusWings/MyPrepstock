@@ -73,4 +73,11 @@ export interface NotificationScheduler {
   cancelAll(): Promise<void>;
   /** A tapped notification's route. A tap that arrived before anyone listened is delivered on subscribe. */
   onOpen(cb: (route: string) => void): () => void;
+  /**
+   * The app is closing (its triggers stop): a reconcile still waiting for its quiet period is
+   * dropped, so no timer outlives the app; one already running ends on its own.
+   */
+  cancelPending(): void;
+  /** Resolves once no reconcile is running or waiting. */
+  whenIdle(): Promise<void>;
 }

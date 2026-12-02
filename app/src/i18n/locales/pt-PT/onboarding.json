@@ -2,11 +2,21 @@
   "welcome": {
     "title": "Saiba o que tem e para quantos dias chega.",
     "body": "Registe as reservas de emergência da sua casa, veja o que deve usar antes de expirar e compare a sua autonomia com o seu objetivo.",
-    "noAccount": { "lead": "Não precisa de conta.", "rest": "Abra e comece." },
-    "offline": { "lead": "Funciona sem ligação.", "rest": "Tudo, todos os dias." },
-    "private": { "lead": "O seu inventário fica neste dispositivo.", "rest": "Só as pesquisas de códigos de barras usam a internet." },
+    "noAccount": {
+      "lead": "Não precisa de conta.",
+      "rest": "Abra e comece."
+    },
+    "offline": {
+      "lead": "Funciona sem ligação.",
+      "rest": "Tudo, todos os dias."
+    },
+    "private": {
+      "lead": "O seu inventário fica neste dispositivo.",
+      "rest": "Só as pesquisas de códigos de barras usam a internet."
+    },
     "start": "Começar",
-    "footer": "Gratuita e de código aberto. Sem publicidade, sem estatísticas de utilização."
+    "footer": "Gratuita e de código aberto. Sem publicidade, sem estatísticas de utilização.",
+    "wipeReaderFailed": "Os seus dados foram apagados, mas não foi possível remover os dados de leitura de rótulos. Tente «Apagar todos os dados» mais tarde."
   },
   "step": "Passo {step} de {total}",
   "household": {

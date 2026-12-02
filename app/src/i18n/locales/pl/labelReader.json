@@ -12,7 +12,8 @@
     "sizeLabel": "Rozmiar pobierania",
     "size": "{size} MB",
     "sentLabel": "Co jest wysyłane",
-    "sent": "Nic o Tobie ani o Twoich zapasach. To zwykłe pobranie plików z app.myprepstock.com.",
+    "sent": "Nic o Tobie ani o Twoich zapasach. To zwykłe pobranie plików z {host}.",
+    "sentSelfHosted": "Nic o Tobie ani o Twoich zapasach. To zwykłe pobranie plików z tego serwera.",
     "photosLabel": "Twoje zdjęcia",
     "photos": "Odczytywane na tym telefonie i od razu usuwane. Nigdy nie są wysyłane.",
     "action": "Pobierz {size} MB",
@@ -108,7 +109,8 @@
     "body": {
       "nothing": "Na tym zdjęciu nie znaleziono ani wartości energetycznej, ani wagi. Nic nie zostało zmienione, a zdjęcie jest już usunięte.",
       "timeout": "Odczyt trwał zbyt długo i został przerwany. Nic nie zostało zmienione, a zdjęcie jest już usunięte.",
-      "engine": "Odczytu nie udało się uruchomić na tym telefonie. Nic nie zostało zmienione, a zdjęcie jest już usunięte."
+      "engine": "Odczytu nie udało się uruchomić na tym telefonie. Nic nie zostało zmienione, a zdjęcie jest już usunięte.",
+      "language": "Wersja iOS na tym iPhonie nie odczytuje tego alfabetu; iOS 16 lub nowszy to potrafi. Nic nie zostało zmienione, a zdjęcie jest już usunięte."
     },
     "helpTitle": "Co zwykle pomaga",
     "closer": {
@@ -130,6 +132,7 @@
   "script": {
     "title": "Jaki alfabet jest na etykiecie?",
     "body": "Telefon odczytuje etykiety w języku aplikacji i po angielsku. Inny alfabet potrzebuje własnych danych do odczytu, pobieranych raz.",
+    "bodyVision": "Telefon odczytuje etykiety w języku aplikacji i po angielsku. Wybierz alfabet wydrukowany na etykiecie.",
     "latin": "Łaciński",
     "cyrillic": "Cyrylica",
     "japanese": "Japoński",

@@ -401,8 +401,47 @@ interface EnergyCell {
   kcal: number | null;
 }
 
-function lineEnergyTokens(line: string): Array<{ kind: 'kj' | 'kcal'; value: number; at: number }> {
-  const out: Array<{ kind: 'kj' | 'kcal'; value: number; at: number }> = [];
+type EnergyToken = { kind: 'kj' | 'kcal'; value: number; at: number };
+
+/**
+ * The energy units and the bare numbers of a line in reading order: `u` a kJ or kcal unit, `n` a
+ * number that is neither a percentage nor a quantity ("100 g").
+ */
+function energySequence(line: string): Array<{ u?: 'kj' | 'kcal'; n?: number; at: number }> {
+  const seq: Array<{ u?: 'kj' | 'kcal'; n?: number; at: number; end: number }> = [];
+  for (const m of line.matchAll(new RegExp(`(?<![a-zа-я])(?:(${KJ_UNIT})|(${KCAL_UNIT}))`, 'gu'))) {
+    seq.push({ u: m[1] ? 'kj' : 'kcal', at: m.index, end: m.index + m[0].length });
+  }
+  if (seq.length === 0) return [];
+  const taken = [...line.matchAll(QTY_RE())].map((m) => ({ at: m.index, end: m.index + m[0].length }));
+  const units = seq.slice();
+  for (const m of line.matchAll(new RegExp(`${NUM}(?!\\s*%)`, 'gu'))) {
+    const at = m.index;
+    const end = at + m[0].length;
+    if (/[\d.,]/.test(line[end] ?? '')) continue; // the first digits of "18 %" or of a longer number
+    // "100 g" is a quantity, but "380 kJ" is not (k and J are no quantity units, "1 kcal" neither).
+    if (taken.some((q) => q.at <= at && at < q.end) && !units.some((u) => u.at >= end && u.at <= end + 2)) continue;
+    seq.push({ n: parseLabelNumber(m[0]), at, end });
+  }
+  return seq.sort((a, b) => a.at - b.at);
+}
+
+function lineEnergyTokens(line: string): EnergyToken[] {
+  const out: EnergyToken[] = [];
+  // "Energia kJ 1552 / kcal 366", "Energy (kcal) 90": the unit printed before its number. Read the
+  // usual way, the kJ figure would be taken for kcal ("1552 / kcal", "247 kcal 59").
+  const seq = energySequence(line);
+  const unitFirst = seq[0]?.u !== undefined;
+  if (unitFirst && seq[seq.length - 1]?.n !== undefined && seq.every((t, i) => t.n !== undefined || seq[i + 1]?.n !== undefined)) {
+    let unit: 'kj' | 'kcal' = 'kj';
+    for (const t of seq) {
+      if (t.u !== undefined) unit = t.u;
+      else out.push({ kind: unit, value: t.n as number, at: t.at });
+    }
+    return out;
+  }
+  // "kJ 380 kcal": a unit, a number, a unit and nothing after. Either order fits; no value is read.
+  if (unitFirst && seq.length === 3 && seq[1]?.n !== undefined && seq[2]?.u !== undefined) return out;
   const re = new RegExp(`(${NUM})\\s*(?:\\(\\s*)?(?:(${KJ_UNIT})|(${KCAL_UNIT}))`, 'gu');
   for (const m of line.matchAll(re)) {
     out.push({ kind: m[2] ? 'kj' : 'kcal', value: parseLabelNumber(m[1] as string), at: m.index });

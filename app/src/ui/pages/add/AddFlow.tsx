@@ -13,7 +13,7 @@ import {
   type AddFlowCtx,
 } from '../../../domain/addFlow';
 import { cacheValues, isCheckRole } from '../../../domain/labelCheck';
-import { linkCandidates, nextLine, startQuantity } from '../../../domain/essentialsPicker';
+import { linkableLine, linkCandidates, nextLine, startQuantity } from '../../../domain/essentialsPicker';
 import type {
   AddEvent,
   AddFlowState,
@@ -278,7 +278,11 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext, onAddAnotherEssen
         return;
       }
       // add-essentials.md E 4: "Scan its barcode" links the scanned product to the line on save.
-      const line = entry.essentialId ? { essentialId: entry.essentialId } : {};
+      // An id that is no line of this checklist (a stale address, another country's list) links nothing.
+      const settingsRow = entry.essentialId ? await repositories.settings.get() : null;
+      const lists = settingsRow ? getPreset(settingsRow.countryPresetId) : null;
+      const lineId = lists ? linkableLine(entry.essentialId, [...lists.kit, ...lists.essentials]) : null;
+      const line = lineId ? { essentialId: lineId } : {};
       const resolved = await off.resolveBarcode(entry.barcode);
       if (!mounted.current) return;
       switch (resolved.kind) {

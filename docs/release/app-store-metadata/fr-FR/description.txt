@@ -11,8 +11,14 @@ AJOUTEZ VOS RÉSERVES VITE
 • Scannez le code-barres d’un emballage avec l’appareil photo, ou saisissez le numéro.
 • Les produits déjà scannés se remplissent depuis votre téléphone, même hors ligne.
 • Pour un nouveau code-barres, l’application peut chercher le nom du produit dans Open Food Facts, une base de données libre et ouverte. Vous pouvez désactiver cette option dans les Réglages.
-• Gardez plusieurs lots d’un même produit avec des dates de péremption différentes, aux endroits où vous les rangez.
+• Gardez plusieurs lots d’un même produit avec des dates de péremption différentes, aux endroits où vous les rangez. Ajoutez toutes les dates en une seule étape.
+• Ajoutez les indispensables depuis une liste toute prête et voyez ce qu’il manque encore.
+• L’application vous demande de vérifier la taille et l’énergie d’un produit avec son étiquette, car les données du code-barres ne sont pas toujours exactes. Vous pouvez les lire avec l’appareil photo : la photo est lue sur votre téléphone et n’est pas enregistrée.
 • Les bidons d’eau que vous remplissez vous-même ont leurs propres dates de renouvellement.
+
+SAC D’URGENCE ET KIT DE VOITURE
+• Préparez un sac d’urgence, ou un kit de voiture, avec son propre objectif en heures. L’accueil bascule entre la maison et le sac.
+• Voyez à quel point chaque sac est prêt, avec une estimation de son poids.
 
 FAITES TOURNER AVANT LA PÉREMPTION
 • La liste des Dates limites montre ce qui approche, et quand vous utilisez un article, le lot le plus ancien part en premier.
@@ -25,7 +31,7 @@ VOS DONNÉES, VOTRE FICHIER
 
 PRIVÉ PAR CONCEPTION
 • Pas de compte, pas de publicité, pas d’analyse, pas de pistage.
-• La seule requête de l’application est une recherche de produit sur Open Food Facts, et seulement tant qu’elle est activée : le numéro du code-barres, la langue, le nom et la version de l’application, et les données techniques habituelles d’une requête web. Jamais votre inventaire.
+• L’application ne fait que deux sortes de requêtes. Une recherche de produit sur Open Food Facts, seulement tant qu’elle est activée : le numéro du code-barres, la langue, le nom et la version de l’application, et les données techniques habituelles d’une requête web. Et, pour lire les étiquettes dans certaines langues, un téléchargement unique de données de lecture : un simple fichier qui n’envoie rien sur vous. Jamais votre inventaire.
 
 Disponible en anglais, portugais (Portugal), espagnol, français, allemand, italien, polonais, russe, japonais et chinois simplifié. Les traductions autres que l’anglais et le portugais n’ont pas encore été relues par des locuteurs natifs ; les corrections sont les bienvenues.
 

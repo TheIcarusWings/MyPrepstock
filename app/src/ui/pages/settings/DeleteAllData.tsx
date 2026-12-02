@@ -17,6 +17,7 @@ import { useServices } from '../../hooks/useServices';
 import { setAppearance } from '../../theme/appearance';
 import { getAppMode } from '../../theme/mode';
 import { deleteEverything } from './deleteEverything';
+import { setWipeNotice } from './wipeNotice';
 import { DialogButton, Group, Overlay, Row } from './parts';
 
 type Step = 'closed' | 'sheet' | 'alert';
@@ -39,13 +40,16 @@ export function DeleteAllData() {
     try {
       // Snapshot files first, then the database, then notifications and the share cache; each
       // step checks its result, so success is shown only when nothing is left (M4).
-      await deleteEverything({
+      setWipeNotice(null);
+      const result = await deleteEverything({
         backup,
         notifications,
         platform,
         labelReader,
         deleteData: () => ops.deleteAllData({ languages: ENABLED_LANGUAGES }),
       });
+      // Everything else is gone; the label reader's files are not: Welcome shows a short notice.
+      if (result.labelReader === 'failed') setWipeNotice('labelReader');
       // The new first-run settings decide the language and the appearance. By now the gate may
       // already have moved to Welcome and unmounted this page; these are app-wide, so they still apply.
       const fresh = await repos.settings.get();

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Pine (docs/design/canvas/kit.css). The adaptive icon's background layer. -->
-    <color name="ic_launcher_background">#0F5C4D</color>
+    <!-- The backdrop of the icon photograph (ICON_BG in scripts/gen-icons.mjs). The adaptive icon's background layer. -->
+    <color name="ic_launcher_background">#DDDCDD</color>
 </resources>

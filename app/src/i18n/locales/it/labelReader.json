@@ -12,7 +12,8 @@
     "sizeLabel": "Dimensione del download",
     "size": "{size} MB",
     "sentLabel": "Cosa viene inviato",
-    "sent": "Niente su di te o sulle tue scorte. È un semplice download di file da app.myprepstock.com.",
+    "sent": "Niente su di te o sulle tue scorte. È un semplice download di file da {host}.",
+    "sentSelfHosted": "Niente su di te o sulle tue scorte. È un semplice download di file da questo server.",
     "photosLabel": "Le tue foto",
     "photos": "Lette su questo telefono e cancellate subito dopo. Mai caricate.",
     "action": "Scarica {size} MB",
@@ -108,7 +109,8 @@
     "body": {
       "nothing": "In quella foto non è stato trovato nessun valore energetico né peso. Non è cambiato nulla e la foto è già stata cancellata.",
       "timeout": "La lettura ha richiesto troppo tempo ed è stata fermata. Non è cambiato nulla e la foto è già stata cancellata.",
-      "engine": "La lettura non è riuscita ad avviarsi su questo telefono. Non è cambiato nulla e la foto è già stata cancellata."
+      "engine": "La lettura non è riuscita ad avviarsi su questo telefono. Non è cambiato nulla e la foto è già stata cancellata.",
+      "language": "La versione di iOS di questo iPhone non sa leggere questo alfabeto; iOS 16 o successivo sì. Non è cambiato nulla e la foto è già stata cancellata."
     },
     "helpTitle": "Cosa aiuta di solito",
     "closer": {
@@ -130,6 +132,7 @@
   "script": {
     "title": "Che alfabeto c’è sull’etichetta?",
     "body": "Il telefono legge le etichette nella lingua dell’app e in inglese. Un altro alfabeto richiede i suoi dati di lettura, scaricati una volta.",
+    "bodyVision": "Il telefono legge le etichette nella lingua dell’app e in inglese. Scegli l’alfabeto stampato sull’etichetta.",
     "latin": "Latino",
     "cyrillic": "Cirillico",
     "japanese": "Giapponese",

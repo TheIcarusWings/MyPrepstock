@@ -54,6 +54,8 @@ export interface UndoToastProps {
   /** Called when the time is up. The parent removes the toast. */
   onDismiss: () => void;
   duration?: number;
+  /** The iOS tick says "done"; a notice of something that did not work goes without it. */
+  tick?: boolean;
 }
 
 export function UndoToast({
@@ -62,6 +64,7 @@ export function UndoToast({
   onAction,
   onDismiss,
   duration = UNDO_TOAST_MS,
+  tick = true,
 }: UndoToastProps) {
   const mode = getAppMode();
   const dismiss = useRef(onDismiss);
@@ -79,7 +82,7 @@ export function UndoToast({
   const toast = (
     <div className={`mp-toast-host mp-toast-host--${mode}`}>
       <div className={`mp-toast mp-toast--${mode}`} role="status" aria-live="polite" data-testid="undo-toast">
-        {mode === 'ios' && (
+        {mode === 'ios' && tick && (
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" className="mp-toast__tick">
             <path d="m5 12.5 4.5 4.5L19 7.5" />
           </svg>

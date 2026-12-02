@@ -3,7 +3,7 @@
 // (ios/App/App/LabelReaderPlugin.swift, registered in MainViewController like AppSettings) runs
 // `VNRecognizeTextRequest` at the accurate level on the device. Nothing is downloaded and nothing
 // leaves the phone. Its languages differ by iOS version, so they are read at run time; a language
-// Vision lacks is read by the WebAssembly engine instead (service.ts).
+// Vision lacks ends as "could not read" (visionReader.ts), never in a download.
 // Additional permission for app-store distribution: see LICENSE-APPSTORE-EXCEPTION.md.
 import type { OcrBox, OcrLine, OcrPage } from '../../domain/labelRead';
 import type { OcrEngine } from './reader';

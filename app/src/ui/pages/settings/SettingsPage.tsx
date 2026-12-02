@@ -33,6 +33,7 @@ import { SettingsIcon } from './icons';
 import { Foot, Group, Row, Section, SettingsFrame, Switch, useOpenExternal } from './parts';
 import { householdSummary, nextKitReviewDate, reminderSummary, type Translate } from './summary';
 import { supportRow } from './support';
+import { APP_HOST, SELF_HOSTED } from '../../../hosting';
 
 type Sheet = 'country' | 'language' | 'units' | 'support' | null;
 
@@ -97,6 +98,11 @@ export function SettingsPage({ only, title: onlyTitle, extra }: SettingsPageProp
   };
   const reviewDate = nextKitReviewDate(settings, lastReview?.completedOn ?? null);
   const support = supportRow(platform.capabilities);
+  // The label reader's one-time download: Android and the web only (the iPhone reads with Apple
+  // Vision); a self-hosted build names no MyPrepstock host (ADR-0012).
+  const reading =
+    platform.platform === 'ios' ? '' : SELF_HOSTED ? t('settings:privacy.readingSelfHosted') : t('settings:privacy.reading', { host: APP_HOST });
+  const privacyText = t('settings:privacy.text', { reading }).trim();
   const battery =
     md && platform.capabilities.systemNotifications && platform.capabilities.openAppSettings;
 
@@ -335,7 +341,7 @@ export function SettingsPage({ only, title: onlyTitle, extra }: SettingsPageProp
               <SettingsIcon name="lock" size={md ? 24 : 18} />
             </span>
             <p className="mp-set-privacy" data-testid="privacy-text">
-              {t('settings:privacy.text')}
+              {privacyText}
             </p>
           </div>
           <Row

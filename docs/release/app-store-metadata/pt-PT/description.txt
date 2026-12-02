@@ -11,8 +11,14 @@ ADICIONE DEPRESSA
 • Leia o código de barras da embalagem com a câmara, ou escreva o número.
 • Os produtos que já leu antes são preenchidos a partir do telemóvel, mesmo sem rede.
 • Para um código novo, a app pode procurar o nome do produto no Open Food Facts, uma base de dados livre e aberta. Pode desligar esta opção nas Definições.
-• Registe vários lotes do mesmo produto com datas de validade diferentes, nos sítios onde os guarda.
+• Registe vários lotes do mesmo produto com datas de validade diferentes, nos sítios onde os guarda. Junte todas as datas num só passo.
+• Adicione os essenciais a partir de uma lista pronta e veja o que ainda falta.
+• A app pede-lhe que confirme o tamanho e a energia de um produto com o rótulo, porque os dados do código de barras nem sempre estão certos. Pode lê-los com a câmara: a fotografia é lida no seu telemóvel e não é guardada.
 • Os recipientes de água que enche em casa têm as suas próprias datas de renovação.
+
+MOCHILA DE EMERGÊNCIA E KIT DO CARRO
+• Prepare uma mochila de emergência, ou um kit para o carro, com o seu próprio objetivo em horas. O painel alterna entre a casa e a mochila.
+• Veja quão preparada está cada mochila e uma estimativa do seu peso.
 
 RODE ANTES DE EXPIRAR
 • A lista Validades mostra o que se aproxima do fim, e ao usar um artigo sai primeiro o lote mais antigo.
@@ -25,7 +31,7 @@ OS SEUS DADOS, O SEU FICHEIRO
 
 PRIVADA DE RAIZ
 • Sem conta, sem anúncios, sem análises, sem rastreio.
-• O único pedido que a app faz é uma pesquisa de produto no Open Food Facts, e só enquanto estiver ligada: o número do código de barras, o idioma, o nome e a versão da app, e os dados técnicos habituais de um pedido na internet. Nunca o seu inventário.
+• A app faz apenas dois tipos de pedido. Uma pesquisa de produto no Open Food Facts, e só enquanto estiver ligada: o número do código de barras, o idioma, o nome e a versão da app, e os dados técnicos habituais de um pedido na internet. E, para ler rótulos em alguns idiomas, a transferência única dos dados de leitura: um simples ficheiro que não envia nada sobre si. Nunca o seu inventário.
 
 Disponível em inglês, português (Portugal), espanhol, francês, alemão, italiano, polaco, russo, japonês e chinês simplificado. As traduções além do inglês e do português ainda não foram revistas por falantes nativos; correções são bem-vindas.
 

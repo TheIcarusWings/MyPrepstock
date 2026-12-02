@@ -380,7 +380,7 @@ const pt: typeof en = {
 
   legal: {
     updated: 'Última atualização',
-    updatedDate: '27 de novembro de 2026',
+    updatedDate: '1 de dezembro de 2026',
     draft: 'Rascunho: esta política tem de ser revista pelo responsável do projeto antes do lançamento.',
     back: 'Voltar à página inicial',
   },
@@ -424,7 +424,7 @@ const pt: typeof en = {
           `Além do carregamento dos ficheiros da aplicação web (ver “A aplicação web” abaixo), este é o único pedido de rede que a aplicação faz. Quando lê um código de barras que a aplicação ainda não conhece, esta pede o nome do produto ao <a href="${OFF}" rel="noopener">Open Food Facts</a>. O pedido contém o número do código de barras, o idioma, o nome e a versão da aplicação, e a lista dos detalhes do produto pedidos (nas aplicações para telemóvel, o nome e a versão seguem num identificador que indica também um endereço de contacto genérico). Como em qualquer pedido pela internet, o seu endereço IP e os dados técnicos habituais chegam aos servidores deles; na aplicação web, incluem o identificador do seu navegador e os idiomas preferidos. Não contém nada sobre o seu agregado ou o seu inventário.`,
           'Os resultados ficam guardados no dispositivo, para que o mesmo produto não volte a ser pesquisado durante meses: um código que o Open Food Facts não conhecia é tentado de novo passados 30 dias, e um produto conhecido é atualizado quando os detalhes guardados têm 180 dias.',
           'Pode desligar a pesquisa de produtos nas definições da aplicação. A leitura continua a funcionar e os produtos novos são nomeados à mão.',
-          '<strong>A aplicação web.</strong> Se usar o MyPrepstock num navegador, os ficheiros são carregados de app.myprepstock.com, alojado na Vercel Inc. Como qualquer serviço de alojamento, a Vercel recebe os dados técnicos desses pedidos, como o endereço IP, o tipo de navegador e a hora, e mantém registos de servidor por razões de segurança e fiabilidade. O seu inventário nunca está neles. As aplicações para telemóvel não carregam mais nada da Vercel. A única exceção são os dados de leitura de «Ler o rótulo»: no Android, e num iPhone para uma língua de rótulo que o seu leitor incorporado não tenha, são transferidos uma vez de app.myprepstock.com na primeira vez que lê um rótulo. Essa transferência é um simples pedido de ficheiros e não envia nada sobre si nem sobre o seu inventário.',
+          '<strong>A aplicação web.</strong> Se usar o MyPrepstock num navegador, os ficheiros são carregados de app.myprepstock.com, servido pelo nosso fornecedor de alojamento web. Como qualquer serviço de alojamento, o fornecedor recebe os dados técnicos desses pedidos, como o endereço IP, o tipo de navegador e a hora, e mantém registos de servidor por razões de segurança e fiabilidade. O seu inventário nunca está neles. As aplicações para telemóvel não carregam mais nada daí. A única exceção são os dados de leitura de «Ler o rótulo»: no Android, são transferidos uma vez de app.myprepstock.com na primeira vez que lê um rótulo. Essa transferência é um simples pedido de ficheiros e não envia nada sobre si nem sobre o seu inventário. No iPhone, os rótulos são lidos pelo leitor incorporado do telemóvel e nada é transferido.',
           'O Open Food Facts é um projeto independente sem fins lucrativos. O tratamento que dá aos pedidos está descrito na sua <a href="https://world.openfoodfacts.org/privacy" rel="noopener">política de privacidade</a>.',
         ],
       },
@@ -439,7 +439,7 @@ const pt: typeof en = {
         p: [
           '<strong>Sem cookies, sem estatísticas.</strong> O myprepstock.com não define cookies, não usa ferramentas de análise e não carrega nada de terceiros. Os tipos de letra e os scripts são servidos por este site.',
           '<strong>A sua escolha de tema.</strong> Se usar o botão claro/escuro, a escolha fica guardada no armazenamento local do seu navegador. Nunca sai do navegador.',
-          '<strong>Alojamento.</strong> O site está alojado na Vercel Inc. Como qualquer serviço de alojamento, a Vercel trata os dados técnicos necessários para entregar as páginas, como o endereço IP, o tipo de navegador e a hora do pedido, e mantém registos de servidor por razões de segurança e fiabilidade. Consulte a <a href="https://vercel.com/legal/privacy-policy" rel="noopener">política de privacidade da Vercel</a>.',
+          '<strong>Alojamento.</strong> O site é servido por um fornecedor de alojamento web. Como qualquer serviço de alojamento, trata os dados técnicos necessários para entregar as páginas, como o endereço IP, o tipo de navegador e a hora do pedido, e mantém registos de servidor por razões de segurança e fiabilidade.',
           '<strong>Ligações.</strong> As ligações para o Open Food Facts, o texto da licença e as lojas de aplicações levam a sites com políticas próprias.',
         ],
       },
@@ -452,13 +452,13 @@ const pt: typeof en = {
       {
         h: 'Os seus direitos',
         p: [
-          'Ao abrigo do RGPD, tem o direito de aceder aos seus dados pessoais, de os retificar ou apagar, de limitar o tratamento ou de se opor a ele, e de apresentar reclamação à autoridade de proteção de dados (em Portugal, a CNPD). Como o inventário nunca sai do seu dispositivo, é o próprio utilizador quem o controla: desinstalar a aplicação, ou limpar os dados dela, apaga tudo. Para dados tratados pela Vercel ou pelo Open Food Facts, pode contactá-los diretamente ou escrever-nos para o endereço acima.',
+          'Ao abrigo do RGPD, tem o direito de aceder aos seus dados pessoais, de os retificar ou apagar, de limitar o tratamento ou de se opor a ele, e de apresentar reclamação à autoridade de proteção de dados (em Portugal, a CNPD). Como o inventário nunca sai do seu dispositivo, é o próprio utilizador quem o controla: desinstalar a aplicação, ou limpar os dados dela, apaga tudo. Para dados tratados pelo nosso fornecedor de alojamento ou pelo Open Food Facts, pode contactá-los diretamente ou escrever-nos para o endereço acima.',
         ],
       },
       {
         h: 'Alterações',
         p: [
-          'Se a aplicação vier a ter uma função opcional de sincronização ou cópia de segurança, será de adesão voluntária e esta política será atualizada antes do lançamento. O histórico desta página será público no repositório do projeto quando o código for publicado.',
+          'Está prevista uma sincronização opcional paga; esta política será atualizada antes do seu lançamento. O histórico desta página será público no repositório do projeto quando o código for publicado.',
         ],
       },
     ],

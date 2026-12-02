@@ -1,15 +1,6 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
-<!-- MyPrepstock mark: one bay of the storage rack. Source for scripts/gen-icons.mjs. -->
+<!-- MyPrepstock icon: drawn tin stack, Android themed icon. Written by scripts/gen-icon-sources.py; source for
+     scripts/gen-icons.mjs. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
-  <g transform="translate(297 297) scale(4.3)">
-    <rect x="0" y="0" width="9" height="100" rx="4.5" fill="#FFFFFF"/>
-    <rect x="91" y="0" width="9" height="100" rx="4.5" fill="#FFFFFF"/>
-    <rect x="0" y="44" width="100" height="9" rx="4.5" fill="#FFFFFF"/>
-    <rect x="0" y="84" width="100" height="9" rx="4.5" fill="#FFFFFF"/>
-    <rect x="15" y="20" width="20" height="24" rx="5" fill="#FFFFFF"/>
-    <rect x="40" y="27" width="20" height="17" rx="5" fill="#FFFFFF"/>
-    <rect x="65" y="11" width="20" height="33" rx="5" fill="#FFFFFF"/>
-    <rect x="15" y="64" width="33" height="20" rx="5" fill="#FFFFFF"/>
-    <rect x="54" y="58" width="31" height="26" rx="5" fill="#FFFFFF"/>
-  </g>
+  <g transform="translate(297 297) scale(4.3)"><path fill="#FFFFFF" d="M23 8A27.0 3.6 0 0 1 77 8L77 16.6A27.0 3.6 0 0 1 23 16.6ZM23 20.4A27.0 3.6 0 0 0 77 20.4L77 33A27.0 3.6 0 0 1 23 33ZM18 39.5A32.0 3.6 0 0 0 82 39.5L82 47.26A32.0 3.6 0 0 1 18 47.26ZM18 51.059999999999995A32.0 3.6 0 0 0 82 51.059999999999995L82 62.5A32.0 3.6 0 0 1 18 62.5ZM13 69A37.0 3.6 0 0 0 87 69L87 76.75999999999999A37.0 3.6 0 0 1 13 76.75999999999999ZM13 80.56A37.0 3.6 0 0 0 87 80.56L87 92A37.0 3.6 0 0 1 13 92Z"/></g>
 </svg>

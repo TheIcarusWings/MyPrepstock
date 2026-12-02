@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Generates every app icon and splash file from the SVG sources in resources/ (T23):
+// Generates every app icon and splash file from the SVG sources in resources/ (T23; the sources
+// themselves are written by scripts/gen-icon-sources.py):
 //   iOS      ios/App/App/Assets.xcassets/AppIcon.appiconset (light, dark, tinted) and Splash.imageset
 //   Android  adaptive icon layers (foreground, monochrome), legacy launcher icons, the status-bar
 //            notification icon and the splash icon (day and night) under android/app/src/main/res
@@ -20,8 +21,12 @@ const androidRes = join(root, 'android/app/src/main/res');
 const iosAssets = join(root, 'ios/App/App/Assets.xcassets');
 const storeDir = join(root, '../docs/release/screenshots');
 
-/** Token colours (docs/design/canvas/kit.css): pine, and the app background in both themes. */
-export const PINE = '#0F5C4D';
+/**
+ * ICON_BG: the photograph's studio backdrop as a flat colour (the Android colour
+ * ic_launcher_background; BACKDROP in scripts/gen-icon-sources.py). SPLASH_BG: the app background
+ * in both themes (docs/design/canvas/kit.css).
+ */
+export const ICON_BG = '#DDDCDD';
 export const SPLASH_BG = { light: '#EEF1EF', dark: '#0E1412' };
 
 const DENSITIES = { mdpi: 1, hdpi: 1.5, xhdpi: 2, xxhdpi: 3, xxxhdpi: 4 };
@@ -159,7 +164,7 @@ try {
   for (const [density, factor] of Object.entries(DENSITIES)) {
     const mipmap = join(androidRes, `mipmap-${density}`);
     // Adaptive layers on the 108 dp canvas. The background layer is the colour resource
-    // ic_launcher_background (pine), so the foreground is the mark alone on transparency.
+    // ic_launcher_background (ICON_BG), so the foreground is the cut-out alone on transparency.
     write(
       join(mipmap, 'ic_launcher_foreground.png'),
       await raster(108 * factor, [{ svg: foreground }]),
@@ -169,7 +174,7 @@ try {
       await raster(108 * factor, [{ svg: monochrome }]),
     );
     // Legacy icons (API 24 and 25 only): the adaptive layers cropped to the 72 dp viewport.
-    const legacy = [{ fill: PINE }, { svg: foreground, scale: 108 / 72 }];
+    const legacy = [{ fill: ICON_BG }, { svg: foreground, scale: 108 / 72 }];
     write(join(mipmap, 'ic_launcher.png'), await raster(48 * factor, legacy, 0.2));
     write(join(mipmap, 'ic_launcher_round.png'), await raster(48 * factor, legacy, 'circle'));
     // Status-bar notification icon: white silhouette on transparency, 24 dp.

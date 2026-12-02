@@ -166,7 +166,7 @@ The owner accepted the recommendations:
 6. **iPhone:** the in-repo Apple Vision plugin ships from the start, so there is no download
    on iPhone.
 
-## Implementation (27 Nov 2026)
+## Implementation (27 Nov 2026, updated 1 Dec 2026)
 
 Built on the `label-ocr` branch, following the decisions above. Where it differs from the text
 above, this section is the record.
@@ -188,11 +188,20 @@ above, this section is the record.
   `virtual:mp-ocr-assets`; NOTICE and the Apache-2.0 text beside them). Versioned paths, so a native
   build asks for exactly the files it was built with; an engine upgrade must keep the old folder on
   the site for as long as older native builds are in use.
-- **How native finds the origin:** the web app's own origin, `OCR_ORIGIN` =
+- **After an app update** (owner decision, 1 Dec 2026) the device keeps only the files of the
+  current version: on the web the older `ocr/` entries of the `mp-ocr` cache are deleted (the
+  reader's own chunks there are left alone), on Android the older folders under
+  `Directory.Data/ocr/` and any file the current version does not list (a stale `.part`). It runs
+  lazily, once a session after the first status check of "Read from label", never while a reading
+  or a download runs; one that starts meanwhile waits for it (`ocrReader.ts`, `AssetStore.prune`).
+- **How Android finds the origin:** the web app's own origin, `OCR_ORIGIN` =
   https://app.myprepstock.com (a build may set `VITE_OCR_ORIGIN` for staging). The download runs in
-  the Filesystem plugin into `Directory.Data/ocr/`, and the WebView loads the files back through
-  Capacitor's file URL, which is on its own origin, so the CSP does not change. `dist/ocr/` is removed
-  from the native copies by `scripts/strip-native-ocr.mjs` (`capacitor:copy:after`).
+  the `@capacitor/file-transfer` plugin (owner decision, 1 Dec 2026, replacing the deprecated
+  Filesystem `downloadFile`; MIT, its native library needs only Kotlin and AndroidX, allowlisted for
+  Android only and required by `scripts/check-android-deps.mjs`) into `Directory.Data/ocr/`, with
+  progress and the SHA-256 check as before, and the WebView loads the files back through Capacitor's
+  file URL, which is on its own origin, so the CSP does not change. `dist/ocr/` is removed from the
+  native copies by `scripts/strip-native-ocr.mjs` (`capacitor:copy:after`).
 - **PWA precache.** The precache had 45 KB of room, so not only the files but the reader's own chunks
   (screens and strings, service, tesseract.js API, camera) are left out of it and cached at run time
   in `mp-ocr` with the data. Offline before the first download, the check step itself says that a
@@ -202,13 +211,20 @@ above, this section is the record.
   reads either.
 - **Deskew** projects the ink *edges* rather than dark pixels: on a photo with a dark surround the
   dark-pixel profile followed the background, not the text.
-- **Polish on iPhone** reads with Vision's English model, as written above, rather than falling back
-  to the download.
+- **iPhone never downloads the reading engine** (owner decision, 1 Dec 2026). Apple Vision covers all
+  ten app languages on iOS 16 and later; Polish reads with Vision's English model. The languages are
+  checked at run time (`supportedRecognitionLanguages`); when Vision lacks one (iOS 15 has no
+  Japanese, Russian or Chinese), the reading ends on the could-not-read screen with "Type it instead"
+  and a line saying iOS 16 or later can read that alphabet. There is no WebAssembly engine, no download
+  screen and no `ocr/` folder on iPhone: `services/labelReader/visionReader.ts` is the whole iPhone
+  service, and the WebAssembly reader is never loaded there. This keeps decision 6 ("no download on
+  iPhone") without exception and drops the fallback named under Risks.
 - **Languages:** the app language plus English at first use. The design has no "Label language" control
   on the capture or result screen, so another alphabet is chosen on the could-not-read screen
   ("The label uses another alphabet", label-check.md §4.3).
 - **Tested:** unit tests for the extractor, the result rows, the preprocessing maths, the reader life
-  cycle with a mock engine, the Vision bridge with a mock plugin and the fallback, the downloads and the
+  cycle with a mock engine, the Vision service with a mock plugin (a missing language ends as "could
+  not read", never a download), the downloads (Android through a mock of file-transfer) and the
   budget; end to end (`tests/e2e/label-ocr.spec.ts`) with the real engine and a test-flag camera stub
   on synthetic labels. On the synthetic fixtures the field-test helper scores 19/20 fields; it is not
   evidence about real packs. Device checks: `docs/release/test-matrix.md` L1–L10.

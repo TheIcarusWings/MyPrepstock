@@ -3,11 +3,13 @@
 // while `settings.onboardingCompletedAt` is null. One promise per line and a single primary action:
 // there is no account to sign in to.
 import { IonContent, IonFooter, IonPage, useIonRouter } from '@ionic/react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ROUTES } from '../../../routes';
 import { useLayout } from '../../hooks/useLayout';
 import { ImageSlot } from '../../illustrations/ImageSlot';
+import { UndoToast } from '../../components/UndoToast';
+import { setWipeNotice, subscribeWipeNotice, wipeNotice } from '../settings/wipeNotice';
 import { BrandGlyph, LockGlyph, NoAccountGlyph, OfflineGlyph } from './icons';
 import { PrimaryButton } from './OnboardingPage';
 import './onboarding.css';
@@ -27,6 +29,17 @@ export function WelcomePage() {
   useEffect(() => {
     if (desktop) startButton.current?.focus({ preventScroll: true });
   }, [desktop]);
+  // After "Delete all data": what it could not remove (the gate shows Welcome before the last step).
+  const notice = useSyncExternalStore(subscribeWipeNotice, wipeNotice, wipeNotice);
+  const noticeToast = notice && (
+    <UndoToast
+      key={notice}
+      message={t('onboarding:welcome.wipeReaderFailed')}
+      tick={false}
+      duration={10_000}
+      onDismiss={() => setWipeNotice(null)}
+    />
+  );
 
   if (desktop) {
     // docs/design/desktop-web.md §4.7 (artboard 43): copy left, the hero photo right in a 4:5 frame,
@@ -74,6 +87,7 @@ export function WelcomePage() {
             </div>
           </div>
         </IonContent>
+        {noticeToast}
       </IonPage>
     );
   }
@@ -118,6 +132,7 @@ export function WelcomePage() {
           <p className="mp-onb-caption">{t('onboarding:welcome.footer')}</p>
         </div>
       </IonFooter>
+      {noticeToast}
     </IonPage>
   );
 }

@@ -2,11 +2,21 @@
   "welcome": {
     "title": "Sachez ce que vous avez, et pour combien de jours.",
     "body": "Suivez les réserves d’urgence de votre foyer, voyez ce qu’il faut utiliser avant péremption et comparez votre autonomie à votre objectif.",
-    "noAccount": { "lead": "Aucun compte nécessaire.", "rest": "Ouvrez et commencez." },
-    "offline": { "lead": "Fonctionne hors ligne.", "rest": "Tout, tous les jours." },
-    "private": { "lead": "Votre inventaire reste sur cet appareil.", "rest": "Seules les recherches de code-barres passent par internet." },
+    "noAccount": {
+      "lead": "Aucun compte nécessaire.",
+      "rest": "Ouvrez et commencez."
+    },
+    "offline": {
+      "lead": "Fonctionne hors ligne.",
+      "rest": "Tout, tous les jours."
+    },
+    "private": {
+      "lead": "Votre inventaire reste sur cet appareil.",
+      "rest": "Seules les recherches de code-barres passent par internet."
+    },
     "start": "Commencer",
-    "footer": "Gratuit et open source. Sans publicité, sans suivi."
+    "footer": "Gratuit et open source. Sans publicité, sans suivi.",
+    "wipeReaderFailed": "Vos données ont été supprimées, mais les données de lecture des étiquettes n’ont pas pu être retirées. Réessayez « Supprimer toutes les données » plus tard."
   },
   "step": "Étape {step} sur {total}",
   "household": {

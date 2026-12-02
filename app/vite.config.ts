@@ -66,8 +66,14 @@ export default defineConfig({
         // size is shown, and its own chunks (screens, strings, service, tesseract.js API, camera)
         // load with them. All of it goes into the `mp-ocr` cache that the route below serves
         // offline. Offline before that, the check step itself says a download is needed once.
+        // The 512 px, maskable and apple-touch icons are photographs (icon v2) and are only read by
+        // the browser when the app is installed, which needs the network anyway; icon-192.png is
+        // shown in the app (reminders) and stays in the precache.
         globIgnores: [
           '**/node_modules/**/*',
+          'icons/icon-512.png',
+          'icons/icon-maskable-512.png',
+          'icons/apple-touch-icon.png',
           'assets/i18n/**',
           'fonts/inter-cyrillic-*',
           'ocr/**',

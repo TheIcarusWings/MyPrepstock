@@ -2,11 +2,21 @@
   "welcome": {
     "title": "Sai cosa hai e per quanti giorni basta.",
     "body": "Tieni traccia delle scorte di emergenza della tua famiglia, scopri cosa usare prima che scada e confronta la tua copertura con l’obiettivo.",
-    "noAccount": { "lead": "Nessun account necessario.", "rest": "Aprila e inizia." },
-    "offline": { "lead": "Funziona offline.", "rest": "Tutto, ogni giorno." },
-    "private": { "lead": "Il tuo inventario resta su questo dispositivo.", "rest": "Online vanno solo le ricerche dei codici a barre." },
+    "noAccount": {
+      "lead": "Nessun account necessario.",
+      "rest": "Aprila e inizia."
+    },
+    "offline": {
+      "lead": "Funziona offline.",
+      "rest": "Tutto, ogni giorno."
+    },
+    "private": {
+      "lead": "Il tuo inventario resta su questo dispositivo.",
+      "rest": "Online vanno solo le ricerche dei codici a barre."
+    },
     "start": "Inizia",
-    "footer": "Gratuita e open source. Niente pubblicità, niente analytics."
+    "footer": "Gratuita e open source. Niente pubblicità, niente analytics.",
+    "wipeReaderFailed": "I tuoi dati sono stati eliminati, ma non è stato possibile rimuovere i dati di lettura delle etichette. Riprova «Elimina tutti i dati» più tardi."
   },
   "step": "Passo {step} di {total}",
   "household": {

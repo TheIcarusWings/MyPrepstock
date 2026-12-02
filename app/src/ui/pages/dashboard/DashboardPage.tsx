@@ -42,6 +42,7 @@ import { locationName } from '../item/format';
 import { DashboardIcon } from './DashboardIcons';
 import { ADD_ROUTE, ESSENTIALS_ROUTE } from './destinations';
 import { DashboardView, type DashboardData } from './DashboardView';
+import { noteScanPath } from '../scan/scanPlace';
 import './dashboard.css';
 import './bag.css';
 
@@ -151,6 +152,8 @@ export function DashboardPage() {
   const onNavigate = useCallback(
     (to: string) => {
       const path = resolveOverlayPath(to);
+      // "Scan into <bag>" scans into it for that scan only (scanPlace.ts).
+      noteScanPath(path);
       router.push(path, path.startsWith(`${ROUTES.tabs}/`) ? 'none' : 'forward');
     },
     [router],
