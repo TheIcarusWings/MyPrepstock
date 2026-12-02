@@ -8,7 +8,9 @@ cannot work offline or scan barcodes ([README](README.md#https-is-required)).
 1. In umbrelOS, open the **App Store**, the **⋯** menu, **Community App Stores**, and add the
    MyPrepstock store: `https://github.com/TheIcarusWings/myprepstock-umbrel`.
 2. Open the MyPrepstock store and install **MyPrepstock**.
-3. Once MyPrepstock is in the official Umbrel App Store, you can install it from there instead.
+3. MyPrepstock has been submitted to the official Umbrel App Store
+   ([getumbrel/umbrel-apps#1940](https://github.com/getumbrel/umbrel-apps/pull/1940)). Once it is
+   accepted, you can install it from there instead.
    Uninstall the community version first; both use port 7737, so your data stays where it is.
 
 ## HTTPS: trust your Umbrel once on each device
