@@ -41,7 +41,9 @@
     "group": "{name}のクイック操作",
     "moreA11y": "その他：寄付、7日後に通知",
     "moreA11ySnooze": "その他：7日後に通知",
-    "menu": "{name}の操作"
+    "menu": "{name}の操作",
+    "addToList": "買い物リストに追加",
+    "addToListSub": "期限の{days}日前に自動でリストに入ります"
   },
   "toast": {
     "used": "{quantity} × {name}を使いました",
@@ -50,10 +52,15 @@
     "refilled": "{name}を入れ替えました",
     "snoozed": "{name}のリマインダーを7日後に設定しました",
     "failed": "保存できませんでした。空き容量を確保してから、もう一度お試しください。",
-    "undoFailed": "元に戻せませんでした。アイテムが変更されています。"
+    "undoFailed": "元に戻せませんでした。アイテムが変更されています。",
+    "addedToList": "買い物リストに追加しました"
   },
   "empty": {
     "title": "対応が必要なものはありません",
     "next": "次の期限：{date}"
+  },
+  "onList": "リストに入っています",
+  "shopping": {
+    "a11y": "買い物リスト、買うもの{count}件"
   }
 }

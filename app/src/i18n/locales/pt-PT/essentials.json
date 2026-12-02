@@ -31,7 +31,8 @@
     "packed": "Na mochila",
     "days": "{have} de {target} dias · faltam {short}",
     "elsewhere": "{quantity} em {bag}, não conta em casa",
-    "linked": "{name} · {quantity} · {location}"
+    "linked": "{name} · {quantity} · {location}",
+    "onList": "Em falta · na sua lista de compras"
   },
   "group": {
     "have": "Já tem",
@@ -78,5 +79,9 @@
     "add": "Adicionar este",
     "need": "Precisa de {needed} · tem {have}",
     "keys": "As setas percorrem a lista."
+  },
+  "shopping": {
+    "note": "{count, plural, one {Está na sua lista de compras.} =2 {Estão os dois na sua lista de compras.} other {Estão na sua lista de compras.}}",
+    "open": "Abrir"
   }
 }

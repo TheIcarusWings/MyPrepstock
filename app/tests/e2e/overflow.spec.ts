@@ -103,6 +103,12 @@ for (const locale of LOCALES) {
         ['about', '/tabs/settings/about', 'page-about'],
         ['kit-review', '/kit-review', 'page-kit-review'],
         ['add-known', '/add?productId=p_leite', 'page-add'],
+        // The shopping list (docs/design/shopping-list.md SL 14 rule 12): the list, a line's sheet,
+        // "Add what you bought" and, last because the device stays in it, "in the shop".
+        ['shopping', '/shopping', 'page-shopping'],
+        ['shopping-line', '/shopping?line=water_home', 'page-shopping'],
+        ['shopping-bought', '/shopping/bought', 'page-bought'],
+        ['shopping-shop', '/shopping?mode=shop', 'page-shopping'],
       ];
       for (const [name, path, testId] of screens) {
         await page.goto(`${FLAGS}${path}${path.includes('?') ? '&' : '?'}${q()}`);

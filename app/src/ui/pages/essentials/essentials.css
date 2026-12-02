@@ -460,3 +460,23 @@ a.mp-es-row {
   margin-top: auto;
   justify-content: flex-start;
 }
+/* docs/design/shopping-list.md SL 4 entry 4: "Both are on your shopping list. Open". */
+.mp-es-onlist {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--mp-fill);
+  color: var(--mp-ink3);
+  font-size: 15px;
+  text-decoration: none;
+}
+.mp-es-onlist span {
+  flex: 1;
+}
+.mp-es-onlist b {
+  color: var(--mp-pine);
+  font-weight: 600;
+}

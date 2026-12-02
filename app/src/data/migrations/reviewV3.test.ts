@@ -11,11 +11,13 @@ import { sampleData } from '../../test/dataHarness';
 import { makeDb } from '../../test/makeDb';
 import { openDatabase, storedSchemaVersion, VERSIONS, type SchemaVersionDef } from '../db';
 import { readRecoveryExport } from '../recovery';
-import { STORES_V3, SYNCED_STORES } from '../schema';
+import { SCHEMA_VERSION, STORES_V3, SYNCED_STORES } from '../schema';
 import { liftExportData, type ExportData } from './rows';
 
 const V1 = VERSIONS.filter((v) => v.version === 1);
 const UP_TO_2 = VERSIONS.filter((v) => v.version <= 2);
+// These cases are about version 3; version 4 (the shopping list) has its own tests in migrations.test.ts.
+const UP_TO_3 = VERSIONS.filter((v) => v.version <= 3);
 const BAG_FIELDS = ['isBag', 'bagType', 'keptIn', 'targetHours', 'people', 'includePets', 'countsTowardHome', 'checklist'] as const;
 const LABEL_FIELDS = ['sizeSource', 'energySource', 'massKind', 'checkedAt', 'dismissedFlags'] as const;
 const EVENT_FIELDS = ['previousExpiryDate', 'previousExpiryPrecision'] as const;
@@ -31,7 +33,7 @@ const strip = <T extends object>(row: T, fields: readonly string[]): T => {
  * Appendix A as a version 1 app left it after some use: a deleted location, a deleted product with
  * its batch tombstone, a used-up batch, and history rows for them.
  */
-function usedV1Data(): Omit<ExportData, 'labelCorrections'> {
+function usedV1Data(): Omit<ExportData, 'labelCorrections' | 'shoppingItems'> {
   const data = sampleData();
   const tuna = data.products.find((p) => p.id === 'p_atum') as Product;
   const tunaBatch = data.batches.find((b) => b.productId === 'p_atum') as Batch;
@@ -44,8 +46,9 @@ function usedV1Data(): Omit<ExportData, 'labelCorrections'> {
     filledOn: batch.filledOn, previousFilledOn: null, previousLocationId: null, occurredAt: GONE,
   });
   const other = data.batches.find((b) => b.productId !== 'p_atum') as Batch;
-  const { labelCorrections: _none, ...rest } = data;
+  const { labelCorrections: _none, shoppingItems: _list, ...rest } = data;
   void _none;
+  void _list;
   return {
     ...rest,
     locations: [...data.locations, oldPlace].map((l) => strip(l, BAG_FIELDS)),
@@ -73,7 +76,10 @@ async function buildV1(name: string) {
 
 const snapshot = async (db: ReturnType<typeof makeDb>) => {
   const out: Record<string, unknown[]> = {};
-  for (const table of SYNCED_STORES) out[table] = await db.table(table).toArray();
+  for (const table of SYNCED_STORES) {
+    // A version 3 database has no shopping list (version 4); it reads as an empty one.
+    out[table] = db.tables.some((t) => t.name === table) ? await db.table(table).toArray() : [];
+  }
   return out;
 };
 
@@ -81,7 +87,7 @@ describe('version 1 straight to version 3', () => {
   it('keeps every row, tombstones included, with its stamps; the change log is untouched', async () => {
     const name = `rev3-${Date.now()}-a`;
     const v1 = await buildV1(name);
-    const db = makeDb(VERSIONS, name);
+    const db = makeDb(UP_TO_3, name);
     expect(await openDatabase(db)).toMatchObject({ status: 'ok', upgradedFrom: 1 });
     expect(db.verno).toBe(3);
     const after = await snapshot(db);
@@ -114,8 +120,8 @@ describe('version 1 straight to version 3', () => {
     const mid = makeDb(UP_TO_2, stepped);
     expect(await openDatabase(mid)).toMatchObject({ status: 'ok', upgradedFrom: 1 });
     mid.close();
-    const a = makeDb(VERSIONS, direct);
-    const b = makeDb(VERSIONS, stepped);
+    const a = makeDb(UP_TO_3, direct);
+    const b = makeDb(UP_TO_3, stepped);
     expect(await openDatabase(a)).toMatchObject({ status: 'ok', upgradedFrom: 1 });
     expect(await openDatabase(b)).toMatchObject({ status: 'ok', upgradedFrom: 2 });
     const rowsA = await snapshot(a);
@@ -164,7 +170,7 @@ describe('version 1 straight to version 3', () => {
     expect(byId(await old.table('locations').toArray())).toEqual(byId(v1.locations));
     expect(byId(await old.table('products').toArray())).toEqual(byId(v1.products));
     old.close();
-    const db = makeDb(VERSIONS, name);
+    const db = makeDb(UP_TO_3, name);
     expect(await openDatabase(db)).toMatchObject({ status: 'ok', upgradedFrom: 1 });
     expect(await db.products.count()).toBe(v1.products.length);
     expect(await db.batches.count()).toBe(v1.batches.length);
@@ -179,7 +185,7 @@ describe('an older build meets version 3 data', () => {
   ])('a %s build does not open, change or wipe a version 3 database', async (_label, versions) => {
     const name = `rev3-${Date.now()}-d-${versions.length}`;
     await buildV1(name);
-    const current = makeDb(VERSIONS, name);
+    const current = makeDb(UP_TO_3, name);
     expect((await openDatabase(current)).status).toBe('ok');
     await current.labelCorrections.add({
       id: '5601029004014', barcode: '5601029004014', createdAt: GONE, updatedAt: GONE, deletedAt: null,
@@ -194,7 +200,7 @@ describe('an older build meets version 3 data', () => {
     expect(old.isOpen()).toBe(false);
     expect(await storedSchemaVersion(name)).toBe(3);
 
-    const again = makeDb(VERSIONS, name);
+    const again = makeDb(UP_TO_3, name);
     expect((await openDatabase(again)).status).toBe('ok');
     expect(await snapshot(again)).toEqual(before);
     again.close();
@@ -210,7 +216,7 @@ describe('E12 from a database stuck at version 1', () => {
     expect(file.deviceId).toBe('dev_a');
     const parsed = parseJsonBackup(JSON.stringify(file));
     if (!parsed.ok) throw new Error(`rejected: ${parsed.error} ${JSON.stringify(parsed.detail)}`);
-    expect(parsed.file.schemaVersion).toBe(3);
+    expect(parsed.file.schemaVersion).toBe(SCHEMA_VERSION);
     expect(parsed.file.data.products).toHaveLength(v1.products.length);
     expect(parsed.file.data.batches).toHaveLength(v1.batches.length);
     expect(parsed.file.data.locations).toHaveLength(v1.locations.length);

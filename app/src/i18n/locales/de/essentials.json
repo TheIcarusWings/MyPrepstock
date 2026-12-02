@@ -31,7 +31,8 @@
     "packed": "Eingepackt",
     "days": "{have} von {target} Tagen · {short} fehlen",
     "elsewhere": "{quantity} in: {bag}, zu Hause nicht eingerechnet",
-    "linked": "{name} · {quantity} · {location}"
+    "linked": "{name} · {quantity} · {location}",
+    "onList": "Fehlt · auf deiner Einkaufsliste"
   },
   "group": {
     "have": "Schon vorhanden",
@@ -78,5 +79,9 @@
     "add": "Hinzufügen",
     "need": "Benötigt {needed} · vorhanden {have}",
     "keys": "Mit den Pfeiltasten bewegst du dich durch die Liste."
+  },
+  "shopping": {
+    "note": "{count, plural, one {Es steht auf deiner Einkaufsliste.} =2 {Beide stehen auf deiner Einkaufsliste.} other {Sie stehen auf deiner Einkaufsliste.}}",
+    "open": "Öffnen"
   }
 }

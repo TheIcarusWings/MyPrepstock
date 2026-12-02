@@ -34,7 +34,7 @@ beforeEach(async () => {
 const envelope = (data: ExportFileV1['data']): ExportFileV1 => ({
   format: 'myprepstock-backup',
   formatVersion: 1,
-  schemaVersion: 3,
+  schemaVersion: 4,
   appVersion: '1.0.0',
   kind: 'export',
   exportedAt: '2026-11-24T09:00:00.000Z',

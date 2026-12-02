@@ -40,7 +40,7 @@ const ItemPage = lazy(() =>
 // The add flow is a lazy chunk with its own strings, loaded on first use (docs/architecture.md 18.1).
 // It brings the reminder ask (`reminders` strings) with it (docs/architecture.md 10.3.5).
 const AddPage = lazy(() =>
-  withNamespaces(['add', 'reminders', 'essentials'], () => import('../../pages/add/AddPage')),
+  withNamespaces(['add', 'reminders', 'essentials', 'shopping'], () => import('../../pages/add/AddPage')),
 );
 
 // The essentials picker (docs/design/add-essentials.md E 4): a lazy chunk with its strings.
@@ -68,6 +68,12 @@ const LocationEditPage = lazy(() => loadSettings().then((m) => ({ default: m.Loc
 const RemindersPage = lazy(() => loadSettings().then((m) => ({ default: m.RemindersPage })));
 const AboutPage = lazy(() => loadSettings().then((m) => ({ default: m.AboutPage })));
 const PrintPage = lazy(() => loadSettings().then((m) => ({ default: m.PrintPage })));
+
+// The shopping list (docs/design/shopping-list.md SL 4, SL 13): its own chunk with its strings.
+const loadShopping = () => withNamespaces(['shopping', 'essentials'], () => import('../../pages/shopping'));
+const ShoppingPage = lazy(() => loadShopping().then((m) => ({ default: m.ShoppingPage })));
+const BoughtPage = lazy(() => loadShopping().then((m) => ({ default: m.BoughtPage })));
+const ShoppingDesk = lazy(() => loadShopping().then((m) => ({ default: m.ShoppingDesk })));
 
 // Export and import is its own chunk with its own strings (docs/architecture.md 18.1, 19 T18).
 const ExportImportPage = lazy(() =>
@@ -201,6 +207,19 @@ function stackRoutes(desktop: boolean, web: boolean): JSX.Element[] {
     <Route key="about" exact path={ROUTES.settingsAbout} render={lazyRoute(<AboutPage />)} />,
     <Route key="data" exact path={ROUTES.settingsData} render={lazyRoute(<ExportImportPage />)} />,
     <Route key="print" exact path={ROUTES.settingsPrint} render={lazyRoute(<PrintPage />)} />,
+    // The shopping list as a section (the medium web layout); on the phone layout it is the page.
+    <Route
+      key="shopping"
+      exact
+      path={ROUTES.shoppingDesk}
+      render={() => (desktop ? lazyRoute(<ShoppingPage />)() : <Redirect to={`${ROUTES.shopping}${window.location.search}`} />)}
+    />,
+    <Route
+      key="shoppingBought"
+      exact
+      path={ROUTES.shoppingDeskBought}
+      render={() => (desktop ? lazyRoute(<BoughtPage />)() : <Redirect to={ROUTES.shoppingBought} />)}
+    />,
   ];
   if (web) {
     routes.push(
@@ -228,6 +247,7 @@ function splitRoutes(): JSX.Element[] {
       render={() => <Redirect to={resolveOverlayPath(ROUTES.scanTab)} />}
     />,
     <Route key="expiring" path={ROUTES.expiring} render={lazyRoute(<ExpiringDesk />)} />,
+    <Route key="shopping" path={ROUTES.shoppingDesk} render={lazyRoute(<ShoppingDesk />)} />,
     <Route key="settings" path={ROUTES.settings} render={lazyRoute(<SettingsDesk />)} />,
     <Redirect key="tabs" exact from={ROUTES.tabs} to={ROUTES.home} />,
   ];
@@ -457,6 +477,33 @@ function Shell({ home }: { home: string }) {
             ) : (
               <Suspense fallback={null}>
                 <EssentialsPage />
+              </Suspense>
+            ),
+          )}
+        />
+        {/* The shopping list (SL 4): a page over the current tab; on desktop, the sidebar section. */}
+        <Route
+          exact
+          path={ROUTES.shopping}
+          render={gated(() =>
+            desktop ? (
+              <Redirect to={`${ROUTES.shoppingDesk}${window.location.search}`} />
+            ) : (
+              <Suspense fallback={null}>
+                <ShoppingPage />
+              </Suspense>
+            ),
+          )}
+        />
+        <Route
+          exact
+          path={ROUTES.shoppingBought}
+          render={gated(() =>
+            desktop ? (
+              <Redirect to={ROUTES.shoppingDeskBought} />
+            ) : (
+              <Suspense fallback={null}>
+                <BoughtPage />
               </Suspense>
             ),
           )}

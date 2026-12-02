@@ -70,5 +70,29 @@
     "days": "{count, plural, one {# day} other {# days}}",
     "water": "{stock} of {target} L",
     "food": "{stock} of {target} kcal"
+  },
+  "shopping": {
+    "title": "Shopping list",
+    "docTitle": "MyPrepstock shopping list",
+    "household": "Household: {household} · Target: {days} days · Printed {date}",
+    "lead": "{count, plural, one {# line to buy.} other {# lines to buy.}} Amounts are rounded up to whole packs of what you already stock.",
+    "col": {
+      "got": "Got",
+      "item": "Item",
+      "qty": "Qty",
+      "unit": "Unit",
+      "why": "Why"
+    },
+    "why": {
+      "water": "Water: {amount} short",
+      "food": "Food: {amount} short",
+      "petFood": "Pet food: {amount} short",
+      "replaces": "Replaces {count} that expire {date}",
+      "replaced": "Replaces {count} that expired {date}",
+      "kit": "{bag} kit",
+      "checklist": "Checklist",
+      "yours": "Added by you"
+    },
+    "empty": "Nothing to buy."
   }
 }

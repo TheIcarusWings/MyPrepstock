@@ -41,12 +41,12 @@ async function correctAgua() {
 }
 
 describe('label corrections in the JSON backup (§5.2)', () => {
-  it('export carries schemaVersion 3, the corrections and the sources; a restore brings them back', async () => {
+  it('export carries the current schemaVersion, the corrections and the sources; a restore brings them back', async () => {
     await correctAgua();
     const before = await readAll();
     const { text } = await service.exportJson();
     const file = JSON.parse(text) as { schemaVersion: number; counts: Record<string, number>; data: { labelCorrections: unknown[]; products: Array<Record<string, unknown>> } };
-    expect(file.schemaVersion).toBe(3);
+    expect(file.schemaVersion).toBe(4);
     expect(file.counts.labelCorrections).toBe(1);
     expect(file.data.labelCorrections).toEqual([expect.objectContaining({ id: '5601045300150', volumeMl: 1000, sizeSource: 'user' })]);
     expect(file.data.products.find((p) => p.id === 'p_agua15')).toMatchObject({ sizeSource: 'user', checkedAt: h.clock.now() });
@@ -65,7 +65,7 @@ describe('label corrections in the JSON backup (§5.2)', () => {
     const parsed = parseJsonBackup(fixture('v2-backup.json'));
     expect(parsed.ok).toBe(true);
     if (!parsed.ok) return;
-    expect(parsed.file.schemaVersion).toBe(3);
+    expect(parsed.file.schemaVersion).toBe(4);
     expect(parsed.file.data.labelCorrections).toEqual([]);
     const sal = parsed.file.data.products.find((p) => p.id === 'p_sal');
     expect(sal).toMatchObject({ sizeSource: 'user', energySource: 'user', checkedAt: null, dismissedFlags: [] });

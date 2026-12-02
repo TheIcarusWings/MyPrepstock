@@ -7,6 +7,7 @@ import type {
   PlatformCapabilities,
   PlatformService,
   ShareResult,
+  ShareTextResult,
 } from './types';
 
 export interface FakePlatformOptions {
@@ -14,6 +15,10 @@ export interface FakePlatformOptions {
   online?: boolean;
   capabilities?: Partial<PlatformCapabilities>;
   shareResult?: ShareResult;
+  /** What `shareText` answers (default `shared`). */
+  shareTextResult?: ShareTextResult;
+  /** Whether `keepAwake(true)` holds the screen (default `true`). */
+  keepAwake?: boolean;
 }
 
 export interface FakePlatform extends PlatformService {
@@ -31,7 +36,13 @@ export interface FakePlatform extends PlatformService {
     statusBar: ('light' | 'dark')[];
     splashHidden: number;
     appSettingsOpened: number;
+    sharedText: string[];
+    copied: string[];
+    /** Every keepAwake call, in order. */
+    keepAwake: boolean[];
   };
+  /** Whether the screen is held on now. */
+  readonly awake: boolean;
 }
 
 export function createFakePlatform(options: FakePlatformOptions = {}): FakePlatform {
@@ -49,7 +60,11 @@ export function createFakePlatform(options: FakePlatformOptions = {}): FakePlatf
     statusBar: [],
     splashHidden: 0,
     appSettingsOpened: 0,
+    sharedText: [],
+    copied: [],
+    keepAwake: [],
   };
+  let awake = false;
   const subscribe = <T>(set: Set<T>, cb: T) => {
     set.add(cb);
     return () => {
@@ -86,6 +101,22 @@ export function createFakePlatform(options: FakePlatformOptions = {}): FakePlatf
     },
     async clearShareCache() {
       calls.shareCacheCleared += 1;
+    },
+    async shareText(text) {
+      calls.sharedText.push(text);
+      return options.shareTextResult ?? 'shared';
+    },
+    async copyText(text) {
+      calls.copied.push(text);
+      return true;
+    },
+    async keepAwake(on) {
+      calls.keepAwake.push(on);
+      awake = on && (options.keepAwake ?? true);
+      return awake;
+    },
+    get awake() {
+      return awake;
     },
     async openExternal(url) {
       calls.opened.push(url);

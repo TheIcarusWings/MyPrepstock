@@ -12,6 +12,7 @@ import { addBarcodePath, addKindPath, essentialsPath, extrasOf, ROUTES } from '.
 import { getAppMode } from '../../theme/mode';
 import { scanLineIs, setScanLine } from '../essentials/linking';
 import { scanPlaceIs, setScanPlace } from './scanPlace';
+import { scanShoppingIs, setScanShopping } from './scanShopping';
 import { ScanScreen, type ScanCallbacks } from './ScanScreen';
 import './ScanPage.css';
 
@@ -62,11 +63,14 @@ export function ScanPage(props: ScanCallbacks) {
   // flow in front of it clears the line, and later scans are plain scans again.
   const lineInAddress = extrasOf(search).essential ?? null;
   const essential = scanLineIs(lineInAddress) ? lineInAddress : null;
+  // shopping-list.md SL 8: a scan for the shopping list (a line, or `queue`) carries it to the add.
+  const shopping = scanShoppingIs(extrasOf(search).shopping);
   const active = pathname === ROUTES.scanTab || pathname === ROUTES.scanFull;
   useEffect(() => {
     if (!active && pathname !== ROUTES.add) {
       setScanLine(null);
       setScanPlace(null);
+      setScanShopping(null);
     }
   }, [active, pathname]);
   const onScanRoute = active;
@@ -95,7 +99,7 @@ export function ScanPage(props: ScanCallbacks) {
             props.onDetected ??
             ((detection, resume) => {
               resumeScan.current = resume;
-              router.push(addBarcodePath(detection.barcode, { location, essential }));
+              router.push(addBarcodePath(detection.barcode, { location, essential, shopping }));
             })
           }
           onAddWithoutBarcode={

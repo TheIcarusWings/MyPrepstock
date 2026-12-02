@@ -14,7 +14,18 @@ import { meterNote, scopeParam, splitSignature, type BagContribution } from '../
 import type { Id, Location, PetType } from '../../../domain/types';
 import { withNamespaces } from '../../../i18n';
 import { formatMass, formatNumber, formatVolume } from '../../../i18n/format';
-import { addKindPath, essentialsPath, locationEditPath, NEW_BAG_PATH, resolveOverlayPath, ROUTES, scanPath } from '../../../routes';
+import {
+  addKindPath,
+  essentialsPath,
+  locationEditPath,
+  NEW_BAG_PATH,
+  resolveOverlayPath,
+  ROUTES,
+  scanPath,
+  shoppingBoughtPath,
+  shoppingPath,
+} from '../../../routes';
+import { useShoppingSummary } from '../../hooks/useShopping';
 import { OfflineIndicator } from '../../components/OfflineIndicator';
 import { ScopeControl } from '../../components/ScopeControl';
 import { UndoToast } from '../../components/UndoToast';
@@ -92,6 +103,7 @@ export function DashboardPage() {
   const bags = useBags();
   const contributions = useHomeContribution();
   const dismissed = useBagSplitDismissed();
+  const shopping = useShoppingSummary();
   const { notifications } = useServices();
   const desktop = useLayout() !== 'compact';
   const [moving, setMoving] = useState(false);
@@ -137,9 +149,24 @@ export function DashboardPage() {
                   ),
                 }
               : {}),
+            ...(shopping
+              ? {
+                  shopping: {
+                    toBuy: shopping.toBuy,
+                    basket: shopping.basket,
+                    total: shopping.total,
+                    gaps: shopping.gaps,
+                    replace: shopping.replace,
+                    essentials: shopping.essentials,
+                    yours: shopping.yours,
+                    mode: shopping.mode,
+                    paths: { list: shoppingPath(), shop: shoppingPath({ mode: 'shop' }), bought: shoppingBoughtPath() },
+                  },
+                }
+              : {}),
           }
         : undefined,
-    [inventory, readiness, gaps, due, counts, dueReminders, today, contributions, td],
+    [inventory, readiness, gaps, due, counts, dueReminders, today, contributions, td, shopping],
   );
 
   const essentialLabel = useCallback(
@@ -249,6 +276,14 @@ export function DashboardPage() {
           }
           onMove={() => setMoving(true)}
           desktop={desktop ? { onEdit: editBag } : undefined}
+          shopping={{
+            requested: shopping?.requestedBags.has(selectedBag.bag.id) ?? false,
+            onRequest: () =>
+              void ops.requestBagSupplies(selectedBag.bag.id).then(() =>
+                setToast({ id: Date.now(), message: td('shopping.bagRequested'), groupId: '' }),
+              ),
+            onOpen: () => onNavigate(shoppingPath({ scope: `bag:${selectedBag.bag.id}` })),
+          }}
         />
       </Suspense>
     ) : undefined;
@@ -291,11 +326,15 @@ export function DashboardPage() {
         <UndoToast
           key={toast.id}
           message={toast.message}
-          actionLabel={t('actions.undo')}
-          onAction={() => {
-            void ops.undo(toast.groupId).catch(() => undefined);
-            setToast(null);
-          }}
+          actionLabel={toast.groupId ? t('actions.undo') : undefined}
+          onAction={
+            toast.groupId
+              ? () => {
+                  void ops.undo(toast.groupId).catch(() => undefined);
+                  setToast(null);
+                }
+              : undefined
+          }
           onDismiss={() => setToast(null)}
         />
       )}

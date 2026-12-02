@@ -70,5 +70,29 @@
     "days": "{count, plural, other {#天}}",
     "water": "{stock}/{target} 升",
     "food": "{stock}/{target} 千卡"
+  },
+  "shopping": {
+    "title": "购物清单",
+    "docTitle": "MyPrepstock 购物清单",
+    "household": "家庭：{household} · 目标：{days} 天 · 打印于 {date}",
+    "lead": "{count, plural, other {待购 # 行。}}数量按你已有物品的整包向上取整。",
+    "col": {
+      "got": "已买",
+      "item": "物品",
+      "qty": "数量",
+      "unit": "单位",
+      "why": "原因"
+    },
+    "why": {
+      "water": "水：缺 {amount}",
+      "food": "食物：缺 {amount}",
+      "petFood": "宠物粮：缺 {amount}",
+      "replaces": "更换 {count} 件，{date} 到期",
+      "replaced": "更换 {count} 件，{date} 已过期",
+      "kit": "{bag}物品",
+      "checklist": "清单",
+      "yours": "你添加的"
+    },
+    "empty": "无需购买。"
   }
 }

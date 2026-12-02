@@ -19,10 +19,17 @@ const mocks = vi.hoisted(() => ({
   hide: vi.fn(),
   setStyle: vi.fn(),
   openSettings: vi.fn(),
+  keepAwake: vi.fn(),
+  allowSleep: vi.fn(),
 }));
 
 vi.mock('@capacitor/core', () => ({
-  registerPlugin: (name: string) => (name === 'AppSettings' ? { open: mocks.openSettings } : {}),
+  registerPlugin: (name: string) =>
+    name === 'AppSettings'
+      ? { open: mocks.openSettings }
+      : name === 'KeepAwake'
+        ? { keepAwake: mocks.keepAwake, allowSleep: mocks.allowSleep }
+        : {},
 }));
 vi.mock('@capacitor/app', () => ({
   App: {
@@ -76,7 +83,29 @@ beforeEach(() => {
     mocks.hide,
     mocks.setStyle,
     mocks.openSettings,
+    mocks.keepAwake,
+    mocks.allowSleep,
   ].forEach((m) => m.mockResolvedValue(undefined));
+});
+
+describe('shopping list (docs/design/shopping-list.md SL 7, SL 10)', () => {
+  it('keepAwake calls the local KeepAwake plugin and reports whether the screen is held', async () => {
+    const p = await createNativePlatform('android');
+    expect(await p.keepAwake(true)).toBe(true);
+    expect(mocks.keepAwake).toHaveBeenCalledTimes(1);
+    expect(await p.keepAwake(false)).toBe(false);
+    expect(mocks.allowSleep).toHaveBeenCalledTimes(1);
+    mocks.keepAwake.mockRejectedValueOnce(new Error('not implemented on web'));
+    expect(await p.keepAwake(true)).toBe(false);
+  });
+
+  it('shareText hands plain text to the share sheet; a cancel is a cancel', async () => {
+    const p = await createNativePlatform('ios');
+    expect(await p.shareText('Shopping list\n- Water', 'Shopping list')).toBe('shared');
+    expect(mocks.share).toHaveBeenCalledWith({ text: 'Shopping list\n- Water', title: 'Shopping list', dialogTitle: 'Shopping list' });
+    mocks.share.mockRejectedValueOnce(new Error('Share canceled'));
+    expect(await p.shareText('x')).toBe('cancelled');
+  });
 });
 
 describe('native PlatformService', () => {

@@ -3,7 +3,8 @@
     "add": "扫描或添加物品",
     "shortcuts": "键盘快捷键",
     "skip": "跳到内容",
-    "offline": "离线。一切照常可用。"
+    "offline": "离线。一切照常可用。",
+    "shopping": "购物清单"
   },
   "shortcuts": {
     "title": "键盘快捷键",
@@ -12,7 +13,7 @@
     "onItem": "选中物品时",
     "add": "扫描或添加物品",
     "search": "搜索库存",
-    "sections": "概览、库存、即将到期、设置",
+    "sections": "概览、库存、即将到期、购物清单、设置",
     "help": "显示此列表",
     "escape": "关闭对话框或详情面板",
     "move": "向下或向上移动",
@@ -24,7 +25,9 @@
     "undo": "撤销上一次更改",
     "pause": "在输入框中输入时，单键快捷键会暂停。",
     "switch": "键盘快捷键",
-    "switchDetail": "单个按键，如 N、/ 和 1 到 4"
+    "switchDetail": "单个按键，如 N、/ 和 1 到 5",
+    "shoppingAdd": "添加物品（购物清单）",
+    "shoppingPrint": "打印（购物清单）"
   },
   "dialog": {
     "close": "关闭",

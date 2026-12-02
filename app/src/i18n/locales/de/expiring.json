@@ -41,7 +41,9 @@
     "group": "Schnellaktionen für {name}",
     "moreA11y": "Mehr: Spenden, In 7 Tagen erinnern",
     "moreA11ySnooze": "Mehr: In 7 Tagen erinnern",
-    "menu": "Aktionen für {name}"
+    "menu": "Aktionen für {name}",
+    "addToList": "Auf die Einkaufsliste",
+    "addToListSub": "Es kommt {days} Tage vor dem Datum von selbst auf die Liste"
   },
   "toast": {
     "used": "{quantity} × {name} verbraucht",
@@ -50,10 +52,15 @@
     "refilled": "{name} erneuert",
     "snoozed": "Erinnerung an {name} in 7 Tagen",
     "failed": "Speichern fehlgeschlagen. Schaffe Speicherplatz und versuche es erneut.",
-    "undoFailed": "Rückgängig nicht möglich. Der Artikel wurde geändert."
+    "undoFailed": "Rückgängig nicht möglich. Der Artikel wurde geändert.",
+    "addedToList": "Zur Einkaufsliste hinzugefügt"
   },
   "empty": {
     "title": "Nichts zu erledigen",
     "next": "Als Nächstes fällig am {date}"
+  },
+  "onList": "Auf deiner Liste",
+  "shopping": {
+    "a11y": "Einkaufsliste, {count} zu kaufen"
   }
 }

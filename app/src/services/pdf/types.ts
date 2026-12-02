@@ -27,4 +27,10 @@ export interface PdfService {
    * its fonts (or the HTML writer) on the first call.
    */
   buildInventorySheet(): Promise<InventorySheet>;
+  /**
+   * The A4 shopping list (docs/design/shopping-list.md SL 10): what is still to buy in `scope`
+   * (`all`, `home` or `bag:<id>`), by aisle, with tick boxes. `MyPrepstock-shopping-YYYY-MM-DD.pdf`;
+   * Japanese and Simplified Chinese as HTML, like the inventory sheet.
+   */
+  buildShoppingList(scope?: string): Promise<InventorySheet>;
 }

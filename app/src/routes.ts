@@ -44,6 +44,15 @@ export const ROUTES = {
   essentials: '/essentials',
   /** Start-up gate only. */
   restore: '/restore',
+  /**
+   * The shopping list (docs/design/shopping-list.md SL 4): a page over the current tab on phones
+   * (`?scope=`, `?mode=shop`, `?line=`), and "Add what you bought".
+   */
+  shopping: '/shopping',
+  shoppingBought: '/shopping/bought',
+  /** Desktop (and the medium layout): the list is a section of the sidebar. */
+  shoppingDesk: '/tabs/shopping',
+  shoppingDeskBought: '/tabs/shopping/bought',
 } as const;
 
 export function inventoryItemPath(productId: string): string {
@@ -59,9 +68,13 @@ export interface AddExtras {
   essential?: string | null;
   /** add-essentials.md E 4: presets the name field of `/add?kind=item` (trimmed, at most 80). */
   name?: string | null;
+  /** shopping-list.md SL 8: the shopping line this add is for (`queue`: match a ticked line). */
+  shopping?: string | null;
+  /** shopping-list.md SL 8: the amount the add starts at (the line's amount). */
+  quantity?: string | null;
 }
 
-const EXTRA_KEYS = ['location', 'essential', 'name'] as const;
+const EXTRA_KEYS = ['location', 'essential', 'name', 'shopping', 'quantity'] as const;
 
 /** The longest `name` an `/add` path carries. */
 export const NAME_EXTRA_MAX = 80;
@@ -79,7 +92,13 @@ function extrasQuery(extras: AddExtras = {}): string {
 /** The extras of an `/add` or scan query. */
 export function extrasOf(search: string): AddExtras {
   const params = new URLSearchParams(search);
-  return { location: params.get('location'), essential: params.get('essential'), name: cleanName(params.get('name')) };
+  return {
+    location: params.get('location'),
+    essential: params.get('essential'),
+    name: cleanName(params.get('name')),
+    shopping: params.get('shopping'),
+    quantity: params.get('quantity'),
+  };
 }
 
 /**
@@ -123,6 +142,22 @@ export function essentialsLocationOf(search: string): string | null {
   if (direct) return direct;
   const dialog = params.get(DIALOG_PARAM);
   return dialog ? (splitAddValue(dialog).extras.location ?? null) : null;
+}
+
+/** The shopping list: the phone page, or the sidebar section on the desktop layout (SL 4). */
+export function shoppingPath(options: { scope?: string | null; mode?: 'shop' | null; line?: string | null } = {}): string {
+  const params = new URLSearchParams();
+  if (options.scope && options.scope !== 'all') params.set('scope', options.scope);
+  if (options.mode) params.set('mode', options.mode);
+  if (options.line) params.set('line', options.line);
+  const query = params.toString().replace(/%3A/g, ':');
+  const base = overlaysAreDialogs() ? ROUTES.shoppingDesk : ROUTES.shopping;
+  return `${base}${query ? `?${query}` : ''}`;
+}
+
+/** "Add what you bought" (SL 8). */
+export function shoppingBoughtPath(): string {
+  return overlaysAreDialogs() ? ROUTES.shoppingDeskBought : ROUTES.shoppingBought;
 }
 
 /** Bag setup or the plain location editor (docs/design/go-bag.md G 8.2, G 8.3). */
@@ -169,7 +204,7 @@ export function splitAddValue(value: string): { base: string; extras: AddExtras 
     if (at < 0) continue;
     const key = part.slice(0, at);
     const v = part.slice(at + 1);
-    if ((key === 'location' || key === 'essential') && v) extras[key] = v;
+    if ((key === 'location' || key === 'essential' || key === 'shopping' || key === 'quantity') && v) extras[key] = v;
     if (key === 'name' && v) {
       try {
         extras.name = cleanName(decodeURIComponent(v));

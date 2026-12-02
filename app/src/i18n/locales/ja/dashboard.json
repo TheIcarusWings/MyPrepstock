@@ -215,5 +215,21 @@
       "move": "自宅から移す",
       "pack": "チェックリストから準備"
     }
+  },
+  "shopping": {
+    "title": "買い物リスト",
+    "summary": "買うもの{count}件：{parts}",
+    "parts": {
+      "gaps": "{count, plural, other {不足#件}}",
+      "replace": "買い替え{count}件",
+      "essentials": "{count, plural, other {必須アイテム#件}}",
+      "yours": "自分で追加{count}件"
+    },
+    "nothing": "買うものはありません",
+    "continue": "買い物を続ける · {total}件中{done}件がかごの中",
+    "bought": "買ったものを追加 · {count}",
+    "foot": "リストは上の不足分を買える量に置き換え、期限が近いものも加えます。",
+    "bagRequest": "この袋の水と食料をリストに入れる",
+    "bagRequested": "この袋の水と食料は買い物リストに入っています"
   }
 }

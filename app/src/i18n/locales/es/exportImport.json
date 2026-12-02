@@ -65,7 +65,8 @@
       "importing": "Importando…"
     },
     "bagSettings": "Los ajustes de la mochila {bag} vienen del archivo.",
-    "keepsNewerFields": "Este archivo lo creó una versión anterior de MyPrepstock, así que se conservan los ajustes de las mochilas de emergencia y los datos de envase comprobados en este teléfono."
+    "keepsNewerFields": "Este archivo lo creó una versión anterior de MyPrepstock, así que se conservan los ajustes de las mochilas de emergencia y los datos de envase comprobados en este teléfono.",
+    "shopping": "{count, plural, one {También añade # artículo a la lista de la compra.} other {También añade # artículos a la lista de la compra.}}"
   },
   "result": {
     "done": "Importados {added} nuevos y {updated} actualizados.",

@@ -3,7 +3,8 @@
     "add": "Scannen oder Artikel hinzufügen",
     "shortcuts": "Tastenkürzel",
     "skip": "Zum Inhalt springen",
-    "offline": "Offline. Alles funktioniert."
+    "offline": "Offline. Alles funktioniert.",
+    "shopping": "Einkaufsliste"
   },
   "shortcuts": {
     "title": "Tastenkürzel",
@@ -12,7 +13,7 @@
     "onItem": "Bei einem ausgewählten Artikel",
     "add": "Artikel scannen oder hinzufügen",
     "search": "Vorrat durchsuchen",
-    "sections": "Übersicht, Vorrat, Bald ablaufend, Einstellungen",
+    "sections": "Übersicht, Vorrat, Bald ablaufend, Einkaufsliste, Einstellungen",
     "help": "Diese Liste zeigen",
     "escape": "Dialog oder Detailbereich schließen",
     "move": "Nach unten oder oben",
@@ -24,7 +25,9 @@
     "undo": "Letzte Änderung rückgängig machen",
     "pause": "Kürzel mit einer Taste ruhen, während du in ein Feld tippst.",
     "switch": "Tastenkürzel",
-    "switchDetail": "Einzelne Tasten wie N, / und 1 bis 4"
+    "switchDetail": "Einzelne Tasten wie N, / und 1 bis 5",
+    "shoppingAdd": "Artikel hinzufügen (Einkaufsliste)",
+    "shoppingPrint": "Drucken (Einkaufsliste)"
   },
   "dialog": {
     "close": "Schließen",

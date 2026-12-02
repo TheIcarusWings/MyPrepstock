@@ -3,7 +3,8 @@
     "add": "Scansiona o aggiungi articolo",
     "shortcuts": "Scorciatoie da tastiera",
     "skip": "Vai al contenuto",
-    "offline": "Offline. Funziona tutto."
+    "offline": "Offline. Funziona tutto.",
+    "shopping": "Lista della spesa"
   },
   "shortcuts": {
     "title": "Scorciatoie da tastiera",
@@ -12,7 +13,7 @@
     "onItem": "Su un articolo selezionato",
     "add": "Scansiona o aggiungi un articolo",
     "search": "Cerca nell’inventario",
-    "sections": "Panoramica, Inventario, In scadenza, Impostazioni",
+    "sections": "Panoramica, Inventario, In scadenza, Lista della spesa, Impostazioni",
     "help": "Mostra questo elenco",
     "escape": "Chiudi una finestra o il pannello dei dettagli",
     "move": "Scendi o sali",
@@ -24,7 +25,9 @@
     "undo": "Annulla l’ultima modifica",
     "pause": "Le scorciatoie a un tasto si fermano mentre scrivi in un campo.",
     "switch": "Scorciatoie da tastiera",
-    "switchDetail": "Tasti singoli come N, / e da 1 a 4"
+    "switchDetail": "Tasti singoli come N, / e da 1 a 5",
+    "shoppingAdd": "Aggiungi un articolo (Lista della spesa)",
+    "shoppingPrint": "Stampa (Lista della spesa)"
   },
   "dialog": {
     "close": "Chiudi",

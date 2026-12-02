@@ -15,8 +15,10 @@
       "inventory": "Inventario",
       "scan": "Escanear",
       "expiring": "Caducidad",
-      "settings": "Ajustes"
-    }
+      "settings": "Ajustes",
+      "shopping": "Compra"
+    },
+    "shopping": "Lista de la compra"
   },
   "empty": {
     "nothingYet": "Todavía no hay nada aquí."

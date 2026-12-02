@@ -9,6 +9,8 @@
 //   3  label check and batches (docs/design/label-check.md §5, §6.5): number sources, net/drained,
 //      check date and kept flags on products; the previous date on stock events; the new
 //      `labelCorrections` store (empty in a lifted file).
+//   4  shopping list (docs/design/shopping-list.md SL 9.2): the new `shoppingItems` store (empty in a
+//      lifted file). No existing row changes.
 import { migratedSources } from '../../domain/labelCheck';
 import type { ExportFileV1, Location, Product, ScanCacheEntry, StockEvent } from '../../domain/types';
 import { SCHEMA_VERSION } from '../schema';
@@ -82,11 +84,17 @@ export const liftV2toV3: RowMigration = (data) => ({
   labelCorrections: Array.isArray(data.labelCorrections) ? data.labelCorrections : [],
 });
 
+/** SL 9.2: a version 3 file has no shopping list; it gets an empty one. Nothing else changes. */
+export const liftV3toV4: RowMigration = (data) => ({
+  ...data,
+  shoppingItems: Array.isArray(data.shoppingItems) ? data.shoppingItems : [],
+});
+
 /** Key n: the transform from version n-1 to version n. */
-export const ROW_MIGRATIONS: Readonly<Record<number, RowMigration>> = { 2: liftV1toV2, 3: liftV2toV3 };
+export const ROW_MIGRATIONS: Readonly<Record<number, RowMigration>> = { 2: liftV1toV2, 3: liftV2toV3, 4: liftV3toV4 };
 
 /** The tables each version added: older files do not have them (they are lifted in). */
-export const TABLE_SINCE: Readonly<Partial<Record<keyof ExportData, number>>> = { labelCorrections: 3 };
+export const TABLE_SINCE: Readonly<Partial<Record<keyof ExportData, number>>> = { labelCorrections: 3, shoppingItems: 4 };
 
 export class NewerVersionError extends Error {
   constructor(readonly fileVersion: number) {

@@ -65,7 +65,8 @@
       "importing": "Wird importiert…"
     },
     "bagSettings": "Die Einstellungen von „{bag}“ kommen aus der Datei.",
-    "keepsNewerFields": "Diese Datei stammt aus einer älteren Version von MyPrepstock, daher bleiben die Einstellungen der Notfallrucksäcke und die geprüften Packungsangaben auf diesem Telefon erhalten."
+    "keepsNewerFields": "Diese Datei stammt aus einer älteren Version von MyPrepstock, daher bleiben die Einstellungen der Notfallrucksäcke und die geprüften Packungsangaben auf diesem Telefon erhalten.",
+    "shopping": "{count, plural, one {Fügt außerdem # Artikel zur Einkaufsliste hinzu.} other {Fügt außerdem # Artikel zur Einkaufsliste hinzu.}}"
   },
   "result": {
     "done": "{added} neue und {updated} aktualisierte importiert.",

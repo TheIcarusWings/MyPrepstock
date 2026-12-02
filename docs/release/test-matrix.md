@@ -183,3 +183,23 @@ on System.
 - Info.plist: `UIViewControllerBasedStatusBarAppearance` must stay `YES` for
   `@capacitor/status-bar` to change the style (U1, U2).
 - Dynamic Type (U9) needs nothing in Xcode: Ionic sets the root font to `-apple-system-body`.
+
+## Shopping list (docs/design/shopping-list.md)
+
+The list, ticks, the queue and sharing are covered by unit and Playwright tests. These rows need a
+real device: the screen kept on by the app's own `KeepAwake` plugin (`ios/App/App/KeepAwakePlugin.swift`,
+`android/.../KeepAwakePlugin.java`), which a browser or a simulator cannot show, and the system
+share sheet with plain text.
+
+| # | Check | Real iPhone | De-Googled Android | Notes |
+|---|---|---|---|---|
+| SH1 | Dashboard → Shopping list → Start shopping: "Screen stays on" is shown; leave the phone untouched for longer than its auto-lock time: the screen stays on | not yet run | not yet run | iOS `isIdleTimerDisabled`; Android `FLAG_KEEP_SCREEN_ON` |
+| SH2 | In the shop, tap Done (or Finish shopping): the screen locks again after the usual auto-lock time | not yet run | not yet run | Released on leaving the mode |
+| SH3 | In the shop, press the home button / switch apps, wait past auto-lock, come back: the lock was released in the background and is asked again on return | not yet run | not yet run | Released on pause, asked again on resume |
+| SH4 | In the shop, leave the phone untouched for 30 minutes: the screen may lock again (the hold ends after 30 minutes without a touch) | not yet run | not yet run | A phone left in a pocket must not drain |
+| SH5 | Kill the app in shop mode and reopen: the list opens in shop mode with the ticks kept | not yet run | not yet run | `meta['shopping']`, ticks saved at once |
+| SH6 | Share → "Share as text": the system share sheet offers Messages, Notes, mail; the text arrives as plain lines (no markup) | not yet run | not yet run | `Share.share({ text })` |
+| SH7 | Share → Copy, then paste in Notes: the same text | not yet run | not yet run | Clipboard in the WebView |
+| SH8 | Share → "Print or save as PDF": the A4 sheet by aisle with tick boxes; in Japanese the HTML sheet | not yet run | not yet run | Same path as the inventory sheet |
+| SH9 | De-Googled phone: the plugin needs no Play Services; `npx cap sync android` lists no new npm plugin | n/a | not yet run | The plugin is in the app, no Gradle dependency |
+| SH10 | Airplane mode: list, ticks, shop mode, "Add what you bought" and Undo all work | not yet run | not yet run | No network call in this feature |

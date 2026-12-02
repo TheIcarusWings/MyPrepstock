@@ -82,9 +82,22 @@ function repairData(data: ExportFileV1['data']): ExportFileV1['data'] {
   const productIds = new Set(objects(data.products).map((p) => p.id));
   const batchIds = new Set(objects(data.batches).map((b) => b.id));
   const liveLocation = (id: Id | null) => id === null || liveLocations.has(id);
+  const categoryIds = new Set(objects(data.categories).map((c) => c.id));
   return {
     ...data,
     labelCorrections: data.labelCorrections ?? [],
+    // shopping-list.md SL 9.3: a list line pointing at no product of the file is dropped; a missing
+    // aisle or replaced batch becomes null (the repair rule of §10.5.4).
+    shoppingItems: (data.shoppingItems ?? [])
+      .filter((s) => !isObj(s) || s.kind !== 'product' || (typeof s.productId === 'string' && productIds.has(s.productId)))
+      .map((s) => {
+        if (!isObj(s)) return s;
+        let out = s;
+        if (s.categoryId != null && !categoryIds.has(s.categoryId)) out = { ...out, categoryId: null };
+        if (s.replacesBatchId != null && !batchIds.has(s.replacesBatchId)) out = { ...out, replacesBatchId: null };
+        if (s.kind === 'auto' && s.productId != null && !productIds.has(s.productId)) out = { ...out, productId: null };
+        return out;
+      }),
     products: data.products.map((p) =>
       isObj(p) && p.deletedAt === null && !liveLocation(p.usualLocationId) ? { ...p, usualLocationId: null } : p,
     ),

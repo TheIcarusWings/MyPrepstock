@@ -41,7 +41,9 @@
     "group": "{name}的快捷操作",
     "moreA11y": "更多：捐赠、7天后提醒我",
     "moreA11ySnooze": "更多：7天后提醒我",
-    "menu": "{name}的操作"
+    "menu": "{name}的操作",
+    "addToList": "加入购物清单",
+    "addToListSub": "到期前 {days} 天会自动加入清单"
   },
   "toast": {
     "used": "已使用 {quantity} × {name}",
@@ -50,10 +52,15 @@
     "refilled": "已为{name}换水",
     "snoozed": "将在7天后提醒你处理{name}",
     "failed": "无法保存。请释放一些存储空间后重试。",
-    "undoFailed": "无法撤销，该物品已发生变化。"
+    "undoFailed": "无法撤销，该物品已发生变化。",
+    "addedToList": "已添加到购物清单"
   },
   "empty": {
     "title": "没有需要处理的物品",
     "next": "下一次到期：{date}"
+  },
+  "onList": "已在清单上",
+  "shopping": {
+    "a11y": "购物清单，待购 {count} 项"
   }
 }

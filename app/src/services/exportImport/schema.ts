@@ -54,7 +54,7 @@ const ILLUSTRATIONS = [
 ];
 const TABLES = [
   'household', 'pets', 'settings', 'categories', 'locations',
-  'products', 'batches', 'stockEvents', 'kitReviews', 'labelCorrections',
+  'products', 'batches', 'stockEvents', 'kitReviews', 'labelCorrections', 'shoppingItems',
 ];
 // Schema version 3 (label check, docs/design/label-check.md §5): where each readiness number came
 // from, the net/drained kind, the check date and the kept flags.
@@ -254,6 +254,20 @@ export const EXPORT_SCHEMA: JsonSchema = {
       kcalBasis: { type: ['string', 'null'], enum: ['g', 'ml', null] },
       packCount: intOrNull(2, 99),
       ...labelFields(),
+    }),
+    // Schema version 4: the shopping list's stored lines (docs/design/shopping-list.md SL 9.1). An
+    // `auto` row's id is its line id (`water_home`, `rep_<productId>`, `ess_<essentialId>`).
+    row_shoppingItems: row({
+      ...sync,
+      kind: oneOf('manual', 'product', 'auto'),
+      name: textOrNull(120),
+      categoryId: ref('IdOrNull'),
+      productId: ref('IdOrNull'),
+      anyProduct: { type: 'integer', enum: [0, 1] },
+      quantity: intOrNull(1, 9999),
+      replacesBatchId: ref('IdOrNull'),
+      checkedAt: ref('InstantOrNull'),
+      leftOut: { type: 'integer', enum: [0, 1] },
     }),
   },
 };

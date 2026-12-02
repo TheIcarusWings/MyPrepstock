@@ -15,9 +15,14 @@ import type { Layout } from '../hooks/useLayout';
 interface NavItem {
   href: string;
   icon: IconName;
-  labelKey: 'nav.dashboard' | 'nav.inventory' | 'nav.expiring' | 'nav.settings';
+  labelKey: 'nav.dashboard' | 'nav.inventory' | 'nav.expiring' | 'nav.shopping' | 'nav.settings';
   /** The rail's visible label: the tab bar's short word, made to fit 64 px (§3.4, §9). */
-  shortKey: 'nav.tabShort.dashboard' | 'nav.tabShort.inventory' | 'nav.tabShort.expiring' | 'nav.tabShort.settings';
+  shortKey:
+    | 'nav.tabShort.dashboard'
+    | 'nav.tabShort.inventory'
+    | 'nav.tabShort.expiring'
+    | 'nav.tabShort.shopping'
+    | 'nav.tabShort.settings';
   key: string;
   testId: string;
 }
@@ -26,7 +31,9 @@ const ITEMS: readonly NavItem[] = [
   { href: ROUTES.dashboard, icon: 'dashboard', labelKey: 'nav.dashboard', shortKey: 'nav.tabShort.dashboard', key: '1', testId: 'side-dashboard' },
   { href: ROUTES.inventory, icon: 'inventory', labelKey: 'nav.inventory', shortKey: 'nav.tabShort.inventory', key: '2', testId: 'side-inventory' },
   { href: ROUTES.expiring, icon: 'expiring', labelKey: 'nav.expiring', shortKey: 'nav.tabShort.expiring', key: '3', testId: 'side-expiring' },
-  { href: ROUTES.settings, icon: 'settings', labelKey: 'nav.settings', shortKey: 'nav.tabShort.settings', key: '4', testId: 'side-settings' },
+  // docs/design/shopping-list.md SL 12: between Expiring and Settings; Settings moves to key 5.
+  { href: ROUTES.shoppingDesk, icon: 'cart', labelKey: 'nav.shopping', shortKey: 'nav.tabShort.shopping', key: '4', testId: 'side-shopping' },
+  { href: ROUTES.settings, icon: 'settings', labelKey: 'nav.settings', shortKey: 'nav.tabShort.settings', key: '5', testId: 'side-settings' },
 ];
 
 function KeyboardGlyph() {

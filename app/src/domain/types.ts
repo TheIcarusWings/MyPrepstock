@@ -293,6 +293,45 @@ export interface LabelCorrection extends SyncFields {
   checkedAt: IsoInstant | null;
 }
 
+/**
+ * One stored line of the shopping list (store `shoppingItems`, synced, schema version 4;
+ * docs/design/shopping-list.md SL 9.1). Only what the user chose is stored: their own lines, ticks,
+ * "Not this trip" and pack choices. Worked-out lines (gaps, replacements, checklist lines) are derived
+ * every time and have an `auto` row only while it carries something; its id is the line id (SL 5.1),
+ * so two devices name the same line the same way.
+ */
+export type ShoppingItemKind = 'manual' | 'product' | 'auto';
+
+export interface ShoppingItem extends SyncFields {
+  kind: ShoppingItemKind;
+  /** `manual`: 1 to 120 characters; else `null`. */
+  name: string | null;
+  /** `manual` only: the aisle (a live category) or `null` (Tools & other). */
+  categoryId: Id | null;
+  /** `product`: the product. `auto`: the pack choice of a water, food or pet-food line, else `null`. */
+  productId: Id | null;
+  /** `auto` gap lines only: "Any water / food" was chosen (then `productId` is `null`). */
+  anyProduct: Flag;
+  /** `manual`, `product`: 1 to 9,999 or `null`. `auto`: `null` (the amount is worked out). */
+  quantity: number | null;
+  /** `product` only: the batch this line replaces (added from Expiring). */
+  replacesBatchId: Id | null;
+  /** Set by a tick ("in the basket"), cleared by an untick. */
+  checkedAt: IsoInstant | null;
+  /** `auto` only: "Not this trip". */
+  leftOut: Flag;
+}
+
+/** Device-local state of the list (`meta['shopping']`, SL 9.1): never exported or synced. */
+export interface ShoppingMeta {
+  mode: 'plan' | 'shop';
+  /** `all`, `home` or `bag:<id>` (G 8.4 `scopeParam`). */
+  scope: string;
+  startedAt: IsoInstant | null;
+  /** "Add what you bought": how many ticked lines the queue started with ("2 of 5"). */
+  queueTotal?: number | null;
+}
+
 export type ExpiryPrecision = 'day' | 'month' | 'none';
 
 export interface Batch extends SyncFields {
@@ -458,7 +497,7 @@ export interface NotificationState {
 
 export type SyncedTable =
   | 'household' | 'pets' | 'settings' | 'categories' | 'locations'
-  | 'products' | 'batches' | 'stockEvents' | 'kitReviews' | 'labelCorrections';
+  | 'products' | 'batches' | 'stockEvents' | 'kitReviews' | 'labelCorrections' | 'shoppingItems';
 
 export interface ChangeLogEntry {
   /** Auto-increment primary key; the device-local order of writes. */
@@ -501,6 +540,8 @@ export interface MetaValues {
    * older than a day are dropped by the next deletion.
    */
   deletedProducts: Record<Id, { productId: Id; updatedAt: IsoInstant; at: IsoInstant }>;
+  /** The shopping list on this device: plan or shop mode, the scope (shopping-list.md SL 9.1). */
+  shopping: ShoppingMeta;
 }
 export interface MetaRow<K extends keyof MetaValues = keyof MetaValues> {
   key: K;
@@ -542,6 +583,12 @@ export interface EssentialItem {
   expires: boolean;
   /** The unit of a product created from this line (E 7.2). */
   unit: UnitId;
+  /**
+   * Whether the line can be bought, so it can join the shopping list (shopping-list.md SL 5.4).
+   * `false` for lines that are prepared rather than bought: copies of documents, contacts on paper,
+   * cash, a change of clothes (owner decision, 2 Dec 2026).
+   */
+  shop: boolean;
 }
 
 export interface CountryPreset {
@@ -869,6 +916,8 @@ export interface ExportFileV1 {
     kitReviews: KitReview[];
     /** Schema version 3 (label check). Older files have none; the lift adds an empty list. */
     labelCorrections: LabelCorrection[];
+    /** Schema version 4 (shopping list). Older files have none; the lift adds an empty list. */
+    shoppingItems: ShoppingItem[];
   };
 }
 
@@ -894,6 +943,8 @@ export interface ImportPreview {
    * go-bag or label-check settings the file predates; they are kept. Absent otherwise.
    */
   keepsNewerFields?: true;
+  /** shopping-list.md SL 9.3: shopping list rows the file adds ("Also adds 3 shopping list items."). */
+  shoppingAdded?: number;
 }
 
 /* ------------------------------------------------------------------ */

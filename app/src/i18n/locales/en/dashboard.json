@@ -215,5 +215,21 @@
       "move": "Move items from home",
       "pack": "Pack from the checklist"
     }
+  },
+  "shopping": {
+    "title": "Shopping list",
+    "summary": "{count} to buy: {parts}",
+    "parts": {
+      "gaps": "{count, plural, one {# gap} other {# gaps}}",
+      "replace": "{count} to replace",
+      "essentials": "{count, plural, one {# essential} other {# essentials}}",
+      "yours": "{count} of your own"
+    },
+    "nothing": "Nothing to buy",
+    "continue": "Continue shopping · {done} of {total} in the basket",
+    "bought": "Add what you bought · {count}",
+    "foot": "The list turns the gaps above into amounts you can buy and adds what is about to expire.",
+    "bagRequest": "Add this bag's water and food to the list",
+    "bagRequested": "This bag's water and food are on your shopping list"
   }
 }

@@ -624,3 +624,34 @@
   color: var(--mp-ink2);
   cursor: pointer;
 }
+
+/* The shopping list row under the gap card (docs/design/shopping-list.md SL 4 entry 1, artboard 129). */
+.mp-dash .mp-dash__shop {
+  margin-top: 10px;
+}
+.mp-dash .mp-dash__shoprow {
+  min-height: 68px;
+}
+.mp-dash .mp-dash__shop button.mp-row {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mp-dash .mp-dash__shopic {
+  background: var(--mp-pine);
+  color: var(--mp-onpine);
+}
+.mp-dash .mp-dash__foot {
+  margin: 0;
+  padding: 8px 32px 0;
+  font-size: calc(13 * var(--mp-px));
+  line-height: calc(18 * var(--mp-px));
+  color: var(--mp-ink2);
+}
+:root[data-layout] .mp-dash__grid .mp-dash__foot {
+  padding: 8px 4px 0;
+}

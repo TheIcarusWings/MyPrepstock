@@ -3,7 +3,8 @@
     "add": "Escanear o añadir artículo",
     "shortcuts": "Atajos de teclado",
     "skip": "Saltar al contenido",
-    "offline": "Sin conexión. Todo funciona."
+    "offline": "Sin conexión. Todo funciona.",
+    "shopping": "Lista de la compra"
   },
   "shortcuts": {
     "title": "Atajos de teclado",
@@ -12,7 +13,7 @@
     "onItem": "En un artículo seleccionado",
     "add": "Escanear o añadir un artículo",
     "search": "Buscar en el inventario",
-    "sections": "Resumen, Inventario, Caducidades, Ajustes",
+    "sections": "Resumen, Inventario, Caducidades, Lista de la compra, Ajustes",
     "help": "Mostrar esta lista",
     "escape": "Cerrar un diálogo o el panel de detalle",
     "move": "Bajar o subir",
@@ -24,7 +25,9 @@
     "undo": "Deshacer el último cambio",
     "pause": "Los atajos de una tecla se pausan mientras escribes en un campo.",
     "switch": "Atajos de teclado",
-    "switchDetail": "Teclas sueltas como N, / y del 1 al 4"
+    "switchDetail": "Teclas sueltas como N, / y del 1 al 5",
+    "shoppingAdd": "Añadir un artículo (Lista de la compra)",
+    "shoppingPrint": "Imprimir (Lista de la compra)"
   },
   "dialog": {
     "close": "Cerrar",

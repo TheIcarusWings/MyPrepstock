@@ -3,7 +3,8 @@
     "add": "Scan or add item",
     "shortcuts": "Keyboard shortcuts",
     "skip": "Skip to content",
-    "offline": "Offline. Everything works."
+    "offline": "Offline. Everything works.",
+    "shopping": "Shopping list"
   },
   "shortcuts": {
     "title": "Keyboard shortcuts",
@@ -12,7 +13,7 @@
     "onItem": "On a selected item",
     "add": "Scan or add an item",
     "search": "Search the inventory",
-    "sections": "Dashboard, Inventory, Expiring, Settings",
+    "sections": "Dashboard, Inventory, Expiring, Shopping list, Settings",
     "help": "Show this list",
     "escape": "Close a dialog or the detail pane",
     "move": "Move down or up",
@@ -24,7 +25,9 @@
     "undo": "Undo the last change",
     "pause": "Single-key shortcuts pause while you type in a field.",
     "switch": "Keyboard shortcuts",
-    "switchDetail": "Single keys such as N, / and 1 to 4"
+    "switchDetail": "Single keys such as N, / and 1 to 5",
+    "shoppingAdd": "Add an item (Shopping list)",
+    "shoppingPrint": "Print (Shopping list)"
   },
   "dialog": {
     "close": "Close",

@@ -70,5 +70,29 @@
     "days": "{count, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
     "water": "{stock} из {target} л",
     "food": "{stock} из {target} ккал"
+  },
+  "shopping": {
+    "title": "Список покупок",
+    "docTitle": "Список покупок MyPrepstock",
+    "household": "Семья: {household} · Цель: {days} дн. · Напечатано {date}",
+    "lead": "{count, plural, one {# строка к покупке.} few {# строки к покупке.} many {# строк к покупке.} other {# строки к покупке.}} Количество округлено вверх до целых упаковок того, что у вас уже есть.",
+    "col": {
+      "got": "Есть",
+      "item": "Позиция",
+      "qty": "Кол-во",
+      "unit": "Ед.",
+      "why": "Почему"
+    },
+    "why": {
+      "water": "Вода: не хватает {amount}",
+      "food": "Еда: не хватает {amount}",
+      "petFood": "Корм: не хватает {amount}",
+      "replaces": "Заменяет {count}, срок {date}",
+      "replaced": "Заменяет {count}, просрочено {date}",
+      "kit": "Набор: {bag}",
+      "checklist": "Список",
+      "yours": "Добавлено вами"
+    },
+    "empty": "Покупать нечего."
   }
 }

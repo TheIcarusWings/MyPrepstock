@@ -65,7 +65,8 @@
       "importing": "Importazione…"
     },
     "bagSettings": "Le impostazioni dello zaino «{bag}» vengono dal file.",
-    "keepsNewerFields": "Questo file è stato creato da una versione precedente di MyPrepstock, quindi le impostazioni degli zaini di emergenza e i controlli delle confezioni su questo telefono restano come sono."
+    "keepsNewerFields": "Questo file è stato creato da una versione precedente di MyPrepstock, quindi le impostazioni degli zaini di emergenza e i controlli delle confezioni su questo telefono restano come sono.",
+    "shopping": "{count, plural, one {Aggiunge anche # articolo alla lista della spesa.} other {Aggiunge anche # articoli alla lista della spesa.}}"
   },
   "result": {
     "done": "Importati {added} nuovi e {updated} aggiornati.",

@@ -287,5 +287,16 @@
     "inBag": {
       "a11y": "Numa mochila"
     }
+  },
+  "actions": {
+    "more": "Mais ações",
+    "menu": "Ações para {name}",
+    "addToList": "Adicionar à lista de compras",
+    "addToListSub": "Escolhe quantos ficam na lista",
+    "addBatch": "Adicionar um lote",
+    "edit": "Editar artigo",
+    "cancel": "Cancelar",
+    "added": "Adicionado à lista de compras",
+    "onList": "Na sua lista de compras"
   }
 }

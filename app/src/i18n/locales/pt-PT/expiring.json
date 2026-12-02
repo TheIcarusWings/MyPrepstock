@@ -41,7 +41,9 @@
     "group": "Ações rápidas para {name}",
     "moreA11y": "Mais: Doar, Lembrar daqui a 7 dias",
     "moreA11ySnooze": "Mais: Lembrar daqui a 7 dias",
-    "menu": "Ações para {name}"
+    "menu": "Ações para {name}",
+    "addToList": "Adicionar à lista de compras",
+    "addToListSub": "Entra na lista sozinho {days} dias antes da data"
   },
   "toast": {
     "used": "Usou {quantity} × {name}",
@@ -50,10 +52,15 @@
     "refilled": "Voltou a encher {name}",
     "snoozed": "Lembrete de {name} daqui a 7 dias",
     "failed": "Não foi possível guardar. Liberte espaço e tente de novo.",
-    "undoFailed": "Não foi possível anular. O artigo mudou."
+    "undoFailed": "Não foi possível anular. O artigo mudou.",
+    "addedToList": "Adicionado à lista de compras"
   },
   "empty": {
     "title": "Nada para tratar",
     "next": "Próxima data: {date}"
+  },
+  "onList": "Na sua lista",
+  "shopping": {
+    "a11y": "Lista de compras, {count} por comprar"
   }
 }

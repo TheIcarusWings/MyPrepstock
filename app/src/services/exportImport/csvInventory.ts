@@ -138,6 +138,7 @@ function emptyData(): ImportData {
     stockEvents: [],
     kitReviews: [],
     labelCorrections: [],
+    shoppingItems: [],
   };
 }
 

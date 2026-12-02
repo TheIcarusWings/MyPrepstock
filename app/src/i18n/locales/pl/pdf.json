@@ -70,5 +70,29 @@
     "days": "{count, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}}",
     "water": "{stock} z {target} L",
     "food": "{stock} z {target} kcal"
+  },
+  "shopping": {
+    "title": "Lista zakupów",
+    "docTitle": "Lista zakupów MyPrepstock",
+    "household": "Gospodarstwo: {household} · Cel: {days} dni · Wydrukowano {date}",
+    "lead": "{count, plural, one {# wiersz do kupienia.} few {# wiersze do kupienia.} many {# wierszy do kupienia.} other {# wiersza do kupienia.}} Ilości są zaokrąglone w górę do całych opakowań tego, co już masz.",
+    "col": {
+      "got": "Mam",
+      "item": "Rzecz",
+      "qty": "Ilość",
+      "unit": "Jedn.",
+      "why": "Dlaczego"
+    },
+    "why": {
+      "water": "Woda: brakuje {amount}",
+      "food": "Jedzenie: brakuje {amount}",
+      "petFood": "Karma: brakuje {amount}",
+      "replaces": "Zastępuje {count}, termin {date}",
+      "replaced": "Zastępuje {count}, przeterminowane {date}",
+      "kit": "Zestaw: {bag}",
+      "checklist": "Lista",
+      "yours": "Dodane przez ciebie"
+    },
+    "empty": "Nic do kupienia."
   }
 }

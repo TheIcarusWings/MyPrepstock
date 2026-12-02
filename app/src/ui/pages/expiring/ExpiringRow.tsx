@@ -38,6 +38,8 @@ export interface ExpiringRowProps {
   fillLine: string | null;
   /** Go-bag G 8.4 rule 3: under All, a batch in a bag carries a tag (bag icon and its name). */
   bagTag?: { name: string; label: string } | null;
+  /** docs/design/shopping-list.md SL 4 entry 2: "On your list" when the product is on the shopping list. */
+  onList?: string | null;
   selfFilled: boolean;
   /** This row is swiped open. */
   revealed: boolean;
@@ -54,6 +56,7 @@ export const ExpiringRow = memo(function ExpiringRow({
   detail,
   fillLine,
   bagTag = null,
+  onList = null,
   selfFilled,
   revealed,
   onReveal,
@@ -241,6 +244,12 @@ export const ExpiringRow = memo(function ExpiringRow({
                 <span className="mp-exp-bagtag" aria-label={bagTag.label} data-testid="expiring-bag-tag">
                   <Icon name="bag" size={13} />
                   <span aria-hidden="true">{bagTag.name}</span>
+                </span>
+              )}
+              {onList && (
+                <span className="mp-exp-bagtag" data-testid="expiring-on-list">
+                  <Icon name="cart" size={13} />
+                  <span>{onList}</span>
                 </span>
               )}
             </span>

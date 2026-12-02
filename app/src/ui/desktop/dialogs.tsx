@@ -27,7 +27,7 @@ import { DialogHead } from './DialogHead';
 import { Embedded } from './Embedded';
 
 const AddFlow = lazy(() =>
-  withNamespaces(['add', 'reminders', 'scan', 'essentials'], () => import('../pages/add/AddFlow')).then((m) => ({
+  withNamespaces(['add', 'reminders', 'scan', 'essentials', 'shopping'], () => import('../pages/add/AddFlow')).then((m) => ({
     default: m.AddFlow,
   })),
 );
@@ -48,9 +48,13 @@ const KitReviewScreen = lazy(() =>
 /** The add flow's entry of a `?add=` value; `null` for the scan step. */
 export function entryOf(raw: string): AddEntry | null {
   const { base: value, extras } = splitAddValue(raw);
+  const quantity = Number(extras.quantity);
   const preset = {
     ...(extras.location ? { locationId: extras.location } : {}),
     ...(extras.essential ? { essentialId: extras.essential } : {}),
+    // docs/design/shopping-list.md SL 8: the shopping line and the amount it starts at.
+    ...(extras.shopping ? { shopping: extras.shopping } : {}),
+    ...(Number.isInteger(quantity) && quantity >= 1 && quantity <= 9999 ? { quantity } : {}),
   };
   if (value === 'scan') return null;
   // add-essentials.md E 4: "Add “candles” as a normal item" presets the name.
@@ -161,6 +165,7 @@ export function AddDialog() {
                   entry={entry}
                   onLeave={close}
                   onClose={close}
+                  onGo={(path) => history.replace(path)}
                   onScanNext={(into) => {
                     // "Scan next into Go-bag" keeps the bag (go-bag G 8.5 rule 3).
                     const bag = into ?? entry.locationId;

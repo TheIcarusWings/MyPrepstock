@@ -34,11 +34,11 @@ async function preview(name: string, text: string) {
 }
 
 describe('export and import with go-bags (G 6)', () => {
-  it('export carries schemaVersion 3 and the bag fields; export → delete all → import restores the bags', async () => {
+  it('export carries the current schemaVersion and the bag fields; export → delete all → import restores the bags', async () => {
     const before = await readAll();
     const { text } = await service.exportJson();
     const file = JSON.parse(text) as { schemaVersion: number; data: { locations: Array<Record<string, unknown>> } };
-    expect(file.schemaVersion).toBe(3);
+    expect(file.schemaVersion).toBe(4);
     expect(file.data.locations.find((l) => l.id === 'loc_go_bag')).toMatchObject({ isBag: true, keptIn: 'Hall, by the front door', targetHours: 72 });
     await deleteAllData({ language: 'en', countryPresetId: 'custom' });
     expect((await h.db.locations.get('loc_go_bag'))?.isBag).toBe(false);
@@ -61,10 +61,10 @@ describe('export and import with go-bags (G 6)', () => {
     expect((await h.db.locations.get('loc_pantry'))?.isBag).toBe(false);
   });
 
-  it('a version 1 snapshot parses too; a version 4 file is refused; a row without a bag field is invalid', () => {
+  it('a version 1 snapshot parses too; a version 5 file is refused; a row without a bag field is invalid', () => {
     const v1 = JSON.parse(fixture('v1-backup.json')) as Record<string, unknown>;
     expect(parseJsonBackup(JSON.stringify({ ...v1, kind: 'snapshot' })).ok).toBe(true);
-    expect(parseJsonBackup(JSON.stringify({ ...v1, schemaVersion: 4 }))).toMatchObject({ ok: false, error: 'newerVersion' });
+    expect(parseJsonBackup(JSON.stringify({ ...v1, schemaVersion: 5 }))).toMatchObject({ ok: false, error: 'newerVersion' });
     const v2 = JSON.parse(fixture('fixture-backup.json')) as { data: { locations: Array<Record<string, unknown>> } };
     delete v2.data.locations[0]?.countsTowardHome;
     expect(parseJsonBackup(JSON.stringify(v2))).toMatchObject({ ok: false, error: 'invalid' });

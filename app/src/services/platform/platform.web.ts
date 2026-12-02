@@ -6,6 +6,7 @@ import type {
   PlatformService,
   PrintResult,
   ShareResult,
+  ShareTextResult,
 } from './types';
 
 declare const __APP_VERSION__: string;
@@ -116,6 +117,79 @@ function printInPage(html: string): PrintResult {
   }
 }
 
+/** "Copy": the async clipboard where the page may use it, else a hidden text area and `copy`. */
+export async function copyToClipboard(text: string): Promise<boolean> {
+  try {
+    if (typeof navigator !== 'undefined' && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Permission refused or not focused: try the old way.
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    const ok = typeof document.execCommand === 'function' && document.execCommand('copy');
+    area.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+/** shopping-list.md SL 10 on the web: the share sheet when the browser has one, else the clipboard. */
+async function shareTextWeb(text: string, title?: string): Promise<ShareTextResult> {
+  if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+    try {
+      await navigator.share(title ? { text, title } : { text });
+      return 'shared';
+    } catch (error) {
+      if (error instanceof DOMException && error.name === 'AbortError') return 'cancelled';
+      // Not allowed here (no user gesture, an insecure page): copy instead.
+    }
+  }
+  return (await copyToClipboard(text)) ? 'copied' : 'failed';
+}
+
+interface WakeLockSentinelLike {
+  released: boolean;
+  release(): Promise<void>;
+}
+interface WakeLockLike {
+  request(type: 'screen'): Promise<WakeLockSentinelLike>;
+}
+
+/**
+ * The Screen Wake Lock API (shopping-list.md SL 7), feature-detected. The browser drops the lock when
+ * the page is hidden; the screen asks again on resume. Where it is missing, nothing happens.
+ */
+export function createWakeLock(nav: { wakeLock?: WakeLockLike } | undefined = globalThis.navigator as never) {
+  let sentinel: WakeLockSentinelLike | null = null;
+  return async (on: boolean): Promise<boolean> => {
+    if (!on) {
+      const held = sentinel;
+      sentinel = null;
+      if (held && !held.released) await held.release().catch(() => undefined);
+      return false;
+    }
+    if (!nav?.wakeLock || typeof nav.wakeLock.request !== 'function') return false;
+    if (sentinel && !sentinel.released) return true;
+    try {
+      sentinel = await nav.wakeLock.request('screen');
+      return true;
+    } catch {
+      sentinel = null;
+      return false;
+    }
+  };
+}
+
 /**
  * The web implementation. `platform` and `capabilities` are parameters so tests and tools can
  * build a web-backed service that reports another target.
@@ -124,6 +198,7 @@ export function createWebPlatform(
   platform: Platform = 'web',
   capabilities: PlatformCapabilities = WEB_CAPABILITIES,
 ): PlatformService {
+  const wakeLock = createWakeLock();
   return {
     platform,
     appVersion: appVersion(),
@@ -175,6 +250,9 @@ export function createWebPlatform(
     async printHtml(html) {
       return printInPage(html);
     },
+    shareText: shareTextWeb,
+    copyText: copyToClipboard,
+    keepAwake: (on) => wakeLock(on),
     async openExternal(url) {
       window.open(url, '_blank', 'noopener,noreferrer');
     },

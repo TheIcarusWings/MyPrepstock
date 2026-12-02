@@ -70,5 +70,29 @@
     "days": "{count, plural, one {# dia} other {# dias}}",
     "water": "{stock} de {target} L",
     "food": "{stock} de {target} kcal"
+  },
+  "shopping": {
+    "title": "Lista de compras",
+    "docTitle": "Lista de compras MyPrepstock",
+    "household": "Agregado: {household} · Objetivo: {days} dias · Impresso a {date}",
+    "lead": "{count, plural, one {# linha por comprar.} other {# linhas por comprar.}} As quantidades são arredondadas para embalagens inteiras do que já tem em stock.",
+    "col": {
+      "got": "Tenho",
+      "item": "Artigo",
+      "qty": "Qtd.",
+      "unit": "Unidade",
+      "why": "Porquê"
+    },
+    "why": {
+      "water": "Água: faltam {amount}",
+      "food": "Comida: faltam {amount}",
+      "petFood": "Ração: faltam {amount}",
+      "replaces": "Substitui {count} que expiram a {date}",
+      "replaced": "Substitui {count} que expiraram a {date}",
+      "kit": "Kit de {bag}",
+      "checklist": "Lista",
+      "yours": "Adicionado por si"
+    },
+    "empty": "Nada para comprar."
   }
 }

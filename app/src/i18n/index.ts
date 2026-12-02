@@ -152,6 +152,11 @@ const LAZY = {
     en: () => import('./locales/en/essentials.json'),
     'pt-PT': () => import('./locales/pt-PT/essentials.json'),
   },
+  // The shopping list (docs/design/shopping-list.md SL 13): loaded with its page.
+  shopping: {
+    en: () => import('./locales/en/shopping.json'),
+    'pt-PT': () => import('./locales/pt-PT/shopping.json'),
+  },
 } satisfies Record<string, Record<ShippedLanguage, () => Promise<Bundle>>>;
 
 export type LazyNamespace = keyof typeof LAZY;
@@ -176,6 +181,7 @@ type AllResources = (typeof resources)['en'] & {
   support: typeof import('./locales/en/support.json');
   desktop: typeof import('./locales/en/desktop.json');
   essentials: typeof import('./locales/en/essentials.json');
+  shopping: typeof import('./locales/en/shopping.json');
   labelReader: typeof import('./locales/en/labelReader.json');
 };
 declare module 'i18next' {

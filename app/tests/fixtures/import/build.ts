@@ -43,6 +43,7 @@ export function fixtureDeviceData(): ExportFileV1['data'] {
     stockEvents: [],
     kitReviews: [],
     labelCorrections: [],
+    shoppingItems: [],
   });
 }
 
@@ -110,10 +111,44 @@ export function fixtureBackup(): ExportFileV1 {
     done: { dates: '2026-05-14T10:10:00.000Z', waterRefill: '2026-05-14T10:20:00.000Z' },
     note: null,
   });
+  // Schema version 4: the shopping list (docs/design/shopping-list.md SL 9.3), one line typed by the
+  // user and one ticked worked-out line.
+  data.shoppingItems.push(
+    {
+      id: '0193a000-0000-7000-8000-00000000a001',
+      createdAt: '2026-11-20T09:00:00.000Z',
+      updatedAt: '2026-11-20T09:00:00.000Z',
+      deletedAt: null,
+      kind: 'manual',
+      name: 'Sacos do lixo 50 L',
+      categoryId: 'cat_tools_other',
+      productId: null,
+      anyProduct: 0,
+      quantity: null,
+      replacesBatchId: null,
+      checkedAt: null,
+      leftOut: 0,
+    },
+    {
+      id: 'water_home',
+      createdAt: '2026-11-21T09:00:00.000Z',
+      updatedAt: '2026-11-21T09:05:00.000Z',
+      deletedAt: null,
+      kind: 'auto',
+      name: null,
+      categoryId: null,
+      productId: null,
+      anyProduct: 0,
+      quantity: null,
+      replacesBatchId: null,
+      checkedAt: '2026-11-21T09:05:00.000Z',
+      leftOut: 0,
+    },
+  );
   return {
     format: 'myprepstock-backup',
     formatVersion: 1,
-    schemaVersion: 3,
+    schemaVersion: 4,
     appVersion: '1.0.0',
     kind: 'export',
     exportedAt: FIXTURE_EXPORTED_AT,
@@ -140,12 +175,25 @@ export function newerVersionBackup(): Record<string, unknown> {
 const LABEL_FIELDS = ['sizeSource', 'energySource', 'massKind', 'checkedAt', 'dismissedFlags'] as const;
 
 /**
+ * The same backup as an app before the shopping list wrote it (schema version 3: no shopping list).
+ * Import lifts it with liftV3toV4 (docs/design/shopping-list.md SL 9.2).
+ */
+export function v3Backup(): Record<string, unknown> {
+  const file = fixtureBackup();
+  const { shoppingItems: _none, ...data } = file.data;
+  void _none;
+  const { shoppingItems: _count, ...counts } = file.counts;
+  void _count;
+  return { ...file, schemaVersion: 3, counts, data };
+}
+
+/**
  * The same backup as an app before the label check wrote it (schema version 2: products have no
  * number sources, events no previous date, and there is no corrections list). Import lifts it with
  * liftV2toV3 (docs/design/label-check.md §5.2).
  */
 export function v2Backup(): Record<string, unknown> {
-  const file = fixtureBackup();
+  const file = v3Backup() as unknown as ExportFileV1;
   const products = file.data.products.map((p) => {
     const row: Record<string, unknown> = { ...p };
     for (const f of LABEL_FIELDS) delete row[f];
@@ -200,6 +248,7 @@ export function fixtureFiles(csv: string): FixtureFile[] {
     { name: 'newer-version.json', text: JSON.stringify(newerVersionBackup(), null, 2) + '\n' },
     { name: 'v1-backup.json', text: JSON.stringify(v1Backup(), null, 2) + '\n' },
     { name: 'v2-backup.json', text: JSON.stringify(v2Backup(), null, 2) + '\n' },
+    { name: 'v3-backup.json', text: JSON.stringify(v3Backup(), null, 2) + '\n' },
     { name: 'corrupt.json', text: backup.slice(0, Math.floor(backup.length / 2)) },
     { name: 'not-myprepstock.json', text: JSON.stringify(NOT_MYPREPSTOCK, null, 2) + '\n' },
   ];

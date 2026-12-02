@@ -35,6 +35,7 @@ const data = (over: Partial<ImportData> = {}): ImportData => ({
   stockEvents: [],
   kitReviews: [],
   labelCorrections: [],
+  shoppingItems: [],
   ...over,
 });
 

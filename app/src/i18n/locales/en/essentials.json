@@ -31,7 +31,8 @@
     "packed": "Packed",
     "days": "{have} of {target} days · {short} short",
     "elsewhere": "{quantity} in the {bag}, not counted at home",
-    "linked": "{name} · {quantity} · {location}"
+    "linked": "{name} · {quantity} · {location}",
+    "onList": "Missing · on your shopping list"
   },
   "group": {
     "have": "Have already",
@@ -78,5 +79,9 @@
     "add": "Add this",
     "need": "Need {needed} · have {have}",
     "keys": "Arrow keys move through the list."
+  },
+  "shopping": {
+    "note": "{count, plural, one {It is on your shopping list.} =2 {Both are on your shopping list.} other {They are on your shopping list.}}",
+    "open": "Open"
   }
 }

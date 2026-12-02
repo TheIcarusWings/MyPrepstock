@@ -287,5 +287,16 @@
     "inBag": {
       "a11y": "在应急包中"
     }
+  },
+  "actions": {
+    "more": "更多操作",
+    "menu": "{name}的操作",
+    "addToList": "加入购物清单",
+    "addToListSub": "由你决定加入清单的数量",
+    "addBatch": "添加批次",
+    "edit": "编辑物品",
+    "cancel": "取消",
+    "added": "已添加到购物清单",
+    "onList": "已在购物清单上"
   }
 }

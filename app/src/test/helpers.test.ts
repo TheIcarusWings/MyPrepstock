@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import { describe, expect, it } from 'vitest';
-import { SCHEMA_VERSION, STORES_V3 } from '../data/schema';
+import { SCHEMA_VERSION, STORES_V4 } from '../data/schema';
 import { createFakeClock } from './fakeClock';
 import { makeDb } from './makeDb';
 
@@ -9,7 +9,7 @@ describe('test helpers', () => {
     const db = makeDb();
     await db.open();
     expect(db.verno).toBe(SCHEMA_VERSION);
-    expect(db.tables.map((t) => t.name).sort()).toEqual(Object.keys(STORES_V3).sort());
+    expect(db.tables.map((t) => t.name).sort()).toEqual(Object.keys(STORES_V4).sort());
     await db.table('meta').put({ key: 'deviceId', value: 'x' });
     expect(await db.table('meta').get('deviceId')).toEqual({ key: 'deviceId', value: 'x' });
     db.close();

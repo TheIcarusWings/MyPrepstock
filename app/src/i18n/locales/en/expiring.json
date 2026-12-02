@@ -41,7 +41,9 @@
     "group": "Quick actions for {name}",
     "moreA11y": "More: Donate, Remind me in 7 days",
     "moreA11ySnooze": "More: Remind me in 7 days",
-    "menu": "Actions for {name}"
+    "menu": "Actions for {name}",
+    "addToList": "Add to shopping list",
+    "addToListSub": "It joins the list by itself {days} days before the date"
   },
   "toast": {
     "used": "Used {quantity} × {name}",
@@ -50,10 +52,15 @@
     "refilled": "Refilled {name}",
     "snoozed": "Reminder for {name} in 7 days",
     "failed": "Could not save. Free some space and try again.",
-    "undoFailed": "Could not undo. The item changed."
+    "undoFailed": "Could not undo. The item changed.",
+    "addedToList": "Added to your shopping list"
   },
   "empty": {
     "title": "Nothing to act on",
     "next": "Next due {date}"
+  },
+  "onList": "On your list",
+  "shopping": {
+    "a11y": "Shopping list, {count} to buy"
   }
 }

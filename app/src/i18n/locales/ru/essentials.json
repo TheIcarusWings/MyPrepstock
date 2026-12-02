@@ -31,7 +31,8 @@
     "packed": "Уложено",
     "days": "{have} из {target} дн. · не хватает {short}",
     "elsewhere": "Место «{bag}»: {quantity}, дома не учитывается",
-    "linked": "{name} · {quantity} · {location}"
+    "linked": "{name} · {quantity} · {location}",
+    "onList": "Нет · в списке покупок"
   },
   "group": {
     "have": "Уже есть",
@@ -78,5 +79,9 @@
     "add": "Добавить",
     "need": "Нужно: {needed} · есть: {have}",
     "keys": "Стрелки перемещают по списку."
+  },
+  "shopping": {
+    "note": "{count, plural, one {Это есть в списке покупок.} =2 {Обе есть в списке покупок.} few {Они есть в списке покупок.} many {Они есть в списке покупок.} other {Они есть в списке покупок.}}",
+    "open": "Открыть"
   }
 }

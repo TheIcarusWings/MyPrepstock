@@ -31,7 +31,8 @@
     "packed": "已装入",
     "days": "{have}/{target}天 · 缺{short}",
     "elsewhere": "“{bag}”中有{quantity}，不计入在家",
-    "linked": "{name} · {quantity} · {location}"
+    "linked": "{name} · {quantity} · {location}",
+    "onList": "缺少 · 已在购物清单上"
   },
   "group": {
     "have": "已有",
@@ -78,5 +79,9 @@
     "add": "添加此项",
     "need": "需要{needed} · 已有{have}",
     "keys": "用方向键在列表中移动。"
+  },
+  "shopping": {
+    "note": "{count, plural, =2 {两项都已在你的购物清单上。} other {已在你的购物清单上。}}",
+    "open": "打开"
   }
 }

@@ -287,5 +287,16 @@
     "inBag": {
       "a11y": "In a bag"
     }
+  },
+  "actions": {
+    "more": "More actions",
+    "menu": "Actions for {name}",
+    "addToList": "Add to shopping list",
+    "addToListSub": "You choose how many on the list",
+    "addBatch": "Add a batch",
+    "edit": "Edit item",
+    "cancel": "Cancel",
+    "added": "Added to your shopping list",
+    "onList": "On your shopping list"
   }
 }

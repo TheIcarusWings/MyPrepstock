@@ -27,6 +27,10 @@ First version of MyPrepstock: household emergency supplies, offline, with no acc
 - Barcode scanning on the device (no Google services), with an optional product lookup on
   Open Food Facts that is cached and works offline afterwards.
 - Export and import (JSON backup and CSV) and a printable inventory sheet (PDF).
+- Shopping list worked out from your stock: water and food gaps as whole packs, what has expired
+  or expires within 30 days, missing essentials and go-bag kit items, plus your own items. Tick
+  items in the shop with the screen kept on, then add what you bought in a few taps. Share it as
+  text or print it. Works offline, with no account.
 - English and Portuguese (Portugal), with light and dark themes.
 - Photographs of the gear on the Welcome screen, the empty states, the kit review and the
   "Added" confirmation. They are bundled with the app and work offline.

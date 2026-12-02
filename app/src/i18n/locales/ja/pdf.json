@@ -70,5 +70,29 @@
     "days": "{count, plural, other {#日}}",
     "water": "{target} L中{stock}",
     "food": "{target} kcal中{stock}"
+  },
+  "shopping": {
+    "title": "買い物リスト",
+    "docTitle": "MyPrepstock 買い物リスト",
+    "household": "世帯：{household} · 目標：{days}日 · 印刷日 {date}",
+    "lead": "{count, plural, other {買うもの#行。}}数量は、すでに備えているものの単位で切り上げています。",
+    "col": {
+      "got": "済",
+      "item": "アイテム",
+      "qty": "数量",
+      "unit": "単位",
+      "why": "理由"
+    },
+    "why": {
+      "water": "水：{amount}不足",
+      "food": "食料：{amount}不足",
+      "petFood": "ペットフード：{amount}不足",
+      "replaces": "{date}に期限の{count}個の買い替え",
+      "replaced": "{date}に期限切れの{count}個の買い替え",
+      "kit": "{bag}のキット",
+      "checklist": "チェックリスト",
+      "yours": "自分で追加"
+    },
+    "empty": "買うものはありません。"
   }
 }

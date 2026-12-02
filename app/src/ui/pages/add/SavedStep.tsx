@@ -2,6 +2,7 @@
 // The Saved screen (docs/architecture.md 9.7, 8.6, 8.7, 8.8, 8.10; artboards Add-7-Saved and
 // Add-7-Saved-Android): the product line, the batch line (merge or new batch), the cover line, the
 // usual-place question, a collapsed "Add details", and the pinned "Scan next" and "Done".
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type {
   AddFlowState,
@@ -45,6 +46,11 @@ export interface SavedStepProps {
   onDone: () => void;
   /** add-essentials.md E 7.4: the add was for a checklist line. */
   essential?: SavedEssential | null;
+  /**
+   * docs/design/shopping-list.md SL 8 (artboard 138): the add was for a shopping line. Its notice
+   * ("Off your shopping list…") shows under the name, and its buttons replace Scan next and Done.
+   */
+  shopping?: { notice: ReactNode; actions: ReactNode } | undefined;
 }
 
 /** What Saved says about the checklist line an add was for (E 7.4, artboard 85). */
@@ -428,9 +434,12 @@ export function SavedStep(props: SavedStepProps) {
             : t('saved.usual.kept', { location: usual ? locationName(usual) : '' })}
         </p>
       )}
+      {props.shopping?.notice}
       {data && <DetailsPanel product={data} batch={batch} category={category} />}
       <div className="mp-add__bar">
-        {essential ? (
+        {props.shopping ? (
+          props.shopping.actions
+        ) : essential ? (
           !allEssentials && (
             <>
               {essential.onAnother && (
@@ -461,9 +470,11 @@ export function SavedStep(props: SavedStepProps) {
             {bagCover ? t('saved.scanNextInto', { bag: bagName }) : t('saved.scanNext')}
           </button>
         )}
-        <button type="button" className="mp-add__btn mp-add__btn--text" onClick={props.onDone} data-testid="saved-done">
-          {t('saved.done')}
-        </button>
+        {!props.shopping && (
+          <button type="button" className="mp-add__btn mp-add__btn--text" onClick={props.onDone} data-testid="saved-done">
+            {t('saved.done')}
+          </button>
+        )}
       </div>
     </div>
   );

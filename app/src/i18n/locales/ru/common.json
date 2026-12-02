@@ -15,8 +15,10 @@
       "inventory": "Запасы",
       "scan": "Сканер",
       "expiring": "Сроки",
-      "settings": "Настройки"
-    }
+      "settings": "Настройки",
+      "shopping": "Покупки"
+    },
+    "shopping": "Список покупок"
   },
   "empty": {
     "nothingYet": "Пока здесь ничего нет."

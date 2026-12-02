@@ -236,7 +236,7 @@ test.describe('phone, 390×844, offline', () => {
     const file = join(tmpdir(), `gobag-backup-${testInfo.workerIndex}.json`);
     await (await downloading).saveAs(file);
     const exported = JSON.parse(readFileSync(file, 'utf-8')) as { schemaVersion: number; data: { locations: Array<{ id: string; isBag: boolean }> } };
-    expect(exported.schemaVersion).toBe(3);
+    expect(exported.schemaVersion).toBe(4);
     expect(exported.data.locations.find((l) => l.id === 'loc_go_bag')?.isBag).toBe(true);
     await a.close();
 

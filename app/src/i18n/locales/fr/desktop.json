@@ -3,7 +3,8 @@
     "add": "Scanner ou ajouter un article",
     "shortcuts": "Raccourcis clavier",
     "skip": "Aller au contenu",
-    "offline": "Hors ligne. Tout fonctionne."
+    "offline": "Hors ligne. Tout fonctionne.",
+    "shopping": "Liste de courses"
   },
   "shortcuts": {
     "title": "Raccourcis clavier",
@@ -12,7 +13,7 @@
     "onItem": "Sur un article sélectionné",
     "add": "Scanner ou ajouter un article",
     "search": "Rechercher dans l’inventaire",
-    "sections": "Accueil, Inventaire, Dates limites, Réglages",
+    "sections": "Accueil, Inventaire, Dates limites, Liste de courses, Réglages",
     "help": "Afficher cette liste",
     "escape": "Fermer une fenêtre ou le volet de détail",
     "move": "Descendre ou monter",
@@ -24,7 +25,9 @@
     "undo": "Annuler la dernière modification",
     "pause": "Les raccourcis d’une seule touche s’interrompent pendant que vous tapez dans un champ.",
     "switch": "Raccourcis clavier",
-    "switchDetail": "Touches seules comme N, / et 1 à 4"
+    "switchDetail": "Touches seules comme N, / et 1 à 5",
+    "shoppingAdd": "Ajouter un article (Liste de courses)",
+    "shoppingPrint": "Imprimer (Liste de courses)"
   },
   "dialog": {
     "close": "Fermer",
