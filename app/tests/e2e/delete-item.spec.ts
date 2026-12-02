@@ -122,6 +122,8 @@ for (const theme of ['light', 'dark'] as const) {
     await expect(page).toHaveURL(/\/tabs\/inventory(\?[^#]*)?$/);
     await expect(page.getByTestId('item-not-found')).toHaveCount(0);
     await expect(toast(page)).toHaveCount(1);
+    // Hold the toast (it pauses under the pointer) so a slow runner cannot outlast its 6 s.
+    await toast(page).hover();
     await expect(toast(page)).toContainText(`Deleted ${LEITE}`);
     await expect(toast(page)).toHaveAttribute('aria-live', 'polite');
     await expect(row).toHaveCount(0);
@@ -212,6 +214,8 @@ test('desktop light: delete from the pane, the pane closes quietly, Undo brings 
   await expect(page.getByTestId('detail-pane')).toHaveCount(0);
   await expect(page).toHaveURL(/\/tabs\/inventory(\?[^#]*)?$/);
   await expect(toast(page)).toHaveCount(1);
+  // Hold the toast (it pauses under the pointer) so a slow runner cannot outlast its 6 s.
+  await toast(page).hover();
   await expect(toast(page)).toContainText(`Deleted ${LEITE}`);
   await expect(page.locator('#mp-toast-host').getByTestId('undo-toast')).toHaveCount(1);
   await expect(row).toHaveCount(0);

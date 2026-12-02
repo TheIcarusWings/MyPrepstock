@@ -32,6 +32,52 @@ describe('UndoToast', () => {
     expect(onDismiss).toHaveBeenCalledTimes(1);
   });
 
+  it('pauses while the pointer is over it and resumes with the time that was left', () => {
+    const onDismiss = vi.fn();
+    render(<UndoToast message="Deleted Leite" actionLabel="Undo" onAction={() => undefined} onDismiss={onDismiss} />);
+    const toast = screen.getByTestId('undo-toast');
+    act(() => {
+      vi.advanceTimersByTime(4000);
+    });
+    fireEvent.pointerEnter(toast);
+    act(() => {
+      vi.advanceTimersByTime(60_000);
+    });
+    expect(onDismiss).not.toHaveBeenCalled();
+    fireEvent.pointerLeave(toast);
+    act(() => {
+      vi.advanceTimersByTime(1999);
+    });
+    expect(onDismiss).not.toHaveBeenCalled();
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+  });
+
+  it('pauses while focus is inside it, so a keyboard user can reach Undo', () => {
+    const onDismiss = vi.fn();
+    render(<UndoToast message="Deleted Leite" actionLabel="Undo" onAction={() => undefined} onDismiss={onDismiss} />);
+    const undo = screen.getByRole('button', { name: 'Undo' });
+    act(() => {
+      vi.advanceTimersByTime(5000);
+    });
+    act(() => {
+      undo.focus();
+    });
+    act(() => {
+      vi.advanceTimersByTime(60_000);
+    });
+    expect(onDismiss).not.toHaveBeenCalled();
+    act(() => {
+      undo.blur();
+    });
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
+    expect(onDismiss).toHaveBeenCalledTimes(1);
+  });
+
   it('runs the action and shows a tick on iOS, none on Material', () => {
     const onAction = vi.fn();
     const view = render(
