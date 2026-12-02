@@ -18,6 +18,8 @@ import './shopping.css';
 
 export interface BoughtScreenProps {
   onNavigate(path: string): void;
+  /** The add flow for a line takes this page's place, so leaving it returns to the list. */
+  onStart?(path: string): void;
   onBack(): void;
   /** Where toasts go: outside the scrolling content, at the bottom of the page. */
   toastHost?: HTMLElement | null;
@@ -37,7 +39,7 @@ export function BoughtScreen(props: BoughtScreenProps) {
 
   const start = async (line: ShoppingLine) => {
     await ops.setShoppingMeta({ queueTotal: queue.length });
-    props.onNavigate(addPathForLine(line));
+    (props.onStart ?? props.onNavigate)(addPathForLine(line));
   };
   const takeOff = async (line: ShoppingLine) => {
     if (line.kind === 'manual' || line.kind === 'product') {
@@ -96,7 +98,7 @@ export function BoughtScreen(props: BoughtScreenProps) {
             className="mp-sl-btn mp-sl-btn--tonal"
             onClick={() => {
               void ops.setShoppingMeta({ queueTotal: queue.length });
-              props.onNavigate(queueScanPath());
+              (props.onStart ?? props.onNavigate)(queueScanPath());
             }}
             data-testid="bought-scan"
           >

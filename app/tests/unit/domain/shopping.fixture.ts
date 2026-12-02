@@ -39,7 +39,7 @@ export function input(over: Over = {}): ShoppingInput {
   return {
     household: sampleHousehold,
     pets: over.pets ?? samplePets,
-    settings: { ...sampleSettings, countryPresetId: over.preset ?? 'pt' },
+    settings: sampleSettings,
     categories: sampleCategories,
     locations: over.locations ?? structuredClone(sampleLocations),
     products: over.products ?? structuredClone(sampleProducts),

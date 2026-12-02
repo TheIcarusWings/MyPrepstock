@@ -387,7 +387,7 @@ export function ShoppingScreen(props: ShoppingScreenProps) {
               <section key={sec.key} aria-label={title} data-testid={`section-${sec.key}`}>
                 <h2 className="mp-sl-sec">
                   <span>{title}</span>
-                  <span className="mp-num">{hint ?? sec.lines.length}</span>
+                  <span className="mp-num">{hint ?? (sec.lines.length > 0 ? sec.lines.length : '')}</span>
                 </h2>
                 <div className="mp-sl-grp">
                   {sec.lines.map((l) => (

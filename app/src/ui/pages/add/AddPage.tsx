@@ -96,7 +96,14 @@ export function AddPage() {
   );
 
   // shopping-list.md SL 8: Next, Scan the next one and Finish later take this add's place.
-  const go = useCallback((path: string) => router.push(path, 'forward', 'replace'), [router]);
+  // "Finish later" returns to the list this queue was started from (the queue page gave its place).
+  const go = useCallback(
+    (path: string) => {
+      if (path === ROUTES.shopping && router.canGoBack()) router.goBack();
+      else router.push(path, 'forward', 'replace');
+    },
+    [router],
+  );
   const [toastHost, setToastHost] = useState<HTMLDivElement | null>(null);
 
   return (

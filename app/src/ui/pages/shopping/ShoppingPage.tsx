@@ -53,11 +53,13 @@ export function ShoppingPage() {
 
 export function BoughtPage() {
   const { back, navigate } = useShoppingNav();
+  const router = useIonRouter();
+  const start = useCallback((path: string) => router.push(path, 'forward', 'replace'), [router]);
   const [host, setHost] = useState<HTMLDivElement | null>(null);
   return (
     <IonPage data-testid="page-bought" className="mp-sl-page">
       <IonContent className="mp-sl-content" scrollY>
-        <BoughtScreen onNavigate={navigate} onBack={back} toastHost={host} />
+        <BoughtScreen onNavigate={navigate} onStart={start} onBack={back} toastHost={host} />
       </IonContent>
       <div className="mp-sl-toastslot" ref={setHost} />
     </IonPage>
