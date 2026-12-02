@@ -75,6 +75,10 @@
         "labelCorrections": {
           "type": "integer",
           "minimum": 0
+        },
+        "shoppingItems": {
+          "type": "integer",
+          "minimum": 0
         }
       },
       "required": [
@@ -87,7 +91,8 @@
         "batches",
         "stockEvents",
         "kitReviews",
-        "labelCorrections"
+        "labelCorrections",
+        "shoppingItems"
       ],
       "additionalProperties": false
     },
@@ -153,6 +158,12 @@
           "items": {
             "$ref": "#/$defs/row_labelCorrections"
           }
+        },
+        "shoppingItems": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/row_shoppingItems"
+          }
         }
       },
       "required": [
@@ -165,7 +176,8 @@
         "batches",
         "stockEvents",
         "kitReviews",
-        "labelCorrections"
+        "labelCorrections",
+        "shoppingItems"
       ],
       "additionalProperties": false
     }
@@ -1290,6 +1302,89 @@
         "massKind",
         "checkedAt",
         "dismissedFlags"
+      ],
+      "additionalProperties": false
+    },
+    "row_shoppingItems": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Id"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/Instant"
+        },
+        "updatedAt": {
+          "$ref": "#/$defs/Instant"
+        },
+        "deletedAt": {
+          "$ref": "#/$defs/InstantOrNull"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "product",
+            "auto"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "categoryId": {
+          "$ref": "#/$defs/IdOrNull"
+        },
+        "productId": {
+          "$ref": "#/$defs/IdOrNull"
+        },
+        "anyProduct": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        },
+        "quantity": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 9999
+        },
+        "replacesBatchId": {
+          "$ref": "#/$defs/IdOrNull"
+        },
+        "checkedAt": {
+          "$ref": "#/$defs/InstantOrNull"
+        },
+        "leftOut": {
+          "type": "integer",
+          "enum": [
+            0,
+            1
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "createdAt",
+        "updatedAt",
+        "deletedAt",
+        "kind",
+        "name",
+        "categoryId",
+        "productId",
+        "anyProduct",
+        "quantity",
+        "replacesBatchId",
+        "checkedAt",
+        "leftOut"
       ],
       "additionalProperties": false
     }

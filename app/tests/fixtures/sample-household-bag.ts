@@ -91,5 +91,6 @@ export function sampleBagExportData() {
     stockEvents: [],
     kitReviews: [],
     labelCorrections: [],
+    shoppingItems: [],
   });
 }

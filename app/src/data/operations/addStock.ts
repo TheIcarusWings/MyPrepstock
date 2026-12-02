@@ -30,6 +30,7 @@ import { inventorySnapshot } from '../queries';
 import { rememberCorrection } from '../repositories/labelCorrections';
 import { runWrite, write } from '../write';
 import { datesFromAnswer, placeUnits } from './internal';
+import { clearAfterAdd, type ClearedLine } from './shopping';
 
 export interface AddStockInput {
   kind: AddKind;
@@ -286,5 +287,20 @@ export async function addStock(input: AddStockInput): Promise<AddStockResult> {
       firstDatedSave: dated && prePermissionShownAt === null,
       bagCover,
     };
+  });
+}
+
+/**
+ * "Add what you bought" (docs/design/shopping-list.md SL 8): the add and the shopping line it was
+ * for, in one transaction. The line is cleared; a replacement takes the expired batch out of stock.
+ */
+export async function addStockForLine(
+  input: AddStockInput,
+  lineId: Id,
+): Promise<AddStockResult & { shopping: ClearedLine }> {
+  return runWrite(async () => {
+    const result = await addStock(input);
+    const shopping = await clearAfterAdd(lineId, result.productId, result.lines.map((l) => l.batchId));
+    return { ...result, shopping };
   });
 }

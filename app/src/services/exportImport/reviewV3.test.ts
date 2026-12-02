@@ -34,8 +34,9 @@ const LABEL_FIELDS = ['sizeSource', 'energySource', 'massKind', 'checkedAt', 'di
 
 /** Appendix A as a version 2 app holds and exports it: no label fields, no corrections. */
 function v2Rows(): Record<string, object[]> {
-  const { labelCorrections: _none, ...rest } = sampleData();
+  const { labelCorrections: _none, shoppingItems: _list, ...rest } = sampleData();
   void _none;
+  void _list;
   return {
     ...rest,
     products: rest.products.map((p) => {
@@ -141,7 +142,7 @@ describe('version 3 round trip', () => {
 
     const { text } = await service.exportJson();
     const file = JSON.parse(text) as ExportFileV1;
-    expect(file.schemaVersion).toBe(3);
+    expect(file.schemaVersion).toBe(4);
     await deleteAllData();
     const r = await service.preview({ name: 'backup.json', text });
     if (!r.ok) throw new Error(`rejected: ${r.error} ${JSON.stringify(r.detail)}`);

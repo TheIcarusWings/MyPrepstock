@@ -1,7 +1,7 @@
 {
   "format": "myprepstock-backup",
   "formatVersion": 1,
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "appVersion": "1.0.0",
   "kind": "export",
   "exportedAt": "2026-10-18T09:30:00.000Z",
@@ -16,7 +16,8 @@
     "batches": 27,
     "stockEvents": 2,
     "kitReviews": 1,
-    "labelCorrections": 0
+    "labelCorrections": 0,
+    "shoppingItems": 2
   },
   "data": {
     "household": [
@@ -672,4 +673,20 @@
         "kcalPerUnit": null,
         "kcalPer100": null,
         "kcalBasis": null,
-        "usualLocationId": n
+        "usualLocationId": null,
+        "source": "manual",
+        "needsDetails": 0,
+        "suggestionState": "none",
+        "petType": null,
+        "essentialId": "firstAidKit",
+        "notes": null,
+        "name": "Kit de primeiros socorros",
+        "categoryId": "cat_medicine",
+        "sizeSource": null,
+        "energySource": null,
+        "massKind": null,
+        "checkedAt": null,
+        "dismissedFlags": []
+      },
+      {
+        "id": "p_racao",

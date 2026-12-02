@@ -17,6 +17,7 @@ import type {
   Pet,
   Product,
   Settings,
+  ShoppingItem,
   SyncedTable,
 } from './types';
 
@@ -233,6 +234,34 @@ export function validateLabelCorrection(c: LabelCorrection): void {
   validateLabelFields(c);
 }
 
+/** Fixed line ids whose `auto` row may carry a pack choice (shopping-list.md SL 5.1). */
+const PACK_LINE = /^(water|food|pet)_/;
+
+/** shopping-list.md SL 9.1: the invariants of a stored list line. */
+export function validateShoppingItem(s: ShoppingItem): void {
+  if (!/^[A-Za-z0-9_-]{1,64}$/.test(s.id)) fail('id', 'id pattern');
+  if (s.kind !== 'manual' && s.kind !== 'product' && s.kind !== 'auto') fail('kind', 'manual, product or auto');
+  if (s.kind === 'manual') {
+    if (typeof s.name !== 'string') fail('name', 'required');
+    text('name', s.name, 1, 120);
+  } else if (s.name !== null) fail('name', 'manual only');
+  if (s.categoryId !== null && s.kind !== 'manual') fail('categoryId', 'manual only');
+  if (s.kind === 'product' && (typeof s.productId !== 'string' || s.productId === '')) fail('productId', 'required');
+  if (s.kind === 'manual' && s.productId !== null) fail('productId', 'null for manual');
+  if (s.kind === 'auto' && s.productId !== null && !PACK_LINE.test(s.id)) fail('productId', 'pack choice of a gap line only');
+  if (s.anyProduct !== 0 && s.anyProduct !== 1) fail('anyProduct', '0 or 1');
+  if (s.anyProduct === 1 && (s.kind !== 'auto' || !PACK_LINE.test(s.id) || s.productId !== null)) {
+    fail('anyProduct', 'gap lines only, without a product');
+  }
+  if (s.kind === 'auto') {
+    if (s.quantity !== null) fail('quantity', 'null for a worked-out line');
+  } else optInt('quantity', s.quantity, 1, 9999);
+  if (s.replacesBatchId !== null && s.kind !== 'product') fail('replacesBatchId', 'product only');
+  if (s.checkedAt !== null && (typeof s.checkedAt !== 'string' || !ISO_INSTANT.test(s.checkedAt))) fail('checkedAt', 'instant or null');
+  if (s.leftOut !== 0 && s.leftOut !== 1) fail('leftOut', '0 or 1');
+  if (s.leftOut === 1 && s.kind !== 'auto') fail('leftOut', 'worked-out lines only');
+}
+
 export interface BatchContext {
   product?: Pick<Product, 'kind'>;
   today?: LocalDate;
@@ -290,6 +319,8 @@ export function validate(table: SyncedTable, record: unknown, ctx: { category?: 
       return validateKitReview(record as KitReview);
     case 'labelCorrections':
       return validateLabelCorrection(record as LabelCorrection);
+    case 'shoppingItems':
+      return validateShoppingItem(record as ShoppingItem);
     case 'stockEvents':
       return;
   }

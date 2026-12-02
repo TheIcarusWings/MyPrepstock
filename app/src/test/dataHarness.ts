@@ -52,6 +52,7 @@ export function sampleData(): ExportFileV1['data'] {
     stockEvents: [],
     kitReviews: [],
     labelCorrections: [],
+    shoppingItems: [],
   });
 }
 

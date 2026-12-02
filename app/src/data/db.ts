@@ -22,10 +22,11 @@ import type {
   Product,
   ScanCacheEntry,
   Settings,
+  ShoppingItem,
   StockEvent,
 } from '../domain/types';
 import { liftEventV2toV3, liftLocationV1toV2, liftProductV2toV3 } from './migrations/rows';
-import { DB_NAME, SCHEMA_VERSION, STORES_V1, STORES_V2, STORES_V3 } from './schema';
+import { DB_NAME, SCHEMA_VERSION, STORES_V1, STORES_V2, STORES_V3, STORES_V4 } from './schema';
 
 export interface SchemaVersionDef {
   version: number;
@@ -76,6 +77,9 @@ export const VERSIONS: readonly SchemaVersionDef[] = [
         });
     },
   },
+  // The shopping list (docs/design/shopping-list.md SL 9.2): the new, empty `shoppingItems` store.
+  // Additive: no existing row is touched, no updatedAt is bumped, no change-log row is written.
+  { version: 4, stores: STORES_V4 },
 ];
 
 export class PrepDb extends Dexie {
@@ -89,6 +93,7 @@ export class PrepDb extends Dexie {
   declare stockEvents: Table<StockEvent, string>;
   declare kitReviews: Table<KitReview, string>;
   declare labelCorrections: Table<LabelCorrection, string>;
+  declare shoppingItems: Table<ShoppingItem, string>;
   declare changeLog: Table<ChangeLogEntry, number>;
   declare scanCache: Table<ScanCacheEntry, string>;
   declare pendingLookups: Table<PendingLookup, string>;

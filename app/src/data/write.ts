@@ -86,6 +86,7 @@ const TEXT_FIELDS: Partial<Record<SyncedTable, Record<string, boolean>>> = {
   locations: { name: true, keptIn: true },
   products: { name: false, brand: true, unitLabel: true, notes: true },
   kitReviews: { note: true },
+  shoppingItems: { name: true },
 };
 
 /**
@@ -158,6 +159,19 @@ async function validateInTx(db: PrepDb, table: SyncedTable, row: StoreRows[Synce
       if (live && r.completedOn === null) {
         const open = await db.kitReviews.filter((k) => k.id !== r.id && k.deletedAt === null && k.completedOn === null).count();
         if (open > 0) throw new ValidationError('completedOn', 'at most one review in progress');
+      }
+      return;
+    }
+    case 'shoppingItems': {
+      // shopping-list.md SL 9.1: an aisle is a live category; a product line names an existing product.
+      const s = row as StoreRows['shoppingItems'];
+      validate('shoppingItems', s);
+      if (live && s.categoryId !== null) {
+        const category = await db.categories.get(s.categoryId);
+        if (!category || category.deletedAt !== null) throw new ValidationError('categoryId', 'live category or null');
+      }
+      if (live && s.kind === 'product' && !(await db.products.get(s.productId as Id))) {
+        throw new ValidationError('productId', 'existing product');
       }
       return;
     }

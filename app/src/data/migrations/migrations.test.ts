@@ -2,8 +2,9 @@
 // Migration tests (docs/architecture.md 6.2 rule 6): build a version n−1 database from a fixture,
 // open it with the version-n code, assert the result. Version 2 is the go-bag lift
 // (docs/design/go-bag.md G 2.3, G 11 "Migration"); version 3 is the label check (docs/design/
-// label-check.md §5.1, §5.2, §6.5); a dummy version 4 exercises the generic harness, E12 (upgrade
-// failed) and E13 (newer version).
+// label-check.md §5.1, §5.2, §6.5); version 4 is the shopping list (docs/design/shopping-list.md
+// SL 9.2); a dummy version 5 exercises the generic harness, E12 (upgrade failed) and E13 (newer
+// version).
 import { describe, expect, it, vi } from 'vitest';
 import type { Transaction } from 'dexie';
 import { computeHomeReadiness } from '../../domain/bag';
@@ -12,11 +13,12 @@ import type { Location, Product, ScanCacheEntry, StockEvent } from '../../domain
 import { sampleData } from '../../test/dataHarness';
 import { makeDb } from '../../test/makeDb';
 import { openDatabase, storedSchemaVersion, VERSIONS, type SchemaVersionDef } from '../db';
-import { STORES_V1, STORES_V2, STORES_V3 } from '../schema';
-import { liftExportData, liftV1toV2, liftV2toV3, NewerVersionError, ROW_MIGRATIONS, type ExportData, type RowMigration } from './rows';
+import { STORES_V1, STORES_V2, STORES_V3, STORES_V4 } from '../schema';
+import { liftExportData, liftV1toV2, liftV2toV3, liftV3toV4, NewerVersionError, ROW_MIGRATIONS, type ExportData, type RowMigration } from './rows';
 
 const V1 = VERSIONS.filter((v) => v.version === 1);
 const UP_TO_2 = VERSIONS.filter((v) => v.version <= 2);
+const UP_TO_3 = VERSIONS.filter((v) => v.version <= 3);
 const LABEL_FIELDS = ['sizeSource', 'energySource', 'massKind', 'checkedAt', 'dismissedFlags'] as const;
 const BAG_FIELDS = ['isBag', 'bagType', 'keptIn', 'targetHours', 'people', 'includePets', 'countsTowardHome', 'checklist'] as const;
 
@@ -29,9 +31,10 @@ function v1Data(edit: (locations: Record<string, unknown>[]) => void = () => und
     return row;
   });
   edit(locations);
-  // Version 1 had no corrections store (it came with version 3).
-  const { labelCorrections: _none, ...rest } = data;
+  // Version 1 had no corrections store (it came with version 3) and no shopping list (version 4).
+  const { labelCorrections: _none, shoppingItems: _list, ...rest } = data;
   void _none;
+  void _list;
   return { ...rest, locations: locations as unknown as Location[] } as ExportData;
 }
 
@@ -117,12 +120,12 @@ describe('version 2: go-bags (G 2.3)', () => {
     expect(lifted.locations.find((l) => l.id === 'loc_user')?.isBag).toBe(false);
   });
 
-  it('import of a v1 file runs the same lift; a v3 file is untouched; a v4 file is refused', () => {
+  it('import of a v1 file runs the same lift; a v4 file is untouched; a v5 file is refused', () => {
     expect(ROW_MIGRATIONS[2]).toBe(liftV1toV2);
     const lifted = liftExportData(v1Data(), 1);
     expect(lifted.locations.find((l) => l.id === 'loc_go_bag')?.isBag).toBe(true);
-    expect(liftExportData(sampleData(), 3)).toEqual(sampleData());
-    expect(() => liftExportData(sampleData(), 4)).toThrow(NewerVersionError);
+    expect(liftExportData(sampleData(), 4)).toEqual(sampleData());
+    expect(() => liftExportData(sampleData(), 5)).toThrow(NewerVersionError);
   });
 
   it('STORES_V2 keeps every store and index of STORES_V1 (no index change)', () => {
@@ -140,8 +143,9 @@ function v2Data(): ExportData {
     for (const f of LABEL_FIELDS) delete row[f];
     return row;
   });
-  const { labelCorrections: _gone, ...rest } = data;
+  const { labelCorrections: _gone, shoppingItems: _list, ...rest } = data;
   void _gone;
+  void _list;
   return { ...rest, products } as unknown as ExportData;
 }
 
@@ -182,7 +186,7 @@ describe('version 3: label check (label-check.md §5.1)', () => {
     db2.close();
     expect(await storedSchemaVersion(name)).toBe(2);
 
-    const db = makeDb(VERSIONS, name);
+    const db = makeDb(UP_TO_3, name);
     expect(await openDatabase(db)).toMatchObject({ status: 'ok', upgradedFrom: 2 });
     expect(db.verno).toBe(3);
     const lifted = await db.products.get('p_atum');
@@ -211,7 +215,7 @@ describe('version 3: label check (label-check.md §5.1)', () => {
     for (const [table, rows] of Object.entries(v2)) await db2.table(table).bulkAdd(rows);
     await db2.table('scanCache').add(TUNA_CACHE);
     db2.close();
-    const db = makeDb(VERSIONS, name);
+    const db = makeDb(UP_TO_3, name);
     expect((await openDatabase(db)).status).toBe('ok');
     expect(await db.products.get('p_atum')).toMatchObject({ sizeSource: 'user', energySource: 'user' });
     db.close();
@@ -235,42 +239,85 @@ describe('version 3: label check (label-check.md §5.1)', () => {
   });
 });
 
-/* ------------------------------------------------------------------ the generic harness, dummy v4 */
+/* ------------------------------------------------------------------ version 4: the shopping list */
 
-/** Dummy row transform v3 → v4: every product gains `shelfLifeDays: null`. */
-const toV4: RowMigration = (data) => ({
+/** Appendix A as a version 3 database holds it: no shopping list. */
+function v3Data(): ExportData {
+  const { shoppingItems: _none, ...rest } = sampleData();
+  void _none;
+  return rest as unknown as ExportData;
+}
+
+describe('version 4: shopping list (shopping-list.md SL 9.2)', () => {
+  it('a v3 database opens as v4 with an empty shoppingItems store; no row changes, no change log', async () => {
+    const name = `mig4-${Date.now()}-a`;
+    const v3 = v3Data();
+    await buildAt(name, UP_TO_3, v3);
+    expect(await storedSchemaVersion(name)).toBe(3);
+    const db = makeDb(VERSIONS, name);
+    expect(await openDatabase(db)).toMatchObject({ status: 'ok', upgradedFrom: 3 });
+    expect(db.verno).toBe(4);
+    expect(await db.shoppingItems.count()).toBe(0);
+    for (const table of ['products', 'batches', 'locations', 'categories', 'settings'] as const) {
+      const rows = await db.table(table).toArray();
+      expect(rows).toEqual(expect.arrayContaining((v3[table] as unknown[]).map((r) => expect.objectContaining(r as object))));
+      expect(rows).toHaveLength(v3[table].length);
+    }
+    expect(await db.changeLog.count()).toBe(0);
+    db.close();
+  });
+
+  it('a v3 file lifts to v4 with an empty list; nothing else changes', () => {
+    expect(ROW_MIGRATIONS[4]).toBe(liftV3toV4);
+    const lifted = liftExportData(v3Data(), 3);
+    expect(lifted.shoppingItems).toEqual([]);
+    expect(lifted).toEqual(sampleData());
+    // Idempotent: a list already there is kept.
+    const row = { id: 'water_home', kind: 'auto' } as unknown as ExportData['shoppingItems'][number];
+    expect(liftV3toV4({ ...sampleData(), shoppingItems: [row] }).shoppingItems).toEqual([row]);
+  });
+
+  it('STORES_V4 adds the shoppingItems store keyed by the line id and keeps the rest', () => {
+    expect(STORES_V4).toEqual({ ...STORES_V3, shoppingItems: 'id' });
+  });
+});
+
+/* ------------------------------------------------------------------ the generic harness, dummy v5 */
+
+/** Dummy row transform v4 → v5: every product gains `shelfLifeDays: null`. */
+const toV5: RowMigration = (data) => ({
   ...data,
   products: data.products.map((p) => ({ ...p, shelfLifeDays: null })),
 });
 
-const STORES_V4 = { ...STORES_V3, products: `${STORES_V3.products}, shelfLifeDays` };
+const STORES_V5 = { ...STORES_V4, products: `${STORES_V4.products}, shelfLifeDays` };
 
-const dummyV4: SchemaVersionDef = {
-  version: 4,
-  stores: STORES_V4,
+const dummyV5: SchemaVersionDef = {
+  version: 5,
+  stores: STORES_V5,
   upgrade: async (tx: Transaction) => {
     await tx.table('products').toCollection().modify((p: Record<string, unknown>) => {
-      Object.assign(p, toV4({ products: [p] } as unknown as ExportData).products[0]);
+      Object.assign(p, toV5({ products: [p] } as unknown as ExportData).products[0]);
       p.updatedAt = new Date(Date.parse(p.updatedAt as string) + 1).toISOString();
     });
   },
 };
 
 describe('migration harness (§6.2)', () => {
-  it('opens a v3 database with v4 code: rows lifted, index usable, pre-upgrade hook called first', async () => {
+  it('opens a v4 database with v5 code: rows lifted, index usable, pre-upgrade hook called first', async () => {
     const name = `mig-${Date.now()}-a`;
     await buildAt(name, VERSIONS, sampleData());
-    expect(await storedSchemaVersion(name)).toBe(3);
+    expect(await storedSchemaVersion(name)).toBe(4);
     const order: string[] = [];
-    const db = makeDb([...VERSIONS, dummyV4], name);
+    const db = makeDb([...VERSIONS, dummyV5], name);
     const result = await openDatabase(db, {
       onBeforeUpgrade: async (old) => {
         order.push(`copy-v${old}`);
       },
     });
-    expect(result).toMatchObject({ status: 'ok', upgradedFrom: 3 });
-    expect(order).toEqual(['copy-v3']);
-    expect(db.verno).toBe(4);
+    expect(result).toMatchObject({ status: 'ok', upgradedFrom: 4 });
+    expect(order).toEqual(['copy-v4']);
+    expect(db.verno).toBe(5);
     const p = (await db.products.get('p_atum')) as unknown as Record<string, unknown>;
     expect(p.shelfLifeDays).toBeNull();
     expect(p.updatedAt).toBe('2026-09-12T10:00:00.001Z');
@@ -280,25 +327,25 @@ describe('migration harness (§6.2)', () => {
   });
 
   it('import lifts an older file with the same row transforms', () => {
-    const lifted = liftExportData(sampleData(), 3, 4, { 4: toV4 });
+    const lifted = liftExportData(sampleData(), 4, 5, { 5: toV5 });
     expect((lifted.products[0] as unknown as Record<string, unknown>).shelfLifeDays).toBeNull();
-    expect(liftExportData(sampleData(), 3)).toEqual(sampleData());
-    expect(() => liftExportData(sampleData(), 5, 4)).toThrow(NewerVersionError);
+    expect(liftExportData(sampleData(), 4)).toEqual(sampleData());
+    expect(() => liftExportData(sampleData(), 6, 5)).toThrow(NewerVersionError);
   });
 
-  it('E12: a failing upgrade reports upgradeFailed and leaves the v3 data intact', async () => {
+  it('E12: a failing upgrade reports upgradeFailed and leaves the v4 data intact', async () => {
     const name = `mig-${Date.now()}-b`;
     await buildAt(name, VERSIONS, sampleData());
-    const broken: SchemaVersionDef = { ...dummyV4, upgrade: () => Promise.reject(new Error('boom')) };
+    const broken: SchemaVersionDef = { ...dummyV5, upgrade: () => Promise.reject(new Error('boom')) };
     const spy = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     const result = await openDatabase(makeDb([...VERSIONS, broken], name));
     spy.mockRestore();
     expect(result.status).toBe('upgradeFailed');
-    expect(await storedSchemaVersion(name)).toBe(3);
-    const v3 = makeDb(VERSIONS, name);
-    expect(await openDatabase(v3)).toMatchObject({ status: 'ok' });
-    expect(await v3.products.count()).toBe(20);
-    v3.close();
+    expect(await storedSchemaVersion(name)).toBe(4);
+    const v4 = makeDb(VERSIONS, name);
+    expect(await openDatabase(v4)).toMatchObject({ status: 'ok' });
+    expect(await v4.products.count()).toBe(20);
+    v4.close();
   });
 
   it('E12: a failing go-bag upgrade leaves the v1 data intact', async () => {
@@ -314,9 +361,9 @@ describe('migration harness (§6.2)', () => {
 
   it('E13: a database from a newer version is not opened', async () => {
     const name = `mig-${Date.now()}-c`;
-    await buildAt(name, [...VERSIONS, dummyV4], sampleData());
+    await buildAt(name, [...VERSIONS, dummyV5], sampleData());
     const db = makeDb(VERSIONS, name);
-    expect(await openDatabase(db)).toEqual({ status: 'newerVersion', storedVersion: 4 });
+    expect(await openDatabase(db)).toEqual({ status: 'newerVersion', storedVersion: 5 });
     expect(db.isOpen()).toBe(false);
   });
 

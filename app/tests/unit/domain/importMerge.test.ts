@@ -41,6 +41,7 @@ const data = (over: Partial<ImportData> = {}): ImportData => ({
   stockEvents: [],
   kitReviews: [],
   labelCorrections: [],
+  shoppingItems: [],
   ...over,
 });
 
@@ -397,7 +398,7 @@ describe('apply details', () => {
   it('writes in dependency order: categories, locations, products, batches, events, reviews', () => {
     const file = fixtureBackup().data;
     const p = plan('keepNewest', fixtureDeviceData(), file);
-    const order = ['categories', 'locations', 'products', 'batches', 'stockEvents', 'kitReviews'];
+    const order = ['categories', 'locations', 'products', 'batches', 'stockEvents', 'kitReviews', 'labelCorrections', 'shoppingItems'];
     const seen = p.writes.map((w) => order.indexOf(w.table));
     expect(seen).toEqual([...seen].sort((a, b) => a - b));
   });

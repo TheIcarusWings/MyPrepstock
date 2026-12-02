@@ -20,6 +20,7 @@ import { getClock, getDb, nextId } from '../context';
 import { DataError } from '../errors';
 import { runWrite, write } from '../write';
 import { datesFromAnswer, liveBatch, liveBatchesOf, placeUnits, saveBatch, writeEvent } from './internal';
+import { forgetProductLines } from './shopping';
 
 /* ------------------------------------------------------------------ use (§8.5) */
 
@@ -88,6 +89,8 @@ export async function deleteProduct(productId: Id): Promise<Id> {
       await writeEvent({ groupId, batch: written, type: 'discard', quantityBefore: b.quantity, quantityDelta: -b.quantity });
     }
     const gone = await write('products', product, 'delete');
+    // shopping-list.md SL 9.1: the item's shopping list lines go with it.
+    await forgetProductLines(productId);
     const now = Date.parse(getClock().now());
     const kept: MetaValues['deletedProducts'] = {};
     const previous = (await db.meta.get('deletedProducts'))?.value as MetaValues['deletedProducts'] | undefined;

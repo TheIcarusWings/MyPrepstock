@@ -17,8 +17,10 @@ import {
   type Product,
   type ScanCacheEntry,
   type Settings,
+  type ShoppingItem,
   type StockEvent,
 } from '../domain/types';
+import { formatLocalDate } from '../domain/dates';
 import { getDb } from './context';
 import { DataError } from './errors';
 
@@ -148,4 +150,31 @@ export async function isDatabaseEmpty(): Promise<boolean> {
 export async function bagSplitDismissed(): Promise<Record<Id, string>> {
   const row = await getDb().meta.get('bagSplitDismissed');
   return (row?.value as Record<Id, string> | undefined) ?? {};
+}
+
+/** The local calendar date of an instant on this device (§5.2: today follows the device zone). */
+function localDateOf(instant: string): string {
+  const d = new Date(instant);
+  return formatLocalDate(d.getFullYear(), d.getMonth() + 1, d.getDate());
+}
+
+export interface ShoppingData {
+  /** Live `shoppingItems` rows (docs/design/shopping-list.md SL 9.1). */
+  items: ShoppingItem[];
+  /** Live `add` events with the local date they happened on (SL 5.2 `addedSince`). */
+  addEvents: Array<{ productId: Id; quantityDelta: number; date: string }>;
+}
+
+/** What the shopping list reads beyond the inventory snapshot. */
+export function shoppingData(): Promise<ShoppingData> {
+  const db = getDb();
+  return db.transaction('r', [db.shoppingItems, db.stockEvents], async () => {
+    const [items, events] = await Promise.all([db.shoppingItems.toArray(), db.stockEvents.toArray()]);
+    return {
+      items: live(items),
+      addEvents: events
+        .filter((e) => e.deletedAt === null && e.type === 'add')
+        .map((e) => ({ productId: e.productId, quantityDelta: e.quantityDelta, date: localDateOf(e.occurredAt) })),
+    };
+  });
 }

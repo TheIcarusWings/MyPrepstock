@@ -19,6 +19,7 @@ import type {
   LabelCorrection,
   Location,
   Product,
+  ShoppingItem,
   StockEvent,
 } from './types';
 
@@ -53,7 +54,8 @@ export type MergeWrite =
   | { table: 'batches'; record: Batch; op: 'put' | 'delete' }
   | { table: 'stockEvents'; record: StockEvent; op: 'put' }
   | { table: 'kitReviews'; record: KitReview; op: 'put' }
-  | { table: 'labelCorrections'; record: LabelCorrection; op: 'put' | 'delete' };
+  | { table: 'labelCorrections'; record: LabelCorrection; op: 'put' | 'delete' }
+  | { table: 'shoppingItems'; record: ShoppingItem; op: 'put' | 'delete' };
 
 export type MergePlan =
   /** I2: the phone is empty, so the file replaces everything. */
@@ -148,17 +150,41 @@ const LABEL_FIELDS = ['sizeSource', 'energySource', 'massKind', 'checkedAt', 'di
  * user made, so a row from that file keeps this phone's value of those fields; every other field
  * follows the conflict rule as usual. A later version that adds fields adds one entry here.
  * (Stock events and kit reviews are only ever inserted, and labelCorrections is new in 3.)
+ *
+ * Version 4 (the shopping list, 2 Dec 2026) adds a whole store: every field of a shopping row is newer
+ * than an older file, so such a file never writes over a list line on this phone (it has none of its
+ * own: the lift gives it an empty list, docs/design/shopping-list.md SL 9.3).
  */
+export const SHOPPING_FIELDS = [
+  'kind',
+  'name',
+  'categoryId',
+  'productId',
+  'anyProduct',
+  'quantity',
+  'replacesBatchId',
+  'checkedAt',
+  'leftOut',
+] as const satisfies readonly (keyof ShoppingItem)[];
+
 export const FIELDS_SINCE: Readonly<
-  Record<number, { locations?: readonly (keyof Location)[]; products?: readonly (keyof Product)[] }>
+  Record<
+    number,
+    {
+      locations?: readonly (keyof Location)[];
+      products?: readonly (keyof Product)[];
+      shoppingItems?: readonly (keyof ShoppingItem)[];
+    }
+  >
 > = {
   2: { locations: BAG_FIELDS },
   3: { products: LABEL_FIELDS },
+  4: { shoppingItems: SHOPPING_FIELDS },
 };
 
 /** The fields of `table` that a file written at `fileVersion` does not know (empty for a current file). */
 export function fieldsNewerThan(
-  table: 'locations' | 'products',
+  table: 'locations' | 'products' | 'shoppingItems',
   fileVersion: number | undefined,
 ): ReadonlySet<string> {
   const out = new Set<string>();
@@ -560,6 +586,9 @@ export function classifyImport(
       );
     });
     if (locMerge.keptBags.length > 0 || keptProduct) preview.keepsNewerFields = true;
+    // shopping-list.md SL 9.3: "Also adds 3 shopping list items."
+    const shopping = newShoppingRows(source, local).length;
+    if (shopping > 0) preview.shoppingAdded = shopping;
   }
   for (const e of entries) {
     const here = e.local ?? e.deletedLocal;
@@ -836,6 +865,28 @@ export function buildImportPlan(
     }
   }
 
+  // shopping-list.md SL 9.3, I5: the list is history-like, a union by id. Keep newest: a row on both
+  // sides is replaced whole by the later one (a tombstone is a version); Keep both: local kept. Ids
+  // are remapped as I3 matched them; a product line whose product is not live afterwards is dropped.
+  const liveAfter = new Set(local.products.filter((p) => p.deletedAt === null).map((p) => p.id));
+  for (const w of [...productWrites, ...tombstoneWrites, ...locationWrites]) {
+    if (w.table !== 'products') continue;
+    if (w.op === 'delete' || w.record.deletedAt !== null) liveAfter.delete(w.record.id);
+    else liveAfter.add(w.record.id);
+  }
+  const liveCategories = new Set([
+    ...local.categories.filter((c) => c.deletedAt === null).map((c) => c.id),
+    ...maps.newCategories.map((c) => c.id),
+  ]);
+  const shoppingWrites = shoppingPlan(source, local, rule, {
+    product: (id) => productIdOf.get(id) ?? id,
+    category: (id) => maps.categories.get(id) ?? id,
+    batch: (id) => batchIdOf.get(id) ?? id,
+    liveProducts: liveAfter,
+    liveCategories,
+    batches: new Set([...local.batches.map((b) => b.id), ...batchWrites.map((w) => w.record.id)]),
+  });
+
   return {
     mode: 'merge',
     writes: [
@@ -847,7 +898,59 @@ export function buildImportPlan(
       ...reviewWrites,
       ...locationWrites,
       ...correctionWrites,
+      ...shoppingWrites,
     ],
     counts,
   };
+}
+
+/* ------------------------------------------------------------------ shopping list (SL 9.3) */
+
+/** Live rows of the file whose id is not on this phone: what the preview counts. */
+function newShoppingRows(source: ImportSource, local: ImportData): ShoppingItem[] {
+  if (source.kind !== 'json' || fieldsNewerThan('shoppingItems', source.schemaVersion).size > 0) return [];
+  const here = new Set((local.shoppingItems ?? []).map((r) => r.id));
+  return (source.data.shoppingItems ?? []).filter((r) => r.deletedAt === null && !here.has(r.id));
+}
+
+interface ShoppingMaps {
+  product(id: Id): Id;
+  category(id: Id): Id;
+  batch(id: Id): Id;
+  liveProducts: ReadonlySet<Id>;
+  liveCategories: ReadonlySet<Id>;
+  batches: ReadonlySet<Id>;
+}
+
+/** I5 for `shoppingItems`: the writes, in the file's order. */
+export function shoppingPlan(
+  source: ImportSource,
+  local: ImportData,
+  rule: ConflictRule,
+  maps: ShoppingMaps,
+): MergeWrite[] {
+  // FIELDS_SINCE: a file older than the list never writes over it.
+  if (source.kind !== 'json' || fieldsNewerThan('shoppingItems', source.schemaVersion).size > 0) return [];
+  const here = new Map((local.shoppingItems ?? []).map((r) => [r.id, r]));
+  const out: MergeWrite[] = [];
+  for (const row of source.data.shoppingItems ?? []) {
+    const mine = here.get(row.id);
+    if (!mine && row.deletedAt !== null) continue;
+    if (mine && (rule === 'keepBoth' || !later(row.updatedAt, mine.updatedAt))) continue;
+    const remapped: ShoppingItem = {
+      ...row,
+      productId: row.productId === null ? null : maps.product(row.productId),
+      categoryId: row.categoryId === null ? null : maps.category(row.categoryId),
+      replacesBatchId: row.replacesBatchId === null ? null : maps.batch(row.replacesBatchId),
+    };
+    if (remapped.categoryId !== null && !maps.liveCategories.has(remapped.categoryId)) remapped.categoryId = null;
+    if (remapped.replacesBatchId !== null && !maps.batches.has(remapped.replacesBatchId)) remapped.replacesBatchId = null;
+    if (row.deletedAt === null && remapped.productId !== null && !maps.liveProducts.has(remapped.productId)) {
+      // A product line whose product is not live after the import is dropped; a pack choice is forgotten.
+      if (remapped.kind === 'product') continue;
+      remapped.productId = null;
+    }
+    out.push({ table: 'shoppingItems', record: remapped, op: row.deletedAt === null ? 'put' : 'delete' });
+  }
+  return out;
 }

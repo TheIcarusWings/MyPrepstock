@@ -137,12 +137,12 @@ describe('startServices: start-up errors (§16.4)', () => {
 
   it('E13: data from a newer version → newerVersion', async () => {
     const name = `newer-${Date.now()}`;
-    const v4: SchemaVersionDef = { version: 4, stores: STORES_V1 };
-    const newer = makeDb([...VERSIONS, v4], name);
+    const v5: SchemaVersionDef = { version: 5, stores: STORES_V1 };
+    const newer = makeDb([...VERSIONS, v5], name);
     await newer.open();
     newer.close();
     const { start } = setup({ db: makeDb(VERSIONS, name) });
-    expect(await start()).toEqual({ status: 'newerVersion', storedVersion: 4 });
+    expect(await start()).toEqual({ status: 'newerVersion', storedVersion: 5 });
   });
 
   it('E12: a failing upgrade → upgradeFailed, and what can be read is exported', async () => {
@@ -152,7 +152,7 @@ describe('startServices: start-up errors (§16.4)', () => {
     for (const [table, rows] of Object.entries(sampleData())) await old.table(table).bulkAdd(rows);
     old.close();
     const broken: SchemaVersionDef = {
-      version: 4,
+      version: 5,
       stores: STORES_V1,
       upgrade: () => {
         throw new Error('boom');
@@ -160,7 +160,7 @@ describe('startServices: start-up errors (§16.4)', () => {
     };
     const { start, platform } = setup({ db: makeDb([...VERSIONS, broken], name) });
     const result = await start();
-    expect(result).toMatchObject({ status: 'upgradeFailed', storedVersion: 3 });
+    expect(result).toMatchObject({ status: 'upgradeFailed', storedVersion: 4 });
     if (result.status !== 'upgradeFailed') return;
     expect(await result.exportReadable()).toBe('shared');
     expect(platform.calls.shared).toEqual([
