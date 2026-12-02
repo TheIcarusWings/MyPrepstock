@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# The website (myprepstock.com) behind Coolify's proxy, which terminates HTTPS.
+# Same behaviour as ../vercel.json: clean URLs, no trailing slash, the same headers, 404.html.
+{
+	admin off
+	auto_https off
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+(security) {
+	header {
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+		Strict-Transport-Security "max-age=63072000"
+		-Server
+	}
+}
+
+(cache) {
+	@hashed path /_astro/*
+	header @hashed Cache-Control "public, max-age=31536000, immutable"
+	@notHashed not path /_astro/*
+	header @notHashed Cache-Control "public, max-age=0, must-revalidate"
+	header *.webmanifest Content-Type "application/manifest+json"
+}
+
+:80 {
+	root * /srv
+	encode zstd gzip
+	import security
+	import cache
+
+	# Canonical URLs, as Vercel cleanUrls + trailingSlash false: /index.html and /index go to /,
+	# /pt.html to /pt, /pt/ to /pt. Query strings are kept.
+	@index path /index /index.html
+	redir @index /{?query} 308
+	@html path_regexp html ^(/.+)\.html$
+	redir @html {re.html.1}{?query} 308
+	@slash path_regexp slash ^(/.+)/$
+	redir @slash {re.slash.1}{?query} 308
+
+	# /pt serves pt.html, /pt/privacy serves pt/privacy.html.
+	try_files {path} {path}.html
+	file_server
+
+	handle_errors 404 {
+		import security
+		header Cache-Control "no-store"
+		rewrite * /404.html
+		file_server
+	}
+}

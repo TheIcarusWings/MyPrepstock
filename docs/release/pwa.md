@@ -1,5 +1,7 @@
 # Release notes: PWA (app.myprepstock.com)
 
+> Hosting is moving to the VPS with Coolify (ADR-0011 D7): see `docs/ops/coolify-hosting.md`. `app/Caddyfile` mirrors `app/vercel.json` below; until the Vercel projects are removed, change both together.
+
 ## Two Vercel projects, one repository
 
 | Vercel project | Root Directory | Config | Domain | Content |
