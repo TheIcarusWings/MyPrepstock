@@ -70,5 +70,29 @@
     "days": "{count, plural, one {# giorno} other {# giorni}}",
     "water": "{stock} su {target} L",
     "food": "{stock} su {target} kcal"
+  },
+  "shopping": {
+    "title": "Lista della spesa",
+    "docTitle": "Lista della spesa MyPrepstock",
+    "household": "Nucleo: {household} · Obiettivo: {days} giorni · Stampato il {date}",
+    "lead": "{count, plural, one {# riga da comprare.} other {# righe da comprare.}} Le quantità sono arrotondate per eccesso a confezioni intere di ciò che hai già.",
+    "col": {
+      "got": "Preso",
+      "item": "Articolo",
+      "qty": "Qtà",
+      "unit": "Unità",
+      "why": "Perché"
+    },
+    "why": {
+      "water": "Acqua: mancano {amount}",
+      "food": "Cibo: mancano {amount}",
+      "petFood": "Cibo per animali: mancano {amount}",
+      "replaces": "Sostituisce {count} in scadenza il {date}",
+      "replaced": "Sostituisce {count} scaduti il {date}",
+      "kit": "Kit {bag}",
+      "checklist": "Lista",
+      "yours": "Aggiunto da te"
+    },
+    "empty": "Niente da comprare."
   }
 }

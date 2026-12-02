@@ -287,5 +287,16 @@
     "inBag": {
       "a11y": "In uno zaino"
     }
+  },
+  "actions": {
+    "more": "Altre azioni",
+    "menu": "Azioni per {name}",
+    "addToList": "Aggiungi alla lista della spesa",
+    "addToListSub": "Scegli tu quanti metterne nella lista",
+    "addBatch": "Aggiungi un lotto",
+    "edit": "Modifica articolo",
+    "cancel": "Annulla",
+    "added": "Aggiunto alla lista della spesa",
+    "onList": "Nella tua lista della spesa"
   }
 }

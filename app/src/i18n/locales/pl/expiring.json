@@ -41,7 +41,9 @@
     "group": "Szybkie akcje dla: {name}",
     "moreA11y": "Więcej: Oddaj, Przypomnij za 7 dni",
     "moreA11ySnooze": "Więcej: Przypomnij za 7 dni",
-    "menu": "Akcje dla: {name}"
+    "menu": "Akcje dla: {name}",
+    "addToList": "Dodaj do listy zakupów",
+    "addToListSub": "Trafi na listę sam {days} dni przed terminem"
   },
   "toast": {
     "used": "Zużyto: {quantity} × {name}",
@@ -50,10 +52,15 @@
     "refilled": "Wymieniono wodę: {name}",
     "snoozed": "Przypomnienie o: {name} za 7 dni",
     "failed": "Nie udało się zapisać. Zwolnij miejsce i spróbuj ponownie.",
-    "undoFailed": "Nie udało się cofnąć. Pozycja się zmieniła."
+    "undoFailed": "Nie udało się cofnąć. Pozycja się zmieniła.",
+    "addedToList": "Dodano do listy zakupów"
   },
   "empty": {
     "title": "Nic do zrobienia",
     "next": "Najbliższy termin: {date}"
+  },
+  "onList": "Na liście",
+  "shopping": {
+    "a11y": "Lista zakupów, do kupienia: {count}"
   }
 }

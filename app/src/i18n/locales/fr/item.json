@@ -287,5 +287,16 @@
     "inBag": {
       "a11y": "Dans un sac"
     }
+  },
+  "actions": {
+    "more": "Autres actions",
+    "menu": "Actions pour {name}",
+    "addToList": "Ajouter à la liste de courses",
+    "addToListSub": "Vous choisissez combien mettre sur la liste",
+    "addBatch": "Ajouter un lot",
+    "edit": "Modifier l’article",
+    "cancel": "Annuler",
+    "added": "Ajouté à votre liste de courses",
+    "onList": "Sur votre liste de courses"
   }
 }

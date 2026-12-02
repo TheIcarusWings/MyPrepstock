@@ -3,7 +3,8 @@
     "add": "Skanuj lub dodaj produkt",
     "shortcuts": "Skróty klawiszowe",
     "skip": "Przejdź do treści",
-    "offline": "Offline. Wszystko działa."
+    "offline": "Offline. Wszystko działa.",
+    "shopping": "Lista zakupów"
   },
   "shortcuts": {
     "title": "Skróty klawiszowe",
@@ -12,7 +13,7 @@
     "onItem": "Na zaznaczonym produkcie",
     "add": "Zeskanuj lub dodaj produkt",
     "search": "Szukaj w zapasach",
-    "sections": "Pulpit, Zapasy, Terminy ważności, Ustawienia",
+    "sections": "Pulpit, Zapasy, Terminy ważności, Lista zakupów, Ustawienia",
     "help": "Pokaż tę listę",
     "escape": "Zamknij okno lub panel szczegółów",
     "move": "W dół lub w górę",
@@ -24,7 +25,9 @@
     "undo": "Cofnij ostatnią zmianę",
     "pause": "Skróty jednym klawiszem wstrzymują się, gdy piszesz w polu.",
     "switch": "Skróty klawiszowe",
-    "switchDetail": "Pojedyncze klawisze, takie jak N, / i 1–4"
+    "switchDetail": "Pojedyncze klawisze, takie jak N, / i 1–5",
+    "shoppingAdd": "Dodaj rzecz (Lista zakupów)",
+    "shoppingPrint": "Drukuj (Lista zakupów)"
   },
   "dialog": {
     "close": "Zamknij",

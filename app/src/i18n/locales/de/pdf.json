@@ -70,5 +70,29 @@
     "days": "{count, plural, one {# Tag} other {# Tagen}}",
     "water": "{stock} von {target} L",
     "food": "{stock} von {target} kcal"
+  },
+  "shopping": {
+    "title": "Einkaufsliste",
+    "docTitle": "MyPrepstock-Einkaufsliste",
+    "household": "Haushalt: {household} · Ziel: {days} Tage · Gedruckt am {date}",
+    "lead": "{count, plural, one {# Zeile zu kaufen.} other {# Zeilen zu kaufen.}} Mengen sind auf ganze Packungen von dem aufgerundet, was du schon hast.",
+    "col": {
+      "got": "Habe ich",
+      "item": "Artikel",
+      "qty": "Menge",
+      "unit": "Einheit",
+      "why": "Warum"
+    },
+    "why": {
+      "water": "Wasser: {amount} fehlen",
+      "food": "Essen: {amount} fehlen",
+      "petFood": "Tierfutter: {amount} fehlen",
+      "replaces": "Ersetzt {count}, Ablauf {date}",
+      "replaced": "Ersetzt {count}, abgelaufen am {date}",
+      "kit": "Packliste {bag}",
+      "checklist": "Checkliste",
+      "yours": "Von dir hinzugefügt"
+    },
+    "empty": "Nichts zu kaufen."
   }
 }

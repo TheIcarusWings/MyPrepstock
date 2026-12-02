@@ -65,7 +65,8 @@
       "importing": "Importowanie…"
     },
     "bagSettings": "Ustawienia plecaka „{bag}” pochodzą z pliku.",
-    "keepsNewerFields": "Ten plik utworzyła starsza wersja MyPrepstock, więc ustawienia plecaków ewakuacyjnych i sprawdzone dane z opakowań na tym telefonie zostają bez zmian."
+    "keepsNewerFields": "Ten plik utworzyła starsza wersja MyPrepstock, więc ustawienia plecaków ewakuacyjnych i sprawdzone dane z opakowań na tym telefonie zostają bez zmian.",
+    "shopping": "{count, plural, one {Dodaje też # rzecz do listy zakupów.} few {Dodaje też # rzeczy do listy zakupów.} many {Dodaje też # rzeczy do listy zakupów.} other {Dodaje też # rzeczy do listy zakupów.}}"
   },
   "result": {
     "done": "Zaimportowano: nowe {added}, zaktualizowane {updated}.",

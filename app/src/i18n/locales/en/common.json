@@ -15,8 +15,10 @@
       "inventory": "Inventory",
       "scan": "Scan",
       "expiring": "Expiring",
-      "settings": "Settings"
-    }
+      "settings": "Settings",
+      "shopping": "Shopping"
+    },
+    "shopping": "Shopping list"
   },
   "empty": {
     "nothingYet": "Nothing here yet."

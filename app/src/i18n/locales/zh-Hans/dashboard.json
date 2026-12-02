@@ -215,5 +215,21 @@
       "move": "从家中移入物品",
       "pack": "按清单装包"
     }
+  },
+  "shopping": {
+    "title": "购物清单",
+    "summary": "待购 {count} 项：{parts}",
+    "parts": {
+      "gaps": "{count, plural, other {# 项缺口}}",
+      "replace": "{count} 项需更换",
+      "essentials": "{count, plural, other {# 项必备物品}}",
+      "yours": "{count} 项你添加的"
+    },
+    "nothing": "无需购买",
+    "continue": "继续购物 · {total} 项中已放入篮子 {done} 项",
+    "bought": "添加你买的东西 · {count}",
+    "foot": "清单会把上面的缺口换算成可以购买的数量，并加入即将到期的物品。",
+    "bagRequest": "把这个包的水和食物加入清单",
+    "bagRequested": "这个包的水和食物已在你的购物清单上"
   }
 }

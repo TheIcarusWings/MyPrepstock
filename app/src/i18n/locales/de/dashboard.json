@@ -215,5 +215,21 @@
       "move": "Artikel von zu Hause verschieben",
       "pack": "Nach der Checkliste packen"
     }
+  },
+  "shopping": {
+    "title": "Einkaufsliste",
+    "summary": "{count} zu kaufen: {parts}",
+    "parts": {
+      "gaps": "{count, plural, one {# Lücke} other {# Lücken}}",
+      "replace": "{count} zu ersetzen",
+      "essentials": "{count, plural, one {# Basisartikel} other {# Basisartikel}}",
+      "yours": "{count} von dir"
+    },
+    "nothing": "Nichts zu kaufen",
+    "continue": "Einkauf fortsetzen · {done} von {total} im Korb",
+    "bought": "Eingekauftes hinzufügen · {count}",
+    "foot": "Die Liste macht aus den Lücken oben Mengen zum Kaufen und nimmt dazu, was bald abläuft.",
+    "bagRequest": "Wasser und Essen für diesen Rucksack auf die Liste setzen",
+    "bagRequested": "Wasser und Essen für diesen Rucksack stehen auf deiner Einkaufsliste"
   }
 }

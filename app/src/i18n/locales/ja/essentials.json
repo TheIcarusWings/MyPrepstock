@@ -31,7 +31,8 @@
     "packed": "収納済み",
     "days": "{target}日中{have}日・{short}不足",
     "elsewhere": "「{bag}」に{quantity}（自宅には含めません）",
-    "linked": "{name}・{quantity}・{location}"
+    "linked": "{name}・{quantity}・{location}",
+    "onList": "不足 · 買い物リストに入っています"
   },
   "group": {
     "have": "準備済み",
@@ -78,5 +79,9 @@
     "add": "これを追加",
     "need": "必要{needed}・あり{have}",
     "keys": "矢印キーでリストを移動します。"
+  },
+  "shopping": {
+    "note": "{count, plural, =2 {どちらも買い物リストに入っています。} other {買い物リストに入っています。}}",
+    "open": "開く"
   }
 }

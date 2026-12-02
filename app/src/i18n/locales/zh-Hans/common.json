@@ -15,8 +15,10 @@
       "inventory": "库存",
       "scan": "扫描",
       "expiring": "到期",
-      "settings": "设置"
-    }
+      "settings": "设置",
+      "shopping": "购物"
+    },
+    "shopping": "购物清单"
   },
   "empty": {
     "nothingYet": "这里还没有内容。"

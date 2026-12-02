@@ -3,7 +3,8 @@
     "add": "Ler ou adicionar artigo",
     "shortcuts": "Atalhos de teclado",
     "skip": "Saltar para o conteúdo",
-    "offline": "Sem ligação. Tudo funciona."
+    "offline": "Sem ligação. Tudo funciona.",
+    "shopping": "Lista de compras"
   },
   "shortcuts": {
     "title": "Atalhos de teclado",
@@ -12,7 +13,7 @@
     "onItem": "Num artigo selecionado",
     "add": "Ler ou adicionar um artigo",
     "search": "Pesquisar no inventário",
-    "sections": "Painel, Inventário, Validades, Definições",
+    "sections": "Painel, Inventário, Validades, Lista de compras, Definições",
     "help": "Mostrar esta lista",
     "escape": "Fechar uma janela ou o painel de detalhe",
     "move": "Descer ou subir",
@@ -24,7 +25,9 @@
     "undo": "Anular a última alteração",
     "pause": "Os atalhos de uma tecla param enquanto escreve num campo.",
     "switch": "Atalhos de teclado",
-    "switchDetail": "Teclas únicas como N, / e 1 a 4"
+    "switchDetail": "Teclas únicas como N, / e 1 a 5",
+    "shoppingAdd": "Adicionar um artigo (Lista de compras)",
+    "shoppingPrint": "Imprimir (Lista de compras)"
   },
   "dialog": {
     "close": "Fechar",

@@ -31,7 +31,8 @@
     "packed": "Spakowane",
     "days": "{have} z {target} dni · brakuje: {short}",
     "elsewhere": "W miejscu {bag}: {quantity}, nie liczy się w domu",
-    "linked": "{name} · {quantity} · {location}"
+    "linked": "{name} · {quantity} · {location}",
+    "onList": "Brak · na liście zakupów"
   },
   "group": {
     "have": "Już masz",
@@ -78,5 +79,9 @@
     "add": "Dodaj",
     "need": "Potrzeba: {needed} · masz: {have}",
     "keys": "Strzałki przesuwają po liście."
+  },
+  "shopping": {
+    "note": "{count, plural, one {Jest na liście zakupów.} =2 {Obie są na liście zakupów.} few {Są na liście zakupów.} many {Są na liście zakupów.} other {Są na liście zakupów.}}",
+    "open": "Otwórz"
   }
 }

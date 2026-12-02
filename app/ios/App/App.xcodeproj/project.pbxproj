@@ -10,6 +10,7 @@
 		A3C0F1000000000000000001 /* MainViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3C0F1000000000000000002 /* MainViewController.swift */; };
 		A3C0F1000000000000000003 /* AppSettingsPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3C0F1000000000000000004 /* AppSettingsPlugin.swift */; };
 		A3C0F1000000000000000020 /* LabelReaderPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3C0F1000000000000000021 /* LabelReaderPlugin.swift */; };
+		A3C0F1000000000000000030 /* KeepAwakePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3C0F1000000000000000031 /* KeepAwakePlugin.swift */; };
 		A3C0F1000000000000000009 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A3C0F100000000000000000A /* PrivacyInfo.xcprivacy */; };
 		A3C0F1000000000000000005 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = A3C0F1000000000000000006 /* InfoPlist.strings */; };
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
@@ -27,6 +28,7 @@
 		A3C0F1000000000000000002 /* MainViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainViewController.swift; sourceTree = "<group>"; };
 		A3C0F1000000000000000004 /* AppSettingsPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettingsPlugin.swift; sourceTree = "<group>"; };
 		A3C0F1000000000000000021 /* LabelReaderPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabelReaderPlugin.swift; sourceTree = "<group>"; };
+		A3C0F1000000000000000031 /* KeepAwakePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeepAwakePlugin.swift; sourceTree = "<group>"; };
 		A3C0F100000000000000000A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A3C0F1000000000000000007 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		A3C0F1000000000000000008 /* pt-PT */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "pt-PT"; path = "pt-PT.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
@@ -89,6 +91,7 @@
 				A3C0F1000000000000000002 /* MainViewController.swift */,
 				A3C0F1000000000000000004 /* AppSettingsPlugin.swift */,
 				A3C0F1000000000000000021 /* LabelReaderPlugin.swift */,
+				A3C0F1000000000000000031 /* KeepAwakePlugin.swift */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
@@ -198,6 +201,7 @@
 				A3C0F1000000000000000001 /* MainViewController.swift in Sources */,
 				A3C0F1000000000000000003 /* AppSettingsPlugin.swift in Sources */,
 				A3C0F1000000000000000020 /* LabelReaderPlugin.swift in Sources */,
+				A3C0F1000000000000000030 /* KeepAwakePlugin.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

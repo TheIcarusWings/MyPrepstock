@@ -6,6 +6,7 @@
 //
 // Every plugin call is guarded: a failed haptic, status-bar or splash call must never break the
 // UI, and in unit tests (jsdom) the plugins fall back to their web shims, which may be unimplemented.
+import { copyToClipboard } from './platform.web';
 import type { Platform, PlatformCapabilities, PlatformService, ShareResult } from './types';
 
 declare const __APP_VERSION__: string;
@@ -38,6 +39,15 @@ export const SHARE_DIR = 'share';
 /** The app's own local plugin (ios/App/App/AppSettingsPlugin.swift, android …/AppSettingsPlugin.java). */
 interface AppSettingsPlugin {
   open(): Promise<void>;
+}
+
+/**
+ * The app's own local plugin "KeepAwake" (ios/App/App/KeepAwakePlugin.swift: `isIdleTimerDisabled`;
+ * android …/KeepAwakePlugin.java: `FLAG_KEEP_SCREEN_ON`). docs/design/shopping-list.md SL 7.
+ */
+interface KeepAwakePlugin {
+  keepAwake(): Promise<void>;
+  allowSleep(): Promise<void>;
 }
 
 type Unsubscribe = () => void;
@@ -110,6 +120,7 @@ export async function createNativePlatform(
     import('@capacitor/status-bar'),
   ]);
   const AppSettings = registerPlugin<AppSettingsPlugin>('AppSettings');
+  const KeepAwake = registerPlugin<KeepAwakePlugin>('KeepAwake');
 
   let appVersion = fallbackVersion();
   let buildNumber = '1';
@@ -246,6 +257,29 @@ export async function createNativePlatform(
         return 'shared';
       } catch (error) {
         return isCancel(error) ? 'cancelled' : 'failed';
+      }
+    },
+
+    // shopping-list.md SL 10: plain text through the share sheet; nothing is sent by the app.
+    async shareText(text, title) {
+      try {
+        await Share.share(title ? { text, title, dialogTitle: title } : { text });
+        return 'shared';
+      } catch (error) {
+        if (isCancel(error)) return 'cancelled';
+        return (await copyToClipboard(text)) ? 'copied' : 'failed';
+      }
+    },
+    copyText: copyToClipboard,
+
+    // shopping-list.md SL 7: the screen stays on in the shop (local KeepAwake plugin).
+    async keepAwake(on) {
+      try {
+        if (on) await KeepAwake.keepAwake();
+        else await KeepAwake.allowSleep();
+        return on;
+      } catch {
+        return false;
       }
     },
 

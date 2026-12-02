@@ -65,7 +65,8 @@
       "importing": "正在导入…"
     },
     "bagSettings": "“{bag}”的设置将采用文件中的内容。",
-    "keepsNewerFields": "此文件由旧版本的 MyPrepstock 生成，因此这部手机上的应急包设置和包装核对结果将保持不变。"
+    "keepsNewerFields": "此文件由旧版本的 MyPrepstock 生成，因此这部手机上的应急包设置和包装核对结果将保持不变。",
+    "shopping": "{count, plural, other {还会向购物清单添加 # 项。}}"
   },
   "result": {
     "done": "已导入{added}项新增、{updated}项更新。",

@@ -15,8 +15,10 @@
       "inventory": "Vorrat",
       "scan": "Scannen",
       "expiring": "Ablauf",
-      "settings": "Optionen"
-    }
+      "settings": "Optionen",
+      "shopping": "Einkauf"
+    },
+    "shopping": "Einkaufsliste"
   },
   "empty": {
     "nothingYet": "Noch nichts da."

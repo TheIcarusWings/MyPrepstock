@@ -287,5 +287,16 @@
     "inBag": {
       "a11y": "In einem Rucksack"
     }
+  },
+  "actions": {
+    "more": "Weitere Aktionen",
+    "menu": "Aktionen für {name}",
+    "addToList": "Auf die Einkaufsliste",
+    "addToListSub": "Du legst fest, wie viele auf die Liste kommen",
+    "addBatch": "Charge hinzufügen",
+    "edit": "Artikel bearbeiten",
+    "cancel": "Abbrechen",
+    "added": "Zur Einkaufsliste hinzugefügt",
+    "onList": "Auf deiner Einkaufsliste"
   }
 }

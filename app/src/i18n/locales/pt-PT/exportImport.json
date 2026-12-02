@@ -65,7 +65,8 @@
       "importing": "A importar…"
     },
     "bagSettings": "As definições da mochila {bag} vêm do ficheiro.",
-    "keepsNewerFields": "Este ficheiro foi criado por uma versão anterior do MyPrepstock, por isso as definições das mochilas de emergência e as confirmações de rótulos deste telemóvel são mantidas."
+    "keepsNewerFields": "Este ficheiro foi criado por uma versão anterior do MyPrepstock, por isso as definições das mochilas de emergência e as confirmações de rótulos deste telemóvel são mantidas.",
+    "shopping": "{count, plural, one {Também adiciona # artigo à lista de compras.} other {Também adiciona # artigos à lista de compras.}}"
   },
   "result": {
     "done": "Importados {added, plural, one {# novo} other {# novos}} e {updated, plural, one {# atualizado} other {# atualizados}}.",

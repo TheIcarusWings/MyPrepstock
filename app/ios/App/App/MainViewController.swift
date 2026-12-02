@@ -9,5 +9,7 @@ class MainViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(AppSettingsPlugin())
         // "Read from label" with Apple Vision (ADR-0009); iOS only, like AppSettings.
         bridge?.registerPluginInstance(LabelReaderPlugin())
+        // Keeps the screen on in the shop (shopping list); like AppSettings, on both platforms.
+        bridge?.registerPluginInstance(KeepAwakePlugin())
     }
 }

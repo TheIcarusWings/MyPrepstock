@@ -17,6 +17,8 @@ export type ShareResult = 'shared' | 'saved' | 'cancelled' | 'failed';
 /** `printed`: the system print dialog was opened (web). Native shares the document instead. */
 export type PrintResult = 'printed' | ShareResult;
 export type HapticKind = 'selection' | 'success' | 'warning';
+/** docs/design/shopping-list.md SL 10: text through the share sheet, or copied where there is none. */
+export type ShareTextResult = 'shared' | 'copied' | 'cancelled' | 'failed';
 
 export interface PlatformService {
   readonly platform: Platform;
@@ -44,6 +46,21 @@ export interface PlatformService {
    * print plugin would be needed for a direct print dialog).
    */
   printHtml(html: string, fileName: string): Promise<PrintResult>;
+  /**
+   * Plain text through the system share sheet (shopping-list.md SL 10): native `Share.share({ text })`;
+   * web `navigator.share({ text })` when available, else the clipboard (`'copied'`). The app sends
+   * nothing itself.
+   */
+  shareText(text: string, title?: string): Promise<ShareTextResult>;
+  /** Puts text on the clipboard ("Copy"). `false` when the clipboard is not available. */
+  copyText(text: string): Promise<boolean>;
+  /**
+   * Keeps the screen on while `on` (shopping-list.md SL 7, "in the shop"): the Screen Wake Lock API on
+   * the web, `isIdleTimerDisabled` on iOS and `FLAG_KEEP_SCREEN_ON` on Android through the app's own
+   * `KeepAwake` plugin. Resolves `true` only when the screen is now held on; `false` where it is not
+   * available. `keepAwake(false)` always releases.
+   */
+  keepAwake(on: boolean): Promise<boolean>;
   /**
    * Empties the share cache (native: `Directory.Cache/share/`, the last exported backup or PDF).
    * Delete all data; rejects when something is left. Nothing to do on the web.

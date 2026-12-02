@@ -287,5 +287,16 @@
     "inBag": {
       "a11y": "W plecaku"
     }
+  },
+  "actions": {
+    "more": "Więcej działań",
+    "menu": "Działania: {name}",
+    "addToList": "Dodaj do listy zakupów",
+    "addToListSub": "Wybierasz, ile trafi na listę",
+    "addBatch": "Dodaj partię",
+    "edit": "Edytuj rzecz",
+    "cancel": "Anuluj",
+    "added": "Dodano do listy zakupów",
+    "onList": "Na liście zakupów"
   }
 }

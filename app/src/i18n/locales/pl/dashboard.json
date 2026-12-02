@@ -215,5 +215,21 @@
       "move": "Przenieś rzeczy z domu",
       "pack": "Pakuj według listy"
     }
+  },
+  "shopping": {
+    "title": "Lista zakupów",
+    "summary": "Do kupienia: {count}: {parts}",
+    "parts": {
+      "gaps": "{count, plural, one {# brak} few {# braki} many {# braków} other {# braku}}",
+      "replace": "do wymiany: {count}",
+      "essentials": "{count, plural, one {# podstawowa} few {# podstawowe} many {# podstawowych} other {# podstawowej}}",
+      "yours": "twoje: {count}"
+    },
+    "nothing": "Nic do kupienia",
+    "continue": "Kontynuuj zakupy · {done} z {total} w koszyku",
+    "bought": "Dodaj to, co kupiono · {count}",
+    "foot": "Lista zamienia powyższe braki w ilości do kupienia i dodaje to, czemu kończy się termin.",
+    "bagRequest": "Dodaj do listy wodę i jedzenie do tego plecaka",
+    "bagRequested": "Woda i jedzenie do tego plecaka są na liście zakupów"
   }
 }

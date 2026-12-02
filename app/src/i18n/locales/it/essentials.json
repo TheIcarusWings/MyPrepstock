@@ -31,7 +31,8 @@
     "packed": "Nello zaino",
     "days": "{have} su {target} giorni · mancano {short}",
     "elsewhere": "{quantity} in: {bag}, non contato a casa",
-    "linked": "{name} · {quantity} · {location}"
+    "linked": "{name} · {quantity} · {location}",
+    "onList": "Manca · nella tua lista della spesa"
   },
   "group": {
     "have": "Già presenti",
@@ -78,5 +79,9 @@
     "add": "Aggiungi questo",
     "need": "Ne servono {needed} · ne hai {have}",
     "keys": "Le frecce scorrono la lista."
+  },
+  "shopping": {
+    "note": "{count, plural, one {È nella tua lista della spesa.} =2 {Sono entrambi nella tua lista della spesa.} other {Sono nella tua lista della spesa.}}",
+    "open": "Apri"
   }
 }

@@ -15,8 +15,10 @@
       "inventory": "Inventaire",
       "scan": "Scanner",
       "expiring": "Dates",
-      "settings": "Réglages"
-    }
+      "settings": "Réglages",
+      "shopping": "Courses"
+    },
+    "shopping": "Liste de courses"
   },
   "empty": {
     "nothingYet": "Il n’y a encore rien ici."

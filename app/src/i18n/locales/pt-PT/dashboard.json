@@ -215,5 +215,21 @@
       "move": "Mover artigos de casa",
       "pack": "Arrumar a partir da lista"
     }
+  },
+  "shopping": {
+    "title": "Lista de compras",
+    "summary": "{count} por comprar: {parts}",
+    "parts": {
+      "gaps": "{count, plural, one {# falta} other {# faltas}}",
+      "replace": "{count} por substituir",
+      "essentials": "{count, plural, one {# essencial} other {# essenciais}}",
+      "yours": "{count} seus"
+    },
+    "nothing": "Nada para comprar",
+    "continue": "Continuar as compras · {done} de {total} no cesto",
+    "bought": "Adicionar o que comprou · {count}",
+    "foot": "A lista transforma as faltas acima em quantidades para comprar e junta o que está a expirar.",
+    "bagRequest": "Pôr a água e a comida desta mochila na lista",
+    "bagRequested": "A água e a comida desta mochila estão na sua lista de compras"
   }
 }
