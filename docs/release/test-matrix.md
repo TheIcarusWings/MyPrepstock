@@ -9,6 +9,34 @@ Devices:
 - **iPhone:** a real iPhone on the current iOS, plus the oldest supported device available.
 - **De-Googled Android:** GrapheneOS or LineageOS without Play Services.
 
+## iOS Simulator run (1 Dec 2026)
+
+Debug build, unsigned (`CODE_SIGNING_ALLOWED=NO`), Xcode 26.6, iPhone 17 Pro simulator on iOS 26.5.
+It builds with no errors and no warnings in the app's own Swift files. A simulator is not a device:
+the rows below stay "not yet run" for the real iPhone.
+
+| Check | Simulator | Notes |
+|---|---|---|
+| App starts, onboarding (household, preferences), Dashboard | pass | |
+| Add by typing a barcode (Scan → Enter barcode manually), Open Food Facts lookup, check card, expiry, quantity, place | pass | Simulator camera is a test pattern; real decoding needs a device |
+| Read from label with a photo from the library (L2, L7 in part) | pass after fixes | Vision returned the lines; the result screen filled 539 kcal per 100 g (matches 2,252 kJ) and 400 g with outlines on the photo. Synthetic label, not a real pack |
+| Delete item, then Undo | pass | Reminders cancelled on delete and scheduled again on Undo |
+| Add essentials (Torch) | pass | Checklist 0 → 1 of 8 |
+| Local notifications permission (N2, N3 in part) | pass | Reminder sheet, then the iOS prompt; allowed → 4 reminders scheduled |
+
+Fixed in this run: `SceneDelegate` created a plain `CAPBridgeViewController`, so the local plugins
+(`AppSettings`, `LabelReader`) were never registered and JS got "not implemented on ios"; and
+`loadVisionPlugin` resolved a promise with the Capacitor plugin proxy, which never settles, so
+"Read from label" spun forever.
+
+Seen, not fixed: with the keyboard up, the "Enter barcode manually" sheet header slides under the
+status bar (U6/U7); on the Read from label capture screen the status bar text is dark on the dark
+background (U2).
+
+Still needs a real iPhone: camera scanning (S1 to S9), camera permission (P1 to P6, incl. P4 Open
+Settings via `AppSettings`), Vision on real label photos (L2, L3, L10), delivery of reminders
+(N5 to N12), StoreKit (T1 to T10) and all of U1 to U15.
+
 ## Scanning (T14)
 
 | # | Check | Real iPhone | De-Googled Android | Notes |
@@ -48,7 +76,7 @@ covered end to end (`tests/e2e/label-ocr.spec.ts`).
 
 | # | Check | Real iPhone | De-Googled Android | Notes |
 |---|---|---|---|---|
-| L1 | The app builds with `LabelReaderPlugin.swift` (Xcode, iOS 15 target); `npx cap sync` lists `@capacitor/file-transfer` for Android only; neither the IPA nor the APK contains a `public/ocr/` folder (`unzip -l app.apk \| grep ocr/`); `node scripts/check-android-deps.mjs` passes | not yet run | not yet run | `scripts/strip-native-ocr.mjs` runs as `capacitor:copy:after`; file-transfer from 1 Dec 2026 |
+| L1 | The app builds with `LabelReaderPlugin.swift` (Xcode, iOS 15 target); `npx cap sync` lists `@capacitor/file-transfer` for Android only; neither the IPA nor the APK contains a `public/ocr/` folder (`unzip -l app.apk \| grep ocr/`); `node scripts/check-android-deps.mjs` passes | pass (simulator build, 1 Dec 2026, before file-transfer; rebuild to confirm) | not yet run | `scripts/strip-native-ocr.mjs` runs as `capacitor:copy:after`; file-transfer from 1 Dec 2026 |
 | L2 | iPhone: "Read from label" opens the camera with no download screen; Vision reads a pt-PT or en label; the values and their outlines match the photo | not yet run | n/a | Vision, accurate level |
 | L3 | iPhone on iOS 15 (or the oldest available): a Russian or Japanese label ends on "The label could not be read" saying iOS 16 or later can read it, with "Type it instead"; no download screen ever appears. On iOS 16 or later: Russian, Japanese, Chinese and Polish labels are read by Vision | not yet run | n/a | Owner decision 1 Dec 2026: the iPhone never downloads the engine |
 | L4 | Android: first tap shows the size, then progress (the bar moves during a large file); the files land in the app's data folder; airplane mode afterwards: reading still works | n/a | not yet run | Downloads from app.myprepstock.com through `@capacitor/file-transfer` |
