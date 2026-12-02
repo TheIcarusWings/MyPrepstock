@@ -1,0 +1,11 @@
+# Generated media and build output: never commit (see README.md).
+build/
+shots/
+assets/
+broll/
+broll-in/
+tts/
+out/
+final/
+stills/
+qc/
