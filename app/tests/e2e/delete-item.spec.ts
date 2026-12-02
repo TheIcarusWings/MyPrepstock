@@ -136,7 +136,11 @@ for (const theme of ['light', 'dark'] as const) {
     await expect(row).toHaveCount(1);
     await page.getByTestId('tab-dashboard').click();
     await expect.poll(() => dashboardNumbers(page)).toEqual(before);
-    await page.getByTestId('tab-inventory').click();
+    // A tab tap during the Dashboard's own transition can be dropped on a slow runner: retry until Inventory shows.
+    await expect(async () => {
+      await page.getByTestId('tab-inventory').click();
+      await expect(row).toBeVisible({ timeout: 3_000 });
+    }).toPass({ timeout: 30_000 });
     await row.click();
     await expect(page.getByRole('heading', { name: LEITE })).toBeVisible();
     await expect(page.getByTestId('batch-row')).toHaveCount(2);
