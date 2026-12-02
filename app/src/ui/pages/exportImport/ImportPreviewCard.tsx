@@ -134,6 +134,8 @@ export function ImportPreviewCard({
             : []),
           // Owner decision, 27 Nov 2026: an older file never resets settings it predates.
           ...(preview.keepsNewerFields ? [t('preview.keepsNewerFields')] : []),
+          // docs/design/shopping-list.md SL 9.3: "Also adds 3 shopping list items."
+          ...(preview.shoppingAdded ? [t('preview.shopping', { count: preview.shoppingAdded })] : []),
         ])}
       </Foot>
 

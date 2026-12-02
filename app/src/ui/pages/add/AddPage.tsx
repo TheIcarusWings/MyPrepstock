@@ -5,7 +5,7 @@
 // `?essential=` and `?location=` combine as docs/design/add-essentials.md E 4 says; `?name=` presets
 // the name of an item by hand (the picker's "Add “…” as a normal item").
 import { IonContent, IonPage, useIonRouter } from '@ionic/react';
-import { useCallback, useMemo } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { normaliseBarcode } from '../../../domain/barcode';
 import { addKindPath, essentialsPath, extrasOf, ROUTES, scanPath } from '../../../routes';
@@ -19,8 +19,16 @@ export function parseAddEntry(search: string): AddEntry {
   // Go-bag G 8.5 rule 2: `location` presets the bag; `essential` links a kit gap row's new product.
   const location = params.get('location');
   const essential = params.get('essential');
-  const name = extrasOf(search).name;
-  const preset = { ...(location ? { locationId: location } : {}), ...(essential ? { essentialId: essential } : {}) };
+  const extras = extrasOf(search);
+  const name = extras.name;
+  // shopping-list.md SL 8: the shopping line this add is for, and the amount it starts at.
+  const quantity = Number(extras.quantity);
+  const preset = {
+    ...(location ? { locationId: location } : {}),
+    ...(essential ? { essentialId: essential } : {}),
+    ...(extras.shopping ? { shopping: extras.shopping } : {}),
+    ...(Number.isInteger(quantity) && quantity >= 1 && quantity <= 9999 ? { quantity } : {}),
+  };
   const barcode = params.get('barcode');
   if (barcode !== null) return { type: 'barcode', barcode: normaliseBarcode(barcode) ?? barcode, ...preset };
   const productId = params.get('productId');
@@ -87,10 +95,16 @@ export function AddPage() {
     [router],
   );
 
+  // shopping-list.md SL 8: Next, Scan the next one and Finish later take this add's place.
+  const go = useCallback((path: string) => router.push(path, 'forward', 'replace'), [router]);
+  const [toastHost, setToastHost] = useState<HTMLDivElement | null>(null);
+
   return (
     <IonPage data-testid="page-add" className="mp-add-page">
       <IonContent className="mp-add__content" scrollY>
         <AddFlow
+          onGo={go}
+          toastHost={toastHost}
           key={search}
           entry={entry}
           onLeave={leave}
@@ -101,6 +115,7 @@ export function AddPage() {
           onScanEssential={scanEssential}
         />
       </IonContent>
+      <div className="mp-add__toastslot" ref={setToastHost} />
     </IonPage>
   );
 }

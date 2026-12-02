@@ -52,6 +52,7 @@ import { dayMonth, expiryLabel, litres } from './format';
 import { PrePermissionSheet } from '../reminders/PrePermissionSheet';
 import { prePermissionFor, type PrePermissionAsk } from './prePermission';
 import { SavedStep } from './SavedStep';
+import { lineForSave, ShoppingQueueBridge, useShoppingSaved, type ClearedLine, type QueueInfo } from './ShoppingAdd';
 import { FoundSheet, NotFoundSheet, notFoundVariant, SheetBackdrop, type FoundCorrection } from './sheets';
 import {
   CategoryStep,
@@ -74,6 +75,10 @@ interface EntryPreset {
   locationId?: Id;
   essentialId?: string;
   name?: string;
+  /** docs/design/shopping-list.md SL 8: the shopping line this add is for, or `queue`. */
+  shopping?: string;
+  /** SL 8: the amount the add starts at (the line's amount). */
+  quantity?: number;
 }
 
 export type AddEntry =
@@ -95,6 +100,10 @@ export interface AddFlowProps {
   onNextEssential?(essentialId: string, locationId?: Id): void;
   /** E 7.1: "Scan its barcode instead", the scanner for this line. */
   onScanEssential?(essentialId: string, locationId?: Id): void;
+  /** shopping-list.md SL 8: "Next: <name>", "Scan the next one", "Finish later" (replaces this add). */
+  onGo?(path: string): void;
+  /** Where Saved's Undo toast goes (outside the scrolling content). */
+  toastHost?: HTMLElement | null;
 }
 
 /** The checklist line an add is for, in its scope (add-essentials.md E 4 table). */
@@ -108,7 +117,7 @@ export interface LineContext {
 }
 
 const entryKey = (entry: AddEntry): string =>
-  `${entry.type === 'barcode' ? `b:${entry.barcode}` : entry.type === 'product' ? `p:${entry.productId}` : `k:${entry.kind}`}|${entry.locationId ?? ''}|${entry.essentialId ?? ''}|${entry.name ?? ''}`;
+  `${entry.type === 'barcode' ? `b:${entry.barcode}` : entry.type === 'product' ? `p:${entry.productId}` : `k:${entry.kind}`}|${entry.locationId ?? ''}|${entry.essentialId ?? ''}|${entry.name ?? ''}|${entry.shopping ?? ''}|${entry.quantity ?? ''}`;
 
 const OFF_PRODUCT_URL = 'https://world.openfoodfacts.org/product/';
 
@@ -124,10 +133,21 @@ const SELECTION_EVENTS: ReadonlySet<AddEvent['type']> = new Set<AddEvent['type']
   'pickLocation',
 ]);
 
-export function AddFlow({ entry, onLeave, onClose, onScanNext, onAddAnotherEssential, onNextEssential, onScanEssential }: AddFlowProps) {
+export function AddFlow({
+  entry,
+  onLeave,
+  onClose,
+  onScanNext,
+  onAddAnotherEssential,
+  onNextEssential,
+  onScanEssential,
+  onGo,
+  toastHost,
+}: AddFlowProps) {
   const { t } = useTranslation('add');
   const { t: tp } = useTranslation('presets');
   const { t: tc } = useTranslation();
+  const { t: ts } = useTranslation('shopping');
   const { off, lookupQueue, platform, notifications } = useServices();
   const repositories = useRepositories();
   const ops = useOperations();
@@ -173,6 +193,19 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext, onAddAnotherEssen
   const [ask, setAsk] = useState<PrePermissionAsk | null>(null);
   const saving = useRef(false);
   const mounted = useRef(true);
+  /** shopping-list.md SL 8: the queue while this add is for a shopping line, and what its save did. */
+  const [queue, setQueue] = useState<QueueInfo | null>(null);
+  const queueRef = useRef<QueueInfo | null>(null);
+  queueRef.current = queue;
+  const [cleared, setCleared] = useState<{ lineId: string; result: ClearedLine } | null>(null);
+  const position = useRef<{ index: number; total: number } | null>(null);
+  // "2 of 5" (SL 8): fixed when the queue is first read, while this line is still in it.
+  if (queue && entry.shopping && position.current === null && queue.lines.length > 0) {
+    const inQueue = entry.shopping === 'queue' || queue.lines.some((l) => l.id === entry.shopping);
+    position.current = inQueue
+      ? { index: Math.max(1, queue.total - queue.lines.length + 1), total: queue.total }
+      : { index: 0, total: 0 };
+  }
   const root = useRef<HTMLDivElement>(null);
   /** label-check.md §3.7: the barcode's cache entry and live correction, for the found sheet. */
   const [scanned, setScanned] = useState<{ cache: ScanCacheEntry | null; correction: LabelCorrection | null }>({
@@ -245,7 +278,7 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext, onAddAnotherEssen
           const line = startLine.current;
           const item = line?.status.item ?? [...preset.kit, ...preset.essentials].find((e) => e.id === entry.essentialId);
           if (item && item.rule.kind === 'linkedProducts') {
-            const quantity = line ? { quantity: startQuantity(line.status) } : {};
+            const quantity = entry.quantity ? { quantity: entry.quantity } : line ? { quantity: startQuantity(line.status) } : {};
             const linked = (await repositories.products.list()).filter(
               (p) => p.deletedAt === null && p.essentialId === entry.essentialId,
             );
@@ -265,7 +298,13 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext, onAddAnotherEssen
             return;
           }
         }
-        begin({ type: 'start', kind: 'manual', ...(entry.name ? { name: entry.name } : {}), ...where });
+        begin({
+          type: 'start',
+          kind: 'manual',
+          ...(entry.name ? { name: entry.name } : {}),
+          ...(entry.quantity ? { quantity: entry.quantity } : {}),
+          ...where,
+        });
         return;
       }
       if (entry.type === 'product') {
@@ -274,7 +313,7 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext, onAddAnotherEssen
           if (mounted.current) onLeave();
           return;
         }
-        begin({ ...(await knownStart(product, product.barcode)), ...where });
+        begin({ ...(await knownStart(product, product.barcode)), ...where, ...(entry.quantity ? { quantity: entry.quantity } : {}) });
         return;
       }
       // add-essentials.md E 4: "Scan its barcode" links the scanned product to the line on save.
@@ -290,7 +329,12 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext, onAddAnotherEssen
           onLeave();
           return;
         case 'known':
-          begin({ ...(await knownStart(resolved.product, entry.barcode)), ...line, ...where });
+          begin({
+            ...(await knownStart(resolved.product, entry.barcode)),
+            ...line,
+            ...where,
+            ...(entry.quantity ? { quantity: entry.quantity } : {}),
+          });
           return;
         case 'foundNew': {
           // §3.7: no live product, so a remembered correction is laid over the cache values.
@@ -348,7 +392,14 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext, onAddAnotherEssen
     void (async () => {
       try {
         const input = ops.addStockInputFromFlow(state);
-        const result: AddResult = await ops.addStock(input);
+        // shopping-list.md SL 8: an add for a shopping line clears the line in the same transaction.
+        const lineId = entry.shopping ? lineForSave(entry.shopping, state.productId ?? null, queueRef.current) : null;
+        let result: AddResult;
+        if (lineId) {
+          const withLine = await ops.addStockForLine(input, lineId);
+          result = withLine;
+          if (mounted.current) setCleared({ lineId, result: withLine.shopping });
+        } else result = await ops.addStock(input);
         if (state.kind === 'offline' && state.barcode) {
           // The queued lookup now knows the product it can attach a suggestion to (10.2 rule 5).
           void lookupQueue.enqueue(state.barcode, result.productId);
@@ -365,7 +416,7 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext, onAddAnotherEssen
         saving.current = false;
       }
     })();
-  }, [state, ops, lookupQueue, attempt, notifications, platform, findLine]);
+  }, [state, ops, lookupQueue, attempt, notifications, platform, findLine, entry.shopping]);
 
   /* ---------------------------------------------------------------- the reminder ask (§10.3.5) */
   const answerAsk = useCallback(
@@ -418,6 +469,14 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext, onAddAnotherEssen
   };
 
   const quantityText = formatQuantity(state.quantity, unitProduct.unit, unitProduct.unitLabel);
+  const shoppingSaved = useShoppingSaved({
+    cleared: cleared?.result ?? null,
+    lineId: cleared?.lineId ?? null,
+    queue,
+    unitName: (n: number) => formatQuantity(n, (savedProduct?.product ?? unitProduct).unit, (savedProduct?.product ?? unitProduct).unitLabel),
+    onGo: (path) => (onGo ? onGo(path) : onClose()),
+    toastHost: toastHost ?? null,
+  });
   const helper = useQuantityHelper({
     state,
     quantityText,
@@ -697,6 +756,7 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext, onAddAnotherEssen
             onScanNext={onScanNext}
             onDone={onClose}
             essential={essentialSaved}
+            shopping={entry.shopping && cleared ? { notice: shoppingSaved.notice, actions: shoppingSaved.actions } : undefined}
           />
         ) : (
           <div className="mp-add__saving" role={saveFailed ? 'alert' : 'status'} data-testid="add-saving">
@@ -785,10 +845,16 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext, onAddAnotherEssen
               </svg>
               {t('nav.back')}
             </button>
-            {line && (
-              <span className="mp-add__navtitle" data-testid="add-essential-title">
-                {t('essential.title')}
+            {position.current && position.current.total > 0 ? (
+              <span className="mp-add__navtitle mp-add__num" data-testid="add-shopping-position">
+                {ts('bought.progress', { index: position.current.index, total: position.current.total })}
               </span>
+            ) : (
+              line && (
+                <span className="mp-add__navtitle" data-testid="add-essential-title">
+                  {t('essential.title')}
+                </span>
+              )
             )}
             <button type="button" className="mp-add__nb" onClick={() => send({ type: 'restart' })} data-testid="add-start-over">
               {t('nav.startOver')}
@@ -835,6 +901,8 @@ export function AddFlow({ entry, onLeave, onClose, onScanNext, onAddAnotherEssen
           onClose={() => setLinkOpen(false)}
         />
       )}
+      {entry.shopping && <ShoppingQueueBridge onQueue={setQueue} />}
+      {state.step === 'saved' && shoppingSaved.toast}
       {ask && state.step === 'saved' && settings && (
         <PrePermissionSheet
           preview={ask.preview}

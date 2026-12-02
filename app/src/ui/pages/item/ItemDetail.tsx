@@ -15,6 +15,8 @@ import { ImageSlot } from '../../illustrations/ImageSlot';
 import { productIllustration } from '../../illustrations/registry';
 import { announceDeletedItem } from '../../components/DeletedItemToast';
 import { UndoToast } from '../../components/UndoToast';
+import { Icon } from '../../components/Icon';
+import { MoreMenu } from '../essentials/MoreMenu';
 import { useInventory } from '../../hooks/useInventory';
 import { useOperations } from '../../hooks/useOperations';
 import { useOrder, useProduct } from '../../hooks/useProduct';
@@ -106,6 +108,8 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, onDel
   const [moving, setMoving] = useState<Id | null>(null);
   /** label-check.md §6.2: the "Use from another batch" sheet. */
   const [useFrom, setUseFrom] = useState(false);
+  /** docs/design/shopping-list.md SL 4 entry 3 (artboard 131): More, with "Add to shopping list". */
+  const [moreOpen, setMoreOpen] = useState(false);
   const toastSeq = useRef(0);
 
   const showToast = useCallback((next: Omit<ToastState, 'id'>) => {
@@ -149,6 +153,13 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, onDel
         {product && (
           <IonButtons slot="start">
             <IonButton
+              onClick={() => setMoreOpen(true)}
+              aria-label={t('actions.more')}
+              data-testid="item-more"
+            >
+              <Icon name="more" size={22} />
+            </IonButton>
+            <IonButton
               onClick={() => setEditOpen(true)}
               aria-label={t('header.edit.a11y')}
               data-testid="item-edit"
@@ -176,6 +187,13 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, onDel
         </IonButtons>
         {product && (
           <IonButtons slot="end">
+            <IonButton
+              onClick={() => setMoreOpen(true)}
+              aria-label={t('actions.more')}
+              data-testid="item-more"
+            >
+              <Icon name="more" size={22} />
+            </IonButton>
             <IonButton
               onClick={() => {
                 setEditFocus(null);
@@ -427,6 +445,34 @@ export function ItemDetail({ productId, onBack, onAddBatch, onOpenProduct, onDel
           actionLabel={toast.groupId !== null ? tc('actions.undo') : undefined}
           onAction={toast.groupId !== null ? () => void undo(toast.groupId as Id) : undefined}
           onDismiss={() => setToast(null)}
+        />
+      )}
+
+      {moreOpen && (
+        <MoreMenu
+          title={t('actions.menu', { name: p.name })}
+          cancelLabel={t('actions.cancel')}
+          onClose={() => setMoreOpen(false)}
+          actions={[
+            {
+              id: 'add-to-list',
+              label: t('actions.addToList'),
+              run: () =>
+                void ops
+                  .addProduct({ productId: p.id })
+                  .then(() => showToast({ message: t('actions.added'), groupId: null, was: null }))
+                  .catch(() => showToast({ message: t('toast.saveFailed'), groupId: null, was: null })),
+            },
+            { id: 'add-batch', label: t('actions.addBatch'), run: () => onAddBatch(p.id) },
+            {
+              id: 'edit',
+              label: t('actions.edit'),
+              run: () => {
+                setEditFocus(null);
+                setEditOpen(true);
+              },
+            },
+          ]}
         />
       )}
 

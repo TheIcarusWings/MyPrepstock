@@ -26,7 +26,7 @@ import {
 } from '../../../domain/essentialsPicker';
 import { nextReviewDate } from '../../../domain/kitReview';
 import { formatDate, formatNumber } from '../../../i18n/format';
-import { addKindPath, inventoryItemPath, ROUTES, scanPath } from '../../../routes';
+import { addKindPath, inventoryItemPath, ROUTES, scanPath, shoppingPath } from '../../../routes';
 import { essentialIcon } from '../../components/essentialIcon';
 import { Icon } from '../../components/Icon';
 import { Meter } from '../../components/Meter';
@@ -492,6 +492,21 @@ export function EssentialsScreen(props: EssentialsScreenProps) {
                 </div>
                 <Meter value={view.total > 0 ? view.met / view.total : 0} label={counts} />
               </>
+            )}
+            {/* docs/design/shopping-list.md SL 4 entry 4 (artboard 132). */}
+            {model.onList > 0 && (
+              <a
+                className="mp-es-onlist"
+                href={shoppingPath()}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate(shoppingPath());
+                }}
+                data-testid="es-shopping-note"
+              >
+                <span>{t('shopping.note', { count: model.onList })}</span>
+                <b>{t('shopping.open')}</b>
+              </a>
             )}
           </div>
           {view.kitBags.length > 0 && (

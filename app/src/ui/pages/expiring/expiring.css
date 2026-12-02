@@ -440,3 +440,30 @@
   font-weight: 600;
   vertical-align: 1px;
 }
+.mp-exp-bagtag svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+}
+
+/* ---- "Add to shopping list" in the row menu (docs/design/shopping-list.md SL 4 entry 2) ---- */
+.mp-exp-opt--two {
+  min-height: 64px;
+}
+.mp-exp-opt svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.mp-exp-opt-g {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.mp-exp-opt-sub {
+  font-size: calc(13 * var(--mp-px));
+  color: var(--mp-ink2);
+}

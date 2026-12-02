@@ -32,6 +32,7 @@ import {
 import enPresets from '../../../i18n/locales/en/presets.json';
 import { addKindPath, scanPath } from '../../../routes';
 import { useInventory } from '../../hooks/useInventory';
+import { useShoppingSummary } from '../../hooks/useShopping';
 import { useEssentialsScope, type EssentialsScopeView } from '../../hooks/useEssentialsScope';
 import { useReadiness } from '../../hooks/useReadiness';
 import { getAppMode } from '../../theme/mode';
@@ -62,6 +63,8 @@ export interface LineRow {
 
 export interface PickerModel {
   view: EssentialsScopeView;
+  /** docs/design/shopping-list.md SL 4 entry 4: missing lines that are on the shopping list. */
+  onList: number;
   rows: LineRow[];
   byId: Map<string, LineRow>;
   locations: readonly Location[];
@@ -88,9 +91,11 @@ export function usePickerModel(bagId: string | null): PickerModel | undefined {
   const inventory = useInventory();
   const readiness = useReadiness();
   const view = useEssentialsScope(bagId);
+  const shopping = useShoppingSummary();
   const language = i18n.language;
   return useMemo(() => {
     if (!inventory || !readiness || !view) return undefined;
+    let onList = 0;
     const mode = getAppMode();
     const bag: LiveBag | null = view.bag;
     const locById = new Map(inventory.locations.map((l) => [l.id, l]));
@@ -138,7 +143,9 @@ export function usePickerModel(bagId: string | null): PickerModel | undefined {
           });
         } else text = t(bag ? 'state.packed' : 'state.done');
       } else if (state === 'missing') {
-        text = t(each ? 'state.missingEach' : 'state.missing');
+        const listed = shopping?.essentialIds.has(item.id) ?? false;
+        if (listed) onList += 1;
+        text = listed ? t('state.onList') : t(each ? 'state.missingEach' : 'state.missing');
       } else {
         text = t(each ? 'state.partialEach' : 'state.partial', {
           have: formatNumber(status.have),
@@ -205,12 +212,13 @@ export function usePickerModel(bagId: string | null): PickerModel | undefined {
     });
     return {
       view,
+      onList,
       rows,
       byId: new Map(rows.map((r) => [r.item.id, r])),
       locations: inventory.locations,
       readiness,
     };
-  }, [inventory, readiness, view, t, tp, language]);
+  }, [inventory, readiness, view, t, tp, language, shopping]);
 }
 
 /** Whether the line has anything to link (E 6 rule 7). */

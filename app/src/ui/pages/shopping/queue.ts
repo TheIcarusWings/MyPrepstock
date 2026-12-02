@@ -7,6 +7,7 @@ import { shopOrder, type ShoppingLine } from '../../../domain/shopping';
 import type { Category, Product } from '../../../domain/types';
 import { addBatchPath, addKindPath, scanPath } from '../../../routes';
 import { getAppMode } from '../../theme/mode';
+import { setScanShopping } from '../scan/scanShopping';
 
 /** The ticked lines, in shop order (left-out lines are never in the basket). */
 export function queueLines(
@@ -34,20 +35,6 @@ export function asksOf(line: ShoppingLine, products: readonly Product[]): 'asksD
   return 'asksDate';
 }
 
-/* ------------------------------------------------------------------ scanning for the queue */
-
-/** The line (or `queue`) the scanner reads for, set by the tap that opened it (like scanPlace.ts). */
-let scanFor: string | null = null;
-
-export function setQueueScan(value: string | null): void {
-  scanFor = value;
-}
-
-/** The `shopping` value of a scan address, only while that tap set it. */
-export function queueScanIs(value: string | null | undefined): string | null {
-  return value && value === scanFor ? value : null;
-}
-
 /** The add flow (or the scanner) for one queued line (SL 8 table). */
 export function addPathForLine(line: ShoppingLine): string {
   const shopping = line.id;
@@ -63,12 +50,12 @@ export function addPathForLine(line: ShoppingLine): string {
   if (line.kind === 'manual') return addKindPath('item', { name: line.name, shopping, quantity });
   const location = line.gap?.bagId ?? null;
   if (line.productId) return addBatchPath(line.productId, { shopping, quantity, location });
-  setQueueScan(shopping);
+  setScanShopping(shopping);
   return scanPath(getAppMode(), { shopping, location });
 }
 
 /** "Scan them instead" (SL 8): a scanned product that matches a ticked line runs that line's flow. */
 export function queueScanPath(): string {
-  setQueueScan('queue');
+  setScanShopping('queue');
   return scanPath(getAppMode(), { shopping: 'queue' });
 }

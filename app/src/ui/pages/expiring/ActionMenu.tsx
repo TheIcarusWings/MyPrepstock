@@ -4,6 +4,7 @@
 // the context-menu key opens it). Escape, the backdrop and Cancel close it.
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Icon } from '../../components/Icon';
 import { ExpIcon, type ExpIconName } from './icons';
 import type { RowAction } from './model';
 import { useBackClose } from '../../hooks/useBackClose';
@@ -31,11 +32,14 @@ export function ActionMenu({
   selfFilled,
   onAct,
   onClose,
+  addToList,
 }: {
   name: string;
   selfFilled: boolean;
   onAct: (action: RowAction) => void;
   onClose: () => void;
+  /** docs/design/shopping-list.md SL 4 entry 2: "Add to shopping list" for a row not on it. */
+  addToList?: { label: string; sub: string; run: () => void } | null;
 }) {
   const { t } = useTranslation('expiring');
   const first = useRef<HTMLButtonElement>(null);
@@ -68,6 +72,15 @@ export function ActionMenu({
       >
         <p className="mp-exp-sheet-title">{name}</p>
         <div className="mp-exp-sheet-list">
+          {addToList && (
+            <button type="button" className="mp-exp-opt mp-exp-opt--two" data-testid="menu-add-to-list" onClick={addToList.run}>
+              <Icon name="cart" size={20} />
+              <span className="mp-exp-opt-g">
+                <span>{addToList.label}</span>
+                <span className="mp-exp-opt-sub">{addToList.sub}</span>
+              </span>
+            </button>
+          )}
           {actionsFor({ selfFilled }).map((action, i) => (
             <button
               key={action}

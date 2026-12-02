@@ -33,7 +33,8 @@ export type IconName =
   | 'plus'
   | 'print'
   | 'copy'
-  | 'sun';
+  | 'sun'
+  | 'more';
 
 const PATHS: Record<IconName, ReactNode> = {
   dashboard: (
@@ -162,6 +163,13 @@ const PATHS: Record<IconName, ReactNode> = {
     <>
       <rect x="8" y="8" width="12" height="12" rx="2" />
       <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3" />
+    </>
+  ),
+  more: (
+    <>
+      <circle cx="5.5" cy="12" r="1.3" />
+      <circle cx="12" cy="12" r="1.3" />
+      <circle cx="18.5" cy="12" r="1.3" />
     </>
   ),
   sun: (

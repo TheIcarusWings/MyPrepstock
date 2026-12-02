@@ -40,7 +40,7 @@ const ItemPage = lazy(() =>
 // The add flow is a lazy chunk with its own strings, loaded on first use (docs/architecture.md 18.1).
 // It brings the reminder ask (`reminders` strings) with it (docs/architecture.md 10.3.5).
 const AddPage = lazy(() =>
-  withNamespaces(['add', 'reminders', 'essentials'], () => import('../../pages/add/AddPage')),
+  withNamespaces(['add', 'reminders', 'essentials', 'shopping'], () => import('../../pages/add/AddPage')),
 );
 
 // The essentials picker (docs/design/add-essentials.md E 4): a lazy chunk with its strings.

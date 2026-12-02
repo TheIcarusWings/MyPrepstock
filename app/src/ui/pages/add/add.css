@@ -811,6 +811,28 @@
   padding: 8px 32px 0;
 }
 
+/* docs/design/shopping-list.md SL 8 (artboard 138): the line left the list; the Undo toast slot. */
+.mp-add__shophint {
+  margin: 14px 16px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--mp-fill);
+  color: var(--mp-ink3);
+  font-size: calc(15 * var(--mp-px));
+  line-height: calc(20 * var(--mp-px));
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mp-add__shophint p {
+  margin: 0;
+}
+.mp-add-page .mp-add__toastslot {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 20;
+}
+
 .mp-add__bar {
   margin-top: auto;
   position: sticky;

@@ -17,8 +17,11 @@ import { Fragment, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Id } from '../../../domain/types';
 import { formatDate, formatNumber, formatQuantity } from '../../../i18n/format';
-import { inventoryItemPath, ROUTES } from '../../../routes';
+import { inventoryItemPath, ROUTES, shoppingPath } from '../../../routes';
+import { Icon } from '../../components/Icon';
 import { UndoToast } from '../../components/UndoToast';
+import { useOperations } from '../../hooks/useOperations';
+import { useShoppingSummary } from '../../hooks/useShopping';
 import { ImageSlot } from '../../illustrations/ImageSlot';
 import { useInventory, useSettings } from '../../hooks/useInventory';
 import { scopeDueList, useBags, useDueList, type DueEntry } from '../../hooks/useReadiness';
@@ -70,6 +73,9 @@ export default function ExpiringScreen() {
     setMenu(null);
     setRevealed(null);
   });
+  // docs/design/shopping-list.md SL 4 entry 2: markers, "Add to shopping list" and the cart button.
+  const shopping = useShoppingSummary();
+  const ops = useOperations();
 
   const thresholds = settings?.alertThresholds;
   const sections = useMemo(
@@ -125,6 +131,7 @@ export default function ExpiringScreen() {
         name={rowName(entry)}
         detail={detail}
         fillLine={fill}
+        onList={shopping?.productIds.has(entry.product.id) ? t('onList') : null}
         bagTag={
           tagged(entry) && entry.location
             ? { name: displayName('locations', entry.location), label: t('row.bagTag.a11y', { bag: displayName('locations', entry.location) }) }
@@ -158,6 +165,13 @@ export default function ExpiringScreen() {
   const title = t('title');
   const bell = (
     <IonButtons slot="end">
+      <IonButton
+        onClick={() => router.push(shoppingPath())}
+        aria-label={t('shopping.a11y', { count: shopping?.toBuy ?? 0 })}
+        data-testid="expiring-shopping"
+      >
+        <Icon name="cart" size={23} />
+      </IonButton>
       <IonButton
         onClick={() => router.push(ROUTES.settingsReminders)}
         aria-label={t('reminders.a11y')}
@@ -271,6 +285,21 @@ export default function ExpiringScreen() {
           selfFilled={menuEntry.product.kind === 'waterContainer'}
           onAct={(action) => void act(menuEntry, action)}
           onClose={() => setMenu(null)}
+          addToList={
+            menuEntry.product.kind === 'standard' && !shopping?.productIds.has(menuEntry.product.id)
+              ? {
+                  label: t('actions.addToList'),
+                  sub: t('actions.addToListSub', { days: settings?.alertThresholds[1].days ?? 30 }),
+                  run: () => {
+                    setMenu(null);
+                    void ops
+                      .addProduct({ productId: menuEntry.product.id, quantity: menuEntry.batch.quantity, replacesBatchId: menuEntry.batch.id })
+                      .then(() => setToast({ id: Date.now(), message: t('toast.addedToList'), undo: null }))
+                      .catch(() => setToast({ id: Date.now(), message: t('toast.failed'), undo: null }));
+                  },
+                }
+              : null
+          }
         />
       )}
 
